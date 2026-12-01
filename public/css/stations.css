@@ -1,0 +1,20 @@
+/* Live Weather Stations and River Levels: popup tables, the sparkline, and the narrow-screen fit of the field tabs. Loaded by stations.js and rivers.js. */
+.st-pop { max-width: 100%; }
+.st-pop table { border-collapse: collapse; margin: 4px 0 6px; width: 100%; }
+.st-pop td { padding: 1px 0; vertical-align: top; font: 400 .85rem/1.35 var(--font-mono); }
+.st-pop td:first-child { padding-right: 12px; white-space: nowrap; }
+.st-pop td:last-child { font-weight: 600; }
+.st-pop .raw { margin: 0 0 6px; padding: 4px 6px; border: 1px solid #000; background: var(--sky); font: 400 .72rem/1.3 var(--font-mono); word-break: break-word; }
+.st-pop a { color: #000; }
+.st-pop .spark { display: block; margin: 6px 0 4px; }
+.st-pop .spark svg { display: block; width: 100%; height: auto; border: 1px solid #000; background: var(--sky); }
+.st-pop .spark:empty::before { content: "…"; }
+.st-pop .spark .none { font: 400 .8rem/1.2 var(--font-mono); }
+.st-pop .cat { display: inline-block; padding: 1px 6px; border: 1px solid #000; font: 600 .8rem/1.3 var(--font-mono); color: #000; }
+
+/* the field tabs on a phone: six labels share the width */
+@media (max-width: 640px) {
+  .dock-part[data-name="field"] .tabs { flex-wrap: nowrap; }
+  .dock-part[data-name="field"] .tabs > button { min-width: 0; padding: 0 5px; font-size: .74rem; letter-spacing: .02em; flex: 1 1 auto; }
+  .dock-part[data-name="units"] .tabs > button { min-width: 0; }
+}

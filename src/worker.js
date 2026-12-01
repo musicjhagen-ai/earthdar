@@ -1,6 +1,11 @@
-import { serveGfs, updateGfs } from "./gfs.js";
+import { serveGfs } from "./gfs.js";
 import { radio } from "./radio.js";
 import { regionProxy } from "./regions.js";
+import { ownerRoute } from "./owner.js";
+import { stationsApi } from "./stations.js";
+import { metar } from "./aviation.js";
+import { ocean } from "./ocean.js";
+import { warningsCron, serveWarnings } from "./warnings.js";
 
 // Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
 //   /api/status                          what is on, and where each layer's data comes from
@@ -10,6 +15,7 @@ import { regionProxy } from "./regions.js";
 //   /api/radar/tile/<path>               one radar tile
 // Everything else is served from ./public.
 
+const R2_DATA = new Set(["gfs", "radio", "cams", "traffic", "ev", "air", "waves"]);   // /data/<prefix>/... files kept in R2 (wrangler.toml run_worker_first must list the same prefixes)
 const RADAR_ORIGIN_DEFAULT = "https://api.librewxr.net";
 const UA = "Earthdar/1.0 (+https://earthdar.com)";
 
@@ -179,12 +185,19 @@ const inner = {
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET", "access-control-max-age": "86400" } });
     }
-    if (url.pathname.startsWith("/data/gfs/") || url.pathname.startsWith("/data/radio/")) return serveGfs(request, env);
+    const owned = await ownerRoute(request, env, ctx);   // /owner, /api/owner/*, /data/site.json, /ads.txt (src/owner.js)
+    if (owned) return owned;
+    if (url.pathname.startsWith("/data/warnings/")) return serveWarnings(request, env);   // R2 warnings/ (src/warnings.js, filled by the cron)
+    // R2-backed data written by the GitHub Actions (pipeline/): /data/<prefix>/... is stored under the key <prefix>/... (gfs/ is stored without a prefix)
+    if (url.pathname.startsWith("/data/") && R2_DATA.has(url.pathname.split("/")[2])) return serveGfs(request, env);
     if (url.pathname.startsWith("/api/radio/")) return radio(url, env, ctx);
     if (url.pathname.startsWith("/api/region/")) return regionProxy(url, env, ctx);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (request.method !== "GET") return bad("GET only", 405);
     try {
+      if (url.pathname.startsWith("/api/stations/")) return await stationsApi(url, env, ctx);   // NDBC buoys (src/stations.js, caches itself)
+      if (url.pathname === "/api/metar") return await metar(url, env, ctx);                      // airport weather reports (src/aviation.js, caches itself)
+      if (url.pathname.startsWith("/api/ocean/")) { const r = await ocean(request, env, ctx); if (r) return r; }   // NDBC buoys and DART (src/ocean.js)
       switch (url.pathname) {
         case "/api/status": return status();
         case "/api/quakes": return await cached(request, ctx, 60, () => quakes(url));
@@ -199,9 +212,10 @@ const inner = {
       return bad("source unreachable", 502);
     }
   },
-  // 04:35, 10:35, 16:35 and 22:35 UTC: build the newest NOAA GFS run (wind, temperature, pressure, humidity, cloud, gusts) into R2.
+  // Every minute (wrangler.toml [triggers]): the few most overdue weather warning feeds into R2 (src/warnings.js). The GFS build does NOT run here: it needs far more
+  // than the free plan's 10 ms of CPU and runs in the GitHub Action .github/workflows/gfs.yml.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(updateGfs(env).then((r) => console.log("gfs", JSON.stringify(r))).catch((e) => console.error("gfs failed", e && e.stack || e)));
+    ctx.waitUntil(warningsCron(env, ctx));
   },
 };
 

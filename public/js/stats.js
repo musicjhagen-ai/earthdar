@@ -1,0 +1,17 @@
+/* Earthdar statistics: loads Cloudflare Web Analytics (cookieless: no cookie, no local storage, no fingerprinting) on every page that includes this file.
+   The beacon token is the owner's, saved in the dashboard and published in /data/site.json; with no token nothing loads. Not loaded from a local address,
+   so development does not count as a visit. Add to every template with:  <script defer src="/js/stats.js"></script> */
+(function () {
+  "use strict";
+  if (window.__edStats) return; window.__edStats = 1;
+  if (/^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|.*\.localhost)$/.test(location.hostname)) return;
+  const site = window.__edSite || (window.__edSite = fetch("/data/site.json", { credentials: "omit" }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  site.then((c) => {
+    const token = c && c.stats && c.stats.token;
+    if (!/^[A-Za-z0-9]{16,64}$/.test(token || "")) return;
+    const s = document.createElement("script");
+    s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+    document.head.appendChild(s);
+  });
+})();

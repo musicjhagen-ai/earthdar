@@ -1,0 +1,30 @@
+name: Traffic data
+# Builds the traffic files the browser cannot read itself: Netherlands road speeds (NDW), California Highway Patrol incidents, New South Wales
+# incidents. Uploaded to R2 (earthdar-gfs) as traffic/nl.json, ca.json, nsw.json (served at /data/traffic/*.json). Finland is read by the browser
+# from Digitraffic directly. About 1 minute per run. Every 30 minutes keeps a private repository inside the free 2000 minutes a month; on a
+# public repository the minutes are unlimited and the cron can be "*/10 * * * *".
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch: {}
+concurrency: { group: traffic, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Restore the NDW site table and recent speeds
+        uses: actions/cache@v4
+        with:
+          path: traffic-cache
+          key: traffic-${{ github.run_id }}
+          restore-keys: traffic-
+      - name: Build and upload traffic/*.json
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/traffic/build-traffic.mjs --out traffic-out --cache traffic-cache --upload

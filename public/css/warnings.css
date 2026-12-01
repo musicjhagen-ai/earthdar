@@ -1,0 +1,29 @@
+/* Weather Warnings Worldwide (public/js/layers/warnings.js): severity tabs with their color, the popup of one or several warnings. Square corners, black rules. */
+.w-tabs button { display: inline-flex; align-items: center; gap: 7px; }
+.w-tabs button i { display: inline-block; width: 12px; height: 12px; border: 1px solid #000; flex: none; }
+.w-credit { max-width: 320px; min-width: 0; }
+.w-credit span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-credit[hidden] { display: none; }
+
+.w-pop { max-height: min(52vh, 420px); overflow-y: auto; overflow-x: hidden; margin: -2px; }
+.w-a { border-top: 1px solid #000; }
+.w-a:first-child { border-top: 0; }
+.w-a summary { display: flex; align-items: center; gap: 8px; padding: 6px 2px; cursor: pointer; list-style: none; }
+.w-a summary::-webkit-details-marker { display: none; }
+.w-a summary b { display: inline; flex: 1 1 auto; min-width: 0; font: 700 1rem/1.15 var(--font-head); letter-spacing: .04em; text-transform: uppercase; overflow-wrap: anywhere; }
+.w-a summary span { flex: none; font: 400 .78rem/1 var(--font-mono); }
+.w-a summary:hover { background: var(--sky); }
+.w-a[open] summary { border-bottom: 1px solid #000; }
+.w-chip { flex: none; display: inline-block; width: 14px; height: 14px; border: 1px solid #000; }
+.w-body { padding: 6px 2px 8px; font-size: .88rem; line-height: 1.4; }
+.w-body p { margin: 0 0 4px; overflow-wrap: anywhere; }
+.w-body .m { font-size: .8rem; }
+.w-text { margin: 4px 0; padding-left: 8px; border-left: 3px solid #000; max-height: 150px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.w-lic { color: #000; opacity: .75; }
+.w-body a { font-weight: 700; }
+
+@media (max-width: 640px) {
+  .w-credit { max-width: 46vw; }
+  .w-tabs button { gap: 5px; }
+  .w-pop { max-height: 44vh; }
+}

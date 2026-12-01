@@ -1,0 +1,12 @@
+/* Transport layers (traffic cameras, traffic, ships, trains, EV): the camera popup. Loaded by public/js/layers/transport.js. Square corners, black rules. */
+.cam { width: 340px; max-width: calc(100vw - 72px); }
+.cam .tabs { margin: 6px 0 0; }
+.cam .tabs > button { min-width: 36px; min-height: 30px; padding: 0 10px; font-size: .9rem; }
+.cam .pic { position: relative; margin: 8px 0 6px; border: 1px solid #000; background: #000; min-height: 150px; line-height: 0; }
+.cam .pic img { display: block; width: 100%; height: auto; min-height: 150px; object-fit: contain; background: #000; }
+.cam .pic img:not([src]) { visibility: hidden; }
+.cam .pic .st { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 400 .85rem/1.3 var(--font-mono); text-align: center; padding: 8px; }
+.cam .cap { min-height: 1.3em; }
+.src { margin-top: 6px; padding-top: 5px; border-top: 1px solid #000; font: 400 .72rem/1.35 var(--font-mono); overflow-wrap: anywhere; }
+.src a { color: #000; }
+.maplibregl-popup-content .src { display: block; }

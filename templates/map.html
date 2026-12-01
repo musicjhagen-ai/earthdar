@@ -23,8 +23,12 @@
   <div id="map" role="application" aria-label="{{TITLE}}"></div>
   <div class="notice" id="notice" role="status" hidden></div>
   <div class="dock" id="dock" hidden></div>
+  <aside class="ad-slot" data-slot="map-corner" hidden></aside>
   <noscript><div class="noscript">{{NOSCRIPT}}</div></noscript>
 </main>
+
+{{BELOW}}
+{{FOOT}}
 
 <div class="maps-menu" id="maps-menu" role="dialog" aria-label="Maps" hidden>
   <div class="maps-top">
@@ -42,5 +46,6 @@
 {{SCRIPTS}}
 <script src="/js/search.js"></script>
 <script src="/js/finder.js"></script>
+{{TAIL}}
 </body>
 </html>

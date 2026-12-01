@@ -58,7 +58,8 @@ export async function updateGfs(env, opts = {}) {
 /** GET /data/gfs/<path> from R2 (frames are immutable, so they get a year of caching; latest.json 5 minutes). */
 export async function serveGfs(request, env) {
   const path = decodeURIComponent(new URL(request.url).pathname);
-  const key = path.startsWith("/data/radio/") ? path.slice("/data/".length) : path.replace(/^\/data\/gfs\//, "");   // /data/radio/duct/... is stored under radio/duct/... in the same bucket
+  // /data/<prefix>/... is stored under the key <prefix>/... in the same bucket (radio/duct/..., cams/cams.json, air/..., waves/<run>/...); /data/gfs/... under the bare key (<run>/..., latest.json)
+  const key = /^\/data\/(radio|cams|traffic|ev|air|waves|space|warnings)\//.test(path) ? path.slice("/data/".length) : path.replace(/^\/data\/gfs\//, "");
   if (!key || key.includes("..")) return new Response("Not found", { status: 404 });
   const obj = await env.GFS.get(key);
   if (!obj) return new Response("Not found", { status: 404 });
@@ -66,5 +67,6 @@ export async function serveGfs(request, env) {
   obj.writeHttpMetadata(h);
   h.set("etag", obj.httpEtag);
   h.set("access-control-allow-origin", "*");
+  if (!h.get("cache-control")) h.set("cache-control", "public, max-age=300");   // an object stored without a cache header (the air files) is kept 5 minutes
   return new Response(obj.body, { headers: h });
 }

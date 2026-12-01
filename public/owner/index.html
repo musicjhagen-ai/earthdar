@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Owner | Earthdar</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#cfe9fb">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/owner/owner.css">
+</head>
+<body class="owner">
+<header class="bar">
+  <a class="brand" href="/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
+  <h1 class="page-title"><span>Owner</span></h1>
+  <div class="spacer"></div>
+  <nav class="tabs" id="nav" aria-label="Owner" hidden>
+    <button type="button" data-view="stats" aria-pressed="true">Stats</button>
+    <button type="button" data-view="ads" aria-pressed="false">Ads</button>
+    <button type="button" id="logout" title="Sign out of this browser">Log out</button>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="boot" id="boot">Loading</p>
+
+  <section class="gate" id="v-setup" hidden>
+    <h2>Not set up</h2>
+    <p class="mono" title="Run  node tools/set-owner-secrets.mjs  on your computer, then deploy">OWNER_PASS_HASH, SESSION_SECRET, OWNER_EMAIL</p>
+  </section>
+
+  <section class="gate" id="v-login" hidden>
+    <h2>Sign in</h2>
+    <form id="f-login" autocomplete="on">
+      <label class="fld"><span>Password</span>
+        <span class="join"><input id="password" name="password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none"><button type="submit" class="go">Sign in</button></span>
+      </label>
+      <p class="msg" id="m-login" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="gate" id="v-code" hidden>
+    <h2>Code</h2>
+    <form id="f-code">
+      <label class="fld" title="Sent to the owner's email. Works once, for 10 minutes."><span>6 digits</span>
+        <span class="join"><input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required><button type="submit" class="go">Verify</button></span>
+      </label>
+      <div class="tabs gap-top"><button type="button" id="code-back">Back</button></div>
+      <p class="msg" id="m-code" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="app" id="v-stats" hidden>
+    <div class="toolbar">
+      <nav class="tabs" id="ranges" aria-label="Range">
+        <button type="button" data-range="24h" aria-pressed="false" title="Last 24 hours">24 h</button>
+        <button type="button" data-range="7d" aria-pressed="true" title="Last 7 days">7 d</button>
+        <button type="button" data-range="30d" aria-pressed="false" title="Last 30 days">30 d</button>
+        <button type="button" id="refresh" title="Load the numbers again">Refresh</button>
+      </nav>
+      <span class="note" id="stats-note"></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="panel" id="p-series" hidden><h2 id="series-h">Views</h2><div class="bars" id="series"></div></div>
+    <div class="lists" id="lists"></div>
+    <div class="panel"><h2>Data jobs</h2><div class="rows" id="jobs"></div></div>
+    <div class="panel" id="p-connect">
+      <h2>Connection</h2>
+      <div class="grid2">
+        <label class="fld" title="The token in the Web Analytics snippet: data-cf-beacon='{&quot;token&quot;: ...}'. Public; the pages load the beacon with it."><span>Beacon token</span><input id="a-token" autocomplete="off" spellcheck="false"></label>
+        <label class="fld" title="The Web Analytics site tag. Optional: when empty, the Worker looks it up from the beacon token."><span>Site tag</span><input id="a-tag" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="savebar"><button type="button" class="go" id="save-conn">Save</button><span class="note" id="conn-note"></span></div>
+    </div>
+  </section>
+
+  <section class="app" id="v-ads" hidden>
+    <div class="panel">
+      <h2>Ads</h2>
+      <div class="grid2">
+        <div class="fld"><span>All pages</span>
+          <nav class="tabs inline" id="ads-on" aria-label="Ads on or off"><button type="button" data-on="true" aria-pressed="false">On</button><button type="button" data-on="false" aria-pressed="true">Off</button></nav>
+        </div>
+        <label class="fld" title="AdSense publisher ID, like ca-pub-1234567890123456. Also written to /ads.txt."><span>Publisher ID</span><input id="pub" autocomplete="off" spellcheck="false" placeholder="ca-pub-"></label>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Slots</h2>
+      <div class="grid4" id="slots"></div>
+    </div>
+    <div class="panel">
+      <h2>Pages <span class="count" id="pages-count"></span></h2>
+      <div class="toolbar">
+        <input type="search" id="pages-filter" placeholder="Find a page" aria-label="Find a page" autocomplete="off">
+        <nav class="tabs" aria-label="Bulk"><button type="button" id="all-on" title="Switch ads on for every listed page whose data licenses allow it">All on</button><button type="button" id="all-off" title="Switch ads off for every listed page">All off</button></nav>
+      </div>
+      <div class="tablewrap"><table class="pages"><thead><tr><th>Page</th><th title="Every data source of the page allows ad-supported use">Data</th><th>Ads</th></tr></thead><tbody id="pages-body"></tbody></table></div>
+    </div>
+    <div class="savebar sticky"><button type="button" class="go" id="save-ads">Save</button><span class="note" id="ads-note"></span><span class="note warn" id="fallback" hidden title="This bucket deletes every file after 5 days. Create the earthdar-owner bucket (see wrangler.toml).">Temporary storage</span></div>
+  </section>
+</main>
+<script src="/owner/owner.js"></script>
+</body>
+</html>

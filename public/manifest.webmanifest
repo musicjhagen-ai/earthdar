@@ -1,0 +1,58 @@
+{
+  "name": "Earthdar: Live Weather Radar and Earth Maps",
+  "short_name": "Earthdar",
+  "description": "Free live weather radar for the whole world, plus wind, satellite, earthquake, hurricane, aurora and flight maps on one 3D globe. No sign-up.",
+  "id": "/",
+  "start_url": "/radar",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#cfe9fb",
+  "theme_color": "#cfe9fb",
+  "categories": [
+    "weather",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "World Weather Radar",
+      "url": "/radar"
+    },
+    {
+      "name": "Wind Map",
+      "url": "/wind"
+    },
+    {
+      "name": "Earthquake Map",
+      "url": "/earthquakes"
+    },
+    {
+      "name": "Hurricane Tracker",
+      "url": "/hurricanes"
+    }
+  ]
+}

@@ -6,8 +6,9 @@ compatibility_date = "2025-01-01"
 directory = "./public"
 binding = "ASSETS"
 # Every page is a static file built by `node build-pages.mjs` (/radar is public/radar.html, / is public/index.html): static files cost nothing and
-# have no request limit, while the free Workers plan allows 100,000 Worker requests a day. The Worker therefore runs only for the data routes below.
-run_worker_first = ["/api/*", "/data/gfs/*", "/data/radio/*"]
+# have no request limit, while the free Workers plan allows 100,000 Worker requests a day. The Worker therefore runs only for the data routes below
+# (/data/<prefix>/* is read from the R2 bucket GFS under the key <prefix>/*; /data/warnings/* is written by the cron below; /data/static/* is a plain static file).
+run_worker_first = ["/api/*", "/data/gfs/*", "/data/radio/*", "/data/cams/*", "/data/traffic/*", "/data/ev/*", "/data/air/*", "/data/waves/*", "/data/warnings/*", "/data/site.json", "/ads.txt", "/owner", "/owner/*"]
 # an unknown address gets public/404.html with status 404
 not_found_handling = "404-page"
 
@@ -27,5 +28,24 @@ custom_domain = true
 binding = "GFS"
 bucket_name = "earthdar-gfs"
 
+# Owner area and ads settings (src/owner.js). A SEPARATE bucket, because earthdar-gfs expires every object after 5 days (rule expire-old-runs has no
+# prefix) and the saved ads settings must not vanish. Create it once, before the next deploy:  npx wrangler r2 bucket create earthdar-owner
+[[r2_buckets]]
+binding = "OWNER"
+bucket_name = "earthdar-owner"
+
+# The emailed sign-in code (Cloudflare Email Routing, free). No address is written here: OWNER_EMAIL is a Worker secret, and Cloudflare only sends
+# to verified Email Routing destination addresses. The sender is noreply@earthdar.com (Email Routing must be on for earthdar.com).
+[[send_email]]
+name = "MAIL"
+
+# Secrets the owner sets himself (never in a file or in git): OWNER_EMAIL, OWNER_PASS_HASH, SESSION_SECRET (node tools/set-owner-secrets.mjs), and for the
+# dashboard's numbers CF_ANALYTICS_TOKEN and CF_ACCOUNT_ID (npx wrangler secret put <NAME>).
+
 # The GFS data is refreshed every 6 h by a GitHub Action (pipeline/README.md, option A): the free Workers plan has no CPU limit setting, so the
-# in-Worker cron (src/gfs.js updateGfs) is not enabled. On the paid plan add:  [triggers] crons = ["35 4,10,16,22 * * *"]  and  [limits] cpu_ms = 30000
+# in-Worker GFS cron (src/gfs.js updateGfs) is not enabled. The air, cams, traffic, ev and waves data also come from GitHub Actions (.github/workflows/).
+
+# The only cron: official weather warnings (src/warnings.js). Every minute it reads the few most overdue feeds (a few ms of CPU) and writes warnings/*.json into R2.
+# 1440 runs a day count against the free plan's 100,000 requests a day.
+[triggers]
+crons = ["* * * * *"]

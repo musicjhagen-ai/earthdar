@@ -1,19 +1,27 @@
 // Builds every page of the site as a STATIC file, so the Worker only ever runs for /api/* and /data/* (the free Workers plan allows 100,000
 // Worker requests a day; static files are free and unlimited).
 //   node build-pages.mjs        (npm run build)
-// Reads src/catalog.js and templates/*.html and writes into public/:
+// Reads src/catalog.js (maps and categories), src/radar-regions.js (country radar pages), src/cities.js (city radar pages), src/seo.js (About text,
+// FAQ, credits) and templates/*.html and writes into public/:
 //   index.html                 the landing page: search box and the full menu of maps, no map, nothing live
 //   <category>.html            one page per category (weather.html -> /weather)
 //   <slug>.html                one page per map (radar.html -> /radar); the Workers asset router serves /radar from radar.html with no redirect
+//   radar/<city>.html          one page per city (/radar/london): the map zoomed to the city, a live forecast table and nearby cities
+//   radar/cities.html          the list of every city page, by country
 //   404.html                   shown (with status 404) for every unknown address: wrangler.toml has not_found_handling = "404-page"
-//   sitemap.xml, robots.txt
+//   sitemap.xml (+ sitemap-pages.xml, sitemap-cities-N.xml when there are more than 1000 addresses), robots.txt, manifest.webmanifest
 // Generated pages start with a marker comment; a generated page whose map was removed from the catalog is deleted on the next build.
-// Hand-written pages (api.html, sources.html, terms.html) are never touched.
+// Hand-written pages (api.html, sources.html, terms.html) are never touched. lastmod dates come from seo-lastmod.json (a page's date moves only
+// when its content changes).
 
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { SITE, CATEGORIES, LAYERS, LAYER_FILES, PAGES, pagesIn, homeOf, boxesOf } from "./src/catalog.js";
+import { CITIES } from "./src/cities.js";
+import { REGIONS, radarOf, regionBySlug } from "./src/radar-regions.js";
+import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(root, "public");
@@ -24,22 +32,29 @@ const MAPLIBRE = {
   css: "sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK",
 };
 const SATJS = "sha384-e6V1JVpc+kVNTxT0gEOla7yL4c92Romsw7itPoipfzHbEjzUwPhTv6oeVDMHHzqT";
+const SITEMAP_MAX = Number(process.env.SITEMAP_MAX) || 1000;   // more addresses than this: a sitemap index plus several sitemaps
 
 const FILE_OF = {};
 for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_OF[id] = f;
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
-const ORDER = ["radar", "hdradar", "gibs", "forecast", "nowcast", "hazards", "space", "quakes", "flights", "wind", "indices", "radio", "regions", "uk", "oceania", "asia-english", "africa"];
+const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "aviation", "wind", "indices",
+  "ocean", "ocean-tides", "ocean-gibs", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const tpl = (name) => fs.readFileSync(path.join(root, "templates", name), "utf8");
 const fill = (t, vars) => t.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in vars)) throw new Error("template variable missing: " + k); return vars[k]; });
 const url = (p) => SITE.origin + p;
+const exists = (rel) => fs.existsSync(path.join(OUT, rel));
+const must = (ok, msg) => { if (!ok) throw new Error(msg); };
+const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
 const written = new Set();
+const hashes = {};
 function write(rel, content) {
-  const f = path.join(OUT, rel); written.add(rel);
+  const f = path.join(OUT, rel); written.add(rel); hashes[rel] = crypto.createHash("sha1").update(content).digest("hex").slice(0, 12);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
   if (fs.existsSync(f) && fs.readFileSync(f, "utf8") === content) return false;   // unchanged: do not touch the file (keeps the dev server quiet)
   fs.writeFileSync(f, content); return true;
 }
@@ -47,46 +62,66 @@ function write(rel, content) {
 /* ---------- shared pieces ---------- */
 const BRAND = '<a class="brand" href="/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>';
 const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
+// scripts at the end of every page: stats on all pages; the ad script only where the catalog says every data source allows ads
+const tail = (ads) => '<script src="/js/stats.js" defer></script>' + (ads ? '\n<script src="/js/ads.js" defer></script>' : "");
 
-function head({ title, description, path: p, type = "website", robots, jsonld }) {
-  const u = url(p);
+/** the image of a page for link previews and tiles (made by tools/og-images.mjs): /og/<slug>.png, 1200x630 */
+const ogImage = (slug) => (exists("og/" + slug + ".png") ? "/og/" + slug + ".png" : exists("og/default.png") ? "/og/default.png" : null);
+const thumbOf = (slug) => (exists("og/thumbs/" + slug + ".webp") ? "/og/thumbs/" + slug + ".webp" : null);
+
+function head({ title, description, path: p, type = "website", robots, jsonld, og, ogAlt, extra = [] }) {
+  must(title.length <= 60, "title over 60 characters (" + title.length + "): " + title);
+  must(description.length <= 155, "description over 155 characters (" + description.length + "): " + description);
+  const u = url(p), img = og ? ogImage(og) : null;
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     "<title>" + esc(title) + "</title>",
     '<meta name="description" content="' + esc(description) + '">',
-    robots ? '<meta name="robots" content="' + robots + '">' : "",
+    robots ? '<meta name="robots" content="' + robots + '">' : '<meta name="robots" content="index, follow, max-image-preview:large">',
     '<link rel="canonical" href="' + u + '">',
     '<meta name="theme-color" content="#cfe9fb">',
     '<meta property="og:site_name" content="' + SITE.name + '">',
+    '<meta property="og:locale" content="en_US">',
     '<meta property="og:type" content="' + type + '">',
     '<meta property="og:title" content="' + esc(title) + '">',
     '<meta property="og:description" content="' + esc(description) + '">',
     '<meta property="og:url" content="' + u + '">',
-    '<meta name="twitter:card" content="summary">',
+    img ? '<meta property="og:image" content="' + url(img) + '">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="' + esc(ogAlt || title) + '">' : "",
+    '<meta name="twitter:card" content="' + (img ? "summary_large_image" : "summary") + '">',
     '<meta name="twitter:title" content="' + esc(title) + '">',
     '<meta name="twitter:description" content="' + esc(description) + '">',
+    img ? '<meta name="twitter:image" content="' + url(img) + '">\n<meta name="twitter:image:alt" content="' + esc(ogAlt || title) + '">' : "",
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+    '<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">',
+    '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">',
+    '<link rel="manifest" href="/manifest.webmanifest">',
     '<link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>',
+    '<link rel="preload" href="/fonts/B612-Regular.ttf" as="font" type="font/ttf" crossorigin>',
+    ...extra,
     jsonld ? '<script type="application/ld+json">' + JSON.stringify(jsonld).replace(/</g, "\\u003c") + "</script>" : "",
   ].filter(Boolean).join("\n");
 }
 
 /** one tile of the menu: an ordinary link, so every map is reachable and crawlable from every page that shows the menu */
-function tile(p, current) {
+function tile(p, current, thumbs) {
   // search words: lower case, punctuation turned into spaces; the filter matches the start of a word ("nz" finds New Zealand, not Shenzhen)
   const k = [p.menu, p.title, p.keywords, p.layers.concat(p.extras).map((id) => LAYERS[id].title).join(" ")].join(" ").toLowerCase().replace(/[^a-z0-9.]+/g, " ").replace(/\s+/g, " ").trim();
-  return '<a class="tile" href="/' + p.slug + '" title="' + esc(p.description) + '" data-k="' + esc(k) + '"' + (current === p.slug ? ' aria-current="page"' : "") +
-    '><span class="tag">' + esc(p.tag || "") + '</span><span class="name">' + esc(p.menu) + "</span></a>";
+  const img = thumbs ? thumbOf(p.slug) : null;
+  const text = '<span class="tag">' + esc(p.tag || "") + '</span><span class="name">' + esc(p.menu) + "</span>";
+  return '<a class="tile' + (img ? " has-img" : "") + '" href="/' + p.slug + '" title="' + esc(p.description) + '" data-k="' + esc(k) + '"' + (current === p.slug ? ' aria-current="page"' : "") + ">" +
+    (img ? '<img src="' + img + '" width="360" height="189" loading="lazy" decoding="async" alt="' + esc("Preview of the " + p.title + " map") + '"><span class="tx">' + text + "</span>" : text) + "</a>";
 }
+/** a plain tile for a link that is not in the catalog (a city, a country) */
+const linkTile = (href, name, tag, title) => '<a class="tile" href="' + href + '"' + (title ? ' title="' + esc(title) + '"' : "") + '><span class="tag">' + esc(tag || "") + '</span><span class="name">' + esc(name) + "</span></a>";
 /** the full menu: every category as a heading and a strip of connected tiles */
-function menu(current, onlyCat) {
+function menu(current, onlyCat, thumbs) {
   return CATEGORIES.filter((c) => !onlyCat || c.slug === onlyCat).map((c) => {
     const ps = pagesIn(c.slug); if (!ps.length) return "";
-    return '<section class="group" data-cat="' + c.slug + '"><h2><a href="/' + c.slug + '">' + esc(c.name) + "</a><span>" + ps.length + '</span></h2><div class="tiles">' + ps.map((p) => tile(p, current)).join("") + "</div></section>";
+    return '<section class="group" data-cat="' + c.slug + '"><h2><a href="/' + c.slug + '">' + esc(c.h1 || c.name) + "</a><span>" + ps.length + '</span></h2><div class="tiles">' + ps.map((p) => tile(p, current, thumbs)).join("") + "</div></section>";
   }).join("\n");
 }
-const catTabs = (current) => '<nav class="tabs cats" aria-label="Categories">' + CATEGORIES.map((c) => '<a href="/' + c.slug + '"' + (c.slug === current ? ' aria-current="page"' : "") + ">" + esc(c.name) + "</a>").join("") + "</nav>";
+const catTabs = (current) => '<nav class="tabs cats" aria-label="Categories">' + CATEGORIES.filter((c) => pagesIn(c.slug).length).map((c) => '<a href="/' + c.slug + '"' + (c.slug === current ? ' aria-current="page"' : "") + ">" + esc(c.name) + "</a>").join("") + "</nav>";
 
 /** a decorative globe: the graticule of an orthographic view, a radar sweep and the logo's crosshair. Static, nothing live. */
 function globeSvg() {
@@ -107,40 +142,52 @@ function globeSvg() {
     '<circle r="66" stroke-width=".8" opacity=".7"/><circle r="33" stroke-width=".8" opacity=".7"/><path d="M-100 0H100M0 -100V100" stroke-width=".8" opacity=".7"/><circle r="3.2" fill="#2fb457" stroke-width="1.2"/></svg>';
 }
 
-/* ---------- pages ---------- */
+const crumbsLd = (u, list) => ({ "@type": "BreadcrumbList", "@id": u + "#crumbs", itemListElement: list.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+const faqLd = (u, faq) => (faq && faq.length ? { "@type": "FAQPage", "@id": u + "#faq", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) } : null);
+
+/* ---------- landing, categories, 404 ---------- */
 function landing() {
-  const description = SITE.summary;
+  const description = SITE.seoDescription;
   const homes = {}; for (const id of Object.keys(LAYERS)) homes[id] = homeOf(id);
-  const jsonld = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.origin + "/", description,
-    potentialAction: { "@type": "SearchAction", target: SITE.origin + "/?q={search_term_string}", "query-input": "required name=search_term_string" } };
+  const jsonld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebSite", "@id": SITE.origin + "/#site", name: SITE.name, url: SITE.origin + "/", description,
+      potentialAction: { "@type": "SearchAction", target: SITE.origin + "/?q={search_term_string}", "query-input": "required name=search_term_string" } },
+    { "@type": "WebApplication", name: SITE.name, url: SITE.origin + "/", applicationCategory: "WeatherApplication", operatingSystem: "Any", browserRequirements: "Requires WebGL",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "ItemList", name: "Earthdar maps", itemListElement: PAGES.filter((p) => p.cat !== "weather-radar" && !p.hidden).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: url("/" + p.slug), name: p.title })) },
+  ] };
   return fill(tpl("landing.html"), {
-    MARK, HEAD: head({ title: "Earthdar: Live Maps of the Earth", description, path: "/", jsonld }),
-    GLOBE: globeSvg(), MENU: menu(null), FOOT, BRAND, HOMES: JSON.stringify(homes), COUNT: String(PAGES.length),
-    SUMMARY: esc(SITE.tagline + ": weather, hazards, space, ocean and radio."),
+    MARK, HEAD: head({ title: SITE.seoTitle, description, path: "/", jsonld, og: "index", ogAlt: "Earthdar: a live weather radar on a 3D globe" }),
+    GLOBE: globeSvg(), CATS: catTabs(null), MENU: menu(null, null, true), FOOT, BRAND, HOMES: JSON.stringify(homes),
+    SUMMARY: esc(SITE.tagline + ": weather radar, wind, satellite, hazards, space, ocean, air, radio, transport and terrain."), TAIL: tail(true),
   });
 }
 function categoryPage(c) {
-  const ps = pagesIn(c.slug);
-  const title = c.name + " Maps | Earthdar";
+  const ps = pagesIn(c.slug), u = url("/" + c.slug), isRadar = c.slug === "weather-radar";
+  const title = c.seoTitle || c.name + " Maps | Earthdar";
   const jsonld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "CollectionPage", "@id": url("/" + c.slug) + "#page", url: url("/" + c.slug), name: c.name + " maps", description: c.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
+    { "@type": "CollectionPage", "@id": u + "#page", url: u, name: c.h1 || c.name + " maps", description: c.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
       mainEntity: { "@type": "ItemList", itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: url("/" + p.slug), name: p.title })) } },
-    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Earthdar", item: SITE.origin + "/" }, { "@type": "ListItem", position: 2, name: c.name, item: url("/" + c.slug) }] },
+    crumbsLd(u, [["Earthdar", SITE.origin + "/"], [c.name, u]]),
   ] };
+  const links = isRadar ? '      <nav class="tabs" aria-label="Radar"><a href="/radar">World radar</a><a href="/radar/cities">All ' + CITIES.length + " cities</a></nav>" : "";
+  const first = ps.slice(0, 1).map((p) => p.slug)[0];
   return fill(tpl("category.html"), {
-    MARK, HEAD: head({ title, description: c.description, path: "/" + c.slug, jsonld }), BRAND, CATS: catTabs(c.slug), NAME: esc(c.name), DESC: esc(c.description),
-    MENU: menu(null, c.slug), FOOT,
+    MARK, HEAD: head({ title, description: c.description, path: "/" + c.slug, jsonld, og: ps.some((p) => p.slug === "radar") ? "radar" : first, ogAlt: (c.h1 || c.name) + " on Earthdar" }),
+    BRAND, CATS: catTabs(c.slug), NAME: esc(c.h1 || c.name), DESC: esc(c.description), LINKS: links,
+    MENU: menu(null, c.slug, true), EXTRA: "", FOOT, TAIL: tail(true),
   });
 }
 function notFound() {
   return fill(tpl("404.html"), {
-    MARK, HEAD: head({ title: "Page not found | Earthdar", description: "This page does not exist. Pick a map from the Earthdar menu.", path: "/404", robots: "noindex" }), BRAND, CATS: catTabs(null), FOOT,
+    MARK, HEAD: head({ title: "Page not found | Earthdar", description: "This page does not exist. Pick a map from the Earthdar menu.", path: "/404", robots: "noindex" }), BRAND, CATS: catTabs(null), FOOT, TAIL: tail(false),
   });
 }
 
+/* ---------- map pages (catalog maps, country radar pages and city radar pages share one renderer) ---------- */
 function scriptsFor(page) {
   const ids = page.layers.concat(page.extras), need = new Set(ids.map((id) => FILE_OF[id]));
-  if (need.has("indices")) need.add("wind");
+  if (need.has("indices") || need.has("ocean")) need.add("wind");   // indices.js and ocean.js use window.EarthdarGfs (wind.js)
   if ([...need].some((f) => REGIONAL_FILES.has(f))) need.add("regions");
   const files = ORDER.filter((f) => need.has(f));
   const tags = [];
@@ -148,41 +195,202 @@ function scriptsFor(page) {
   if (need.has("radar")) tags.push('<script src="/js/radar-smooth.js"></script>');
   tags.push('<script src="/js/core.js"></script>');
   for (const f of files) tags.push('<script src="/js/layers/' + f + '.js"></script>');
+  tags.push('<script src="/js/basemaps.js"></script>');   // the base map tabs (Map | Light | Dark | Satellite): after core.js and the layer files
   return tags.join("\n");
 }
 
-function mapPage(p) {
-  const cat = CATEGORIES.find((c) => c.slug === p.cat), u = url("/" + p.slug);
+const credits = (ids) => {
+  const seen = new Set(), out = [];
+  for (const id of ids) { const c = CREDITS[id]; if (!c || seen.has(c[0])) continue; seen.add(c[0]); out.push(c[1] ? '<a href="' + c[1] + '" rel="noopener">' + esc(c[0]) + "</a>" : esc(c[0])); }
+  return out;
+};
+
+/** related maps: the maps that hold this page's layers, then the rest of its category; as connected tiles */
+function relatedTiles(p) {
+  const out = [];
+  const add = (q) => { if (q && !q.hidden && q.slug !== p.slug && !out.includes(q)) out.push(q); };
+  for (const id of p.layers.concat(p.extras)) if (!LAYERS[id].region) add(PAGES.find((q) => q.slug === homeOf(id)));
+  for (const q of pagesIn(p.cat)) add(q);
+  return out.slice(0, 8);
+}
+
+function renderMap(s) {
+  const u = url("/" + s.slug);
   const defs = {};
-  for (const id of p.layers.concat(p.extras)) { const L = LAYERS[id]; defs[id] = { label: L.label, title: L.title }; if (L.region) defs[id].region = boxesOf(id); }
-  const cfg = { slug: p.slug, title: p.title, cat: p.cat, layers: p.layers, extras: p.extras, view: p.view, params: p.params, ads: p.ads, defs };
-  const jsonld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "WebPage", "@id": u + "#page", url: u, name: p.title, description: p.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
-      breadcrumb: { "@id": u + "#crumbs" }, mainEntity: { "@id": u + "#map" } },
-    { "@type": "Map", "@id": u + "#map", name: p.title, description: p.description, url: u, isAccessibleForFree: true },
-    { "@type": "BreadcrumbList", "@id": u + "#crumbs", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Earthdar", item: SITE.origin + "/" },
-      { "@type": "ListItem", position: 2, name: cat.name, item: url("/" + cat.slug) },
-      { "@type": "ListItem", position: 3, name: p.title, item: u }] },
-  ] };
-  const related = p.layers.concat(p.extras).map((id) => LAYERS[id].title);
-  const noscript = "<h2>" + esc(p.title) + "</h2><p>" + esc(p.description) + "</p><p>The interactive map needs JavaScript. Related maps: " +
-    PAGES.filter((q) => q.cat === p.cat && q.slug !== p.slug).slice(0, 8).map((q) => '<a href="/' + q.slug + '">' + esc(q.title) + "</a>").join(", ") + ". Data: " + esc(related.join(", ")) + ".</p>";
+  for (const id of s.layers.concat(s.extras)) { const L = LAYERS[id]; defs[id] = { label: L.label, title: L.title }; if (L.region) defs[id].region = boxesOf(id); }
+  const cfg = { slug: s.slug, title: s.title, cat: s.cat, layers: s.layers, extras: s.extras, view: s.view, params: s.params || {}, ads: s.ads, defs };
+  const cat = CATEGORIES.find((c) => c.slug === s.cat), faq = s.faq && s.faq.length ? s.faq : null;
+  const graph = [
+    { "@type": "WebPage", "@id": u + "#page", url: u, name: s.title, description: s.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
+      breadcrumb: { "@id": u + "#crumbs" }, mainEntity: { "@id": u + "#map" }, primaryImageOfPage: ogImage(s.og) ? { "@type": "ImageObject", url: url(ogImage(s.og)), width: 1200, height: 630 } : undefined,
+      about: s.place ? { "@type": "Place", name: s.place.name, address: { "@type": "PostalAddress", addressRegion: s.place.region || undefined, addressCountry: s.place.cc }, geo: { "@type": "GeoCoordinates", latitude: s.place.lat, longitude: s.place.lon } } : undefined },
+    { "@type": "Map", "@id": u + "#map", name: s.title, description: s.description, url: u, isAccessibleForFree: true },
+    crumbsLd(u, [["Earthdar", SITE.origin + "/"]].concat(s.crumbs.map(([n, p]) => [n, url(p)])).concat([[s.title, u]])),
+    faqLd(u, faq),
+  ].filter(Boolean);
+  const noscript = "<h2>" + esc(s.title) + "</h2><p>" + esc(s.description) + "</p><p>The interactive map needs JavaScript. Related maps: " +
+    s.related.slice(0, 8).map((q) => '<a href="' + q.href + '">' + esc(q.name) + "</a>").join(", ") + ". Data: " + esc(s.layers.concat(s.extras).map((id) => LAYERS[id].title).join(", ")) + ".</p>";
+  const cred = credits(s.layers.concat(s.extras));
+  const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
+  const sec = (id, h, body) => '<section class="part" id="' + id + '"><h2>' + esc(h) + "</h2>" + body + "</section>";
+  const tiles = (list) => '<div class="tiles">' + list.map((q) => q.html || linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
+  const below = '<div class="below" id="below">' +
+    (s.forecastHtml || "") +
+    '<section class="about" id="about"><details><summary><h2>About this map</h2></summary><div class="about-in">' + s.about.map((t) => "<p>" + esc(t) + "</p>").join("") +
+      (cred.length ? '<p class="data">Data from ' + cred.join(", ") + ".</p>" : "") + faqHtml + "</div></details></section>" +
+    (s.lists || []).map((l) => sec(l.id, l.title, tiles(l.items))).join("") +
+    sec("related", "Related maps", tiles(s.related.slice(0, 12))) +
+    '<nav class="tabs back" aria-label="Back"><a href="#" data-top>Back to the map</a></nav></div>';
+  const isCity = !!s.place;
+  const extraHead = [
+    '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', '<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>',
+    s.layers.includes("radar") ? '<link rel="preconnect" href="https://api.librewxr.net" crossorigin>' : "",
+  ].filter(Boolean);
+  const scripts = scriptsFor(s) + '\n<script src="/js/about.js" defer></script>' + (isCity ? '\n<script src="/js/city.js" defer></script>' : "");
   return fill(tpl("map.html"), {
-    MARK, HEAD: head({ title: p.title + " | Earthdar", description: p.description, path: "/" + p.slug, jsonld }),
+    MARK, HEAD: head({ title: s.seoTitle, description: s.description, path: "/" + s.slug, robots: s.hidden ? "noindex" : undefined, jsonld: { "@context": "https://schema.org", "@graph": graph }, og: s.og, ogAlt: s.ogAlt, extra: extraHead }),
     MLCSS: '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/' + MAPLIBRE.version + '/maplibre-gl.min.css" integrity="' + MAPLIBRE.css + '" crossorigin="anonymous">',
     MLJS: '<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/' + MAPLIBRE.version + '/maplibre-gl.min.js" integrity="' + MAPLIBRE.js + '" crossorigin="anonymous"></script>',
-    BRAND, TITLE: esc(p.title), MENU: menu(p.slug), NOSCRIPT: noscript, CONFIG: JSON.stringify(cfg).replace(/</g, "\\u003c"), SCRIPTS: scriptsFor(p),
+    BRAND, TITLE: esc(s.title), MENU: menu(s.slug, null, false), NOSCRIPT: noscript, CONFIG: JSON.stringify(cfg).replace(/</g, "\\u003c"), SCRIPTS: scripts,
+    BELOW: below, FOOT, TAIL: tail(s.ads),
   });
 }
 
-function sitemap() {
-  const day = new Date().toISOString().slice(0, 10);
-  const items = [{ loc: "/", pri: "1.0" }].concat(CATEGORIES.filter((c) => pagesIn(c.slug).length).map((c) => ({ loc: "/" + c.slug, pri: "0.7" })), PAGES.map((p) => ({ loc: "/" + p.slug, pri: "0.8" })));
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    items.map((i) => "  <url><loc>" + url(i.loc === "/" ? "/" : i.loc) + "</loc><lastmod>" + day + "</lastmod><priority>" + i.pri + "</priority></url>").join("\n") + "\n</urlset>\n";
+/** a catalog map or a country radar page */
+function mapPage(p) {
+  const cat = CATEGORIES.find((c) => c.slug === p.cat), region = regionBySlug(p.slug);
+  let about, faq = FAQ[p.slug], lists = [], related;
+  if (region) {
+    about = [KIND_TEXT[region.kind](region) + (region.hd ? " HD Radar adds the sharper 1 km national composite." : "") + " Click any place for the forecast there."];
+    const cities = CITIES.filter((c) => region.cc.includes(c.cc) || (region.slug === "malaysia-weather-radar" && c.cc === "SG"));
+    if (cities.length) lists.push({ id: "cities", title: region.name + " city radar", items: cities.sort((a, b) => b.pop - a.pop).map((c) => ({ href: "/radar/" + c.slug, name: c.name, tag: c.region || c.country, title: c.name + " weather radar" })) });
+    faq = [
+      ["Where does the " + region.name + " weather radar come from?", region.name + " radar on this map comes from " + region.source + "."],
+      ["How often does the " + region.name + " radar update?", "The loop covers the last 2 hours in steps of about 10 minutes and the next 30 minutes as a forecast, and the map reloads itself every 10 minutes."],
+    ];
+    related = REGIONS.filter((r) => r.slug !== p.slug).map((r) => pageBySlugLocal(r.slug)).concat([pageBySlugLocal("radar")]).filter(Boolean);
+    related = [pageBySlugLocal("radar")].concat(related.filter((q) => q.slug !== "radar")).filter(Boolean);
+  } else {
+    about = [ABOUT[p.slug] || p.description];
+    related = relatedTiles(p);
+  }
+  return renderMap({
+    slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, view: p.view, params: p.params, ads: p.ads, hidden: p.hidden,
+    og: p.slug, ogAlt: p.title + " on Earthdar", crumbs: [[cat.name, "/" + cat.slug]], about, faq, lists, related: related.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
+  });
 }
-const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nDisallow: /data/\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\n";
+const pageBySlugLocal = (slug) => PAGES.find((q) => q.slug === slug);
+
+/* ---------- city radar pages: /radar/<city> ---------- */
+const fmtPop = (n) => (n >= 1e6 ? (Math.round(n / 1e5) / 10).toString().replace(/\.0$/, "") + " million" : n >= 1e4 ? Math.round(n / 1e3) + ",000" : n.toLocaleString("en-US"));
+const THE = /^(United|Netherlands|Philippines|Czech)/;
+const the = (country) => (THE.test(country) ? "the " + country : country);
+const The = (country) => (THE.test(country) ? "The " + country : country);
+const cityBySlug = Object.fromEntries(CITIES.map((c) => [c.slug, c]));
+function cityText(c, r) {
+  const ft = Math.round(c.elev * 3.281), pop = fmtPop(c.pop), where = [c.region, c.country].filter((x) => x && x !== c.name).join(", ") || c.country;
+  const lead = [
+    c.name + " is a city in " + where + ", with about " + pop + " people" + (c.elev > 0 ? ", at " + c.elev + " m (" + ft + " ft) above sea level." : "."),
+    c.name + " (" + where + ") has about " + pop + " people" + (c.elev > 0 ? " and lies " + c.elev + " m (" + ft + " ft) above sea level" : "") + " in the " + c.tz.replace(/_/g, " ") + " time zone.",
+    "This is the " + c.name + " weather radar: a live rain and snow map for the city of about " + pop + " people in " + where + ".",
+  ][c.slug.length % 3];
+  const radar = r.kind === "ground"
+    ? "Rain over " + c.name + " on this map comes from " + r.source + ", shown as the last 2 hours of observed radar and the next 30 minutes of forecast."
+    : The(c.country) + " has no open national radar feed here, so rain over " + c.name + " is a satellite-based estimate from NOAA: coarser and later than ground radar, but it covers the whole country.";
+  return [lead + " " + radar, "The map opens on " + c.name + " (time zone " + c.tz.replace(/_/g, " ") + "). " + (r.hd ? "Switch on HD Radar for the sharper 1 km national picture. " : "") + "Click anywhere on the map for the forecast at that spot, or switch to Rain Soon for the next 2 hours."];
+}
+function cityPage(c) {
+  const r = radarOf(c.cc), region = r.region;
+  let seoTitle = c.name + " Weather Radar: Live Rain Radar Map | Earthdar";
+  if (seoTitle.length > 60) seoTitle = c.name + " Weather Radar: Live Rain Map | Earthdar";
+  if (seoTitle.length > 60) seoTitle = c.name + " Weather Radar | Earthdar";
+  let description = c.name + " weather radar: live rain and snow map for " + c.name + ", " + (c.region ? c.region + ", " : "") + c.country + ", with a 30-minute forecast and the next 24 hours.";
+  if (description.length > 155) description = c.name + " weather radar: live rain and snow map for " + c.name + ", " + c.country + ", with a 30-minute forecast and the next 24 hours.";
+  if (description.length > 155) description = c.name + " weather radar: live rain and snow map with a 30-minute forecast and the next 24 hours.";
+  const extras = [].concat(r.hd ? ["hdradar"] : [], region ? region.extras.filter((id) => id !== "hdradar" && LAYERS[id] && !["storms", "satellite", "satrain"].includes(id)) : ["nowcast", "forecast"]);
+  if (!extras.includes("nowcast")) extras.push("nowcast"); if (!extras.includes("forecast")) extras.push("forecast");
+  const parent = pageBySlugLocal(r.page), about = cityText(c, r);
+  const faq = [
+    ["Is there a live weather radar for " + c.name + "?", r.kind === "ground" ? "Yes. This map shows live rain and snow radar over " + c.name + " from " + r.source + "." : "This map shows a satellite-based rain estimate over " + c.name + ", because " + the(c.country) + " has no open national radar feed here."],
+    ["How often is the " + c.name + " radar updated?", "The loop covers the last 2 hours in steps of about 10 minutes plus the next 30 minutes, and the map reloads itself every 10 minutes."],
+    ["Is this the official " + c.name + " forecast?", "No. The forecast table comes from MET Norway. For warnings, follow the weather service of " + the(c.country) + "."],
+  ];
+  const forecastHtml = '<section class="part" id="forecast" data-lat="' + c.lat.toFixed(2) + '" data-lon="' + c.lon.toFixed(2) + '"><h2>' + esc(c.name) + ' weather forecast</h2>' +
+    '<div class="tabs" id="fc-units" aria-label="Units"><button type="button" data-u="C">°C</button><button type="button" data-u="F">°F</button></div>' +
+    '<div class="fc-box" id="fc-box" aria-live="polite"><p class="m">Loading the forecast</p></div><noscript><p>The forecast table needs JavaScript.</p></noscript></section>';
+  const nearby = c.near.map((s) => cityBySlug[s]).filter(Boolean).map((n) => ({ href: "/radar/" + n.slug, name: n.name, tag: n.region || n.country, title: n.name + " weather radar" }));
+  const lists = [{ id: "nearby", title: "Nearby cities", items: nearby }];
+  const rel = [pageBySlugLocal(r.page), pageBySlugLocal("radar"), pageBySlugLocal("rain-next-2-hours"), pageBySlugLocal("weather-forecast")].filter(Boolean).filter((q, i, a) => a.indexOf(q) === i);
+  return renderMap({
+    slug: "radar/" + c.slug, title: c.name + " Weather Radar", seoTitle, description, cat: "weather-radar", layers: ["radar"], extras, view: { center: [c.lon, c.lat], zoom: c.pop > 2e6 ? 8 : 8.6 }, params: {}, ads: false,
+    og: r.page, ogAlt: c.name + " weather radar on Earthdar", crumbs: [["Radar", "/weather-radar"], [parent ? parent.menu : "World Radar", "/" + (parent ? parent.slug : "radar")]], about, faq, lists,
+    related: rel.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })), forecastHtml, place: c,
+  });
+}
+function cityIndex() {
+  const u = url("/radar/cities"), title = "City Weather Radar: " + CITIES.length + " Cities | Earthdar";
+  const description = "Live weather radar for " + CITIES.length + " cities in " + new Set(CITIES.map((c) => c.cc)).size + " countries, from New York to Tokyo: rain and snow, the next 30 minutes and a forecast.";
+  const byCountry = {}; for (const c of CITIES) (byCountry[c.country] = byCountry[c.country] || []).push(c);
+  const groups = Object.entries(byCountry).sort((a, b) => a[0].localeCompare(b[0])).map(([country, list]) =>
+    '<section class="group"><h2>' + esc(country) + "<span>" + list.length + '</span></h2><div class="tiles">' + list.sort((a, b) => b.pop - a.pop).map((c) => linkTile("/radar/" + c.slug, c.name, c.region || "", c.name + " weather radar")).join("") + "</div></section>").join("\n");
+  const jsonld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "CollectionPage", "@id": u + "#page", url: u, name: "City weather radar", description, mainEntity: { "@type": "ItemList", itemListElement: CITIES.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: url("/radar/" + c.slug), name: c.name + " weather radar" })) } },
+    crumbsLd(u, [["Earthdar", SITE.origin + "/"], ["Radar", url("/weather-radar")], ["Cities", u]]),
+  ] };
+  return fill(tpl("category.html"), {
+    MARK, HEAD: head({ title, description, path: "/radar/cities", jsonld, og: "radar", ogAlt: "City weather radar on Earthdar" }), BRAND, CATS: catTabs("weather-radar"),
+    NAME: "City Weather Radar", DESC: esc(description), LINKS: '      <nav class="tabs" aria-label="Radar"><a href="/radar">World radar</a><a href="/weather-radar">Radar by country</a></nav>',
+    MENU: groups, EXTRA: "", FOOT, TAIL: tail(true),
+  });
+}
+
+/* ---------- manifest, sitemaps, robots ---------- */
+function manifest() {
+  return JSON.stringify({
+    name: "Earthdar: Live Weather Radar and Earth Maps", short_name: "Earthdar", description: SITE.seoDescription, id: "/", start_url: "/radar", scope: "/", display: "standalone",
+    background_color: "#cfe9fb", theme_color: "#cfe9fb", categories: ["weather", "utilities"],
+    icons: [
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/favicon.svg", sizes: "any", type: "image/svg+xml" },
+    ],
+    shortcuts: [["World Weather Radar", "/radar"], ["Wind Map", "/wind"], ["Earthquake Map", "/earthquakes"], ["Hurricane Tracker", "/hurricanes"]].map(([name, u]) => ({ name, url: u })),
+  }, null, 2) + "\n";
+}
+
+// lastmod: the date a page's content last changed (seo-lastmod.json remembers a short hash and the date of every generated page)
+const lastmodFile = path.join(root, "seo-lastmod.json");
+const lastmod = fs.existsSync(lastmodFile) ? JSON.parse(fs.readFileSync(lastmodFile, "utf8")) : {};
+const today = new Date().toISOString().slice(0, 10);
+function dateOf(rel) {
+  const h = hashes[rel]; if (!h) return today;
+  if (!lastmod[rel] || lastmod[rel].h !== h) lastmod[rel] = { h, d: today };
+  return lastmod[rel].d;
+}
+function urlset(items) {
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    items.map((i) => "  <url><loc>" + url(i.loc) + "</loc><lastmod>" + i.mod + "</lastmod><priority>" + i.pri + "</priority></url>").join("\n") + "\n</urlset>\n";
+}
+function sitemaps() {
+  const item = (loc, rel, pri) => ({ loc, mod: dateOf(rel), pri });
+  const pages = [item("/", "index.html", "1.0")]
+    .concat(CATEGORIES.filter((c) => pagesIn(c.slug).length).map((c) => item("/" + c.slug, c.slug + ".html", "0.7")))
+    .concat(PAGES.filter((p) => !p.hidden).map((p) => item("/" + p.slug, p.slug + ".html", p.slug === "radar" ? "0.9" : p.cat === "weather-radar" ? "0.8" : "0.8")))
+    .concat([item("/radar/cities", "radar/cities.html", "0.6")]);
+  const cities = CITIES.map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
+  const out = {};
+  if (pages.length + cities.length <= SITEMAP_MAX) out["sitemap.xml"] = urlset(pages.concat(cities));
+  else {
+    const files = [["sitemap-pages.xml", pages]];
+    for (let i = 0; i * SITEMAP_MAX < cities.length; i++) files.push(["sitemap-cities-" + (i + 1) + ".xml", cities.slice(i * SITEMAP_MAX, (i + 1) * SITEMAP_MAX)]);
+    for (const [f, list] of files) out[f] = urlset(list);
+    out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      files.map(([f, list]) => "  <sitemap><loc>" + url("/" + f) + "</loc><lastmod>" + list.map((i) => i.mod).sort().pop() + "</lastmod></sitemap>").join("\n") + "\n</sitemapindex>\n";
+  }
+  return out;
+}
+const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\n";
 
 /* ---------- run ---------- */
 let changed = 0;
@@ -190,13 +398,22 @@ const put = (rel, c) => { if (write(rel, c)) changed++; };
 put("index.html", landing());
 for (const c of CATEGORIES) if (pagesIn(c.slug).length) put(c.slug + ".html", categoryPage(c));
 for (const p of PAGES) put(p.slug + ".html", mapPage(p));
+for (const c of CITIES) put("radar/" + c.slug + ".html", cityPage(c));
+put("radar/cities.html", cityIndex());
 put("404.html", notFound());
-put("sitemap.xml", sitemap());
+put("manifest.webmanifest", manifest());
+for (const [f, x] of Object.entries(sitemaps())) put(f, x);
 put("robots.txt", robots());
+fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + "\n");
 
-// remove generated pages that are no longer in the catalog
-for (const f of fs.readdirSync(OUT)) {
-  if (!f.endsWith(".html") || written.has(f)) continue;
-  if (fs.readFileSync(path.join(OUT, f), "utf8").includes(MARK)) { fs.unlinkSync(path.join(OUT, f)); console.log("removed", f); changed++; }
+// remove generated pages that are no longer in the catalog (and sitemaps that are no longer needed)
+for (const dir of ["", "radar"]) {
+  for (const f of fs.readdirSync(path.join(OUT, dir))) {
+    const rel = dir ? dir + "/" + f : f;
+    if (written.has(rel)) continue;
+    if (/^sitemap-.*\.xml$/.test(f) && !dir) { fs.unlinkSync(path.join(OUT, rel)); console.log("removed", rel); changed++; continue; }
+    if (!f.endsWith(".html")) continue;
+    if (fs.readFileSync(path.join(OUT, rel), "utf8").includes(MARK)) { fs.unlinkSync(path.join(OUT, rel)); console.log("removed", rel); changed++; }
+  }
 }
-console.log("pages: " + PAGES.length + " maps, " + CATEGORIES.length + " categories; " + changed + " file(s) written");
+console.log("pages: " + PAGES.length + " maps, " + CITIES.length + " cities, " + CATEGORIES.length + " categories; " + changed + " file(s) written");

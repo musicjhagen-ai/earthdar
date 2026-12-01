@@ -1,0 +1,24 @@
+name: Hazard data (drought)
+# US Drought Monitor: the maps come out every Thursday. The job downloads the 15 MB GeoJSON, simplifies it to about 340 KB and puts it in R2
+# as hazards/usdm.json (served at /data/gfs/hazards/usdm.json). Runtime: about 1 minute per run, about 5 runs a month.
+on:
+  schedule:
+    - cron: "20 16 * * 4"
+  workflow_dispatch: {}
+concurrency: { group: hazards-data, cancel-in-progress: false }
+jobs:
+  drought:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm install --no-save mapshaper
+      - run: node pipeline/build-drought.mjs --out hazards-out
+      - name: Upload to R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node node_modules/wrangler/bin/wrangler.js r2 object put earthdar-gfs/hazards/usdm.json --file hazards-out/usdm.json --content-type application/json --cache-control "public, max-age=3600" --remote

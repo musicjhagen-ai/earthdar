@@ -1,0 +1,22 @@
+name: EV charging stations
+# Open Charge Map needs a free API key: create one at openchargemap.org and save it as the repository secret OCM_API_KEY. Until then this job
+# stops at once with "OCM_API_KEY is not set" (exit 2) and the EV Chargers layer says the data is not published yet.
+on:
+  schedule:
+    - cron: "23 4 * * 0"
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Build and upload ev/*
+        env:
+          OCM_API_KEY: ${{ secrets.OCM_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/ev/build-ev.mjs --out ev-out --upload

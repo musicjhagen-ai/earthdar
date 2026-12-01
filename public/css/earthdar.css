@@ -201,7 +201,9 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .head { border-bottom: 1px solid var(--ink); }
 .head-in { max-width: 1240px; margin: 0 auto; padding: 44px 24px 36px; }
 .head h1 { margin: 0; font: 700 clamp(2.8rem, 8vw, 5.4rem)/.9 var(--font-head); letter-spacing: .06em; text-transform: uppercase; }
-.head .tabs { margin-top: 22px; display: inline-flex; border: 1px solid var(--ink); }
+.head .tabs, .hero .cats { margin-top: 22px; display: inline-flex; border: 1px solid var(--ink); }
+.hero .cats { max-width: 100%; overflow-x: auto; scrollbar-width: none; background: var(--paper); }
+.hero .cats > a { flex: none; min-height: 44px; margin: 0; border-left: 0; }
 .head .tabs > a { min-height: 44px; margin: 0; border-left: 0; }
 .foot { margin-top: 56px; border-top: 1px solid var(--ink); }
 .foot .tabs > a { min-height: 44px; font-size: .9rem; }
@@ -230,4 +232,60 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
   .maps-top input { padding: 0 16px; }
   .head .tabs { display: flex; }
   .head .tabs > a { flex: 1 1 auto; }
+}
+
+/* ======================================================================================================================================
+   SEO sections (build-pages.mjs): the part of a map page BELOW the map (About this map, city forecast, related maps), tile thumbnails,
+   ad placeholders. Everything here is off screen until the page is scrolled; the map itself is unchanged.
+   ====================================================================================================================================== */
+:root:has(body.is-map) { scrollbar-width: none; }
+:root:has(body.is-map)::-webkit-scrollbar { display: none; }
+.below { background: var(--sky); border-top: 1px solid var(--ink); }
+.below > section, .below > .back { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.below .part { padding-top: 6px; padding-bottom: 12px; }
+.below h2, .below summary h2 { margin: 26px 0 12px; font: 700 1.15rem/1 var(--font-head); letter-spacing: .16em; text-transform: uppercase; }
+.below .about { padding-top: 0; padding-bottom: 6px; }
+.below .about details { border: 1px solid var(--ink); background: var(--paper); margin-top: 26px; }
+.below .about summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none; background: var(--sky-2); }
+.below .about summary::-webkit-details-marker { display: none; }
+.below .about summary::after { content: "+"; margin-left: auto; font: 700 1.4rem/1 var(--font-head); }
+.below .about details[open] summary::after { content: "\2212"; }
+.below .about summary h2 { margin: 0; }
+.below .about summary:hover { background: var(--green-hover); }
+.about-in { padding: 6px 16px 16px; max-width: 78ch; }
+.about-in p { margin: 12px 0 0; }
+.about-in .data { font: 400 .88rem/1.5 var(--font-mono); }
+.faq { margin: 14px 0 0; }
+.faq dt { margin: 14px 0 2px; font: 700 1.05rem/1.2 var(--font-head); letter-spacing: .04em; }
+.faq dd { margin: 0; }
+.below .tiles { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); }
+.below .back { padding-top: 30px; padding-bottom: 8px; }
+.below .back { display: flex; }
+.below .back > a { min-height: 44px; }
+.below .fc { width: 100%; max-width: 720px; border-collapse: collapse; margin: 12px 0 8px; background: var(--paper); font: 400 .9rem/1.3 var(--font-mono); }
+.below .fc th { background: var(--sky-2); font: 700 .95rem/1.2 var(--font-head); letter-spacing: .08em; text-transform: uppercase; text-align: left; }
+.below .fc th, .below .fc td { border: 1px solid var(--ink); padding: 7px 10px; }
+.below .fc-box { min-height: 296px; }
+.below .fc-box .m, .below .part > .m { margin: 8px 0 0; font: 400 .85rem/1.4 var(--font-mono); }
+.below #fc-units { display: inline-flex; border: 1px solid var(--ink); }
+.below #fc-units button { min-height: 40px; min-width: 56px; margin: 0; border-left: 0; }
+
+/* tiles with a picture: the picture on top, the text under it, same square connected tiles */
+.tile.has-img { padding: 0; min-height: 0; }
+.tile.has-img img { display: block; width: 100%; height: auto; aspect-ratio: 360 / 189; object-fit: cover; border-bottom: 1px solid var(--ink); background: var(--paper); }
+.tile.has-img .tx { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: space-between; min-height: 72px; padding: 9px 12px 10px; }
+.tile.has-img .name { margin-top: 10px; }
+.maps-menu .tile.has-img { padding: 0; }
+
+/* placeholders for ads.js (hidden until the ad script shows one); the map corner slot sits over the bottom-right of the map */
+.ad-slot { display: block; max-width: 1240px; margin: 12px auto; padding: 0 24px; }
+.ad-slot[data-slot="map-corner"] { position: absolute; right: 0; bottom: 0; z-index: 3; margin: 0; padding: 0; max-width: 336px; }
+
+@media (max-width: 640px) {
+  .below > section, .below > .back { padding: 0 16px; }
+  .below .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .below .fc { font-size: .8rem; }
+  .below .fc th, .below .fc td { padding: 6px 6px; }
+  .ad-slot { padding: 0 16px; }
+  .tile.has-img .tx { min-height: 64px; }
 }

@@ -1,0 +1,217 @@
+/* Owner area: the logic that needs no Worker runtime (password hash, signed cookies, emailed code, lockout, site settings, the ads rule).
+   src/owner.js wires it to the Worker, tools/set-owner-secrets.mjs uses the hash and the passphrase maker, tools/owner.test.mjs tests it in Node.
+   Everything here uses WebCrypto and plain JS, so the same file runs in a Worker and in Node 18+.
+
+   Secrets (set by the owner himself, never written to a file or a command line; tools/set-owner-secrets.mjs pipes them into `wrangler secret put`):
+     OWNER_PASS_HASH   sha256:<salt hex>:<hash hex>   hash = SHA-256(salt bytes + UTF-8 of the normalized passphrase)
+     SESSION_SECRET    random, at least 32 characters; signs the cookies and keys the code digests and IP hashes
+     OWNER_EMAIL       where the sign-in code goes (must be a verified Email Routing destination address)
+
+   Why one fast SHA-256 and not PBKDF2: a free Worker gets 10 ms of CPU per request, and 100k PBKDF2 iterations need far more. The passphrase is five
+   random words from the 7,776-word EFF list (about 64 bits), a salted fast hash is enough for that, and an attacker also needs the emailed code
+   and gets 5 tries per IP and 15 minutes of lockout. */
+
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+/* ---------- bytes ---------- */
+export const hex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, "0")).join("");
+export function unhex(s) {
+  if (typeof s !== "string" || s.length % 2 || !/^[0-9a-f]*$/i.test(s)) throw new Error("bad hex");
+  return Uint8Array.from(s.match(/../g) || [], (h) => parseInt(h, 16));
+}
+export const b64u = (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+export function unb64u(s) {
+  if (typeof s !== "string" || !/^[A-Za-z0-9_-]*$/.test(s)) throw new Error("bad base64url");
+  return Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+}
+export function timingEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i];
+  return d === 0;
+}
+export const randomBytes = (n) => crypto.getRandomValues(new Uint8Array(n));
+const sha256 = async (bytes) => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+
+/* ---------- password ---------- */
+/** what is typed is compared in this form: Unicode-normalized, trimmed, lower case, one space between words */
+export const normalizePassword = (s) => String(s || "").normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+
+async function passwordDigest(password, salt) {
+  const p = enc.encode(normalizePassword(password));
+  const all = new Uint8Array(salt.length + p.length);
+  all.set(salt, 0); all.set(p, salt.length);
+  return sha256(all);
+}
+/** the OWNER_PASS_HASH value for a password: sha256:<salt hex>:<hash hex> */
+export async function makePasswordHash(password, salt = randomBytes(16)) {
+  return "sha256:" + hex(salt) + ":" + hex(await passwordDigest(password, salt));
+}
+export async function verifyPassword(password, stored) {
+  const m = /^sha256:([0-9a-f]{16,128}):([0-9a-f]{64})$/i.exec(String(stored || ""));
+  if (!m || typeof password !== "string" || password.length > 400) return false;
+  return timingEqual(await passwordDigest(password, unhex(m[1])), unhex(m[2]));
+}
+
+/** five random words of a diceware list (the EFF large list: 7776 lines "11111<TAB>word"); `randomInt(lo, hi)` is crypto.randomInt in Node */
+export function parseWordlist(text) {
+  const words = String(text).split(/\r?\n/).filter((l) => l.trim()).map((l) => l.split(/\s+/)[1]);
+  if (words.length !== 7776 || words.some((w) => !/^[a-z-]+$/.test(w || ""))) throw new Error("the word list must have 7776 lines of 'dice digits, a tab, a word' (got " + words.length + ")");
+  return words;
+}
+export function makePassphrase(words, randomInt, count = 5) {
+  if (words.length !== 7776) throw new Error("need the 7776-word list");
+  return Array.from({ length: count }, () => words[randomInt(0, words.length)]).join(" ");
+}
+
+/* ---------- signed values (cookies) ---------- */
+const hmacKey = (secret) => crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+export async function hmac(secret, data) { return new Uint8Array(await crypto.subtle.sign("HMAC", await hmacKey(secret), enc.encode(data))); }
+export const secretOk = (s) => typeof s === "string" && s.length >= 32;
+
+/** token = base64url(JSON payload) + "." + base64url(HMAC-SHA256); payload { k: "s" session | "p" pending code step, id, exp (ms) } */
+export async function signToken(secret, payload) {
+  const body = b64u(enc.encode(JSON.stringify(payload)));
+  return body + "." + b64u(await hmac(secret, "token:" + body));
+}
+/** the payload of a genuine, unexpired token, else null */
+export async function readToken(secret, token, now = Date.now()) {
+  try {
+    const parts = String(token || "").split(".");
+    if (parts.length !== 2 || parts[0].length > 600) return null;
+    const ok = await crypto.subtle.verify("HMAC", await hmacKey(secret), unb64u(parts[1]), enc.encode("token:" + parts[0]));
+    if (!ok) return null;
+    const p = JSON.parse(dec.decode(unb64u(parts[0])));
+    return p && typeof p.exp === "number" && p.exp > now ? p : null;
+  } catch (e) { return null; }
+}
+export const ipKey = async (secret, ip) => hex(await hmac(secret, "ip:" + (ip || "unknown"))).slice(0, 32);
+
+/* ---------- the emailed code ---------- */
+export const CODE_TTL = 10 * 60 * 1000;   // 10 minutes
+export const CODE_TRIES = 5;
+export const SESSION_TTL = 12 * 60 * 60 * 1000;   // 12 hours
+export const LOCK_FAILS = 5;
+export const LOCK_MS = 15 * 60 * 1000;
+export const SEND_MAX = 6, SEND_WINDOW = 60 * 60 * 1000;   // at most 6 emailed codes an hour, all visitors together
+
+/** six digits, every value equally likely (values that would bias the result are thrown away) */
+export function randomCode() {
+  const limit = Math.floor(2 ** 32 / 1e6) * 1e6, a = new Uint32Array(1);
+  do crypto.getRandomValues(a); while (a[0] >= limit);
+  return String(a[0] % 1e6).padStart(6, "0");
+}
+const codeDigest = async (secret, id, code) => hex(await hmac(secret, "code:" + id + ":" + code));
+
+/** a store is { get(key) -> object | null, put(key, object), del(key) } (src/owner.js builds one on R2, the test on a Map) */
+export async function createChallenge(store, secret, now = Date.now(), code = randomCode()) {
+  const id = hex(randomBytes(16));
+  await store.put("code/" + id, { d: await codeDigest(secret, id, code), exp: now + CODE_TTL, tries: 0 });
+  return { id, code };
+}
+/** { ok: true } and the code is used up; or { ok: false, reason: "format" | "used" | "expired" | "tries" | "wrong", left } */
+export async function checkCode(store, secret, id, code, now = Date.now()) {
+  if (!/^[0-9a-f]{32}$/.test(String(id)) || !/^\d{6}$/.test(String(code))) return { ok: false, reason: "format" };
+  const key = "code/" + id, rec = await store.get(key);
+  if (!rec) return { ok: false, reason: "used" };
+  if (rec.exp <= now) { await store.del(key); return { ok: false, reason: "expired" }; }
+  if (rec.tries >= CODE_TRIES) { await store.del(key); return { ok: false, reason: "tries" }; }
+  const good = timingEqual(enc.encode(await codeDigest(secret, id, code)), enc.encode(rec.d));
+  if (good) { await store.del(key); return { ok: true }; }
+  rec.tries++;
+  if (rec.tries >= CODE_TRIES) { await store.del(key); return { ok: false, reason: "tries", left: 0 }; }
+  await store.put(key, rec);
+  return { ok: false, reason: "wrong", left: CODE_TRIES - rec.tries };
+}
+
+/* ---------- lockout: 5 wrong passwords (or codes) from one IP lock that IP out for 15 minutes ---------- */
+export async function lockStatus(store, key, now = Date.now()) {
+  const rec = await store.get("fail/" + key);
+  if (rec && rec.lock && rec.lock > now) return { locked: true, retryAfter: Math.ceil((rec.lock - now) / 1000) };
+  return { locked: false };
+}
+export async function recordFailure(store, key, now = Date.now()) {
+  let rec = await store.get("fail/" + key);
+  if (!rec || (rec.lock && rec.lock <= now) || now - rec.t0 > LOCK_MS) rec = { n: 0, t0: now };
+  rec.n++;
+  if (rec.n >= LOCK_FAILS) rec.lock = now + LOCK_MS;
+  await store.put("fail/" + key, rec);
+  return rec.lock ? { locked: true, retryAfter: Math.ceil((rec.lock - now) / 1000) } : { locked: false, left: LOCK_FAILS - rec.n };
+}
+export const clearFailures = (store, key) => store.del("fail/" + key);
+/** a ceiling on emailed codes, so that nobody who knows the password can fill the owner's inbox */
+export async function allowSend(store, now = Date.now()) {
+  let rec = await store.get("sends");
+  if (!rec || now - rec.t0 > SEND_WINDOW) rec = { n: 0, t0: now };
+  if (rec.n >= SEND_MAX) return false;
+  rec.n++; await store.put("sends", rec);
+  return true;
+}
+
+/* ---------- site settings and the ads rule ----------
+   pages: [{ slug, ads, unsafe: [layer ids whose data does not allow ads] }] built from the catalog (src/catalog.js; `ads` is true only when every data
+   source of the page allows ad-supported use). A page whose `ads` is false can never be switched on: not when saving, not when serving. */
+export const PLACEMENTS = ["landing-top", "landing-bottom", "category", "map-corner"];
+const PUB = /^ca-pub-\d{10,20}$/, SLOT = /^\d{6,20}$/, TOKEN = /^[A-Za-z0-9]{16,64}$/;
+export const emptySite = () => ({ v: 1, ads: { on: false, pub: "", slots: Object.fromEntries(PLACEMENTS.map((p) => [p, ""])), pages: [] }, stats: { token: "", tag: "" }, updated: null });
+
+/** check what the owner sends; { ok: true, site } or { ok: false, error } */
+export function normalizeSite(input, pages) {
+  const bad = (error) => ({ ok: false, error });
+  if (!input || typeof input !== "object" || !input.ads || typeof input.ads !== "object") return bad("Nothing to save");
+  const a = input.ads, st = input.stats && typeof input.stats === "object" ? input.stats : {}, site = emptySite();
+  const pub = String(a.pub || "").trim();
+  if (pub && !PUB.test(pub)) return bad("Publisher ID looks like ca-pub-1234567890123456");
+  site.ads.pub = pub;
+  for (const p of PLACEMENTS) {
+    const v = String((a.slots && a.slots[p]) || "").trim();
+    if (v && !SLOT.test(v)) return bad("Slot ID for " + p + " is digits only");
+    site.ads.slots[p] = v;
+  }
+  site.ads.on = a.on === true;
+  if (site.ads.on && !pub) return bad("Add the publisher ID before switching ads on");
+  const list = Array.isArray(a.pages) ? a.pages : [], seen = new Set();
+  for (const slug of list) {
+    const p = pages.find((q) => q.slug === slug);
+    if (!p) return bad("No such page: " + String(slug).slice(0, 60));
+    if (!p.ads) return bad(p.slug + ": its data sources do not allow ads, so ads cannot be switched on there");
+    if (!seen.has(slug)) { seen.add(slug); site.ads.pages.push(slug); }
+  }
+  for (const k of ["token", "tag"]) {
+    const v = String(st[k] || "").trim();
+    if (v && !TOKEN.test(v)) return bad("Analytics " + k + " is letters and digits only");
+    site.stats[k] = v;
+  }
+  return { ok: true, site };
+}
+
+/** what GET /data/site.json says: only what a page needs (never the email, never the site tag). A page with ads:false is dropped here even if an older save lists it. */
+export function publicSite(site, pages) {
+  const s = site && site.v === 1 ? site : emptySite();
+  const allowed = new Set(pages.filter((p) => p.ads).map((p) => p.slug));
+  const on = s.ads.on === true && PUB.test(s.ads.pub || "");
+  const out = { v: 1, ads: { on: false }, stats: { token: TOKEN.test((s.stats && s.stats.token) || "") ? s.stats.token : "" } };
+  if (!on) return out;
+  const slugs = (s.ads.pages || []).filter((x) => allowed.has(x));
+  const slots = {};
+  for (const p of PLACEMENTS) if (SLOT.test((s.ads.slots && s.ads.slots[p]) || "")) slots[p] = s.ads.slots[p];
+  const block = new Set();
+  for (const slug of slugs) for (const id of pages.find((p) => p.slug === slug).unsafe || []) block.add(id);
+  out.ads = { on: true, pub: s.ads.pub, slots, pages: slugs, block: [...block].sort() };
+  return out;
+}
+/** the ads.txt line Google wants: ca-pub-123 becomes pub-123; empty until a publisher ID is saved */
+export function adsTxt(site) {
+  const pub = site && site.ads && site.ads.pub;
+  return PUB.test(pub || "") ? "google.com, " + pub.slice(3) + ", DIRECT, f08c47fec0942fa0\n" : "";
+}
+
+/** a JSON store on an R2 bucket (or anything with get/put/delete shaped like it); keys get `prefix` */
+export function jsonStore(bucket, prefix = "") {
+  return {
+    async get(k) { const o = await bucket.get(prefix + k); if (!o) return null; try { return await o.json(); } catch (e) { return null; } },
+    async put(k, v) { await bucket.put(prefix + k, JSON.stringify(v), { httpMetadata: { contentType: "application/json" } }); },
+    async del(k) { await bucket.delete(prefix + k); },
+  };
+}
