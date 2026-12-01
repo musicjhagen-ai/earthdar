@@ -1,0 +1,124 @@
+/* Radar smoothing, in a Web Worker. For one radar tile it
+     1. fetches the RAW reflectivity tile (color scheme 255: one gray byte per pixel, dBZ = v/2 - 32, no color steps, no blur) and the
+        rain/snow tile (scheme 2) that is used only to tell snow from rain,
+     2. upsamples the reflectivity 2x with a bicubic (Catmull-Rom) filter, so the large source pixels become smooth rounded shapes,
+     3. colors it from a CONTINUOUS ramp (the 5 dBZ bands of the stock palette are blended, no banding) and turns intensity into opacity with a
+        soft threshold, so echo edges are smooth and light drizzle is see-through.
+   Message in: { id, base }  where base = https://api.librewxr.net/v2/radar/{time}/512/{z}/{x}/{y}
+   Message out: { id, png: ArrayBuffer } or { id, error } */
+"use strict";
+
+const N = 512, M = 1024;
+const RAIN = [0x88ddee, 0x0099cc, 0x0077aa, 0x005588, 0xffee00, 0xffaa00, 0xff7700, 0xff4400, 0xee0000, 0x990000, 0xffaaff, 0xff77ff, 0xff44ff, 0xff00ff, 0xaa00aa];
+const SNOW = [0xbfffff, 0x9fdfff, 0x7fbfff, 0x5f9fff, 0x4f8fff, 0x3f7fff, 0x2f6fff, 0x1f5fff, 0x0f4fff, 0x003fff, 0x002fff, 0x001fff, 0x000fff, 0x0000ff];
+
+// 0.5 dBZ lookup tables: dBZ 0..95 -> r,g,b (blended between the band centers lo+2) and opacity
+function ramp(colors) {
+  const lut = new Uint8ClampedArray(192 * 3);
+  for (let i = 0; i < 192; i++) {
+    const dbz = i / 2, pos = (dbz - 12) / 5;                  // band k is centered on 12 + 5k
+    const k = Math.max(0, Math.min(colors.length - 1, Math.floor(pos))), k2 = Math.min(colors.length - 1, k + 1);
+    const t = Math.max(0, Math.min(1, pos - k)), a = colors[k], b = colors[k2];
+    for (let c = 0; c < 3; c++) { const sh = 16 - 8 * c; lut[i * 3 + c] = ((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t; }
+  }
+  return lut;
+}
+const RAIN_LUT = ramp(RAIN), SNOW_LUT = ramp(SNOW);
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const ALPHA = new Uint8ClampedArray(192);
+for (let i = 0; i < 192; i++) { const d = i / 2; ALPHA[i] = 255 * (0.62 + 0.36 * smooth(10, 40, d)); }   // light drizzle is see-through, heavy rain nearly solid
+
+// Catmull-Rom weights for the two sub-pixel positions of a 2x upsample (-0.25 and +0.25 of a source pixel)
+const cr = (t) => [-0.5 * t * t * t + t * t - 0.5 * t, 1.5 * t * t * t - 2.5 * t * t + 1, -1.5 * t * t * t + 2 * t * t + 0.5 * t, 0.5 * t * t * t - 0.5 * t * t];
+const W_LO = cr(0.75), W_HI = cr(0.25);   // output 2i samples at i-0.25 (base i-1, t 0.75), output 2i+1 at i+0.25 (base i, t 0.25)
+
+function up2(src, clampLo) {   // N x N -> M x M, separable: columns first (N rows of M), then rows
+  const cl = (i) => (i < 0 ? 0 : i > N - 1 ? N - 1 : i);
+  const tmp = new Float32Array(M * N);
+  for (let y = 0; y < N; y++) {
+    const row = y * N, out = y * M;
+    for (let x = 0; x < N; x++) {
+      const a = src[row + cl(x - 2)], b = src[row + cl(x - 1)], c = src[row + x], d = src[row + cl(x + 1)], e = src[row + cl(x + 2)];
+      tmp[out + 2 * x] = W_LO[0] * a + W_LO[1] * b + W_LO[2] * c + W_LO[3] * d;          // at x - 0.25
+      tmp[out + 2 * x + 1] = W_HI[0] * b + W_HI[1] * c + W_HI[2] * d + W_HI[3] * e;      // at x + 0.25
+    }
+  }
+  const dst = new Float32Array(M * M);
+  for (let y = 0; y < N; y++) {
+    const r0 = cl(y - 2) * M, r1 = cl(y - 1) * M, r2 = y * M, r3 = cl(y + 1) * M, r4 = cl(y + 2) * M, o0 = 2 * y * M, o1 = (2 * y + 1) * M;
+    for (let x = 0; x < M; x++) {
+      const lo = W_LO[0] * tmp[r0 + x] + W_LO[1] * tmp[r1 + x] + W_LO[2] * tmp[r2 + x] + W_LO[3] * tmp[r3 + x];
+      const hi = W_HI[0] * tmp[r1 + x] + W_HI[1] * tmp[r2 + x] + W_HI[2] * tmp[r3 + x] + W_HI[3] * tmp[r4 + x];
+      dst[o0 + x] = lo < clampLo ? clampLo : lo; dst[o1 + x] = hi < clampLo ? clampLo : hi;
+    }
+  }
+  return dst;
+}
+
+function blur3(a) {   // separable [1 2 1]/4 at source resolution, edges clamped
+  const cl = (i) => (i < 0 ? 0 : i > N - 1 ? N - 1 : i), t = new Float32Array(N * N), o = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) t[y * N + x] = 0.25 * a[y * N + cl(x - 1)] + 0.5 * a[y * N + x] + 0.25 * a[y * N + cl(x + 1)];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) o[y * N + x] = 0.25 * t[cl(y - 1) * N + x] + 0.5 * t[y * N + x] + 0.25 * t[cl(y + 1) * N + x];
+  return o;
+}
+
+async function decode(url) {
+  const r = await fetch(url);
+  if (!r.ok) return null;                                  // no tile here (outside coverage): nothing to draw
+  const bmp = await createImageBitmap(await r.blob());
+  const cv = new OffscreenCanvas(bmp.width, bmp.height), g = cv.getContext("2d", { willReadFrequently: true });
+  g.drawImage(bmp, 0, 0);
+  return g.getImageData(0, 0, bmp.width, bmp.height).data;
+}
+
+// the stock palette, to tell snow pixels from rain pixels in the scheme-2 picture
+const PAL = [];
+RAIN.forEach((c) => PAL.push([c >> 16, (c >> 8) & 255, c & 255, 0]));
+SNOW.forEach((c) => PAL.push([c >> 16, (c >> 8) & 255, c & 255, 1]));
+const kind = new Int8Array(32768).fill(-1);
+function isSnow(r, g, b) {
+  const k = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+  if (kind[k] >= 0) return kind[k];
+  let best = 1e9, s = 0;
+  for (const p of PAL) { const d = (r - p[0]) ** 2 + (g - p[1]) ** 2 + (b - p[2]) ** 2; if (d < best) { best = d; s = p[3]; } }
+  return (kind[k] = s);
+}
+
+async function build(base) {
+  const [raw, col] = await Promise.all([decode(base + "/255/0_0.png"), decode(base + "/2/0_0.png")]);
+  if (!raw) return null;
+  const dbz = new Float32Array(N * N), snow = new Float32Array(N * N), msk = new Float32Array(N * N);
+  let any = false;
+  for (let i = 0, j = 0; i < N * N; i++, j += 4) {
+    const a = raw[j + 3];
+    if (a > 100) { const v = raw[j] * 255 / a, d = v / 2 - 32; if (d >= 9) { dbz[i] = d; msk[i] = 1; any = true; } }
+    if (col && col[j + 3] > 100) { const a2 = col[j + 3]; if (isSnow(Math.min(255, col[j] * 255 / a2), Math.min(255, col[j + 1] * 255 / a2), Math.min(255, col[j + 2] * 255 / a2))) snow[i] = 1; }
+  }
+  if (!any) return null;
+  // Color field: normalized convolution (blurred dBZ / blurred coverage), so the rim of an echo keeps its own level instead of fading to nothing.
+  const num = blur3(dbz), den = blur3(msk), val = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) val[i] = den[i] > 0.02 ? num[i] / den[i] : 0;
+  // Shape: the coverage, blurred twice, then thresholded softly: this is what turns the stair-stepped outline into a smooth contour.
+  const cov = up2(blur3(blur3(msk)), 0), big = up2(val, 0), sn = up2(snow, 0);
+  const out = new Uint8ClampedArray(M * M * 4);
+  for (let i = 0, j = 0; i < M * M; i++, j += 4) {
+    const c = smooth(0.38, 0.62, cov[i]);
+    if (c <= 0.004) continue;
+    let idx = Math.round(big[i] * 2); if (idx > 191) idx = 191; if (idx < 0) idx = 0;
+    const lut = sn[i] > 0.5 ? SNOW_LUT : RAIN_LUT;
+    out[j] = lut[idx * 3]; out[j + 1] = lut[idx * 3 + 1]; out[j + 2] = lut[idx * 3 + 2]; out[j + 3] = ALPHA[idx] * c;
+  }
+  const cv = new OffscreenCanvas(M, M);
+  cv.getContext("2d").putImageData(new ImageData(out, M, M), 0, 0);
+  return (await cv.convertToBlob({ type: "image/png" })).arrayBuffer();
+}
+
+const EMPTY = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII="), (c) => c.charCodeAt(0)).buffer;
+
+self.onmessage = async (e) => {
+  const { id, base } = e.data;
+  try {
+    const png = await build(base);
+    self.postMessage({ id, png: png || EMPTY }, png ? [png] : []);
+  } catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
+};

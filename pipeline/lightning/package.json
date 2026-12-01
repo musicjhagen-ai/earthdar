@@ -1,0 +1,9 @@
+{
+  "name": "earthdar-lightning",
+  "private": true,
+  "type": "module",
+  "description": "GOES GLM lightning decoder (shared by build-lightning.mjs and src/lightning.js). jsfive is public domain, pako is MIT.",
+  "dependencies": {
+    "jsfive": "0.4.2"
+  }
+}

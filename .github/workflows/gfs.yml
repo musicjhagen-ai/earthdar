@@ -1,0 +1,29 @@
+name: GFS layers
+# Builds the newest NOAA GFS run (wind, temperature, pressure, humidity, cloud, gusts, ...) and uploads it to the R2 bucket earthdar-gfs.
+# GFS runs at 00, 06, 12 and 18 UTC and is complete about 3.5 h later.
+on:
+  schedule:
+    - cron: "40 4,10,16,22 * * *"
+  workflow_dispatch: {}
+concurrency: { group: gfs, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: node pipeline/build-wind.mjs --out gfs-out --keep 1
+      - name: Upload to R2 (manifest last)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/upload-r2.mjs gfs-out
+      - run: node pipeline/radio/build-duct.mjs --out duct-out --hours 0-48/6 --keep 1
+      - name: Upload ducting data to R2 (manifest last)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/upload-r2.mjs duct-out radio/duct

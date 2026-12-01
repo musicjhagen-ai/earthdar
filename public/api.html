@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthdar API</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/earthdar.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Earthdar"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
+  <nav class="tabs"><a href="/">Maps</a></nav>
+</header>
+<main class="page">
+  <h1>API</h1>
+  <p>Read-only JSON over GET. No key. Responses are cached for seconds to minutes, so poll no faster than the cache time shown.</p>
+
+  <h2>Earthquakes</h2>
+  <pre>GET /api/quakes?range=day&amp;min=2.5</pre>
+  <table>
+    <tr><th>Parameter</th><th>Values</th></tr>
+    <tr><td><code>range</code></td><td><code>hour</code> <code>day</code> <code>week</code> <code>month</code> (default <code>day</code>)</td></tr>
+    <tr><td><code>min</code></td><td><code>all</code> <code>1.0</code> <code>2.5</code> <code>4.5</code> <code>significant</code> (default <code>2.5</code>)</td></tr>
+  </table>
+  <p>GeoJSON FeatureCollection. Each feature has <code>mag</code>, <code>place</code>, <code>time</code> (ms), <code>depth</code> (km), <code>tsunami</code> and <code>url</code>. Cached 60 s.</p>
+
+  <h2>Flights</h2>
+  <pre>GET /api/flights?lat=34.05&amp;lon=-118.25&amp;dist=100</pre>
+  <p>Aircraft within <code>dist</code> nautical miles (1 to 250) of the point. Returns <code>{ now, count, aircraft: [ { hex, flight, type, reg, lat, lon, alt, gs, track } ] }</code> with altitude in feet and speed in knots. Cached 10 s.</p>
+
+  <h2>Weather radar</h2>
+  <pre>GET /api/radar/maps
+GET /api/radar/tile/v2/radar/{time}/256/{z}/{x}/{y}/2/1_1.png</pre>
+  <p>The frame list follows the RainViewer format, so existing radar code works unchanged: <code>host</code> plus a frame's <code>path</code> plus <code>/256/{z}/{x}/{y}/2/1_1.png</code> is a tile. Frames are 10 minutes apart; the frame list is cached 2 min and tiles 5 min.</p>
+
+  <h2>Point forecast</h2>
+  <pre>GET /api/point?lat=48.85&amp;lon=2.35</pre>
+  <p>Hourly forecast for 72 hours at any point: <code>temp</code> (&deg;C), <code>wind</code> and <code>gust</code> (m/s), <code>dir</code>, <code>rh</code> (%), <code>pres</code> (hPa), <code>cloud</code> (%), <code>precip</code> (mm per hour) and a <code>symbol</code>. MET Norway data, cached 10 min.</p>
+
+  <h2>Satellites</h2>
+  <pre>GET /api/sats?group=stations</pre>
+  <p>Orbit elements in TLE text for <code>stations</code>, <code>weather</code>, <code>gps-ops</code> or <code>starlink</code>. Cached 2 hours.</p>
+
+  <h2>Status</h2>
+  <pre>GET /api/status</pre>
+  <p>The layers, where each one's data comes from, and its license.</p>
+
+  <h2>Errors</h2>
+  <p>A bad parameter returns 400 and <code>{ "error": "..." }</code>. A source that is down returns 502.</p>
+</main>
+</body>
+</html>

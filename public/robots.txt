@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /api
+Disallow: /api/
+Disallow: /data/
+Allow: /
+
+Sitemap: https://earthdar.com/sitemap.xml

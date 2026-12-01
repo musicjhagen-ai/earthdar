@@ -1,0 +1,31 @@
+name = "earthdar"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# Every page is a static file built by `node build-pages.mjs` (/radar is public/radar.html, / is public/index.html): static files cost nothing and
+# have no request limit, while the free Workers plan allows 100,000 Worker requests a day. The Worker therefore runs only for the data routes below.
+run_worker_first = ["/api/*", "/data/gfs/*", "/data/radio/*"]
+# an unknown address gets public/404.html with status 404
+not_found_handling = "404-page"
+
+[vars]
+# RADIO_CONTACT (an email for PSK Reporter) is stored as a secret, not here: npx wrangler secret put RADIO_CONTACT
+RADAR_ORIGIN = "https://api.librewxr.net"   # later: our own LibreWXR server
+
+[[routes]]
+pattern = "earthdar.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.earthdar.com"
+custom_domain = true
+
+[[r2_buckets]]
+binding = "GFS"
+bucket_name = "earthdar-gfs"
+
+# The GFS data is refreshed every 6 h by a GitHub Action (pipeline/README.md, option A): the free Workers plan has no CPU limit setting, so the
+# in-Worker cron (src/gfs.js updateGfs) is not enabled. On the paid plan add:  [triggers] crons = ["35 4,10,16,22 * * *"]  and  [limits] cpu_ms = 30000

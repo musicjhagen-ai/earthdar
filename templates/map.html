@@ -1,0 +1,46 @@
+<!doctype html>
+{{MARK}}
+<html lang="en">
+<head>
+{{HEAD}}
+{{MLCSS}}
+<link rel="stylesheet" href="/css/earthdar.css">
+</head>
+<body class="is-map">
+<header class="bar">
+  {{BRAND}}
+  <h1 class="page-title"><span>{{TITLE}}</span></h1>
+  <nav class="tabs" aria-label="Menu"><button type="button" id="maps-btn" aria-expanded="false" aria-controls="maps-menu">Maps</button></nav>
+  <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="Search a place"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"><ul hidden></ul>
+  </form>
+</header>
+<nav class="strip tabs" id="strip" aria-label="Layers"></nav>
+
+<main class="stage">
+  <div id="map" role="application" aria-label="{{TITLE}}"></div>
+  <div class="notice" id="notice" role="status" hidden></div>
+  <div class="dock" id="dock" hidden></div>
+  <noscript><div class="noscript">{{NOSCRIPT}}</div></noscript>
+</main>
+
+<div class="maps-menu" id="maps-menu" role="dialog" aria-label="Maps" hidden>
+  <div class="maps-top">
+    <input type="search" id="maps-filter" placeholder="Find a map" aria-label="Find a map" autocomplete="off">
+    <button type="button" id="maps-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="maps-list">
+{{MENU}}
+    <p class="none" hidden>No maps match</p>
+  </div>
+</div>
+
+<script type="application/json" id="earthdar-page">{{CONFIG}}</script>
+{{MLJS}}
+{{SCRIPTS}}
+<script src="/js/search.js"></script>
+<script src="/js/finder.js"></script>
+</body>
+</html>

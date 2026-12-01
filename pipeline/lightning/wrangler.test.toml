@@ -1,0 +1,6 @@
+name = "earthdar-lightning-test"
+main = "worker-test.mjs"
+compatibility_date = "2025-01-01"
+[[r2_buckets]]
+binding = "LIGHTNING"
+bucket_name = "earthdar-lightning"

@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+pipeline/out/
+gfs-out/
+public/_oc.js
+*.log

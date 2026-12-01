@@ -1,0 +1,224 @@
+import { serveGfs, updateGfs } from "./gfs.js";
+import { radio } from "./radio.js";
+import { regionProxy } from "./regions.js";
+
+// Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
+//   /api/status                          what is on, and where each layer's data comes from
+//   /api/quakes?range=hour|day|week|month&min=all|1.0|2.5|4.5|significant     USGS earthquakes (public domain)
+//   /api/flights?lat=&lon=&dist=         aircraft near a point, max 250 nautical miles (adsb.lol, ODbL)
+//   /api/radar/maps                      radar frame list (LibreWXR, RainViewer-compatible); tiles are proxied below
+//   /api/radar/tile/<path>               one radar tile
+// Everything else is served from ./public.
+
+const RADAR_ORIGIN_DEFAULT = "https://api.librewxr.net";
+const UA = "Earthdar/1.0 (+https://earthdar.com)";
+
+const JSON_HEADERS = {
+  "content-type": "application/json; charset=utf-8",
+  "access-control-allow-origin": "*",
+};
+
+function json(body, status = 200, maxAge = 60) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...JSON_HEADERS, "cache-control": `public, max-age=${maxAge}` },
+  });
+}
+
+function bad(message, status = 400) {
+  return json({ error: message }, status, 0);
+}
+
+// Cache API wrapper: the same URL within `ttl` seconds is answered from Cloudflare's cache and never reaches the source.
+async function cached(request, ctx, ttl, make) {
+  const cache = caches.default;
+  const key = new Request(new URL(request.url).toString(), { method: "GET" });
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const res = await make();
+  if (res.ok) {
+    const copy = new Response(res.body, res);
+    copy.headers.set("cache-control", `public, max-age=${ttl}`);
+    ctx.waitUntil(cache.put(key, copy.clone()));
+    return copy;
+  }
+  return res;
+}
+
+async function upstream(url, init = {}) {
+  return fetch(url, { ...init, headers: { "user-agent": UA, ...(init.headers || {}) }, cf: { cacheTtl: 30 } });
+}
+
+// ---------- earthquakes ----------
+const QUAKE_RANGES = new Set(["hour", "day", "week", "month"]);
+const QUAKE_MINS = new Set(["all", "1.0", "2.5", "4.5", "significant"]);
+
+async function quakes(url) {
+  const range = url.searchParams.get("range") || "day";
+  const min = url.searchParams.get("min") || "2.5";
+  if (!QUAKE_RANGES.has(range)) return bad("range must be hour, day, week or month");
+  if (!QUAKE_MINS.has(min)) return bad("min must be all, 1.0, 2.5, 4.5 or significant");
+  const res = await upstream(`https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${min}_${range}.geojson`);
+  if (!res.ok) return bad("earthquake source unavailable", 502);
+  const data = await res.json();
+  const features = (data.features || []).map((f) => ({
+    type: "Feature",
+    id: f.id,
+    geometry: f.geometry,
+    properties: {
+      mag: f.properties.mag,
+      place: f.properties.place,
+      time: f.properties.time,
+      depth: f.geometry && f.geometry.coordinates ? f.geometry.coordinates[2] : null,
+      tsunami: f.properties.tsunami || 0,
+      url: f.properties.url,
+    },
+  }));
+  return json({ type: "FeatureCollection", generated: data.metadata && data.metadata.generated, count: features.length, features }, 200, 60);
+}
+
+// ---------- flights ----------
+async function flights(url) {
+  const lat = Number(url.searchParams.get("lat"));
+  const lon = Number(url.searchParams.get("lon"));
+  const dist = Math.min(250, Math.max(1, Number(url.searchParams.get("dist")) || 100));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return bad("lat and lon are required");
+  const res = await upstream(`https://api.adsb.lol/v2/point/${lat.toFixed(2)}/${lon.toFixed(2)}/${Math.round(dist)}`);
+  if (!res.ok) return bad("flight source unavailable", 502);
+  const data = await res.json();
+  const aircraft = (data.ac || [])
+    .filter((a) => typeof a.lat === "number" && typeof a.lon === "number")
+    .map((a) => ({
+      hex: a.hex,
+      flight: (a.flight || "").trim(),
+      type: a.t || "",
+      reg: a.r || "",
+      lat: a.lat,
+      lon: a.lon,
+      alt: a.alt_baro === "ground" ? 0 : a.alt_baro ?? null,
+      gs: a.gs ?? null,
+      track: a.track ?? a.true_heading ?? 0,
+    }));
+  return json({ now: data.now, count: aircraft.length, aircraft }, 200, 10);
+}
+
+// ---------- weather radar ----------
+async function radarMaps(url, env) {
+  const origin = env.RADAR_ORIGIN || RADAR_ORIGIN_DEFAULT;
+  const res = await upstream(`${origin}/public/weather-maps.json`);
+  if (!res.ok) return bad("radar source unavailable", 502);
+  const data = await res.json();
+  data.host = `${url.origin}/api/radar/tile`;
+  return json(data, 200, 120);
+}
+
+async function radarTile(url, env) {
+  const origin = env.RADAR_ORIGIN || RADAR_ORIGIN_DEFAULT;
+  const path = url.pathname.slice("/api/radar/tile".length);
+  if (!/^\/[A-Za-z0-9_\/.-]+\.(png|webp)$/.test(path) || path.includes("..")) return bad("bad tile path");
+  const res = await upstream(`${origin}${path}`);
+  if (!res.ok) return new Response(null, { status: res.status === 404 ? 404 : 502 });
+  return new Response(res.body, {
+    headers: {
+      "content-type": res.headers.get("content-type") || "image/png",
+      "access-control-allow-origin": "*",
+      "cache-control": "public, max-age=300",
+    },
+  });
+}
+
+// ---------- point forecast (MET Norway Locationforecast: global, CC BY 4.0 / NLOD, commercial use allowed with credit) ----------
+async function point(url) {
+  const lat = Number(url.searchParams.get("lat")), lon = Number(url.searchParams.get("lon"));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return bad("lat and lon are required");
+  const res = await upstream(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`);
+  if (!res.ok) return bad("forecast source unavailable", 502);
+  const d = await res.json();
+  const ts = (d.properties && d.properties.timeseries) || [];
+  const series = ts.slice(0, 72).map((t) => {
+    const i = t.data.instant.details, n1 = t.data.next_1_hours, n6 = t.data.next_6_hours;
+    return {
+      time: t.time, temp: i.air_temperature, wind: i.wind_speed, dir: i.wind_from_direction, gust: i.wind_speed_of_gust ?? null, rh: i.relative_humidity, pres: i.air_pressure_at_sea_level, cloud: i.cloud_area_fraction,
+      precip: n1 ? n1.details.precipitation_amount : n6 ? n6.details.precipitation_amount / 6 : null, symbol: n1 ? n1.summary.symbol_code : n6 ? n6.summary.symbol_code : null,
+    };
+  });
+  return json({ lat, lon, updated: d.properties && d.properties.meta && d.properties.meta.updated_at, credit: "Weather data: MET Norway", series }, 200, 600);
+}
+
+// ---------- satellites (CelesTrak orbits, cached 2 h: they ask for one download per group every few hours) ----------
+const SAT_GROUPS = new Set(["stations", "weather", "gps-ops", "starlink"]);
+async function sats(url) {
+  const group = url.searchParams.get("group") || "stations";
+  if (!SAT_GROUPS.has(group)) return bad("unknown satellite group");
+  const res = await upstream(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`);
+  if (!res.ok) return bad("satellite source unavailable", 502);
+  return new Response(res.body, { headers: { "content-type": "text/plain; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "public, max-age=7200" } });
+}
+
+// ---------- status ----------
+function status() {
+  return json(
+    {
+      name: "Earthdar",
+      layers: [
+        { id: "weather", source: "LibreWXR radar and NOAA satellite precipitation", license: "per-source; see /sources" },
+        { id: "quakes", source: "USGS Earthquake Hazards Program", license: "public domain" },
+        { id: "flights", source: "adsb.lol", license: "ODbL 1.0, attribution required" },
+        { id: "satellites", source: "CelesTrak", license: "free, cached" },
+      ],
+      basemap: { source: "OpenFreeMap / OpenStreetMap", license: "ODbL, attribution required" },
+    },
+    200,
+    3600,
+  );
+}
+
+const inner = {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET", "access-control-max-age": "86400" } });
+    }
+    if (url.pathname.startsWith("/data/gfs/") || url.pathname.startsWith("/data/radio/")) return serveGfs(request, env);
+    if (url.pathname.startsWith("/api/radio/")) return radio(url, env, ctx);
+    if (url.pathname.startsWith("/api/region/")) return regionProxy(url, env, ctx);
+    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+    if (request.method !== "GET") return bad("GET only", 405);
+    try {
+      switch (url.pathname) {
+        case "/api/status": return status();
+        case "/api/quakes": return await cached(request, ctx, 60, () => quakes(url));
+        case "/api/flights": return await cached(request, ctx, 10, () => flights(url));
+        case "/api/radar/maps": return await cached(request, ctx, 120, () => radarMaps(url, env));
+        case "/api/sats": return await cached(request, ctx, 7200, () => sats(url));
+        case "/api/point": return await cached(request, ctx, 600, () => point(url));
+      }
+      if (url.pathname.startsWith("/api/radar/tile/")) return await cached(request, ctx, 300, () => radarTile(url, env));
+      return bad("not found", 404);
+    } catch (e) {
+      return bad("source unreachable", 502);
+    }
+  },
+  // 04:35, 10:35, 16:35 and 22:35 UTC: build the newest NOAA GFS run (wind, temperature, pressure, humidity, cloud, gusts) into R2.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(updateGfs(env).then((r) => console.log("gfs", JSON.stringify(r))).catch((e) => console.error("gfs failed", e && e.stack || e)));
+  },
+};
+
+// Other websites may not embed Earthdar or use its data routes from their pages: cross-site requests to /api and /data get 403, and CORS is
+// granted only to earthdar.com, www.earthdar.com and local development.
+const OK_ORIGIN = /^https?:\/\/(?:(?:www\.)?earthdar\.com|localhost(?::\d+)?|127\.0\.0\.1(?::\d+)?)$/;
+export default {
+  async fetch(request, env, ctx) {
+    const path = new URL(request.url).pathname;
+    const guarded = path.startsWith("/api/") || path.startsWith("/data/");
+    if (guarded && request.headers.get("sec-fetch-site") === "cross-site") return new Response("Forbidden", { status: 403 });
+    const res = await inner.fetch(request, env, ctx);
+    if (!guarded) return res;
+    const out = new Response(res.body, res), origin = request.headers.get("origin");
+    if (origin && OK_ORIGIN.test(origin)) { out.headers.set("access-control-allow-origin", origin); out.headers.append("vary", "Origin"); }
+    else out.headers.delete("access-control-allow-origin");
+    return out;
+  },
+  scheduled: inner.scheduled,
+};

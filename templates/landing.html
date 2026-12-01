@@ -1,0 +1,31 @@
+<!doctype html>
+{{MARK}}
+<html lang="en">
+<head>
+{{HEAD}}
+<link rel="stylesheet" href="/css/earthdar.css">
+</head>
+<body class="is-site">
+<header class="bar">
+  {{BRAND}}
+  <div class="spacer"></div>
+</header>
+<main>
+  <section class="hero">
+    {{GLOBE}}
+    <div class="hero-in">
+      <h1><span class="word">Earthdar</span><span class="sr-only">: live maps of the Earth</span></h1>
+      <p class="lede">{{SUMMARY}}</p>
+      <form class="finder" id="finder" role="search"><input type="search" id="q" placeholder="Find a map or place" aria-label="Find a map or place" autocomplete="off" enterkeyhint="go"></form>
+    </div>
+  </section>
+  <div class="maps-list" id="list">
+{{MENU}}
+    <p class="none" hidden>No maps match</p>
+  </div>
+</main>
+{{FOOT}}
+<script type="application/json" id="earthdar-homes">{{HOMES}}</script>
+<script src="/js/finder.js"></script>
+</body>
+</html>

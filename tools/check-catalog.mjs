@@ -1,0 +1,53 @@
+// Checks that the catalog (src/catalog.js) and the layer files (public/js/layers/*.js) agree, and that the built pages are current.
+//   node tools/check-catalog.mjs        (npm run check; npm run deploy runs it)
+// - every layer registered in a layer file is in the catalog, with the same cat, label and (where the file has one) title
+// - every catalog layer is registered by the file LAYER_FILES says
+// - public/*.html is what build-pages.mjs would write now (run `npm run build` when it is not)
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { LAYERS, LAYER_FILES, PAGES, CATEGORIES } from "../src/catalog.js";
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dir = path.join(root, "public/js/layers");
+const problems = [];
+const seen = {};
+for (const [file, ids] of Object.entries(LAYER_FILES)) {
+  const text = fs.readFileSync(path.join(dir, file + ".js"), "utf8");
+  for (const id of ids) {
+    const L = LAYERS[id];
+    if (!L) { problems.push(file + ": " + id + " is not in the catalog"); continue; }
+    seen[id] = file;
+    // the line that holds the layer's id and its label
+    const line = text.split("\n").find((l) => new RegExp('id: "' + id.replace(/[-]/g, "\-") + '",.*label: "').test(l));
+    if (!line) { problems.push(file + ": no definition line for " + id); continue; }
+    const get = (k) => (line.match(new RegExp("\\b" + k + ': "([^"]*)"')) || [])[1];
+    if (get("label") !== L.label) problems.push(id + ": label in " + file + ' is "' + get("label") + '", catalog says "' + L.label + '"');
+    if (get("cat") && get("cat") !== L.cat) problems.push(id + ": cat in " + file + ' is "' + get("cat") + '", catalog says "' + L.cat + '"');
+    // field() and windLayer() definitions use title for the popup heading instead, so only register()/make() lines (they have a kind) are compared
+    if (/kind: "/.test(line) && get("title") !== L.title) problems.push(id + ": title in " + file + ' is "' + get("title") + '", catalog says "' + L.title + '"');
+  }
+}
+for (const id of Object.keys(LAYERS)) if (!seen[id]) problems.push(id + ": in the catalog but in no LAYER_FILES entry");
+// layers registered in a file but missing from LAYER_FILES (lightning.js is built but not wired, on purpose)
+for (const f of fs.readdirSync(dir)) {
+  const name = f.replace(/\.js$/, "");
+  if (name === "lightning") continue;
+  if (!LAYER_FILES[name]) problems.push("layer file " + f + " is not in LAYER_FILES");
+  const text = fs.readFileSync(path.join(dir, f), "utf8");
+  for (const m of text.matchAll(/^\s*(?:Earthdar\.register\(\{|make\(\{|windLayer\(\{|field\(\{)\s*\n?\s*id: "([^"]+)"/gm)) if (!LAYERS[m[1]]) problems.push(f + ": " + m[1] + " is registered but not in the catalog");
+}
+if (!problems.length) {
+  const before = new Map(fs.readdirSync(path.join(root, "public")).filter((f) => /\.(html|xml|txt)$/.test(f)).map((f) => [f, fs.readFileSync(path.join(root, "public", f), "utf8")]));
+  const out = execFileSync(process.execPath, [path.join(root, "build-pages.mjs")], { encoding: "utf8" });
+  const stale = /(\d+) file\(s\) written/.exec(out);
+  if (stale && Number(stale[1]) > 0 && !/sitemap/.test("")) {
+    // the sitemap carries today's date, so only a page change counts
+    const changed = [...before].filter(([f, t]) => fs.existsSync(path.join(root, "public", f)) ? fs.readFileSync(path.join(root, "public", f), "utf8") !== t : true).map(([f]) => f).filter((f) => f !== "sitemap.xml");
+    if (changed.length) problems.push("built pages were out of date and have been rewritten: " + changed.join(", "));
+  }
+}
+console.log(PAGES.length + " pages, " + CATEGORIES.length + " categories, " + Object.keys(LAYERS).length + " layers");
+if (problems.length) { console.error("PROBLEMS:\n- " + problems.join("\n- ")); process.exit(1); }
+console.log("catalog and layer files agree");
