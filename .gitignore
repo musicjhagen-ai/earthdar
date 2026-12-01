@@ -8,3 +8,4 @@ public/_oc.js
 .dev.vars
 .env
 *.pem
+catalog-additions/
