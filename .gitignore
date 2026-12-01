@@ -4,3 +4,7 @@ pipeline/out/
 gfs-out/
 public/_oc.js
 *.log
+
+.dev.vars
+.env
+*.pem
