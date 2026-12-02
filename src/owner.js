@@ -35,11 +35,20 @@ const fail = (error, status = 400, more) => json({ error, ...more }, status);
 
 /* ---------- settings storage ---------- */
 const storeOf = (env) => (env.OWNER ? jsonStore(env.OWNER) : jsonStore(env.GFS, "owner/"));
+/** defaults from wrangler.toml [vars] (all public values: publisher ID, ad slot IDs, analytics site tag); anything saved in /owner wins */
+function defaultSite(env) {
+  const d = emptySite();
+  if (env.ADSENSE_PUB) d.ads.pub = env.ADSENSE_PUB;
+  try { Object.assign(d.ads.slots, JSON.parse(env.ADSENSE_SLOTS || "{}")); } catch (e) { /* ignore a bad value */ }
+  if (env.CF_SITE_TAG) d.stats.tag = env.CF_SITE_TAG;
+  return d;
+}
+const filled = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== "" && v != null));
 async function loadSite(env) {
   const s = await storeOf(env).get("site.json");
-  if (!s || s.v !== 1) return emptySite();
-  const d = emptySite();   // fill anything an older save lacks
-  return { ...d, ...s, ads: { ...d.ads, ...s.ads, slots: { ...d.ads.slots, ...(s.ads && s.ads.slots) } }, stats: { ...d.stats, ...s.stats } };
+  const d = defaultSite(env);   // fill anything a save lacks or left blank
+  if (!s || s.v !== 1) return d;
+  return { ...d, ...s, ads: { ...d.ads, ...s.ads, pub: (s.ads && s.ads.pub) || d.ads.pub, slots: { ...d.ads.slots, ...filled(s.ads && s.ads.slots) } }, stats: { ...d.stats, ...filled(s.stats) } };
 }
 /** the catalog as the ads rule needs it. Loaded on demand so that the other routes do not pay for it. */
 async function catalog() {

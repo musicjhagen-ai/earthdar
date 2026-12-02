@@ -14,6 +14,9 @@ not_found_handling = "404-page"
 
 [vars]
 ADSENSE_PUB = "ca-pub-4165768582427597"   # public AdSense publisher ID (it appears in every ad); /owner can override it
+ADSENSE_SLOTS = '{"landing-top":"4513126818","landing-bottom":"3200045140","category":"1886963474","map-corner":"3694869169"}'   # AdSense display units created 2026-12-01
+CF_SITE_TAG = "761da2ddf73948d795c66d2f0985b310"   # Cloudflare Web Analytics site (automatic setup)
+CF_ACCOUNT_ID = "e11b162c06f5d50542da8fccfebbfb69"   # Cloudflare account id (not a secret)
 # RADIO_CONTACT (an email for PSK Reporter) is stored as a secret, not here: npx wrangler secret put RADIO_CONTACT
 RADAR_ORIGIN = "https://api.librewxr.net"   # later: our own LibreWXR server
 
