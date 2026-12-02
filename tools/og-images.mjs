@@ -44,8 +44,10 @@ for (const p of list) {
     await page.goto(base + "/" + p.slug + "?og=1", { waitUntil: "load", timeout: 45000 });
     await page.waitForFunction(() => window.Earthdar && Earthdar.map, null, { timeout: 30000 });
     await page.evaluate(() => new Promise((res) => { const m = Earthdar.map, stop = setTimeout(res, 30000); (function chk() { if (m.loaded() && !m.isMoving()) { clearTimeout(stop); res(); } else setTimeout(chk, 300); })(); }));
+    // close the side panel (list pages open it on load) so the map is centered in the picture
+    await page.keyboard.press("Escape"); await page.keyboard.press("Escape"); await page.waitForTimeout(600);
     // whole-globe views: zoom in a little so the Earth fills the picture
-    await page.evaluate(() => { const m = Earthdar.map; m.resize(); if (m.getZoom() < 2.6) m.jumpTo({ zoom: m.getZoom() + 0.9 }); });
+    await page.evaluate(() => { const m = Earthdar.map; m.resize(); m.setPadding({ top: 0, right: 0, bottom: 0, left: 0 }); if (m.getZoom() < 2.6) m.jumpTo({ zoom: m.getZoom() + 0.9 }); });
     await page.waitForTimeout(extraWait);   // frames, tiles and the radar smoothing arrive after the map is idle
     await page.addStyleTag({ content: HIDE });
     await page.waitForTimeout(400);
