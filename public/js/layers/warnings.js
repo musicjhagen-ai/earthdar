@@ -3,13 +3,14 @@
    - zoomed out: the dots of the index (one request); zoomed in (or on a click): the files of the countries in view, with polygons where the alert has them
      and one marker per area (with a count) where it has none
    - colors: Extreme red, Severe orange, Moderate yellow, Minor blue; black outlines; the tabs keep that severity and everything above it
-   - alert texts are shown as the agency published them (some licences forbid changes); every popup names the issuing agency and links to the official source
+   - alert texts are shown as the agency published them (some licences forbid changes); every detail names the issuing agency and links to the official source
+   - the warnings in view are the list in the side panel (ctx.setItems: Severity, Ends soon, Newest); a dot or polygon opens the detail there, several under one click open a short list first
    Test against another host with window.EARTHDAR_WARNINGS_BASE = "http://host:port/data/warnings/". */
 (function () {
   "use strict";
   const BASE = window.EARTHDAR_WARNINGS_BASE || "/data/warnings/";
   const NAME = { 4: "Extreme", 3: "Severe", 2: "Moderate", 1: "Minor" };
-  const COL = { 4: "#e03131", 3: "#f76707", 2: "#fcc419", 1: "#74c0fc" };
+  const COL = { 4: "#e03131", 3: "#f76707", 2: "#f59f00", 1: "#4dabf7" };   // the same four colors as every other warning layer (R.alertLegend), so their legend is drawn once
   const DETAIL_ZOOM = 2.6, MAX_FILES = 20;
   const empty = () => ({ type: "FeatureCollection", features: [] });
   const direct = [
@@ -85,22 +86,16 @@
       const show = (on) => ["warn-fill", "warn-line", "warn-dot", "warn-n"].forEach((i) => map.getLayer(i) && map.setLayoutProperty(i, "visibility", on ? "visible" : "none"));
       show(true);
 
-      /* ---- dock: severity tabs and the count ---- */
-      const root = ctx.dock("sev");
-      root.innerHTML = '<div class="tabs w-tabs">' + [4, 3, 2, 1].map((v) => '<button type="button" data-v="' + v + '" title="' + (v === 4 ? "Extreme only" : v === 1 ? "All warnings, Minor and above" : NAME[v] + " and above") + '"><i style="background:' + COL[v] + '"></i>' + (v === 1 ? "All" : NAME[v]) + "</button>").join("") + "</div>";
-      const out = ctx.dock("n"); out.innerHTML = '<div class="readout w-count">--</div><div class="readout w-credit"></div>';
-      const cnt = out.querySelector(".w-count"), credit = out.querySelector(".w-credit");
-      const marks = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.v) === s.sev)));
-      root.addEventListener("click", (e) => {
-        const b = e.target.closest("button"); if (!b) return;
-        s.sev = Number(b.dataset.v); ctx.store.set("warnings.sev", String(s.sev)); marks(); render(); moved();
-      });
-      marks();
+      /* ---- the bar: severity tabs, the legend and the count ---- */
+      s.legend = ctx.legend({ key: "alert-level", lo: "Minor", hi: "Extreme", grad: "linear-gradient(90deg," + [1, 2, 3, 4].map((v, i) => COL[v] + " " + (i * 25) + "% " + ((i + 1) * 25) + "%").join(",") + ")" });
+      s.filters = ctx.filters([{ key: "sev", label: "This severity and above", value: String(s.sev), options: [["4", "Extreme"], ["3", "Severe"], ["2", "Moderate"], ["1", "All"]],
+        onChange: (v) => { s.sev = Number(v); ctx.store.set("warnings.sev", String(s.sev)); render(); moved(); } }], { readout: true });
+      s.filters.readout("--");
 
       /* ---- data ---- */
       const feedOk = (f) => f.n > 0 && (!adsOnly || f.ads);
       async function loadIndex() {
-        try { s.idx = await jget(BASE + "index.json"); } catch (e) { if (!s.idx) ctx.notice("Warnings unavailable"); return; }
+        try { s.idx = await jget(BASE + "index.json"); } catch (e) { if (!s.idx) { ctx.notice("Warnings unavailable"); s.filters.readout("Unavailable"); } return; }
         ctx.notice(""); s.dir = {}; s.idx.feeds.forEach((f) => { s.dir[f.id] = f; });
         render(); moved();
       }
@@ -150,6 +145,7 @@
             // loaded: every alert, polygons where there are
             const groups = new Map();
             file.alerts.forEach((a, i) => {
+              a._id = f.id + "|" + i;
               if (a.sv < s.sev || a.ex < now) return;
               total++; note(f.cc, file.ag);
               if (a.g || a.geo) {
@@ -178,6 +174,7 @@
         for (const d of direct) {
           const file = s.files[d.id]; if (!file) continue;
           file.alerts.forEach((a, i) => {
+            a._id = d.id + "|" + i;
             if (a.sv < s.sev || a.ex < now) return;
             total++; note(d.cc, d.ag);
             const k = "p|" + d.id + "|" + i;
@@ -190,27 +187,46 @@
         s.byKey = byKey;
         map.getSource("warn-poly").setData({ type: "FeatureCollection", features: polys });
         map.getSource("warn-pt").setData({ type: "FeatureCollection", features: pts });
-        cnt.innerHTML = "<span><b>" + total.toLocaleString() + "</b>&nbsp;" + (total === 1 ? "warning" : "warnings") + " &middot; <b>" + ccs.size + "</b>&nbsp;" + (ccs.size === 1 ? "country" : "countries") + "</span>";
-        const list = [...agencies].sort((a, b) => b[1] - a[1]).map((x) => x[0]), shown = list.length > 3 ? list.slice(0, 3).join(", ") + " +" + (list.length - 3) : list.join(", ");
-        credit.innerHTML = "<span></span>"; credit.firstChild.textContent = list.length ? shown : "";
-        credit.title = list.length ? "Official sources: " + list.join(", ") : "";
-        credit.hidden = !list.length;
+        const list = [...agencies].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+        s.filters.readout(total ? '<span title="' + E(list.length ? "Official sources: " + list.join(", ") : "") + '"><b>' + total.toLocaleString() + "</b>&nbsp;" + (total === 1 ? "warning" : "warnings") + " &middot; <b>" + ccs.size + "</b>&nbsp;" + (ccs.size === 1 ? "country" : "countries") + "</span>" : "No warnings");
+        publish();
+      }
+      /** the warnings of the loaded files that are in view: the list in the side panel (only when it changed) */
+      function publish() {
+        if (!ctx.isOn()) return;
+        const v = viewBox(map), now = Date.now(), all = [];
+        const take = (a, ag, lic, url) => { if (a.sv < s.sev || a.ex < now || !a.c || !a._id || !inView(v, [a.c[0], a.c[1], a.c[0], a.c[1]])) return; all.push(item(a, ag, lic, url)); };
+        for (const f of (s.idx ? s.idx.feeds : [])) { const file = s.files[f.id]; if (feedOk(f) && file && file.alerts) file.alerts.forEach((a) => take(a, file.ag, file.lic, file.url)); }
+        for (const d of direct) { const file = s.files[d.id]; if (file) file.alerts.forEach((a) => take(a, file.ag, file.lic, file.url || d.url)); }
+        const sig = s.sev + "|" + all.length + "|" + all.map((x) => x.id).join(",");
+        if (sig === s.sig) return;
+        s.sig = sig; s.items = new Map(all.map((x) => [x.id, x]));
+        ctx.setItems(all, { noun: "warnings", empty: "Zoom in to a region", sorts: [["Severity", (a, b) => b.sv - a.sv || a.ex - b.ex], ["Ends soon", (a, b) => a.ex - b.ex], ["Newest", (a, b) => b.ef - a.ef]] });
       }
 
-      /* ---- popup ---- */
-      function alertHtml(a, ag, lic, url, open) {
-        const t0 = when(a.on || a.ef), t1 = when(a.ex), who = a.sd || ag;
-        const link = /^https?:\/\//.test(a.u || url || "") ? '<a href="' + E(a.u || url) + '" target="_blank" rel="noopener">Official source</a>' : "";
-        return '<details class="w-a"' + (open ? " open" : "") + '><summary><i class="w-chip" style="background:' + COL[a.sv] + '"></i><b dir="auto">' + E(a.ev || a.hl || "Warning") + "</b><span>" + NAME[a.sv] + "</span></summary>" +
-          '<div class="w-body">' + (a.hl && a.hl !== a.ev ? '<p dir="auto">' + E(a.hl) + "</p>" : "") +
-          (a.ar ? '<p class="m" dir="auto">' + E(a.ar.length > 300 ? a.ar.slice(0, 299) + "…" : a.ar) + (a.ap ? " (place approximate)" : "") + "</p>" : "") +
-          '<p class="m">' + (t0 ? E(t0) + " &ndash; " : "until ") + E(t1) + "</p>" +
-          (a.ds ? '<div class="w-text" dir="auto">' + E(a.ds) + "</div>" : "") + (a.in ? '<div class="w-text" dir="auto">' + E(a.in) + "</div>" : "") +
-          '<p class="m">Issued by ' + E(who) + (who !== ag && ag ? " (" + E(ag) + ")" : "") + "</p>" + (lic ? '<p class="m w-lic" title="' + E(lic) + '">' + E(lic.length > 110 ? lic.slice(0, 109) + "…" : lic) + "</p>" : "") + link + "</div></details>";
+      /* ---- the list and the detail ---- */
+      const SHORT = { 4: "EXT", 3: "SEV", 2: "MOD", 1: "MIN" };
+      function item(a, ag, lic, url) {
+        const t0 = a.on || a.ef, who = a.sd || ag, src = a.u || url, E2 = (x) => String(x == null ? "" : x);
+        const rows = [["Severity", NAME[a.sv]]];
+        if (a.ar) rows.push(["Area", a.ar.length > 300 ? a.ar.slice(0, 299) + "…" : a.ar + (a.ap ? " (place approximate)" : "")]);
+        if (t0) rows.push(["From", when(t0)]);
+        rows.push(["Until", when(a.ex)], ["Issued by", who + (who !== ag && ag ? " (" + ag + ")" : "")]);
+        if (lic) rows.push(["License", lic]);
+        // the agency text and advice are long: full width under the rows (the detail's body)
+        const body = [["Text", a.ds], ["Advice", a.in]].filter((x) => x[1]).map((x) => '<h3 class="lbl">' + E(x[0]) + '</h3><p class="long">' + E(E2(x[1])) + "</p>").join("");
+        return { id: a._id, lngLat: a.c, sv: a.sv, ex: a.ex, ef: a.ef || t0 || 0, badge: SHORT[a.sv], badgeColor: COL[a.sv], title: a.ev || a.hl || "Warning", sub: (a.ar || "").split(/[;,]/)[0].trim().slice(0, 40) + (a.ar ? " · " : "") + "until " + when(a.ex),
+          detail: { title: a.ev || a.hl || "Warning", sub: a.hl && a.hl !== a.ev ? a.hl : "", rows, body, link: /^https?:\/\//.test(src || "") ? { href: src, label: "Official source" } : null } };
       }
-      function open(lngLat, list, ag, lic, url) {
-        const shown = list.slice(0, 8);
-        ctx.popup(lngLat, '<div class="w-pop">' + shown.map((a, i) => alertHtml(a, ag, lic, url, shown.length <= 2 || i === 0)).join("") + (list.length > shown.length ? '<p class="m">+ ' + (list.length - shown.length) + " more</p>" : "") + "</div>", "340px");
+      /** one warning opens its detail; several under one click are a short list first */
+      function pick(lngLat, list) {
+        const its = list.map((a) => s.items.get(a._id)).filter(Boolean);
+        if (its.length === 1) return ctx.openItem(its[0].id);
+        if (!its.length) return;
+        const node = document.createElement("div"); node.className = "rows";
+        node.innerHTML = its.slice(0, 40).map((it) => '<button type="button" class="row" data-id="' + E(it.id) + '"><i class="badge" style="background:' + E(it.badgeColor) + '">' + E(it.badge) + '</i><span class="t">' + E(it.title) + '</span><span class="s">' + E(it.sub) + "</span></button>").join("");
+        node.onclick = (e) => { const r = e.target.closest(".row"); if (r) ctx.openItem(r.dataset.id); };
+        ctx.panel.open({ title: its.length + " warnings here", node, lngLat });
       }
       async function click(e) {
         const fs = map.queryRenderedFeatures(e.point, { layers: ["warn-dot", "warn-fill"] });
@@ -226,23 +242,22 @@
           if (file) {
             const x = Number(parts[2]) / 100, y = Number(parts[3]) / 100;
             const list = file.alerts.filter((a) => a.sv >= s.sev && a.ex > Date.now() && a.c && Math.abs(a.c[0] - x) < 0.02 && Math.abs(a.c[1] - y) < 0.02).sort((a, b) => b.sv - a.sv);
-            if (list.length) open(e.lngLat, list, file.ag, file.lic);
+            if (list.length) pick(e.lngLat, list);
           }
           return;
         }
-        let list = [], ag = "", lic = "", url = "";
-        const feed = parts[1], file = s.files[feed];
+        let list = [];
+        const feed = parts[1];
         keys.forEach((k) => { if (k.split("|")[1] === feed) list = list.concat(s.byKey.get(k) || []); });
-        if (file) { ag = file.ag; lic = file.lic; url = file.url || ""; }
-        if (list.length) open(e.lngLat, list, ag, lic, url);
+        if (list.length) pick(e.lngLat, list);
       }
-      map.on("click", click);
-      const hand = () => { map.getCanvas().style.cursor = "pointer"; }, unhand = () => { map.getCanvas().style.cursor = ""; };
-      ["warn-dot", "warn-fill"].forEach((l) => { map.on("mouseenter", l, hand); map.on("mouseleave", l, unhand); });
+      // a dot and a polygon can both answer one click: handle each click once
+      let last = null;
+      const un = ["warn-dot", "warn-fill"].map((l) => ctx.pointer(l, (e) => { if (e.originalEvent === last) return; last = e.originalEvent; click(e); }));
       let timer = null;
-      const onMove = () => { clearTimeout(timer); timer = setTimeout(moved, 350); };
+      const onMove = () => { clearTimeout(timer); timer = setTimeout(() => { moved(); publish(); }, 350); };
       map.on("moveend", onMove);
-      s.off = () => { map.off("click", click); map.off("moveend", onMove); ["warn-dot", "warn-fill"].forEach((l) => { map.off("mouseenter", l, hand); map.off("mouseleave", l, unhand); }); clearTimeout(timer); };
+      s.off = () => { un.forEach((f) => f()); map.off("moveend", onMove); clearTimeout(timer); };
 
       loadIndex();
       s.refresh = setInterval(() => { loadIndex(); }, 180000);
@@ -252,6 +267,7 @@
     off(ctx) {
       const s = ctx.state;
       clearInterval(s.refresh); clearInterval(s.tick); if (s.off) s.off();
+      if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove();
       if (s.show) s.show(false);
     },
   });

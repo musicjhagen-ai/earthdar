@@ -12,7 +12,7 @@ Earthdar.register({
         "circle-opacity": 0.8, "circle-stroke-color": "#000", "circle-stroke-width": 1 } });
     }
     map.setLayoutProperty("quakes", "visibility", "visible");
-    ctx.legend({ lo: "0 km", hi: "700 km", grad: "linear-gradient(90deg,#ffd000,#ff7a00 10%,#d1001f 43%,#6a0013)" });
+    ctx.legend({ key: "quake-depth", lo: "0 km", hi: "700 km", grad: "linear-gradient(90deg,#ffd000,#ff7a00 10%,#d1001f 43%,#6a0013)" });
     s.filters = ctx.filters([
       { key: "range", label: "Time range", value: s.range, options: [["hour", "Hour"], ["day", "Day"], ["week", "Week"], ["month", "Month"]], onChange: (v) => { s.range = v; ctx.store.set("q.range", v); load(); } },
       { key: "min", label: "Magnitude", value: s.min, options: [["all", "All"], ["2.5", "2.5+"], ["4.5", "4.5+"]], onChange: (v) => { s.min = v; ctx.store.set("q.min", v); load(); } },

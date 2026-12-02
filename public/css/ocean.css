@@ -1,8 +1,11 @@
-/* Ocean layers (public/js/layers/ocean*.js): popups for tides, buoys and surf. Square corners, black rules, sky blue, green = active (same rules as earthdar.css). */
-.oc-sub { display: block; margin: 2px 0 6px; font: 400 .8rem/1.3 var(--font-mono); }
+/* Ocean layers (public/js/layers/ocean*.js): the side-panel bodies of tide stations, tsunami buoys and surf spots. Square corners, black rules, sky blue, green = active (same rules as earthdar.css).
+   The readings themselves are the panel's own key / value block (.kv). */
+.oc-body { padding: 12px 14px 14px; }
+.oc-body .sub { margin: 0 0 8px; padding: 0; }
+.oc-body .kv { margin: 10px 0 8px; }
 .oc-now { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; font: 400 .85rem/1.3 var(--font-mono); }
 .oc-now b { display: inline; font: 700 1.5rem/1 var(--font-head); letter-spacing: .02em; text-transform: none; }
-.oc-tide { display: block; width: 100%; height: auto; margin: 4px 0; background: var(--sky); border: 1px solid var(--ink); }
+.oc-tide { display: block; width: 100%; height: auto; margin: 4px 0 10px; background: var(--sky); border: 1px solid var(--ink); }
 .oc-tide text { font: 400 9px var(--font-mono); fill: #000; }
 .oc-tide .grid { stroke: #000; stroke-width: .5; opacity: .35; }
 .oc-tide .day { stroke: #000; stroke-width: 1; }
@@ -11,19 +14,13 @@
 .oc-tide .nowline { stroke: var(--green); stroke-width: 2; }
 .oc-tide .dot { fill: var(--green); stroke: #000; stroke-width: 1; }
 .oc-tide .ext { fill: #000; }
-.oc-days { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); background: var(--paper); }
-.oc-days > div { padding: 4px 8px; font: 400 .74rem/1.5 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.oc-days > div + div { border-left: 1px solid var(--ink); }
-.oc-days i { display: block; font: 700 .8rem/1.4 var(--font-head); font-style: normal; letter-spacing: .08em; text-transform: uppercase; }
-.oc-rows { display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; margin: 4px 0 0; font: 400 .85rem/1.45 var(--font-mono); }
-.oc-rows > span:nth-child(odd) { font-family: var(--font-head); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; }
+.oc-ext { table-layout: fixed; width: 100%; margin: 0 0 8px; border-collapse: collapse; background: var(--paper); font: 400 .8rem/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
+.oc-ext th { padding: 5px 8px; text-align: left; background: var(--sky-2); border: 1px solid var(--ink); font: 700 .8rem/1.2 var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
+.oc-ext td { padding: 4px 8px; border: 1px solid var(--ink); }
+.oc-ext td:last-child { text-align: right; }
 .oc-pips { display: inline-flex; vertical-align: middle; margin-right: 8px; border: 1px solid var(--ink); }
 .oc-pips i { display: block; width: 14px; height: 14px; background: var(--paper); }
 .oc-pips i + i { border-left: 1px solid var(--ink); }
 .oc-pips i.on { background: var(--green); }
-.oc-score { font: 700 1.1rem/1 var(--font-head); letter-spacing: .04em; }
+.oc-score { display: block; margin: 0 0 4px; font: 700 1.1rem/1 var(--font-head); letter-spacing: .04em; }
 .oc-foot { display: block; margin-top: 6px; font: 400 .75rem/1.3 var(--font-mono); }
-@media (max-width: 380px) {
-  .oc-days > div { padding: 4px 5px; font-size: .66rem; }
-  .oc-rows { column-gap: 8px; }
-}

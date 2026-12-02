@@ -5,7 +5,14 @@
      Digitraffic (Finland roads, sea, trains): CC BY 4.0, "even commercially, as long as you credit the source" (digitraffic.fi/en/terms-of-service)
      Entur (Norway trains): NLOD, credit "Entur"        NDW (Netherlands speeds): open data, credit "NDW"
      California Highway Patrol incidents: public feed, terms not read        Transport for NSW: CC BY, credit in the feed
-     Camera agencies: see pipeline/cams/build-cams.mjs.   Open Charge Map: CC BY 4.0 providers only. */
+     Camera agencies: see pipeline/cams/build-cams.mjs.   Open Charge Map: CC BY 4.0 providers only.
+
+   The map-page interface (core.js) draws everything but the map layer itself:
+     bottom bar  ctx.filters: region tabs (fly to a region, the tab of the region you are looking at is green), one filter group, and a count
+     side panel  ctx.setItems: the list of what is in view (cameras, incidents, ships, trains, stations); a click on a row or on the map opens its detail
+                 (key / value rows, a link, and for a camera the picture with its agency credit and time, reloaded every 60 s), with the square frame on the map
+     legend      ctx.legend (traffic speeds)
+   Every layer has its own list (ctx.setItems); the core merges the lists of the layers that are on. */
 (function () {
   "use strict";
   if (!document.querySelector('link[href="/css/transport.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/css/transport.css"; document.head.appendChild(l); }
@@ -17,13 +24,25 @@
   const hhmm = (t) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const when = (t) => { const d = new Date(t); return isFinite(d) ? (Date.now() - d < 864e5 ? hhmm(d) : d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) : ""; };
   const kmh = (k) => Math.round(k) + " km/h (" + Math.round(k / 1.609) + " mph)";
-  const link = (E, u, text) => (/^https:\/\//.test(u || "") ? '<a href="' + E(u) + '" target="_blank" rel="noopener">' + E(text) + "</a>" : E(text));
-  const src = (E, html) => '<div class="src">' + html + "</div>";
+  const num = (n) => Number(n).toLocaleString();
+  const phone = () => window.matchMedia("(max-width: 640px)").matches;
+  const debounce = (f, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
+  const readLL = (ll) => Math.abs(ll[1]).toFixed(3) + (ll[1] >= 0 ? "° N, " : "° S, ") + Math.abs(ll[0]).toFixed(3) + (ll[0] >= 0 ? "° E" : "° W");
   /** is the view on a region box [w, s, e, n] (and zoomed in far enough that the box is a sensible part of it) */
   function inView(map, box, minZoom) {
     if (map.getZoom() < (minZoom == null ? 3 : minZoom)) return false;
     const b = map.getBounds(); let w = b.getWest(), e = b.getEast(); if (e < w) e += 360;
     return [-360, 0, 360].some((k) => w <= box[2] + k && e >= box[0] + k) && b.getSouth() <= box[3] && b.getNorth() >= box[1];
+  }
+  /** the points of a list that are in the map view (west / east may run past +-180) */
+  function inBounds(map) {
+    const b = map.getBounds(), w = b.getWest(), e = b.getEast(), s = b.getSouth(), n = b.getNorth();
+    return (lon, lat) => lat >= s && lat <= n && (e - w >= 360 || [-360, 0, 360].some((k) => lon + k >= w && lon + k <= e));
+  }
+  /** squared distance from the view center, for "Nearest" */
+  function fromCenter(map) {
+    const c = map.getCenter(), k = Math.cos(c.lat * Math.PI / 180);
+    return (lon, lat) => { let dx = Math.abs(lon - c.lng); if (dx > 180) dx = 360 - dx; return (dx * k) * (dx * k) + (lat - c.lat) * (lat - c.lat); };
   }
   function icon(map, name, size, draw) {
     if (map.hasImage(name)) return name;
@@ -31,34 +50,64 @@
     g.lineJoin = "miter"; draw(g, size); map.addImage(name, g.getImageData(0, 0, size, size));
     return name;
   }
-  /** a dock part: region tabs that fly to a region, and a readout */
-  function regionDock(ctx, key, regions) {
-    const root = ctx.dock(key);
-    root.innerHTML = '<div class="tabs">' + regions.map((r, i) => '<button type="button" data-i="' + i + '">' + ctx.esc(r.label) + "</button>").join("") + '</div><div class="readout">--</div>';
-    root.querySelector(".tabs").addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      const [w, s, ea, n] = regions[+b.dataset.i].box;
-      ctx.map.fitBounds([[w, s], [ea, n]], { padding: 40, duration: 1200, maxZoom: 9 });
-    });
-    return root.querySelector(".readout");
+  const fit = (map, box, maxZoom) => map.fitBounds([[box[0], box[1]], [box[2], box[3]]], { padding: 40, duration: 1200, maxZoom: maxZoom || 9 });
+  /** region tabs: a click flies to the region; the tab of the region in the middle of the view is the green one */
+  function regionGroup(map, regions, maxZoom) {
+    return { key: "region", label: "Region", options: regions.map((r) => [r.id, (phone() && r.short) || r.label]), value: "", onChange(v) { const r = regions.find((x) => x.id === v); if (r) fit(map, r.box, maxZoom); } };
   }
-  const debounce = (f, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
+  function trackRegion(map, bar, regions) {
+    return () => {
+      const c = map.getCenter(), r = map.getZoom() >= 3 && regions.find((x) => c.lng >= x.box[0] && c.lng <= x.box[2] && c.lat >= x.box[1] && c.lat <= x.box[3]);
+      bar.set("region", r ? r.id : "");
+    };
+  }
+
+  /* ---------- items: the lists are the core's (one per layer, merged); a detail is built when the item is opened ---------- */
+  /** an item whose detail is built when it is opened: build() returns the detail (rows, link, render ...); s.sel = the id of the item the panel shows */
+  function lazyItem(s, base, build) {
+    base.detail = () => { const d = build(); if (d.rows) d.rows = d.rows.filter((r) => r[1] !== "--"); s.sel = base.id; return Object.assign({}, d, { onClose: () => { if (s.sel === base.id) s.sel = null; } }); };
+    return base;
+  }
+  /** open an item from the map: in the list when it is there (the panel then has a back cell), else as a plain detail */
+  function openIt(ctx, it) { if (!ctx.openItem(it.id)) ctx.detail(Object.assign({ lngLat: it.lngLat, key: it.id }, it.detail())); }
+  /** a live item that moves (ship, train): after new data the frame follows it and the open detail is updated in place */
+  function follow(ctx, s, items) {
+    if (!s.sel || ctx.panel.key() !== s.sel) return;
+    const it = items.find((x) => x.id === s.sel); if (!it) return;
+    if (!ctx.openItem(it.id, { move: false })) ctx.detail(Object.assign({ fly: false, lngLat: it.lngLat, key: it.id }, it.detail()));
+  }
 
   /* =====================================================================================================================================
-     Traffic cameras: one registry (/data/cams/cams.json, built daily by pipeline/cams/build-cams.mjs), clustered; a click opens the agency's own picture.
+     Traffic cameras: one registry (/data/cams/cams.json, built daily by pipeline/cams/build-cams.mjs), clustered; the list is the cameras in view; a click opens
+     the agency's own picture in the panel.
      ===================================================================================================================================== */
   let camsFile = null;
   const SG_API = "https://api.data.gov.sg/v1/transport/traffic-images";
-  function openCam(ctx, coords, cam, srcs) {
-    const E = ctx.esc, sr = srcs[cam[2]], rels = Array.isArray(cam[4]) ? cam[4] : [cam[4]];
+  const CAM_PLACE = { caltrans: ["California", "CA"], digitraffic: ["Finland", "FI"], tfl: ["London", "UK"], nzta: ["New Zealand", "NZ"], hk: ["Hong Kong", "HK"], sg: ["Singapore", "SG"], drivebc: ["British Columbia", "BC"], austin: ["Austin", "TX"], calgary: ["Calgary", "AB"] };
+  /** the box around the cameras of one agency (the middle 98 percent, so one stray camera does not stretch it) */
+  function agencyBoxes(f) {
+    return f.src.map((sr, k) => {
+      const xs = [], ys = []; f.cams.forEach((c) => { if (c[2] === k) { xs.push(c[0]); ys.push(c[1]); } });
+      if (!xs.length) return null;
+      xs.sort((a, b) => a - b); ys.sort((a, b) => a - b);
+      const lo = Math.floor(xs.length * 0.01), hi = Math.ceil(xs.length * 0.99) - 1;
+      const place = CAM_PLACE[sr.id] || [sr.name, sr.name.slice(0, 2).toUpperCase()];
+      return { id: sr.id, label: place[0], short: place[1], box: [xs[lo], ys[lo], xs[hi], ys[hi]] };
+    }).filter(Boolean);
+  }
+  /** the picture block at the top of the panel (the detail's render(el) with first: true): view tabs, the picture, the time of the picture and the agency credit; reloads every 60 s while the panel shows it */
+  function camPicture(ctx, cam, sr, host) {
+    const E = ctx.esc, rels = Array.isArray(cam[4]) ? cam[4] : [cam[4]];
     let k = 0, busy = false, blobUrl = null;
-    const pager = rels.length > 1 ? '<div class="tabs" role="group" aria-label="Camera view">' + rels.map((_, j) => '<button type="button" data-k="' + j + '" aria-pressed="' + (j === 0) + '">' + (j + 1) + "</button>").join("") + "</div>" : "";
-    const p = ctx.popup(coords, '<div class="cam"><b>' + E(cam[3]) + "</b>" + pager + '<div class="pic"><img alt="" referrerpolicy="no-referrer"><span class="st">Loading</span></div><div class="m cap">&nbsp;</div>' +
-      src(E, "Source: " + link(E, sr.url, sr.credit) + " · " + E(sr.lic)) + "</div>", "360px");
-    const mh = ctx.map.getContainer().clientHeight; ctx.map.easeTo({ center: coords, offset: [0, Math.min(170, mh * 0.28)], duration: 350 });   // room above the point for the picture
-    const el = p.getElement(), img = el.querySelector("img"), st = el.querySelector(".st"), cap = el.querySelector(".cap");
+    const node = document.createElement("div"); node.className = "campic";
+    node.innerHTML = (rels.length > 1 ? '<div class="tabs" role="group" aria-label="Camera view" title="Camera view">' + rels.map((_, j) => '<button type="button" data-k="' + j + '" aria-pressed="' + (j === 0) + '">' + (j + 1) + "</button>").join("") + "</div>" : "") +
+      '<div class="pic"><img alt="' + E(cam[3]) + '" referrerpolicy="no-referrer"><span class="st">Loading</span></div><div class="cap">&nbsp;</div>' +
+      '<div class="by">' + (/^https:\/\//.test(sr.url || "") ? '<a href="' + E(sr.url) + '" target="_blank" rel="noopener">' + E(sr.credit) + "</a>" : E(sr.credit)) + "</div>";
+    host.appendChild(node);
+    const img = node.querySelector("img"), st = node.querySelector(".st"), cap = node.querySelector(".cap");
     const setCap = (t, tip) => { cap.textContent = t; cap.title = tip || ""; };
-    function swap(url, onOk) { const im = new Image(); im.referrerPolicy = "no-referrer"; im.onload = () => { img.src = url; st.hidden = true; onOk(); }; im.onerror = () => { if (!img.getAttribute("src")) { st.hidden = false; st.textContent = "Picture unavailable"; } }; im.src = url; }
+    const fail = () => { if (!img.getAttribute("src")) { st.hidden = false; st.textContent = "Picture unavailable"; } };
+    function swap(url, onOk) { const im = new Image(); im.referrerPolicy = "no-referrer"; im.onload = () => { img.src = url; st.hidden = true; onOk(); }; im.onerror = fail; im.src = url; }
     async function refresh() {
       if (busy || (document.hidden && img.getAttribute("src"))) return; busy = true;
       try {
@@ -78,17 +127,16 @@
           } catch (e) { /* no CORS after all: show the picture without its time */ }
         }
         if (!read) swap(sr.live ? url : url + "?_=" + Date.now(), () => setCap(stamp ? "Image " + hhmm(stamp) : "Checked " + new Date().toLocaleTimeString(), stamp ? "Time of the picture, from the agency" : "This agency does not report the time of its picture: this is when it was loaded"));
-      } catch (e) { if (!img.getAttribute("src")) { st.hidden = false; st.textContent = "Picture unavailable"; } }
+      } catch (e) { fail(); }
       busy = false;
     }
-    el.addEventListener("click", (e) => {
+    node.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-k]"); if (!b) return;
-      k = +b.dataset.k; el.querySelectorAll("button[data-k]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      k = +b.dataset.k; node.querySelectorAll("button[data-k]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       img.removeAttribute("src"); st.hidden = false; st.textContent = "Loading"; refresh();
     });
     refresh();
-    const timer = setInterval(refresh, 60000);   // every minute while the popup is open
-    p.on("close", () => { clearInterval(timer); if (blobUrl) URL.revokeObjectURL(blobUrl); });
+    const timer = setInterval(() => { if (!node.isConnected) { clearInterval(timer); if (blobUrl) URL.revokeObjectURL(blobUrl); return; } refresh(); }, 60000);   // every minute while the panel shows it
   }
 
   Earthdar.register({
@@ -110,24 +158,49 @@
       if (!ctx.isOn()) return;
       s.f = f;
       map.getSource("cams").setData(fc(f.cams.map((c, i) => pt(c[0], c[1], { i }))));
-      ctx.dock("n").innerHTML = '<div class="readout"><b>' + f.cams.length.toLocaleString() + "</b>&nbsp;cameras</div>";
+      const regions = agencyBoxes(f);
+      s.bar = ctx.filters([regionGroup(map, regions, 10)], { readout: true });
+      const track = trackRegion(map, s.bar, regions);
+
+      // one camera as a list item; its panel is the key / value rows plus the picture block
+      const itemOf = (i) => {
+        const cam = f.cams[i], sr = f.src[cam[2]], views = Array.isArray(cam[4]) ? cam[4].length : 1, place = CAM_PLACE[sr.id] || [sr.name, sr.name.slice(0, 2).toUpperCase()];
+        return lazyItem(s, { id: "c" + i, lngLat: [cam[0], cam[1]], badge: place[1], title: cam[3], sub: sr.name + (views > 1 ? " · " + views + " views" : "") },
+          () => ({ title: cam[3], sub: "", first: true, render: (el) => camPicture(ctx, cam, sr, el), rows: [["Agency", sr.name], ["License", sr.lic], ["Updates", sr.every >= 120 ? "Every " + Math.round(sr.every / 60) + " min" : "Every " + sr.every + " s"]].concat(views > 1 ? [["Views", String(views)]] : []), link: /^https:\/\//.test(sr.url || "") ? { href: sr.url, label: "Agency site" } : null }));
+      };
+      s.items = [];
+      function update() {
+        if (!ctx.isOn()) return;
+        const inside = inBounds(map), dist = fromCenter(map), idx = [];
+        for (let i = 0; i < f.cams.length; i++) if (inside(f.cams[i][0], f.cams[i][1])) idx.push(i);
+        s.bar.readout(idx.length ? "<b>" + num(idx.length) + "</b>&nbsp;in view" : "No cameras here");
+        const items = idx.map(itemOf); items.forEach((it, j) => { it.d = dist(it.lngLat[0], it.lngLat[1]); it.i = idx[j]; });
+        s.items = items;
+        ctx.setItems(items, { noun: items.length === 1 ? "camera" : "cameras", empty: "No cameras here: zoom to a covered area", sorts: items.length > 1 ? [["Nearest", (a, b) => a.d - b.d], ["A to Z", (a, b) => a.title.localeCompare(b.title)]] : undefined });
+        track();
+      }
+      s.moved = debounce(update, 250); map.on("moveend", s.moved); update();
       s.un = [
-        ctx.pointer("cams-pt", (e) => openCam(ctx, e.features[0].geometry.coordinates.slice(), f.cams[e.features[0].properties.i], f.src)),
+        ctx.pointer("cams-pt", (e) => { const it = itemOf(e.features[0].properties.i); openIt(ctx, it); }),
         ctx.pointer("cams-cluster", (e) => {
           const c = e.features[0], at = c.geometry.coordinates.slice();
           Promise.resolve(map.getSource("cams").getClusterExpansionZoom(c.properties.cluster_id)).then((z) => map.easeTo({ center: at, zoom: Math.min(z + 0.3, 16), duration: 600 })).catch(() => {});
         }),
       ];
     },
-    off(ctx) { (ctx.state.un || []).forEach((u) => u()); show(ctx.map, ["cams-cluster", "cams-count", "cams-pt"], false); },
+    off(ctx) {
+      const s = ctx.state; (s.un || []).forEach((u) => u()); if (s.moved) ctx.map.off("moveend", s.moved); if (s.bar) s.bar.remove();
+      show(ctx.map, ["cams-cluster", "cams-count", "cams-pt"], false);
+    },
   });
 
   /* =====================================================================================================================================
      Traffic: road speeds (Finland live, Netherlands) and incidents (Finland, California, New South Wales), only where the data exists.
+     The list is the incidents in view; a road-speed sensor opens its detail from the map.
      ===================================================================================================================================== */
   const TREG = [
-    { id: "fi", label: "Finland", box: FI, every: 300 }, { id: "nl", label: "Netherlands", box: NL, every: 600 },
-    { id: "ca", label: "California", box: CA, every: 600 }, { id: "nsw", label: "New South Wales", box: NSW, every: 600 },
+    { id: "fi", label: "Finland", short: "FI", box: FI, every: 300 }, { id: "nl", label: "Netherlands", short: "NL", box: NL, every: 600 },
+    { id: "ca", label: "California", short: "CA", box: CA, every: 600 }, { id: "nsw", label: "New South Wales", short: "NSW", box: NSW, every: 600 },
   ];
   const humanize = (t) => { const s = String(t || "").toLowerCase().replace(/_/g, " "); return s.charAt(0).toUpperCase() + s.slice(1); };
   const pick = (a, l) => (a.find((x) => x.language === l) || a[0] || {});
@@ -156,8 +229,11 @@
     async ca(ctx) { const d = await ctx.getJSON("/data/traffic/ca.json"); return { speeds: [], inc: d.d.map((r) => pt(r[0], r[1], { h: r[2], t: r[6], w: [r[3], r[4]].filter(Boolean).join(", "), tm: r[5], s: "ca" })) }; },
     async nsw(ctx) { const d = await ctx.getJSON("/data/traffic/nsw.json"); return { speeds: [], inc: d.d.map((r) => pt(r[0], r[1], { h: r[2], t: r[4], w: r[3], tm: r[5], s: "nsw" })) }; },
   };
-  const TCREDIT = { fi: 'Source: <a href="https://www.digitraffic.fi/en/" target="_blank" rel="noopener">Fintraffic / digitraffic.fi</a>, CC BY 4.0', nl: 'Source: <a href="https://opendata.ndw.nu/" target="_blank" rel="noopener">NDW</a> (Nationale Databank Wegverkeersgegevens)',
-    ca: 'Source: <a href="https://www.chp.ca.gov/" target="_blank" rel="noopener">California Highway Patrol</a>', nsw: 'Source: <a href="https://livetraffic.com/" target="_blank" rel="noopener">Transport for NSW</a>' };
+  const TCREDIT = {
+    fi: { text: "Fintraffic / digitraffic.fi, CC BY 4.0", href: "https://www.digitraffic.fi/en/" }, nl: { text: "NDW (Nationale Databank Wegverkeersgegevens)", href: "https://opendata.ndw.nu/" },
+    ca: { text: "California Highway Patrol", href: "https://www.chp.ca.gov/" }, nsw: { text: "Transport for NSW", href: "https://livetraffic.com/" },
+  };
+  const tms = (v) => { if (typeof v === "number") return v; const t = Date.parse(String(v || "").replace(/(\d)(AM|PM)$/i, "$1 $2")); return isFinite(t) ? t : 0; };   // CHP writes "Nov 30 2026 7:34PM"
 
   Earthdar.register({
     id: "traffic", cat: "transport", label: "Traffic", title: "Traffic and Road Incidents", kind: "points", help: "Road speeds and incidents where agencies publish them: Finland, the Netherlands, California, New South Wales",
@@ -172,11 +248,29 @@
         map.addLayer({ id: "traffic-inc", type: "symbol", source: "traffic-inc", layout: { "icon-image": "inc", "icon-size": ["interpolate", ["linear"], ["zoom"], 3, 0.5, 9, 0.8], "icon-allow-overlap": true } });
       }
       show(map, ["traffic-pt", "traffic-inc"], true);
-      const out = regionDock(ctx, "traffic", TREG);
-      s.data = {}; s.busy = {};
+      s.legend = ctx.legend({ lo: "Slow", hi: "Free flow", grad: "linear-gradient(90deg,#e03131 0 40%,#f76707 40% 60%,#f5c400 60% 80%,#2f9e44 80%)" });
+      const bar = ctx.filters([regionGroup(map, TREG)], { readout: true }); s.bar = bar;
+      const track = trackRegion(map, bar, TREG);
+      s.data = {}; s.busy = {}; s.items = []; s.sNum = 0; s.cNum = 0; s.incAll = [];
+      const itemOf = (f) => {
+        const p = f.properties, ll = f.geometry.coordinates.slice(), cr = TCREDIT[p.s], tm = tms(p.tm);
+        return lazyItem(s, { id: "i" + p.s + ll[0].toFixed(4) + "," + ll[1].toFixed(4) + String(p.t || "").length + String(p.h || "").length, lngLat: ll, badge: "!", badgeColor: "#f5c400", title: p.h || "Incident", sub: [p.w || String(p.t || "").slice(0, 60), tm ? when(tm) : ""].filter(Boolean).join(" · "), time: tm },
+          () => ({ title: p.h || "Incident", sub: p.t || "", rows: [].concat(p.w ? [["Where", p.w]] : [], tm ? [["Time", when(tm)]] : [], [["Position", readLL(ll)], ["Source", cr.text]]), link: { href: cr.href, label: "Source site" } }));
+      };
+      function update() {   // what is in view: counts, the list of incidents
+        if (!ctx.isOn()) return;
+        const near = TREG.filter((r) => inView(map, r.box, 3.2)), inside = inBounds(map), dist = fromCenter(map);
+        const items = []; let sn = 0;
+        near.forEach((r) => { const d = s.data[r.id]; if (!d) return; d.speeds.forEach((f) => { if (inside(f.geometry.coordinates[0], f.geometry.coordinates[1])) sn++; }); d.inc.forEach((f) => { if (inside(f.geometry.coordinates[0], f.geometry.coordinates[1])) items.push(itemOf(f)); }); });
+        items.forEach((it) => { it.d = dist(it.lngLat[0], it.lngLat[1]); });
+        s.items = items;
+        bar.readout(!near.length ? (map.getZoom() < 3.2 ? "Zoom in to a region" : "No data here") : "<b>" + num(sn) + "</b>&nbsp;sensors · <b>" + num(items.length) + "</b>&nbsp;incidents");
+        ctx.setItems(items, { noun: items.length === 1 ? "incident" : "incidents", empty: near.length ? "No incidents here" : "No incidents here: zoom to a covered area", sorts: items.length > 1 ? [["Newest", (a, b) => b.time - a.time], ["Nearest", (a, b) => a.d - b.d]] : undefined });
+        track();
+      }
       async function load() {
         const near = TREG.filter((r) => inView(map, r.box, 3.2));
-        if (!near.length) { out.textContent = map.getZoom() < 3.2 ? "Zoom in to a region" : "No data in view"; return; }
+        if (!near.length) { update(); return; }
         await Promise.all(near.map(async (r) => {
           const d = s.data[r.id];
           if ((d && Date.now() - d.t < r.every * 1000) || s.busy[r.id]) return;
@@ -185,38 +279,38 @@
           s.busy[r.id] = false;
         }));
         if (!ctx.isOn()) return;
-        const speeds = [], inc = []; let sn = 0, cn = 0;
+        const speeds = [], inc = [];
         near.forEach((r) => { const d = s.data[r.id]; if (d) { speeds.push(...d.speeds); inc.push(...d.inc); } });
-        sn = speeds.length; cn = inc.length;
         map.getSource("traffic").setData(fc(speeds)); map.getSource("traffic-inc").setData(fc(inc));
-        out.innerHTML = "<b>" + sn.toLocaleString() + "</b>&nbsp;sensors · <b>" + cn + "</b>&nbsp;incidents";
+        update();
       }
       s.moved = debounce(load, 500); map.on("moveend", s.moved); load(); s.refresh = setInterval(load, 60000);
       s.un = [
         ctx.pointer("traffic-pt", (e) => {
-          const p = e.features[0].properties, E = ctx.esc;
-          ctx.popup(e.features[0].geometry.coordinates, "<b>Road speed</b>" + (p.n ? E(p.n) : "") + "<div class='m'>" + kmh(p.v) + (p.s === "fi" ? "<br>" + p.fp + "% of free-flow speed" : "") + "</div>" + src(E, TCREDIT[p.s]));
+          const p = e.features[0].properties, ll = e.features[0].geometry.coordinates.slice(), cr = TCREDIT[p.s];
+          ctx.detail({ lngLat: ll, title: "Road speed", sub: p.n || "", rows: [["Speed", kmh(p.v)]].concat(p.s === "fi" ? [["Free flow", p.fp + "%"]] : [], [["Position", readLL(ll)], ["Source", cr.text]]), link: { href: cr.href, label: "Source site" } });
         }),
         ctx.pointer("traffic-inc", (e) => {
-          const p = e.features[0].properties, E = ctx.esc;
-          ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.h || "Incident") + "</b>" + E(p.t || "") + "<div class='m'>" + E(p.w || "") + (p.tm ? "<br>" + E(when(typeof p.tm === "number" ? p.tm : p.tm)) : "") + "</div>" + src(E, TCREDIT[p.s]));
+          const f = e.features[0], it = itemOf({ properties: f.properties, geometry: { coordinates: f.geometry.coordinates.slice() } });
+          const mine = s.items.find((x) => x.id === it.id); openIt(ctx, mine || it);
         }),
       ];
     },
-    off(ctx) { const s = ctx.state; clearInterval(s.refresh); ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); show(ctx.map, ["traffic-pt", "traffic-inc"], false); },
+    off(ctx) { const s = ctx.state; clearInterval(s.refresh); ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); if (s.bar) s.bar.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["traffic-pt", "traffic-inc"], false); },
   });
 
   /* =====================================================================================================================================
      Ships: Digitraffic Marine AIS (Finland and the Baltic), refreshed every 30 s while you look at it. (aisstream.io ends on 2026-12-31: not used.)
      ===================================================================================================================================== */
-  function shipClass(t) {
-    if (t >= 60 && t < 70) return ["Passenger", "#ae3ec9"]; if (t >= 70 && t < 80) return ["Cargo", "#1971c2"]; if (t >= 80 && t < 90) return ["Tanker", "#e03131"];
-    if (t === 30) return ["Fishing", "#f08c00"]; if (t === 36 || t === 37) return [t === 36 ? "Sailing" : "Pleasure craft", "#e64980"];
-    if ((t >= 31 && t <= 35) || (t >= 50 && t <= 59)) return [{ 31: "Towing", 32: "Towing", 33: "Dredging", 34: "Diving", 35: "Military", 50: "Pilot", 51: "Search and rescue", 52: "Tug", 53: "Port tender", 54: "Anti-pollution", 55: "Law enforcement", 58: "Medical", 59: "Special craft" }[t] || "Special craft", "#0ca678"];
-    if (t >= 40 && t < 50) return ["High-speed craft", "#ae3ec9"];
-    return ["Other", "#868e96"];
+  function shipClass(t) {   // [name, map color, group, badge color]
+    if (t >= 60 && t < 70) return ["Passenger", "#ae3ec9", "Passenger", "#da77f2"]; if (t >= 70 && t < 80) return ["Cargo", "#1971c2", "Cargo", "#74c0fc"]; if (t >= 80 && t < 90) return ["Tanker", "#e03131", "Tanker", "#ff8787"];
+    if (t === 30) return ["Fishing", "#f08c00", "Other", "#ffc078"]; if (t === 36 || t === 37) return [t === 36 ? "Sailing" : "Pleasure craft", "#e64980", "Other", "#faa2c1"];
+    if ((t >= 31 && t <= 35) || (t >= 50 && t <= 59)) return [{ 31: "Towing", 32: "Towing", 33: "Dredging", 34: "Diving", 35: "Military", 50: "Pilot", 51: "Search and rescue", 52: "Tug", 53: "Port tender", 54: "Anti-pollution", 55: "Law enforcement", 58: "Medical", 59: "Special craft" }[t] || "Special craft", "#0ca678", "Other", "#63e6be"];
+    if (t >= 40 && t < 50) return ["High-speed craft", "#ae3ec9", "Passenger", "#da77f2"];
+    return ["Other", "#868e96", "Other", "#ced4da"];
   }
   const SHIP_COLORS = ["#ae3ec9", "#1971c2", "#e03131", "#f08c00", "#e64980", "#0ca678", "#868e96"];
+  const NAV_STATUS = { 0: "Under way", 1: "At anchor", 2: "Not under command", 3: "Restricted maneuverability", 4: "Constrained by draft", 5: "Moored", 6: "Aground", 7: "Fishing", 8: "Under sail" };
   let vessels = null, vesselsAt = 0;
   Earthdar.register({
     id: "ships", cat: "transport", label: "Ships", title: "Live Ships", kind: "points", help: "Ships on the Baltic Sea and around Finland (AIS): cargo blue, tanker red, passenger purple, fishing orange",
@@ -229,41 +323,88 @@
         map.addLayer({ id: "ships", type: "symbol", source: "ships", filter: ["==", ["get", "mv"], 1], layout: { "icon-image": ["concat", "ship", ["get", "col"]], "icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 0.75], "icon-rotate": ["get", "hd"], "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true } });
       }
       show(map, ["ships", "ships-still"], true);
-      const out = regionDock(ctx, "ships", [{ label: "Finland and the Baltic", box: [17, 57, 31, 66.5] }]);
+      const regions = [{ id: "baltic", label: "Baltic Sea", box: [17, 57, 31, 66.5] }];
+      s.type = "all"; s.feats = []; s.at = 0; s.items = [];
+      s.bar = ctx.filters((phone() ? [] : [regionGroup(map, regions)]).concat([{ key: "type", label: "Ship type", options: [["all", "All"], ["Cargo", "Cargo"], ["Tanker", "Tanker"], ["Passenger", "Passenger"], ["Other", "Other"]], value: "all", onChange(v) { s.type = v; applyType(); update(); } }]), { readout: true });
+      const track = trackRegion(map, s.bar, regions);
+      function applyType() {
+        const t = s.type === "all" ? null : ["==", ["get", "grp"], s.type];
+        map.setFilter("ships", t ? ["all", ["==", ["get", "mv"], 1], t] : ["==", ["get", "mv"], 1]);
+        map.setFilter("ships-still", t ? ["all", ["==", ["get", "mv"], 0], t] : ["==", ["get", "mv"], 0]);
+      }
+      applyType();
+      const itemOf = (f) => {
+        const p = f.properties, ll = f.geometry.coordinates, v = vessels && vessels[p.mmsi] || {}, nm = p.name || "MMSI " + p.mmsi, ship = p.cls;
+        const spd = p.sog != null ? Math.round(p.sog * 10) / 10 + " kn" : "";
+        return lazyItem(s, { id: "s" + p.mmsi, lngLat: ll.slice(), badge: ship.slice(0, 1), badgeColor: p.bcol, title: nm, sub: [p.type, spd, p.dest && "to " + p.dest].filter(Boolean).join(" · "), sog: p.sog == null ? -1 : p.sog, grp: p.grp },
+          () => ({ title: nm, sub: p.type, rows: [
+            ["Speed", p.sog != null ? Math.round(p.sog * 10) / 10 + " kn (" + Math.round(p.sog * 1.852) + " km/h)" : "--"], ["Course", p.cog != null && p.cog < 360 ? Math.round(p.cog) + "°" : "--"], ["Heading", p.hd != null && p.hdv ? Math.round(p.hd) + "°" : "--"],
+            ["Destination", p.dest || "--"], ["Status", NAV_STATUS[p.nav] || "--"],
+            ["Length", v.referencePointA != null && v.referencePointA + v.referencePointB > 0 ? (v.referencePointA + v.referencePointB) + " m" : "--"], ["Draft", v.draught ? (v.draught / 10).toFixed(1) + " m" : "--"],
+            ["MMSI", String(p.mmsi)], ["IMO", p.imo ? String(p.imo) : "--"], ["Position", p.t ? hhmm(p.t) : "--"], ["Source", "Fintraffic / digitraffic.fi, CC BY 4.0"]],
+            link: { href: "https://www.digitraffic.fi/en/marine-traffic/", label: "Source site" } }));
+      };
       let busy = false;
+      function update() {   // what is in view, after the filter: the count and the list
+        if (!ctx.isOn()) return;
+        if (!inView(map, BALTIC, 3.2)) {
+          s.bar.readout(map.getZoom() < 3.2 ? "Zoom in to a region" : "No ships here"); s.items = [];
+          ctx.setItems([], { noun: "ships", empty: "No ships here: zoom to the Baltic Sea" }); track(); return;
+        }
+        const inside = inBounds(map), items = [];
+        s.feats.forEach((f) => { const p = f.properties; if ((s.type === "all" || p.grp === s.type) && inside(f.geometry.coordinates[0], f.geometry.coordinates[1])) items.push(itemOf(f)); });
+        s.items = items;
+        s.bar.readout("<b>" + num(items.length) + "</b>&nbsp;ships");
+        ctx.setItems(items, { noun: items.length === 1 ? "ship" : "ships", empty: "No ships here", sorts: items.length > 1 ? [["Fastest", (a, b) => b.sog - a.sog], ["A to Z", (a, b) => a.title.localeCompare(b.title)]] : undefined });
+        follow(ctx, s, items); track();
+      }
       async function load() {
         if (busy) return;
-        if (!inView(map, BALTIC, 3.2)) { out.textContent = map.getZoom() < 3.2 ? "Zoom in to a region" : "No ship data in view"; return; }
+        if (!inView(map, BALTIC, 3.2)) { update(); return; }
         busy = true;
         try {
           if (!vessels || Date.now() - vesselsAt > 600000) { const v = await ctx.getJSON("https://meri.digitraffic.fi/api/ais/v1/vessels"); vessels = {}; v.forEach((x) => { vessels[x.mmsi] = x; }); vesselsAt = Date.now(); }
           const d = await ctx.getJSON("https://meri.digitraffic.fi/api/ais/v1/locations");
           if (!ctx.isOn()) { busy = false; return; }
-          const feats = d.features.map((f) => {
-            const p = f.properties, v = vessels[p.mmsi] || {}, c = shipClass(v.shipType), sog = p.sog < 102 ? p.sog : null, mv = sog != null && sog >= 0.5 && p.navStat !== 1 && p.navStat !== 5 ? 1 : 0;
-            return pt(f.geometry.coordinates[0], f.geometry.coordinates[1], { mmsi: p.mmsi, name: v.name || "", type: c[0], col: c[1], dest: v.destination || "", sog, hd: p.heading != null && p.heading < 360 ? p.heading : p.cog || 0, mv, t: p.timestampExternal || 0, imo: v.imo || 0 });
+          s.feats = d.features.map((f) => {
+            const p = f.properties, v = vessels[p.mmsi] || {}, c = shipClass(v.shipType), sog = p.sog < 102 ? p.sog : null, mv = sog != null && sog >= 0.5 && p.navStat !== 1 && p.navStat !== 5 ? 1 : 0, hdv = p.heading != null && p.heading < 360;
+            return pt(f.geometry.coordinates[0], f.geometry.coordinates[1], { mmsi: p.mmsi, name: v.name || "", type: c[0], cls: c[0], col: c[1], grp: c[2], bcol: c[3], dest: String(v.destination || "").replace(/\s*[<>=]+\s*/g, " - ").trim(), sog, cog: p.cog, nav: p.navStat, hd: hdv ? p.heading : p.cog || 0, hdv, mv, t: p.timestampExternal || 0, imo: v.imo || 0 });
           });
-          map.getSource("ships").setData(fc(feats)); ctx.notice("");
-          out.innerHTML = "<b>" + feats.length.toLocaleString() + "</b>&nbsp;ships";
+          s.at = Date.now();
+          map.getSource("ships").setData(fc(s.feats)); ctx.notice("");
         } catch (e) { ctx.notice("Ships unavailable"); }
-        busy = false;
+        busy = false; update();
       }
-      s.moved = debounce(load, 500); map.on("moveend", s.moved); load(); s.refresh = setInterval(load, 30000);
+      s.moved = debounce(() => { if (Date.now() - s.at > 20000) load(); else update(); }, 400); map.on("moveend", s.moved); load(); s.refresh = setInterval(load, 30000);
       const click = (e) => {
-        const p = e.features[0].properties, E = ctx.esc;
-        ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.name || "MMSI " + p.mmsi) + "</b>" + E(p.type) + "<div class='m'>" + (p.sog != null ? Math.round(p.sog * 10) / 10 + " kn (" + Math.round(p.sog * 1.852) + " km/h)" : "speed unknown") + (p.dest ? "<br>To " + E(p.dest) : "") + (p.t ? "<br>Position " + E(hhmm(p.t)) : "") + "</div>" +
-          src(E, 'Source: <a href="https://www.digitraffic.fi/en/marine-traffic/" target="_blank" rel="noopener">Fintraffic / digitraffic.fi</a>, CC BY 4.0'));
+        const f = e.features[0], it = itemOf({ properties: f.properties, geometry: { coordinates: f.geometry.coordinates } });
+        openIt(ctx, s.items.find((x) => x.id === it.id) || it);
       };
       s.un = [ctx.pointer("ships", click), ctx.pointer("ships-still", click)];
     },
-    off(ctx) { const s = ctx.state; clearInterval(s.refresh); ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); show(ctx.map, ["ships", "ships-still"], false); },
+    off(ctx) { const s = ctx.state; clearInterval(s.refresh); ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); if (s.bar) s.bar.remove(); ctx.map.setFilter("ships", ["==", ["get", "mv"], 1]); ctx.map.setFilter("ships-still", ["==", ["get", "mv"], 0]); show(ctx.map, ["ships", "ships-still"], false); },
   });
 
   /* =====================================================================================================================================
-     Trains: Finland (Digitraffic) and Norway (Entur), refreshed every 20 s.
+     Trains: Finland (Digitraffic) and Norway (Entur), positions every 20 s. Finland's line, route and delay come from one query of all running trains (every 60 s).
      ===================================================================================================================================== */
-  let fiStationNames = null;
-  const TRAIN_Q = '{"query":"{vehicles(mode:RAIL){line{publicCode} lastUpdated location{latitude longitude} speed originName destinationName vehicleId}}"}';
+  const TRAIN_Q = '{"query":"{vehicles(mode:RAIL){line{publicCode lineName} lastUpdated location{latitude longitude} speed delay originName destinationName vehicleId}}"}';
+  const FI_Q = '{"query":"{ currentlyRunningTrains { trainNumber commuterLineid cancelled trainType { name } timeTableRows { station { name } actualTime differenceInMinutes } } }"}';
+  const delayText = (m) => (m == null ? "--" : m >= 1 ? m + " min late" : m <= -1 ? -m + " min early" : "On time");
+  const FI_TYPE = { IC: "InterCity", S: "Pendolino", PYO: "Night train", P: "Express", H: "Regional", HDM: "Regional", HSM: "Regional", HL: "Commuter", HLV: "Commuter", T: "Freight", MV: "Empty stock", VET: "Locomotive", LIV: "Locomotive", MUV: "Work train", TYO: "Work train" };
+  const stationName = (s) => String(s && s.name || "").replace(/ asema$/, "");
+  let fiTrains = null, fiTrainsAt = 0;
+  async function loadFiTrains(ctx) {   // { trainNumber: { line, type, from, to, delay, cancelled } }
+    if (fiTrains && Date.now() - fiTrainsAt < 60000) return fiTrains;
+    const r = await fetch("https://rata.digitraffic.fi/api/v2/graphql/graphql", { method: "POST", headers: { "content-type": "application/json", "Digitraffic-User": "earthdar-site" }, body: FI_Q });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(), m = {};
+    j.data.currentlyRunningTrains.forEach((t) => {
+      const rows = t.timeTableRows || [], done = rows.filter((x) => x.actualTime), last = done[done.length - 1];
+      m[t.trainNumber] = { line: t.commuterLineid || "", type: t.trainType && t.trainType.name || "", from: stationName(rows[0] && rows[0].station), to: stationName(rows[rows.length - 1] && rows[rows.length - 1].station), delay: last && last.differenceInMinutes != null ? last.differenceInMinutes : null, cancelled: !!t.cancelled };
+    });
+    fiTrains = m; fiTrainsAt = Date.now(); return m;
+  }
   Earthdar.register({
     id: "trains", cat: "transport", label: "Trains", title: "Live Trains", kind: "points", help: "Trains in Finland and Norway; a filled square is moving, an empty one is standing",
     on(ctx) {
@@ -276,46 +417,58 @@
         map.addLayer({ id: "trains-lbl", type: "symbol", source: "trains", minzoom: 7, layout: { "text-field": ["get", "lb"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, 1.5], "text-allow-overlap": false }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 1.6 } });
       }
       show(map, ["trains", "trains-lbl"], true);
-      const out = regionDock(ctx, "trains", [{ label: "Finland", box: FI }, { label: "Norway", box: NO }]);
+      const regions = [{ id: "fi", label: "Finland", box: FI }, { id: "no", label: "Norway", box: NO }];
+      s.mode = "all"; s.feats = []; s.at = 0; s.items = []; s.fi = {};
+      s.bar = ctx.filters([regionGroup(map, regions, 8), { key: "mode", label: "Trains", options: [["all", "All"], ["moving", "Moving"]], value: "all", onChange(v) { s.mode = v; applyMode(); update(); } }], { readout: true });
+      const track = trackRegion(map, s.bar, regions);
+      function applyMode() { const f = s.mode === "moving" ? ["==", ["get", "mv"], 1] : null; map.setFilter("trains", f); map.setFilter("trains-lbl", f); }
+      applyMode();
+      const itemOf = (f) => {
+        const p = f.properties, ll = f.geometry.coordinates.slice(), no = p.c === "no", fi = !no && s.fi[p.n] || {};
+        const line = no ? p.lb : fi.line || fi.type || "", title = no ? "Line " + (p.lb || "?") : fi.line ? "Commuter " + fi.line : (FI_TYPE[fi.type] || fi.type || "Train") + " " + p.n;
+        const route = no ? p.rt || "" : fi.from && fi.to ? fi.from + " to " + fi.to : "";
+        const dm = no ? p.dl : fi.delay;
+        const sub = [route, fi.cancelled ? "Canceled" : dm != null ? delayText(dm) : ""].filter(Boolean).join(" · ") || (no ? "Norway" : "Finland");
+        return lazyItem(s, { id: "t" + p.c + p.n, lngLat: ll, badge: String(line || (no ? "NO" : "FI")).slice(0, 4), badgeColor: p.mv ? "#2fb457" : "#eaf6ff", title, sub, late: fi.cancelled ? 999 : dm == null ? -999 : dm },
+          () => ({ title, sub: no ? "Norway" : "Finland", rows: [["Line", no ? p.lb || "--" : fi.line || FI_TYPE[fi.type] || fi.type || "--"]].concat(no ? [] : [["Train", String(p.n)]], [["Route", route || "--"], ["Delay", fi.cancelled ? "Canceled" : delayText(dm)], ["Speed", p.sp >= 0 ? kmh(p.sp) : "--"]], no ? [] : [["Status", p.mv ? "Moving" : "Standing"]], [["Updated", p.t ? hhmm(p.t) : "--"], ["Source", no ? "Entur, NLOD" : "Fintraffic / digitraffic.fi, CC BY 4.0"]]),
+            link: no ? { href: "https://developer.entur.org/", label: "Source site" } : { href: "https://www.digitraffic.fi/en/railway-traffic/", label: "Source site" } }));
+      };
       let busy = false;
+      function update() {
+        if (!ctx.isOn()) return;
+        const wantFI = inView(map, FI, 3.2), wantNO = inView(map, NO, 3.2);
+        if (!wantFI && !wantNO) {
+          s.bar.readout(map.getZoom() < 3.2 ? "Zoom in to a region" : "No trains here"); s.items = [];
+          ctx.setItems([], { noun: "trains", empty: "No trains here: zoom to Finland or Norway" }); track(); return;
+        }
+        const inside = inBounds(map), items = [];
+        s.feats.forEach((f) => { const p = f.properties; if ((s.mode === "all" || p.mv === 1) && inside(f.geometry.coordinates[0], f.geometry.coordinates[1])) items.push(itemOf(f)); });
+        s.items = items;
+        s.bar.readout("<b>" + num(items.length) + "</b>&nbsp;trains");
+        ctx.setItems(items, { noun: items.length === 1 ? "train" : "trains", empty: "No trains here", sorts: items.length > 1 ? [["Late first", (a, b) => b.late - a.late], ["A to Z", (a, b) => a.title.localeCompare(b.title)]] : undefined });
+        follow(ctx, s, items); track();
+      }
       async function load() {
         if (busy) return;
         const wantFI = inView(map, FI, 3.2), wantNO = inView(map, NO, 3.2);
-        if (!wantFI && !wantNO) { out.textContent = map.getZoom() < 3.2 ? "Zoom in to a region" : "No train data in view"; return; }
+        if (!wantFI && !wantNO) { update(); return; }
         busy = true;
         const feats = []; let failed = 0;
         await Promise.all([
-          wantFI && ctx.getJSON("https://rata.digitraffic.fi/api/v1/train-locations/latest/").then((a) => a.forEach((t) => feats.push(pt(t.location.coordinates[0], t.location.coordinates[1], { c: "fi", n: t.trainNumber, dd: t.departureDate, lb: String(t.trainNumber), mv: t.speed > 0 ? 1 : 0, sp: t.speed, t: t.timestamp })))).catch(() => failed++),
+          wantFI && Promise.all([ctx.getJSON("https://rata.digitraffic.fi/api/v1/train-locations/latest/"), loadFiTrains(ctx).catch(() => s.fi)]).then(([a, info]) => { s.fi = info; a.forEach((t) => feats.push(pt(t.location.coordinates[0], t.location.coordinates[1], { c: "fi", n: t.trainNumber, dd: t.departureDate, lb: String(t.trainNumber), mv: t.speed > 0 ? 1 : 0, sp: t.speed, t: t.timestamp }))); }).catch(() => failed++),
           wantNO && fetch("https://api.entur.io/realtime/v1/vehicles/graphql", { method: "POST", headers: { "content-type": "application/json", "ET-Client-Name": "earthdar-site" }, body: TRAIN_Q }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then((j) => j.data.vehicles.forEach((v) => feats.push(pt(v.location.longitude, v.location.latitude, { c: "no", n: v.vehicleId, lb: (v.line && v.line.publicCode) || "", mv: v.speed == null ? 1 : v.speed > 0 ? 1 : 0, sp: -1, t: v.lastUpdated, o: v.originName || "", d: v.destinationName || "" })))).catch(() => failed++),
+            .then((j) => j.data.vehicles.forEach((v) => feats.push(pt(v.location.longitude, v.location.latitude, { c: "no", n: v.vehicleId, lb: (v.line && v.line.publicCode) || "", rt: (v.line && v.line.lineName) || "", dl: v.delay == null ? null : Math.round(v.delay / 60), mv: v.speed == null ? 1 : v.speed > 0 ? 1 : 0, sp: v.speed == null ? -1 : Math.round(v.speed * 3.6), t: v.lastUpdated })))).catch(() => failed++),
         ]);
-        if (ctx.isOn()) {
-          map.getSource("trains").setData(fc(feats));
-          out.innerHTML = "<b>" + feats.length.toLocaleString() + "</b>&nbsp;trains"; ctx.notice(failed ? "Some train data is unavailable" : "");
-        }
-        busy = false;
+        if (ctx.isOn()) { s.feats = feats; s.at = Date.now(); map.getSource("trains").setData(fc(feats)); ctx.notice(failed ? "Some train data is unavailable" : ""); }
+        busy = false; update();
       }
-      s.moved = debounce(load, 500); map.on("moveend", s.moved); load(); s.refresh = setInterval(load, 20000);
-      s.un = [ctx.pointer("trains", async (e) => {
-        const p = e.features[0].properties, E = ctx.esc, at = e.features[0].geometry.coordinates.slice();
-        const speed = p.sp >= 0 ? "<br>" + kmh(p.sp) : "";
-        if (p.c === "no") {
-          ctx.popup(at, "<b>Line " + E(p.lb || "?") + "</b>" + E(p.o && p.d ? p.o + " to " + p.d : "Norway") + "<div class='m'>Updated " + E(hhmm(p.t)) + speed + "</div>" + src(E, 'Source: <a href="https://developer.entur.org/" target="_blank" rel="noopener">Entur</a>, NLOD'));
-          return;
-        }
-        const credit = src(E, 'Source: <a href="https://www.digitraffic.fi/en/railway-traffic/" target="_blank" rel="noopener">Fintraffic / digitraffic.fi</a>, CC BY 4.0');
-        const pop = ctx.popup(at, "<b>Train " + E(p.n) + "</b>Finland<div class='m'>Updated " + E(hhmm(p.t)) + speed + "</div>" + credit);
-        try {   // what train it is and where it goes: the timetable of this one train, and the station names (once)
-          if (!fiStationNames) fiStationNames = ctx.getJSON("https://rata.digitraffic.fi/api/v1/metadata/stations").then((a) => { const m = {}; a.forEach((x) => { m[x.stationShortCode] = x.stationName.replace(/ asema$/, ""); }); return m; });
-          const [tr, names] = await Promise.all([ctx.getJSON("https://rata.digitraffic.fi/api/v1/trains/" + p.dd + "/" + p.n), fiStationNames]);
-          const t = tr[0]; if (!t || !pop.isOpen()) return;
-          const rows = t.timeTableRows || [], a = rows[0], z = rows[rows.length - 1];
-          const name = t.commuterLineID ? "Commuter line " + t.commuterLineID : t.trainType + " " + p.n;
-          pop.setHTML("<b>" + E(name) + "</b>" + (a && z ? E((names[a.stationShortCode] || a.stationShortCode) + " to " + (names[z.stationShortCode] || z.stationShortCode)) : "Finland") + "<div class='m'>Train " + E(p.n) + " · updated " + E(hhmm(p.t)) + speed + "</div>" + credit);
-        } catch (err) { /* the short card stays */ }
+      s.moved = debounce(() => { if (Date.now() - s.at > 15000) load(); else update(); }, 400); map.on("moveend", s.moved); load(); s.refresh = setInterval(load, 20000);
+      s.un = [ctx.pointer("trains", (e) => {
+        const f = e.features[0], it = itemOf({ properties: f.properties, geometry: { coordinates: f.geometry.coordinates } });
+        openIt(ctx, s.items.find((x) => x.id === it.id) || it);
       })];
     },
-    off(ctx) { const s = ctx.state; clearInterval(s.refresh); ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); show(ctx.map, ["trains", "trains-lbl"], false); },
+    off(ctx) { const s = ctx.state; clearInterval(s.refresh); ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); if (s.bar) s.bar.remove(); ctx.map.setFilter("trains", null); ctx.map.setFilter("trains-lbl", null); show(ctx.map, ["trains", "trains-lbl"], false); },
   });
 
   /* =====================================================================================================================================
@@ -334,37 +487,50 @@
           "circle-color": ["step", ["get", "kw"], "#74c0fc", 22, "#339af0", 50, "#f76707", 150, "#c2255c"] } });
       }
       show(map, ["ev-cluster", "ev-count", "ev-pt"], true);
-      const root = ctx.dock("ev"); root.innerHTML = '<div class="readout">--</div>'; const out = root.querySelector(".readout");
+      s.bar = ctx.filters([], { readout: true }); s.bar.readout("--"); s.items = [];
       let man;
-      try { man = await ctx.getJSON("/data/ev/manifest.json"); } catch (e) { out.textContent = "Charging station data is not published yet"; return; }
+      try { man = await ctx.getJSON("/data/ev/manifest.json"); } catch (e) { if (ctx.isOn()) { s.bar.readout("Not published yet"); ctx.setItems([], { noun: "stations", empty: "Charging station data is not published yet" }); } return; }
       if (!ctx.isOn()) return;
       const have = new Set(man.cells), got = {}; let busy = false;
+      const kwColor = (kw) => (kw >= 150 ? "#f06595" : kw >= 50 ? "#ffa94d" : kw >= 22 ? "#74c0fc" : "#a5d8ff");
+      const itemOf = (r) => {   // r = [lon, lat, kw, connector type ids, operator id, OCM id, title]
+        const types = r[3].map((i) => man.ct[i]).filter(Boolean), op = r[4] && man.op[r[4]] || "", ll = [r[0], r[1]], nm = r[6] || "Charging station";
+        return lazyItem(s, { id: "e" + r[5], lngLat: ll, badge: r[2] ? String(Math.round(r[2])) : "?", badgeColor: kwColor(r[2]), title: nm, sub: [op, r[2] ? "up to " + Math.round(r[2]) + " kW" : ""].filter(Boolean).join(" · ") || "Power unknown", kw: r[2] || 0 },
+          () => ({ title: nm, sub: op, rows: [["Power", r[2] ? "Up to " + Math.round(r[2]) + " kW" : "--"], ["Connectors", types.slice(0, 4).join(", ") || "--"], ["Operator", op || "--"], ["Position", readLL(ll)], ["Source", "Open Charge Map contributors, CC BY 4.0"]], link: { href: "https://openchargemap.org/site/poi/details/" + Number(r[5]), label: "Open Charge Map" } }));
+      };
+      function update() {
+        if (!ctx.isOn()) return;
+        if (map.getZoom() < 5) { s.bar.readout("Zoom in to a region"); s.items = []; ctx.setItems([], { noun: "stations", empty: "No stations here: zoom in to a region" }); return; }
+        const inside = inBounds(map), items = [];
+        (s.rows || []).forEach((r) => { if (inside(r[0], r[1])) items.push(itemOf(r)); });
+        const dist = fromCenter(map); items.forEach((it) => { it.d = dist(it.lngLat[0], it.lngLat[1]); });
+        s.items = items; s.bar.readout("<b>" + num(items.length) + "</b>&nbsp;stations");
+        ctx.setItems(items, { noun: items.length === 1 ? "station" : "stations", empty: "No stations here", sorts: items.length > 1 ? [["Nearest", (a, b) => a.d - b.d], ["Fastest", (a, b) => b.kw - a.kw]] : undefined });
+      }
       async function load() {
         if (busy) return;
-        if (map.getZoom() < 5) { out.textContent = "Zoom in to see charging stations"; map.getSource("ev").setData(fc([])); s.shown = ""; return; }
+        if (map.getZoom() < 5) { map.getSource("ev").setData(fc([])); s.shown = ""; s.rows = []; update(); return; }
         const b = map.getBounds(), x0 = Math.floor((b.getWest() + 180) / 5), x1 = Math.floor((b.getEast() + 180) / 5), y0 = Math.floor((Math.max(-90, b.getSouth()) + 90) / 5), y1 = Math.floor((Math.min(89.99, b.getNorth()) + 90) / 5);
         const keys = []; for (let x = x0; x <= x1 && keys.length < 40; x++) for (let y = y0; y <= y1; y++) { const k = ((x % 72) + 72) % 72 + "_" + y; if (have.has(k)) keys.push(k); }
-        const sig = keys.join(","); if (sig === s.shown) return;
+        const sig = keys.join(","); if (sig === s.shown) { update(); return; }
         busy = true;
         try {
           await Promise.all(keys.filter((k) => !got[k]).map(async (k) => { got[k] = await ctx.getJSON("/data/ev/cells/" + k + ".json"); }));
           if (!ctx.isOn()) { busy = false; return; }
-          const feats = []; keys.forEach((k) => got[k].forEach((r) => feats.push(pt(r[0], r[1], { id: r[5], t: r[6], kw: r[2], ct: r[3].join(","), op: r[4] }))));
-          map.getSource("ev").setData(fc(feats)); s.shown = sig;
-          out.innerHTML = "<b>" + feats.length.toLocaleString() + "</b>&nbsp;stations"; ctx.notice("");
+          const feats = [], rows = []; keys.forEach((k) => got[k].forEach((r) => { rows.push([r[0], r[1], r[2], r[3], r[4], r[5], r[6]]); feats.push(pt(r[0], r[1], { id: r[5], t: r[6], kw: r[2], ct: r[3].join(","), op: r[4] })); }));
+          s.rows = rows; map.getSource("ev").setData(fc(feats)); s.shown = sig; ctx.notice("");
         } catch (e) { ctx.notice("Charging stations unavailable"); }
-        busy = false;
+        busy = false; update();
       }
       s.moved = debounce(load, 400); map.on("moveend", s.moved); load();
       s.un = [
         ctx.pointer("ev-pt", (e) => {
-          const p = e.features[0].properties, E = ctx.esc, types = String(p.ct || "").split(",").filter(Boolean).map((i) => man.ct[i]).filter(Boolean);
-          ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.t || "Charging station") + "</b>" + E(man.op[p.op] && p.op ? man.op[p.op] : "") + "<div class='m'>" + (p.kw ? "Up to " + Math.round(p.kw) + " kW" : "Power unknown") + (types.length ? "<br>" + E(types.slice(0, 4).join(", ")) : "") + "</div>" +
-            src(E, 'Source: <a href="https://openchargemap.org/site/poi/details/' + Number(p.id) + '" target="_blank" rel="noopener">Open Charge Map</a> contributors, CC BY 4.0'));
+          const id = Number(e.features[0].properties.id), r = (s.rows || []).find((x) => x[5] === id); if (!r) return;
+          const it = itemOf(r); openIt(ctx, s.items.find((x) => x.id === it.id) || it);
         }),
         ctx.pointer("ev-cluster", (e) => { const c = e.features[0], at = c.geometry.coordinates.slice(); Promise.resolve(map.getSource("ev").getClusterExpansionZoom(c.properties.cluster_id)).then((z) => map.easeTo({ center: at, zoom: Math.min(z + 0.3, 16), duration: 600 })).catch(() => {}); }),
       ];
     },
-    off(ctx) { const s = ctx.state; ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); show(ctx.map, ["ev-cluster", "ev-count", "ev-pt"], false); },
+    off(ctx) { const s = ctx.state; if (s.moved) ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); if (s.bar) s.bar.remove(); show(ctx.map, ["ev-cluster", "ev-count", "ev-pt"], false); },
   });
 })();

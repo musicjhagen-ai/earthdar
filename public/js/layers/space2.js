@@ -89,11 +89,11 @@
         { id: "launch-pads", type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["get", "n"], 1, 8, 6, 13], "circle-color": ["get", "color"], "circle-stroke-color": "#000", "circle-stroke-width": 2 } },
       ]);
       show(map, ["launch-halo", "launch-pads"], true);
-      const root = ctx.dock("next");
-      root.innerHTML = '<div class="tabs"><button type="button" data-a="prev" aria-label="Earlier launch">&#9664;</button><button type="button" data-a="go" aria-label="Show on map" title="Show on map" style="white-space:nowrap">--</button><button type="button" data-a="next" aria-label="Later launch">&#9654;</button></div>';
-      const goBtn = root.querySelector('[data-a="go"]');
-      let rows = [], list = [], idx = 0;
+      const bar = ctx.filters([], { readout: true }); s.bar = bar;
+      let rows = [], list = [];
       const when = (r) => Date.parse(r.net);
+      const coarse = (ms) => { const neg = ms < 0, a = Math.abs(ms) / 1000, d = Math.floor(a / 86400), h = Math.floor((a % 86400) / 3600), m = Math.floor((a % 3600) / 60); return "T" + (neg ? "+" : "-") + (d ? d + "d " + h + "h" : h ? h + "h " + m + "m" : m + "m"); };
+      const stamp = (r) => new Date(r.net).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       const render = () => {
         const feats = {};
         list.forEach((r) => { const k = r.lat + "," + r.lon; (feats[k] = feats[k] || { r: [], lat: r.lat, lon: r.lon }).r.push(r); });
@@ -101,41 +101,47 @@
           return { type: "Feature", geometry: { type: "Point", coordinates: [g.lon, g.lat] }, properties: { color: STATUS[first.st] || "#adb5bd", n: g.r.length, soon: soon ? 1 : 0, pad: first.pad, loc: first.loc, ids: g.r.map((r) => r.id).join(",") } }; });
         map.getSource("launch-pads").setData({ type: "FeatureCollection", features: out });
       };
+      // the next launch and its countdown, live, in the bar
       const tick = () => {
-        const r = list[idx], cut = window.innerWidth < 500 ? 18 : 34;
-        goBtn.textContent = r ? (r.name.length > cut ? r.name.slice(0, cut - 1) + "…" : r.name) + " · " + countdown(when(r) - Date.now()) : "No launches";
-        const open = document.querySelector(".launch-cd");
-        if (open) open.textContent = countdown(when(list.find((x) => x.id === open.dataset.id) || list[0]) - Date.now());
+        const r = list.find((x) => when(x) > Date.now() - 36e5) || list[0], cut = window.innerWidth < 500 ? 18 : 34;
+        bar.readout(r ? "<b>" + E(r.name.length > cut ? r.name.slice(0, cut - 1) + "…" : r.name) + "</b>&nbsp;" + countdown(when(r) - Date.now()) : "No launches");
       };
+      const item = (r) => ({
+        id: r.id, lngLat: [r.lon, r.lat], time: when(r), badge: r.st || "TBD", badgeColor: STATUS[r.st] || "#adb5bd", title: r.name, sub: coarse(when(r) - Date.now()) + " · " + stamp(r),
+        detail: () => ({
+          title: r.name, sub: [r.lsp, r.rocket].filter(Boolean).join(" · "), link: /^https:\/\//.test("https://spacelaunchnow.me/launch/" + r.slug) ? { href: "https://spacelaunchnow.me/launch/" + r.slug, label: "Launch page" } : null,
+          rows: [["Countdown", countdown(when(r) - Date.now())], ["Launch", stamp(r) + (r.prec && r.prec !== "MIN" && r.prec !== "SEC" ? " (" + r.prec + ")" : "")], ["Status", r.stName || r.st || ""], ["Pad", r.pad || ""], ["Location", r.loc || ""],
+              ["Orbit", r.orbit && r.orbit !== "N/A" ? r.orbit : ""], ["Mission", r.mission && r.mission !== r.name ? r.mission : ""]].filter((x) => x[1]),
+        }),
+      });
       const refresh = async () => {
         try {
           const d = await launchData(ctx); if (!ctx.isOn()) return;
           rows = d.rows; ctx.notice(d.stale ? "Showing the saved launch list" : "");
           const cut = Date.now() - 12 * 36e5;
           list = rows.filter((r) => r.lat != null && r.lon != null && when(r) > cut).sort((a, b) => when(a) - when(b));
-          idx = Math.min(idx, Math.max(0, list.length - 1)); render(); tick();
+          render(); tick();
+          ctx.setItems(list.map(item), { noun: "launches", empty: "No launches listed", sorts: [["Soonest", (a, b) => a.time - b.time], ["Latest", (a, b) => b.time - a.time]] });
         } catch (e) { ctx.notice("Launch list unavailable"); }
       };
-      const card = (r) => "<b>" + E(r.name) + "</b>" + E([r.lsp, r.rocket].filter(Boolean).join(" · ")) + "<div class='m'><span class='launch-cd' data-id='" + E(r.id) + "'>" + countdown(when(r) - Date.now()) + "</span><br>" +
-        E(new Date(r.net).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })) + (r.prec && r.prec !== "MIN" && r.prec !== "SEC" ? " (" + E(r.prec) + ")" : "") + " · " + E(r.stName || r.st || "") +
-        (r.orbit && r.orbit !== "N/A" ? "<br>" + E(r.orbit) : "") + (r.mission && r.mission !== r.name ? "<br>" + E(r.mission) : "") + "</div>";
-      const open = (r) => { map.flyTo({ center: [r.lon, r.lat], zoom: Math.max(map.getZoom(), 4) }); ctx.popup([r.lon, r.lat], "<div class='m'>" + E(r.pad || "") + (r.loc ? " · " + E(r.loc) : "") + "</div>" + card(r) + link(E, "https://spacelaunchnow.me/launch/" + r.slug, "Launch page")); };
-      root.addEventListener("click", (e) => { const a = e.target.dataset && e.target.dataset.a; if (!a || !list.length) return; if (a === "prev") idx = (idx + list.length - 1) % list.length; else if (a === "next") idx = (idx + 1) % list.length; tick(); open(list[idx]); });
       await refresh();
-      s.t = setInterval(tick, 1000); s.r = setInterval(refresh, 30 * 60000); s.soon = setInterval(render, 5 * 60000);
+      s.t = setInterval(tick, 1000); s.r = setInterval(refresh, 30 * 60000); s.soon = setInterval(() => { render(); if (list.length) ctx.setItems(list.map(item), { noun: "launches", empty: "No launches listed", sorts: [["Soonest", (a, b) => a.time - b.time], ["Latest", (a, b) => b.time - a.time]] }); }, 60000);
       s.un = ctx.pointer("launch-pads", (e) => {
-        const ids = e.features[0].properties.ids.split(","), here = list.filter((r) => ids.includes(r.id));
-        ctx.popup(e.features[0].geometry.coordinates, "<div class='m'>" + E(e.features[0].properties.pad || "") + (e.features[0].properties.loc ? " · " + E(e.features[0].properties.loc) : "") + "</div>" +
-          here.slice(0, 4).map((r) => card(r)).join("<hr>") + (here.length > 4 ? "<div class='m'>and " + (here.length - 4) + " more</div>" : "") + "Launch data: The Space Devs, Launch Library 2");
+        const p = e.features[0].properties, ids = p.ids.split(","), here = list.filter((r) => ids.includes(r.id));
+        if (here.length === 1) return ctx.openItem(here[0].id);
+        const node = document.createElement("div");
+        node.innerHTML = '<div class="rows">' + here.map((r) => '<button type="button" class="row" data-id="' + E(r.id) + '"><i class="badge" style="background:' + E(STATUS[r.st] || "#adb5bd") + '">' + E(r.st || "TBD") + '</i><span class="t">' + E(r.name) + '</span><span class="s">' + E(coarse(when(r) - Date.now()) + " · " + stamp(r)) + "</span></button>").join("") + "</div>";
+        node.onclick = (ev) => { const b = ev.target.closest(".row"); if (b) ctx.openItem(b.dataset.id); };
+        ctx.panel.open({ title: p.pad || "Launch pad", node, lngLat: e.features[0].geometry.coordinates });
       });
     },
-    off(ctx) { const s = ctx.state; clearInterval(s.t); clearInterval(s.r); clearInterval(s.soon); if (s.un) s.un(); show(ctx.map, ["launch-halo", "launch-pads"], false); },
+    off(ctx) { const s = ctx.state; clearInterval(s.t); clearInterval(s.r); clearInterval(s.soon); if (s.un) s.un(); if (s.bar) s.bar.remove(); show(ctx.map, ["launch-halo", "launch-pads"], false); },
   });
 
   /* ---------- Sun and Moon: click any place ---------- */
   const PHASES = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
   const phaseName = (deg) => PHASES[Math.round(deg / 45) % 8];
-  function sunMoonHtml(lat, lon, day, tz) {
+  function sunMoonRows(lat, lon, day, tz) {
     const A = Astronomy, obs = new A.Observer(lat, lon, 0), noon = Date.UTC(day.y, day.m, day.d, 12);
     const start = new Date(Date.UTC(day.y, day.m, day.d) - offsetMs(tz, noon));
     const ev = (fn) => { try { const r = fn(); return r ? r.date || r.time.date : null; } catch (e) { return null; } };
@@ -149,8 +155,7 @@
     if (!rise && !set) note = altAt(A.Body.Sun, noonT || new Date(noon)) > 0 ? "The Sun does not set" : "The Sun does not rise";
     const mid = new Date(noon - offsetMs(tz, noon)), ph = A.MoonPhase(mid), il = A.Illumination(A.Body.Moon, mid).phase_fraction;
     const full = A.SearchMoonPhase(180, mid, 40), nw = A.SearchMoonPhase(0, mid, 40), dm = (t) => (t ? t.date.toLocaleDateString([], { month: "short", day: "numeric", timeZone: tz }) : "--");
-    return "<table class='fc'>" + rows.map((r) => "<tr><td>" + r[0] + "</td><td>" + hhmm(r[1], tz) + "</td></tr>").join("") + "</table>" + (note ? "<div class='m'>" + note + "</div>" : "") +
-      "<div class='m'>Moon " + Math.round(il * 100) + "% · " + phaseName(ph) + "<br>Full " + dm(full) + " · New " + dm(nw) + "</div>";
+    return rows.map((r) => [r[0], hhmm(r[1], tz)]).concat(note ? [["Note", note]] : [], [["Moon", Math.round(il * 100) + "% · " + phaseName(ph)], ["Full moon", dm(full)], ["New moon", dm(nw)]]);
   }
   function subPoint(body, date) {
     const A = Astronomy, t = A.MakeTime(date), v = A.GeoVector(body, t, true), q = A.EquatorFromVector(A.RotateVector(A.Rotation_EQJ_EQD(t), v));
@@ -164,44 +169,39 @@
       ensure(map, "sunmoon", [
         { id: "sunmoon-moon", type: "circle", filter: ["==", ["get", "k"], "moon"], paint: { "circle-radius": 9, "circle-color": "#f1f3f5", "circle-stroke-color": "#000", "circle-stroke-width": 2 } },
         { id: "sunmoon-sun", type: "circle", filter: ["==", ["get", "k"], "sun"], paint: { "circle-radius": 10, "circle-color": "#ffd43b", "circle-stroke-color": "#000", "circle-stroke-width": 2 } },
-        { id: "sunmoon-pick", type: "circle", filter: ["==", ["get", "k"], "pick"], paint: { "circle-radius": 6, "circle-color": "#2fb457", "circle-stroke-color": "#000", "circle-stroke-width": 2 } },
       ]);
-      show(map, ["sunmoon-moon", "sunmoon-sun", "sunmoon-pick"], true);
-      const root = ctx.dock("day");
-      root.innerHTML = '<div class="tabs"><button type="button" data-a="-1" aria-label="Previous day">&#9664;</button><button type="button" data-a="0" aria-label="Today" style="min-width:130px">Today</button><button type="button" data-a="1" aria-label="Next day">&#9654;</button></div><div class="readout">--</div>';
-      const label = root.querySelector('[data-a="0"]'), readout = root.querySelector(".readout");
+      show(map, ["sunmoon-moon", "sunmoon-sun"], true);
+      const sameDay = () => s.day.toDateString() === new Date().toDateString();
       s.day = new Date(); s.day.setHours(12, 0, 0, 0);
       s.pick = null;
+      const bar = ctx.filters([{ key: "day", label: "Day", value: "0", options: [["-1", "Previous"], ["0", "Today"], ["1", "Next"]], onChange: (v) => {
+        if (v === "0") { s.day = new Date(); s.day.setHours(12, 0, 0, 0); } else s.day = new Date(s.day.getTime() + Number(v) * 864e5);
+        bar.set("day", sameDay() ? "0" : ""); paintMap(); showPick();
+      } }], { readout: true });
+      s.bar = bar;
       await loadAstro().catch(() => ctx.notice("Sun and Moon math failed to load"));
       if (!window.Astronomy || !ctx.isOn()) return;
       const dayOf = () => ({ y: s.day.getFullYear(), m: s.day.getMonth(), d: s.day.getDate() });
       const feats = () => {
         const now = new Date(), f = [["sun", subPoint(Astronomy.Body.Sun, now)], ["moon", subPoint(Astronomy.Body.Moon, now)]].map((x) => ({ type: "Feature", geometry: { type: "Point", coordinates: x[1] }, properties: { k: x[0] } }));
-        if (s.pick) f.push({ type: "Feature", geometry: { type: "Point", coordinates: s.pick }, properties: { k: "pick" } });
         return { type: "FeatureCollection", features: f };
       };
-      const moonNow = () => { const m = new Date(), il = Astronomy.Illumination(Astronomy.Body.Moon, m).phase_fraction; readout.innerHTML = "<span>Moon <b>" + Math.round(il * 100) + "%</b> · " + phaseName(Astronomy.MoonPhase(m)) + "</span>"; };
+      const moonNow = () => { const m = sameDay() ? new Date() : new Date(s.day), il = Astronomy.Illumination(Astronomy.Body.Moon, m).phase_fraction; bar.readout((sameDay() ? "" : E(s.day.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" })) + " · ") + "Moon <b>" + Math.round(il * 100) + "%</b> · " + phaseName(Astronomy.MoonPhase(m))); };
       const paintMap = () => { map.getSource("sunmoon").setData(feats()); moonNow(); };
       const showPick = async () => {
         if (!s.pick) return;
         await TZ.load();
         const [lng, lat] = s.pick, tz = zoneOf(lng, lat), noon = Date.UTC(dayOf().y, dayOf().m, dayOf().d, 12);
-        let html;
-        try { html = sunMoonHtml(lat, lng, dayOf(), tz); } catch (e) { html = "<div class='m'>No result for this place</div>"; }
-        ctx.popup([lng, lat], "<b>" + Math.abs(lat).toFixed(2) + (lat >= 0 ? "N " : "S ") + Math.abs(lng).toFixed(2) + (lng >= 0 ? "E" : "W") + "</b><div class='m'>" + E(s.day.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })) + " · " + E(utcLabel(tz, noon)) + "</div>" + html);
+        let rows;
+        try { rows = sunMoonRows(lat, lng, dayOf(), tz); } catch (e) { rows = [["Result", "None for this place"]]; }
+        ctx.detail({ lngLat: [lng, lat], fly: false, onClose: () => { s.pick = null; }, title: Math.abs(lat).toFixed(2) + (lat >= 0 ? "° N, " : "° S, ") + Math.abs(lng).toFixed(2) + (lng >= 0 ? "° E" : "° W"), sub: s.day.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }) + " · " + utcLabel(tz, noon), rows });
       };
-      const setLabel = () => { const t = new Date(); label.textContent = s.day.toDateString() === t.toDateString() ? "Today" : s.day.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }); };
-      root.querySelector(".tabs").addEventListener("click", (e) => {
-        const a = e.target.dataset && e.target.dataset.a; if (a === undefined) return;
-        if (a === "0") { s.day = new Date(); s.day.setHours(12, 0, 0, 0); } else s.day = new Date(s.day.getTime() + Number(a) * 864e5);
-        setLabel(); showPick();
-      });
-      s.click = (e) => { s.pick = [e.lngLat.lng, e.lngLat.lat]; map.getSource("sunmoon").setData(feats()); showPick(); };
+      s.click = (e) => { s.pick = [e.lngLat.lng, e.lngLat.lat]; showPick(); };
       map.on("click", s.click);
       paintMap(); s.t = setInterval(paintMap, 30000);
       TZ.load();   // fetched in the background so that the first click is quick
     },
-    off(ctx) { const s = ctx.state; clearInterval(s.t); if (s.click) ctx.map.off("click", s.click); show(ctx.map, ["sunmoon-moon", "sunmoon-sun", "sunmoon-pick"], false); },
+    off(ctx) { const s = ctx.state; clearInterval(s.t); if (s.bar) s.bar.remove(); if (s.click) ctx.map.off("click", s.click); show(ctx.map, ["sunmoon-moon", "sunmoon-sun"], false); },
   });
 
   /* ---------- eclipse paths: NASA GSFC / Fred Espenak ---------- */
@@ -216,9 +216,9 @@
         { id: "ecl-pt", type: "circle", filter: ["==", ["get", "g"], "pt"], paint: { "circle-radius": ["case", ["==", ["get", "sel"], 1], 9, 5], "circle-color": ["case", ["==", ["get", "sel"], 1], "#2fb457", "#fff"], "circle-stroke-color": "#000", "circle-stroke-width": 2 } },
       ], ctx.firstSymbol());
       show(map, ["ecl-band", "ecl-line", "ecl-pt"], true);
-      const root = ctx.dock("pick");
-      root.innerHTML = '<div class="tabs"><button type="button" data-a="-1" aria-label="Earlier eclipse">&#9664;</button><button type="button" data-a="0" aria-label="Show on map" style="min-width:200px">--</button><button type="button" data-a="1" aria-label="Later eclipse">&#9654;</button></div><div class="readout">--</div>';
-      const btn = root.querySelector('[data-a="0"]'), out = root.querySelector(".readout");
+      const bar = ctx.filters([{ key: "step", label: "Eclipse", value: "", options: [["-1", "Previous"], ["1", "Next"]], onChange: (v) => { bar.set("step", ""); select((s.i + Number(v) + s.list.length) % s.list.length); } }], { readout: true });
+      s.bar = bar; bar.readout("--");
+      s.legend = ctx.legend({ key: "eclipse-kind", lo: "Total", hi: "Annular", grad: "linear-gradient(90deg,#7048e8 50%,#f76707 50%)" });
       const d = await ctx.getJSON("/data/static/eclipses.json");
       if (!ctx.isOn()) return;
       const list = d.eclipses.filter((x) => Date.parse(x.peak) > Date.now() - 864e5);
@@ -236,15 +236,25 @@
         });
         map.getSource("eclipses").setData({ type: "FeatureCollection", features: f });
         const x = list[s.i];
-        btn.textContent = x ? when(x) + " · " + (KIND[x.kind] || x.kind) : "No eclipses";
-        out.innerHTML = "<span>" + (x ? (x.durationSec ? "<b>" + Math.floor(x.durationSec / 60) + "m " + pad(x.durationSec % 60) + "s</b> · " + Math.round(x.widthKm) + " km wide" : "partial: greatest point") : "") + "</span>";
+        bar.readout(x ? "<b>" + E(when(x)) + "</b> · " + E(KIND[x.kind] || x.kind) + (x.durationSec ? " · " + Math.floor(x.durationSec / 60) + "m " + pad(x.durationSec % 60) + "s · " + Math.round(x.widthKm) + " km wide" : "") : "No eclipses");
       };
+      const COLOR = { total: "#7048e8", annular: "#f76707", partial: "#adb5bd", hybrid: "#2fb457" };
+      const select = (i) => { s.i = i; draw(); fly(); };
+      const item = (x, n) => ({
+        id: String(n), lngLat: [x.lon, x.lat], time: Date.parse(x.peak), badge: (KIND[x.kind] || x.kind).charAt(0), badgeColor: COLOR[x.kind] || "#adb5bd", title: when(x), sub: (KIND[x.kind] || x.kind) + (x.durationSec ? " · " + Math.floor(x.durationSec / 60) + "m " + pad(x.durationSec % 60) + "s" : ""),
+        detail: () => {
+          select(n);
+          return {
+            fly: false,   // the eclipse flies to its own path
+            title: when(x), sub: (KIND[x.kind] || x.kind) + " solar eclipse",
+            rows: [["Type", KIND[x.kind] || x.kind], ["Greatest", new Date(x.peak).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", timeZone: "UTC" }) + " UTC"], ["Place", Math.abs(x.lat).toFixed(1) + "° " + (x.lat >= 0 ? "N" : "S") + ", " + Math.abs(x.lon).toFixed(1) + "° " + (x.lon >= 0 ? "E" : "W")],
+            ["Sun covered", Math.round((x.obscuration || 0) * 100) + "%"]].concat(x.durationSec ? [["Duration", Math.floor(x.durationSec / 60) + "m " + pad(x.durationSec % 60) + "s"], ["Path width", Math.round(x.widthKm) + " km (" + Math.round(x.widthKm * 0.621371) + " mi)"]] : [["Path", "Partial only"]]),
+          };
+        },
+      });
       const fly = () => { const x = list[s.i]; if (!x) return; const c = x.path ? x.path.center[Math.floor(x.path.center.length / 2)] : null, mid = c ? c[Math.floor(c.length / 2)] : [x.lon, x.lat]; map.flyTo({ center: mid, zoom: Math.min(map.getZoom(), 2.2) }); };
       draw();
-      root.querySelector(".tabs").addEventListener("click", (e) => {
-        const a = e.target.dataset && e.target.dataset.a; if (a === undefined || !list.length) return;
-        s.i = (s.i + Number(a) + list.length) % list.length; draw(); fly();
-      });
+      ctx.setItems(list.map(item), { noun: "eclipses", empty: "No eclipses listed", sorts: [["Soonest", (a, b) => a.time - b.time], ["Latest", (a, b) => b.time - a.time]] });
       s.click = async (e) => {
         const x = list[s.i]; if (!x) return;
         try { await loadAstro(); } catch (err) { return; }
@@ -252,19 +262,18 @@
         const lat = e.lngLat.lat, lng = e.lngLat.lng, tz = zoneOf(lng, lat), obs = new Astronomy.Observer(lat, lng, 0), peak = Date.parse(x.peak);
         let info = null;
         try { info = Astronomy.SearchLocalSolarEclipse(new Date(peak - 2 * 864e5), obs); } catch (err) { /* none */ }
-        let html;
-        if (!info || Math.abs(info.peak.time.date.getTime() - peak) > 864e5) html = "<b>No eclipse here</b><div class='m'>" + E(when(x)) + "</div>";
+        const place = Math.abs(lat).toFixed(2) + (lat >= 0 ? "° N, " : "° S, ") + Math.abs(lng).toFixed(2) + (lng >= 0 ? "° E" : "° W"), show = (o) => ctx.detail(Object.assign({ lngLat: [lng, lat], fly: false }, o));
+        if (!info || Math.abs(info.peak.time.date.getTime() - peak) > 864e5) show({ title: "No eclipse here", sub: when(x) + " · " + place, rows: [["Eclipse", (KIND[x.kind] || x.kind) + ", " + when(x)]] });
         else {
           const ph = info.peak, hh = (ev) => (ev ? hhmm(ev.time.date, tz) : "--"), up = ph.altitude > 0;
-          html = "<b>" + (up ? E(KIND[String(info.kind).toLowerCase()] || info.kind) + " eclipse" : "Sun below the horizon") + "</b><div class='m'>" + E(when(x)) + " · " + E(utcLabel(tz, peak)) + "<br>" + Math.round(info.obscuration * 100) + "% of the Sun covered" +
-            "<br>starts " + hh(info.partial_begin) + " · greatest " + hhmm(ph.time.date, tz) + " · ends " + hh(info.partial_end) + (info.total_begin ? "<br>totality " + hh(info.total_begin) + " to " + hh(info.total_end) : "") + "<br>Sun " + Math.round(ph.altitude) + "° high at greatest eclipse</div>";
+          show({ title: up ? (KIND[String(info.kind).toLowerCase()] || info.kind) + " eclipse" : "Sun below the horizon", sub: when(x) + " · " + utcLabel(tz, peak) + " · " + place,
+            rows: [["Sun covered", Math.round(info.obscuration * 100) + "%"], ["Starts", hh(info.partial_begin)], ["Greatest", hhmm(ph.time.date, tz)], ["Ends", hh(info.partial_end)]].concat(info.total_begin ? [[x.kind === "total" ? "Totality" : "Central", hh(info.total_begin) + " to " + hh(info.total_end)]] : [], [["Sun height", Math.round(ph.altitude) + "°"]]) });
         }
-        ctx.popup([lng, lat], html + "Eclipse predictions by Fred Espenak, NASA's GSFC");
       };
       map.on("click", s.click);
       if (list[s.i] && list[s.i].path) fly();
     },
-    off(ctx) { if (ctx.state.click) ctx.map.off("click", ctx.state.click); show(ctx.map, ["ecl-band", "ecl-line", "ecl-pt"], false); },
+    off(ctx) { const s = ctx.state; if (s.bar) s.bar.remove(); if (s.legend) s.legend.remove(); if (s.click) ctx.map.off("click", s.click); show(ctx.map, ["ecl-band", "ecl-line", "ecl-pt"], false); },
   });
 
   /* ---------- meteor showers: IMO table, radiant visibility by latitude ---------- */
@@ -279,8 +288,7 @@
         { id: "met-best", type: "fill", filter: ["==", ["get", "q"], 2], paint: { "fill-color": "#2fb457", "fill-opacity": 0.28 } },
       ], ctx.firstSymbol());
       show(map, ["met-low", "met-good", "met-best"], true);
-      const root = ctx.dock("show"), out = ctx.dock("info");
-      out.innerHTML = '<div class="readout">--</div>';
+      s.legend = ctx.legend({ key: "meteor-radiant", lo: "Low", hi: "High", grad: "linear-gradient(90deg,#d7efdf,#8fd6a6,#2fb457)" });
       const d = await ctx.getJSON("/data/static/meteors.json");
       if (!ctx.isOn()) return;
       try { await loadAstro(); } catch (e) { ctx.notice("Sun and Moon math failed to load"); }
@@ -288,37 +296,38 @@
       const peakOf = (sh) => { const a = Date.parse(sh.peaks[y]), b = sh.peaks[y + 1] ? Date.parse(sh.peaks[y + 1]) : a; return a > now - 3 * 864e5 ? a : b; };
       // the five showers coming up next (a shower within 3 days after its peak still counts)
       const list = d.showers.map((sh) => Object.assign({ peak: peakOf(sh) }, sh)).filter((sh) => sh.zhr >= 10 || sh.code === "GEM").sort((a, b) => a.peak - b.peak).slice(0, 5);
-      root.innerHTML = '<div class="tabs">' + list.map((sh) => '<button type="button" data-c="' + sh.code + '">' + E(sh.name.replace("Southern ", "S. ")) + "</button>").join("") + "</div>";
       const sel = { c: ctx.store.get("meteor.sel", list[0].code) };
       if (!list.some((x) => x.code === sel.c)) sel.c = list[0].code;
       s.sel = sel;
+      const bar = ctx.filters([{ key: "shower", label: "Meteor shower", value: sel.c, options: list.map((sh) => [sh.code, sh.name.replace("Southern ", "S. ")]), onChange: (v) => { sel.c = v; ctx.store.set("meteor.sel", v); draw(); } }], { readout: true });
+      s.bar = bar;
       const band = (dec, a, q) => { const lo = Math.max(-90, dec - (90 - a)), hi = Math.min(90, dec + (90 - a)); return { type: "Feature", geometry: { type: "Polygon", coordinates: [[[-180, lo], [180, lo], [180, hi], [-180, hi], [-180, lo]]] }, properties: { q } }; };
       const draw = () => {
         const sh = list.find((x) => x.code === sel.c);
-        root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.c === sel.c)));
+        bar.set("shower", sel.c);
         map.getSource("meteors").setData({ type: "FeatureCollection", features: [band(sh.dec, 1, 0), band(sh.dec, 30, 1), band(sh.dec, 60, 2)] });
         let moon = "";
         if (window.Astronomy) moon = " · Moon <b>" + Math.round(Astronomy.Illumination(Astronomy.Body.Moon, new Date(sh.peak)).phase_fraction * 100) + "%</b>";
-        out.firstChild.innerHTML = "<span>Peak <b>" + new Date(sh.peak).toLocaleDateString([], { month: "short", day: "numeric", timeZone: "UTC" }) + "</b> · " + sh.zhr + "/h" + moon + "</span>";
+        bar.readout("Peak <b>" + new Date(sh.peak).toLocaleDateString([], { month: "short", day: "numeric", timeZone: "UTC" }) + "</b> · " + sh.zhr + "/h" + moon);
       };
       draw();
-      root.addEventListener("click", (e) => { const c = e.target.dataset && e.target.dataset.c; if (!c) return; sel.c = c; ctx.store.set("meteor.sel", c); draw(); });
       s.click = async (e) => {
         const sh = list.find((x) => x.code === sel.c), lat = e.lngLat.lat, lng = e.lngLat.lng, maxAlt = 90 - Math.abs(lat - sh.dec);
-        let extra = "";
+        let extra = null;
         if (window.Astronomy) {
           await TZ.load();
           const tz = zoneOf(lng, lat), obs = new Astronomy.Observer(lat, lng, 0), off = offsetMs(tz, sh.peak), lp = new Date(sh.peak + off), pDay = Date.UTC(lp.getUTCFullYear(), lp.getUTCMonth(), lp.getUTCDate(), 12);
           // 2 am local time on the night of the peak (the next morning when the peak is in the afternoon or evening), and the radiant's height then
           const t2 = new Date(Date.UTC(lp.getUTCFullYear(), lp.getUTCMonth(), lp.getUTCDate() + (lp.getUTCHours() >= 12 ? 1 : 0), 2) - off),
             alt = Astronomy.Horizon(t2, obs, sh.ra / 15, sh.dec, "normal").altitude;
-          extra = "<br>at 2 am (" + E(utcLabel(tz, pDay)) + ") the radiant is " + (alt > 0 ? Math.round(alt) + "° high" : "below the horizon");
+          extra = ["At 2 am (" + utcLabel(tz, pDay) + ")", alt > 0 ? Math.round(alt) + "° high" : "Below the horizon"];
         }
-        ctx.popup([lng, lat], "<b>" + E(sh.name) + "</b><div class='m'>peak " + E(new Date(sh.peak).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })) + " · up to " + sh.zhr + " per hour<br>active " + MM(sh.start) + " to " + MM(sh.end) + " · " + sh.v + " km/s<br>" +
-          (maxAlt > 0 ? "radiant climbs to " + Math.round(maxAlt) + "° here" : "radiant never rises here") + extra + "</div>Meteor data: International Meteor Organization");
+        ctx.detail({ lngLat: [lng, lat], fly: false, title: sh.name, sub: Math.abs(lat).toFixed(2) + (lat >= 0 ? "° N, " : "° S, ") + Math.abs(lng).toFixed(2) + (lng >= 0 ? "° E" : "° W"),
+          rows: [["Peak", new Date(sh.peak).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })], ["Rate", "up to " + sh.zhr + " per hour"], ["Active", MM(sh.start) + " to " + MM(sh.end)], ["Speed", sh.v + " km/s"],
+            ["Radiant here", maxAlt > 0 ? "climbs to " + Math.round(maxAlt) + "°" : "never rises"]].concat(extra ? [extra] : []) });
       };
       map.on("click", s.click);
     },
-    off(ctx) { if (ctx.state.click) ctx.map.off("click", ctx.state.click); show(ctx.map, ["met-low", "met-good", "met-best"], false); },
+    off(ctx) { const s = ctx.state; if (s.bar) s.bar.remove(); if (s.legend) s.legend.remove(); if (s.click) ctx.map.off("click", s.click); show(ctx.map, ["met-low", "met-good", "met-best"], false); },
   });
 })();

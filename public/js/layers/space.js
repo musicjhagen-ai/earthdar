@@ -39,7 +39,8 @@
         map.addLayer({ id: "aurora", type: "raster", source: "aurora", paint: { "raster-opacity": 1, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
       }
       show(map, ["aurora"], true);
-      const root = ctx.dock("kp"); root.innerHTML = '<div class="readout">Aurora oval</div>';
+      const bar = ctx.filters([], { readout: true }); ctx.state.bar = bar; bar.readout("Aurora");
+      ctx.state.legend = ctx.legend({ key: "aurora", lo: "Low", hi: "High", grad: "linear-gradient(90deg," + AUR.map((a) => "rgb(" + a[1] + "," + a[2] + "," + a[3] + ")").join(",") + ")" });
       const [d, kp] = await Promise.all([
         ctx.getJSON("https://services.swpc.noaa.gov/json/ovation_aurora_latest.json"),
         ctx.getJSON("https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json").catch(() => null),
@@ -50,10 +51,10 @@
       const cv = document.createElement("canvas"); paintAurora(cv, grid);
       const src = map.getSource("aurora"); if (src) src.updateImage({ url: cv.toDataURL("image/png"), coordinates: COORDS });
       const last = kp && kp[kp.length - 1];
-      root.innerHTML = '<div class="readout">Aurora oval · ' + (last ? "Kp <b>" + Number(last.Kp != null ? last.Kp : last[1]).toFixed(1) + "</b>" : "") + "</div>";
+      bar.readout("Aurora" + (last ? " · Kp <b>" + Number(last.Kp != null ? last.Kp : last[1]).toFixed(1) + "</b>" : ""));
       ctx.state.refresh = setInterval(() => Earthdar.reload("aurora"), 5 * 60000);
     },
-    off(ctx) { clearInterval(ctx.state.refresh); show(ctx.map, ["aurora"], false); },
+    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.bar) ctx.state.bar.remove(); if (ctx.state.legend) ctx.state.legend.remove(); show(ctx.map, ["aurora"], false); },
   });
 
   /* ---------- day and night ---------- */
@@ -83,22 +84,28 @@
         map.addLayer({ id: "sunpos", type: "circle", source: "sunpos", paint: { "circle-radius": 9, "circle-color": "#ffd43b", "circle-stroke-color": "#000", "circle-stroke-width": 2 } });
       }
       show(map, ["daynight", "sunpos"], true);
-      const out = ctx.dock("t"); out.innerHTML = '<div class="readout">--</div>';
+      const bar = ctx.filters([], { readout: true }); ctx.state.bar = bar; bar.readout("--");
+      let sunAt = null;
       function tick() {
         const n = nightPolygon(new Date());
         map.getSource("daynight").setData({ type: "FeatureCollection", features: [n.poly] });
         map.getSource("sunpos").setData({ type: "Feature", geometry: { type: "Point", coordinates: [n.sun.lon, n.sun.lat] }, properties: {} });
-        out.firstChild.innerHTML = "Sun over <b>" + Math.abs(n.sun.lat).toFixed(0) + "°" + (n.sun.lat >= 0 ? "N" : "S") + " " + Math.abs(n.sun.lon).toFixed(0) + "°" + (n.sun.lon >= 0 ? "E" : "W") + "</b>";
+        sunAt = n.sun;
+        bar.readout("Sun over <b>" + Math.abs(n.sun.lat).toFixed(0) + "°" + (n.sun.lat >= 0 ? "N" : "S") + " " + Math.abs(n.sun.lon).toFixed(0) + "°" + (n.sun.lon >= 0 ? "E" : "W") + "</b>");
       }
       tick(); ctx.state.t = setInterval(tick, 30000);
+      ctx.state.un = ctx.pointer("sunpos", (e) => {
+        const f = (v, a, b) => Math.abs(v).toFixed(1) + "° " + (v >= 0 ? a : b);
+        ctx.detail({ lngLat: e.features[0].geometry.coordinates, title: "Sun", sub: "Overhead now", rows: [["Latitude", f(sunAt.lat, "N", "S")], ["Longitude", f(sunAt.lon, "E", "W")], ["Declination", (sunAt.dec / rad).toFixed(1) + "°"]] });
+      });
     },
-    off(ctx) { clearInterval(ctx.state.t); show(ctx.map, ["daynight", "sunpos"], false); },
+    off(ctx) { clearInterval(ctx.state.t); if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); show(ctx.map, ["daynight", "sunpos"], false); },
   });
 
   /* ---------- satellites ---------- */
-  // CelesTrak answers browsers directly (CORS open) but asks for one download per group every 2 hours: the text is kept in the browser's cache for that long
+  // CelesTrak asks for one download per group every 2 hours and answers some browsers with 403 (checked from the live site 2026-12-01), so the orbits come from our Worker (/api/sats, cached 2 h at the edge); the text is also kept in the browser's cache for 2 h
   async function tleText(group) {
-    const url = "https://celestrak.org/NORAD/elements/gp.php?GROUP=" + encodeURIComponent(group) + "&FORMAT=tle", key = location.origin + "/__tle/" + group;
+    const url = "/api/sats?group=" + encodeURIComponent(group), key = location.origin + "/__tle/" + group;
     let cache = null, hit = null;
     try { cache = await caches.open("earthdar-tle"); hit = await cache.match(key); } catch (e) { /* no cache storage: fetch every time */ }
     if (hit && Date.now() - Number(hit.headers.get("x-saved")) < 2 * 3600e3) return hit.text();
@@ -124,37 +131,62 @@
         map.addLayer({ id: "sats-name", type: "symbol", source: "sats", minzoom: 2, filter: ["==", ["get", "label"], 1], layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-offset": [0, 1.2], "text-optional": true }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 2 } });
       }
       show(map, ["sats", "sat-orbit", "sats-name"], true);
-      const root = ctx.dock("g");
-      root.innerHTML = '<div class="tabs">' + GROUPS.map((g) => '<button data-v="' + g[0] + '">' + g[1] + "</button>").join("") + '</div><div class="readout">--</div>';
-      const out = root.querySelector(".readout");
-      const marks = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === s.group)));
+      const bar = ctx.filters([
+        { key: "group", label: "Satellite group", value: s.group, options: GROUPS, onChange: (v) => { s.group = v; s.sel = null; map.getSource("sat-orbit").setData(empty()); ctx.store.set("sat.group", v); load(); } },
+      ], { readout: true });
+      s.bar = bar;
       let recs = [];
+      const D2 = 2 * Math.PI, MI = 0.621371;
+      const kmText = (km) => Math.round(km).toLocaleString() + " km (" + Math.round(km * MI).toLocaleString() + " mi)";
+      const short = (km) => (km >= 1000 ? Math.round(km / 1000) + "k" : String(Math.round(km)));
       async function load() {
         ctx.notice("");
         try {
           const lines = (await tleText(s.group)).split(String.fromCharCode(10)).map((x) => x.trim()).filter(Boolean);
           if (!ctx.isOn()) return;
           recs = [];
-          for (let i = 0; i + 2 < lines.length; i += 3) { try { const rec = satellite.twoline2satrec(lines[i + 1], lines[i + 2]); if (!rec.error) recs.push({ name: lines[i].trim(), rec }); } catch (e) { /* skip a bad element set */ } }
+          for (let i = 0; i + 2 < lines.length; i += 3) { try { const rec = satellite.twoline2satrec(lines[i + 1], lines[i + 2]); if (!rec.error) recs.push({ id: lines[i + 1].slice(2, 7).trim(), name: lines[i].trim().replace(/^0 /, ""), rec, ll: [0, 0], alt: 0, v: 0 }); } catch (e) { /* skip a bad element set */ } }
+          const now = new Date();
+          s.items = recs.map((r) => {
+            const p = pos(r, now); if (p) { r.ll = [p.lon, p.lat]; r.alt = p.alt; r.v = p.v; }
+            const it = { id: r.id, r, lngLat: r.ll, badge: short(r.alt), title: r.name, sub: "" };
+            // the detail is built when it opens: the numbers are those of that moment, and the orbit is drawn then
+            it.detail = () => {
+              const q = pos(r, new Date()) || { lat: r.ll[1], lon: r.ll[0], alt: r.alt, v: r.v };
+              s.sel = r.id; drawOrbit(r.id);
+              return {
+                title: r.name, sub: "NORAD " + r.id, link: { href: "https://www.n2yo.com/satellite/?s=" + r.id, label: "N2YO" },
+                onClose: () => { s.sel = null; map.getSource("sat-orbit").setData(empty()); },
+                rows: [["Latitude", Math.abs(q.lat).toFixed(2) + "° " + (q.lat >= 0 ? "N" : "S")], ["Longitude", Math.abs(q.lon).toFixed(2) + "° " + (q.lon >= 0 ? "E" : "W")], ["Altitude", kmText(q.alt)], ["Speed", q.v.toFixed(2) + " km/s"], ["Period", (D2 / r.rec.no).toFixed(1) + " min"], ["Inclination", (r.rec.inclo / rad).toFixed(1) + "°"]],
+              };
+            };
+            return it;
+          });
+          setSub();
+          ctx.setItems(s.items, { noun: "satellites", empty: "No satellites", sorts: [["Name", (a, b) => a.title.localeCompare(b.title)], ["Altitude", (a, b) => a.r.alt - b.r.alt], ["Speed", (a, b) => b.r.v - a.r.v]] });
           tick();
         } catch (e) { ctx.notice("Satellite data unavailable"); }
       }
+      function setSub() { s.items.forEach((it) => { it.badge = short(it.r.alt); it.sub = Math.round(it.r.alt).toLocaleString() + " km · " + it.r.v.toFixed(1) + " km/s"; }); }
       function pos(r, date) {
         const pv = satellite.propagate(r.rec, date); if (!pv.position) return null;
         const gmst = satellite.gstime(date), g = satellite.eciToGeodetic(pv.position, gmst);
         return { lon: satellite.degreesLong(g.longitude), lat: satellite.degreesLat(g.latitude), alt: g.height, v: pv.velocity ? Math.hypot(pv.velocity.x, pv.velocity.y, pv.velocity.z) : 0 };
       }
+      let n = 0;
       function tick() {
         const now = new Date(), feats = [], big = recs.length <= 120;
-        recs.forEach((r) => { const p = pos(r, now); if (p) feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { name: r.name, alt: Math.round(p.alt), v: p.v.toFixed(2), label: big ? 1 : 0 } }); });
+        recs.forEach((r) => { const p = pos(r, now); if (p) { r.ll = [p.lon, p.lat]; r.alt = p.alt; r.v = p.v; feats.push({ type: "Feature", geometry: { type: "Point", coordinates: r.ll }, properties: { id: r.id, name: r.name, label: big ? 1 : 0 } }); } });
+        (s.items || []).forEach((x) => { x.lngLat = x.r.ll; });
+        if (s.items && ++n % 15 === 1) setSub();
         map.getSource("sats").setData({ type: "FeatureCollection", features: feats });
-        out.innerHTML = "<b>" + feats.length.toLocaleString() + "</b>&nbsp;satellites";
-        if (s.sel) drawOrbit(s.sel);
+        bar.readout("<b>" + feats.length.toLocaleString() + "</b>&nbsp;satellites");
+        if (s.sel && ctx.panel.key() === s.sel) ctx.openItem(s.sel, { move: false });   // the detail follows the satellite (its orbit is drawn when it opens)
       }
-      function drawOrbit(name) {
-        const r = recs.find((x) => x.name === name); if (!r) return;
-        const lines = [], now = Date.now(); let cur = [], prev = null;
-        for (let m = 0; m <= 110; m += 1) {
+      function drawOrbit(id) {
+        const r = recs.find((x) => x.id === id); if (!r) return;
+        const lines = [], now = Date.now(), period = D2 / r.rec.no, step = Math.max(1, period / 120); let cur = [], prev = null;
+        for (let m = 0; m <= period; m += step) {
           const p = pos(r, new Date(now + m * 60000)); if (!p) continue;
           if (prev !== null && Math.abs(p.lon - prev) > 180) { lines.push(cur); cur = []; }
           cur.push([p.lon, p.lat]); prev = p.lon;
@@ -162,14 +194,10 @@
         lines.push(cur);
         map.getSource("sat-orbit").setData({ type: "Feature", geometry: { type: "MultiLineString", coordinates: lines }, properties: {} });
       }
-      root.addEventListener("click", (e) => { const v = e.target.dataset && e.target.dataset.v; if (!v) return; s.group = v; s.sel = null; map.getSource("sat-orbit").setData(empty()); ctx.store.set("sat.group", v); marks(); load(); });
-      marks(); await load();
+      await load();
       s.t = setInterval(tick, 2000);
-      s.un = ctx.pointer("sats", (e) => {
-        const p = e.features[0].properties, E = ctx.esc; s.sel = p.name; drawOrbit(p.name);
-        ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.name) + "</b><div class='m'>altitude " + Number(p.alt).toLocaleString() + " km<br>speed " + p.v + " km/s<br>dashed line: next 110 minutes</div>");
-      });
+      s.un = ctx.pointer("sats", (e) => { ctx.openItem(e.features[0].properties.id); });
     },
-    off(ctx) { clearInterval(ctx.state.t); if (ctx.state.un) ctx.state.un(); show(ctx.map, ["sats", "sat-orbit", "sats-name"], false); },
+    off(ctx) { clearInterval(ctx.state.t); if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); show(ctx.map, ["sats", "sat-orbit", "sats-name"], false); },
   });
 })();

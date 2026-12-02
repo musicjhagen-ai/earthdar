@@ -21,33 +21,29 @@
           const frames = [];
           for (let i = (def.count || 14) - 1; i >= 0; i--) { const d = new Date(t.getTime() - (i + src.lag) * 86400000); frames.push({ time: d.getTime() / 1000, tiles: [BASE + src.layer + "/default/" + day(d) + "/GoogleMapsCompatible_Level" + src.level + "/{z}/{y}/{x}.png"] }); }
           s.tl = ctx.timeline(def.id + s.idx, frames, { tileSize: 256, maxzoom: src.level, opacity: def.opacity, fmt: fmtDay, attribution: ATTR });
+          if (s.leg) { s.leg.remove(); s.leg = null; }
+          if (src.cm) s.leg = ctx.legend({ gibs: src.cm });
         }
         if (sources.length > 1) {
-          const root = ctx.dock("src");
-          root.innerHTML = '<div class="tabs">' + sources.map((x, i) => '<button data-i="' + i + '" aria-selected="' + (i === s.idx) + '">' + ctx.esc(x.name) + "</button>").join("") + "</div>";
-          root.addEventListener("click", (e) => {
-            const i = e.target.dataset && e.target.dataset.i; if (i == null) return;
-            s.idx = Number(i); ctx.store.set("ocean." + def.id, String(s.idx));
-            root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.i === i)));
-            build();
-          });
+          s.filters = ctx.filters([{ key: "src", label: "Source", value: String(s.idx), options: sources.map((x, i) => [String(i), x.name]),
+            onChange: (v) => { s.idx = Number(v); ctx.store.set("ocean." + def.id, v); build(); } }]);
         }
         build();
         s.refresh = setInterval(() => Earthdar.reload(def.id), 6 * 3600000);
       },
-      off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.tl) ctx.state.tl.destroy(); },
+      off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.leg) ctx.state.leg.remove(); if (ctx.state.tl) ctx.state.tl.destroy(); if (ctx.state.filters) ctx.state.filters.remove(); },
     });
   }
   make({ id: "seaice", label: "Sea Ice", title: "Sea Ice Concentration and Extent", kind: "overlay", help: "Sea ice around both poles, daily: concentration (GHRSST MUR) and extent (VIIRS, MODIS)", count: 14, opacity: 0.9,
     sources: [
-      { name: "Concentration", layer: "GHRSST_L4_MUR_Sea_Ice_Concentration", level: 7, lag: 2 },
+      { name: "Concentration", layer: "GHRSST_L4_MUR_Sea_Ice_Concentration", cm: "GHRSST_Sea_Ice_Concentration", level: 7, lag: 2 },
       { name: "Extent", layer: "VIIRS_NOAA20_Sea_Ice", level: 7, lag: 1 },
       { name: "MODIS", layer: "MODIS_Aqua_Sea_Ice", level: 7, lag: 1 },
     ] });
   make({ id: "chlorophyll", label: "Chlorophyll", title: "Ocean Chlorophyll from Satellite", kind: "field", help: "Chlorophyll in the sea surface, daily: plankton blooms (VIIRS, PACE, Sentinel-3)", count: 14, opacity: 0.95,
     sources: [
-      { name: "VIIRS", layer: "VIIRS_NOAA20_Chlorophyll_a", level: 7, lag: 1 },
-      { name: "PACE", layer: "OCI_PACE_Chlorophyll_a", level: 7, lag: 1 },
-      { name: "Sentinel-3", layer: "S3A_OLCI_Chlorophyll_a", level: 7, lag: 2 },
+      { name: "VIIRS", layer: "VIIRS_NOAA20_Chlorophyll_a", cm: "VIIRS_Chlorophyll", level: 7, lag: 1 },
+      { name: "PACE", layer: "OCI_PACE_Chlorophyll_a", cm: "MODIS_Chlorophyll", level: 7, lag: 1 },
+      { name: "Sentinel-3", layer: "S3A_OLCI_Chlorophyll_a", cm: "VIIRS_Chlorophyll", level: 7, lag: 2 },
     ] });
 })();

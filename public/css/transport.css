@@ -1,12 +1,14 @@
-/* Transport layers (traffic cameras, traffic, ships, trains, EV): the camera popup. Loaded by public/js/layers/transport.js. Square corners, black rules. */
-.cam { width: 340px; max-width: calc(100vw - 72px); }
-.cam .tabs { margin: 6px 0 0; }
-.cam .tabs > button { min-width: 36px; min-height: 30px; padding: 0 10px; font-size: .9rem; }
-.cam .pic { position: relative; margin: 8px 0 6px; border: 1px solid #000; background: #000; min-height: 150px; line-height: 0; }
-.cam .pic img { display: block; width: 100%; height: auto; min-height: 150px; object-fit: contain; background: #000; }
-.cam .pic img:not([src]) { visibility: hidden; }
-.cam .pic .st { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 400 .85rem/1.3 var(--font-mono); text-align: center; padding: 8px; }
-.cam .cap { min-height: 1.3em; }
-.src { margin-top: 6px; padding-top: 5px; border-top: 1px solid #000; font: 400 .72rem/1.35 var(--font-mono); overflow-wrap: anywhere; }
-.src a { color: #000; }
-.maplibregl-popup-content .src { display: block; }
+/* Transport layers (traffic cameras, traffic, ships, trains, EV): the camera picture at the top of the side panel. Loaded by public/js/layers/transport.js.
+   Square corners, black rules. The rest of the panel (rows, key / value table, link) is core.js. */
+.campic { padding: 12px 14px 0; }
+.campic .tabs { margin: 0 0 10px; display: inline-flex; border: 1px solid var(--ink); }
+.campic .tabs > button { min-width: 38px; min-height: 36px; padding: 0 10px; font-size: .9rem; margin: 0; border-width: 0 0 0 1px; }
+.campic .tabs > button:first-child { border-left: 0; }
+.campic .pic { position: relative; border: 1px solid var(--ink); background: #000; min-height: 150px; line-height: 0; }
+.campic .pic img { display: block; width: 100%; height: auto; min-height: 150px; object-fit: contain; background: #000; }
+.campic .pic img:not([src]) { visibility: hidden; }
+.campic .pic .st { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 400 .85rem/1.3 var(--font-mono); text-align: center; padding: 8px; }
+.campic .pic .st[hidden] { display: none; }
+.campic .cap { margin-top: 8px; min-height: 1.3em; font: 400 .85rem/1.3 var(--font-mono); }
+.campic .by { margin: 2px 0 12px; font: 400 .75rem/1.35 var(--font-mono); overflow-wrap: anywhere; }
+.campic .by a { color: var(--ink); }

@@ -17,16 +17,6 @@
   const onBase = (f) => { if (window.EarthdarBase && window.EarthdarBase.onchange) window.EarthdarBase.onchange(f); };
   const store = () => window.Earthdar.store;
 
-  function css() {
-    if (document.getElementById("ed-terrain-css")) return;
-    const st = document.createElement("style"); st.id = "ed-terrain-css";
-    st.textContent =
-      ".ed-ramp{display:flex;align-items:center;gap:8px}.ed-ramp i{display:block;width:140px;height:12px;border:1px solid #000;flex:none}" +
-      ".ed-ramp span{font:400 .8rem/1 var(--font-mono);font-variant-numeric:tabular-nums}" +
-      "@media (max-width:640px){.ed-ramp{padding:0 10px}.ed-ramp i{width:90px}}";
-    document.head.appendChild(st);
-  }
-
   /* ---------- helpers ---------- */
   function addDem(map, id) {
     if (!map.getSource(id)) map.addSource(id, { type: "raster-dem", tiles: [DEM], encoding: "terrarium", tileSize: 512, maxzoom: 14, attribution: ATTR });
@@ -65,18 +55,14 @@
       s.ex = Number(store().get("terrain.ex", "1.5")) || 1.5;
       addDem(map, "ed-dem-3d");
       map.setTerrain({ source: "ed-dem-3d", exaggeration: s.ex });
-      const root = ctx.dock("ex");
-      root.innerHTML = '<div class="tabs"><button data-v="1">1x</button><button data-v="1.5">1.5x</button><button data-v="2">2x</button></div>';
-      const marks = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.v) === s.ex)));
-      root.addEventListener("click", (e) => {
-        const v = e.target.dataset && e.target.dataset.v; if (!v) return;
-        s.ex = Number(v); store().set("terrain.ex", v); map.setTerrain({ source: "ed-dem-3d", exaggeration: s.ex }); marks();
-      });
-      marks();
+      s.bar = ctx.filters([{ key: "ex", label: "Exaggeration", value: String(s.ex), options: [["1", "1x"], ["1.5", "1.5x"], ["2", "2x"]], onChange: (v) => {
+        s.ex = Number(v); store().set("terrain.ex", v); map.setTerrain({ source: "ed-dem-3d", exaggeration: s.ex });
+      } }]);
       if (map.getPitch() < 30) { s.pitch0 = map.getPitch(); map.easeTo({ pitch: 60, duration: 900 }); }   // relief needs a tilt to be seen
     },
     off(ctx) {
       const map = ctx.map;
+      if (ctx.state.bar) ctx.state.bar.remove();
       map.setTerrain(null);
       if (ctx.state.pitch0 !== undefined && map.getPitch() > 30) map.easeTo({ pitch: ctx.state.pitch0, duration: 600 });
       setTimeout(() => dropDem(map, "ed-dem-3d"), 0);
@@ -133,13 +119,14 @@
       const map = ctx.map, s = ctx.state;
       wantBase(ctx);
       s.u = units();
-      const root = ctx.dock("u");
-      root.innerHTML = '<div class="tabs"><button data-v="m">m</button><button data-v="ft">ft</button></div><div class="readout">--</div>';
-      const out = root.querySelector(".readout");
-      const marks = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === s.u)));
+      const bar = ctx.filters([{ key: "u", label: "Unit", value: s.u, options: [["m", "m"], ["ft", "ft"]], onChange: (v) => {
+        if (v === s.u) return;
+        s.u = v; store().set("terrain.units", v); build();
+      } }], { readout: true });
+      s.bar = bar;
       const interval = () => {
         const z = Math.floor(map.getZoom()), t = STEPS[s.u][Math.min(13, z)];
-        out.innerHTML = t ? "every&nbsp;<b>" + t[0] + "</b>&nbsp;" + s.u : "zoom in";
+        bar.readout(t ? "every&nbsp;<b>" + t[0] + "</b>&nbsp;" + s.u : "Zoom in");
       };
       const colors = () => {
         const d = dark();
@@ -164,11 +151,6 @@
           paint: { "text-color": "#5b3410", "text-halo-color": "rgba(255,255,255,0.9)", "text-halo-width": 1.6 } });
         colors(); interval();
       };
-      root.addEventListener("click", (e) => {
-        const v = e.target.dataset && e.target.dataset.v; if (!v || v === s.u) return;
-        s.u = v; store().set("terrain.units", v); marks(); build();
-      });
-      marks();
       await loadContourLib();
       if (!ctx.isOn()) return;
       build();
@@ -178,6 +160,7 @@
     off(ctx) {
       const map = ctx.map;
       if (ctx.state.zoom) map.off("zoom", ctx.state.zoom);
+      if (ctx.state.bar) ctx.state.bar.remove();
       drop(map, ["ed-contour-labels", "ed-contour-lines"], ["ed-contours"]);
     },
   });
@@ -202,28 +185,28 @@
     id: "elevation", cat: "earth", label: "Elevation", title: "Elevation Map", kind: "overlay", help: "Height above sea level in color; click the map for the height of a point",
     on(ctx) {
       const map = ctx.map, s = ctx.state;
-      css(); wantBase(ctx);
+      wantBase(ctx);
       addDem(map, "ed-dem-cr");
       const color = ["interpolate", ["linear"], ["elevation"], -1, "rgba(0,0,0,0)"].concat(RAMP.flat());
       if (!map.getLayer("ed-relief")) map.addLayer({ id: "ed-relief", type: "color-relief", source: "ed-dem-cr", paint: { "color-relief-color": color, "color-relief-opacity": 0.95 } }, slot(ctx, "ed-relief"));
-      const root = ctx.dock("legend");
       const grad = "linear-gradient(90deg," + RAMP.map((r, i) => r[1] + " " + Math.round((i / (RAMP.length - 1)) * 100) + "%").join(",") + ")";
-      const ft = units() === "ft";
-      root.innerHTML = '<div class="readout ed-ramp"><span>0</span><i style="background:' + grad + '"></i><span>' + (ft ? "20,000 ft" : "6,000 m") + "</span></div>";
+      const legendSpec = () => { const ft = units() === "ft"; return { lo: "0", hi: ft ? "20,000" : "6,000", unit: ft ? "ft" : "m", grad }; };
+      s.leg = ctx.legend(Object.assign(legendSpec(), { onUnit: () => { store().set("terrain.units", units() === "ft" ? "m" : "ft"); s.leg.update(legendSpec()); } }));
       s.un = (() => {
         const h = async (e) => {
           const B = window.EarthdarBase;
           if (B && map.queryRenderedFeatures(e.point).some((f) => f.layer.type !== "raster" && !/^ed-/.test(f.layer.id) && !B.isBaseLayer(f.layer))) return;   // a click on another layer's feature belongs to that layer
           try {
-            const m = await elevationAt(e.lngLat.lng, e.lngLat.lat), E = ctx.esc;
+            const m = await elevationAt(e.lngLat.lng, e.lngLat.lat), ft = units() === "ft";
             if (!ctx.isOn()) return;
-            ctx.popup(e.lngLat, "<b>" + (m < 0 ? "Below 0" : num(m) + " m") + "</b>" + (m < 0 ? "" : num(m * FT) + " ft") + "<div class='m'>" + E(e.lngLat.lat.toFixed(3) + ", " + e.lngLat.lng.toFixed(3)) + "</div>");
+            ctx.detail({ lngLat: [e.lngLat.lng, e.lngLat.lat], fly: false, title: m < 0 ? "Below sea level" : num(ft ? m * FT : m) + (ft ? " ft" : " m"), sub: e.lngLat.lat.toFixed(3) + ", " + e.lngLat.lng.toFixed(3),
+              rows: m < 0 ? [["Elevation", "Below 0"]] : [["Meters", num(m) + " m"], ["Feet", num(m * FT) + " ft"]] });
           } catch (err) { ctx.notice("Elevation unavailable"); setTimeout(() => ctx.notice(""), 2500); }
         };
         map.on("click", h);
         return () => map.off("click", h);
       })();
     },
-    off(ctx) { if (ctx.state.un) ctx.state.un(); drop(ctx.map, ["ed-relief"], ["ed-dem-cr"]); },
+    off(ctx) { if (ctx.state.un) ctx.state.un(); if (ctx.state.leg) ctx.state.leg.remove(); drop(ctx.map, ["ed-relief"], ["ed-dem-cr"]); },
   });
 })();

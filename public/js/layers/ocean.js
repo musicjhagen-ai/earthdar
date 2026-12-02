@@ -158,13 +158,6 @@
   });
 
   /* ---------- Surf Spots ---------- */
-  const pw = (n) => Math.min(n, window.innerWidth - 60) + "px";   // popup width: never wider than a phone screen
-  /** keep a popup inside a phone screen: after its content changed, pan the map by what sticks out */
-  const fitPop = (map, pop) => setTimeout(() => {
-    const c = pop.getElement && pop.getElement() && pop.getElement().querySelector(".maplibregl-popup-content"); if (!c) return;
-    const r = c.getBoundingClientRect(), W = window.innerWidth, dx = r.left < 6 ? 6 - r.left : r.right > W - 52 ? W - 52 - r.right : 0;
-    if (dx) map.panBy([-dx, 0], { duration: 200 });
-  }, 80);
   const SURF_ATTR = 'Surf spots: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
   const SCORE_HELP = "1 to 5 from the swell height and period, then the wind against the beach. Offshore model values (about 50 km cells), not a measurement at the break.";
   const km = (lon0, lat0, lon1, lat1) => { let dx = (lon1 - lon0 + 540) % 360 - 180; dx *= Math.cos((lat0 + lat1) / 2 * RAD); return Math.hypot(dx, lat1 - lat0) * 111.2; };
@@ -198,13 +191,15 @@
     }
     return clamp(Math.round(s), 1, 5);
   }
-  async function surfReport(man, ll, name) {
+  const kvHtml = (rows) => '<dl class="kv">' + rows.map((r) => "<dt>" + E.esc(r[0]) + "</dt><dd>" + E.esc(r[1]) + "</dd>").join("") + "</dl>";
+  /** the surf report as the body of the side panel: score, the swells, wind, tide */
+  async function surfReport(man, ll) {
     const idx = G.clock.members.length ? G.clock.idx : nowIdx(man);
     const grid = async (p) => (man.products[p] ? G.getFrame(man, p, G.frameFor(man, p, idx)) : null);
     const [gw, g1, g2, g3, gww, gwind] = await Promise.all(["wave", "swell1", "swell2", "swell3", "windwave", "wvwind"].map(grid));
-    if (!gw) return "<b>" + E.esc(name) + "</b>Wave data is not available right now";
+    if (!gw) return '<p class="sub empty">Wave data is not available right now</p>';
     const sea = seaNear(gw, ll.lng, ll.lat);
-    if (!sea || sea.km > 280) return "<b>" + E.esc(name) + "</b>No sea in the wave model near this spot";
+    if (!sea || sea.km > 280) return '<p class="sub empty">No sea in the wave model near this spot</p>';
     const at = (g) => { if (!g) return null; const o = (sea.j * g.nx + sea.i) * 3; return g.d[o] > 0.05 ? { hs: g.d[o], tp: g.d[o + 1], dir: g.d[o + 2] } : null; };
     const swells = [at(g1), at(g2), at(g3)].filter(Boolean).sort((a, b) => b.hs * b.hs * b.tp - a.hs * a.hs * a.tp), ww = at(gww), main = swells[0] || null;
     let wind = null;
@@ -214,17 +209,17 @@
       wind.kind = sea.facing == null || speed < 1.5 ? "" : wind.on > speed * 0.5 ? ", onshore" : wind.on < -speed * 0.5 ? ", offshore" : ", cross-shore";
     }
     const sc = score(main, wind), pips = [1, 2, 3, 4, 5].map((k) => "<i" + (k <= sc ? ' class="on"' : "") + "></i>").join("");
-    let rows = "";
-    if (main) rows += "<span>Swell</span><span>" + fmtH(main.hs) + " at " + nf(main.tp, 0) + " s " + fromText(main.dir) + "</span>";
-    if (swells[1]) rows += "<span>Second</span><span>" + fmtH(swells[1].hs) + " at " + nf(swells[1].tp, 0) + " s " + fromText(swells[1].dir) + "</span>";
-    if (ww && ww.hs >= 0.3) rows += "<span>Wind waves</span><span>" + fmtH(ww.hs) + " at " + nf(ww.tp, 0) + " s</span>";
-    if (!rows) rows += "<span>Swell</span><span>Flat: under 0.3 m</span>";
-    if (wind) rows += "<span>Wind</span><span>" + G.fmt.speed(wind.speed) + " " + fromText(wind.from) + wind.kind + "</span>";
+    const rows = [];
+    if (main) rows.push(["Swell", fmtH(main.hs) + " at " + nf(main.tp, 0) + " s " + fromText(main.dir)]);
+    if (swells[1]) rows.push(["Second", fmtH(swells[1].hs) + " at " + nf(swells[1].tp, 0) + " s " + fromText(swells[1].dir)]);
+    if (ww && ww.hs >= 0.3) rows.push(["Wind waves", fmtH(ww.hs) + " at " + nf(ww.tp, 0) + " s"]);
+    if (!rows.length) rows.push(["Swell", "Flat: under 0.3 m"]);
+    if (wind) rows.push(["Wind", G.fmt.speed(wind.speed) + " " + fromText(wind.from) + wind.kind]);
     const O = window.EarthdarOcean, tide = O && O.tideNear ? await O.tideNear(ll.lng, ll.lat, 40, man.times[idx]).catch(() => null) : null;
-    if (tide) rows += "<span>Tide</span><span>" + E.esc(tide.text) + "</span>";
+    if (tide) rows.push(["Tide", tide.text]);
     const when = new Date(man.times[idx]).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
-    return "<b style=\"padding-right:18px\">" + E.esc(name) + '</b><span class="oc-score" title="' + SCORE_HELP + '"><span class="oc-pips">' + pips + "</span>" + sc + "/5</span>" +
-      '<div class="oc-rows">' + rows + "</div><span class=\"oc-foot\">" + E.esc(when) + " · model point " + Math.round(sea.km) + " km away</span>";
+    return '<span class="oc-score" title="' + SCORE_HELP + '"><span class="oc-pips">' + pips + "</span>" + sc + "/5</span>" + kvHtml(rows) +
+      '<span class="oc-foot">' + E.esc(when) + " · model point " + Math.round(sea.km) + " km away</span>";
   }
 
   E.register({
@@ -247,11 +242,14 @@
         const f = e.features[0], z = await map.getSource("surf").getClusterExpansionZoom(f.properties.cluster_id);
         map.easeTo({ center: f.geometry.coordinates, zoom: Math.min(z + 0.5, 12) });
       });
+      let seq = 0;
       const un2 = ctx.pointer("surf-spots", async (e) => {
-        const f = e.features[0], name = f.properties.n || "Surf spot", ll = { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] };
-        const pop = ctx.popup(ll, "<b>" + E.esc(name) + "</b>Loading…", pw(380));
-        try { const man = await G.manifest(); pop.setHTML(await surfReport(man, ll, name)); } catch (err) { console.error(err); pop.setHTML("<b>" + E.esc(name) + "</b>The surf report is not available right now"); }
-        fitPop(map, pop);
+        const f = e.features[0], name = f.properties.n || "Surf spot", ll = { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }, my = ++seq;
+        const open = (body) => ctx.panel.open({ title: name, body: '<div class="oc-body">' + body + "</div>", lngLat: [ll.lng, ll.lat], onClose: () => { seq++; } });
+        open('<p class="sub">Loading</p>');
+        let html;
+        try { html = await surfReport(await G.manifest(), ll); } catch (err) { console.error(err); html = '<p class="sub empty">The surf report is not available right now</p>'; }
+        if (my === seq) open(html);
       });
       s.un = () => { un1(); un2(); };
     },

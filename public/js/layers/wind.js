@@ -2,7 +2,7 @@
    Data: /data/gfs/latest.json -> small PNG frames built by pipeline/build-wind.mjs (scalars or u/v encoded in the PNG's channels).
    Registers: wind (overlay, can sit on top of anything), temp, pressure, humidity, cloudcover, gusts (fields, one at a time).
    All of them share one forecast clock: the first one switched on shows the play/slider, the rest follow it.
-   The helpers (manifest, frames, sampling, clock, dock pieces, field(), windLayer(), elevation lookup) are exposed as window.EarthdarGfs
+   The helpers (manifest, frames, sampling, clock, legend, field(), windLayer(), elevation lookup) are exposed as window.EarthdarGfs
    for js/layers/indices.js, which adds the derived layers (rain, feels like, snow level, storm energy, jet stream, fire weather, stargazing ...). */
 (function () {
   "use strict";
@@ -45,13 +45,6 @@
   const fmtDepth = (m) => { const v = m * factor("depth"); return (v >= 10 ? nf(Math.round(v)) : nf(v, 1)) + " " + unitLabel("depth"); };
   const bus = new Set();   // called when a unit changes
   const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
-
-  /* ---------- one-time styles (unit and mode tabs) ---------- */
-  (function css() {
-    const s = document.createElement("style");
-    s.textContent = "#bar .gfs-units .tabs>button{min-width:48px;padding:0 10px}#bar .gfs-modes .tabs>button{min-width:84px;padding:0 12px}";
-    document.head.appendChild(s);
-  })();
 
   /* ---------- manifest and frames ---------- */
   let manP = null, manAt = 0;
@@ -219,14 +212,17 @@
     if (map.queryRenderedFeatures(e.point).some((f) => f.source !== "openmaptiles" && !/^gfs-/.test(f.source))) return;   // another layer's point was hit
     const members = clock.members.slice(), idx = clock.idx;
     const parts = (await Promise.all(members.map((m) => Promise.resolve().then(() => m.popup(e.lngLat)).catch((err) => { console.error(m.id, err); return ""; })))).filter(Boolean);
-    if (parts.length && members[0]) members[0].ctx.popup(e.lngLat, parts.join('<div style="height:6px"></div>') + '<div class="m" style="margin-top:6px">' + Earthdar.esc(fmtValid(idx)) + " · +" + clock.man.hours[idx] + " h</div>");
+    if (!parts.length || !members[0]) return;
+    const cfg = Earthdar.page, weatherMap = cfg.cat === "weather" || cfg.layers.concat(cfg.extras || []).includes("forecast");
+    const valid = fmtValid(idx) + " · +" + clock.man.hours[idx] + " h";
+    // a weather map: the values join the place forecast (core adds them to its panel). Any other map: a key / value detail with the selected-place frame.
+    if (weatherMap) return members[0].ctx.popup(e.lngLat, parts.join('<div style="height:6px"></div>') + '<div class="m" style="margin-top:6px">' + Earthdar.esc(valid) + "</div>");
+    const text = (html) => { const d = document.createElement("div"); d.innerHTML = html.replace(/<br\s*\/?>/gi, " · "); return d.textContent; };
+    const rows = parts.map((h) => { const m = /<b[^>]*>([\s\S]*?)<\/b>([\s\S]*)$/.exec(h); return m ? [text(m[1]).trim(), text(m[2]).trim()] : ["Forecast", text(h).trim()]; });
+    rows.push(["Valid", valid]);
+    const lat = e.lngLat.lat, lng = e.lngLat.lng;
+    members[0].ctx.detail({ lngLat: e.lngLat, fly: false, title: Math.abs(lat).toFixed(2) + (lat >= 0 ? "° N" : "° S") + ", " + Math.abs(lng).toFixed(2) + (lng >= 0 ? "° E" : "° W"), rows });
   }
-  // the transport (play, slider, time) is shown once: on the first layer whose dock row is visible, so it follows you from one category tab to another
-  function showTransport() {
-    let done = false;
-    clock.members.forEach((m) => { const row = m.root.parentElement, vis = !!row && !row.hidden; m.root.hidden = !(vis && !done); if (vis) done = true; });
-  }
-  let catsHooked = false;
   function join(ctx, man, m) {
     m.ctx = ctx; m.id = ctx.id;
     if (!clock.members.length) { clock.man = man; clock.idx = nearestIdx(man); clock.token++; Earthdar.map.on("click", onMapClick); }
@@ -235,17 +231,14 @@
       onScrub: (i) => { stop(); go(i); }, onToggle: play, onStep: (d) => { stop(); go(clock.idx + d); }, onNow: () => { stop(); go(nearestIdx(clock.man)); },
     });
     m.sync = () => tr.update({ index: clock.idx, playing: clock.playing, text: fmtValid(clock.idx), sub: clock.man.hours[clock.idx] ? "+" + clock.man.hours[clock.idx] + " h" : "" });
-    m.tr = tr; const root = tr.el;
-    m.root = root;
-    clock.members.push(m); m.sync(); showTransport();
-    
+    m.tr = tr;
+    clock.members.push(m); m.sync();
   }
   function leave(m) {
     const i = clock.members.indexOf(m); if (i < 0) return;
     clock.members.splice(i, 1);
     if (!clock.members.length) { stop(); Earthdar.map.off("click", onMapClick); }
     if (m.tr) { m.tr.destroy(); m.tr = null; }
-    else showTransport();
   }
 
   // the attribution line comes from a source; wind particles and image rasters are not map sources, so each layer adds an empty one that carries the credit
@@ -255,28 +248,22 @@
   }
   function dropAttr(map, id) { if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id); }
 
-  /* ---------- dock pieces ---------- */
-  const unitRoots = {};   // key -> [dock parts]: only the first one is shown
-  function unitTabs(ctx, key) {
-    const root = ctx.dock("units"); root.classList.add("gfs-units");
-    const list = unitRoots[key] || (unitRoots[key] = []); list.push(root); root.hidden = list[0] !== root;
-    root.innerHTML = '<div class="tabs">' + UNITS[key].map((u) => '<button data-u="' + u[0] + '" aria-pressed="false">' + u[1] + "</button>").join("") + "</div>";
-    const btns = [...root.querySelectorAll("button")];
-    const paint = () => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.u === prefs[key])));
-    btns.forEach((b) => (b.onclick = () => { prefs[key] = b.dataset.u; ctx.store.set("gfs." + key, b.dataset.u); bus.forEach((f) => f()); }));
-    bus.add(paint); paint();
-    return () => { bus.delete(paint); const i = list.indexOf(root); if (i >= 0) list.splice(i, 1); if (list[0]) list[0].hidden = false; root.remove(); };
+  /* ---------- the legend (ctx.legend): a color bar with the low and high value; the unit is the legend's unit button ---------- */
+  /** Step the unit of family `key` (wind, temp, press ...) to the next one, remember it, and redraw every legend. */
+  function cycleUnit(ctx, key) {
+    const list = UNITS[key], i = list.findIndex((u) => u[0] === prefs[key]);
+    prefs[key] = list[(i + 1) % list.length][0]; ctx.store.set("gfs." + key, prefs[key]); bus.forEach((f) => f());
   }
-  /** A small color bar with the low and high value. spec(): { stops, text(v), unit, pow?, extra?: { stops, label } } is called again whenever units change.
-      extra adds a second, shorter bar (rain and snow share one legend). */
-  function legend(ctx, spec) {
+  /** spec(): { stops, text(v), unit, pow?, extra?: { stops, label } } is called again whenever units change; extra adds a second, shorter bar (rain and snow share one legend).
+      unitKey: the unit family the unit button cycles (a unit with no family is written after the high value instead). */
+  function legend(ctx, spec, unitKey) {
     const bar = (c, stops, pow, x0, w) => {
       const g = c.getContext("2d"), lut = lutFrom(stops, w, pow), b8 = new Uint8Array(lut.buffer);
       for (let x = 0; x < w; x++) { g.fillStyle = "rgba(" + b8[x * 4] + "," + b8[x * 4 + 1] + "," + b8[x * 4 + 2] + "," + b8[x * 4 + 3] / 255 + ")"; g.fillRect(x0 + x, 0, 1, c.height); }
     };
     const view = () => {
-      const s = spec();
-      return { lo: s.text(s.stops[0][0]), hi: s.text(s.stops[s.stops.length - 1][0]) + (s.unit ? " " + s.unit : "") + (s.extra ? "  " + s.extra.label : ""),
+      const s = spec(), btn = !!(unitKey && s.unit), tail = s.unit && !btn ? (s.unit === "%" ? "%" : " " + s.unit) : "";
+      return { lo: s.text(s.stops[0][0]), hi: s.text(s.stops[s.stops.length - 1][0]) + tail + (s.extra ? "  " + s.extra.label : ""), unit: btn ? s.unit : "", onUnit: btn ? () => cycleUnit(ctx, unitKey) : null,
         draw: (c) => { const g = c.getContext("2d"); g.fillStyle = "#eaf6ff"; g.fillRect(0, 0, c.width, c.height); if (s.extra) { bar(c, s.stops, s.pow, 0, 100); bar(c, s.extra.stops, s.pow, 104, 46); } else bar(c, s.stops, s.pow, 0, c.width); } };
     };
     const h = ctx.legend(view());
@@ -420,14 +407,13 @@
           },
         };
         join(ctx, man, member);
-        s.un1 = unitTabs(ctx, "wind");
-        s.un2 = legend(ctx, () => ({ stops: def.stops, text: (v) => String(Math.round(v * windFactor())), unit: windLabel() }));
+        s.un2 = legend(ctx, () => ({ stops: def.stops, text: (v) => String(Math.round(v * windFactor())), unit: windLabel() }), "wind");
         s.member = member;
         await member.show(clock.idx, clock.token);
       },
       off(ctx) {
         const s = ctx.state; s.dead = true;
-        if (s.off) s.off(); if (s.un1) s.un1(); if (s.un2) s.un2(); if (s.member) leave(s.member);
+        if (s.off) s.off(); if (s.un2) s.un2(); if (s.member) leave(s.member);
         dropAttr(ctx.map, "gfs-attr-" + def.id);
       },
     });
@@ -544,7 +530,7 @@
       def: { id, cat?, label, help, opacity, kind? ("field"), + the mode fields below, or modes: [ { key, label, ...mode fields } ] (shown as connected tabs) }
       mode fields: prod, ramp [[value, r, g, b, a?]] (in display values), toRamp(raw) -> display value, pow (squared 8-bit axis), popup(v0, extra, vals) -> html, legend() -> spec,
         unitKey, contour { step(), bold(k, L), label(L), toggle, storeKey }, elev (popup needs the clicked point's real height), paint(cv, grid, date) (own painter), title.
-      def.extra(ctx, api) -> { update(date), off() }: a hook for layers with their own dock readout (stargazing). */
+      def.extra(ctx, api) -> { update(date), off() }: a hook for layers with their own readout in the bar (stargazing). */
   function field(def) {
     const modes = def.modes ? def.modes.map((m) => Object.assign({}, def, m)) : [def];
     Earthdar.register({
@@ -611,34 +597,28 @@
           },
         };
         join(ctx, man, member);
-        // dock: [transport] [mode tabs] [units] [line toggle] [legend]; everything after the mode tabs is rebuilt when the mode changes
-        let tail = [], modeBtns = [];
+        // the bar: [transport] [mode tabs] [line toggle] and the legend (with the unit button) above it; the line toggle and the legend are rebuilt when the mode changes
+        let tail = [], modeTabs = null;
         if (avail.length > 1) {
-          const root = ctx.dock("modes"); root.classList.add("gfs-units", "gfs-modes");
-          root.innerHTML = '<div class="tabs">' + avail.map((m, k) => '<button data-k="' + k + '" aria-pressed="false">' + m.label + "</button>").join("") + "</div>";
-          modeBtns = [...root.querySelectorAll("button")];
-          modeBtns.forEach((b) => (b.onclick = async () => { const k = Number(b.dataset.k); if (k === mi) return; mi = k; ctx.store.set("gfs.mode." + def.id, avail[k].key); grid = null; paintTabs(); buildTail(); await member.show(clock.idx, clock.token); }));
+          modeTabs = ctx.filters([{ key: "mode", label: def.label, value: String(mi), options: avail.map((m, k) => [String(k), m.label]),
+            onChange: async (v) => { const k = Number(v); if (k === mi) return; mi = k; ctx.store.set("gfs.mode." + def.id, avail[k].key); grid = null; buildTail(); await member.show(clock.idx, clock.token); } }]);
         }
-        const paintTabs = () => modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.k) === mi)));
         function buildTail() {
           tail.forEach((f) => f()); tail = [];
           const m = avail[mi];
-          if (m.unitKey) tail.push(unitTabs(ctx, m.unitKey));
           if (m.contour) {
-            const key = m.contour.storeKey || "gfs.lines." + def.id + "." + m.key;
+            const key = m.contour.storeKey || "gfs.lines." + def.id + "." + m.key, name = m.contour.toggle || "Lines";
             linesOn = ctx.store.get(key, "1") === "1";
-            const root = ctx.dock("lines"); root.classList.add("gfs-units");
-            root.innerHTML = '<div class="tabs"><button aria-pressed="' + linesOn + '" style="min-width:84px">' + (m.contour.toggle || "Lines") + "</button></div>";
-            const b = root.querySelector("button");
-            b.onclick = () => { linesOn = !linesOn; ctx.store.set(key, linesOn ? "1" : "0"); b.setAttribute("aria-pressed", String(linesOn)); drawLines(); };
-            tail.push(() => root.remove());
+            const f = ctx.filters([{ key: "lines", label: name, value: linesOn ? "1" : "0", options: [["1", name]],
+              onChange: () => { linesOn = !linesOn; ctx.store.set(key, linesOn ? "1" : "0"); f.set("lines", linesOn ? "1" : "0"); drawLines(); } }]);
+            tail.push(() => f.remove());
           }
-          tail.push(legend(ctx, () => avail[mi].legend()));
+          tail.push(legend(ctx, () => avail[mi].legend(), m.unitKey));
         }
-        paintTabs(); buildTail();
+        buildTail();
         if (def.extra) extra = def.extra(ctx, { map, man, clock, validDate: () => validDate });
         s.member = member;
-        s.free = () => { if (lastUrl) URL.revokeObjectURL(lastUrl); if (extra) extra.off(); tail.forEach((f) => f()); tail = []; if (hasLines) bus.delete(drawLines); };
+        s.free = () => { if (lastUrl) URL.revokeObjectURL(lastUrl); if (extra) extra.off(); tail.forEach((f) => f()); tail = []; if (modeTabs) modeTabs.remove(); if (hasLines) bus.delete(drawLines); };
         await member.show(clock.idx, clock.token);
       },
       off(ctx) {

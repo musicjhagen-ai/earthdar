@@ -17,30 +17,11 @@
   const fmtLon = (v) => Math.abs(v).toFixed(0) + "°" + (v >= 0 ? "E" : "W");
   const hhmm = (d) => String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0") + " UTC";
 
-  (function css() {
-    const s = document.createElement("style");
-    s.textContent =
-      ".rd-legend{gap:8px}.rd-legend canvas{display:block;width:120px;height:12px;border:1px solid #000;flex:none}" +
-      ".rd-legend span,.rd-key span{font:400 .8rem/1 var(--font-mono);font-variant-numeric:tabular-nums}" +
-      ".rd-key{gap:6px}.rd-key i{display:inline-block;width:12px;height:12px;border:1px solid #000;flex:none}.rd-key i+span{margin-right:8px}" +
-      "#bar .rd-bands .tabs>button{min-width:46px;padding:0 10px}" +
-      "@media (max-width:640px){.rd-legend canvas{width:80px}.rd-legend,.rd-key{padding:0 10px}#bar .rd-bands .tabs>button{min-width:40px;padding:0 6px}}";
-    document.head.appendChild(s);
-  })();
-
   /* ---------- small helpers ---------- */
   function ensure(map, id, source, layers) {
     if (map.getSource(id)) return;
     map.addSource(id, source);
     layers.forEach((l) => { const { before, ...spec } = l; map.addLayer(Object.assign({ source: id }, spec), before); });
-  }
-  /** a row of connected tabs; value() is the selected key, onPick(key) when one is pressed */
-  function tabs(root, items, get, onPick) {
-    root.innerHTML = '<div class="tabs">' + items.map((i) => '<button data-v="' + i[0] + '">' + i[1] + "</button>").join("") + "</div>";
-    const mark = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === String(get()))));
-    root.addEventListener("click", (e) => { const v = e.target.dataset && e.target.dataset.v; if (v == null) return; onPick(v); mark(); });
-    mark();
-    return mark;
   }
   /** stops [[value, "#rrggbb", alpha 0..1]] -> Uint32Array lookup (RGBA bytes, little endian) of n entries */
   function lut(stops, n) {
@@ -88,15 +69,12 @@
     show(map, [id, id + "-attr"], true);
     return { set: (cv) => map.getSource(id).updateImage({ url: cv.toDataURL("image/png"), coordinates: COORDS }), hide: () => show(map, [id, id + "-attr"], false) };
   }
-  function legend(root, stops, text, unit) {
-    root.innerHTML = '<div class="readout rd-legend"><span class="lo"></span><canvas width="120" height="12"></canvas><span class="hi"></span></div>';
-    const cv = root.querySelector("canvas"), g = cv.getContext("2d"), l = lut(stops, cv.width), b8 = new Uint8Array(l.buffer);
+  /** paints a color ramp (stops as for lut) into a legend canvas, over the sky color so a see-through end shows */
+  function paintLegend(cv, stops) {
+    const g = cv.getContext("2d"), l = lut(stops, cv.width), b8 = new Uint8Array(l.buffer);
     g.fillStyle = "#eaf6ff"; g.fillRect(0, 0, cv.width, cv.height);
     for (let x = 0; x < cv.width; x++) { g.fillStyle = "rgba(" + b8[x * 4] + "," + b8[x * 4 + 1] + "," + b8[x * 4 + 2] + "," + b8[x * 4 + 3] / 255 + ")"; g.fillRect(x, 0, 1, cv.height); }
-    root.querySelector(".lo").textContent = text(stops[0][0]);
-    root.querySelector(".hi").textContent = text(stops[stops.length - 1][0]) + (unit ? " " + unit : "");
   }
-  const link = (E, u) => (/^https:\/\//.test(u || "") ? "<a href='" + E(u) + "' target='_blank' rel='noopener'>Details</a>" : "");
 
   /* ======================================================================================================================
      1. HF spots: PSK Reporter reception reports of the last hour, one band at a time
@@ -124,7 +102,7 @@
   Earthdar.register({
     id: "radio-spots", cat: "radio", label: "Radio Spots", title: "Live Ham Radio Spots (HF)", kind: "points", help: "Amateur-radio signals heard in the last hour, by band (PSK Reporter)",
     async on(ctx) {
-      const map = ctx.map, s = ctx.state;
+      const map = ctx.map, s = ctx.state, E = ctx.esc;
       s.band = Number(ctx.store.get("radio.band", "20")); if (!BANDS.some((b) => b[0] === s.band)) s.band = 20;
       s.win = Number(ctx.store.get("radio.win", "15")); if (!WINDOWS.some((w) => w[0] === s.win)) s.win = 15;
       s.data = null;
@@ -135,49 +113,60 @@
       ensure(map, "radio-spots-pts", { type: "geojson", data: empty() }, [
         { id: "radio-spots-end", type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.8, 6, 4], "circle-color": ["get", "color"], "circle-stroke-color": "#000", "circle-stroke-width": 0.6, "circle-opacity": 0.9 } },
       ]);
-      show(map, ["radio-spots-hit", "radio-spots-line", "radio-spots-end"], true);
+      ensure(map, "radio-spots-sel", { type: "geojson", data: empty() }, [
+        { id: "radio-spots-sel", type: "line", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#000", "line-width": 3 } },
+      ]);
+      show(map, ["radio-spots-hit", "radio-spots-line", "radio-spots-end", "radio-spots-sel"], true);
 
-      const lo = ctx.dock("band-a"), hi = ctx.dock("band-b"), wn = ctx.dock("win"), out = ctx.dock("n");
-      lo.classList.add("rd-bands"); hi.classList.add("rd-bands");
-      out.innerHTML = '<div class="readout">--</div>';
-      const marks = [];
-      const pickBand = (v) => { s.band = Number(v); ctx.store.set("radio.band", v); marks.forEach((m) => m()); load(); };
-      marks.push(tabs(lo, BANDS.slice(0, 6).map((b) => [b[0], b[0] + "m"]), () => s.band, pickBand));
-      marks.push(tabs(hi, BANDS.slice(6).map((b) => [b[0], b[0] + "m"]), () => s.band, pickBand));
-      lo.querySelectorAll("button").forEach((b, i) => { b.style.boxShadow = "inset 0 -4px 0 " + BANDS[i][1]; });
-      hi.querySelectorAll("button").forEach((b, i) => { b.style.boxShadow = "inset 0 -4px 0 " + BANDS[i + 6][1]; });
-      tabs(wn, WINDOWS, () => s.win, (v) => { s.win = Number(v); ctx.store.set("radio.win", v); draw(); });
+      s.bar = ctx.filters([
+        { key: "band", label: "Band", value: String(s.band), options: BANDS.map((b) => [String(b[0]), b[0] + "m"]), onChange: (v) => { s.band = Number(v); ctx.store.set("radio.band", v); clearSel(); load(); } },
+        { key: "win", label: "Time window", value: String(s.win), options: WINDOWS.map((w) => [String(w[0]), w[1]]), onChange: (v) => { s.win = Number(v); ctx.store.set("radio.win", v); draw(); } },
+      ], { readout: true });
+      const bar = s.bar;
 
+      const clearSel = () => map.getSource("radio-spots-sel").setData(empty());
+      const ago = (t) => Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
+      const item = (r, i, color) => ({
+        id: String(i), lngLat: [r[3], r[2]], time: r[0], km: r[10], snr: r[1] == null ? -99 : r[1],
+        badge: r[1] == null ? "--" : String(r[1]), badgeColor: color, title: r[6] + " → " + r[7], sub: (r[9] / 1000).toFixed(3) + " MHz" + (r[8] ? " " + r[8] : "") + " · " + Number(r[10]).toLocaleString() + " km · " + ago(r[0]) + " min",
+        detail: () => {
+          map.getSource("radio-spots-sel").setData({ type: "FeatureCollection", features: arc([r[3], r[2]], [r[5], r[4]], r[10]).map((l) => ({ type: "Feature", geometry: { type: "LineString", coordinates: l }, properties: {} })) });
+          return {
+            title: r[6] + " → " + r[7], sub: (r[9] / 1000).toFixed(3) + " MHz" + (r[8] ? " " + r[8] : ""),
+            onClose: clearSel,
+            rows: [["Band", s.band + " m"], ["Frequency", (r[9] / 1000).toFixed(3) + " MHz"], ["Mode", r[8] || "--"], ["SNR", r[1] == null ? "--" : r[1] + " dB"], ["Distance", Number(r[10]).toLocaleString() + " km (" + Math.round(r[10] * 0.621371).toLocaleString() + " mi)"], ["Heard", ago(r[0]) + " min ago"]],
+          };
+        },
+      });
       function draw() {
         const d = s.data; if (!d) return;
-        const color = (BANDS.find((b) => b[0] === d.band) || BANDS[5])[1], since = Date.now() / 1000 - s.win * 60, lines = [], pts = [];
-        d.spots.forEach((r) => {
+        const color = (BANDS.find((b) => b[0] === d.band) || BANDS[5])[1], since = Date.now() / 1000 - s.win * 60, lines = [], pts = [], items = [];
+        d.spots.forEach((r, i) => {
           if (r[0] < since) return;
-          const props = { color, tx: r[6], rx: r[7], snr: r[1], mode: r[8], khz: r[9], km: r[10], t: r[0] };
+          const props = { color, i };
           arc([r[3], r[2]], [r[5], r[4]], r[10]).forEach((l) => lines.push({ type: "Feature", geometry: { type: "LineString", coordinates: l }, properties: props }));
           pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [r[3], r[2]] }, properties: { color } }, { type: "Feature", geometry: { type: "Point", coordinates: [r[5], r[4]] }, properties: { color } });
+          items.push(item(r, i, color));
         });
         map.getSource("radio-spots").setData({ type: "FeatureCollection", features: lines });
         map.getSource("radio-spots-pts").setData({ type: "FeatureCollection", features: pts });
-        const n = new Set(lines.map((f) => f.properties.tx + ">" + f.properties.rx)).size;
-        out.firstChild.innerHTML = "<b>" + n.toLocaleString() + "</b>&nbsp;paths&nbsp;·&nbsp;" + d.band + "&nbsp;m";
+        const n = new Set(items.map((x) => x.title)).size;
+        bar.readout("<b>" + n.toLocaleString() + "</b>&nbsp;paths&nbsp;·&nbsp;" + d.band + "&nbsp;m");
+        ctx.setItems(items, { noun: "spots", empty: "No spots on this band", sorts: [["Newest", (a, b) => b.time - a.time], ["Farthest", (a, b) => b.km - a.km], ["Strongest", (a, b) => b.snr - a.snr]] });
       }
       async function load() {
         const band = s.band;
-        out.firstChild.innerHTML = "<b>…</b>&nbsp;" + band + "&nbsp;m";
+        bar.readout("<b>…</b>&nbsp;" + band + "&nbsp;m");
         try {
           const d = await ctx.getJSON("/api/radio/spots?band=" + band);
           if (!ctx.isOn() || band !== s.band) return;
           s.data = d; draw(); ctx.notice("");
-        } catch (e) { if (ctx.isOn() && band === s.band) { s.data = null; out.firstChild.innerHTML = "--"; ctx.notice("Radio spots unavailable"); } }
+        } catch (e) { if (ctx.isOn() && band === s.band) { s.data = null; bar.readout("--"); ctx.notice("Radio spots unavailable"); } }
       }
       load(); s.refresh = setInterval(() => { draw(); load(); }, 300000);
-      s.un = ctx.pointer("radio-spots-hit", (e) => {
-        const p = e.features[0].properties, E = ctx.esc, ago = Math.max(0, Math.round((Date.now() / 1000 - p.t) / 60));
-        ctx.popup(e.lngLat, "<b>" + E(p.tx) + " &rarr; " + E(p.rx) + "</b><div class='m'>" + (p.khz / 1000).toFixed(3) + " MHz " + E(p.mode) + "<br>" + (p.snr == null || p.snr === "null" ? "" : "SNR " + p.snr + " dB · ") + Number(p.km).toLocaleString() + " km<br>" + ago + " min ago</div>");
-      });
+      s.un = ctx.pointer("radio-spots-hit", (e) => { ctx.openItem(String(e.features[0].properties.i)); });
     },
-    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un(); ctx.state.data = null; show(ctx.map, ["radio-spots-hit", "radio-spots-line", "radio-spots-end"], false); },
+    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); ctx.state.data = null; show(ctx.map, ["radio-spots-hit", "radio-spots-line", "radio-spots-end", "radio-spots-sel"], false); },
   });
 
   /* ======================================================================================================================
@@ -218,17 +207,20 @@
     async on(ctx) {
       const map = ctx.map, s = ctx.state;
       s.mode = ctx.store.get("radio.iono", "muf"); if (!MODES.some((m) => m[0] === s.mode)) s.mode = "muf";
-      s.grids = {};
+      s.grids = {}; s.main = ""; s.flux = "";
       ensure(map, "radio-night", { type: "geojson", data: empty() }, [{ id: "radio-night", type: "fill", paint: { "fill-color": "#0b1d3a", "fill-opacity": 0.18 }, before: ctx.firstSymbol() }]);
       const ras = rasterLayer(ctx, "radio-iono", "Ionosphere: NOAA SWPC", 0.85); s.ras = ras;
       // the raster is added below the night shade: move the shade up again so the dark side stays visible
       if (map.getLayer("radio-night")) map.moveLayer("radio-night", ctx.firstSymbol());
       show(map, ["radio-night"], true);
 
-      const mt = ctx.dock("mode"), lg = ctx.dock("legend"), ro = ctx.dock("now"), sp = ctx.dock("sw");
-      ro.innerHTML = '<div class="readout">--</div>'; sp.innerHTML = '<div class="readout">--</div>';
-      const marks = tabs(mt, MODES.map((m) => [m[0], m[1]]), () => s.mode, (v) => { s.mode = v; ctx.store.set("radio.iono", v); render(); });
       const spec = () => MODES.find((m) => m[0] === s.mode);
+      const bar = ctx.filters([{ key: "mode", label: "Layer", value: s.mode, options: MODES.map((m) => [m[0], m[1]]), onChange: (v) => { s.mode = v; ctx.store.set("radio.iono", v); render(); } }], { readout: true });
+      s.bar = bar;
+      const put = () => bar.readout([s.main, s.flux].filter(Boolean).join(" · "));
+      const legendSpec = () => { const sp0 = spec(), st = sp0[2]; return { lo: sp0[4](st[0][0]), hi: sp0[4](st[st.length - 1][0]) + " " + sp0[3], draw: (cv) => paintLegend(cv, st) }; };
+      s.leg = ctx.legend(legendSpec());
+      const head = () => { const g = s.grids[s.mode === "drap" ? "drap" : "iono"], t = g && (s.mode === "drap" ? g.valid : g.time); return (s.mode === "drap" ? "D-RAP" : "GloTEC") + " " + (t ? hhmm(t) : ""); };
 
       function nightTick() { map.getSource("radio-night").setData({ type: "FeatureCollection", features: [night(new Date())] }); }
       async function needed() {
@@ -245,40 +237,49 @@
       }
       async function render() {
         const sp0 = spec(), mode = s.mode;
-        legend(lg, sp0[2], (v) => sp0[4](v), sp0[3]);
+        s.leg.update(legendSpec());
         try { await needed(); } catch (e) { if (ctx.isOn()) ctx.notice("Ionosphere data unavailable"); return; }
         if (!ctx.isOn() || mode !== s.mode) return;
         ctx.notice("");
         const g = s.grids[mode === "drap" ? "drap" : "iono"], v = mode === "drap" ? g.v : g[mode], L = lut(sp0[2], 256), lo = sp0[2][0][0], hi = sp0[2][sp0[2].length - 1][0];
         const cv = document.createElement("canvas"); paintGrid(cv, Object.assign({}, g, { v }), (x) => { const t = Math.round((x - lo) / (hi - lo) * 255); return L[t < 0 ? 0 : t > 255 ? 255 : t]; });
         ras.set(cv);
-        const t = mode === "drap" ? g.valid : g.time;
-        ro.firstChild.innerHTML = (mode === "drap" ? "D-RAP" : "GloTEC") + " " + (t ? hhmm(t) : "");
-        if (mode === "drap" && !g.v.some((x) => x > 0.5)) ro.firstChild.innerHTML += "&nbsp;·&nbsp;<b>no absorption</b>";
+        s.main = head();
+        if (mode === "drap" && !g.v.some((x) => x > 0.5)) s.main += "&nbsp;·&nbsp;<b>no absorption</b>";
+        put();
       }
       async function flux() {
         try {
           const [f, k] = await Promise.all([ctx.getJSON(SWPC + "/products/summary/10cm-flux.json"), ctx.getJSON(SWPC + "/products/noaa-planetary-k-index.json")]);
           if (!ctx.isOn()) return;
           const last = k[k.length - 1];
-          sp.firstChild.innerHTML = "SFI&nbsp;<b>" + Math.round(Number(f[0] ? f[0].flux : f.flux)) + "</b>&nbsp;·&nbsp;Kp&nbsp;<b>" + Number(last.Kp != null ? last.Kp : last[1]).toFixed(1) + "</b>";
-        } catch (e) { sp.hidden = true; }
+          s.flux = "SFI&nbsp;<b>" + Math.round(Number(f[0] ? f[0].flux : f.flux)) + "</b>&nbsp;·&nbsp;Kp&nbsp;<b>" + Number(last.Kp != null ? last.Kp : last[1]).toFixed(1) + "</b>"; put();
+        } catch (e) { s.flux = ""; }
       }
       s.hover = (e) => {
         if (s.raf) return; s.raf = requestAnimationFrame(() => {
           s.raf = 0; const v = valueAt(e.lngLat.lng, e.lngLat.lat); if (v == null || !ctx.isOn()) return;
-          const sp1 = spec(); ro.firstChild.innerHTML = "<b>" + (s.mode === "drap" ? v.toFixed(1) : v.toFixed(s.mode === "tec" ? 0 : 1)) + "</b>&nbsp;" + sp1[3] + "&nbsp;·&nbsp;" + fmtLat(e.lngLat.lat) + " " + fmtLon(e.lngLat.lng);
+          const sp1 = spec(); s.main = "<b>" + (s.mode === "drap" ? v.toFixed(1) : v.toFixed(s.mode === "tec" ? 0 : 1)) + "</b>&nbsp;" + sp1[3] + "&nbsp;·&nbsp;" + fmtLat(e.lngLat.lat) + " " + fmtLon(e.lngLat.lng); put();
         });
       };
-      s.leave = () => { if (ctx.isOn()) { const sp1 = spec(), g = s.grids[s.mode === "drap" ? "drap" : "iono"], t = g && (s.mode === "drap" ? g.valid : g.time); ro.firstChild.innerHTML = (s.mode === "drap" ? "D-RAP" : "GloTEC") + " " + (t ? hhmm(t) : ""); } };
-      map.on("mousemove", s.hover); map.getCanvas().addEventListener("mouseleave", s.leave);
+      s.leave = () => { if (ctx.isOn()) { s.main = head(); put(); } };
+      // a click gives every value the loaded data has for that place (a phone has no hover)
+      s.click = (e) => {
+        const ii = s.grids.iono, dr = s.grids.drap, lng = e.lngLat.lng, lat = e.lngLat.lat, rows = [];
+        if (!ii && !dr) return;
+        if (ii) { const at = (k) => sample(Object.assign({}, ii, { v: ii[k] }), lng, lat); rows.push(["MUF", at("muf").toFixed(1) + " MHz"], ["foF2", at("fof2").toFixed(1) + " MHz"], ["TEC", at("tec").toFixed(0) + " TECU"]); }
+        if (dr) rows.push(["D-RAP", sample(dr, lng, lat).toFixed(1) + " MHz"]);
+        ctx.detail({ lngLat: [lng, lat], fly: false, title: fmtLat(lat) + " " + fmtLon(lng), sub: head(), rows });
+      };
+      map.on("mousemove", s.hover); map.getCanvas().addEventListener("mouseleave", s.leave); map.on("click", s.click);
       nightTick(); render(); flux();
       s.t = setInterval(nightTick, 60000);
       s.refresh = setInterval(() => { s.grids = {}; render(); flux(); }, 600000);
     },
     off(ctx) {
       const s = ctx.state; clearInterval(s.t); clearInterval(s.refresh);
-      if (s.hover) ctx.map.off("mousemove", s.hover); if (s.leave) ctx.map.getCanvas().removeEventListener("mouseleave", s.leave);
+      if (s.hover) ctx.map.off("mousemove", s.hover); if (s.leave) ctx.map.getCanvas().removeEventListener("mouseleave", s.leave); if (s.click) ctx.map.off("click", s.click);
+      if (s.bar) s.bar.remove(); if (s.leg) s.leg.remove();
       show(ctx.map, ["radio-night"], false); if (s.ras) s.ras.hide();
     },
   });
@@ -309,15 +310,21 @@
       try { man = await ctx.getJSON(MANIFEST); } catch (e) { ctx.notice("Ducting forecast not built yet"); return; }
       if (!ctx.isOn()) return;
       s.man = man;
-      const tl = ctx.dock("tl"), key = ctx.dock("key"), ro = ctx.dock("now");
-      tl.innerHTML = '<div class="tabs"><button data-a="prev" aria-label="Earlier">&#9664;</button><button data-a="next" aria-label="Later">&#9654;</button></div>' +
-        '<input type="range" min="0" max="' + Math.max(0, man.hours.length - 1) + '" value="0" aria-label="Time"><div class="readout">--</div>';
-      key.innerHTML = '<div class="readout rd-key"><i style="background:#f5c34a"></i><span>Bending</span><i style="background:#e03131"></i><span>Duct</span></div>';
-      ro.innerHTML = '<div class="readout">--</div>';
-      const range = tl.querySelector("input"), label = tl.querySelector(".readout");
+      const bar = ctx.filters([], { readout: true }); s.bar = bar;
+      s.leg = ctx.legend({ key: "duct", lo: "Bending", hi: "Duct", grad: "linear-gradient(90deg,#f5c34a 50%,#e03131 50%)" });
+      const n = man.hours.length;
+      const stop = () => { clearInterval(s.timer); s.timer = null; tr.update({ playing: false }); };
+      const tr = ctx.transport({
+        count: n, nowIndex: 0,
+        onScrub: (i) => { stop(); show1(i); }, onStep: (d) => { stop(); show1(s.idx + d); }, onNow: () => { stop(); show1(0); },
+        onToggle: () => { if (s.timer) return stop(); tr.update({ playing: true }); s.timer = setInterval(() => show1(s.idx >= n - 1 ? 0 : s.idx + 1), 1200); },
+      });
+      s.tr = tr;
+      let main = "";
       async function show1(i) {
-        i = Math.max(0, Math.min(man.hours.length - 1, i)); s.idx = i; range.value = i;
-        label.innerHTML = "<b>" + new Date(man.times[i]).toLocaleString("en-US", { weekday: "short", timeZone: "UTC" }) + " " + hhmm(new Date(man.times[i])) + "</b>";
+        i = Math.max(0, Math.min(n - 1, i)); s.idx = i;
+        const t = new Date(man.times[i]);
+        tr.update({ index: i, text: t.toLocaleString("en-US", { weekday: "short", timeZone: "UTC" }) + " " + hhmm(t).replace(" UTC", ""), sub: (i ? "+" + man.hours[i] + " h · " : "") + "UTC" });
         try {
           const f = s.frames[i] || (s.frames[i] = await ductFrame(man.base, man.files[i]));
           if (!ctx.isOn() || i !== s.idx) return;
@@ -326,21 +333,30 @@
           ras.set(cv); ctx.notice("");
         } catch (e) { if (ctx.isOn()) ctx.notice("Ducting frame unavailable"); }
       }
-      tl.querySelector('[data-a="prev"]').onclick = () => show1(s.idx - 1);
-      tl.querySelector('[data-a="next"]').onclick = () => show1(s.idx + 1);
-      range.oninput = () => show1(Number(range.value));
+      const kind = (v) => (v >= 157 ? "Duct" : v >= 79 ? "Bending" : "Normal");
       s.hover = (e) => {
         if (s.raf) return; s.raf = requestAnimationFrame(() => {
           s.raf = 0; const f = s.frames[s.idx]; if (!f || !ctx.isOn()) return;
-          const v = sample(f, e.lngLat.lng, e.lngLat.lat), c = v >= 157 ? "duct" : v >= 79 ? "bending" : "normal";
-          ro.firstChild.innerHTML = "<b>" + Math.round(v) + "</b>&nbsp;N/km&nbsp;·&nbsp;" + c + "&nbsp;·&nbsp;" + fmtLat(e.lngLat.lat) + " " + fmtLon(e.lngLat.lng);
+          const v = sample(f, e.lngLat.lng, e.lngLat.lat);
+          bar.readout("<b>" + Math.round(v) + "</b>&nbsp;N/km&nbsp;·&nbsp;" + kind(v).toLowerCase() + "&nbsp;·&nbsp;" + fmtLat(e.lngLat.lat) + " " + fmtLon(e.lngLat.lng));
         });
       };
-      map.on("mousemove", s.hover);
-      ro.firstChild.textContent = "GFS " + hhmm(new Date(man.run));
+      s.leave = () => bar.readout(main);
+      s.click = (e) => {
+        const f = s.frames[s.idx]; if (!f) return;
+        const v = sample(f, e.lngLat.lng, e.lngLat.lat);
+        ctx.detail({ lngLat: [e.lngLat.lng, e.lngLat.lat], fly: false, title: fmtLat(e.lngLat.lat) + " " + fmtLon(e.lngLat.lng), sub: "GFS " + hhmm(new Date(man.run)) + " +" + man.hours[s.idx] + " h", rows: [["Gradient", Math.round(v) + " N/km"], ["Condition", kind(v)]] });
+      };
+      map.on("mousemove", s.hover); map.getCanvas().addEventListener("mouseleave", s.leave); map.on("click", s.click);
+      main = "GFS " + hhmm(new Date(man.run)); bar.readout(main);
       show1(0);
     },
-    off(ctx) { const s = ctx.state; if (s.hover) ctx.map.off("mousemove", s.hover); if (s.ras) s.ras.hide(); },
+    off(ctx) {
+      const s = ctx.state; clearInterval(s.timer);
+      if (s.hover) ctx.map.off("mousemove", s.hover); if (s.leave) ctx.map.getCanvas().removeEventListener("mouseleave", s.leave); if (s.click) ctx.map.off("click", s.click);
+      if (s.bar) s.bar.remove(); if (s.leg) s.leg.remove(); if (s.tr) s.tr.destroy();
+      if (s.ras) s.ras.hide();
+    },
   });
 
   /* ======================================================================================================================
@@ -354,17 +370,18 @@
         { id: "radio-rx", type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 6, 8], "circle-color": "#1c7ed6", "circle-opacity": 0.9, "circle-stroke-color": "#000", "circle-stroke-width": 1.5 } },
       ]);
       show(map, ["radio-rx"], true);
-      const out = ctx.dock("n"); out.innerHTML = '<div class="readout">--</div>';
+      const bar = ctx.filters([], { readout: true }); s.bar = bar; bar.readout("--");
       const d = await ctx.getJSON("/api/radio/receivers");
       if (!ctx.isOn()) return;
       const feats = d.stations.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[3], r[2]] }, properties: { id: r[0], name: r[1], bands: r[4], obs: r[5], ok: r[6], seen: r[7] } }));
       map.getSource("radio-rx").setData({ type: "FeatureCollection", features: feats });
-      out.firstChild.innerHTML = "<b>" + feats.length + "</b>&nbsp;stations online";
-      s.un = ctx.pointer("radio-rx", (e) => {
-        const p = e.features[0].properties, E = ctx.esc;
-        ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.name) + "</b><div class='m'>" + E(p.bands || "") + "<br>" + Number(p.obs).toLocaleString() + " passes" + (p.ok !== "null" && p.ok != null ? " · " + p.ok + "% good" : "") + "</div>" + link(E, "https://network.satnogs.org/stations/" + encodeURIComponent(p.id) + "/"));
-      });
+      bar.readout("<b>" + feats.length + "</b>&nbsp;stations online");
+      ctx.setItems(d.stations.map((r) => ({
+        id: String(r[0]), lngLat: [r[3], r[2]], obs: r[5], badge: r[6] == null ? "--" : r[6] + "%", badgeColor: "#1c7ed6", title: r[1], sub: (r[4] || "") + " · " + Number(r[5]).toLocaleString() + " passes",
+        detail: { title: r[1], sub: "SatNOGS station " + r[0], rows: [["Bands", r[4] || "--"], ["Passes", Number(r[5]).toLocaleString()], ["Good", r[6] == null ? "--" : r[6] + "%"], ["Last seen", r[7] ? String(r[7]).replace("T", " ") + " UTC" : "--"]], link: { href: "https://network.satnogs.org/stations/" + encodeURIComponent(r[0]) + "/", label: "SatNOGS" } },
+      })), { noun: "stations", empty: "No stations online", sorts: [["Most passes", (a, b) => b.obs - a.obs], ["Name", (a, b) => a.title.localeCompare(b.title)]] });
+      s.un = ctx.pointer("radio-rx", (e) => { ctx.openItem(String(e.features[0].properties.id)); });
     },
-    off(ctx) { if (ctx.state.un) ctx.state.un(); show(ctx.map, ["radio-rx"], false); },
+    off(ctx) { if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); show(ctx.map, ["radio-rx"], false); },
   });
 })();

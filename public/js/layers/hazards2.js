@@ -1,5 +1,6 @@
 /* More hazard layers: US Drought Monitor, flood detections from satellite (NASA GIBS), volcanoes (NOAA NCEI eruptions + USGS alert levels), tsunami alerts (NWS/PTWC bulletins, NOAA NCEI tsunami history, DART buoys).
-   All sources are open to browsers (CORS) except the DART station list and the drought file, which are static files of ours. Smithsonian GVP is NOT used (its terms forbid commercial use). */
+   All sources are open to browsers (CORS) except the DART station list and the drought file, which are static files of ours. Smithsonian GVP is NOT used (its terms forbid commercial use).
+   Volcanoes and tsunamis are live feeds: a list in the side panel (ctx.setItems), a detail with a source link, filter tabs and the count in the bottom bar, the colors as the legend. */
 (function () {
   "use strict";
   const empty = () => ({ type: "FeatureCollection", features: [] });
@@ -9,23 +10,23 @@
     layers.forEach((l) => map.addLayer(Object.assign({ source: id }, l), before));
   }
   function show(map, ids, on) { ids.forEach((i) => { if (map.getLayer(i)) map.setLayoutProperty(i, "visibility", on ? "visible" : "none"); }); }
-  const link = (E, u, t) => (/^https:\/\//.test(u || "") ? "<a href='" + E(u) + "' target='_blank' rel='noopener'>" + (t || "Details") + "</a>" : "");
+  const https = (u) => /^https:\/\//.test(u || "");
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const dateOf = (y, m, d) => (m ? (d ? d + " " : "") + MON[m - 1] + " " : "") + y;
+  const timeOf = (y, m, d) => Date.UTC(y, (m || 1) - 1, d || 1);
+  const when = (t) => (t ? new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "");
   const ago = (t) => { const h = (Date.now() - t) / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + " min ago" : h < 48 ? Math.round(h) + " h ago" : Math.round(h / 24) + " days ago"; };
-  // connected tabs that choose one value, remembered per layer
-  function tabs(ctx, name, key, def, options, onPick) {
-    const root = ctx.dock(name), cur = { v: ctx.store.get(key, def) };
-    if (!options.some((o) => o[0] === cur.v)) cur.v = def;
-    root.innerHTML = '<div class="tabs">' + options.map((o) => '<button type="button" data-v="' + o[0] + '">' + o[1] + "</button>").join("") + "</div>";
-    const mark = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === cur.v)));
-    root.addEventListener("click", (e) => { const v = e.target.dataset && e.target.dataset.v; if (!v || v === cur.v) return; cur.v = v; ctx.store.set(key, v); mark(); onPick(v); });
-    mark();
-    return cur;
-  }
+  const where = (c) => Math.abs(c[1]).toFixed(2) + (c[1] >= 0 ? "° N" : "° S") + ", " + Math.abs(c[0]).toFixed(2) + (c[0] >= 0 ? "° E" : "° W");
+  /** the color of a list badge: dark data colors are lightened so that the black badge text stays readable */
+  const lite = (hex) => {
+    const v = parseInt(hex.slice(1), 16), c = [v >> 16, (v >> 8) & 255, v & 255], k = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 < 0.5 ? 0.55 : 0;
+    return "#" + c.map((x) => Math.round(x + (255 - x) * k).toString(16).padStart(2, "0")).join("");
+  };
+  /** a legend gradient with hard edges: one equal band per color */
+  const bands = (cols) => "linear-gradient(90deg," + cols.map((c, i) => c + " " + (i * 100 / cols.length) + "% " + ((i + 1) * 100 / cols.length) + "%").join(",") + ")";
 
   /* ---------- US Drought Monitor (weekly; file built by pipeline/build-drought.mjs, 340 KB) ---------- */
-  const DM = [["D0", "Abnormally dry", "#ffff00"], ["D1", "Moderate", "#fcd37f"], ["D2", "Severe", "#ffaa00"], ["D3", "Extreme", "#e60000"], ["D4", "Exceptional", "#730000"]];
+  const DM = [["D0", "Abnormally dry", "#ffff00"], ["D1", "Moderate drought", "#fcd37f"], ["D2", "Severe drought", "#ffaa00"], ["D3", "Extreme drought", "#e60000"], ["D4", "Exceptional drought", "#730000"]];
   Earthdar.register({
     id: "drought", cat: "hazards", label: "Drought", title: "US Drought Monitor", kind: "overlay", help: "Drought across the United States, updated every Thursday (US Drought Monitor: NDMC, USDA, NOAA)",
     async on(ctx) {
@@ -35,20 +36,20 @@
         { id: "drought-line", type: "line", paint: { "line-color": "#000", "line-width": 0.6, "line-opacity": 0.5 } },
       ], ctx.firstSymbol());
       show(map, ["drought-fill", "drought-line"], true);
-      const root = ctx.dock("legend");
-      root.innerHTML = DM.map((d) => '<div class="readout" title="' + d[0] + " " + d[1] + '"><i style="flex:none;display:inline-block;width:14px;height:14px;background:' + d[2] + ';border:1px solid #000;margin-right:6px"></i>' + d[0] + "</div>").join("") + '<div class="readout" id="drought-date">--</div>';
+      s.legend = ctx.legend({ lo: "D0 Dry", hi: "D4 Exceptional", grad: bands(DM.map((d) => d[2])) });
+      s.filters = ctx.filters([], { readout: true }); s.filters.readout("USA");
       let d;
       try { d = await ctx.getJSON("/data/gfs/hazards/usdm.json"); } catch (e) { d = await ctx.getJSON("/data/static/usdm.json"); }   // R2 (refreshed weekly), else the file shipped with the site
       if (!ctx.isOn()) return;
       map.getSource("drought").setData(d);
-      const when = d.updated ? new Date(d.updated).toLocaleDateString([], { month: "short", day: "numeric" }) : "";
-      root.lastChild.innerHTML = "<span>USA · " + (when ? "<b>" + when + "</b>" : "") + "</span>";
+      const day = d.updated ? new Date(d.updated).toLocaleDateString([], { month: "short", day: "numeric" }) : "";
+      s.filters.readout("USA" + (day ? " · <b>" + ctx.esc(day) + "</b>" : ""));
       s.un = ctx.pointer("drought-fill", (e) => {
-        const top = e.features.reduce((a, f) => (f.properties.DM > a ? f.properties.DM : a), 0), c = DM[top], E = ctx.esc;
-        ctx.popup(e.lngLat, "<b>" + c[0] + " " + E(c[1]) + "</b>US Drought Monitor<div class='m'>" + (when ? "map of " + E(when) : "") + "</div>" + link(E, "https://droughtmonitor.unl.edu/", "droughtmonitor.unl.edu"));
+        const top = e.features.reduce((a, f) => (f.properties.DM > a ? f.properties.DM : a), 0), c = DM[top];
+        ctx.detail({ lngLat: [e.lngLat.lng, e.lngLat.lat], title: c[0] + " " + c[1], sub: "US Drought Monitor", rows: [["Level", c[0] + " " + c[1]], ["Map of", day || "--"], ["Location", where([e.lngLat.lng, e.lngLat.lat])]], link: { href: "https://droughtmonitor.unl.edu/", label: "droughtmonitor.unl.edu" } });
       });
     },
-    off(ctx) { if (ctx.state.un) ctx.state.un(); show(ctx.map, ["drought-fill", "drought-line"], false); },
+    off(ctx) { const s = ctx.state; if (s.un) s.un(); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["drought-fill", "drought-line"], false); },
   });
 
   /* ---------- flood detections from satellite: NASA LANCE VIIRS and MODIS 3-day composites on GIBS ---------- */
@@ -81,15 +82,17 @@
       const build = (src) => {
         if (s.tl) s.tl.destroy();
         const layer = src + "_Combined_Flood_3-Day";
-        const frames = days.map((d) => ({ time: Date.parse(d + "T00:00:00Z") / 1000, tiles: [floodProtocol ? "gibsflood://" + layer + "/" + d + "/{z}/{y}/{x}" : GIBS + layer + "/default/" + d + "/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png"] }));
+        const frames = days.map((d) => ({ time: Date.parse(d + "T00:00:00Z") / 1000, label: src, tiles: [floodProtocol ? "gibsflood://" + layer + "/" + d + "/{z}/{y}/{x}" : GIBS + layer + "/default/" + d + "/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png"] }));
         // the satellite also marks open water: the flood pictures go under the map's own water, so that only water on land (floods) shows
         s.tl = ctx.timeline("t", frames, { maxzoom: 9, opacity: 0.95, before: ctx.map.getLayer("water") ? "water" : undefined, attribution: 'Flood detections: <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA LANCE / GIBS</a>',
           fmt: (sec) => "3 days to " + new Date(sec * 1000).toLocaleDateString([], { month: "short", day: "numeric", timeZone: "UTC" }) });
       };
-      s.src = tabs(ctx, "src", "flood.src", "VIIRS", [["VIIRS", "VIIRS"], ["MODIS", "MODIS"]], build);
-      build(s.src.v);
+      const saved = ctx.store.get("flood.src", "VIIRS"), src = saved === "MODIS" ? "MODIS" : "VIIRS";
+      s.legend = ctx.legend({ lo: "Flood water", hi: "", grad: "linear-gradient(90deg,#00e1ff,#00e1ff)" });
+      s.filters = ctx.filters([{ key: "src", label: "Satellite", value: src, options: [["VIIRS", "VIIRS"], ["MODIS", "MODIS"]], onChange: (v) => { ctx.store.set("flood.src", v); build(v); } }]);
+      build(src);
     },
-    off(ctx) { if (ctx.state.tl) ctx.state.tl.destroy(); ctx.state.tl = null; },
+    off(ctx) { const s = ctx.state; if (s.tl) s.tl.destroy(); s.tl = null; if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); },
   });
 
   /* ---------- volcanoes: NOAA NCEI significant eruptions + USGS alert levels (US) ---------- */
@@ -101,7 +104,10 @@
     return first.items.concat(...(await Promise.all(rest)).map((r) => r.items));
   }
   const ALERT = { GREEN: ["#2fb457", 4.5], YELLOW: ["#ffd43b", 7], ORANGE: ["#fd7e14", 9], RED: ["#e03131", 11] };
+  const ALERT_RANK = { GREEN: 1, YELLOW: 2, ORANGE: 3, RED: 4 };
   const VEI_NAME = ["Gentle", "Gentle", "Explosive", "Severe", "Cataclysmic", "Paroxysmal", "Colossal", "Super-colossal"];
+  const VEI_COL = ["#fcc419", "#fcc419", "#f59f00", "#e8590c", "#c92a2a", "#7a1f1f", "#3b0a0a"];
+  const NCEI_VOLC = "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/volcanoes";
   Earthdar.register({
     id: "volcanoes", cat: "hazards", label: "Volcanoes", title: "Volcanoes: Eruptions and Alert Levels", kind: "points", help: "Significant eruptions of the last 10, 50 or 100 years (NOAA NCEI) and US volcano alert levels (USGS)",
     async on(ctx) {
@@ -112,19 +118,48 @@
         "circle-color": ["match", ["coalesce", ["get", "vei"], -1], -1, "#868e96", 0, "#fcc419", 1, "#fcc419", 2, "#f59f00", 3, "#e8590c", 4, "#c92a2a", 5, "#7a1f1f", "#3b0a0a"],
         "circle-stroke-color": "#000", "circle-stroke-width": 1.5, "circle-opacity": 0.88 } }]);
       show(map, ["volc-us", "volc-erupt"], true);
-      const out = ctx.dock("n"); out.innerHTML = '<div class="readout">--</div>';
       const now = new Date().getUTCFullYear();
-      let usHot = 0, eruptCount = 0;
-      const paint = () => { out.firstChild.innerHTML = "<span><b>" + eruptCount + "</b> eruptions" + (usHot ? " · <b>" + usHot + "</b> US elevated" : "") + "</span>"; };
+      s.erupt = []; s.us = []; s.byId = new Map(); s.years = ["10", "50", "100"].includes(ctx.store.get("volc.years", "10")) ? ctx.store.get("volc.years", "10") : "10";
+      s.legend = ctx.legend({ lo: "VEI 0", hi: "VEI 5+", grad: bands(VEI_COL.slice(0, 6)) });
+      s.filters = ctx.filters([{ key: "years", label: "Eruptions of the last", value: s.years, options: [["10", "10 years"], ["50", "50 years"], ["100", "100 years"]], onChange: (v) => { s.years = v; ctx.store.set("volc.years", v); loadEruptions(v).catch(() => ctx.notice("Eruption data unavailable")); } }], { readout: true });
+      s.filters.readout("--");
+      const eItem = (f) => {
+        const p = f.properties, c = f.geometry.coordinates, v = p.vei == null || p.vei === "null" ? null : Number(p.vei), t = timeOf(p.y, p.m, p.d);
+        const rows = [["Date", p.date], ["VEI", v === null ? "Unknown" : v + " " + VEI_NAME[Math.min(7, v)]]];
+        if (p.morph) rows.push(["Type", p.morph]);
+        if (p.elev) rows.push(["Elevation", Number(p.elev).toLocaleString() + " m"]);
+        if (p.country) rows.push(["Country", p.country]);
+        if (Number(p.deaths)) rows.push(["Deaths", Number(p.deaths).toLocaleString()]);
+        rows.push(["Location", where(c)]);
+        return { id: p.id, lngLat: c, time: t, score: v === null ? 0 : v, listed: true, badge: v === null ? "?" : String(v), badgeColor: lite(VEI_COL[v === null ? 0 : Math.min(6, v)]), title: p.name, sub: [p.country, p.date, v === null ? "" : "VEI " + v].filter(Boolean).join(" · "),
+          detail: { title: p.name, sub: "Eruption" + (p.country ? " · " + p.country : ""), rows, link: { href: NCEI_VOLC, label: "NOAA NCEI" } } };
+      };
+      const uItem = (f) => {
+        const p = f.properties, c = f.geometry.coordinates, hot = p.code && p.code !== "GREEN";
+        const rows = [["Alert level", p.code ? p.code[0] + p.code.slice(1).toLowerCase() + " · " + p.level : "Not monitored"]];
+        if (p.region) rows.push(["Region", p.region]);
+        if (p.elev) rows.push(["Elevation", Number(p.elev).toLocaleString() + " m"]);
+        if (p.threat) rows.push(["Threat", p.threat]);
+        if (p.obs) rows.push(["Observatory", p.obs]);
+        rows.push(["Location", where(c)]);
+        return { id: p.id, lngLat: c, time: hot ? Date.now() : 0, score: hot ? 10 + (ALERT_RANK[p.code] || 0) : 0, listed: !!hot, badge: p.code ? p.code.slice(0, 3) : "?", badgeColor: lite((ALERT[p.code] || ["#ced4da"])[0]), title: p.name, sub: (p.code ? p.code[0] + p.code.slice(1).toLowerCase() + " alert" : "Not monitored") + (p.region ? " · " + p.region : ""),
+          detail: { title: p.name, sub: "US volcano" + (p.region ? " · " + p.region : ""), rows, link: https(p.url) ? { href: p.url, label: "Observatory page" } : null } };
+      };
+      function publish() {
+        const hot = s.us.filter((f) => f.properties.code && f.properties.code !== "GREEN").length;
+        s.filters.readout("<b>" + s.erupt.length.toLocaleString() + "</b>&nbsp;" + (s.erupt.length === 1 ? "eruption" : "eruptions") + (hot ? " · <b>" + hot + "</b>&nbsp;US elevated" : ""));
+        const all = s.erupt.map(eItem).concat(s.us.map(uItem));
+        s.byId = new Map(all.map((x) => [x.id, x]));
+        ctx.setItems(all.filter((x) => x.listed), { noun: "volcanoes", empty: "No eruptions in this range", sorts: [["Newest", (a, b) => b.time - a.time], ["Strongest", (a, b) => b.score - a.score || b.time - a.time]] });
+      }
       async function loadEruptions(years) {
         const items = await allPages(ctx, "volcanoes", "minYear=" + (now - Number(years)));
-        if (!ctx.isOn()) return;
-        const feats = items.filter((i) => i.latitude != null && i.longitude != null).map((i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [i.longitude, i.latitude] },
-          properties: { name: i.name, country: i.country, vei: i.vei == null ? null : i.vei, date: dateOf(i.year, i.month, i.day), morph: i.morphology || "", elev: i.elevation, deaths: i.deathsAmountOrderTotal || 0 } }));
+        if (!ctx.isOn() || s.years !== years) return;
+        const feats = items.filter((i) => i.latitude != null && i.longitude != null).map((i, n) => ({ type: "Feature", geometry: { type: "Point", coordinates: [i.longitude, i.latitude] },
+          properties: { id: "e" + (i.id != null ? i.id : n), name: i.name, country: i.country, vei: i.vei == null ? null : i.vei, y: i.year, m: i.month, d: i.day, date: dateOf(i.year, i.month, i.day), morph: i.morphology || "", elev: i.elevation, deaths: i.deathsAmountOrderTotal || 0 } }));
         map.getSource("volc-erupt").setData({ type: "FeatureCollection", features: feats });
-        eruptCount = feats.length; paint();
+        s.erupt = feats; publish();
       }
-      s.years = tabs(ctx, "years", "volc.years", "10", [["10", "10 years"], ["50", "50 years"], ["100", "100 years"]], (v) => loadEruptions(v).catch(() => ctx.notice("Eruption data unavailable")));
       const us = async () => {
         const [list, mon] = await Promise.all([ctx.getJSON("https://volcanoes.usgs.gov/hans-public/api/volcano/getUSVolcanoes"), ctx.getJSON("https://volcanoes.usgs.gov/hans-public/api/volcano/getMonitoredVolcanoes")]);
         if (!ctx.isOn()) return;
@@ -132,25 +167,16 @@
         const feats = list.filter((v) => v.latitude != null).map((v) => {
           const m = lvl[v.vnum], a = ALERT[m ? m.color_code : ""] || null;
           return { type: "Feature", geometry: { type: "Point", coordinates: [v.longitude, v.latitude] },
-            properties: { name: v.volcano_name, region: v.region, elev: v.elevation_meters, color: a ? a[0] : "#ced4da", r: a ? a[1] : 3.5, code: m ? m.color_code : "", level: m ? m.alert_level : "Not monitored", obs: v.obs_fullname, url: v.volcano_url, threat: v.nvews_threat || "" } };
+            properties: { id: "u" + v.vnum, name: v.volcano_name, region: v.region, elev: v.elevation_meters, color: a ? a[0] : "#ced4da", r: a ? a[1] : 3.5, code: m ? m.color_code : "", level: m ? m.alert_level : "Not monitored", obs: v.obs_fullname, url: v.volcano_url, threat: v.nvews_threat || "" } };
         });
         map.getSource("volc-us").setData({ type: "FeatureCollection", features: feats });
-        usHot = feats.filter((f) => f.properties.code && f.properties.code !== "GREEN").length; paint();
+        s.us = feats; publish();
       };
-      await Promise.all([loadEruptions(s.years.v), us().catch(() => ctx.notice("USGS alert levels unavailable"))]).catch(() => ctx.notice("Eruption data unavailable"));
-      const E = ctx.esc;
-      s.un = [
-        ctx.pointer("volc-erupt", (e) => {
-          const p = e.features[0].properties, v = p.vei == null || p.vei === "null" ? null : Number(p.vei);
-          ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.name) + "</b>" + E(p.country || "") + "<div class='m'>" + E(p.date) + (v === null ? "" : "<br>VEI " + v + " " + E(VEI_NAME[Math.min(7, v)])) + (p.morph ? "<br>" + E(p.morph) : "") + (p.elev ? " · " + Number(p.elev).toLocaleString() + " m" : "") + "</div>NOAA NCEI significant eruptions");
-        }),
-        ctx.pointer("volc-us", (e) => {
-          const p = e.features[0].properties;
-          ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.name) + "</b>" + E(p.region || "") + "<div class='m'>" + (p.code ? E(p.code) + " · " + E(p.level) : "Not monitored") + "<br>" + (p.elev ? Number(p.elev).toLocaleString() + " m · " : "") + E(p.threat) + "<br>" + E(p.obs || "") + "</div>" + link(E, p.url, "Observatory page"));
-        }),
-      ];
+      await Promise.all([loadEruptions(s.years), us().catch(() => ctx.notice("USGS alert levels unavailable"))]).catch(() => { ctx.notice("Eruption data unavailable"); s.filters.readout("Unavailable"); });
+      const open = (e) => { const it = s.byId.get(e.features[0].properties.id); if (!it) return; if (it.listed) ctx.openItem(it.id); else ctx.detail(Object.assign({ lngLat: it.lngLat }, it.detail)); };
+      s.un = [ctx.pointer("volc-erupt", open), ctx.pointer("volc-us", open)];
     },
-    off(ctx) { (ctx.state.un || []).forEach((f) => f()); show(ctx.map, ["volc-us", "volc-erupt"], false); },
+    off(ctx) { const s = ctx.state; (s.un || []).forEach((f) => f()); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["volc-us", "volc-erupt"], false); },
   });
 
   /* ---------- tsunami alerts: PTWC and NTWC bulletins (NWS API), NCEI tsunami history, DART buoys ---------- */
@@ -171,29 +197,65 @@
       lat: c ? (c[2] === "SOUTH" ? -1 : 1) * Number(c[1]) : null, lon: c ? (c[4] === "WEST" ? -1 : 1) * Number(c[3]) : null, mag: mag ? Number(mag[1]) : null, loc: loc ? loc[1].replace(/\s+/g, " ").trim() : "", origin: org ? org[1].trim() : "" };
   }
   const CAUSE = ["", "Earthquake", "Earthquake (questionable)", "Earthquake and landslide", "Volcano", "Volcano and earthquake", "Volcano and landslide", "Landslide", "Meteorological", "Explosion", "Astronomical tide"];
+  const WAVE_COL = ["#74c0fc", "#339af0", "#1864ab", "#862e9c"], waveCol = (h) => (h >= 15 ? WAVE_COL[3] : h >= 5 ? WAVE_COL[2] : h >= 1 ? WAVE_COL[1] : WAVE_COL[0]);
+  const NCEI_TSU = "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis";
   Earthdar.register({
     id: "tsunami", cat: "hazards", label: "Tsunami Alerts", title: "Tsunami Alerts and DART Buoys", kind: "points", help: "Current tsunami bulletins (PTWC and NTWC), DART buoys and past tsunamis (NOAA)",
     async on(ctx) {
-      const map = ctx.map, s = ctx.state, E = ctx.esc;
+      const map = ctx.map, s = ctx.state;
       ensure(map, "tsu-hist", [{ id: "tsu-hist", type: "circle", paint: {
         "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "h"], 0], 0, 4, 1, 6, 5, 10, 30, 18], "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "h"], 0], 0, "#74c0fc", 1, "#339af0", 5, "#1864ab", 15, "#862e9c"],
         "circle-stroke-color": "#000", "circle-stroke-width": 1, "circle-opacity": 0.8 } }], ctx.firstSymbol());
       ensure(map, "tsu-dart", [{ id: "tsu-dart", type: "circle", paint: { "circle-radius": 4.5, "circle-color": "#fff", "circle-stroke-color": "#000", "circle-stroke-width": 2 } }]);
       ensure(map, "tsu-now", [{ id: "tsu-now", type: "circle", paint: { "circle-radius": 11, "circle-color": ["get", "color"], "circle-stroke-color": "#000", "circle-stroke-width": 2.5 } }]);
       show(map, ["tsu-hist", "tsu-dart", "tsu-now"], true);
-      const out = ctx.dock("n"); out.innerHTML = '<div class="readout">--</div>';
-      let banner = "", hist = "";
-      const paint = () => { out.firstChild.innerHTML = "<span>" + banner + hist + "</span>"; };
-      async function loadHistory(v) {
-        if (v === "now") { map.getSource("tsu-hist").setData(empty()); hist = ""; paint(); return; }
-        const items = await allPages(ctx, "tsunamis/events", "minYear=" + (new Date().getUTCFullYear() - Number(v)));
-        if (!ctx.isOn() || s.years.v !== v) return;
-        const feats = items.filter((i) => i.latitude != null && i.longitude != null && (i.eventValidity == null || i.eventValidity >= 3)).map((i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [i.longitude, i.latitude] },
-          properties: { h: i.maxWaterHeight == null ? null : i.maxWaterHeight, date: dateOf(i.year, i.month, i.day), place: [i.locationName, i.country].filter(Boolean).join(", "), cause: CAUSE[i.causeCode] || "", mag: i.eqMagnitude == null ? "" : i.eqMagnitude, runups: i.numRunups || 0, deaths: i.deathsTotal || 0 } }));
-        map.getSource("tsu-hist").setData({ type: "FeatureCollection", features: feats });
-        hist = " · <b>" + feats.length + "</b>&nbsp;tsunamis"; paint();
+      s.now = []; s.hist = []; s.byId = new Map(); s.banner = ""; s.metric = ctx.store.get("tsu.unit", "m") !== "ft";
+      s.years = ["now", "10", "30"].includes(ctx.store.get("tsu.years", "now")) ? ctx.store.get("tsu.years", "now") : "now";
+      const height = (m) => (s.metric ? (m >= 10 ? Math.round(m) : Math.round(m * 10) / 10) + " m" : Math.round(m * 3.28084) + " ft");
+      const legend = () => {
+        if (s.legend) { s.legend.remove(); s.legend = null; }
+        if (s.years === "now") return;
+        s.legend = ctx.legend({ lo: "0 " + (s.metric ? "m" : "ft"), hi: s.metric ? "30 m" : "98 ft", grad: "linear-gradient(90deg," + WAVE_COL.join(",") + ")", unit: s.metric ? "m" : "ft", onUnit: () => { s.metric = !s.metric; ctx.store.set("tsu.unit", s.metric ? "m" : "ft"); legend(); publish(); } });
+      };
+      s.filters = ctx.filters([{ key: "years", label: "Tsunami history", value: s.years, options: [["now", "Now"], ["10", "10 years"], ["30", "30 years"]], onChange: (v) => { s.years = v; ctx.store.set("tsu.years", v); legend(); loadHistory(v).catch(() => ctx.notice("Tsunami history unavailable")); } }], { readout: true });
+      s.filters.readout("--"); legend();
+      const bItem = (f) => {
+        const p = f.properties, c = f.geometry.coordinates, t = Number(p.time), lv = p.level, office = p.office === "PHEB" ? "PTWC" : p.office;
+        const rows = [["Alert", lv]];
+        if (p.mag !== "" && p.mag != null) rows.push(["Magnitude", "M " + p.mag]);
+        if (p.loc) rows.push(["Place", p.loc]);
+        if (p.origin) rows.push(["Origin", p.origin]);
+        rows.push(["Issued", when(t) + " (" + ago(t) + ")"], ["By", office], ["Message", p.head], ["Location", where(c)]);
+        return { id: p.id, lngLat: c, time: t, score: 1e3 + (p.mag === "" ? 0 : Number(p.mag)), listed: true, badge: p.mag === "" || p.mag == null ? "--" : Number(p.mag).toFixed(1), badgeColor: lite(p.color), title: p.loc || p.head, sub: lv + " · " + office + " · " + ago(t),
+          detail: { title: lv, sub: p.loc || p.head, rows, link: { href: "https://www.tsunami.gov/", label: "tsunami.gov" } } };
+      };
+      const hItem = (f) => {
+        const p = f.properties, c = f.geometry.coordinates, h = p.h === null || p.h === undefined || p.h === "null" ? null : Number(p.h), t = timeOf(p.y, p.m, p.d);
+        const rows = [["Date", p.date]];
+        if (p.cause) rows.push(["Cause", p.cause]);
+        if (p.mag !== "" && p.mag != null) rows.push(["Magnitude", "M " + p.mag]);
+        rows.push(["Max wave", h === null ? "Not recorded" : height(h)]);
+        if (Number(p.runups)) rows.push(["Run-ups", String(p.runups)]);
+        if (Number(p.deaths)) rows.push(["Deaths", Number(p.deaths).toLocaleString()]);
+        rows.push(["Location", where(c)]);
+        return { id: p.id, lngLat: c, time: t, score: h === null ? 0 : h, listed: true, badge: h === null ? "--" : (h >= 10 ? Math.round(h) : Math.round(h * 10) / 10).toString(), badgeColor: lite(waveCol(h || 0)), title: p.place || "Tsunami", sub: [p.date, p.cause, h === null ? "" : height(h)].filter(Boolean).join(" · "),
+          detail: { title: p.place || "Tsunami", sub: p.date, rows, link: { href: NCEI_TSU, label: "NOAA NCEI" } } };
+      };
+      function publish() {
+        const nowItems = s.now.map(bItem), histItems = s.years === "now" ? [] : s.hist.map(hItem), all = nowItems.concat(histItems);
+        s.byId = new Map(all.map((x) => [x.id, x]));
+        s.filters.readout(s.banner + (s.years !== "now" ? " · <b>" + s.hist.length.toLocaleString() + "</b>&nbsp;tsunamis" : ""));
+        ctx.setItems(all, { noun: "tsunamis", empty: "No active tsunami alerts", sorts: [["Newest", (a, b) => b.time - a.time], ["Largest", (a, b) => b.score - a.score]] });
       }
-      s.years = tabs(ctx, "years", "tsu.years", "now", [["now", "Now"], ["10", "10 years"], ["30", "30 years"]], (v) => loadHistory(v).catch(() => ctx.notice("Tsunami history unavailable")));
+      async function loadHistory(v) {
+        if (v === "now") { map.getSource("tsu-hist").setData(empty()); s.hist = []; publish(); return; }
+        const items = await allPages(ctx, "tsunamis/events", "minYear=" + (new Date().getUTCFullYear() - Number(v)));
+        if (!ctx.isOn() || s.years !== v) return;
+        const feats = items.filter((i) => i.latitude != null && i.longitude != null && (i.eventValidity == null || i.eventValidity >= 3)).map((i, n) => ({ type: "Feature", geometry: { type: "Point", coordinates: [i.longitude, i.latitude] },
+          properties: { id: "h" + (i.id != null ? i.id : n), h: i.maxWaterHeight == null ? null : i.maxWaterHeight, y: i.year, m: i.month, d: i.day, date: dateOf(i.year, i.month, i.day), place: [i.locationName, i.country].filter(Boolean).join(", "), cause: CAUSE[i.causeCode] || "", mag: i.eqMagnitude == null ? "" : i.eqMagnitude, runups: i.numRunups || 0, deaths: i.deathsTotal || 0 } }));
+        map.getSource("tsu-hist").setData({ type: "FeatureCollection", features: feats });
+        s.hist = feats; publish();
+      }
       async function loadNow() {
         const list = await ctx.getJSON("https://api.weather.gov/products/types/TSU");
         const recent = (list["@graph"] || []).filter((x) => Date.now() - Date.parse(x.issuanceTime) < 72 * 36e5);
@@ -203,25 +265,23 @@
         if (!ctx.isOn()) return;
         const feats = [], byEvent = {};
         msgs.forEach((m) => { if (m.lat === null) return; const k = m.origin + "|" + m.loc; if (byEvent[k]) return; byEvent[k] = 1;
-          feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [m.lon, m.lat] }, properties: { color: TL[m.level][0], level: TL[m.level][1], head: m.head, office: m.office, time: m.time, mag: m.mag || "", loc: m.loc, origin: m.origin } }); });
+          feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [m.lon, m.lat] }, properties: { id: "b" + feats.length, color: TL[m.level][0], level: TL[m.level][1], head: m.head, office: m.office, time: m.time, mag: m.mag || "", loc: m.loc, origin: m.origin } }); });
         map.getSource("tsu-now").setData({ type: "FeatureCollection", features: feats });
         const order = ["threat", "warning", "advisory", "watch", "info", "none"], top = msgs.length ? order.find((l) => msgs.some((m) => m.level === l)) : null;
-        banner = !msgs.length ? "No bulletins in 3 days" : top === "none" || top === "info" ? "<b>No active alerts</b>" : "<b>" + TL[top][1] + "</b>";
-        if (msgs.length) banner += " · " + ago(msgs[0].time);
-        paint();
+        s.banner = !msgs.length ? "No bulletins in 3 days" : top === "none" || top === "info" ? "<b>No active alerts</b>" : "<b>" + TL[top][1] + "</b>";
+        if (msgs.length) s.banner += " · " + ago(msgs[0].time);
+        s.now = feats; publish();
       }
       try { const d = await ctx.getJSON("/data/static/dart.json"); map.getSource("tsu-dart").setData({ type: "FeatureCollection", features: d.rows.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[2], r[1]] }, properties: { id: r[0], name: r[3] } })) }); } catch (e) { /* buoys are optional */ }
-      await Promise.all([loadNow().catch(() => ctx.notice("Tsunami bulletins unavailable")), loadHistory(s.years.v).catch(() => ctx.notice("Tsunami history unavailable"))]);
+      await Promise.all([loadNow().catch(() => ctx.notice("Tsunami bulletins unavailable")), loadHistory(s.years).catch(() => ctx.notice("Tsunami history unavailable"))]);
       s.refresh = setInterval(() => loadNow().catch(() => {}), 5 * 60000);
+      const open = (e) => { const it = s.byId.get(e.features[0].properties.id); if (it) ctx.openItem(it.id); };
       s.un = [
-        ctx.pointer("tsu-now", (e) => { const p = e.features[0].properties;
-          ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.level) + "</b>" + E(p.loc || p.head) + "<div class='m'>" + (p.mag ? "M " + E(p.mag) + "<br>" : "") + E(p.head) + "<br>" + E(p.office === "PHEB" ? "PTWC" : p.office) + " · " + ago(Number(p.time)) + "</div>" + link(E, "https://www.tsunami.gov/", "tsunami.gov")); }),
-        ctx.pointer("tsu-dart", (e) => { const p = e.features[0].properties;
-          ctx.popup(e.features[0].geometry.coordinates, "<b>DART " + E(p.id) + "</b>" + E(p.name.trim()) + "<div class='m'>deep-ocean tsunami buoy</div>" + link(E, "https://www.ndbc.noaa.gov/station_page.php?station=" + encodeURIComponent(p.id), "Live readings")); }),
-        ctx.pointer("tsu-hist", (e) => { const p = e.features[0].properties;
-          ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.place || "Tsunami") + "</b>" + E(p.date) + "<div class='m'>" + E(p.cause) + (p.mag !== "" ? " M " + E(p.mag) : "") + "<br>" + (p.h !== undefined && p.h !== null && p.h !== "null" ? "max water height " + E(p.h) + " m" : "no height recorded") + (Number(p.runups) ? "<br>" + E(p.runups) + " run-ups" : "") + (Number(p.deaths) ? "<br>" + E(p.deaths) + " deaths" : "") + "</div>NOAA NCEI"); }),
+        ctx.pointer("tsu-now", open), ctx.pointer("tsu-hist", open),
+        ctx.pointer("tsu-dart", (e) => { const p = e.features[0].properties, c = e.features[0].geometry.coordinates;
+          ctx.detail({ lngLat: c, title: "DART " + p.id, sub: String(p.name || "").trim(), rows: [["Type", "Deep-ocean tsunami buoy"], ["Station", p.id], ["Location", where(c)]], link: { href: "https://www.ndbc.noaa.gov/station_page.php?station=" + encodeURIComponent(p.id), label: "Live readings" } }); }),
       ];
     },
-    off(ctx) { clearInterval(ctx.state.refresh); (ctx.state.un || []).forEach((f) => f()); show(ctx.map, ["tsu-hist", "tsu-dart", "tsu-now"], false); },
+    off(ctx) { const s = ctx.state; clearInterval(s.refresh); (s.un || []).forEach((f) => f()); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["tsu-hist", "tsu-dart", "tsu-now"], false); },
   });
 })();

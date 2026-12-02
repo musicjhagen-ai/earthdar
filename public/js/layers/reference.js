@@ -25,11 +25,12 @@
         { id: "plate-edges", type: "line", layout: { "line-cap": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1.8, 6, 4], "line-color": ["match", ["get", "t"], "divergent", EDGE.divergent[0], "convergent", EDGE.convergent[0], EDGE.transform[0]] } },
       ], undefined, { attribution: attr });
       s.fill = ctx.store.get("plates.fill", "0") === "1";
-      const root = ctx.dock("mode");
-      root.innerHTML = '<div class="tabs"><button type="button" data-v="0">Boundaries</button><button type="button" data-v="1">Plates</button></div>' +
-        Object.values(EDGE).map((e) => '<div class="readout">' + swatch(e[0], true) + e[1] + "</div>").join("");
-      const apply = () => { root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String((b.dataset.v === "1") === s.fill))); map.setLayoutProperty("plates-fill", "visibility", s.fill ? "visible" : "none"); };
-      root.querySelector(".tabs").addEventListener("click", (e) => { const v = e.target.dataset && e.target.dataset.v; if (v === undefined) return; s.fill = v === "1"; ctx.store.set("plates.fill", v); apply(); });
+      const apply = () => { map.setLayoutProperty("plates-fill", "visibility", s.fill ? "visible" : "none"); };
+      const edgeFilter = (v) => { const f = v === "all" ? null : ["==", ["get", "t"], v]; map.setFilter("plate-edges", f); map.setFilter("plate-hit", f); };
+      s.bar = ctx.filters([
+        { key: "mode", label: "Show", value: s.fill ? "1" : "0", options: [["0", "Boundaries"], ["1", "Plates"]], onChange: (v) => { s.fill = v === "1"; ctx.store.set("plates.fill", v); apply(); } },
+        { key: "edge", label: "Boundary type", value: "all", options: [["all", "All"]].concat(Object.keys(EDGE).map((k) => [k, EDGE[k][1], { color: EDGE[k][0] }])), onChange: edgeFilter },
+      ]);
       show(map, ["plate-edges", "plate-hit"], true); apply();
       const [pl, ed] = await Promise.all([ctx.getJSON("/data/static/plates.json"), ctx.getJSON("/data/static/plate-edges.json")]);
       if (!ctx.isOn()) return;
@@ -38,13 +39,13 @@
       const nm = (c) => names[c] || c;
       s.un = [
         ctx.pointer("plate-hit", (e) => {
-          const p = e.features[0].properties, [a, b] = String(p.n).split("-"), t = EDGE[p.t] || EDGE.transform;
-          ctx.popup(e.lngLat, "<b>" + E(t[1]) + " boundary</b>" + E(nm(a)) + " and " + E(nm(b)) + "<div class='m'>" + (p.t === "divergent" ? "moving apart" : p.t === "convergent" ? "moving together" : "sliding past") + " at about " + E(p.v) + " mm a year</div>PB2002 (Bird 2003)");
+          const p = e.features[0].properties, [a, b] = String(p.n).split(/[-\\/]/), t = EDGE[p.t] || EDGE.transform;
+          ctx.detail({ lngLat: [e.lngLat.lng, e.lngLat.lat], fly: false, title: t[1] + " boundary", sub: nm(a) + " and " + nm(b), rows: [["Motion", p.t === "divergent" ? "Moving apart" : p.t === "convergent" ? "Moving together" : "Sliding past"], ["Rate", "about " + p.v + " mm a year"], ["Source", "PB2002 (Bird 2003)"]] });
         }),
-        ctx.pointer("plates-fill", (e) => { if (!s.fill || map.queryRenderedFeatures(e.point, { layers: ["plate-hit"] }).length) return; const p = e.features[0].properties; ctx.popup(e.lngLat, "<b>" + E(p.name) + " plate</b>PB2002 (Bird 2003)"); }),
+        ctx.pointer("plates-fill", (e) => { if (!s.fill || map.queryRenderedFeatures(e.point, { layers: ["plate-hit"] }).length) return; const p = e.features[0].properties; ctx.detail({ lngLat: [e.lngLat.lng, e.lngLat.lat], fly: false, title: p.name + " plate", sub: p.code, rows: [["Source", "PB2002 (Bird 2003)"]] }); }),
       ];
     },
-    off(ctx) { (ctx.state.un || []).forEach((f) => f()); show(ctx.map, ["plates-fill", "plate-edges", "plate-hit"], false); },
+    off(ctx) { (ctx.state.un || []).forEach((f) => f()); if (ctx.state.bar) ctx.state.bar.remove(); ctx.map.setFilter("plate-edges", null); ctx.map.setFilter("plate-hit", null); show(ctx.map, ["plates-fill", "plate-edges", "plate-hit"], false); },
   });
 
   /* ---------- time zones with a live clock ---------- */
@@ -65,8 +66,8 @@
         { id: "tz-label", type: "symbol", minzoom: 1, layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": false }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 1.5 } },
       ], ctx.firstSymbol(), { attribution: "Time zones: timezone-boundary-builder, © OpenStreetMap contributors (ODbL)" });
       show(map, ["tz-fill", "tz-line", "tz-label"], true);
-      const root = ctx.dock("now"); root.innerHTML = '<div class="readout">UTC&nbsp;<b>--</b></div>';
-      const clock = () => { root.firstChild.innerHTML = "<span>UTC <b>" + new Date().toISOString().slice(11, 19) + "</b></span>"; };
+      const bar = ctx.filters([], { readout: true }); s.bar = bar;
+      const clock = () => { bar.readout("UTC <b>" + new Date().toISOString().slice(11, 19) + "</b>"); };
       clock(); s.t = setInterval(() => { clock(); const c = document.querySelector(".tz-clock"); if (c) c.textContent = new Date().toLocaleTimeString([], { hour12: false, timeZone: c.dataset.tz }); }, 1000);
       const d = await ctx.getJSON("/data/static/timezones.json");
       if (!ctx.isOn()) return;
@@ -79,11 +80,12 @@
       s.un = ctx.pointer("tz-fill", (e) => {
         const p = e.features[0].properties, tz = p.tzid, m = offsetMin(tz, Date.now()), std = Math.min(offsetMin(tz, Date.UTC(y, 0, 1)), offsetMin(tz, Date.UTC(y, 6, 1)));
         const date = new Date().toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", timeZone: tz });
-        ctx.popup(e.lngLat, "<b class='tz-clock' data-tz='" + E(tz) + "'>" + E(new Date().toLocaleTimeString([], { hour12: false, timeZone: tz })) + "</b><div class='m'>" + E(date) + " · " + E(utc(m)) +
-          (Number(p.dst) ? "<br>" + (m !== std ? "summer time now" : "winter time now") : "") + "</div>Time zones: timezone-boundary-builder, © OpenStreetMap contributors");
+        const rows = [["Date", date], ["Offset", utc(m)]].concat(Number(p.dst) ? [["Clocks", m !== std ? "Summer time" : "Winter time"]] : []);
+        ctx.panel.open({ title: tz.replace(/_/g, " "), lngLat: [e.lngLat.lng, e.lngLat.lat],
+          body: '<div class="sect"><div class="now"><b class="tz-clock" data-tz="' + E(tz) + '">' + E(new Date().toLocaleTimeString([], { hour12: false, timeZone: tz })) + "</b></div>" + '<dl class="kv">' + rows.map((r) => "<dt>" + E(r[0]) + "</dt><dd>" + E(r[1]) + "</dd>").join("") + "</dl></div>" });
       });
     },
-    off(ctx) { clearInterval(ctx.state.t); if (ctx.state.un) ctx.state.un(); show(ctx.map, ["tz-fill", "tz-line", "tz-label"], false); },
+    off(ctx) { clearInterval(ctx.state.t); if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); show(ctx.map, ["tz-fill", "tz-line", "tz-label"], false); },
   });
 
   /* ---------- land cover: ESA WorldCover 2021 with OpenStreetMap land use (VersaTiles, CC BY 4.0 / ODbL) ---------- */
@@ -101,20 +103,17 @@
       }
       show(map, ["landcover-fill"], true);
       s.only = null;
-      const root = ctx.dock("legend");
-      root.innerHTML = '<div class="tabs">' + LC.filter((c) => c[0] !== "mangrove" && c[0] !== "sand").map((c) => '<button type="button" data-k="' + c[0] + '" title="' + c[1] + '">' + swatch(c[2]) + c[1] + "</button>").join("") + "</div>";
-      root.addEventListener("click", (e) => {
-        const b = e.target.closest("button"); if (!b) return;
-        const k = b.dataset.k; s.only = s.only === k ? null : k;
+      const shown = LC.filter((c) => c[0] !== "mangrove" && c[0] !== "sand");
+      s.bar = ctx.filters([{ key: "cover", label: "Land cover", value: "all", options: [["all", "All"]].concat(shown.map((c) => [c[0], c[1], { color: c[2] }])), onChange: (v) => {
+        s.only = v === "all" ? null : v;
         const keys = s.only === "marsh" ? ["marsh", "wetland"] : s.only === "bare_rock" ? ["bare_rock", "sand"] : s.only === "water" ? ["water"] : s.only ? [s.only] : null;
         map.setFilter("landcover-fill", keys ? ["in", ["get", "kind"], ["literal", keys]] : null);
-        root.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x.dataset.k === s.only)));
-      });
+      } }]);
       s.un = ctx.pointer("landcover-fill", (e) => {
         const k = e.features[0].properties.kind, c = LC.find((x) => x[0] === k || (k === "wetland" && x[0] === "marsh")) || [k, String(k).replace(/_/g, " "), "#ccc"];
-        ctx.popup(e.lngLat, "<b>" + E(c[1]) + "</b><div class='m'>" + E(String(k).replace(/_/g, " ")) + "</div>ESA WorldCover 2021 with OpenStreetMap land use");
+        ctx.detail({ lngLat: [e.lngLat.lng, e.lngLat.lat], fly: false, title: c[1], sub: String(k).replace(/_/g, " "), rows: [["Source", "ESA WorldCover 2021, OpenStreetMap land use"]] });
       });
     },
-    off(ctx) { if (ctx.state.un) ctx.state.un(); ctx.map.setFilter("landcover-fill", null); show(ctx.map, ["landcover-fill"], false); },
+    off(ctx) { if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); ctx.map.setFilter("landcover-fill", null); show(ctx.map, ["landcover-fill"], false); },
   });
 })();

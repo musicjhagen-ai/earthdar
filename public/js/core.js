@@ -20,25 +20,36 @@
    THE LAYER-FACING API (ctx, given to on(ctx) and off(ctx))
      ctx.map, ctx.esc(s), ctx.store.get/set(k, v), ctx.getJSON(url), ctx.params, ctx.state (yours), ctx.isOn(), ctx.isGlobe(), ctx.notice(text) (a short message over the map; "" clears)
      ctx.pointer(layerId, handler)         map click + hand cursor on a map layer; returns an unsubscribe function. Clicks on it never open the place forecast.
-     ctx.timeline(key, frames, opts)       raster frames: frames [{ time (s), tiles: [url] , label? }], opts { tileSize, maxzoom, opacity, start (index of "now"), fmt(time), attribution, before }.
+     ctx.timeline(key, frames, opts)       raster frames: frames [{ time (s), tiles: [url], label? }], opts { tileSize, maxzoom, opacity, start (index of "now"), fmt(time), attribution, before }.
                                            Draws the bottom timeline bar (Play, step, scrubber, time + age, Now), keys Space / Left / Right / Home. Returns { show(i), stop(), destroy() }.
      ctx.transport({ count, nowIndex, onScrub(i), onToggle(), onStep(d), onNow() })
                                            the same bar for a layer that draws its own frames (wind fields, nowcast). Returns { update({ index, playing, text, sub }), destroy() }.
-     ctx.legend({ key?, lo, hi, grad | draw(canvas), unit, onUnit() })
-                                           the color bar above the bar. grad = CSS gradient; draw(canvas) paints your own (canvas is 150 x 12). lo / hi = the end labels (text).
-                                           unit = the label of the unit button (click calls onUnit(), then update({ unit })). A legend with the same key on two layers is drawn once. Returns { update(spec), remove() }.
-     ctx.filters([{ key, label, options: [[value, text], ...], value, onChange(value, all) }], { readout: true })
-                                           the filter tabs of a live feed in the bottom bar: one connected group per entry (label = the tooltip). With readout a text cell follows.
-                                           Returns { set(key, value), readout(html), remove() }.
-     ctx.setItems(items, { noun, sorts: [[label, compare]] })   a live feed's items as a LIST in the panel (items: { id, lngLat, time?, mag?..., badge, badgeColor, title, sub, detail }),
-                                           ctx.openItem(id) opens one; detail = { title, sub, rows: [[label, value]], link: { href, label }, onClose() }. A List tab is added to the bar.
-     ctx.detail({ lngLat, title, sub, rows, link, track })      a key / value detail in the panel, with the selected-item frame on the map (a live thing you clicked: aircraft, station ...).
-     ctx.panel.open({ title, body (html string) | node, footer (html), onBack(), onClose(), lngLat })   your own panel content; ctx.panel.close(); ctx.panel.isOpen().
-                                           onBack makes a back cell (Esc calls it); lngLat puts the selected-item frame on the map. Panel text is yours: escape it with ctx.esc.
+     ctx.legend({ key?, lo, hi, grad | draw(canvas) | gibs, unit, onUnit() })
+                                           the color bar above the bar. grad = CSS gradient; draw(canvas) paints your own (150 x 12); lo / hi = the end labels; gibs = the name of a NASA GIBS
+                                           colormap ("GHRSST_Sea_Surface_Temperature"): the core fetches it and draws its bar with the end values and units. unit = the label of the unit button
+                                           (it keeps its case; click calls onUnit(), then update({ unit })). A legend with the same key on two layers is drawn once. Returns { update(spec), remove() }.
+     ctx.filters([{ key, label, options: [[value, text, { color, title }?], ...], value, multi?, phone?, onChange }], { readout: true })
+                                           the filter tabs of a live feed in the bottom bar: one connected group per entry (label = the tooltip). A group calls onChange(value, all);
+                                           multi = every option is a toggle (value = an array, onChange(value, isOn, all)); option.color = a small square of the data color in front of the word;
+                                           option.title = its tooltip; phone: false hides the group on a phone (the bar there is one row that scrolls sideways).
+                                           With readout a text cell follows. Returns { set(key, value), get(key), readout(html, title?), remove() }.
+     ctx.setItems(items, { noun, label?, sorts: [[name, compare]], empty, onOpen(item) })
+                                           this layer's items as a LIST in the panel. Every layer has its own list: with more than one layer on, the core shows them in one list with a section
+                                           per layer (label = the section name, default the layer's name); sort tabs are shared by name. A re-sent list keeps the scroll position. A List tab is added to the bar.
+                                           item = { id (unique on the page), lngLat, badge, badgeColor, badgeText? (default: black or white by contrast), title, sub, detail }; detail = an object or a function(item)
+                                           called when the item opens (it may draw its own map state).
+     ctx.openItem(id, { move? })           opens an item of any list in the panel (the map moves to it unless move is false); returns false when no list has it.
+     ctx.showList()                        shows the list again (true), false when there is none.
+     ctx.detail({ lngLat, key?, title, sub, rows: [[label, value]], body (html), node, render(el), first, link: { href, label }, track, fly, onClose(), onBack() })
+                                           one thing in the panel. body / node / render(el) = rich content under the rows (first: above them): a picture, a chart, a long text.
+                                           The same key (or track: true with the same title) shown again updates the panel in place (scroll kept, the map not moved): for things that move or load.
+                                           A selected-item frame is drawn on the map (hidden on the far side of the globe). onClose runs when the panel closes or goes back to the list; onBack, when set, is the back cell.
+     ctx.panel.open({ title, body (html) | node, footer (html), onBack(), onClose(), list, lngLat, fly })   your own panel content; list: true = the back cell goes to the list.
+     ctx.panel.close(), ctx.panel.isOpen(), ctx.panel.key() (the key of the detail shown now, or null)
      ctx.mark(lngLat) / ctx.unmark()       the selected-item frame alone.
      ctx.popup(lngLat, html)               LEGACY: the html (first <b>..</b> = the title) goes into the panel. On weather maps a layer's value (wind speed ...) is added to the place forecast.
      ctx.dock(name)                        LEGACY: a bare element in the bottom bar. By name: "tl*" the timeline area, "legend" / "units" the legend area (a "units" row of tabs becomes one cycling
-                                           button), anything else the filter area. Old layers keep working through it; new code uses the calls above.
+                                           button), anything else the filter area. New code uses the calls above.
    Window API: Earthdar.map, .register, .activate, .deactivate, .reload, .esc, .store, .getJSON, .notice, .page, .isGlobe, .openMenu(anchor, items, pick, side) (a small list menu, used by basemaps.js). */
 (function () {
   "use strict";
@@ -118,7 +129,14 @@
   const rootStyle = document.documentElement.style;
   const panelOpen = () => !panelEl.hidden;
   const panelW = () => (panelOpen() && !phone() ? 340 : 0);
-  const pad = () => map.setPadding({ top: 0, left: 0, right: panelW(), bottom: Math.max(0, bottomEl.offsetHeight - 20) });
+  // the free part of the map: the panel (right, or the sheet on a phone) and the bottom bar are not free
+  const targetPad = () => ({ top: 0, left: 0, right: panelW(), bottom: Math.max(0, bottomEl.offsetHeight - 20 + (panelOpen() && phone() ? panelEl.offsetHeight : 0)) });
+  let lastPad = "";
+  const pad = () => {
+    const p = targetPad(), k = JSON.stringify(p); if (k === lastPad) return;
+    if (map.isMoving()) { map.once("moveend", pad); return; }   // setting the padding would stop a move in progress
+    lastPad = k; map.setPadding(p);
+  };
   const sync = () => {
     const has = (el) => [...el.children].some((c) => !c.hidden);
     legendEl.hidden = !has(legendEl);
@@ -128,6 +146,7 @@
   if (window.ResizeObserver) {
     new ResizeObserver(() => { rootStyle.setProperty("--dock-h", bottomEl.offsetHeight + "px"); rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px"); pad(); }).observe(bottomEl);
     new ResizeObserver(() => rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px")).observe(barEl);
+    new ResizeObserver(() => { if (panelOpen() && phone()) pad(); }).observe(panelEl);
   }
 
   /* ---------- small popup menu (base map, ...) ---------- */
@@ -147,92 +166,149 @@
   document.addEventListener("click", (e) => { if (!menuEl.hidden && !menuEl.contains(e.target) && !(menuAnchor && menuAnchor.contains(e.target))) closeMenu(); });
 
   /* ---------- the side panel (bottom sheet on a phone) ---------- */
-  const P = { mode: null, list: false, point: null, sections: {}, marker: null, ring: null, owner: null, onBack: null, onClose: null, last: null };
+  const P = { mode: null, list: false, point: null, sections: {}, marker: null, ring: null, owner: null, onBack: null, onClose: null, last: null, detail: null };
   function setPanel(open) {
     panelEl.hidden = !open;
     rootStyle.setProperty("--panel-w", panelW() + "px");
     document.body.classList.toggle("has-panel", open);
     pad(); syncListBtn();
   }
-  function header(title, back) { panelEl.querySelector("h2").textContent = title; panelEl.querySelector(".back").hidden = !back; }
+  function header(title, back) { const h = panelEl.querySelector("h2"); h.textContent = title; h.title = title; panelEl.querySelector(".back").hidden = !back; }
   function clearMarks() { if (P.marker) { P.marker.remove(); P.marker = null; } if (P.ring) { P.ring.remove(); P.ring = null; } }
-  function reset() { P.mode = null; P.point = null; P.sections = {}; P.owner = null; P.onBack = null; P.onClose = null; pointSeq++; clearMarks(); }
+  function reset() { P.mode = null; P.point = null; P.sections = {}; P.owner = null; P.onBack = null; P.onClose = null; P.detail = null; pointSeq++; clearMarks(); }
   function closePanel() {
     const cb = P.onClose; const wasList = P.mode === "list" || P.mode === "detail";
     reset(); setPanel(false); if (wasList && P.list) store.set("list.closed", "1");
     if (cb) try { cb(); } catch (e) { console.error(e); }
   }
-  function mark(lngLat) {
-    if (P.ring) P.ring.remove();
-    const el = document.createElement("div"); el.className = "sel-ring"; P.ring = new maplibregl.Marker({ element: el }).setLngLat(lngLat).addTo(map);
+  // the selected-item frame: a square on the map (hidden by MapLibre while its place is on the far side of the globe)
+  function frame(lngLat) {
+    const el = document.createElement("div"); el.className = "sel-ring";
+    return new maplibregl.Marker({ element: el, opacityWhenCovered: "0" }).setLngLat(lngLat).addTo(map);
   }
+  function mark(lngLat) { if (P.ring) P.ring.remove(); P.ring = frame(lngLat); }
   function unmark() { if (P.ring) { P.ring.remove(); P.ring = null; } }
   panelEl.querySelector(".x").onclick = closePanel;
   panelEl.querySelector(".back").onclick = () => back();
-  function back() { if (P.onBack) { const f = P.onBack; f(); } else if (P.mode === "detail" && P.list) showList(); else closePanel(); }
+  // back: a layer's own onBack, else (a detail that came from the list) the list again; the layer is told so it can drop its selection
+  function back() {
+    const own = P.onBack, done = P.onClose;
+    if (own) { P.onClose = null; P.onBack = null; own(); return; }
+    if (P.mode === "detail" && lists.size) { P.onClose = null; if (done) try { done(); } catch (e) { console.error(e); } showList(); return; }
+    closePanel();
+  }
   const bodyEl = () => panelEl.querySelector(".pb"), footEl = () => panelEl.querySelector(".pf");
+  // the map moves to an item (the panel's padding is part of the move: setting the padding alone would cancel it)
+  function focus(lngLat) { map.easeTo({ center: lngLat, padding: targetPad(), duration: 500 }); }
 
-  /** the generic panel: ctx.panel.open */
+  /** the generic panel: ctx.panel.open({ title, body | node, footer, onBack, onClose, list, lngLat, fly }) */
   function openPanel(owner, o) {
-    reset(); P.mode = "custom"; P.owner = owner; P.onBack = o.onBack || null; P.onClose = o.onClose || null;
-    header(o.title || "", !!o.onBack);
+    reset(); P.mode = "custom"; P.owner = owner; P.onClose = o.onClose || null;
+    P.onBack = o.onBack || (o.list && lists.size ? () => { if (P.onClose) { const f = P.onClose; P.onClose = null; try { f(); } catch (e) { console.error(e); } } showList(); } : null);
+    header(o.title || "", !!P.onBack);
     const pb = bodyEl(); pb.onclick = null; pb.innerHTML = "";
     if (o.node) pb.appendChild(o.node); else pb.innerHTML = o.body || "";
     const pf = footEl(); pf.onclick = null; pf.hidden = !o.footer; pf.innerHTML = o.footer || "";
     if (o.lngLat) mark(o.lngLat);
     setPanel(true);
+    if (o.lngLat && o.fly !== false) focus(o.lngLat);
   }
-  // key / value detail (quake, aircraft ...)
+  // a key / value detail (quake, aircraft ...), with room for rich content: body (html) / node / render(el); track = the thing moves, update it in place
   function showDetail(d, fromList, owner) {
-    reset(); P.mode = "detail"; P.owner = owner || null; P.onClose = d.onClose || null;
-    header(d.title, !!(fromList && P.list));
+    const again = P.mode === "detail" && P.detail && (d.key != null ? P.detail.key === d.key : d.track && P.detail.title === d.title);
+    const keep = again ? bodyEl().scrollTop : 0;
+    reset(); P.mode = "detail"; P.owner = owner || null; P.onClose = d.onClose || null; P.onBack = d.onBack || null; P.detail = d;
+    header(d.title, !!(P.onBack || (fromList && lists.size)));
     const pb = bodyEl(); pb.onclick = null;
     pb.innerHTML = (d.sub ? '<p class="sub">' + esc(d.sub) + "</p>" : "") +
-      '<dl class="kv">' + d.rows.map((r) => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>").join("") + "</dl>" +
-      (d.link && /^https:\/\//.test(d.link.href) ? '<a class="ext" href="' + esc(d.link.href) + '" target="_blank" rel="noopener">' + esc(d.link.label) + " &#8599;</a>" : "");
+      ((d.rows || []).length ? '<dl class="kv">' + d.rows.map((r) => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>").join("") + "</dl>" : "");
+    // rich content: body (html) / node / render(el); first = above the key / value rows
+    if (d.body || d.node || d.render) {
+      const w = document.createElement("div"); w.className = "rich";
+      if (d.body) w.innerHTML = d.body;
+      if (d.node) w.appendChild(d.node);
+      if (d.first) pb.insertBefore(w, pb.firstChild); else pb.appendChild(w);
+      if (d.render) try { d.render(w); } catch (e) { console.error(e); }
+    }
+    if (d.link && /^https:\/\//.test(d.link.href)) { const a = document.createElement("a"); a.className = "ext"; a.href = d.link.href; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = esc(d.link.label || "Details") + " &#8599;"; pb.appendChild(a); }
     const pf = footEl(); pf.hidden = true; pf.innerHTML = ""; pf.onclick = null;
-    if (d.lngLat) { mark(d.lngLat); if (d.fly !== false && !phone()) map.easeTo({ center: d.lngLat, duration: 500 }); }
+    if (d.lngLat) mark(d.lngLat);
     setPanel(true);
+    pb.scrollTop = keep;
+    if (d.lngLat && d.fly !== false && !again) focus(d.lngLat);
   }
-  // list (quakes ...)
-  let items = [], itemOpts = {}, sortIdx = 0, listOwner = null;
-  function showList() {
-    reset(); P.mode = "list"; P.owner = listOwner;
-    header(items.length.toLocaleString() + " " + (itemOpts.noun || "items"), false);
-    const pb = bodyEl(), sorts = itemOpts.sorts || [];
-    const arr = items.slice(); if (sorts[sortIdx]) arr.sort(sorts[sortIdx][1]);
-    pb.innerHTML = (sorts.length > 1 ? '<div class="tabs sorts" role="group" aria-label="Sort">' + sorts.map((s, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (i === sortIdx) + '">' + esc(s[0]) + "</button>").join("") + "</div>" : "") +
-      (arr.length ? '<div class="rows">' + arr.slice(0, 200).map((it) => '<button type="button" class="row" data-id="' + esc(it.id) + '"><i class="badge" style="background:' + esc(it.badgeColor || "var(--sky-2)") + '">' + esc(it.badge) + '</i><span class="t">' + esc(it.title) + '</span><span class="s">' + esc(it.sub) + "</span></button>").join("") + "</div>" : '<p class="sub empty">' + esc(itemOpts.empty || "Nothing to show") + "</p>");
+
+  /* ---------- lists: one per layer, merged into the panel list ---------- */
+  const lists = new Map();   // layer id -> { items, opts }
+  let sortLabel = null, listBtn = null;
+  const ownerLabel = (id, o) => (o && o.label) || (defs[id] && info(id).label) || id;
+  function contrast(c) {   // black or white text for a badge color (named, hex, rgb)
+    try {
+      const cv = contrast.cv || (contrast.cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true }));
+      cv.canvas.width = cv.canvas.height = 1; cv.clearRect(0, 0, 1, 1); cv.fillStyle = "#000"; cv.fillStyle = String(c).split(";")[0]; cv.fillRect(0, 0, 1, 1);
+      const [r, g, b] = cv.getImageData(0, 0, 1, 1).data; return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#000" : "#fff";
+    } catch (e) { return "#000"; }
+  }
+  function showList(keep) {
+    const was = P.mode === "list" ? bodyEl().scrollTop : 0;
+    reset(); P.mode = "list";
+    const owners = [...lists.entries()], multi = owners.length > 1;
+    const total = owners.reduce((n, [, l]) => n + l.items.length, 0);
+    const first = owners.length ? owners[0][1].opts : {};
+    header(multi ? total.toLocaleString() + " items" : total.toLocaleString() + " " + (first.noun || "items"), false);
+    const labels = []; owners.forEach(([, l]) => (l.opts.sorts || []).forEach((s) => { if (!labels.includes(s[0])) labels.push(s[0]); }));
+    if (!labels.includes(sortLabel)) sortLabel = labels[0] || null;
+    const pb = bodyEl();
+    const rowOf = (it) => '<button type="button" class="row" data-id="' + esc(it.id) + '"><i class="badge" style="background:' + esc(String(it.badgeColor || "var(--sky-2)").split(";")[0]) + ";color:" + esc(it.badgeText || (it.badgeColor ? contrast(it.badgeColor) : "#000")) + '">' + esc(it.badge) + '</i><span class="t">' + esc(it.title) + '</span><span class="s">' + esc(it.sub) + "</span></button>";
+    let html = labels.length > 1 ? '<div class="tabs sorts" role="group" aria-label="Sort">' + labels.map((s) => '<button type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === sortLabel) + '">' + esc(s) + "</button>").join("") + "</div>" : "";
+    let shown = 0;
+    owners.forEach(([id, l]) => {
+      const sorts = l.opts.sorts || [], cmp = (sorts.find((s) => s[0] === sortLabel) || sorts[0] || [])[1];
+      const arr = l.items.slice(); if (cmp) arr.sort(cmp);
+      if (multi) html += '<div class="lh"><span>' + esc(ownerLabel(id, l.opts)) + "</span><b>" + arr.length.toLocaleString() + "</b></div>";
+      if (arr.length) html += '<div class="rows">' + arr.slice(0, 200).map(rowOf).join("") + "</div>";
+      else if (multi) html += '<p class="sub empty">' + esc(l.opts.empty || "Nothing to show") + "</p>";
+      shown += arr.length;
+    });
+    if (!shown && !multi) html += '<p class="sub empty">' + esc(first.empty || "Nothing to show") + "</p>";
+    pb.innerHTML = html;
     pb.onclick = (e) => {
-      const so = e.target.closest(".sorts button"); if (so) { sortIdx = Number(so.dataset.i); return showList(); }
+      const so = e.target.closest(".sorts button"); if (so) { sortLabel = so.dataset.s; return showList(true); }
       const r = e.target.closest(".row"); if (r) openItem(r.dataset.id);
     };
     const pf = footEl(); pf.hidden = true; pf.onclick = null;
     setPanel(true);
+    if (keep) pb.scrollTop = was;
   }
-  function openItem(id) {
-    const it = items.find((x) => x.id === id); if (!it) return;
-    showDetail(Object.assign({ lngLat: it.lngLat }, it.detail), true, listOwner);
-    if (phone()) map.easeTo({ center: it.lngLat, duration: 500 });
+  /** open an item of any list in the panel (the map moves to it unless move is false); false when no list has it */
+  function openItem(id, o) {
+    let it = null, own = null;
+    for (const [k, l] of lists) { it = l.items.find((x) => x.id === id); if (it) { own = k; break; } }
+    if (!it) return false;
+    const det = typeof it.detail === "function" ? it.detail(it) : it.detail;
+    showDetail(Object.assign({ lngLat: it.lngLat, key: it.id, fly: !(o && o.move === false) }, det), true, own);
+    const op = lists.get(own).opts.onOpen; if (op) try { op(it); } catch (e) { console.error(e); }
+    return true;
   }
-  let listBtn = null;
   function syncListBtn() { if (listBtn) listBtn.setAttribute("aria-pressed", String(panelOpen() && P.mode === "list")); }
   function setItems(owner, newItems, opts) {
-    items = newItems; itemOpts = opts || {}; P.list = true; listOwner = owner;
+    lists.set(owner, { items: newItems, opts: opts || {} }); P.list = true;
     if (!listBtn) {
-      const w = document.createElement("div"); w.className = "dock-part list-tab"; w.dataset.owner = owner;
+      const w = document.createElement("div"); w.className = "dock-part list-tab";
       w.innerHTML = '<div class="tabs"><button type="button" title="List">List</button></div>';
       slot.ctl.insertBefore(w, slot.ctl.firstChild); listBtn = w.querySelector("button"); sync();
       listBtn.onclick = () => { if (panelOpen() && P.mode === "list") closePanel(); else { store.set("list.closed", "0"); showList(); } };
     }
-    if (P.mode === "list") showList();
+    if (P.mode === "list") showList(true);
     else if (!P.mode && !phone() && store.get("list.closed", "0") !== "1") showList();
     syncListBtn();
   }
   function dropItems(owner) {
-    if (listOwner !== owner) return;
-    items = []; P.list = false; listOwner = null;
-    if (listBtn) { listBtn.closest(".list-tab").remove(); listBtn = null; }
+    if (!lists.has(owner)) return;
+    lists.delete(owner);
+    if (lists.size) { if (P.mode === "list") showList(true); return; }
+    P.list = false;
+    if (listBtn) { listBtn.closest(".list-tab").remove(); listBtn = null; sync(); }
     if (P.mode === "list" || P.mode === "detail") { reset(); setPanel(false); }
   }
 
@@ -343,7 +419,7 @@
       map.addSource(lid(i), { type: "raster", tiles: frames[i].tiles, tileSize: opts.tileSize || 256, maxzoom: opts.maxzoom || 7, attribution: opts.attribution || "" });
       map.addLayer({ id: lid(i), type: "raster", source: lid(i), paint: { "raster-opacity": 0, "raster-fade-duration": 0, "raster-resampling": opts.resampling || "linear" } }, opts.before === undefined ? firstSymbol() : opts.before);
     }
-    function rel(t) { const m = Math.round((t - Date.now() / 1000) / 60); if (Math.abs(m) < 3) return ""; return (m < 0 ? "−" : "+") + Math.abs(m) + " min"; }
+    function rel(t) { const m = Math.round((t - Date.now() / 1000) / 60), k = Math.abs(m); if (k < 3) return ""; return (m < 0 ? "−" : "+") + (k < 100 ? k + " min" : k < 2880 ? Math.round(k / 60) + " h" : Math.round(k / 1440) + " d"); }
     const tr = transport(ctx, {
       count: frames.length, nowIndex: nowIdx,
       onScrub: (i) => { stop(); show(i); }, onToggle: () => play(), onStep: (d) => { stop(); show(idx + d); }, onNow: () => { stop(); show(nowIdx); },
@@ -370,7 +446,23 @@
 
   /* ---------- the legend ---------- */
   const shared = {};   // legends with the same key (the radar ramp of Radar and HD Radar) are drawn once
+  // a NASA GIBS colormap (spec.gibs = "GHRSST_Sea_Surface_Temperature") becomes a color bar with its end values and units; fetched once
+  const cmaps = {};
+  function gibsSpec(name) {
+    return cmaps[name] || (cmaps[name] = fetch("https://gibs.earthdata.nasa.gov/colormaps/v1.3/" + encodeURIComponent(name) + ".xml").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => {
+      const doc = new DOMParser().parseFromString(t, "text/xml"), maps = [...doc.getElementsByTagName("ColorMap")];
+      const cm = maps.sort((x, y) => y.getElementsByTagName("ColorMapEntry").length - x.getElementsByTagName("ColorMapEntry").length)[0];
+      const es = [...cm.getElementsByTagName("ColorMapEntry")].filter((e) => e.getAttribute("transparent") !== "true" && e.getAttribute("nodata") !== "true");
+      if (es.length < 2) throw new Error("colormap");
+      const nums = (e) => (e.getAttribute("value") || "").replace(/[\[\]()]/g, "").split(",").map(Number).filter(isFinite);
+      const f = nums(es[0]), l = nums(es[es.length - 1]), fmt = (v) => (Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100));
+      const units = cm.getAttribute("units") || "", n = Math.min(es.length, 48), cols = [];
+      for (let i = 0; i < n; i++) cols.push("rgb(" + es[Math.round(i * (es.length - 1) / (n - 1))].getAttribute("rgb") + ")");
+      return { lo: f.length ? fmt(f[0]) : "Low", hi: (l.length ? fmt(l[l.length - 1]) : "High") + (units ? " " + units : ""), grad: "linear-gradient(90deg," + cols.join(",") + ")" };
+    }));
+  }
   function legend(ctx, spec) {
+    if (spec.gibs && !spec.key) spec.key = "gibs:" + spec.gibs;
     if (spec.key && shared[spec.key]) { shared[spec.key].n++; const sh = shared[spec.key]; return { update() {}, remove() { if (--sh.n <= 0) { sh.h.remove(); delete shared[spec.key]; } } }; }
     const el = ctx.dock("legend");
     const paint = (s) => {
@@ -380,26 +472,38 @@
       if (spec.draw) spec.draw(el.querySelector("canvas"));
       const cy = el.querySelector(".cycle"); if (cy) cy.onclick = () => { if (spec.onUnit) spec.onUnit(); };
     };
-    paint();
-    const h = { update: paint, remove() { if (spec.key && shared[spec.key]) { if (--shared[spec.key].n > 0) return; delete shared[spec.key]; } el.remove(); sync(); } };
+    let gone = false;
+    if (spec.gibs) { el.hidden = true; sync(); gibsSpec(spec.gibs).then((g) => { if (gone) return; paint(g); el.hidden = false; sync(); }, () => { if (!gone) el.remove(); sync(); }); } else paint();
+    const h = { update: paint, remove() { gone = true; if (spec.key && shared[spec.key]) { if (--shared[spec.key].n > 0) return; delete shared[spec.key]; } el.remove(); sync(); } };
     if (spec.key) shared[spec.key] = { n: 1, h };
     return h;
   }
 
   /* ---------- the filter tabs of a live feed ---------- */
+  // groups: [{ key, label (tooltip), options: [[value, text, { color, title }?]], value (a multi group: an array of values), multi, phone (false = hidden on a phone), onChange }]
+  // a single group calls onChange(value, all), a multi group (every option a toggle) calls onChange(value, isOn, all) with all = { key: value | [values] }
   function filters(ctx, groups, opts) {
     const el = ctx.dock("filters"), val = {};
-    groups.forEach((g) => { val[g.key] = g.value; });
-    el.innerHTML = groups.map((g) => '<div class="tabs" data-g="' + esc(g.key) + '" title="' + esc(g.label || "") + '">' + g.options.map((o) => '<button type="button" data-v="' + esc(o[0]) + '" aria-pressed="false">' + esc(o[1]) + "</button>").join("") + "</div>").join("") +
+    const snap = () => { const o = {}; Object.keys(val).forEach((k) => { o[k] = val[k] instanceof Set ? [...val[k]] : val[k]; }); return o; };
+    groups.forEach((g) => { val[g.key] = g.multi ? new Set((g.value || []).map(String)) : g.value; });
+    el.innerHTML = groups.map((g) => '<div class="tabs' + (g.multi ? " multi" : "") + (g.phone === false ? " no-phone" : "") + '" data-g="' + esc(g.key) + '" role="group" aria-label="' + esc(g.label || "") + '" title="' + esc(g.label || "") + '">' +
+      g.options.map((o) => { const m = o[2] || {}; return '<button type="button" data-v="' + esc(o[0]) + '" aria-pressed="false"' + (m.title ? ' title="' + esc(m.title) + '"' : "") + ">" + (m.color ? '<i class="sw" style="background:' + esc(m.color) + '"></i>' : "") + "<span>" + esc(o[1]) + "</span></button>"; }).join("") + "</div>").join("") +
       (opts && opts.readout ? '<div class="readout"></div>' : "");
-    const paint = () => el.querySelectorAll(".tabs").forEach((t) => t.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(val[t.dataset.g])))));
+    const paint = () => el.querySelectorAll(".tabs").forEach((t) => { const v = val[t.dataset.g]; t.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(v instanceof Set ? v.has(b.dataset.v) : b.dataset.v === String(v)))); });
     el.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-v]"); if (!b) return;
-      const k = b.parentElement.dataset.g, g = groups.find((x) => x.key === k); val[k] = b.dataset.v; paint();
-      if (g.onChange) g.onChange(b.dataset.v, Object.assign({}, val));
+      const k = b.parentElement.dataset.g, g = groups.find((x) => x.key === k);
+      if (g.multi) { const on = !val[k].has(b.dataset.v); on ? val[k].add(b.dataset.v) : val[k].delete(b.dataset.v); paint(); if (g.onChange) g.onChange(b.dataset.v, on, snap()); }
+      else { val[k] = b.dataset.v; paint(); if (g.onChange) g.onChange(b.dataset.v, snap()); }
     });
     paint();
-    return { set(k, v) { val[k] = v; paint(); }, readout(html) { const r = el.querySelector(".readout"); if (r) r.innerHTML = html; }, remove() { el.remove(); sync(); } };
+    return {
+      el,
+      set(k, v) { const g = groups.find((x) => x.key === k); val[k] = g && g.multi ? new Set([].concat(v).map(String)) : v; paint(); },
+      get(k) { return val[k] instanceof Set ? [...val[k]] : val[k]; },
+      readout(html, title) { const r = el.querySelector(".readout"); if (r) { r.innerHTML = html; if (title !== undefined) r.title = title || ""; } },
+      remove() { el.remove(); sync(); },
+    };
   }
 
   /* ---------- keyboard ---------- */
@@ -431,10 +535,10 @@
       transport: (o) => transport(c, o),
       legend: (spec) => legend(c, spec),
       filters: (groups, opts) => filters(c, groups, opts),
-      setItems: (list, opts) => setItems(id, list, opts), openItem,
+      setItems: (list, opts) => setItems(id, list, opts), openItem: (itemId, o) => openItem(itemId, o), showList: () => { if (!lists.size) return false; showList(); return true; },
       detail: (d) => showDetail(d, false, id),
       mark, unmark,
-      panel: { open: (o) => openPanel(id, o), close: () => { if (panelOpen()) closePanel(); }, isOpen: () => panelOpen() },
+      panel: { open: (o) => openPanel(id, o), close: () => { if (panelOpen()) closePanel(); }, isOpen: () => panelOpen(), key: () => (P.mode === "detail" && P.detail ? P.detail.key || null : null) },
       dock(name) {
         const el = document.createElement("div");
         el.className = "dock-part"; el.dataset.name = name; el.dataset.layer = id;

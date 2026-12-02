@@ -64,13 +64,10 @@
       }
       const ids = ["airports-small", "airports", "airports-big", "airports-name"];
       ids.forEach((i) => map.setLayoutProperty(i, "visibility", "visible"));
-      const root = ctx.dock("cat");
-      root.innerHTML = '<div class="tabs"><button type="button" data-v="all">All</button>' + CATS.map((c) => '<button type="button" data-v="' + c + '"><i style="flex:none;display:inline-block;width:10px;height:10px;margin-right:6px;border:1px solid #000;background:' + CAT[c] + '"></i>' + c + "</button>").join("") + '</div><div class="readout">--</div>';
-      const out = root.querySelector(".readout");
-      s.filter = ctx.store.get("airports.cat", "all");
-      const marks = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === s.filter)));
-      const apply = () => { marks(); ["airports-small", "airports", "airports-big"].forEach((id, i) => { const base = ["==", ["get", "sz"], i]; map.setFilter(id, s.filter === "all" ? base : ["all", base, ["==", ["get", "cat"], s.filter]]); }); };
-      root.addEventListener("click", (e) => { const v = e.target.closest("button"); if (!v) return; s.filter = v.dataset.v; ctx.store.set("airports.cat", s.filter); apply(); });
+      s.filter = ctx.store.get("airports.cat", "all"); if (s.filter !== "all" && !CATS.includes(s.filter)) s.filter = "all";
+      const apply = () => { ["airports-small", "airports", "airports-big"].forEach((id, i) => { const base = ["==", ["get", "sz"], i]; map.setFilter(id, s.filter === "all" ? base : ["all", base, ["==", ["get", "cat"], s.filter]]); }); };
+      const bar = ctx.filters([{ key: "cat", label: "Flight category", value: s.filter, options: [["all", "All"]].concat(CATS.map((c) => [c, c, { color: CAT[c] }])), onChange: (v) => { s.filter = v; ctx.store.set("airports.cat", v); apply(); } }], { readout: true });
+      s.bar = bar; bar.readout("--");
       apply();
 
       const [ap] = await Promise.all([ctx.getJSON("/data/static/airports.json")]);
@@ -92,34 +89,36 @@
         map.getSource("airports").setData({ type: "FeatureCollection", features: feats });
         const counts = {}; feats.forEach((f) => { if (f.properties.cat) counts[f.properties.cat] = (counts[f.properties.cat] || 0) + 1; });
         const n = Object.values(counts).reduce((x, y) => x + y, 0);
-        out.innerHTML = "<span>" + (m ? "<b>" + n.toLocaleString() + "</b> reports · " + new Date(m.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "<b>" + ap.rows.length.toLocaleString() + "</b> airports") + "</span>";
+        bar.readout(m ? "<b>" + n.toLocaleString() + "</b>&nbsp;reports&nbsp;·&nbsp;" + new Date(m.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "<b>" + ap.rows.length.toLocaleString() + "</b>&nbsp;airports");
       }
       await load(false);
       s.refresh = setInterval(() => load(false), 10 * 60000 + 5000);
       const click = (e) => {
         const p = e.features[0].properties, a = info[p.id], r = s.metar && s.metar[p.id], title = a ? a[2] : p.id;
-        let body = "";
+        let rows = [];
         if (r) {
           const g = (k) => r[s.I[k]];
           const wind = g("wspd") == null ? "" : g("wspd") === 0 ? "calm" : (g("wdir") == null ? "variable" : "from " + g("wdir") + "°") + " at " + g("wspd") + " kt" + (g("wgst") ? ", gusts " + g("wgst") + " kt" : "");
-          const lines = [
-            wind && "wind " + wind,
-            g("vis") != null && "visibility " + (g("vis") >= 10 ? "10+" : g("vis")) + " mi",
-            g("wx") && wxText(g("wx")),
-            skyText(g("raw")) && "sky " + skyText(g("raw")),
-            g("t") != null && "temperature " + g("t") + "°C (" + F(g("t")) + "°F)" + (g("td") != null ? ", dew point " + g("td") + "°C" : ""),
-            g("alt") != null && "pressure " + g("alt") + " hPa (" + (g("alt") / 33.8639).toFixed(2) + " inHg)",
+          rows = [
+            p.cat && ["Category", p.cat],
+            wind && ["Wind", wind.charAt(0).toUpperCase() + wind.slice(1)],
+            g("vis") != null && ["Visibility", (g("vis") >= 10 ? "10+" : g("vis")) + " mi"],
+            g("wx") && ["Weather", wxText(g("wx"))],
+            skyText(g("raw")) && ["Sky", skyText(g("raw"))],
+            g("t") != null && ["Temperature", g("t") + "°C (" + F(g("t")) + "°F)"],
+            g("td") != null && ["Dew point", g("td") + "°C (" + F(g("td")) + "°F)"],
+            g("alt") != null && ["Pressure", g("alt") + " hPa (" + (g("alt") / 33.8639).toFixed(2) + " inHg)"],
+            ["Observed", ago(Date.parse(g("obs")))],
+            ["METAR", g("raw")],
           ].filter(Boolean);
-          body = "<div class='m'>" + lines.map(E).join("<br>") + "<br>observed " + E(ago(Date.parse(g("obs")))) + "</div><div class='m' style='opacity:.75'>" + E(g("raw")) + "</div>";
-        } else body = "<div class='m'>no recent report</div>";
-        const cat = p.cat ? "<span style='display:inline-block;padding:0 6px;border:1px solid #000;background:" + CAT[p.cat] + ";color:" + (p.cat === "VFR" ? "#000" : "#fff") + "'>" + E(p.cat) + "</span> " : "";
-        ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(title) + "</b>" + cat + E([a && a[1], p.id].filter(Boolean).join(" · ")) + (a && a[8] ? " · " + E(a[8]) : "") + body +
-          "<a href='https://aviationweather.gov/data/metar/?id=" + encodeURIComponent(p.id) + "&hours=0&decoded=yes&include_taf=yes' target='_blank' rel='noopener'>METAR and TAF</a>");
+        } else rows = [["Report", "None recent"]];
+        ctx.detail({ lngLat: e.features[0].geometry.coordinates, fly: false, title, sub: [a && a[1], p.id, a && a[8]].filter(Boolean).join(" · "), rows,
+          link: { href: "https://aviationweather.gov/data/metar/?id=" + encodeURIComponent(p.id) + "&hours=0&decoded=yes&include_taf=yes", label: "METAR and TAF" } });
       };
       s.un = ["airports-small", "airports", "airports-big"].map((id) => ctx.pointer(id, click));
     },
     off(ctx) {
-      clearInterval(ctx.state.refresh); (ctx.state.un || []).forEach((f) => f());
+      clearInterval(ctx.state.refresh); (ctx.state.un || []).forEach((f) => f()); if (ctx.state.bar) ctx.state.bar.remove();
       ["airports-small", "airports", "airports-big", "airports-name"].forEach((i) => { if (ctx.map.getLayer(i)) ctx.map.setLayoutProperty(i, "visibility", "none"); });
     },
   });

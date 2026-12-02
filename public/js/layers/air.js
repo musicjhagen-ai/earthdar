@@ -5,7 +5,8 @@
    aq-sensors   Citizen sensors (Sensor.Community, Database Contents License 1.0): /data/air/sensors.json, PM2.5 and PM10, unvalidated.
    smoke        NOAA HMS wildfire smoke polygons (public domain): /data/air/smoke.json, today and yesterday, light / medium / heavy.
    no2          NASA GIBS nitrogen dioxide: TROPOMI daily (global) and TEMPO hourly (North America), straight from GIBS.
-   One AQI color scale everywhere (US EPA: green, yellow, orange, red, purple, maroon), with its legend in the dock and a unit tab (US AQI | µg/m³).
+   One AQI color scale everywhere (US EPA: green, yellow, orange, red, purple, maroon), with its legend above the bar and its unit button (US AQI | µg/m³).
+   Stations are a list in the side panel (ctx.setItems); a station, sensor or smoke plume opens its readings there (ctx.detail).
    For testing against another host set window.EARTHDAR_AIR_BASE = "http://host:port/data/air/". */
 (function () {
   "use strict";
@@ -39,20 +40,24 @@
   }
   const show = (map, ids, on) => ids.forEach((i) => { if (map.getLayer(i)) map.setLayoutProperty(i, "visibility", on ? "visible" : "none"); });
   const setData = (map, id, features) => { const s = map.getSource(id); if (s) s.setData({ type: "FeatureCollection", features }); };
-  const marks = (root, test) => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(test(b.dataset.v))));
-
-  /** the legend strip for one unit: six connected cells, labeled with the upper bound of each class */
-  function legendHtml(unit, kind) {
-    const tops = unit === "ug" ? TOPS[kind] : TOPS.aqi;
-    const lab = tops.map((t) => String(Math.round(t))).concat(String(Math.round(tops[4])) + "+");
-    return '<div class="aq-legend">' +
-      COL.map((c, i) => '<i style="background:' + c + (i > 3 ? ";color:#fff" : "") + '" title="' + NAME[i] + (i === 5 ? ", above " + lab[4].replace("+", "") : ", up to " + lab[i]) + '">' + lab[i] + "</i>").join("") + "</div>";
+  /** the color bar of the AQI scale (six cells) and its unit */
+  const CELLS = "linear-gradient(90deg," + COL.map((c, i) => c + " " + (i * 100 / 6).toFixed(2) + "% " + ((i + 1) * 100 / 6).toFixed(2) + "%").join(",") + ")";
+  const legendSpec = (unit, kind) => ({ lo: "0", hi: Math.round(unit === "ug" ? TOPS[kind][4] : TOPS.aqi[4]) + "+", grad: CELLS, unit: unit === "ug" ? "µg/m³" : "US AQI" });
+  /** the stations, sensors ... nearest to the center of the view (pts: { lon, lat }), at most cap: { all: how many are in view, list: [{ i, d }] } */
+  function nearView(map, pts, cap) {
+    const b = map.getBounds(), c = map.getCenter(), w = b.getWest(), e = b.getEast(), so = b.getSouth(), n = b.getNorth(), wide = e - w >= 360 || map.getZoom() < 1.5, out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i]; if (p.lat < so || p.lat > n) continue;
+      if (!wide) { const dx = (((p.lon - w) % 360) + 360) % 360; if (dx > ((e - w) % 360 || 360)) continue; }
+      const dx = (((p.lon - c.lng + 540) % 360) - 180) * Math.cos(c.lat * Math.PI / 180), dy = p.lat - c.lat;
+      out.push({ i, d: dx * dx + dy * dy });
+    }
+    out.sort((a, b) => a.d - b.d);
+    return { all: out.length, list: out.slice(0, cap) };
   }
-  function unitTabs(root, s, ctx, onChange) {
-    root.innerHTML = '<div class="tabs"><button data-v="aqi" title="US AQI">US AQI</button><button data-v="ug" title="Micrograms per cubic meter">µg/m³</button></div>';
-    marks(root, (v) => v === s.unit);
-    root.addEventListener("click", (e) => { const v = e.target.dataset && e.target.dataset.v; if (!v) return; s.unit = v; ctx.store.set("air.unit", v); marks(root, (x) => x === v); onChange(); });
-  }
+  const CAP = 80;
+  const unitBus = new Set();   // the stations and the sensors share one unit: a change in one layer reaches the other
+  const setUnit = (ctx, u) => { ctx.store.set("air.unit", u); unitBus.forEach((f) => f(u)); };
 
   /* ================================================================ stations */
   const ST = "aq-stations", STL = [ST, ST + "-val"];
@@ -69,14 +74,13 @@
         { id: ST + "-val", type: "symbol", minzoom: 5.5, layout: { "text-field": ["to-string", ["get", "label"]], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-allow-overlap": false }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 1 } },
       ]);
       show(map, STL, true);
-      const root = ctx.dock("unit"), leg = ctx.dock("legend"), out = ctx.dock("n");
-      out.innerHTML = '<div class="readout">--</div>';
-      const drawLegend = () => { leg.innerHTML = legendHtml(s.unit, "pm25"); };
-      unitTabs(root, s, ctx, () => { drawLegend(); paint(); });
-      drawLegend();
+      s.apply = (u) => { s.unit = u; s.legend.update(legendSpec(s.unit, "pm25")); paint(); }; unitBus.add(s.apply);
+      s.legend = ctx.legend(Object.assign(legendSpec(s.unit, "pm25"), { onUnit: () => setUnit(ctx, s.unit === "aqi" ? "ug" : "aqi") }));
+      s.out = ctx.filters([], { readout: true }); s.out.readout("--");
 
+      let shown = [];   // the rows drawn now: { i, v, c, label }
       function paint() {
-        const feats = [];
+        const feats = []; shown = [];
         s.rows.forEach((r, i) => {
           let v, c, label;
           if (r[3] === 2) {   // Environment Canada AQHI: its own number, drawn on the common colors; not a concentration
@@ -85,11 +89,44 @@
           } else if (s.unit === "ug") { if (r[6] == null) return; v = r[6]; c = catOf(v, TOPS.pm25); label = Math.round(v); }
           else { if (r[5] == null) return; v = r[5]; c = catOf(v, TOPS.aqi); label = Math.round(v); }
           feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [r[1], r[0]] }, properties: { i, v, label, color: COL[c] } });
+          shown.push({ i, v, c, label, lat: r[0], lon: r[1] });
         });
         setData(map, ST, feats);
         const n = feats.length, ts = s.built ? " · " + ago(s.built * 1000) : "";
-        out.innerHTML = '<div class="readout"><b>' + num(n) + "</b>&nbsp;stations" + ts + "</div>";
+        s.out.readout("<b>" + num(n) + "</b>&nbsp;stations" + ts);
+        push(true);
       }
+      /** one station as the panel's key / value detail */
+      function detailOf(r) {
+        const t = r[4] * 6e4, src = (s.src && s.src[r[3]]) || "";
+        if (r[3] === 2) {
+          const v = Math.max(1, Math.round(r[13]));
+          return { title: r[2], sub: "AQHI " + v + (r[13] > 10 ? "+" : "") + " · " + AQHI_NAME(r[13]), rows: [["Updated", when(t) + " (" + ago(t) + ")"], ["Source", "Environment and Climate Change Canada"]] };
+        }
+        const aqi = r[5], c = aqi == null ? null : catOf(aqi, TOPS.aqi);
+        const rows = [];
+        if (r[12]) rows.push(["Main pollutant", r[12]]);
+        [["PM2.5", r[6], "µg/m³"], ["PM10", r[7], "µg/m³"], ["Ozone", r[8], "ppb"], ["NO2", r[9], "ppb"], ["SO2", r[10], "ppb"], ["CO", r[11], "ppm"]].filter((x) => x[1] != null).forEach((x) => rows.push([x[0], x[1] + " " + x[2]]));
+        rows.push(["Updated", when(t) + " (" + ago(t) + ")"]); rows.push(["Source", (src ? src + ", " : "") + "preliminary"]);
+        return { title: r[2], sub: aqi == null ? "No index" : "US AQI " + aqi + " · " + NAME[c], rows };
+      }
+      // the list: the stations nearest to the center of the view, worst first
+      let sig = "", timer = 0;
+      const sorts = [["Worst", (a, b) => (b.c - a.c) || (b.v - a.v)], ["Nearest", (a, b) => a.d - b.d]];
+      function push(force) {
+        timer = 0; if (!shown.length) return;
+        const v = nearView(map, shown, CAP), key = v.list.map((x) => x.i).join(",") + "|" + s.unit + "|" + s.built;
+        if (key === sig && !force) return; sig = key;
+        const items = v.list.map((x, n) => {
+          const q = shown[x.i], r = s.rows[q.i], t = r[4] * 6e4;
+          return { id: String(q.i), lngLat: [r[1], r[0]], d: n, c: q.c, v: q.v, badge: String(q.label), badgeColor: COL[q.c], title: r[2], sub: (r[3] === 2 ? AQHI_NAME(r[13]) : r[12] ? r[12] : NAME[q.c].split(" ")[0]) + " · " + ago(t), detail: detailOf(r) };
+        });
+        s.listed = new Set(items.map((x) => x.id));
+        ctx.setItems(items, { noun: v.all > CAP ? "stations near center" : "stations in view", empty: "No stations in view", sorts });
+      }
+      const later = () => { if (!timer) timer = setTimeout(push, 250); };
+      map.on("moveend", later);
+      s.stop = () => { map.off("moveend", later); clearTimeout(timer); };
       async function load() {
         const [a, c] = await Promise.allSettled([
           ctx.getJSON(BASE() + "aq.json"),
@@ -113,22 +150,13 @@
         s.rows = rows; paint();
       }
       load(); s.refresh = setInterval(load, 900000);
-      s.un = ctx.pointer(ST, (e) => {
-        const r = s.rows[e.features[0].properties.i]; if (!r) return;
-        const t = r[4] * 6e4;
-        if (r[3] === 2) {
-          const v = Math.max(1, Math.round(r[13])), c = AQHI_CAT(r[13]);
-          ctx.popup([r[1], r[0]], "<b>" + E(r[2]) + "</b><i class='sw' style='background:" + COL[c] + "'></i>AQHI " + v + (r[13] > 10 ? "+" : "") + " · " + AQHI_NAME(r[13]) +
-            "<div class='m'>Canada's Air Quality Health Index<br>" + when(t) + " (" + ago(t) + ")<br>Environment and Climate Change Canada</div>");
-          return;
-        }
-        const aqi = r[5], c = aqi == null ? null : catOf(aqi, TOPS.aqi);
-        const vals = [["PM2.5", r[6], "µg/m³"], ["PM10", r[7], "µg/m³"], ["Ozone", r[8], "ppb"], ["NO2", r[9], "ppb"], ["SO2", r[10], "ppb"], ["CO", r[11], "ppm"]].filter((x) => x[1] != null).map((x) => x[0] + " " + x[1] + " " + x[2]);
-        ctx.popup([r[1], r[0]], "<b>" + E(r[2]) + "</b>" + (aqi == null ? "" : "<i class='sw' style='background:" + COL[c] + "'></i>US AQI " + aqi + " · " + NAME[c]) +
-          "<div class='m'>" + (r[12] ? "Main pollutant " + E(r[12]) + "<br>" : "") + vals.join("<br>") + "<br>" + when(t) + " (" + ago(t) + ")<br>" + E((s.src && s.src[r[3]]) || "") + ", preliminary</div>");
+      const un = ctx.pointer(ST, (e) => {
+        const i = e.features[0].properties.i, r = s.rows[i]; if (!r) return;
+        if (s.listed && s.listed.has(String(i))) ctx.openItem(String(i)); else ctx.detail(Object.assign({ lngLat: [r[1], r[0]] }, detailOf(r)));
       });
+      s.un = () => { un(); s.stop(); };
     },
-    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un(); show(ctx.map, STL, false); },
+    off(ctx) { clearInterval(ctx.state.refresh); unitBus.delete(ctx.state.apply); if (ctx.state.un) ctx.state.un(); if (ctx.state.legend) ctx.state.legend.remove(); if (ctx.state.out) ctx.state.out.remove(); show(ctx.map, STL, false); },
   });
 
   /* ================================================================ citizen sensors */
@@ -144,19 +172,16 @@
           "circle-stroke-color": "#000", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 4, 0, 8, 0.8] } },
       ]);
       show(map, [SN], true);
-      const pol = ctx.dock("pol"), root = ctx.dock("unit"), leg = ctx.dock("legend"), out = ctx.dock("n");
-      pol.innerHTML = '<div class="tabs"><button data-v="pm25">PM2.5</button><button data-v="pm10">PM10</button></div>';
-      marks(pol, (v) => v === s.pol);
-      out.innerHTML = '<div class="readout">--</div>';
-      const drawLegend = () => { leg.innerHTML = legendHtml(s.unit, s.pol); };
-      unitTabs(root, s, ctx, () => drawLegend());
-      drawLegend();
-      pol.addEventListener("click", (e) => { const v = e.target.dataset && e.target.dataset.v; if (!v) return; s.pol = v; ctx.store.set("air.pol", v); marks(pol, (x) => x === v); drawLegend(); paint(); });
+      s.apply = (u) => { s.unit = u; s.legend.update(legendSpec(s.unit, s.pol)); }; unitBus.add(s.apply);
+      s.legend = ctx.legend(Object.assign(legendSpec(s.unit, s.pol), { onUnit: () => setUnit(ctx, s.unit === "aqi" ? "ug" : "aqi") }));
+      s.out = ctx.filters([{ key: "pol", label: "Pollutant", value: s.pol, options: [["pm25", "PM2.5"], ["pm10", "PM10"]],
+        onChange: (v) => { s.pol = v; ctx.store.set("air.pol", v); s.legend.update(legendSpec(s.unit, s.pol)); paint(); } }], { readout: true });
+      s.out.readout("--");
       function paint() {
         const k = s.pol === "pm10" ? 3 : 2, tops = TOPS[s.pol], feats = [];
         s.rows.forEach((r, i) => { const v = r[k]; if (v == null) return; feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [r[1], r[0]] }, properties: { i, v, color: COL[catOf(v, tops)] } }); });
         setData(map, SN, feats);
-        out.innerHTML = '<div class="readout"><b>' + num(feats.length) + "</b>&nbsp;sensors" + (s.built ? " · " + ago(s.built * 1000) : "") + "</div>";
+        s.out.readout("<b>" + num(feats.length) + "</b>&nbsp;sensors" + (s.built ? " · " + ago(s.built * 1000) : ""));
       }
       async function load() {
         try {
@@ -168,15 +193,14 @@
       load(); s.refresh = setInterval(load, 900000);
       s.un = ctx.pointer(SN, (e) => {
         const r = s.rows[e.features[0].properties.i]; if (!r) return;
-        const t = s.built * 1000 - r[4] * 6e4, line = (name, kind, v) => {
-          if (v == null) return ""; const c = catOf(v, TOPS[kind]), a = toAqi(kind, v);
-          return "<i class='sw' style='background:" + COL[c] + "'></i>" + name + " " + (s.unit === "ug" ? v + " µg/m³" : "US AQI " + a) + " · " + NAME[c] + "<br>";
-        };
-        ctx.popup([r[1], r[0]], "<b>Citizen sensor</b>" + line("PM2.5", "pm25", r[2]) + line("PM10", "pm10", r[3]) +
-          "<div class='m'>" + (s.unit === "ug" ? "US AQI " + toAqi("pm25", r[2]) + " (PM2.5)<br>" : "PM2.5 " + r[2] + " µg/m³<br>") + when(t) + "<br>Not validated · Sensor.Community contributors</div>");
+        const t = s.built * 1000 - r[4] * 6e4, rows = [];
+        const line = (name, kind, v) => { if (v != null) rows.push([name, (s.unit === "ug" ? v + " µg/m³" : "US AQI " + toAqi(kind, v)) + " · " + NAME[catOf(v, TOPS[kind])]]); };
+        line("PM2.5", "pm25", r[2]); line("PM10", "pm10", r[3]);
+        rows.push(["Updated", when(t)]); rows.push(["Source", "Sensor.Community contributors, not validated"]);
+        ctx.detail({ lngLat: [r[1], r[0]], title: "Citizen sensor", sub: r[2] != null ? (s.unit === "ug" ? "US AQI " + toAqi("pm25", r[2]) + " (PM2.5)" : "PM2.5 " + r[2] + " µg/m³") : "", rows });
       });
     },
-    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un(); show(ctx.map, [SN], false); },
+    off(ctx) { clearInterval(ctx.state.refresh); unitBus.delete(ctx.state.apply); if (ctx.state.un) ctx.state.un(); if (ctx.state.legend) ctx.state.legend.remove(); if (ctx.state.out) ctx.state.out.remove(); show(ctx.map, [SN], false); },
   });
 
   /* ================================================================ wildfire smoke (NOAA HMS) */
@@ -195,16 +219,14 @@
       const before = ctx.firstSymbol();
       if (before) SML.forEach((id) => { try { map.moveLayer(id, before); } catch (e) {} });
       show(map, SML, true);
-      const root = ctx.dock("day"), leg = ctx.dock("legend"), out = ctx.dock("n");
-      root.innerHTML = '<div class="tabs"><button data-v="0">Today</button><button data-v="1">Yesterday</button></div>';
-      leg.innerHTML = '<div class="aq-legend"><span class="aq-unit">Smoke</span>' + SMOKE.map((c) => '<i style="background:' + c[0] + (c[2] === "Heavy" ? ";color:#fff" : "") + '">' + c[2] + "</i>").join("") + "</div>";
-      out.innerHTML = '<div class="readout">--</div>';
-      marks(root, (v) => v === String(s.day));
+      s.legend = ctx.legend({ lo: "Light", hi: "Heavy", grad: "linear-gradient(90deg," + SMOKE.map((c, i) => c[0] + " " + (i * 100 / 3).toFixed(2) + "% " + ((i + 1) * 100 / 3).toFixed(2) + "%").join(",") + ")" });
+      s.out = ctx.filters([{ key: "day", label: "Day", value: String(s.day), options: [["0", "Today"], ["1", "Yesterday"]], onChange: (v) => { s.day = Number(v); ctx.store.set("smoke.day", v); paint(); } }], { readout: true });
+      s.out.readout("--");
       function paint() {
         if (!s.data) return;
         const f = s.data.features.filter((x) => x.properties.day === s.day);
         setData(map, SM, f); s.n = f.length;
-        out.innerHTML = '<div class="readout"><b>' + f.length + "</b>&nbsp;" + (f.length === 1 ? "plume" : "plumes") + (s.built ? " · " + ago(s.built * 1000) : "") + "</div>";
+        s.out.readout("<b>" + f.length + "</b>&nbsp;" + (f.length === 1 ? "plume" : "plumes") + (s.built ? " · " + ago(s.built * 1000) : ""));
       }
       async function load() {
         try {
@@ -213,21 +235,23 @@
           s.data = d; s.built = d.t; ctx.notice(""); paint();
         } catch (e) { ctx.notice("Smoke data unavailable"); }
       }
-      root.addEventListener("click", (e) => { const v = e.target.dataset && e.target.dataset.v; if (v == null) return; s.day = Number(v); ctx.store.set("smoke.day", v); marks(root, (x) => x === v); paint(); });
       load(); s.refresh = setInterval(load, 900000);
       s.un = ctx.pointer(SM + "-fill", (e) => {
-        const p = e.features[0].properties, hm = (t) => new Date(t * 1000).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-        ctx.popup(e.lngLat, "<b>Smoke · " + SMOKE[p.d - 1][2] + "</b><div class='m'>" + (p.s ? hm(p.s) + (p.e ? " to " + new Date(p.e * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "") + "<br>" : "") + (p.sat ? "Seen by " + E(p.sat) + "<br>" : "") + "NOAA Hazard Mapping System</div>");
+        const p = e.features[0].properties, hm = (t) => new Date(t * 1000).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }), rows = [];
+        if (p.s) rows.push(["Time", hm(p.s) + (p.e ? " to " + new Date(p.e * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "")]);
+        if (p.sat) rows.push(["Seen by", p.sat]);
+        rows.push(["Source", "NOAA Hazard Mapping System"]);
+        ctx.detail({ lngLat: e.lngLat, title: "Smoke · " + SMOKE[p.d - 1][2], rows, fly: false });
       });
     },
-    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un(); show(ctx.map, SML, false); },
+    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un(); if (ctx.state.legend) ctx.state.legend.remove(); if (ctx.state.out) ctx.state.out.remove(); show(ctx.map, SML, false); },
   });
 
   /* ================================================================ nitrogen dioxide (NASA GIBS) */
   const G = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/", LEG = "https://gibs.earthdata.nasa.gov/legends/";
   const NO2 = [
-    { name: "TROPOMI daily", layer: "TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column", level: 6, daily: true, legend: "OMI_Nitrogen_Dioxide_Tropo_Column_H.png", tip: "Worldwide, once a day (Sentinel-5P TROPOMI)" },
-    { name: "TEMPO hourly", layer: "TEMPO_L3_NO2_Vertical_Column_Troposphere", level: 7, daily: false, legend: "TEMPO_NO2_Vertical_Column_Troposphere_H.png", tip: "North America, hourly in daylight (NASA TEMPO, provisional)" },
+    { name: "TROPOMI daily", layer: "TROPOMI_L2_Nitrogen_Dioxide_Tropospheric_Column", level: 6, daily: true, legend: "OMI_Nitrogen_Dioxide_Tropo_Column_H.png", tip: "Worldwide, once a day (Sentinel-5P TROPOMI)", hi: "2×10¹⁶ /cm²" },
+    { name: "TEMPO hourly", layer: "TEMPO_L3_NO2_Vertical_Column_Troposphere", level: 7, daily: false, legend: "TEMPO_NO2_Vertical_Column_Troposphere_H.png", tip: "North America, hourly in daylight (NASA TEMPO, provisional)", hi: "3×10¹⁶ /cm²" },
   ];
   const STEP = (p) => { const m = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(p || ""); return m ? ((+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0)) * 1000 : 0; };
   /** the times a GIBS layer really has, from its Domains list ("start/end/period,..."), oldest first */
@@ -249,14 +273,16 @@
       s.idx = Math.max(0, Number(ctx.store.get("no2.src", "0")) || 0);
       if (typeof ctx.params.source === "number") s.idx = ctx.params.source;
       if (s.idx >= NO2.length) s.idx = 0;
-      const root = ctx.dock("src"), leg = ctx.dock("legend");
-      root.innerHTML = '<div class="tabs">' + NO2.map((x, i) => '<button data-i="' + i + '" title="' + E(x.tip) + '">' + E(x.name) + "</button>").join("") + "</div>";
-      const mark = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.i) === s.idx)));
+      // the color bar is cut out of NASA's own legend picture (the bar sits at the same place in both)
+      const pics = NO2.map((x) => { const im = new Image(); im.src = LEG + x.legend; return im; });
+      const barOf = (i) => (c) => { const im = pics[i], go = () => c.getContext("2d").drawImage(im, 34, 36, 352, 12, 0, 0, c.width, c.height); if (im.complete && im.naturalWidth) go(); else im.addEventListener("load", go, { once: true }); };
+      s.legend = ctx.legend({ lo: "0", hi: NO2[s.idx].hi, draw: barOf(s.idx) });
+      s.src = ctx.filters([{ key: "src", label: "Source", value: String(s.idx), options: NO2.map((x, i) => [String(i), x.name]), onChange: (v) => { s.idx = Number(v); ctx.store.set("no2.src", v); build(); } }]);
       let seq = 0;
       async function build() {
-        const my = ++seq, src = NO2[s.idx]; mark();
+        const my = ++seq, src = NO2[s.idx];
         if (s.tl) { s.tl.destroy(); s.tl = null; }
-        leg.innerHTML = '<div class="aq-img"><img alt="Nitrogen dioxide color scale, mol/cm²" src="' + LEG + src.legend + '"></div>';
+        s.legend.update({ hi: src.hi, draw: barOf(s.idx) });
         try {
           const all = await times(src, src.daily ? 40 : 10), list = all.slice(src.daily ? -10 : -12);
           if (my !== seq || !ctx.isOn()) return;
@@ -269,10 +295,9 @@
           });
         } catch (e) { if (my === seq) ctx.notice("Nitrogen dioxide images unavailable"); }
       }
-      root.addEventListener("click", (e) => { const i = e.target.dataset && e.target.dataset.i; if (i == null) return; s.idx = Number(i); ctx.store.set("no2.src", String(s.idx)); build(); });
       build();
       s.refresh = setInterval(build, 3600000);
     },
-    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.tl) ctx.state.tl.destroy(); ctx.state.tl = null; },
+    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.tl) ctx.state.tl.destroy(); ctx.state.tl = null; if (ctx.state.legend) ctx.state.legend.remove(); if (ctx.state.src) ctx.state.src.remove(); },
   });
 })();

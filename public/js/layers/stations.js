@@ -11,6 +11,7 @@
      SMHI    Sweden, SMHI, hourly                                          CC BY 4.0 ("Creative commons Erkannande 4.0 SE")
      KNMI    Netherlands, Buienradar feed, 10 minutes                      free with credit and a link to buienradar.nl
      ECCC    Canada, SWOB-realtime automatic stations                      ECCC licence: commercial use allowed, attribute
+   The stations near the center of the view are a list in the side panel (ctx.setItems); a station opens its readings there; the legend carries the colors and the unit button.
    Asks the sources at most every 10 minutes, and not at all while the tab is hidden. For testing against another host:
    localStorage earthdar.stations.base = "http://host:port/api/"  (the layer then calls <base>metar and <base>stations/buoys). */
 (function () {
@@ -305,16 +306,35 @@
     return ["case", ["<", d, 10], ["number-format", d, { "min-fraction-digits": 1, "max-fraction-digits": 1 }], ["to-string", ["round", d]]];
   }
 
-  /* ---------- popup ---------- */
-  function fmt(units) {
-    const T = (t) => (units.temp === "f" ? Math.round(t * 1.8 + 32) + " °F" : Math.round(t * 10) / 10 + " °C");
-    const S = (ms) => { const u = units.wind; const v = ms * SPEED_K[u]; return (v < 10 && u !== "kmh" ? Math.round(v * 10) / 10 : Math.round(v)) + " " + UNITS.wind.find((x) => x[0] === u)[1]; };
-    const P = (p) => (units.pres === "inhg" ? (p * 0.02953).toFixed(2) + " inHg" : Math.round(p * 10) / 10 + " hPa");
-    const V = (km) => (units.vis === "mi" ? Math.round(km * 0.621371 * 10) / 10 + " mi" : Math.round(km * 10) / 10 + " km");
-    return { T, S, P, V };
+  /* ---------- values, colors, the legend ---------- */
+  const T_ = (c, u) => (u === "f" ? c * 1.8 + 32 : c);
+  /** a value of the field in the unit the user chose, as the plain number the legend and the list show */
+  function conv(field, v, units) {
+    if (field === "temp") return String(Math.round(T_(v, units.temp)));
+    if (field === "wind" || field === "gust") return String(Math.round(v * SPEED_K[units.wind]));
+    if (field === "pres") return units.pres === "inhg" ? (v * 0.02953).toFixed(2) : String(Math.round(v));
+    if (field === "hum") return String(Math.round(v));
+    const d = units.vis === "mi" ? v * 0.621371 : v; return d < 10 ? d.toFixed(1) : String(Math.round(d));
   }
+  const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  /** the ramp color at a value, as "#rrggbb" plus a white text color when it is dark (for the badge of a list row) */
+  function rampAt(ramp, v) {
+    let k = 0; while (k < ramp.length - 2 && v > ramp[k + 1][0]) k++;
+    const a = ramp[k], b = ramp[k + 1], t = Math.max(0, Math.min(1, (v - a[0]) / (b[0] - a[0] || 1))), ca = hex(a[1]), cb = hex(b[1]);
+    const c = ca.map((x, i) => Math.round(x + (cb[i] - x) * t));
+    return "#" + c.map((x) => x.toString(16).padStart(2, "0")).join("") + (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] < 140 ? ";color:#fff" : "");
+  }
+  function legendSpec(field, units) {
+    const f = FIELDS[field], r = f.ramp, lo = r[0][0], hi = r[r.length - 1][0], fam = f.unit;
+    const unit = fam ? UNITS[fam].find((u) => u[0] === units[fam])[1] : "";
+    return { lo: conv(field, lo, units), hi: conv(field, hi, units) + (field === "hum" ? "%" : ""), unit,
+      grad: "linear-gradient(90deg," + r.map((x) => x[1] + " " + ((x[0] - lo) / (hi - lo) * 100).toFixed(1) + "%").join(",") + ")" };
+  }
+
+  /* ---------- the panel ---------- */
   function ago(sec) { if (!sec) return ""; const m = Math.round((now() - sec) / 60); if (m < 1) return "just now"; if (m < 90) return m + " min ago"; return Math.round(m / 60) + " h ago"; }
-  function popupHtml(p, units, E) {
+  /** one station as the panel's key / value detail */
+  function detailOf(p, units) {
     const f = fmt(units), rows = [];
     if (p.t !== undefined) rows.push(["Temperature", f.T(p.t)]);
     if (p.td !== undefined) rows.push(["Dew point", f.T(p.td)]);
@@ -327,18 +347,35 @@
     if (p.wh !== undefined) rows.push(["Waves", Math.round(p.wh * 10) / 10 + " m"]);
     if (p.wx) rows.push(["Weather", p.wx]);
     if (p.cat) rows.push(["Category", p.cat]);
+    if (p.raw) rows.push(["METAR", p.raw]);
     const n = NETS[p.src];
-    const when = p.time ? ago(p.time) + " · " + new Date(p.time * 1000).toISOString().slice(11, 16) + " UTC" : "";
-    return "<b>" + E(p.name) + "</b><div class='m st-pop'><table>" + rows.map((r) => "<tr><td>" + E(r[0]) + "</td><td>" + E(r[1]) + "</td></tr>").join("") + "</table>" +
-      (p.raw ? "<div class='raw'>" + E(p.raw) + "</div>" : "") + (when ? E(when) + "<br>" : "") +
-      "<a href='" + E(n.url) + "' target='_blank' rel='noopener'>" + E(n.credit) + "</a></div>";
+    rows.push(["Source", n.credit]);
+    return { title: head(p.name), sub: n.name + (p.time ? " · " + ago(p.time) + " · " + new Date(p.time * 1000).toISOString().slice(11, 16) + " UTC" : ""), rows, link: { href: n.url, label: n.name } };
   }
+  function fmt(units) {
+    const T = (t) => (units.temp === "f" ? Math.round(t * 1.8 + 32) + " °F" : Math.round(t * 10) / 10 + " °C");
+    const S = (ms) => { const u = units.wind; const v = ms * SPEED_K[u]; return (v < 10 && u !== "kmh" ? Math.round(v * 10) / 10 : Math.round(v)) + " " + UNITS.wind.find((x) => x[0] === u)[1]; };
+    const P = (p) => (units.pres === "inhg" ? (p * 0.02953).toFixed(2) + " inHg" : Math.round(p * 10) / 10 + " hPa");
+    const V = (km) => (units.vis === "mi" ? Math.round(km * 0.621371 * 10) / 10 + " mi" : Math.round(km * 10) / 10 + " km");
+    return { T, S, P, V };
+  }
+  /** the points nearest to the center of the view (pts: { lon, lat }), at most cap: { all: how many are in view, list: [{ i, d }] } */
+  function nearView(map, pts, cap) {
+    const b = map.getBounds(), c = map.getCenter(), w = b.getWest(), e = b.getEast(), so = b.getSouth(), n = b.getNorth(), wide = e - w >= 360 || map.getZoom() < 1.5, out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i]; if (p.lat < so || p.lat > n) continue;
+      if (!wide) { const dx = (((p.lon - w) % 360) + 360) % 360; if (dx > ((e - w) % 360 || 360)) continue; }
+      const dx = (((p.lon - c.lng + 540) % 360) - 180) * Math.cos(c.lat * Math.PI / 180), dy = p.lat - c.lat;
+      out.push({ i, d: dx * dx + dy * dy });
+    }
+    out.sort((a, b) => a.d - b.d);
+    return { all: out.length, list: out.slice(0, cap) };
+  }
+  /** a name short enough for the panel's heading (it holds two lines): cut at a comma or a space, the full name goes into the body */
+  const head = (name, n) => { name = String(name); n = n || 36; return name.length <= n ? name : name.slice(0, n).replace(/[,\s][^,\s]*$/, "") + "…"; };
+  const CAP = 100;
 
   /* ---------- the layer ---------- */
-  function loadCss() {
-    if (document.getElementById("stations-css")) return;
-    const l = document.createElement("link"); l.id = "stations-css"; l.rel = "stylesheet"; l.href = "/css/stations.css"; document.head.appendChild(l);
-  }
   const GEO = () => ({ type: "FeatureCollection", features: [] });
   const LAYERS = ["st-dot", "st-barb", "st-label"];
 
@@ -346,9 +383,8 @@
     id: "stations", cat: "weather", label: "Stations", title: "Live Weather Stations Worldwide", kind: "points",
     help: "Live observations from thousands of weather stations: airports, buoys and national networks",
     on(ctx) {
-      loadCss();
-      const map = ctx.map, s = ctx.state, E = ctx.esc, store = ctx.store, base = store.get("stations.base", "/api/");
-      s.data = {}; s.counts = {};
+      const map = ctx.map, s = ctx.state, store = ctx.store, base = store.get("stations.base", "/api/");
+      s.data = {}; s.counts = {}; s.pts = [];
       const pick = (k, d) => store.get("st." + k, d);
       s.field = FIELDS[ctx.params.field] ? ctx.params.field : FIELDS[pick("field", "temp")] ? pick("field", "temp") : "temp";
       s.units = {}; Object.keys(DEFAULTS).forEach((u) => { const v = pick("u." + u, DEFAULTS[u]); s.units[u] = UNITS[u].some((x) => x[0] === v) ? v : DEFAULTS[u]; });
@@ -380,39 +416,51 @@
         map.setLayoutProperty("st-label", "text-radial-offset", barb ? 0.9 : 0.7);
       }
 
-      // dock: field tabs, the unit tabs of that field, a count
-      const fr = ctx.dock("field"); fr.classList.add("st-fields");
-      fr.innerHTML = '<div class="tabs">' + ORDER.map((k) => '<button type="button" data-f="' + k + '" title="' + E(FIELDS[k].title) + '">' + FIELDS[k].label + "</button>").join("") + "</div>";
-      const ur = ctx.dock("units"), nr = ctx.dock("n");
-      nr.innerHTML = '<div class="readout" id="st-count">loading…</div>';
-      function marks() {
-        fr.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.f === s.field)));
-        const fam = FIELDS[s.field].unit;
-        ur.hidden = !fam;
-        if (fam) { ur.innerHTML = '<div class="tabs">' + UNITS[fam].map((u) => '<button type="button" data-u="' + fam + ":" + u[0] + '" aria-selected="' + (s.units[fam] === u[0]) + '">' + E(u[1]) + "</button>").join("") + "</div>"; }
+      // the bar: the field tabs and the count; the legend: the field's colors and its unit button
+      const setLegend = () => { const sp = legendSpec(s.field, s.units), fam = FIELDS[s.field].unit; s.legend.update(Object.assign(sp, { onUnit: fam ? () => { const l = UNITS[fam], i = l.findIndex((u) => u[0] === s.units[fam]); s.units[fam] = l[(i + 1) % l.length][0]; store.set("st.u." + fam, s.units[fam]); paint(); setLegend(); push(true); } : null })); };
+      s.legend = ctx.legend(legendSpec(s.field, s.units));
+      s.fil = ctx.filters([{ key: "field", label: "Measurement", value: s.field, options: ORDER.map((k) => [k, FIELDS[k].label]),
+        onChange: (v) => { s.field = v; store.set("st.field", v); paint(); setLegend(); s.cur = null; push(true); } }], { readout: true });
+      s.fil.readout("loading…");
+      setLegend(); paint();
+
+      // the list: the stations nearest to the center of the view that report the chosen field; a row or a dot opens the readings
+      let sig = "", timer = 0;
+      const sorts = [["Nearest", (a, b) => a.d - b.d], ["Highest", (a, b) => b.v - a.v]];
+      function push(force) {
+        timer = 0; if (!s.pts.length) return;
+        const f = FIELDS[s.field], prop = f.prop;
+        if (!s.cur) s.cur = s.pts.filter((p) => p.f.properties[prop] !== undefined);
+        const v = nearView(map, s.cur, CAP), key = v.list.map((x) => s.cur[x.i].f.properties.id).join(",") + "|" + s.field + JSON.stringify(s.units);
+        if (key === sig && !force) return; sig = key;
+        const items = v.list.map((x, n) => {
+          const p = s.cur[x.i].f.properties, val = p[prop];
+          return { id: p.id, lngLat: s.cur[x.i].f.geometry.coordinates, d: n, v: val, badge: conv(s.field, val, s.units), badgeColor: rampAt(f.ramp, val), title: p.name, sub: NETS[p.src].name + (p.time ? " · " + ago(p.time) : ""), detail: detailOf(p, s.units) };
+        });
+        s.listed = new Set(items.map((x) => x.id));
+        ctx.setItems(items, { noun: v.all > CAP ? "stations near center" : "stations in view", empty: "No stations in view", sorts });
       }
-      fr.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; s.field = b.dataset.f; store.set("st.field", s.field); marks(); paint(); });
-      ur.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const [fam, u] = b.dataset.u.split(":"); s.units[fam] = u; store.set("st.u." + fam, u); marks(); paint(); });
-      marks(); paint();
+      const later = () => { if (!timer) timer = setTimeout(push, 250); };
+      map.on("moveend", later);
 
       // data
-      let timer = null, loadedAt = 0, first = true;
+      let loadedAt = 0, rt = null;
       function render() {
-        timer = null;
+        rt = null;
         const feats = merge(s.data), src = map.getSource("stations"); if (!src || !ctx.isOn()) return;
         src.setData({ type: "FeatureCollection", features: feats });
+        s.pts = feats.map((f) => ({ lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], f })); s.cur = null;
         const per = {}; feats.forEach((f) => (per[f.properties.src] = (per[f.properties.src] || 0) + 1));
-        const c = document.getElementById("st-count");
-        if (c) { c.innerHTML = "<b>" + feats.length.toLocaleString("en-US") + "</b>&nbsp;stations"; c.title = Object.keys(per).sort((a, b) => per[b] - per[a]).map((k) => NETS[k].name + " " + per[k].toLocaleString("en-US")).join(" · "); }
+        s.fil.readout("<b>" + feats.length.toLocaleString("en-US") + "</b>&nbsp;stations", Object.keys(per).sort((a, b) => per[b] - per[a]).map((k) => NETS[k].name + " " + per[k].toLocaleString("en-US")).join(" · "));
+        push(true);
       }
-      const schedule = () => { if (!timer) timer = setTimeout(render, 150); };
+      const schedule = () => { if (!rt) rt = setTimeout(render, 150); };
       async function loadAll() {
         loadedAt = Date.now();
-        let failed = 0, done = 0, total = Object.keys(LOADERS).length;
-        await Promise.all(Object.keys(LOADERS).map((k) => LOADERS[k](base, ctx.getJSON).then((list) => { if (!ctx.isOn()) return; s.data[k] = list; schedule(); }).catch((e) => { failed++; console.warn("stations:", k, e && e.message); }).finally(() => { done++; })));
+        let failed = 0, total = Object.keys(LOADERS).length;
+        await Promise.all(Object.keys(LOADERS).map((k) => LOADERS[k](base, ctx.getJSON).then((list) => { if (!ctx.isOn()) return; s.data[k] = list; schedule(); }).catch((e) => { failed++; console.warn("stations:", k, e && e.message); })));
         if (!ctx.isOn()) return;
         ctx.notice(failed === total ? "Station data unavailable" : "");
-        first = false;
       }
       loadAll();
       s.refresh = setInterval(() => { if (!document.hidden) loadAll(); }, REFRESH);
@@ -422,15 +470,17 @@
       // clicks
       const click = (e) => {
         const f = e.features && e.features[0]; if (!f) return;
-        const pop = ctx.popup(f.geometry.coordinates.slice(), popupHtml(f.properties, s.units, E), "290px");
-        requestAnimationFrame(() => { const el = pop.isOpen() && pop.getElement(); if (!el) return; const r = el.getBoundingClientRect(), m = map.getContainer().getBoundingClientRect(); const dy = m.top + 6 - r.top, dx = m.left + 6 - r.left; if (dy > 0 || dx > 0) map.panBy([dx > 0 ? -dx : 0, dy > 0 ? -dy : 0], { duration: 200 }); });
+        const p = f.properties;
+        if (s.listed && s.listed.has(p.id)) ctx.openItem(p.id);
+        else ctx.detail(Object.assign({ lngLat: f.geometry.coordinates.slice() }, detailOf(p, s.units)));
       };
-      s.un = LAYERS.map((id) => ctx.pointer(id, click));
+      s.un = LAYERS.map((id) => ctx.pointer(id, click)); s.un.push(() => { map.off("moveend", later); clearTimeout(timer); clearTimeout(rt); });
     },
     off(ctx) {
       const s = ctx.state, map = ctx.map;
       clearInterval(s.refresh); document.removeEventListener("visibilitychange", s.vis);
       (s.un || []).forEach((u) => u());
+      if (s.legend) s.legend.remove(); if (s.fil) s.fil.remove();
       ["st-dot", "st-barb", "st-label"].forEach((id) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "none"); });
     },
   });

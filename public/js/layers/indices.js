@@ -232,17 +232,16 @@
     },
     legend: () => ({ stops: STAR, text: plain, unit: "" }),
     extra(ctx, api) {
-      const root = ctx.dock("moon"); root.innerHTML = '<div class="readout">--</div>';
-      const out = root.firstChild; let date = null;
+      const f = ctx.filters([], { readout: true });
+      let date = null;
       const upd = (d) => {
         if (d) date = d; if (!date) return;
         const M = moonPos(date), S = sunPos(date), c = api.map.getCenter(), sa = altDeg(S, c.lat, c.lng);
-        out.innerHTML = "Moon&nbsp;<b>" + Math.round(M.illum * 100) + "%</b>&nbsp;lit" + (sa > 0 ? "&nbsp;·&nbsp;<b>Day</b>&nbsp;at&nbsp;map&nbsp;center" : sa > -6 ? "&nbsp;·&nbsp;<b>Twilight</b>&nbsp;at&nbsp;map&nbsp;center" : "");
-        out.title = "Moon " + phaseName(M);
+        f.readout("Moon&nbsp;<b>" + Math.round(M.illum * 100) + "%</b>" + (sa > 0 ? "&nbsp;·&nbsp;<b>Day</b>" : sa > -6 ? "&nbsp;·&nbsp;<b>Twilight</b>" : ""), "Moon " + phaseName(M) + (sa > -6 ? ", daylight at the map center" : ""));
       };
       const onMove = () => upd();
       api.map.on("moveend", onMove);
-      return { update: upd, off() { api.map.off("moveend", onMove); } };
+      return { update: upd, off() { api.map.off("moveend", onMove); f.remove(); } };
     },
   });
 

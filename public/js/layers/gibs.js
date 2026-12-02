@@ -29,7 +29,7 @@
     }));
   }
 
-  // One layer, one or more sources (shown as tabs in the dock), one timeline.
+  // One layer, one or more sources (shown as tabs in the bar), one timeline.
   function make(def) {
     Earthdar.register({
       id: def.id, cat: def.cat, label: def.label, title: def.title, kind: def.kind || "overlay", help: def.help,
@@ -46,22 +46,18 @@
           s.tl = ctx.timeline(def.id + s.idx, frames(src, dates, !!def.stepMin), {
             tileSize: 256, maxzoom: src.level, opacity: def.opacity || 0.9, fmt: def.stepMin ? fmtTime : fmtDay, attribution: ATTR,
           });
+          if (s.leg) { s.leg.remove(); s.leg = null; }
+          if (src.cm) s.leg = ctx.legend({ gibs: src.cm });   // NASA's own colormap of the layer, as a color bar
           if (def.note) ctx.notice(def.note); else ctx.notice("");
         }
         if (sources.length > 1) {
-          const root = ctx.dock("src");
-          root.innerHTML = '<div class="tabs">' + sources.map((x, i) => '<button data-i="' + i + '" aria-selected="' + (i === s.idx) + '">' + ctx.esc(x.name) + "</button>").join("") + "</div>";
-          root.addEventListener("click", (e) => {
-            const i = e.target.dataset && e.target.dataset.i; if (i == null) return;
-            s.idx = Number(i); ctx.store.set("gibs." + def.id, String(s.idx));
-            root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.i === i)));
-            build();
-          });
+          s.filters = ctx.filters([{ key: "src", label: "Source", value: String(s.idx), options: sources.map((x, i) => [String(i), x.name]),
+            onChange: (v) => { s.idx = Number(v); ctx.store.set("gibs." + def.id, v); build(); } }]);
         }
         build();
         s.refresh = setInterval(() => Earthdar.reload(def.id), (def.stepMin || 360) * 60000);
       },
-      off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.tl) ctx.state.tl.destroy(); },
+      off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.leg) ctx.state.leg.remove(); if (ctx.state.tl) ctx.state.tl.destroy(); if (ctx.state.filters) ctx.state.filters.remove(); },
     });
   }
 
@@ -73,16 +69,16 @@
     ] });
   make({ id: "infrared", cat: "weather", label: "Infrared", title: "Infrared Satellite Imagery", kind: "field", help: "Cloud-top temperature from GOES and Himawari, day and night", stepMin: 10, lagMin: 60, count: 12, opacity: 1,
     sources: [
-      { name: "Americas", layer: "GOES-East_ABI_Band13_Clean_Infrared", level: 6 },
-      { name: "Pacific", layer: "GOES-West_ABI_Band13_Clean_Infrared", level: 6 },
-      { name: "Asia", layer: "Himawari_AHI_Band13_Clean_Infrared", level: 6 },
+      { name: "Americas", layer: "GOES-East_ABI_Band13_Clean_Infrared", cm: "Clean_Longwave_Infrared_Window_Band", level: 6 },
+      { name: "Pacific", layer: "GOES-West_ABI_Band13_Clean_Infrared", cm: "Clean_Longwave_Infrared_Window_Band", level: 6 },
+      { name: "Asia", layer: "Himawari_AHI_Band13_Clean_Infrared", cm: "Clean_Longwave_Infrared_Window_Band", level: 6 },
     ] });
   make({ id: "satrain", cat: "weather", label: "Satellite Rain", title: "Satellite Rain Rate (IMERG)", kind: "overlay", help: "Satellite rain rate worldwide, about 10 km (NASA IMERG)", stepMin: 30, lagMin: 360, count: 12, opacity: 0.85,
-    sources: [{ name: "IMERG", layer: "IMERG_Precipitation_Rate_30min", level: 6 }] });
+    sources: [{ name: "IMERG", layer: "IMERG_Precipitation_Rate_30min", cm: "GPM_Precipitation_Rate", level: 6 }] });
   make({ id: "snow", cat: "weather", label: "Snow Cover", title: "Snow Cover from Satellite", kind: "overlay", help: "Snow cover from the MODIS satellite, daily", lagDays: 1, count: 14, opacity: 0.85,
-    sources: [{ name: "MODIS", layer: "MODIS_Terra_NDSI_Snow_Cover", level: 8 }] });
+    sources: [{ name: "MODIS", layer: "MODIS_Terra_NDSI_Snow_Cover", cm: "MODIS_NDSI_Snow_Cover", level: 8 }] });
   make({ id: "clouds", cat: "weather", label: "Observed Clouds", title: "Observed Cloud Cover from Satellite", kind: "overlay", help: "Cloud fraction the satellites measured, daily", lagDays: 1, count: 14, opacity: 0.8,
-    sources: [{ name: "AIRS", layer: "AIRS_L2_Total_Cloud_Fraction_Day", level: 6 }, { name: "MODIS night", layer: "MODIS_Terra_Cloud_Fraction_Night", level: 6 }] });
+    sources: [{ name: "AIRS", layer: "AIRS_L2_Total_Cloud_Fraction_Day", cm: "AIRS_Total_Cloud_Fraction", level: 6 }, { name: "MODIS night", layer: "MODIS_Terra_Cloud_Fraction_Night", cm: "MODIS_Cloud_Fraction", level: 6 }] });
 
   make({ id: "fires", cat: "hazards", label: "Fires Worldwide", title: "Active Fires Worldwide (Satellite)", kind: "overlay", help: "Active fire hotspots from the VIIRS and MODIS satellites, daily", lagDays: 0, count: 10, opacity: 1,
     sources: [
@@ -91,10 +87,10 @@
     ] });
 
   make({ id: "sst", cat: "ocean", label: "Sea Temperature", title: "Sea Surface Temperature", kind: "field", help: "Sea surface temperature at 1 km, daily; Anomaly shows warm and cold water against normal", lagDays: 2, count: 14, opacity: 0.9,
-    sources: [{ name: "Temperature", layer: "GHRSST_L4_MUR_Sea_Surface_Temperature", level: 7 }, { name: "Anomaly", layer: "GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies", level: 7 }] });
+    sources: [{ name: "Temperature", layer: "GHRSST_L4_MUR_Sea_Surface_Temperature", cm: "GHRSST_Sea_Surface_Temperature", level: 7 }, { name: "Anomaly", layer: "GHRSST_L4_MUR_Sea_Surface_Temperature_Anomalies", cm: "GHRSST_Sea_Surface_Temperature_Anomalies", level: 7 }] });
 
   make({ id: "aerosol", cat: "air", label: "Smoke & Dust", title: "Smoke, Dust and Haze from Satellite", kind: "overlay", help: "Smoke, dust and haze from satellites, daily", lagDays: 1, count: 14, opacity: 0.85,
-    sources: [{ name: "MODIS", layer: "MODIS_Terra_Aerosol_Optical_Depth_3km", level: 6 }, { name: "OMI", layer: "OMI_Aerosol_Index", level: 6 }] });
+    sources: [{ name: "MODIS", layer: "MODIS_Terra_Aerosol_Optical_Depth_3km", cm: "MODIS_VIIRS_AOD", level: 6 }, { name: "OMI", layer: "OMI_Aerosol_Index", cm: "OMI_Aerosol_Index", level: 6 }] });
 
   make({ id: "truecolor", cat: "earth", label: "True Color", title: "True Color Earth Imagery", kind: "field", help: "The Earth as the satellite saw it yesterday, in natural color", lagDays: 1, count: 14, opacity: 1,
     sources: [
@@ -103,5 +99,5 @@
       { name: "MODIS Aqua", layer: "MODIS_Aqua_CorrectedReflectance_TrueColor", level: 9, ext: "jpg" },
     ] });
   make({ id: "nightlights", cat: "earth", label: "Night Lights", title: "Earth at Night (City Lights)", kind: "field", help: "City lights at night from the VIIRS satellite, daily", lagDays: 2, count: 10, opacity: 1,
-    sources: [{ name: "Day/Night band", layer: "VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance", level: 8 }] });
+    sources: [{ name: "Day/Night band", layer: "VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance", cm: "VIIRS_DayNightBand_At_Sensor_Radiance", level: 8 }] });
 })();

@@ -1,5 +1,5 @@
 /* River Levels (layer "rivers"): live river gauges, one dot per gauge, colored by the level against the gauge's own flood stages or normal range
-   where the source publishes them. Click a gauge for the level, the flood stages and a sparkline of the last 48 hours.
+   where the source publishes them. Gauges above normal are a list in the side panel (ctx.setItems); a gauge opens its level, the flood stages and a sparkline of the last 48 hours there.
    Networks (all keyless; the browser calls them directly, every one sends CORS headers):
      US   NOAA / NWS river gauges (ArcGIS riv_gauges), flood categories    public domain; history from NWPS api.water.noaa.gov
      DE   PEGELONLINE, federal waterways, 15 minutes                        Datenlizenz Deutschland Zero 2.0 (no conditions); history from PEGELONLINE
@@ -165,8 +165,11 @@
       '<g font-family="IBM Plex Mono, monospace" font-size="9" fill="#000"><text x="' + L + '" y="9">' + fix(hi, dec) + " " + unit + '</text><text x="' + L + '" y="' + (H - 4) + '">' + Math.round((t1 - t0) / 3600) + ' h ago</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + fix(lo, dec) + " " + unit + " · now</text></g></svg>";
   }
 
-  function popupHtml(p, E) {
-    const n = NETS[p.src], rows = [];
+  const BADGE = ["", "LOW", "OK", "ACT", "MIN", "MOD", "MAJ"];
+  const kvHtml = (rows, E) => '<dl class="kv">' + rows.map((r) => "<dt>" + E(r[0]) + "</dt><dd>" + E(r[1]) + "</dd>").join("") + "</dl>";
+  /** a gauge as the body of the side panel: category, the readings, the sparkline (spk: its svg or a short text, "" while it loads) */
+  function bodyHtml(p, E, spk, catText) {
+    const n = NETS[p.src], rows = [], c = CATS[p.cat];
     rows.push(["Level", p.lbl]);
     if (p.q !== undefined) rows.push(["Flow", fix(p.q, p.q < 10 ? 2 : 0) + " " + p.qu]);
     if (p.ac !== undefined) rows.push(["Action stage", p.ac + " " + p.u]);
@@ -175,11 +178,10 @@
     if (p.mj !== undefined) rows.push(["Major", p.mj + " " + p.u]);
     if (p.wr !== undefined) rows.push(["Warning level", p.wr + " cm"]);
     if (p.al !== undefined) rows.push(["Alarm level", p.al + " cm"]);
-    const c = CATS[p.cat];
-    return "<b>" + E(p.name) + "</b><div class='m st-pop'>" + (p.river ? E(p.river) + (p.area ? " · " + E(p.area) : "") + "<br>" : p.area ? E(p.area) + "<br>" : "") +
-      "<span class='cat' style='background:" + c.color + (p.cat === 5 || p.cat === 6 ? ";color:#fff" : "") + "'>" + E(p.cn) + "</span>" +
-      "<table>" + rows.map((r) => "<tr><td>" + E(r[0]) + "</td><td>" + E(r[1]) + "</td></tr>").join("") + "</table><div class='spark'></div>" +
-      (p.time ? E(ago(p.time)) + "<br>" : "") + "<a href='" + E(n.url) + "' target='_blank' rel='noopener'>" + E(n.credit) + "</a></div>";
+    return '<div class="st-body">' + (p.river ? "<p class='sub'>" + E(p.river) + (p.area ? " · " + E(p.area) : "") + "</p>" : p.area ? "<p class='sub'>" + E(p.area) + "</p>" : "") +
+      "<span class='cat' style='background:" + c.color + (p.cat === 5 || p.cat === 6 ? ";color:#fff" : "") + "'>" + E(catText || p.cn) + "</span>" + kvHtml(rows, E) +
+      (spk === null ? "" : "<div class='spark'>" + (spk || "") + "</div>") + (p.time ? "<p class='sub'>" + E(ago(p.time)) + "</p>" : "") +
+      "<a class='ext' href='" + E(n.url) + "' target='_blank' rel='noopener' title='" + E(n.credit) + "'>" + E(n.name) + " &#8599;</a></div>";
   }
 
   function loadCss() {
@@ -207,24 +209,56 @@
       LAYERS.forEach((id) => map.setLayoutProperty(id, "visibility", "visible"));
       const setMode = () => { const f = s.mode === "high" ? [">=", ["get", "cat"], 3] : null; LAYERS.forEach((id) => map.setFilter(id, f)); };
 
-      const root = ctx.dock("mode");
-      root.innerHTML = '<div class="tabs"><button type="button" data-m="all" title="Every gauge">All</button><button type="button" data-m="high" title="Gauges above normal: action stage or higher">High</button></div>';
-      const nr = ctx.dock("n"); nr.innerHTML = '<div class="readout" id="rv-count">loading…</div>';
-      const marks = () => root.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.m === s.mode)));
-      root.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; s.mode = b.dataset.m; store.set("rv.mode", s.mode); marks(); setMode(); count(); });
-      marks(); setMode();
+      // the bar: all gauges or the high ones, and the count; the legend: the level classes
+      s.legend = ctx.legend({ lo: "Low", hi: "Major", grad: "linear-gradient(90deg," + CATS.slice(1).map((c, i) => c.color + " " + (i * 100 / 6).toFixed(2) + "% " + ((i + 1) * 100 / 6).toFixed(2) + "%").join(",") + ")" });
+      s.fil = ctx.filters([{ key: "mode", label: "Gauges", value: s.mode, options: [["all", "All"], ["high", "High"]], onChange: (v) => { s.mode = v; store.set("rv.mode", v); setMode(); count(); } }], { readout: true });
+      s.fil.readout("loading…");
+      setMode();
 
       let timer = null, loadedAt = 0, feats = [];
       function count() {
-        const c = document.getElementById("rv-count"); if (!c) return;
         const high = feats.filter((f) => f.properties.cat >= 3).length, per = {};
         feats.forEach((f) => (per[f.properties.src] = (per[f.properties.src] || 0) + 1));
-        c.innerHTML = "<b>" + feats.length.toLocaleString("en-US") + "</b>&nbsp;gauges&nbsp;·&nbsp;<b>" + high.toLocaleString("en-US") + "</b>&nbsp;high";
-        c.title = Object.keys(per).sort((a, b) => per[b] - per[a]).map((k) => NETS[k].name + " " + per[k].toLocaleString("en-US")).join(" · ");
+        s.fil.readout("<b>" + feats.length.toLocaleString("en-US") + "</b>&nbsp;gauges&nbsp;·&nbsp;<b>" + high.toLocaleString("en-US") + "</b>&nbsp;high", Object.keys(per).sort((a, b) => per[b] - per[a]).map((k) => NETS[k].name + " " + per[k].toLocaleString("en-US")).join(" · "));
+      }
+
+      // a gauge's detail: its readings now, and the history of the last 48 hours drawn when it arrives (the same key re-renders it in place)
+      let cur = null;
+      const gaugeDetail = (p, ll) => {
+        let m = cur && cur.p.id === p.id ? cur : null;
+        if (!m) {
+          m = cur = { p, spk: p.src === "PL" ? null : "", catText: null };   // no history for the PL gauges
+          if (p.src !== "PL") loadHistory(m, ll);
+        }
+        return { title: p.name, key: p.id, body: bodyHtml(p, E, m.spk, m.catText), onClose: () => { if (cur === m) cur = null; } };
+      };
+      const reopen = (p, ll, move) => { if (!ctx.openItem(p.id, { move: move !== false })) ctx.detail(Object.assign({ lngLat: ll, fly: move !== false }, gaugeDetail(p, ll))); };
+      async function loadHistory(m, ll) {
+        const p = m.p, lines = [], add = (v, c) => { v = num(v); if (v !== null) lines.push({ v, c }); };
+        add(p.ac, "#f2b200"); add(p.fl, "#f76707"); add(p.mo, "#e03131"); add(p.mj, "#862e9c"); add(p.wr, "#f76707"); add(p.al, "#e03131");
+        try {
+          const [h, sc] = await Promise.all([history(p, ctx.getJSON), p.src === "UK" ? ukScale(p, ctx.getJSON) : Promise.resolve({})]);
+          if (sc.hi !== undefined && sc.hi !== null) add(sc.hi, "#f76707");
+          if (sc.lo !== undefined && sc.lo !== null) add(sc.lo, "#b8864b");
+          if (p.src === "UK" && (sc.hi || sc.hi === 0) && (sc.lo || sc.lo === 0)) m.catText = p.lv > sc.hi ? "Above typical range" : p.lv < sc.lo ? "Below typical range" : "Within typical range";
+          m.spk = spark(h, lines, p.u);
+        } catch (err) { m.spk = "<div class='none'>No recent history</div>"; }
+        if (cur === m && ctx.panel.key() === p.id) reopen(p, ll, false);
+      }
+
+      // the list: the gauges above normal, worst first; a row opens the gauge in the panel 
+      const sorts = [["Severity", (a, b) => (b.cat - a.cat) || (b.time - a.time)], ["Newest", (a, b) => b.time - a.time]];
+      function push() {
+        const items = feats.filter((f) => f.properties.cat >= 3).map((f) => {
+          const p = f.properties, c = CATS[p.cat];
+          const it = { id: p.id, lngLat: f.geometry.coordinates.slice(), cat: p.cat, time: p.time || 0, badge: BADGE[p.cat], badgeColor: c.color, title: p.name, sub: p.cn + " · " + p.lbl, detail: () => gaugeDetail(p, it.lngLat) };
+          return it;
+        });
+        ctx.setItems(items, { noun: "high gauges", empty: "No gauges above normal", sorts });
       }
       function render() {
         timer = null; const src = map.getSource("rivers"); if (!src || !ctx.isOn()) return;
-        feats = [].concat(...Object.keys(NETS).map((k) => s.data[k] || [])); src.setData({ type: "FeatureCollection", features: feats }); count();
+        feats = [].concat(...Object.keys(NETS).map((k) => s.data[k] || [])); src.setData({ type: "FeatureCollection", features: feats }); count(); push();
       }
       async function loadAll() {
         loadedAt = Date.now(); let failed = 0; const keys = Object.keys(LOADERS);
@@ -236,30 +270,13 @@
       s.vis = () => { if (!document.hidden && Date.now() - loadedAt > REFRESH) loadAll(); };
       document.addEventListener("visibilitychange", s.vis);
 
-      const click = async (e) => {
-        const f = e.features && e.features[0]; if (!f) return;
-        const p = f.properties, pop = ctx.popup(f.geometry.coordinates.slice(), popupHtml(p, E), "290px");
-        const fit = () => requestAnimationFrame(() => { const el = pop.isOpen() && pop.getElement(); if (!el) return; const r = el.getBoundingClientRect(), m = map.getContainer().getBoundingClientRect(); const dy = m.top + 6 - r.top, dx = m.left + 6 - r.left; if (dy > 0 || dx > 0) map.panBy([dx > 0 ? -dx : 0, dy > 0 ? -dy : 0], { duration: 200 }); });
-        fit();
-        const slot = () => (pop.isOpen() && pop.getElement() ? pop.getElement().querySelector(".spark") : null);
-        const lines = [];
-        const add = (v, c) => { v = num(v); if (v !== null) lines.push({ v, c }); };
-        add(p.ac, "#f2b200"); add(p.fl, "#f76707"); add(p.mo, "#e03131"); add(p.mj, "#862e9c"); add(p.wr, "#f76707"); add(p.al, "#e03131");
-        try {
-          if (p.src === "PL") { const el = slot(); if (el) el.style.display = "none"; return; }
-          const [h, sc] = await Promise.all([history(p, ctx.getJSON), p.src === "UK" ? ukScale(p, ctx.getJSON) : Promise.resolve({})]);
-          if (sc.hi !== undefined && sc.hi !== null) { add(sc.hi, "#f76707"); }
-          if (sc.lo !== undefined && sc.lo !== null) { add(sc.lo, "#b8864b"); }
-          if (p.src === "UK" && (sc.hi || sc.hi === 0) && (sc.lo || sc.lo === 0)) { const chip = pop.isOpen() && pop.getElement() && pop.getElement().querySelector(".cat"); if (chip) chip.textContent = p.lv > sc.hi ? "Above typical range" : p.lv < sc.lo ? "Below typical range" : "Within typical range"; }
-          const el = slot(); if (el) { el.innerHTML = spark(h, lines, p.u); fit(); }
-        } catch (err) { const el = slot(); if (el) el.innerHTML = "<div class='none'>No recent history</div>"; }
-      };
-      s.un = LAYERS.map((id) => ctx.pointer(id, click));
+      s.un = LAYERS.map((id) => ctx.pointer(id, (e) => { const f = e.features && e.features[0]; if (f) reopen(f.properties, f.geometry.coordinates.slice()); }));
     },
     off(ctx) {
       const s = ctx.state, map = ctx.map;
       clearInterval(s.refresh); document.removeEventListener("visibilitychange", s.vis);
       (s.un || []).forEach((u) => u());
+      if (s.legend) s.legend.remove(); if (s.fil) s.fil.remove();
       LAYERS.forEach((id) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", "none"); });
     },
   });

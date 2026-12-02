@@ -8,7 +8,8 @@
 //   uk-warnings   Met Office warnings (RSS, no CORS upstream)           -> { items: [{ level, type, region, title, valid, link }] }
 //   nz-alerts     MetService NZ CAP alerts with polygons (CC BY 4.0)   -> GeoJSON
 //   in-alerts     India NDMA SACHET CAP alerts with polygons            -> GeoJSON
-//   au-qld        Queensland Fire Dept bushfire warnings (EPSG:3857)    -> GeoJSON (lon/lat)
+//   au-qld        Queensland Fire Dept bushfire warnings (lon/lat, or EPSG:3857 when the feed sends it) -> GeoJSON (lon/lat)
+//   au-vic        Emergency Victoria events (CORS-blocked for browsers at times) -> GeoJSON as published
 //   hk-rain       Hong Kong Observatory 30-minute rainfall nowcast grid -> { time, windows: [{ end, cells: [[lat, lon, mm]] }] } (rain accumulated from time until end, 4 steps of 30 min)
 //   af-fires      NASA FIRMS VIIRS hotspots, last 24 h, one region      -> { count, fires: [[lat, lon, frp MW, hours since the satellite saw it]] }   ?region=africa|southasia|oceania|caribbean|world
 //   alerthub      WMO Alert Hub CAP feeds of English-speaking countries -> GeoJSON (only alerts that carry a polygon or circle)
@@ -25,6 +26,7 @@ const ALLOW = new Set([
   "alerts.metservice.com",
   "sachet.ndma.gov.in",
   "publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com",
+  "emergency.vic.gov.au",
   "data.weather.gov.hk",
   "firms.modaps.eosdis.nasa.gov",
   "cap-sources.s3.amazonaws.com",
@@ -135,14 +137,25 @@ async function inAlerts() {
   return reply({ type: "FeatureCollection", features: feats.flat().filter(Boolean), attribution: "NDMA SACHET, India" }, 180);
 }
 
+// The Queensland feed has been published in Web Mercator (meters) and in lon/lat; whatever it sends, a position that cannot be lon/lat (more than 180 / 90) is converted, one that can is kept.
 function mercToLonLat(x, y) { const R = 6378137; return [Math.round((x / R) * 180 / Math.PI * 1e5) / 1e5, Math.round((2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI * 1e5) / 1e5]; }
+const toLonLat = (p) => (Math.abs(p[0]) > 180 || Math.abs(p[1]) > 90 ? mercToLonLat(p[0], p[1]) : [p[0], p[1]]);
+const mapCoords = (c) => (typeof c[0] === "number" ? toLonLat(c) : c.map(mapCoords));
 async function auQld() {
   const j = JSON.parse(await up("https://publiccontent-gis-psba-qld-gov-au.s3.amazonaws.com/content/Feeds/BushfireCurrentIncidents/bushfireAlert.json", 120));
-  const features = (j.features || []).filter((f) => f.geometry && f.geometry.type === "Point").map((f) => ({
-    type: "Feature", geometry: { type: "Point", coordinates: mercToLonLat(f.geometry.coordinates[0], f.geometry.coordinates[1]) },
-    properties: { title: f.properties.WarningTitle, level: f.properties.WarningLevel, text: String(f.properties.WarningText || f.properties.CallToAction || "").slice(0, 400), updated: f.properties.PublishDate || f.properties.LastUpdate || "", id: f.properties.UniqueID },
-  }));
+  const features = (j.features || []).filter((f) => f.geometry && f.geometry.coordinates).map((f) => {
+    const p = f.properties || {};
+    // a point (and a polygon) with a usable Latitude / Longitude of its own is placed there
+    const geometry = f.geometry.type === "Point" && Number.isFinite(p.Latitude) && Number.isFinite(p.Longitude) && p.Latitude !== 0 ? { type: "Point", coordinates: [p.Longitude, p.Latitude] } : { type: f.geometry.type, coordinates: mapCoords(f.geometry.coordinates) };
+    return { type: "Feature", geometry, properties: { title: p.WarningTitle, level: p.WarningLevel, text: String(p.WarningText || p.CallToAction || "").slice(0, 400), updated: p.PublishDate || p.PublishDateLocal_ISO || p.LastUpdate || "", id: p.UniqueID } };
+  });
   return reply({ type: "FeatureCollection", features, attribution: "Queensland Fire Department, CC BY 4.0" }, 120);
+}
+
+// Emergency Victoria: the feed is public but its CORS headers come and go, so the browser asks us (cached 2 minutes at the edge)
+async function auVic() {
+  const j = JSON.parse(await up("https://emergency.vic.gov.au/public/events-geojson.json", 120, "text", 25000));
+  return reply(j, 120);
 }
 
 async function hkRain() {
@@ -195,7 +208,7 @@ async function alertHub() {
   return reply({ type: "FeatureCollection", features: caps.flat().filter(Boolean), checked: HUB.length, attribution: "WMO Alert Hub, issuing national agency named on each alert" }, 300);
 }
 
-const ROUTES = { "uk-warnings": ukWarnings, "nz-alerts": nzAlerts, "in-alerts": inAlerts, "au-qld": auQld, "hk-rain": hkRain, "af-fires": afFires, alerthub: alertHub };
+const ROUTES = { "uk-warnings": ukWarnings, "nz-alerts": nzAlerts, "in-alerts": inAlerts, "au-qld": auQld, "au-vic": auVic, "hk-rain": hkRain, "af-fires": afFires, alerthub: alertHub };
 
 export async function regionProxy(url, env, ctx) {
   if (typeof url === "string") url = new URL(url);
