@@ -89,6 +89,7 @@
 </div>
 
 <script type="application/json" id="earthdar-page">{"slug":"tropo-ducting","title":"Tropospheric Ducting Forecast","cat":"radio","layers":["radio-duct"],"extras":["radio-spots"],"view":{"center":[-10,40],"zoom":1.9},"params":{},"ads":false,"defs":{"radio-duct":{"label":"Tropo Ducting","title":"VHF and UHF Tropospheric Ducting Forecast"},"radio-spots":{"label":"Radio Spots","title":"Live Ham Radio Spots (HF)"}}}</script>
+<script type="application/json" id="earthdar-products">{"start":["propagation"],"std":["propagation","spots"],"extras":[],"products":{"propagation":{"label":"Propagation","tip":"Where radio signals can travel today","views":[{"key":"hf","label":"HF","tip":"Shortwave: maximum usable frequency, electron content, flare absorption","layers":["radio-iono"]},{"key":"vhf","label":"VHF/UHF","tip":"Tropospheric ducting: where FM and TV reach beyond the horizon","layers":["radio-duct"]}]},"spots":{"label":"Radio Spots","tip":"Amateur radio signals heard in the last hour","layers":["radio-spots"]}},"open":{"propagation":{"view":"vhf"}},"fwd":{"radio-iono":["propagation","view","hf"],"radio-duct":["propagation","view","vhf"],"radio-spots":["spots","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
 <script src="/js/layers/radio.js"></script>

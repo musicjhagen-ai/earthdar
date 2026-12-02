@@ -1,4 +1,5 @@
 /* NASA GIBS satellite layers (keyless, open): GOES East/West and Himawari satellite pictures, satellite rain, daily true color, snow, sea surface temperature, smoke and dust, fires, night lights.
+   params: source (index of the source to open on), noTabs (true: no source tabs; the product's Source cell in core.js chooses the source).
    Tile URL: https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/{layer}/default/{time}/GoogleMapsCompatible_Level{n}/{z}/{y}/{x}.{ext}  (NASA EOSDIS, open data). */
 (function () {
   "use strict";
@@ -50,7 +51,7 @@
           if (src.cm) s.leg = ctx.legend({ gibs: src.cm });   // NASA's own colormap of the layer, as a color bar
           if (def.note) ctx.notice(def.note); else ctx.notice("");
         }
-        if (sources.length > 1) {
+        if (sources.length > 1 && !ctx.params.noTabs) {   // a product's Source cell replaces these tabs
           s.filters = ctx.filters([{ key: "src", label: "Source", value: String(s.idx), options: sources.map((x, i) => [String(i), x.name]),
             onChange: (v) => { s.idx = Number(v); ctx.store.set("gibs." + def.id, v); build(); } }]);
         }

@@ -205,7 +205,7 @@
       }
 
       /* ---- the list and the detail ---- */
-      const SHORT = { 4: "EXT", 3: "SEV", 2: "MOD", 1: "MIN" };
+      const SHORT = { 4: "Extreme", 3: "Severe", 2: "Moderate", 1: "Minor" };   // the list badge: the level spelled out
       function item(a, ag, lic, url) {
         const t0 = a.on || a.ef, who = a.sd || ag, src = a.u || url, E2 = (x) => String(x == null ? "" : x);
         const rows = [["Severity", NAME[a.sv]]];

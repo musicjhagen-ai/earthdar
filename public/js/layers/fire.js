@@ -42,7 +42,9 @@
     id: "fire-detections", cat: "hazards", label: "Active Fires", title: "Active Fires (Satellite Hotspots)", kind: "points", help: "Fire hotspots seen by satellites: VIIRS for the last 24 hours worldwide, and the GOES fire picture every 10 minutes over the Americas",
     async on(ctx) {
       const map = ctx.map, s = ctx.state;
-      s.mode = ["viirs", "East", "West"].includes(ctx.store.get("fire.mode", "viirs")) ? ctx.store.get("fire.mode", "viirs") : "viirs";
+      // params.mode: the Fires product chooses VIIRS / GOES-East / GOES-West in its Source cell (core.js), so the layer shows no Source tabs of its own
+      const fixed = ["viirs", "East", "West"].includes(ctx.params.mode) ? ctx.params.mode : null;
+      s.mode = fixed || (["viirs", "East", "West"].includes(ctx.store.get("fire.mode", "viirs")) ? ctx.store.get("fire.mode", "viirs") : "viirs");
       s.age = ["180", "720", "1440"].includes(ctx.store.get("fire.age", "1440")) ? Number(ctx.store.get("fire.age", "1440")) : 1440; s.built = 0; s.count = 0;
       ensure(map, FD, { attribution: 'Fires: <a href="https://firms.modaps.eosdis.nasa.gov" target="_blank" rel="noopener">NASA FIRMS</a> (VIIRS)' }, [
         { id: FD, type: "circle", filter: ["<=", ["get", "age"], s.age], layout: { "circle-sort-key": ["get", "frp"] }, paint: {
@@ -56,7 +58,7 @@
         const v = s.mode === "viirs";
         if (s.filters) s.filters.remove();
         if (s.legend) { s.legend.remove(); s.legend = null; }
-        const groups = [{ key: "mode", label: "Source", value: s.mode, options: [["viirs", "VIIRS"], ["East", "GOES East"], ["West", "GOES West"]], onChange: (x) => { if (x === s.mode) return; s.mode = x; ctx.store.set("fire.mode", x); sync(); } }];
+        const groups = fixed ? [] : [{ key: "mode", label: "Source", value: s.mode, options: [["viirs", "VIIRS"], ["East", "GOES East"], ["West", "GOES West"]], onChange: (x) => { if (x === s.mode) return; s.mode = x; ctx.store.set("fire.mode", x); sync(); } }];
         if (v) groups.push({ key: "age", label: "Age of the hotspots", value: String(s.age), options: [["180", "3 h"], ["720", "12 h"], ["1440", "24 h"]], onChange: (x) => { s.age = Number(x); ctx.store.set("fire.age", x); map.setFilter(FD, ["<=", ["get", "age"], s.age]); } });
         s.filters = ctx.filters(groups, { readout: v });
         if (v) s.legend = ctx.legend({ key: "fire-frp", lo: "5 MW", hi: "300+ MW", grad: bands(FRP_COL) });

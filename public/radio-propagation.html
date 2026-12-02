@@ -89,9 +89,11 @@
 </div>
 
 <script type="application/json" id="earthdar-page">{"slug":"radio-propagation","title":"HF Radio Propagation Map","cat":"radio","layers":["radio-iono"],"extras":["radio-spots","radio-duct","daynight"],"view":{"center":[0,25],"zoom":1.9},"params":{},"ads":false,"defs":{"radio-iono":{"label":"Ionosphere","title":"Ionosphere: MUF, TEC and Radio Absorption"},"radio-spots":{"label":"Radio Spots","title":"Live Ham Radio Spots (HF)"},"radio-duct":{"label":"Tropo Ducting","title":"VHF and UHF Tropospheric Ducting Forecast"},"daynight":{"label":"Day & Night","title":"Day and Night on Earth"}}}</script>
+<script type="application/json" id="earthdar-products">{"start":["propagation"],"std":["propagation","spots","sunmoon"],"extras":[],"products":{"propagation":{"label":"Propagation","tip":"Where radio signals can travel today","views":[{"key":"hf","label":"HF","tip":"Shortwave: maximum usable frequency, electron content, flare absorption","layers":["radio-iono"]},{"key":"vhf","label":"VHF/UHF","tip":"Tropospheric ducting: where FM and TV reach beyond the horizon","layers":["radio-duct"]}]},"spots":{"label":"Radio Spots","tip":"Amateur radio signals heard in the last hour","layers":["radio-spots"]},"sunmoon":{"label":"Sun & Moon","tip":"Sunrise, sunset and moon times for any place; where it is day right now","views":[{"key":"times","label":"Times","tip":"Click a place for sunrise, sunset, golden hour and the moon","layers":["sunmoon"]},{"key":"daynight","label":"Day & night","tip":"Where it is dark right now and where the Sun is overhead","layers":["daynight"]}]}},"open":{"propagation":{"view":"hf"}},"fwd":{"radio-iono":["propagation","view","hf"],"radio-duct":["propagation","view","vhf"],"radio-spots":["spots","self",null],"sunmoon":["sunmoon","view","times"],"daynight":["sunmoon","view","daynight"]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
 <script src="/js/layers/space.js"></script>
+<script src="/js/layers/space2.js"></script>
 <script src="/js/layers/radio.js"></script>
 <script src="/js/basemaps.js"></script>
 <script src="/js/about.js" defer></script>

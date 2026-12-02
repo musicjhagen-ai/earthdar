@@ -89,6 +89,7 @@
 </div>
 
 <script type="application/json" id="earthdar-page">{"slug":"ham-radio-spots","title":"Ham Radio Spots Map","cat":"radio","layers":["radio-spots"],"extras":["radio-iono"],"view":{"center":[-20,30],"zoom":1.9},"params":{},"ads":false,"defs":{"radio-spots":{"label":"Radio Spots","title":"Live Ham Radio Spots (HF)"},"radio-iono":{"label":"Ionosphere","title":"Ionosphere: MUF, TEC and Radio Absorption"}}}</script>
+<script type="application/json" id="earthdar-products">{"start":["spots"],"std":["spots","propagation"],"extras":[],"products":{"spots":{"label":"Radio Spots","tip":"Amateur radio signals heard in the last hour","layers":["radio-spots"]},"propagation":{"label":"Propagation","tip":"Where radio signals can travel today","views":[{"key":"hf","label":"HF","tip":"Shortwave: maximum usable frequency, electron content, flare absorption","layers":["radio-iono"]},{"key":"vhf","label":"VHF/UHF","tip":"Tropospheric ducting: where FM and TV reach beyond the horizon","layers":["radio-duct"]}]}},"open":{},"fwd":{"radio-spots":["spots","self",null],"radio-iono":["propagation","view","hf"],"radio-duct":["propagation","view","vhf"]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
 <script src="/js/layers/radio.js"></script>

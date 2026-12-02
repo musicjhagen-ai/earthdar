@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { LAYERS, LAYER_FILES, PAGES, CATEGORIES } from "../src/catalog.js";
+import { fateOf } from "../src/products.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.join(root, "public/js/layers");
@@ -30,6 +31,8 @@ for (const [file, ids] of Object.entries(LAYER_FILES)) {
   }
 }
 for (const id of Object.keys(LAYERS)) if (!seen[id]) problems.push(id + ": in the catalog but in no LAYER_FILES entry");
+// every layer has its place in a product (src/products.js): a row of its own, a view or a source of one (or retired: Point Forecast)
+{ const fate = fateOf(); for (const id of Object.keys(LAYERS)) if (!fate[id]) problems.push(id + ": in no product (src/products.js)"); for (const id of Object.keys(fate)) if (!LAYERS[id]) problems.push(id + ": in src/products.js but not in the catalog"); }
 // layers registered in a file but missing from LAYER_FILES (lightning.js is built but not wired, on purpose)
 for (const f of fs.readdirSync(dir)) {
   const name = f.replace(/\.js$/, "");

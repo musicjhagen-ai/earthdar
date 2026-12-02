@@ -2,14 +2,17 @@
 
    THE INTERFACE (one shell for every map page; nothing in a layer file needs to draw its own chrome)
      top bar   brand | page title | Maps | search                       (template)
-     left      #layers   the layer list: one connected vertical strip, active = green; overlays have a check box. A phone shows one chip
-                         (bottom bar, names the active layer) that opens the same list upward. Hidden when the page has one layer.
+     left      #layers   the layer list: one row per PRODUCT (Radar, Satellite, Warnings ...; see PRODUCTS below), then one collapsed Extras row with the
+                         rest as check boxes. Active = green. A phone shows one chip (bottom bar, names the active product) that opens the list upward.
+                         Hidden when the page has one row.
+     bottom    #legend   the color bar, a unit button, the view tabs of a product (Visible | Infrared ...) and its Source cell (a menu: Auto first)
      right     map controls, one connected column: + - | Globe Flat | Locate | Base map (basemaps.js adds the last one)
      right     #panel    ONE side panel (a bottom sheet on a phone): place forecast, item list, item detail. Esc = back, then close.
      bottom    #bar      ONE bar: timeline (Play, step, scrubber, time + age, Now) and/or the filter tabs of a live feed
      bottom    #legend   directly above the bar, bottom-right: color bar + a unit button that cycles units
    Every map page is static HTML (build-pages.mjs) that carries its configuration as JSON in <script id="earthdar-page">:
      { slug, title, cat, layers: [ids switched on at open], extras: [ids offered in the list], view: {center, zoom}, params: {layerId: {...}}, defs: {id: {label, title, region?}} }
+   and its products in <script id="earthdar-products"> (src/products.js, pageProducts): the layer list is built from those; without them, from layers and extras.
    A regional layer (it has a region) is offered only while you look at or around that region (or while it is on).
    Clicking a weather map (cat "weather", or a page that lists the "forecast" layer) opens the place forecast in the panel: there is no forecast layer to switch on.
 
@@ -152,15 +155,19 @@
   /* ---------- small popup menu (base map, ...) ---------- */
   let menuAnchor = null;
   function closeMenu() { menuEl.hidden = true; menuAnchor = null; }
-  function openMenu(anchor, items, pick, side) {
+  function openMenu(anchor, items, pick, side, place) {
     if (menuAnchor === anchor && !menuEl.hidden) return closeMenu();
     menuAnchor = anchor;
-    menuEl.innerHTML = items.map((it) => '<button type="button" role="menuitem" data-id="' + esc(it.id) + '" aria-pressed="' + !!it.on + '" title="' + esc(it.title || it.label) + '">' + esc(it.label) + "</button>").join("");
+    // item = { id, label, title?, on?, note? (small text on the right), sep? (a heavy rule before it) }
+    menuEl.innerHTML = items.map((it) => (it.sep ? "<hr>" : "") + '<button type="button" role="menuitem"' + (it.dim ? ' class="dim"' : "") + ' data-id="' + esc(it.id) + '" aria-pressed="' + !!it.on + '" title="' + esc(it.title || it.label) + '"><span>' + esc(it.label) + "</span>" + (it.note ? '<i class="note">' + esc(it.note) + "</i>" : "") + "</button>").join("");
     menuEl.hidden = false;
-    const a = anchor.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    const a = (place || anchor).getBoundingClientRect(), ax = anchor.getBoundingClientRect(), s = stage.getBoundingClientRect();   // place: where the menu sits (the whole legend row), so it covers no control
     menuEl.style.left = menuEl.style.right = menuEl.style.top = menuEl.style.bottom = "auto";
     if (side === "right") { menuEl.style.right = (s.right - a.left + 6) + "px"; menuEl.style.top = (a.top - s.top) + "px"; }
-    else { menuEl.style.left = (a.left - s.left) + "px"; menuEl.style.bottom = (s.bottom - a.top + 6) + "px"; }
+    else {
+      const w = menuEl.offsetWidth; menuEl.style.left = Math.max(0, Math.min(ax.left - s.left, s.width - panelW() - w)) + "px"; menuEl.style.bottom = (s.bottom - a.top + 6) + "px";
+      menuEl.style.maxHeight = Math.max(120, a.top - s.top - 12) + "px";
+    }
     menuEl.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pick(b.dataset.id); closeMenu(); };
   }
   document.addEventListener("click", (e) => { if (!menuEl.hidden && !menuEl.contains(e.target) && !(menuAnchor && menuAnchor.contains(e.target))) closeMenu(); });
@@ -575,7 +582,8 @@
   function register(def) { defs[def.id] = def; order.push(def.id); def.ctx = null; }
   function activate(id) {
     const d = defs[id]; if (!d || on.has(id)) return;
-    if (d.kind === "field") order.forEach((o) => { if (defs[o].kind === "field" && on.has(o)) deactivate(o); });
+    // one field at a time: a field that belongs to another product switches that whole product off (its row goes gray)
+    if (d.kind === "field") order.forEach((o) => { if (defs[o].kind !== "field" || !on.has(o)) return; const k = PRO && productOf(o); if (k && k !== applying) stopProduct(k); else deactivate(o); });
     on.add(id);
     d.ctx = makeCtx(id);
     const fail = (e) => { console.error(id, e); if (d.ctx) d.ctx.notice("This layer failed to load"); };
@@ -592,7 +600,199 @@
   }
   function toggle(id) { on.has(id) ? deactivate(id) : activate(id); }
   let booting = true;
-  function saveState() { if (!booting) store.set("on." + CFG.slug, [...on].filter((id) => CFG.extras.includes(id)).join(",")); }
+  // what is on is remembered per page (earthdar.on.<slug>: layer ids, as before the products): the products switched on by hand, by one of their layer ids
+  function saveState() {
+    if (booting) return;
+    if (PRO) store.set("on." + CFG.slug, Object.keys(pst).filter((k) => pst[k].on && !PRO.start.includes(k)).map(tokenOf).filter(Boolean).join(","));
+    else store.set("on." + CFG.slug, [...on].filter((id) => CFG.extras.includes(id)).join(","));
+  }
+
+  /* ---------- PRODUCTS ----------
+     One row per product in the layer list (src/products.js). A product has views (connected tabs in the legend row: Visible | Infrared ...), sources (ONE cell in the
+     legend row that opens a menu; the first is "Auto", which picks the best source for the place in view) and may sit in the Extras row. Underneath it switches the
+     layers (radar, hdradar, gibs ...) on and off; they keep their ids, so ?layers=hdradar, stored state and Earthdar.activate("hdradar") are forwarded (PRO.fwd).
+     <script id="earthdar-products">: { start: [keys on at open], std: [keys], extras: [keys], open: { key: { view?, views?, source? } }, fwd: { layerId: [key, role, viewOrSourceKey] },
+       products: { key: { label, tip, box?, multi?, layers?, views?: [{ key, label, tip, layers, params?, ads?, sources? }], sources?: [{ key, label, tip, layers?, params?, box?, ads?, name?, pick?, gate? }] } } }
+     pick = how Auto chooses: { type: "box", rules: [{ box: [[w,s,e,n]...], minZoom?, name, layers?, params? }], fallback } or { type: "lon", rules: [{ lon, name, params }] } (nearest sub-satellite longitude)
+     multi = the views are options that can be on together (Relief: 3D + Shading).
+     ads: false = not offered on a page whose ads flag is true (CFG.ads) and never picked by Auto there (build-pages.mjs leaves them out already; this is the second guard). */
+  let PRO = null;
+  try { PRO = JSON.parse($("earthdar-products").textContent); } catch (e) { PRO = null; }
+  if (PRO) { PRO.fwd = PRO.fwd || {}; PRO.open = PRO.open || {}; }
+  const pst = {};      // key -> { on, view, views (multi), source, active: [layer ids], psig: {id: params json}, resolved, pctx, srcEl, viewsEl, gate }
+  let extrasOpen = store.get("extras." + CFG.slug, "0") === "1", applying = null;
+  const boxHit = (c, boxes) => boxes.some((b) => c.lat >= b[1] && c.lat <= b[3] && [-360, 0, 360].some((k) => c.lng + k >= b[0] && c.lng + k <= b[2]));
+  const lonGap = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+  const okAds = (x) => !(CFG.ads && x.ads === false);
+  const viewsOf = (P) => (P.views || []).filter(okAds);
+  const viewOf = (P, st) => { const v = viewsOf(P); return v.find((x) => x.key === st.view) || v[0] || null; };
+  const sourcesOf = (P, st) => { const v = P.multi ? null : viewOf(P, st); return ((v && v.sources) || P.sources || []).filter(okAds); };
+  const productOf = (id) => Object.keys(pst).find((k) => pst[k].on && pst[k].active.includes(id));
+  /** the layer id that stands for a product in earthdar.on.<slug> (its own layer, else its first) */
+  function tokenOf(key) {
+    const ids = Object.keys(PRO.fwd).filter((id) => PRO.fwd[id][0] === key);
+    return ids.find((id) => PRO.fwd[id][1] === "self" || PRO.fwd[id][1] === "auto") || ids[0] || "";
+  }
+  function pickRule(pk) {
+    const c = map.getCenter(), z = map.getZoom();
+    const rules = pk.rules.filter(okAds);
+    if (pk.type === "lon") { let best = null; rules.forEach((r) => { const d = lonGap(c.lng, r.lon); if (!best || d < best.d) best = { d, r }; }); return best ? best.r : pk.fallback || {}; }
+    return rules.find((r) => boxHit(c, r.box) && (!r.minZoom || z >= r.minZoom)) || pk.fallback || {};
+  }
+  /** what is switched on for this product now: { layers, params, name, gate } */
+  function resolve(key) {
+    const P = PRO.products[key], st = pst[key];
+    if (P.multi) {   // options: every chosen view at once
+      const vs = viewsOf(P).filter((v) => st.views.includes(v.key)), layers = [], params = {};
+      vs.forEach((v) => { v.layers.forEach((id) => { if (!layers.includes(id)) layers.push(id); }); Object.assign(params, v.params || {}); });
+      return { layers, params, name: P.label, gate: null };
+    }
+    const v = viewOf(P, st), list = sourcesOf(P, st);
+    const s = list.find((x) => x.key === st.source) || list[0] || {};
+    let layers = s.layers || (v && v.layers) || P.layers || [], params = Object.assign({}, v && v.params, s.params), name = s.name || s.label || P.label;
+    if (s.pick) { const hit = pickRule(s.pick); if (hit.name) name = hit.name; if (hit.layers) layers = hit.layers; if (hit.params) params = Object.assign({}, v && v.params, hit.params); }
+    return { layers, params, name, gate: s.gate || null };
+  }
+  /** switch a product on; over = { view?, views?, source? } (an old link: ?layers=hdradar opens Radar on National 1 km); user = a click on its row */
+  function startProduct(key, over, user) {
+    const P = PRO.products[key]; if (!P || pst[key] && pst[key].on) return;
+    const open = Object.assign({}, PRO.open[key] || {}, over || {}), k = "p." + CFG.slug + "." + key;
+    const st = pst[key] = { on: true, view: store.get(k + ".view", open.view || (viewsOf(P)[0] || {}).key), source: store.get(k + ".source", open.source || "auto"), active: [], psig: {}, resolved: "" };
+    if (open.view) st.view = open.view; if (open.source) st.source = open.source;   // the page's own topic (or the link) wins over what was remembered
+    if (!viewsOf(P).some((x) => x.key === st.view)) st.view = (viewsOf(P)[0] || {}).key;
+    if (!sourcesOf(P, st).some((x) => x.key === st.source)) st.source = "auto";
+    if (P.multi) {
+      const saved = store.get(k + ".views", ""), keys = viewsOf(P).map((v) => v.key);
+      st.views = (open.views || (saved ? saved.split(",") : [keys[0]])).filter((x) => keys.includes(x));
+      if (!st.views.length) st.views = keys.slice(0, 1);
+    }
+    st.pctx = makeCtx("product:" + key);
+    // a regional product switched on by hand far from its region: the map flies there
+    if (user && P.box && P.box.length === 1 && !nearRegion(P.box) && !boxHit(map.getCenter(), P.box)) { const b = P.box[0]; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 40, duration: 900, maxZoom: 8 }); }
+    paintViews(key); applyProduct(key); saveState(); renderLayers(true);
+  }
+  function stopProduct(key) {
+    const st = pst[key]; if (!st || !st.on) return;
+    st.on = false;
+    st.active.forEach((id) => deactivate(id)); st.active = []; st.psig = {};
+    st.pctx.clearDock(); st.srcEl = null; st.viewsEl = null; delete pst[key]; saveState(); paintSources(); renderLayers(true); setGate();
+  }
+  function applyProduct(key) {
+    const st = pst[key]; if (!st || !st.on) return;
+    const r = resolve(key), ps = (id) => JSON.stringify(r.params[id] || {});
+    applying = key;
+    try {
+      st.active.filter((id) => !r.layers.includes(id) || st.psig[id] !== ps(id)).forEach((id) => { deactivate(id); delete st.psig[id]; });
+      st.active = st.active.filter((id) => on.has(id));
+      Object.keys(r.params).forEach((id) => { CFG.params[id] = Object.assign({}, CFG.params[id] || {}, r.params[id]); });
+      r.layers.forEach((id) => { if (!on.has(id)) activate(id); st.psig[id] = ps(id); if (!st.active.includes(id)) st.active.push(id); });
+      st.active = r.layers.filter((id) => on.has(id));
+    } finally { applying = null; }
+    st.gate = r.gate; st.resolved = r.name;
+    paintSources(); setGate(); renderLayers(true);
+  }
+  /** Auto sources follow the view: after a move, pick again (only a product whose source is Auto) */
+  function refreshAuto() { Object.keys(pst).forEach((k) => { const st = pst[k]; if (st.on && !PRO.products[k].multi && st.source === "auto" && sourcesOf(PRO.products[k], st).length) applyProduct(k); }); }
+  /** an old layer id (a link, stored state, Earthdar.activate) switches on its product on the view or source it stands for */
+  function forward(id) {
+    const f = PRO.fwd[id], key = f[0], P = PRO.products[key], over = {};
+    if (f[1] === "view") { if (P.multi) over.views = [f[2]]; else over.view = f[2]; }
+    else if (f[1] === "source" || f[1] === "auto") over.source = f[2];
+    const st = pst[key];
+    if (!st || !st.on) return startProduct(key, over);
+    if (P.multi) { if (!st.views.includes(f[2]) && over.views) st.views.push(f[2]); }
+    else { if (over.view) st.view = over.view; if (over.source) st.source = over.source; if (!sourcesOf(P, st).some((x) => x.key === st.source)) st.source = "auto"; }
+    paintViews(key); applyProduct(key);
+  }
+
+  // view tabs: connected tabs in the legend row, left of the Source cell (the bar under it stays the time). A multi product: each tab is an option (on / off).
+  function paintViews(key) {
+    const P = PRO.products[key], st = pst[key], vs = viewsOf(P);
+    if (st.viewsEl) { st.viewsEl.remove(); st.viewsEl = null; }
+    if (vs.length < 2) return;
+    const el = st.viewsEl = st.pctx.dock("legend"); el.dataset.name = "views";
+    const pressed = (v) => (P.multi ? st.views.includes(v.key) : v.key === st.view);
+    el.innerHTML = '<div class="tabs" role="group" aria-label="' + esc(P.label + " view") + '">' + vs.map((v) => '<button type="button" data-v="' + esc(v.key) + '" aria-pressed="' + pressed(v) + '" title="' + esc(v.tip) + '"><span>' + esc(v.label) + "</span></button>").join("") + "</div>";
+    el.onclick = (e) => {
+      const b = e.target.closest("button[data-v]"); if (!b) return;
+      const k = "p." + CFG.slug + "." + key;
+      if (P.multi) {
+        const i = st.views.indexOf(b.dataset.v);
+        if (i >= 0) { if (st.views.length < 2) return; st.views.splice(i, 1); } else st.views.push(b.dataset.v);   // one option always stays on
+        store.set(k + ".views", st.views.join(","));
+      } else {
+        if (b.dataset.v === st.view) return;
+        st.view = b.dataset.v; st.source = "auto"; store.set(k + ".view", st.view); store.set(k + ".source", "auto");
+      }
+      el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(P.multi ? st.views.includes(x.dataset.v) : x === b)));
+      applyProduct(key);
+    };
+  }
+  // the Source cell in the legend row: one button, a menu of the sources; with two products on it names its product instead of "Source"
+  function paintSources() {
+    const keys = Object.keys(pst).filter((k) => pst[k].on && sourcesOf(PRO.products[k], pst[k]).length > 1);
+    Object.keys(pst).forEach((k) => {
+      const st = pst[k], P = PRO.products[k], list = sourcesOf(P, st);
+      if (!st.on) return;
+      if (list.length < 2) { if (st.srcEl) { st.srcEl.remove(); st.srcEl = null; sync(); } return; }
+      if (!st.srcEl) { st.srcEl = st.pctx.dock("legend"); st.srcEl.dataset.name = "source"; }
+      const cur = list.find((x) => x.key === st.source) || list[0], who = keys.length > 1 ? P.label : "Source";
+      st.srcEl.innerHTML = '<button type="button" class="cycle src" aria-haspopup="menu" title="' + esc(who + ": " + (cur.key === "auto" ? "Auto, now " + st.resolved : cur.label) + ". " + (cur.tip || "")) + '"><span class="k">' + esc(who) + "</span><b>" + esc(cur.key === "auto" ? "Auto" : cur.label) + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg></button>';
+      st.srcEl.querySelector("button").onclick = (e) => {
+        e.stopPropagation();
+        openMenu(e.currentTarget, list.map((x, i) => ({ id: x.key, label: x.label, title: x.tip, on: x.key === cur.key, sep: i === 1, dim: !!(x.box && !nearRegion(x.box)), note: x.key === "auto" && cur.key === "auto" ? st.resolved : "" })), (id) => {
+          const s = list.find((x) => x.key === id); st.source = id; store.set("p." + CFG.slug + "." + k + ".source", id);
+          // a regional source: fly there when the view is somewhere else
+          if (s && s.box && s.box.length === 1 && !boxHit(map.getCenter(), s.box)) { const b = s.box[0]; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 40, duration: 900, maxZoom: 8 }); }
+          applyProduct(k);
+        }, undefined, legendEl);
+      };
+    });
+    sync();
+  }
+  // a gated source (national 1 km radar has no loop): its map layers show only while the timeline is at Now
+  if (PRO) new MutationObserver(() => setGate()).observe(slot.time, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+  function setGate() {
+    if (!PRO) return;
+    const ids = [];
+    Object.keys(pst).forEach((k) => { if (pst[k].on && pst[k].gate) ids.push(...pst[k].gate); });
+    if (!ids.length) return;
+    const now = slot.time.querySelector('[data-a="now"]'), atNow = !now || now.getAttribute("aria-pressed") !== "false";
+    ids.forEach((id) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", atNow ? "visible" : "none"); });
+  }
+  if (PRO) map.on("idle", () => setGate());
+
+  // the layer list: standard rows, then one Extras row that opens the rest (check boxes)
+  let proSig = "", extrasTouched = false;
+  function renderProducts() {
+    const nav = $("layers");
+    const sig = PRO.std.concat(PRO.extras).map((k) => k + (pst[k] && pst[k].on ? 1 : 0)).join(",") + extrasOpen + extrasTouched;   // moves and idles call this often: redraw only on a change (a tooltip over a row must survive)
+    if (sig === proSig && nav.children.length) return;
+    proSig = sig; nav.innerHTML = "";
+    const rows = PRO.std.length + (PRO.extras.length ? 1 : 0);
+    nav.hidden = rows < 2; slot.chip.hidden = rows < 2;
+    const row = (key, overlay) => {
+      const P = PRO.products[key], b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-pressed", String(!!(pst[key] && pst[key].on))); b.title = P.tip;
+      b.innerHTML = "<span>" + esc(P.label) + "</span>" + (overlay ? '<i class="ck"></i>' : "");
+      b.onclick = () => { pst[key] && pst[key].on ? stopProduct(key) : startProduct(key, null, true); if (phone()) nav.classList.remove("open"); };
+      return b;
+    };
+    PRO.std.forEach((k) => nav.appendChild(row(k, false)));
+    if (PRO.extras.length) {
+      const anyOn = PRO.extras.some((k) => pst[k] && pst[k].on), open = extrasOpen || (anyOn && !extrasTouched);   // opens by itself while an extra is on, until you close it
+      const h = document.createElement("button");
+      h.type = "button"; h.className = "xhead"; h.setAttribute("aria-expanded", String(open)); h.title = "Layers that are not part of the standard set, in one place";
+      h.innerHTML = "<span>Extras</span><b class=\"n\">" + PRO.extras.length + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + (open ? "M2 4l4 4 4-4z" : "M4 2l4 4-4 4z") + '"/></svg>';
+      h.onclick = (e) => { e.stopPropagation(); extrasTouched = true; extrasOpen = !open; store.set("extras." + CFG.slug, extrasOpen ? "1" : "0"); renderProducts(); };
+      nav.appendChild(h);
+      if (open) PRO.extras.forEach((k) => nav.appendChild(row(k, true)));
+    }
+    const act = PRO.std.concat(PRO.extras).find((k) => pst[k] && pst[k].on);
+    slot.chip.innerHTML = '<button type="button" class="chip" aria-haspopup="true" title="Layers"><span>' + esc(act ? PRO.products[act].label : "Layers") + '</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4z"/></svg></button>';
+    slot.chip.firstChild.onclick = (e) => { e.stopPropagation(); nav.classList.toggle("open"); };
+    sync();
+  }
 
   /* ---------- the layer list ---------- */
   const info = (id) => { const d = defs[id] || {}, c = CFG.defs[id] || {}; return { label: c.label || d.label || id, title: c.title || d.title || c.label || d.label || id, region: c.region || null, help: d.help || "", kind: d.kind }; };
@@ -606,6 +806,7 @@
   }
   let sig = "";
   function renderLayers(force) {
+    if (PRO) return renderProducts(force);
     const nav = $("layers");
     const ids = CFG.layers.concat(CFG.extras).filter((id) => id !== "forecast" && defs[id] && (on.has(id) || !info(id).region || nearRegion(info(id).region)));
     on.forEach((id) => { if (!ids.includes(id) && id !== "forecast") ids.push(id); });
@@ -633,8 +834,32 @@
   }
   document.addEventListener("click", (e) => { const nav = $("layers"); if (nav.classList.contains("open") && !nav.contains(e.target) && !slot.chip.contains(e.target)) nav.classList.remove("open"); });
 
+
+  /* ---------- tooltips: the one-line title of a row, tab, source or menu item, drawn in our own square box; on touch there is no hover ---------- */
+  (function () {
+    const tip = document.createElement("div"); tip.id = "tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; stage.appendChild(tip);
+    let timer = null, cur = null;
+    const hide = () => { clearTimeout(timer); if (cur && cur.dataset.tip) { cur.setAttribute("title", cur.dataset.tip); delete cur.dataset.tip; } cur = null; tip.hidden = true; };
+    const show = () => {
+      if (!cur || !cur.isConnected) return hide();
+      const txt = cur.getAttribute("title"); if (!txt) return;
+      cur.dataset.tip = txt; cur.removeAttribute("title"); tip.textContent = txt; tip.hidden = false;
+      const a = cur.getBoundingClientRect(), s = stage.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      const side = cur.closest("#layers") && !phone();
+      let left = side ? a.right - s.left + 6 : a.left - s.left + a.width / 2 - w / 2, top = side ? a.top - s.top + (a.height - h) / 2 : a.top - s.top - h - 8;
+      if (!side && top < 4) top = a.bottom - s.top + 8;
+      tip.style.left = Math.max(4, Math.min(left, s.width - w - 4)) + "px"; tip.style.top = Math.max(4, top) + "px";
+    };
+    document.addEventListener("mouseover", (e) => { if (phone() || window.matchMedia("(hover: none)").matches) return; const t = e.target.closest && e.target.closest("#layers [title], #menu [title], #legend [title], #bar [title]"); if (t === cur) return; hide(); if (!t) return; cur = t; timer = setTimeout(show, 350); });
+    document.addEventListener("mouseout", (e) => { if (cur && !cur.contains(e.relatedTarget)) hide(); });
+    document.addEventListener("click", hide, true);
+  })();
+
   function reload(id) { if (on.has(id)) { deactivate(id); activate(id); } }
-  window.Earthdar = { map, register, activate, deactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu };
+  // the public activate / deactivate take the old layer ids: on a page with products they switch the product of that layer (on its view or source)
+  const apiActivate = (id) => { if (PRO && PRO.fwd[id] && PRO.products[PRO.fwd[id][0]]) forward(id); else activate(id); };
+  const apiDeactivate = (id) => { const k = PRO && PRO.fwd[id] && PRO.fwd[id][0]; if (k && pst[k] && pst[k].on) stopProduct(k); else deactivate(id); };
+  window.Earthdar = { map, register, activate: apiActivate, deactivate: apiDeactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu };
   window.addEventListener("DOMContentLoaded", boot);
   if (document.readyState !== "loading") setTimeout(boot, 0);
   let booted = false;
@@ -643,9 +868,20 @@
     // layers register in their own files, which load after this one; start them once the style is ready
     const start = () => {
       const q = new URLSearchParams(location.search).get("layers");
-      if (q) q.split(",").filter((x) => defs[x]).forEach(activate);
+      if (PRO) {
+        // an old link (?layers=hdradar) opens the product of that layer on its view or source; otherwise the page's products, then what was switched on by hand
+        let linked = false;
+        if (q) q.split(",").forEach((id) => { if (PRO.fwd[id] && PRO.products[PRO.fwd[id][0]]) { forward(id); linked = true; } else if (defs[id] && !PRO.fwd[id]) { activate(id); linked = true; } });
+        if (!linked) {
+          CFG.layers.filter((id) => !PRO.fwd[id] && defs[id]).forEach(activate);   // a layer with no product (the retired Point Forecast) runs as before
+          PRO.start.forEach((k) => startProduct(k));
+          store.get("on." + CFG.slug, "").split(",").forEach((id) => { const f = PRO.fwd[id]; if (f && PRO.products[f[0]] && !(pst[f[0]] && pst[f[0]].on)) startProduct(f[0]); });
+        }
+      }
+      else if (q) q.split(",").filter((x) => defs[x]).forEach(activate);
       else { CFG.layers.forEach(activate); store.get("on." + CFG.slug, "").split(",").filter((x) => CFG.extras.includes(x) && defs[x]).forEach(activate); }
       booting = false; saveState(); renderLayers(true);
+      if (PRO) { let t = null; map.on("moveend", () => { clearTimeout(t); t = setTimeout(refreshAuto, 350); }); }
       // regional layers come and go with the view: after every move, and once the map has its real size (first idle)
       map.on("moveend", () => renderLayers(false)); map.on("idle", () => renderLayers(false)); map.on("resize", () => { renderLayers(false); sync(); });
     };

@@ -89,10 +89,12 @@
 </div>
 
 <script type="application/json" id="earthdar-page">{"slug":"ships","title":"Live Ship Tracker","cat":"transport","layers":["ships"],"extras":["trains","wind"],"view":{"center":[23,60],"zoom":5.2},"params":{},"ads":true,"defs":{"ships":{"label":"Ships","title":"Live Ships","region":[[16,56,32,70]]},"trains":{"label":"Trains","title":"Live Trains","region":[[19.5,59.5,32,70.2],[4,57.5,31.5,71.5]]},"wind":{"label":"Wind","title":"Wind Forecast Map"}}}</script>
+<script type="application/json" id="earthdar-products">{"start":["ships"],"std":["ships","wind"],"extras":["trains"],"products":{"ships":{"label":"Ships","tip":"Live ships on the Baltic Sea and around Finland","box":[[16,56,32,70]],"layers":["ships"]},"wind":{"label":"Wind","tip":"Wind forecast as moving particles, next days","views":[{"key":"surface","label":"Surface","tip":"Wind speed and direction near the ground","layers":["wind"]},{"key":"gusts","label":"Gusts","tip":"The strongest puffs: what a gale feels like","layers":["gusts"]},{"key":"jet","label":"Jet stream","tip":"Winds 10 km up (250 hPa), where planes fly","layers":["jet"]}]},"trains":{"label":"Trains","tip":"Live trains in Finland and Norway","box":[[19.5,59.5,32,70.2],[4,57.5,31.5,71.5]],"layers":["trains"]}},"open":{},"fwd":{"ships":["ships","self",null],"wind":["wind","view","surface"],"gusts":["wind","view","gusts"],"jet":["wind","view","jet"],"trains":["trains","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
 <script src="/js/layers/transport.js"></script>
 <script src="/js/layers/wind.js"></script>
+<script src="/js/layers/indices.js"></script>
 <script src="/js/basemaps.js"></script>
 <script src="/js/about.js" defer></script>
 <script src="/js/search.js"></script>

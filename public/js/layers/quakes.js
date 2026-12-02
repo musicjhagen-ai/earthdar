@@ -1,9 +1,10 @@
-/* Earthquakes: USGS worldwide feed or EMSC. The quakes are a list in the side panel (ctx.setItems); a dot or a row opens the detail there; the filters are the bottom bar (ctx.filters). */
+/* Earthquakes: USGS worldwide feed or EMSC. The quakes are a list in the side panel (ctx.setItems); a dot or a row opens the detail there; the filters are the bottom bar (ctx.filters).
+   params.source ("usgs" | "emsc"): the Earthquakes product chooses the feed in its Source cell (core.js), so the layer shows no Source tabs of its own. */
 Earthdar.register({
   id: "quakes", cat: "hazards", label: "Earthquakes", title: "Live Earthquake Map", kind: "points", help: "Earthquakes colored by depth and sized by magnitude (USGS or EMSC)",
   on(ctx) {
     const map = ctx.map, s = ctx.state;
-    s.range = ctx.store.get("q.range", "day"); s.min = ctx.store.get("q.min", "2.5"); s.src = ctx.store.get("q.src", "usgs");
+    s.range = ctx.store.get("q.range", "day"); s.min = ctx.store.get("q.min", "2.5"); s.src = ctx.params.source === "emsc" || ctx.params.source === "usgs" ? ctx.params.source : ctx.store.get("q.src", "usgs");
     if (!map.getSource("quakes")) {
       map.addSource("quakes", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "quakes", type: "circle", source: "quakes", paint: {
@@ -16,8 +17,7 @@ Earthdar.register({
     s.filters = ctx.filters([
       { key: "range", label: "Time range", value: s.range, options: [["hour", "Hour"], ["day", "Day"], ["week", "Week"], ["month", "Month"]], onChange: (v) => { s.range = v; ctx.store.set("q.range", v); load(); } },
       { key: "min", label: "Magnitude", value: s.min, options: [["all", "All"], ["2.5", "2.5+"], ["4.5", "4.5+"]], onChange: (v) => { s.min = v; ctx.store.set("q.min", v); load(); } },
-      { key: "src", label: "Source", value: s.src, options: [["usgs", "USGS"], ["emsc", "EMSC"]], onChange: (v) => { s.src = v; ctx.store.set("q.src", v); load(); } },
-    ]);
+    ].concat(ctx.params.source ? [] : [{ key: "src", label: "Source", value: s.src, options: [["usgs", "USGS"], ["emsc", "EMSC"]], onChange: (v) => { s.src = v; ctx.store.set("q.src", v); load(); } }]));
     async function emsc(s) {
       const ms = { hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6 }[s.range], mm = s.min === "all" ? 0 : s.min;
       const r = await ctx.getJSON("https://www.seismicportal.eu/fdsnws/event/1/query?format=json&limit=1000&orderby=time&minmag=" + mm + "&starttime=" + new Date(Date.now() - ms).toISOString().slice(0, 19));

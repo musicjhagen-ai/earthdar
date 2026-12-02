@@ -89,10 +89,12 @@
 </div>
 
 <script type="application/json" id="earthdar-page">{"slug":"sea-temperature","title":"Sea Temperature Map","cat":"ocean","layers":["sst"],"extras":["storms"],"view":{"center":[-40,15],"zoom":1.9},"params":{},"ads":true,"defs":{"sst":{"label":"Sea Temperature","title":"Sea Surface Temperature"},"storms":{"label":"Storm Tracks","title":"Hurricane, Typhoon and Cyclone Tracks"}}}</script>
+<script type="application/json" id="earthdar-products">{"start":["seasurface"],"std":["seasurface","storms"],"extras":[],"products":{"seasurface":{"label":"Sea Surface","tip":"The sea seen from space: temperature, plankton, ice","views":[{"key":"temp","label":"Temperature","tip":"Sea surface temperature at 1 km, every day","layers":["sst"],"params":{"sst":{"source":0,"noTabs":true}}},{"key":"anomaly","label":"Anomaly","tip":"Warm and cold water against normal: El Nino, marine heatwaves","layers":["sst"],"params":{"sst":{"source":1,"noTabs":true}}},{"key":"chlorophyll","label":"Plankton","tip":"Chlorophyll: where plankton blooms and the sea is productive","layers":["chlorophyll"]},{"key":"ice","label":"Sea ice","tip":"Sea ice concentration and extent at both poles","layers":["seaice"]}]},"storms":{"label":"Storm Tracks","tip":"Hurricanes, typhoons and cyclones with their tracks and category","layers":["storms"]}},"open":{"seasurface":{"view":"temp"}},"fwd":{"sst":["seasurface","view","temp"],"chlorophyll":["seasurface","view","chlorophyll"],"seaice":["seasurface","view","ice"],"storms":["storms","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
 <script src="/js/layers/gibs.js"></script>
 <script src="/js/layers/hazards.js"></script>
+<script src="/js/layers/ocean-gibs.js"></script>
 <script src="/js/basemaps.js"></script>
 <script src="/js/about.js" defer></script>
 <script src="/js/search.js"></script>

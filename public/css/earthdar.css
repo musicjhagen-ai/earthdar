@@ -482,3 +482,58 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
   .search input { width: auto; }
   .ad-slot[data-slot="map-corner"] { top: 0; bottom: auto; border-width: 0 1px 1px 0; }
 }
+
+/* ---------- PRODUCTS (core.js): the Extras row, the view tabs and the Source cell in the legend row, the Source menu, the tooltip. Same rules: sky blue, black rules, green = active, square, connected. ---------- */
+
+/* the Extras row: a heavy rule, then one row with the count and an arrow; its items are the check-box rows that already exist */
+#layers button.xhead { border-top: 2px solid var(--ink); justify-content: flex-start; background: var(--sky-2); }
+#layers button.xhead span { flex: 1 1 auto; }
+#layers button.xhead .n { flex: none; min-width: 22px; padding: 2px 5px; margin-right: 6px; border: 1px solid var(--ink); background: var(--paper); font: 700 .78rem/1 var(--font-head); letter-spacing: 0; text-align: center; }
+#layers button.xhead svg { flex: none; width: 10px; height: 10px; fill: var(--ink); }
+#layers button.xhead + button { border-top: 1px solid var(--ink); }
+
+/* the view tabs and the Source cell in the legend row, right of the color bar */
+#legend .dock-part[data-name="views"] { order: 4; flex: 0 0 auto; }
+#legend .dock-part[data-name="views"] .tabs > button { min-height: 34px; }
+/* the Source cell in the legend row: "Source  Auto  v" */
+#legend .dock-part[data-name="source"] { order: 5; display: flex; align-items: stretch; flex: 0 0 auto; }
+#legend .cycle.src { display: flex; height: 100%; align-items: center; gap: 8px; min-width: 0; padding: 0 12px; min-height: 34px; white-space: nowrap; }
+#legend .cycle.src .k { font: 400 .75rem/1 var(--font); letter-spacing: 0; text-transform: none; }
+#legend .cycle.src b { font: 700 .85rem/1 var(--font-head); letter-spacing: .04em; }
+#legend .cycle.src svg { flex: none; width: 10px; height: 10px; fill: var(--ink); }
+#legend .cycle.src[aria-expanded="true"], #legend .cycle.src:hover { background: var(--paper); }
+/* an Auto cell, a legend that is only a Source cell: keep its left rule */
+#legend .dock-part + .dock-part { border-left: 1px solid var(--ink); }
+
+/* the menu: label left, what Auto picked right; a heavy rule under Auto */
+#menu { min-width: 200px; max-width: min(340px, calc(100% - 16px)); overflow-y: auto; }
+#menu button { display: flex; align-items: center; justify-content: space-between; gap: 18px; white-space: nowrap; }
+#menu button .note { font: 400 .74rem/1 var(--font); letter-spacing: 0; text-transform: none; }
+#menu hr { flex: none; margin: 0; border: 0; border-top: 2px solid var(--ink); }
+#menu hr + button { border-top: 0; }
+
+@media (max-width: 640px) {
+  /* phone: row 1 = color bar, unit, Source cell; row 2 = the view tabs, full width and one line */
+  #legend .dock-part[data-name="source"] { order: 5; flex: 0 0 auto; border-left: 1px solid var(--ink); }
+  #legend .dock-part[data-name="source"]:nth-child(2):last-child, #legend .dock-part[data-name="source"]:first-child { flex: 1 1 auto; border-left: 0; }
+  #legend .dock-part[data-name="source"] .cycle.src { width: 100%; justify-content: flex-start; }
+  #legend .dock-part[data-name="source"] .cycle.src svg { margin-left: auto; }
+  #legend .dock-part[data-name="views"] { order: 6; flex: 1 1 100%; border-left: 0; border-top: 1px solid var(--ink); }
+  #legend .dock-part[data-name="views"] .tabs { flex-wrap: nowrap; width: 100%; }
+  #legend .dock-part[data-name="views"] .tabs > button { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 2px; font-size: .78rem; letter-spacing: .04em; }
+  #menu { max-width: calc(100% - 16px); }
+}
+
+/* tooltip: square, thin black rule, one line of text */
+#tip { position: absolute; z-index: 9; max-width: 300px; padding: 7px 11px; background: var(--paper); border: 1px solid var(--ink); color: var(--ink); font: 400 .8rem/1.35 var(--font); pointer-events: none; }
+#tip[hidden] { display: none; }
+/* a regional source that is not where you are looking: dimmed (choosing it flies there) */
+#menu button.dim { color: #36464f; }
+/* the views and the Source cell sit right of the color bar whatever the order they were added in: their own left rule, none when they come first */
+@media (min-width: 641px) {
+  #legend .dock-part[data-name="views"], #legend .dock-part[data-name="source"] { border-left: 1px solid var(--ink); }
+  #legend:not(:has(> .dock-part:not([data-name="views"]):not([data-name="source"]):not([hidden]))) > .dock-part[data-name="views"] { border-left: 0; }
+  #legend:not(:has(> .dock-part:not([data-name="source"]):not([hidden]))) > .dock-part[data-name="source"] { border-left: 0; }
+}
+#legend > .dock-part:not([data-name="views"]):not([data-name="source"]) { border-left: 0; }
+#legend > .dock-part:not([data-name="views"]):not([data-name="source"]):not([hidden]) ~ .dock-part:not([data-name="views"]):not([data-name="source"]) { border-left: 1px solid var(--ink); }

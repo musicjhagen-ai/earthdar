@@ -89,9 +89,11 @@
 </div>
 
 <script type="application/json" id="earthdar-page">{"slug":"stargazing","title":"Stargazing Forecast Map","cat":"space","layers":["stargaze"],"extras":["daynight","cloudcover"],"view":{"center":[-40,30],"zoom":1.9},"params":{},"ads":true,"defs":{"stargaze":{"label":"Stargazing","title":"Stargazing Forecast"},"daynight":{"label":"Day & Night","title":"Day and Night on Earth"},"cloudcover":{"label":"Cloud Forecast","title":"Cloud Cover Forecast"}}}</script>
+<script type="application/json" id="earthdar-products">{"start":["stargaze"],"std":["stargaze","sunmoon","cloudfc"],"extras":[],"products":{"stargaze":{"label":"Stargazing","tip":"Where the sky is clearest tonight: cloud, moisture, Moon","layers":["stargaze"]},"sunmoon":{"label":"Sun & Moon","tip":"Sunrise, sunset and moon times for any place; where it is day right now","views":[{"key":"times","label":"Times","tip":"Click a place for sunrise, sunset, golden hour and the moon","layers":["sunmoon"]},{"key":"daynight","label":"Day & night","tip":"Where it is dark right now and where the Sun is overhead","layers":["daynight"]}]},"cloudfc":{"label":"Clouds","tip":"Cloud forecast, next days","views":[{"key":"cover","label":"Cloud cover","tip":"How much of the sky is covered","layers":["cloudcover"]},{"key":"fog","label":"Fog","tip":"Visibility, fog risk and cloud base height","layers":["visibility"]}]}},"open":{},"fwd":{"stargaze":["stargaze","self",null],"sunmoon":["sunmoon","view","times"],"daynight":["sunmoon","view","daynight"],"cloudcover":["cloudfc","view","cover"],"visibility":["cloudfc","view","fog"]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
 <script src="/js/layers/space.js"></script>
+<script src="/js/layers/space2.js"></script>
 <script src="/js/layers/wind.js"></script>
 <script src="/js/layers/indices.js"></script>
 <script src="/js/basemaps.js"></script>

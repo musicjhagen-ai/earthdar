@@ -22,6 +22,7 @@ import { SITE, CATEGORIES, LAYERS, LAYER_FILES, PAGES, pagesIn, homeOf, boxesOf 
 import { CITIES } from "./src/cities.js";
 import { REGIONS, radarOf, regionBySlug } from "./src/radar-regions.js";
 import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
+import { pageProducts, layersOf } from "./src/products.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(root, "public");
@@ -188,8 +189,9 @@ function notFound() {
 }
 
 /* ---------- map pages (catalog maps, country radar pages and city radar pages share one renderer) ---------- */
-function scriptsFor(page) {
-  const ids = page.layers.concat(page.extras), need = new Set(ids.map((id) => FILE_OF[id]));
+function scriptsFor(page, pro) {
+  // the page's own layers and every layer its products can switch on (a view, a source, what Auto picks)
+  const ids = [...new Set(page.layers.concat(page.extras, ...Object.values(pro.products).map(layersOf)))], need = new Set(ids.map((id) => FILE_OF[id]));
   if (need.has("indices") || need.has("ocean")) need.add("wind");   // indices.js and ocean.js use window.EarthdarGfs (wind.js)
   if ([...need].some((f) => REGIONAL_FILES.has(f))) need.add("regions");
   const files = ORDER.filter((f) => need.has(f));
@@ -222,6 +224,9 @@ function renderMap(s) {
   const defs = {};
   for (const id of s.layers.concat(s.extras)) { const L = LAYERS[id]; defs[id] = { label: L.label, title: L.title }; if (L.region) defs[id].region = boxesOf(id); }
   const cfg = { slug: s.slug, title: s.title, cat: s.cat, layers: s.layers, extras: s.extras, view: s.view, params: s.params || {}, ads: s.ads, defs };
+  // the layer list: one row per product (src/products.js); ads:false views and sources are left out on a page whose ads flag is true
+  const pro = pageProducts({ slug: s.slug, layers: s.layers, extras: s.extras, params: s.params || {}, ads: s.ads });
+  if (s.ads) for (const [k, P] of Object.entries(pro.products)) for (const x of [...(P.views || []), ...(P.sources || []), ...(P.views || []).flatMap((v) => v.sources || [])]) must(x.ads !== false, s.slug + ": " + k + " offers " + x.key + " (ads: false) on a page with ads");
   const cat = CATEGORIES.find((c) => c.slug === s.cat), faq = s.faq && s.faq.length ? s.faq : null;
   const graph = [
     { "@type": "WebPage", "@id": u + "#page", url: u, name: s.title, description: s.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
@@ -249,12 +254,12 @@ function renderMap(s) {
     '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', '<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>',
     s.layers.includes("radar") ? '<link rel="preconnect" href="https://api.librewxr.net" crossorigin>' : "",
   ].filter(Boolean);
-  const scripts = scriptsFor(s) + '\n<script src="/js/about.js" defer></script>' + (isCity ? '\n<script src="/js/city.js" defer></script>' : "");
+  const scripts = scriptsFor(s, pro) + '\n<script src="/js/about.js" defer></script>' + (isCity ? '\n<script src="/js/city.js" defer></script>' : "");
   return fill(tpl("map.html"), {
     MARK, HEAD: head({ title: s.seoTitle, description: s.description, path: "/" + s.slug, robots: s.hidden ? "noindex" : undefined, jsonld: { "@context": "https://schema.org", "@graph": graph }, og: s.og, ogAlt: s.ogAlt, extra: extraHead }),
     MLCSS: '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/' + MAPLIBRE.version + '/maplibre-gl.min.css" integrity="' + MAPLIBRE.css + '" crossorigin="anonymous">',
     MLJS: '<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/' + MAPLIBRE.version + '/maplibre-gl.min.js" integrity="' + MAPLIBRE.js + '" crossorigin="anonymous"></script>',
-    BRAND, TITLE: esc(s.title), MENU: menu(s.slug, null, false), NOSCRIPT: noscript, CONFIG: JSON.stringify(cfg).replace(/</g, "\\u003c"), SCRIPTS: scripts,
+    BRAND, TITLE: esc(s.title), MENU: menu(s.slug, null, false), NOSCRIPT: noscript, CONFIG: JSON.stringify(cfg).replace(/</g, "\\u003c"), PRODUCTS: JSON.stringify(pro).replace(/</g, "\\u003c"), SCRIPTS: scripts,
     BELOW: below, FOOT, TAIL: tail(s.ads),
   });
 }
@@ -300,7 +305,7 @@ function cityText(c, r) {
   const radar = r.kind === "ground"
     ? "Rain over " + c.name + " on this map comes from " + r.source + ", shown as the last 2 hours of observed radar and the next 30 minutes of forecast."
     : The(c.country) + " has no open national radar feed here, so rain over " + c.name + " is a satellite-based estimate from NOAA: coarser and later than ground radar, but it covers the whole country.";
-  return [lead + " " + radar, "The map opens on " + c.name + " (time zone " + c.tz.replace(/_/g, " ") + "). " + (r.hd ? "Switch on HD Radar for the sharper 1 km national picture. " : "") + "Click anywhere on the map for the forecast at that spot, or switch to Rain Soon for the next 2 hours."];
+  return [lead + " " + radar, "The map opens on " + c.name + " (time zone " + c.tz.replace(/_/g, " ") + "). " + (r.hd ? "At Now the radar shows the sharper 1 km national picture (HD Radar). " : "") + "Click anywhere on the map for the forecast at that spot, or switch to Rain Soon for the next 2 hours."];
 }
 function cityPage(c) {
   const r = radarOf(c.cc), region = r.region;

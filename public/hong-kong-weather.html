@@ -89,10 +89,12 @@
 </div>
 
 <script type="application/json" id="earthdar-page">{"slug":"hong-kong-weather","title":"Hong Kong Rain Map","cat":"weather","layers":["hk-rain"],"extras":["radar"],"view":{"center":[113.9,22.4],"zoom":7.6},"params":{},"ads":false,"defs":{"hk-rain":{"label":"Hong Kong Rain","title":"Hong Kong Rain Forecast","region":[[112.5,21,116,24]]},"radar":{"label":"Radar","title":"Live Weather Radar"}}}</script>
+<script type="application/json" id="earthdar-products">{"start":["radar"],"std":["radar"],"extras":[],"products":{"radar":{"label":"Radar","tip":"Rain and snow now, with the last 2 hours and the next 30 minutes","sources":[{"key":"auto","label":"Auto","tip":"The sharpest radar there is for the place you are looking at","layers":["radar","hdradar"],"gate":["hd-us","hd-ca","hd-de","hd-jp"],"pick":{"type":"box","rules":[{"box":[[-125,24,-66,50]],"name":"NOAA 1 km"},{"box":[[-141,41,-52,70]],"name":"Canada 1 km"},{"box":[[5.5,47,15.5,55.5]],"name":"DWD 1 km"},{"box":[[122,20,150,47]],"name":"JMA 1 km"}],"fallback":{"name":"World composite"}}},{"key":"world","label":"World","tip":"One picture for the whole world, with a 2-hour loop and a 30-minute forecast","layers":["radar"]},{"key":"national","label":"National 1 km","tip":"Sharpest radar of the United States, Canada, Germany and Japan; latest picture only","layers":["hdradar"],"box":[[-125,24,-66,50],[-141,41,-52,70],[5.5,47,15.5,55.5],[122,20,150,47]]},{"key":"hk","label":"Hong Kong","tip":"Hong Kong Observatory rain forecast for the next 2 hours on a 1 km grid","layers":["hk-rain"],"box":[[112.5,21,116,24]],"ads":false},{"key":"sg","label":"Singapore","tip":"Singapore rain gauges and the 2-hour forecast by area","layers":["sg-rain"],"box":[[102.5,0.5,105.2,2.3]],"ads":false}]}},"open":{"radar":{"source":"hk"}},"fwd":{"radar":["radar","auto","auto"],"hdradar":["radar","source","national"],"hk-rain":["radar","source","hk"],"sg-rain":["radar","source","sg"]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/radar-smooth.js"></script>
 <script src="/js/core.js"></script>
 <script src="/js/layers/radar.js"></script>
+<script src="/js/layers/hdradar.js"></script>
 <script src="/js/layers/regions.js"></script>
 <script src="/js/layers/asia-english.js"></script>
 <script src="/js/basemaps.js"></script>

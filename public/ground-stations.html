@@ -89,6 +89,7 @@
 </div>
 
 <script type="application/json" id="earthdar-page">{"slug":"ground-stations","title":"Satellite Ground Stations Map","cat":"radio","layers":["radio-receivers"],"extras":["satellites"],"view":{"center":[0,30],"zoom":1.9},"params":{},"ads":true,"defs":{"radio-receivers":{"label":"Ground Stations","title":"Satellite Ground Stations (SatNOGS)"},"satellites":{"label":"Satellites","title":"Live Satellite Tracker"}}}</script>
+<script type="application/json" id="earthdar-products">{"start":["groundstations"],"std":["groundstations","satellites"],"extras":[],"products":{"groundstations":{"label":"Ground Stations","tip":"Satellite ground stations that are online now","layers":["radio-receivers"]},"satellites":{"label":"Satellites","tip":"The ISS and thousands of satellites, live","layers":["satellites"]}},"open":{},"fwd":{"radio-receivers":["groundstations","self",null],"satellites":["satellites","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js" integrity="sha384-e6V1JVpc+kVNTxT0gEOla7yL4c92Romsw7itPoipfzHbEjzUwPhTv6oeVDMHHzqT" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>

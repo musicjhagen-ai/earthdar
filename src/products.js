@@ -1,0 +1,406 @@
+// The PRODUCTS of Earthdar: one row per product in the layer list of a map page (Radar, Satellite, Warnings, Wind ...). See research/sources-plan.md.
+// One PRODUCT = one row. Inside it:
+//   views    different quantities of the same thing (Visible | Infrared | True color): connected tabs in the legend row
+//   sources  different providers of the same quantity (Auto | World | National 1 km ...): ONE "Source" cell in the legend row that opens a menu
+//   Auto     always the first source; it picks the best one for the place in view (the `pick` rules built in productFor below)
+// `layers` are the ids of the layer files (public/js/layers/*.js); they keep their ids, so old links (?layers=hdradar), stored state and
+// Earthdar.activate("hdradar") still work: every page carries a forwarding table layer id -> product + view/source (pageProducts().fwd).
+// `ads: false` on a view or source: the licence is not cleared for ads; hidden on pages whose ads flag is true, never picked by Auto there.
+// `box` = the regional boxes [west, south, east, north] of the old regional layer: offered everywhere, dimmed far away, the map flies there when chosen.
+// `std: false` = the product sits in the Extras row (collapsed, at the bottom of the layer list).
+// Used by src/catalog.js (pageProducts), build-pages.mjs (inlines it into every map page) and tools/check-catalog.mjs (every layer has a product).
+
+const US = [[-170, 17, -64, 72]];
+const AFRICA = [-20, -36, 52, 38], SOUTH_ASIA = [60, 5, 100, 38], OCEANIA = [110, -50, 180, 0], SE_ASIA = [90, -12, 141, 25], CARIBBEAN = [-90, 8, -58, 28];
+
+export const PRODUCTS = {
+  // ================================================================ WEATHER, live
+  radar: { label: "Radar", section: "Live", std: true, tip: "Rain and snow now, with the last 2 hours and the next 30 minutes",
+    auto: "National 1 km radar laid over the world loop where it exists (United States, Canada, Germany, Japan; shown at Now, the loop stays on the world picture); everywhere else the world composite: the national radars of Europe, Japan, Taiwan, the Philippines and Malaysia, and satellite-derived rain where no radar exists (60 S to 70 N). Satellite rain (IMERG) is never picked: it is 10 km and 6 hours late.",
+    sources: [
+      { key: "auto", label: "Auto", tip: "The sharpest radar there is for the place you are looking at" },
+      { key: "world", label: "World", layers: ["radar"], tip: "One picture for the whole world, with a 2-hour loop and a 30-minute forecast" },
+      { key: "national", label: "National 1 km", layers: ["hdradar"], tip: "Sharpest radar of the United States, Canada, Germany and Japan; latest picture only", box: [[-125, 24, -66, 50], [-141, 41, -52, 70], [5.5, 47, 15.5, 55.5], [122, 20, 150, 47]] },
+      { key: "hk", label: "Hong Kong", layers: ["hk-rain"], tip: "Hong Kong Observatory rain forecast for the next 2 hours on a 1 km grid", box: [[112.5, 21, 116, 24]], ads: false },
+      { key: "sg", label: "Singapore", layers: ["sg-rain"], tip: "Singapore rain gauges and the 2-hour forecast by area", box: [[102.5, 0.5, 105.2, 2.3]], ads: false },
+    ],
+    absorbs: { radar: "auto", hdradar: "national", "hk-rain": "hk", "sg-rain": "sg" } },
+  satellite: { label: "Satellite", section: "Live", std: true, tip: "Live pictures of the clouds from space",
+    auto: "Picks the satellite whose view of the Earth is centered nearest to the middle of the map: GOES-East (75 W) for the Americas and the Atlantic, GOES-West (137 W) for the Pacific coast, Himawari (140 E) for Asia, Australia and the western Pacific. Europe and Africa are on the edge of GOES-East and Himawari (a Meteosat source would fix this; EUMETSAT needs a key). True color: VIIRS (the sharpest).",
+    views: [
+      { key: "visible", label: "Visible", layers: ["satellite"], tip: "Clouds as the eye sees them, live, with a 2-hour loop" },
+      { key: "infrared", label: "Infrared", layers: ["infrared"], tip: "Cloud-top temperature day and night: the coldest tops are the strongest storms" },
+      { key: "truecolor", label: "True color", layers: ["truecolor"], tip: "The whole Earth in natural color, one sharp picture per day" },
+      { key: "night", label: "Night lights", layers: ["nightlights"], tip: "City lights at night, one picture per day" },
+    ],
+    sources: [   // for Visible and Infrared; True color has VIIRS / MODIS Terra / MODIS Aqua, Night lights has one
+      { key: "auto", label: "Auto", tip: "The satellite that sees the middle of the map best" },
+      { key: "americas", label: "Americas", tip: "GOES-East: North and South America and the Atlantic, every 10 minutes" },
+      { key: "pacific", label: "Pacific", tip: "GOES-West: the Pacific, Alaska and the US west coast, every 10 minutes" },
+      { key: "asia", label: "Asia and Australia", tip: "Himawari: East Asia, Australia and the western Pacific, every 10 minutes" },
+    ],
+    viewSources: { truecolor: [["auto", "Auto", "The sharpest daily picture"], ["viirs", "VIIRS", "NOAA-20 satellite, the sharpest daily picture"], ["terra", "MODIS Terra", "Morning pass of the Terra satellite"], ["aqua", "MODIS Aqua", "Afternoon pass of the Aqua satellite"]] },
+    absorbs: { satellite: "view visible", infrared: "view infrared", truecolor: "view truecolor", nightlights: "view night" } },
+  warnings: { label: "Warnings", section: "Live", std: true, tip: "Official weather warnings from the national weather services",
+    auto: "Every agency at once: the Earthdar warnings store (100+ weather services, MeteoAlarm for Europe) plus the US National Weather Service and Environment Canada read directly. On a page whose ads flag is true Auto serves only the feeds whose licence allows ads (the `adsOnly` switch warnings.js already has).",
+    sources: [
+      { key: "auto", label: "Auto", tip: "Every national weather service that publishes warnings, on one map" },
+      { key: "us", label: "United States", layers: ["alerts"], tip: "National Weather Service warnings and watches, drawn as filled areas", box: US },
+      { key: "ca", label: "Canada", layers: ["ca-alerts"], tip: "Environment Canada warnings, advisories and statements", box: [[-142, 41, -52, 84]] },
+      { key: "uk", label: "United Kingdom", layers: ["uk-warnings"], tip: "Met Office warnings, one circle per warning region", box: [[-11, 49.5, 2.5, 61]], ads: false },
+      { key: "ie", label: "Ireland", layers: ["ie-warnings"], tip: "Met Eireann warnings, shown unaltered at the counties they cover", box: [[-11, 51, -5, 55.7]] },
+      { key: "nz", label: "New Zealand", layers: ["nz-alerts"], tip: "MetService weather warnings and watches", box: [[165, -48, 179, -34]] },
+      { key: "in", label: "India", layers: ["in-alerts"], tip: "NDMA weather and disaster alerts, with IMD and state agencies", box: [[67, 6, 98, 37]], ads: false },
+      { key: "wmo", label: "Africa, Asia, Pacific", layers: ["af-alerts"], tip: "Alerts of the national services of Africa, South Asia and the Pacific (WMO Alert Hub)", box: [AFRICA, SOUTH_ASIA, OCEANIA, [-180, -50, -130, 30]], ads: false },
+      { key: "ukfloods", label: "England floods", layers: ["uk-floods"], tip: "Environment Agency flood alerts and warnings for England", box: [[-6.5, 49.8, 2, 55.9]] },
+    ],
+    absorbs: { warnings: "auto", alerts: "us", "ca-alerts": "ca", "uk-warnings": "uk", "ie-warnings": "ie", "nz-alerts": "nz", "in-alerts": "in", "af-alerts": "wmo", "uk-floods": "ukfloods" } },
+  stations: { label: "Stations", section: "Live", std: true, tip: "What weather stations measure right now: temperature, wind, pressure",
+    auto: "Single source: every network merged (airport METARs, buoys, JMA, SMHI, GeoSphere, MeteoSwiss, IMGW, Buienradar, ECCC); the page opens on Temperature or Wind through its own Temp | Wind | Gusts | Pressure tabs.",
+    absorbs: { stations: "self" } },
+  // ================================================================ WEATHER, forecast (NOAA GFS)
+  wind: { label: "Wind", section: "Forecast", std: true, tip: "Wind forecast as moving particles, next days",
+    auto: "Single source (NOAA GFS). Views are the same model at different heights and strengths.",
+    views: [
+      { key: "surface", label: "Surface", layers: ["wind"], tip: "Wind speed and direction near the ground" },
+      { key: "gusts", label: "Gusts", layers: ["gusts"], tip: "The strongest puffs: what a gale feels like" },
+      { key: "jet", label: "Jet stream", layers: ["jet"], tip: "Winds 10 km up (250 hPa), where planes fly" },
+    ],
+    absorbs: { wind: "view surface", gusts: "view gusts", jet: "view jet" } },
+  temperature: { label: "Temperature", section: "Forecast", std: true, tip: "Temperature forecast, next days",
+    auto: "Single source (NOAA GFS). Views are different ways to read the same air.",
+    views: [
+      { key: "air", label: "Air", layers: ["temp"], tip: "Air temperature 2 m above the ground" },
+      { key: "feels", label: "Feels like", layers: ["feels"], tip: "Wind chill when cold, heat index when hot" },
+      { key: "dew", label: "Dew point", layers: ["dewpoint"], tip: "How muggy it is: the higher, the stickier (wet bulb inside)" },
+      { key: "humidity", label: "Humidity", layers: ["humidity"], tip: "Relative humidity of the air" },
+      { key: "heat", label: "Heat stress", layers: ["heat"], tip: "WBGT in the sun: when heat becomes dangerous to work or play in" },
+    ],
+    absorbs: { temp: "view air", feels: "view feels", dewpoint: "view dew", humidity: "view humidity", heat: "view heat" } },
+  precip: { label: "Rain & Snow", section: "Forecast", std: true, tip: "Rain and snow forecast, next days (not the radar)",
+    auto: "Single source (NOAA GFS). Radar shows rain now; this shows rain days ahead.",
+    views: [
+      { key: "rain", label: "Rain", layers: ["rain"], tip: "Rain, snow or mixed: hourly rate and 3-hour totals" },
+      { key: "snowdepth", label: "Snow depth", layers: ["snowdepth"], tip: "How deep the snow will lie" },
+      { key: "snowlevel", label: "Snow level", layers: ["snowlevel"], tip: "The height where falling snow turns to rain (freezing level)" },
+      { key: "storms", label: "Thunderstorms", layers: ["cape"], tip: "Where storms can build: convective energy (CAPE) and thunder risk" },
+    ],
+    absorbs: { rain: "view rain", snowdepth: "view snowdepth", snowlevel: "view snowlevel", cape: "view storms" } },
+  cloudfc: { label: "Clouds", section: "Forecast", std: true, tip: "Cloud forecast, next days",
+    auto: "Single source (NOAA GFS). Observed clouds from satellites stay in Extras.",
+    views: [
+      { key: "cover", label: "Cloud cover", layers: ["cloudcover"], tip: "How much of the sky is covered" },
+      { key: "fog", label: "Fog", layers: ["visibility"], tip: "Visibility, fog risk and cloud base height" },
+    ],
+    absorbs: { cloudcover: "view cover", visibility: "view fog" } },
+  pressure: { label: "Pressure", section: "Forecast", std: true, tip: "Highs, lows and isobars, next days",
+    auto: "Single source (NOAA GFS).",
+    views: [
+      { key: "sea", label: "Sea level", layers: ["pressure"], tip: "Isobars, highs and lows at sea level" },
+      { key: "upper", label: "500 hPa", layers: ["thickness"], tip: "Upper-air height and 1000-500 hPa thickness: where rain turns to snow" },
+    ],
+    absorbs: { pressure: "view sea", thickness: "view upper" } },
+  // ---- weather extras (non-standard)
+  nowcast: { label: "Rain Soon", std: false, tip: "Will it rain in the next 2 hours? Click a spot for minute-by-minute", absorbs: { nowcast: "self" } },
+  satrain: { label: "Satellite Rain", std: false, tip: "Satellite rain rate over the whole world, where there is no radar (10 km, 6 hours late)", absorbs: { satrain: "self" } },
+  snowcover: { label: "Snow Cover", std: false, tip: "Where snow lies on the ground, seen by satellite, daily", absorbs: { snow: "self" } },
+  cloudobs: { label: "Observed Clouds", std: false, tip: "Cloud the satellites measured, not forecast", absorbs: { clouds: "self" } },
+
+  // ================================================================ HAZARDS
+  quakes: { label: "Earthquakes", section: "Live", std: true, tip: "Earthquakes of the last hour, day, week or month",
+    auto: "USGS worldwide; the local agency when the view is on its country and zoomed in: GeoNet in New Zealand, Geoscience Australia in Australia; EMSC over Europe and the Mediterranean. The British Geological Survey is never picked (licence).",
+    sources: [
+      { key: "auto", label: "Auto", tip: "The agency with the best record for the place you are looking at" },
+      { key: "usgs", label: "USGS", layers: ["quakes"], tip: "US Geological Survey: the whole world, complete down to about M4.5" },
+      { key: "emsc", label: "EMSC", layers: ["quakes"], tip: "Euro-Mediterranean center: best for Europe and the Mediterranean" },
+      { key: "geonet", label: "New Zealand", layers: ["nz-quakes"], tip: "GeoNet: every felt quake in New Zealand, with felt intensity", box: [[165, -48, 179, -34]] },
+      { key: "ga", label: "Australia", layers: ["au-quakes"], tip: "Geoscience Australia: quakes of the last 7 days in and around Australia", box: [[112, -44, 155, -9]] },
+      { key: "bgs", label: "United Kingdom", layers: ["uk-quakes"], tip: "British Geological Survey: the small quakes of the British Isles", box: [[-11, 49.5, 2.5, 61]], ads: false },
+    ],
+    absorbs: { quakes: "auto", "nz-quakes": "geonet", "au-quakes": "ga", "uk-quakes": "bgs" } },
+  storms: { label: "Storm Tracks", section: "Live", std: true, tip: "Hurricanes, typhoons and cyclones with their tracks and category", auto: "Single source (NOAA IBTrACS).", absorbs: { storms: "self" } },
+  fires: { label: "Fires", section: "Live", std: true, tip: "Where satellites see fires burning",
+    auto: "VIIRS hotspots of the last 24 hours (375 m, the sharpest) everywhere. GOES (every 10 minutes, Americas) and MODIS (daily) are chosen by hand; NASA FIRMS and the Australian agencies are regional.",
+    sources: [
+      { key: "auto", label: "Auto", tip: "The sharpest fire picture worldwide" },
+      { key: "viirs", label: "VIIRS", layers: ["fire-detections"], tip: "Hotspots of the last 24 hours at 375 m, worldwide" },
+      { key: "goes-e", label: "GOES-East", layers: ["fire-detections"], tip: "Fire picture every 10 minutes over the Americas and the Atlantic" },
+      { key: "goes-w", label: "GOES-West", layers: ["fire-detections"], tip: "Fire picture every 10 minutes over the Pacific and the US west coast" },
+      { key: "modis", label: "MODIS", layers: ["fires"], tip: "Daily hotspots from the older MODIS satellites, 1 km" },
+      { key: "firms", label: "FIRMS 24 h", layers: ["af-fires"], tip: "NASA FIRMS detail for Africa, South Asia, Oceania and the Caribbean", box: [AFRICA, SOUTH_ASIA, OCEANIA, SE_ASIA, CARIBBEAN] },
+      { key: "au", label: "Australia agencies", layers: ["au-fires"], tip: "Reported bushfires and emergency warnings of the Australian states", box: [[112, -44, 155, -9]], ads: false },
+    ],
+    absorbs: { "fire-detections": "auto", fires: "modis", "af-fires": "firms", "au-fires": "au" } },
+  perimeters: { label: "Fire Perimeters", std: false, tip: "Outlines of the wildfires burning now: United States, Canada, Europe", absorbs: { "fire-perimeters": "self" } },
+  fireweather: { label: "Fire Weather", std: false, tip: "Where hot, dry, windy weather makes fires spread (forecast)", absorbs: { firewx: "self" } },
+  disasters: { label: "Disasters", std: false, tip: "Natural disasters happening now, from NASA and the UN",
+    auto: "NASA open events (wildfires, volcanoes, storms, floods, dust, ice). GDACS (UN and EU orange and red alerts) is a source with ads:false: not offered on ad pages.",
+    sources: [
+      { key: "auto", label: "Auto", tip: "Every open natural event NASA tracks" },
+      { key: "nasa", label: "NASA events", layers: ["events"], tip: "Wildfires, volcanoes, storms, floods, dust and ice, as NASA lists them" },
+      { key: "gdacs", label: "UN and EU alerts", layers: ["gdacs"], tip: "GDACS orange and red alerts of the last 2 weeks: the serious ones", ads: false },
+    ],
+    absorbs: { events: "auto", gdacs: "gdacs" } },
+  floods: { label: "Floods", section: "Daily", std: true, tip: "Where water has flooded, and where rivers are forecast to",
+    auto: "Single source per view (VIIRS and MODIS flood water; GloFAS river forecast).",
+    views: [
+      { key: "water", label: "Flood water", layers: ["floodmap"], tip: "Flood water seen by satellites in the last 3 days (clouds hide it)" },
+      { key: "forecast", label: "River forecast", layers: ["glofas"], tip: "GloFAS river flood alerts for the coming days, worldwide" },
+    ],
+    absorbs: { floodmap: "view water", glofas: "view forecast" } },
+  rivers: { label: "River Levels", std: false, tip: "Live river gauges colored by flood stage, with a 48-hour graph", absorbs: { rivers: "self" } },
+  drought: { label: "Drought", std: false, tip: "US Drought Monitor, updated every Thursday", absorbs: { drought: "self" } },
+  volcanoes: { label: "Volcanoes", std: false, tip: "Eruptions of the last 100 years and alert levels",
+    auto: "NOAA eruptions plus USGS alert levels; GeoNet alert levels in New Zealand.",
+    sources: [
+      { key: "auto", label: "Auto", tip: "Eruptions worldwide and US alert levels" },
+      { key: "nz", label: "New Zealand", layers: ["nz-volcano"], tip: "GeoNet volcanic alert levels of New Zealand", box: [[165, -48, 179, -34]] },
+    ],
+    absorbs: { volcanoes: "auto", "nz-volcano": "nz" } },
+  tsunami: { label: "Tsunami", std: false, tip: "Current tsunami bulletins, DART buoys and past tsunamis", absorbs: { tsunami: "self" } },
+
+  // ================================================================ SPACE
+  aurora: { label: "Aurora", section: "Forecast", std: true, tip: "Where the northern and southern lights can be seen in the next hour", absorbs: { aurora: "self" } },
+  sunmoon: { label: "Sun & Moon", section: "Live", std: true, tip: "Sunrise, sunset and moon times for any place; where it is day right now",
+    auto: "Single source (computed in the browser).",
+    views: [
+      { key: "times", label: "Times", layers: ["sunmoon"], tip: "Click a place for sunrise, sunset, golden hour and the moon" },
+      { key: "daynight", label: "Day & night", layers: ["daynight"], tip: "Where it is dark right now and where the Sun is overhead" },
+    ],
+    absorbs: { sunmoon: "view times", daynight: "view daynight" } },
+  satellites: { label: "Satellites", section: "Live", std: true, tip: "The ISS and thousands of satellites, live", absorbs: { satellites: "self" } },
+  stargaze: { label: "Stargazing", std: false, tip: "Where the sky is clearest tonight: cloud, moisture, Moon", absorbs: { stargaze: "self" } },
+  skyevents: { label: "Sky Events", std: false, tip: "Rocket launches, solar eclipses and meteor showers",
+    auto: "Views, one source each (Launch Library 2 is ads:false: not offered on ad pages).",
+    views: [
+      { key: "launches", label: "Launches", layers: ["launches"], tip: "Upcoming rocket launches with a live countdown", ads: false },
+      { key: "eclipses", label: "Eclipses", layers: ["eclipses"], tip: "Paths of the next total and annular solar eclipses" },
+      { key: "meteors", label: "Meteors", layers: ["meteors"], tip: "Next meteor showers: peak night, rate and where to look" },
+    ],
+    absorbs: { launches: "view launches", eclipses: "view eclipses", meteors: "view meteors" } },
+
+  // ================================================================ OCEAN
+  seasurface: { label: "Sea Surface", section: "Daily", std: true, tip: "The sea seen from space: temperature, plankton, ice",
+    auto: "Single source per view (NASA GIBS: GHRSST MUR, VIIRS and MODIS).",
+    views: [
+      { key: "temp", label: "Temperature", layers: ["sst"], tip: "Sea surface temperature at 1 km, every day" },
+      { key: "anomaly", label: "Anomaly", layers: ["sst"], tip: "Warm and cold water against normal: El Nino, marine heatwaves" },
+      { key: "chlorophyll", label: "Plankton", layers: ["chlorophyll"], tip: "Chlorophyll: where plankton blooms and the sea is productive" },
+      { key: "ice", label: "Sea ice", layers: ["seaice"], tip: "Sea ice concentration and extent at both poles" },
+    ],
+    absorbs: { sst: "view temp", chlorophyll: "view chlorophyll", seaice: "view ice" } },
+  waves: { label: "Waves", section: "Forecast", std: true, tip: "Wave and swell forecast, next days",
+    auto: "Single source (NOAA WaveWatch III).",
+    views: [
+      { key: "height", label: "Height", layers: ["waves"], tip: "Significant wave height and direction" },
+      { key: "swell", label: "Swell", layers: ["swell"], tip: "The three swell trains and the local wind waves, each with height, period and direction" },
+      { key: "period", label: "Period", layers: ["waveperiod"], tip: "Seconds between waves: long periods mean powerful swell" },
+    ],
+    absorbs: { waves: "view height", swell: "view swell", waveperiod: "view period" } },
+  surf: { label: "Surf Spots", std: false, tip: "Surf spots with swell, wind and tide for each", absorbs: { surf: "self" } },
+  tides: { label: "Tides", std: false, tip: "Tide times and curves at thousands of stations",
+    auto: "NOAA CO-OPS (United States and territories); Canadian Hydrographic Service in Canada (ads:false, not offered on ad pages).",
+    sources: [
+      { key: "auto", label: "Auto", tip: "Tide stations of the United States and its territories" },
+      { key: "chs", label: "Canada", layers: ["ca-tides"], tip: "Canadian Hydrographic Service tide stations", box: [[-142, 41, -52, 84]], ads: false },
+    ],
+    absorbs: { tides: "auto", "ca-tides": "chs" } },
+  buoys: { label: "Buoys", std: false, tip: "Live waves, wind and water temperature from ocean buoys", absorbs: { buoys: "self" } },
+
+  // ================================================================ AIR
+  airq: { label: "Air Quality", section: "Live", std: true, tip: "How clean the air is where you are",
+    auto: "Official stations (AirNow, UK-AIR, Environment Canada) where five or more are in view; citizen sensors where there are fewer, so Europe and Asia are not empty. Singapore NEA never picked (ads:false).",
+    sources: [
+      { key: "auto", label: "Auto", tip: "Official stations where they exist, citizen sensors where they do not" },
+      { key: "official", label: "Official stations", layers: ["aq-stations"], tip: "Government monitors: checked, accurate, but few outside the US, Canada and UK" },
+      { key: "citizen", label: "Citizen sensors", layers: ["aq-sensors"], tip: "Thousands of low-cost sensors, mostly in Europe: dense, but not validated" },
+      { key: "sg", label: "Singapore", layers: ["sg-air"], tip: "National Environment Agency PSI and PM2.5 by region", box: [[102.5, 0.5, 105.2, 2.3]], ads: false },
+    ],
+    absorbs: { "aq-stations": "auto", "aq-sensors": "citizen", "sg-air": "sg" } },   // aq-stations is also the "Official stations" source
+  smoke: { label: "Smoke & Dust", section: "Daily", std: true, tip: "Wildfire smoke, desert dust and haze",
+    auto: "NOAA smoke plumes (analyst-drawn, light / medium / heavy) in North America, MODIS aerosol everywhere else.",
+    sources: [
+      { key: "auto", label: "Auto", tip: "Smoke plumes in North America, satellite haze elsewhere" },
+      { key: "hms", label: "NOAA smoke", layers: ["smoke"], tip: "Plumes drawn by NOAA analysts: light, medium, heavy (North America)" },
+      { key: "modis", label: "MODIS", layers: ["aerosol"], tip: "All haze, smoke and dust from space, daily, worldwide" },
+      { key: "omi", label: "OMI", layers: ["aerosol"], tip: "Only the absorbing kinds, smoke and dust: clearer plumes" },
+    ],
+    absorbs: { smoke: "hms", aerosol: "modis" } },
+  no2: { label: "Nitrogen Dioxide", std: false, tip: "Traffic and industry pollution seen from space",
+    auto: "TEMPO (hourly) over North America, TROPOMI (daily) elsewhere; both are sources inside the layer.", absorbs: { no2: "self" } },
+
+  // ================================================================ RADIO
+  propagation: { label: "Propagation", section: "Forecast", std: true, tip: "Where radio signals can travel today",
+    auto: "Single source per view (NOAA SWPC for HF, NOAA GFS for ducting).",
+    views: [
+      { key: "hf", label: "HF", layers: ["radio-iono"], tip: "Shortwave: maximum usable frequency, electron content, flare absorption" },
+      { key: "vhf", label: "VHF/UHF", layers: ["radio-duct"], tip: "Tropospheric ducting: where FM and TV reach beyond the horizon" },
+    ],
+    absorbs: { "radio-iono": "view hf", "radio-duct": "view vhf" } },
+  spots: { label: "Radio Spots", section: "Live", std: true, tip: "Amateur radio signals heard in the last hour", absorbs: { "radio-spots": "self" } },
+  groundstations: { label: "Ground Stations", std: false, tip: "Satellite ground stations that are online now", absorbs: { "radio-receivers": "self" } },
+
+  // ================================================================ TRANSPORT
+  flights: { label: "Flights", section: "Live", std: true, tip: "Aircraft in the air right now", absorbs: { flights: "self" } },
+  roads: { label: "Roads", section: "Live", std: true, tip: "Live road cameras and traffic",
+    auto: "Cameras (the most places). Traffic is regional (Finland, the Netherlands, California, New South Wales). Both ads:false: the whole product is not offered on ad pages.",
+    views: [
+      { key: "cams", label: "Cameras", layers: ["traffic-cams"], tip: "Live pictures from road-agency cameras", ads: false },
+      { key: "traffic", label: "Traffic", layers: ["traffic"], tip: "Road speeds and incidents where agencies publish them", box: [[19.5, 59.5, 32, 70.2], [3.2, 50.7, 7.3, 53.6], [-124.6, 32.4, -114, 42.1], [140.9, -37.6, 154, -28.1]], ads: false },
+    ],
+    absorbs: { "traffic-cams": "view cams", traffic: "view traffic" } },
+  airports: { label: "Airports", std: false, tip: "Airports colored by flying conditions (VFR, IFR)", absorbs: { airports: "self" } },
+  ships: { label: "Ships", std: false, tip: "Live ships on the Baltic Sea and around Finland", box: [[16, 56, 32, 70]], absorbs: { ships: "self" } },
+  trains: { label: "Trains", std: false, tip: "Live trains in Finland and Norway", box: [[19.5, 59.5, 32, 70.2], [4, 57.5, 31.5, 71.5]], absorbs: { trains: "self" } },
+  ev: { label: "EV Chargers", std: false, tip: "Electric car charging stations", absorbs: { "ev-chargers": "self" } },
+
+  // ================================================================ EARTH
+  relief: { label: "Relief", section: "Daily", std: true, multi: true, tip: "The shape of the land: 3D, shading, contour lines, height colors",
+    auto: "Options, not views: switch any of them on together (the topographic map is Contours + Shading).",
+    views: [
+      { key: "3d", label: "3D", layers: ["terrain3d"], tip: "Tilt the map to see mountains in relief" },
+      { key: "shade", label: "Shading", layers: ["hillshade"], tip: "Shaded relief that shows ridges and valleys" },
+      { key: "contours", label: "Contours", layers: ["contours"], tip: "Lines of equal height with labels" },
+      { key: "height", label: "Height", layers: ["elevation"], tip: "Height above sea level in color; click for a number" },
+    ],
+    absorbs: { terrain3d: "view 3d", hillshade: "view shade", contours: "view contours", elevation: "view height" } },
+  plates: { label: "Plates", std: false, tip: "Tectonic plates and how their edges move", absorbs: { plates: "self" } },
+  timezones: { label: "Time Zones", std: false, tip: "Time zones with a live clock for each", absorbs: { timezones: "self" } },
+  landcover: { label: "Land Cover", std: false, tip: "Forest, crops, grass, cities at 10 m", absorbs: { landcover: "self" } },
+};
+
+// layers that no longer have a row of their own and are not folded into a product
+export const RETIRED = { forecast: "Point Forecast: already built in (a click on any weather map opens the place forecast); the no-op layer leaves the list for good" };
+
+/** layer id -> { product, role: "auto" | "source" | "view" | "self", key } */
+/** layer id -> { product, role: "auto" | "source" | "view" | "self" | "retired", key } */
+export function fateOf() {
+  const fate = {};
+  for (const [pk, p] of Object.entries(PRODUCTS)) {
+    for (const [id, how] of Object.entries(p.absorbs || {})) {
+      if (fate[id]) throw new Error("layer in two products: " + id);
+      if (how === "self") fate[id] = { product: pk, role: "self", key: null };
+      else if (how === "auto") fate[id] = { product: pk, role: "auto", key: "auto" };
+      else if (how.startsWith("view ")) fate[id] = { product: pk, role: "view", key: how.slice(5) };
+      else fate[id] = { product: pk, role: "source", key: how };
+    }
+  }
+  for (const id of Object.keys(RETIRED)) fate[id] = { product: null, role: "retired", key: null };
+  return fate;
+}
+const FATE = fateOf();
+
+// ---------------------------------------------------------------- the browser's copy of a product (what <script id="earthdar-products"> carries)
+// source = { key, label, tip, layers?, params?: { layerId: {...} }, box?, ads?, name? (what Auto shows when it has no pick), gate? (map layer ids shown only at Now),
+//            pick?: { type: "box", rules: [{ box: [[w,s,e,n]...], minZoom?, name, layers?, params? }], fallback: { name, layers?, params? } }
+//                 | { type: "lon", rules: [{ lon, name, params }] } (the satellite whose sub-satellite longitude is nearest the middle of the map) }
+// view   = { key, label, tip, layers, params?, sources?, ads?, box? }
+const HD = { us: [-125, 24, -66, 50], ca: [-141, 41, -52, 70], de: [5.5, 47, 15.5, 55.5], jp: [122, 20, 150, 47] };
+const NZ = [[165, -48, 179, -34]], AU = [[112, -44, 155, -9]], EURO_MED = [[-25, 30, 45, 72]], NORTH_AMERICA = [[-170, 14, -50, 75]];
+const OFFICIAL_AQ = [[-170, 17, -64, 72], [-142, 41, -52, 84], [-11, 49.5, 2.5, 61]];   // AirNow (United States), Environment Canada, UK-AIR
+
+export function productFor(key, pageAds) {
+  const P = PRODUCTS[key];
+  const own = Object.entries(P.absorbs).filter(([, h]) => h === "self" || h === "auto").map(([id]) => id);
+  const out = { label: P.label, tip: P.tip };
+  if (P.box) out.box = P.box;
+  if (P.multi) out.multi = true;
+  const src = (s, extra) => { const o = { key: s.key, label: s.label, tip: s.tip }; if (s.layers) o.layers = s.layers; if (s.box) o.box = s.box; if (s.ads === false) o.ads = false; return Object.assign(o, extra || {}); };
+  const S = (k) => P.sources.find((s) => s.key === k);
+  const rest = (extras) => P.sources.slice(1).map((s) => src(s, extras && extras[s.key]));
+  if (key === "radar") {
+    out.sources = [src(P.sources[0], { layers: ["radar", "hdradar"], gate: ["hd-us", "hd-ca", "hd-de", "hd-jp"],   // the 1 km pictures have no loop: shown at Now only
+      pick: { type: "box", rules: [{ box: [HD.us], name: "NOAA 1 km" }, { box: [HD.ca], name: "Canada 1 km" }, { box: [HD.de], name: "DWD 1 km" }, { box: [HD.jp], name: "JMA 1 km" }], fallback: { name: "World composite" } } })].concat(rest());
+  } else if (key === "satellite") {
+    const gibsSrc = (layer) => [
+      src(P.sources[0], { pick: { type: "lon", rules: [
+        { lon: -75, name: "GOES-East", params: { [layer]: { source: 0, noTabs: true } } }, { lon: -137, name: "GOES-West", params: { [layer]: { source: 1, noTabs: true } } }, { lon: 140, name: "Himawari", params: { [layer]: { source: 2, noTabs: true } } }] } }),
+      ...P.sources.slice(1).map((s, i) => src(s, { params: { [layer]: { source: i, noTabs: true } } })),
+    ];
+    const tc = P.viewSources.truecolor;
+    out.views = P.views.map((v) => {
+      const o = { key: v.key, label: v.label, tip: v.tip, layers: v.layers };
+      if (v.key === "visible") o.sources = gibsSrc("satellite");
+      if (v.key === "infrared") o.sources = gibsSrc("infrared");
+      if (v.key === "truecolor") { o.sources = tc.map((t, i) => ({ key: t[0], label: t[1], tip: t[2], params: { truecolor: { source: Math.max(0, i - 1), noTabs: true } } })); o.sources[0].name = "VIIRS"; }
+      return o;
+    });
+  } else if (key === "warnings") {
+    // an ad page serves only the feeds whose licence allows ads (warnings.js already does this)
+    out.sources = [src(P.sources[0], { layers: ["warnings"], name: "All agencies", params: { warnings: { adsOnly: !!pageAds } } })].concat(rest());
+  } else if (key === "quakes") {
+    const q = (source) => ({ params: { quakes: { source } } });
+    out.sources = [src(P.sources[0], { layers: ["quakes"], params: { quakes: { source: "usgs" } }, pick: { type: "box", rules: [
+      { box: NZ, minZoom: 4, name: "GeoNet", layers: ["nz-quakes"], params: {} }, { box: AU, minZoom: 4, name: "Geoscience Australia", layers: ["au-quakes"], params: {} },
+      { box: EURO_MED, minZoom: 3, name: "EMSC", params: { quakes: { source: "emsc" } } }], fallback: { name: "USGS" } } })].concat(rest({ usgs: q("usgs"), emsc: q("emsc") }));
+  } else if (key === "fires") {
+    const fd = (mode) => ({ params: { "fire-detections": { mode } } });
+    out.sources = [src(P.sources[0], Object.assign({ layers: ["fire-detections"], name: "VIIRS" }, fd("viirs")))].concat(rest({ viirs: fd("viirs"), "goes-e": fd("East"), "goes-w": fd("West"), modis: { params: { fires: { source: 1, noTabs: true } } } }));
+  } else if (key === "airq") {
+    out.sources = [src(P.sources[0], { layers: ["aq-stations"], pick: { type: "box", rules: [{ box: OFFICIAL_AQ, name: "Official stations" }], fallback: { name: "Citizen sensors", layers: ["aq-sensors"] } } })].concat(rest());
+  } else if (key === "smoke") {
+    const ae = (i) => ({ params: { aerosol: { source: i, noTabs: true } } });
+    out.sources = [src(P.sources[0], { layers: ["smoke"], pick: { type: "box", rules: [{ box: NORTH_AMERICA, name: "NOAA smoke" }], fallback: Object.assign({ name: "MODIS", layers: ["aerosol"] }, ae(0)) } })].concat(rest({ modis: ae(0), omi: ae(1) }));
+  } else if (key === "disasters") {
+    out.sources = [src(P.sources[0], { layers: ["events"], name: "NASA events" })].concat(rest());
+  } else if (key === "volcanoes") {
+    out.sources = [src(P.sources[0], { layers: ["volcanoes"], pick: { type: "box", rules: [{ box: NZ, minZoom: 4, name: "GeoNet", layers: ["volcanoes", "nz-volcano"] }], fallback: { name: "NOAA and USGS" } } })].concat(rest());
+  } else if (key === "tides") {
+    out.sources = [src(P.sources[0], { layers: ["tides"], name: "NOAA" })].concat(rest());
+  } else if (P.views) {
+    const VP = { seasurface: { temp: { sst: { source: 0, noTabs: true } }, anomaly: { sst: { source: 1, noTabs: true } } } };
+    out.views = P.views.map((v) => { const o = { key: v.key, label: v.label, tip: v.tip, layers: v.layers }; if (v.ads === false) o.ads = false; if (v.box) o.box = v.box; const vp = VP[key] && VP[key][v.key]; if (vp) o.params = vp; return o; });
+  } else if (P.sources) throw new Error("product with sources and no Auto rule: " + key);
+  else out.layers = own;
+  void S;
+  return JSON.parse(JSON.stringify(out));
+}
+
+/** every layer id a product can switch on */
+export const layersOf = (pj) => {
+  const ids = new Set(pj.layers || []);
+  const walk = (list) => (list || []).forEach((x) => { (x.layers || []).forEach((i) => ids.add(i)); if (x.pick) { x.pick.rules.forEach((r) => (r.layers || []).forEach((i) => ids.add(i))); ((x.pick.fallback || {}).layers || []).forEach((i) => ids.add(i)); } walk(x.sources); });
+  walk(pj.sources); walk(pj.views);
+  return [...ids];
+};
+
+/** what a map page shows, from its layers (switched on at open) and extras (offered):
+ *    std      products of its own layers, then the standard products of its extras (rows in the list)
+ *    extras   the other products of its extras (inside the collapsed Extras row)
+ *    start    the products switched on at open; open = the view or source each opens on (/hd-radar opens Radar on National 1 km)
+ *    products the browser's copy of each, with the ads:false views and sources left out when the page's ads flag is true
+ *    fwd      layer id -> [product, role, key] for old links, stored state and Earthdar.activate(id) */
+export function pageProducts(page) {
+  const ads = !!page.ads, std = [], extras = [], start = [], open = {};
+  const add = (list, k) => { if (!list.includes(k)) list.push(k); };
+  for (const id of page.layers) {
+    const f = FATE[id]; if (!f) throw new Error(page.slug + ": layer without a product: " + id);
+    if (f.role === "retired") continue;
+    add(std, f.product); add(start, f.product);
+    const o = open[f.product] || (open[f.product] = {});
+    if (f.role === "view") { if (PRODUCTS[f.product].multi) (o.views = o.views || []).push(f.key); else if (!o.view) o.view = f.key; }
+    else if (f.role === "source" && !o.source) o.source = f.key;
+    const pr = (page.params || {})[id];
+    if (id === "aerosol" && pr && typeof pr.source === "number") o.source = ["modis", "omi"][pr.source];   // Smoke and Dust opens on the OMI aerosol index
+  }
+  for (const id of page.extras) {
+    const f = FATE[id]; if (!f) throw new Error(page.slug + ": layer without a product: " + id);
+    if (f.role === "retired" || std.includes(f.product)) continue;
+    add(PRODUCTS[f.product].std ? std : extras, f.product);
+  }
+  const products = {}, drop = [];
+  for (const k of std.concat(extras)) {
+    const pj = productFor(k, ads);
+    if (ads) {
+      const keep = (x) => x.ads !== false;
+      if (pj.views) { pj.views = pj.views.filter(keep); pj.views.forEach((v) => { if (v.sources) v.sources = v.sources.filter(keep); }); if (!pj.views.length) { drop.push(k); continue; } }
+      if (pj.sources) pj.sources = pj.sources.filter(keep);
+    }
+    products[k] = pj;
+  }
+  const kept = (list) => list.filter((k) => !drop.includes(k));
+  for (const k of Object.keys(open)) if (!Object.keys(open[k]).length || !products[k]) delete open[k];
+  const fwd = {};
+  for (const k of Object.keys(products)) for (const [id, how] of Object.entries(PRODUCTS[k].absorbs)) { const f = FATE[id]; fwd[id] = [k, f.role, f.key]; void how; }
+  return { start: kept(start), std: kept(std), extras: kept(extras), products, open, fwd };
+}

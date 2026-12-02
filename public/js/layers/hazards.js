@@ -205,7 +205,7 @@
   });
 
   /* ---------- US severe weather alerts (NWS) ---------- */
-  const SEV = { Extreme: [4, "#e03131", "EXT"], Severe: [3, "#f76707", "SEV"], Moderate: [2, "#fcc419", "MOD"] }, SEV_MIN = [1, "#74c0fc", "MIN"];
+  const SEV = { Extreme: [4, "#e03131", "Extreme"], Severe: [3, "#f76707", "Severe"], Moderate: [2, "#fcc419", "Moderate"] }, SEV_MIN = [1, "#74c0fc", "Minor"];
   Earthdar.register({
     id: "alerts", cat: "hazards", label: "US Alerts", title: "US Severe Weather Alerts", kind: "overlay", help: "US severe and extreme weather warnings (National Weather Service)",
     on(ctx) {

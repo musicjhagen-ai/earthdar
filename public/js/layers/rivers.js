@@ -165,7 +165,7 @@
       '<g font-family="IBM Plex Mono, monospace" font-size="9" fill="#000"><text x="' + L + '" y="9">' + fix(hi, dec) + " " + unit + '</text><text x="' + L + '" y="' + (H - 4) + '">' + Math.round((t1 - t0) / 3600) + ' h ago</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + fix(lo, dec) + " " + unit + " · now</text></g></svg>";
   }
 
-  const BADGE = ["", "LOW", "OK", "ACT", "MIN", "MOD", "MAJ"];
+  const BADGE = ["", "Low", "Normal", "Action", "Minor", "Moderate", "Major"];
   const kvHtml = (rows, E) => '<dl class="kv">' + rows.map((r) => "<dt>" + E(r[0]) + "</dt><dd>" + E(r[1]) + "</dd>").join("") + "</dl>";
   /** a gauge as the body of the side panel: category, the readings, the sparkline (spk: its svg or a short text, "" while it loads) */
   function bodyHtml(p, E, spk, catText) {

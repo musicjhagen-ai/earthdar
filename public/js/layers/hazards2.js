@@ -142,7 +142,7 @@
         if (p.threat) rows.push(["Threat", p.threat]);
         if (p.obs) rows.push(["Observatory", p.obs]);
         rows.push(["Location", where(c)]);
-        return { id: p.id, lngLat: c, time: hot ? Date.now() : 0, score: hot ? 10 + (ALERT_RANK[p.code] || 0) : 0, listed: !!hot, badge: p.code ? p.code.slice(0, 3) : "?", badgeColor: lite((ALERT[p.code] || ["#ced4da"])[0]), title: p.name, sub: (p.code ? p.code[0] + p.code.slice(1).toLowerCase() + " alert" : "Not monitored") + (p.region ? " · " + p.region : ""),
+        return { id: p.id, lngLat: c, time: hot ? Date.now() : 0, score: hot ? 10 + (ALERT_RANK[p.code] || 0) : 0, listed: !!hot, badge: p.code ? p.code[0] + p.code.slice(1).toLowerCase() : "?", badgeColor: lite((ALERT[p.code] || ["#ced4da"])[0]), title: p.name, sub: (p.code ? p.code[0] + p.code.slice(1).toLowerCase() + " alert" : "Not monitored") + (p.region ? " · " + p.region : ""),
           detail: { title: p.name, sub: "US volcano" + (p.region ? " · " + p.region : ""), rows, link: https(p.url) ? { href: p.url, label: "Observatory page" } : null } };
       };
       function publish() {
