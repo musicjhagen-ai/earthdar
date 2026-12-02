@@ -20,7 +20,7 @@ const live = process.argv.includes("--live-data");   // fetch /data/* and /api/*
 const base = arg("base") || "http://localhost:8960", only = arg("only") ? arg("only").split(",") : null, missing = process.argv.includes("--missing");
 const og = path.join(root, "public/og"); fs.mkdirSync(path.join(og, "thumbs"), { recursive: true });
 const list = PAGES.filter((p) => (!only || only.includes(p.slug)) && !(missing && fs.existsSync(path.join(og, p.slug + ".png"))));
-const HIDE = ".maplibregl-ctrl-top-right,.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left,.dock,.notice,.ad-slot{display:none!important}";
+const HIDE = ".maplibregl-ctrl-top-right,.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left,.dock,#layers,#bottom,#panel,#menu,.notice,.ad-slot{display:none!important}";
 
 let browser;
 const launch = async () => { browser = await chromium.launch({ channel: "msedge", args: ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); };
@@ -33,7 +33,7 @@ for (const p of list) {
   // the picture is the map alone: no top bar, layer strip or page text, so the map fills the whole frame from the start
   await page.addInitScript(() => {
     const s = document.createElement("style");
-    s.textContent = ".bar,.strip,.below,.noscript{display:none!important} :root{--bar:0px!important;--strip:0px!important} html,body{height:100%!important;overflow:hidden!important} .stage{height:100vh!important}";
+    s.textContent = ".bar,.strip,.below,.noscript{display:none!important} :root{--bar:0px!important} html,body{height:100%!important;overflow:hidden!important} .stage{height:100vh!important}";
     const add = () => document.documentElement.appendChild(s);
     if (document.documentElement) add();
     else new MutationObserver((_, o) => { if (document.documentElement) { add(); o.disconnect(); } }).observe(document, { childList: true });

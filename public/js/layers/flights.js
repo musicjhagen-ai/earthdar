@@ -1,4 +1,5 @@
-/* Live flights: adsb.lol through our /api/flights. Needs zoom 5+. */
+/* Live flights: adsb.lol through our /api/flights (one request covers a circle of at most 250 nautical miles around the center of the view, so the map must be zoomed in until the view fits
+   that circle; the first load zooms in by itself, later zooming out shows "Zoom in"). Click an aircraft: its detail opens in the side panel with a frame on the map. */
 Earthdar.register({
   id: "flights", cat: "transport", label: "Flights", title: "Live Flight Tracker", kind: "points", help: "Aircraft broadcasting ADS-B; zoom in to a region",
   on(ctx) {
@@ -12,31 +13,34 @@ Earthdar.register({
       map.addLayer({ id: "flights", type: "symbol", source: "flights", layout: { "icon-image": "plane", "icon-size": 0.7, "icon-rotate": ["get", "track"], "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true } });
     }
     map.setLayoutProperty("flights", "visibility", "visible");
-    const root = ctx.dock("flights"); root.innerHTML = '<div class="readout">Zoom in to see aircraft</div>';
-    const out = root.querySelector(".readout"); let busy = false;
+    const bar = ctx.filters([], { readout: true });
+    bar.readout("Zoom in"); s.bar = bar;
+    let busy = false, first = true, sel = null;
+    const rows = (p) => [["Altitude", p.alt != null ? Number(p.alt).toLocaleString() + " ft" : "--"], ["Speed", p.gs != null ? Math.round(p.gs) + " kt" : "--"], ["Heading", p.track != null ? Math.round(p.track) + "°" : "--"], ["Type", p.type || "--"], ["Registration", p.reg || "--"], ["Hex", String(p.hex || "").toUpperCase()]];
+    const show = (p, ll, fly) => ctx.detail({ lngLat: ll, fly, onClose: () => { sel = null; }, title: p.flight || p.hex, sub: [p.type, p.reg].filter(Boolean).join(" · "), rows: rows(p) });
+    const empty = { type: "FeatureCollection", features: [] };
     async function load() {
       if (busy) return;
-      if (map.getZoom() < 5) { out.textContent = "Zoom in to see aircraft"; map.getSource("flights").setData({ type: "FeatureCollection", features: [] }); return; }
+      const c = map.getCenter(), b = map.getBounds();
+      const need = Math.round(c.distanceTo(b.getNorthEast()) / 1852);
+      if (need > 250 && first && map.getZoom() >= 3) { first = false; map.easeTo({ zoom: map.getZoom() + Math.log2(need / 235), duration: 600 }); return; }
+      first = false;
+      if (need > 250 || map.getZoom() < 3) { bar.readout("Zoom in"); map.getSource("flights").setData(empty); return; }
       busy = true;
       try {
-        const c = map.getCenter(), b = map.getBounds();
-        const nm = Math.min(250, Math.max(20, Math.round(c.distanceTo(b.getNorthEast()) / 1852)));
-        const d = await ctx.getJSON("/api/flights?lat=" + c.lat.toFixed(1) + "&lon=" + c.lng.toFixed(1) + "&dist=" + nm);
+        const d = await ctx.getJSON("/api/flights?lat=" + c.lat.toFixed(1) + "&lon=" + c.lng.toFixed(1) + "&dist=" + Math.max(20, need));
         map.getSource("flights").setData({ type: "FeatureCollection", features: d.aircraft.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: a })) });
-        out.innerHTML = "<b>" + d.count.toLocaleString() + "</b>&nbsp;aircraft"; ctx.notice("");
+        bar.readout("<b>" + d.count.toLocaleString() + "</b>&nbsp;aircraft"); ctx.notice("");
+        if (sel) { const a = d.aircraft.find((x) => x.hex === sel); if (a) show(a, [a.lon, a.lat], false); }
       } catch (e) { ctx.notice("Flights unavailable"); }
       busy = false;
     }
     let t = null; s.moved = () => { clearTimeout(t); t = setTimeout(load, 600); };
     map.on("moveend", s.moved); load(); s.refresh = setInterval(load, 15000);
-    s.un = ctx.pointer("flights", (e) => {
-      const p = e.features[0].properties, E = ctx.esc;
-      ctx.popup(e.features[0].geometry.coordinates, "<b>" + E(p.flight || p.hex) + "</b>" + E([p.type, p.reg].filter(Boolean).join(" · ")) +
-        "<div class='m'>" + (p.alt != null ? Number(p.alt).toLocaleString() + " ft" : "alt --") + " · " + (p.gs != null ? Math.round(p.gs) + " kt" : "-- kt") + "</div>");
-    });
+    s.un = ctx.pointer("flights", (e) => { const p = e.features[0].properties; sel = p.hex; show(p, e.features[0].geometry.coordinates, true); });
   },
   off(ctx) {
-    clearInterval(ctx.state.refresh); ctx.map.off("moveend", ctx.state.moved); if (ctx.state.un) ctx.state.un();
+    clearInterval(ctx.state.refresh); if (ctx.state.bar) ctx.state.bar.remove(); ctx.map.off("moveend", ctx.state.moved); if (ctx.state.un) ctx.state.un();
     if (ctx.map.getLayer("flights")) ctx.map.setLayoutProperty("flights", "visibility", "none");
   },
 });

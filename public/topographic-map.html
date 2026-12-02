@@ -48,12 +48,20 @@
     <input type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"><ul hidden></ul>
   </form>
 </header>
-<nav class="strip tabs" id="strip" aria-label="Layers"></nav>
 
 <main class="stage">
   <div id="map" role="application" aria-label="Topographic Map with Contour Lines"></div>
   <div class="notice" id="notice" role="status" hidden></div>
-  <div class="dock" id="dock" hidden></div>
+  <nav id="layers" aria-label="Layers" hidden></nav>
+  <div id="bottom">
+    <div id="legend" hidden></div>
+    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div><div class="slot slot-ctl"></div></div>
+  </div>
+  <aside id="panel" aria-label="Details" hidden>
+    <div class="ph"><button type="button" class="back" aria-label="Back" title="Back (Esc)" hidden>&#9664;</button><h2></h2><button type="button" class="x" aria-label="Close" title="Close (Esc)">&times;</button></div>
+    <div class="pb"></div><div class="pf" hidden></div>
+  </aside>
+  <div id="menu" role="menu" hidden></div>
   <aside class="ad-slot" data-slot="map-corner" hidden></aside>
   <noscript><div class="noscript"><h2>Topographic Map with Contour Lines</h2><p>Topographic map of the world with contour lines labeled in meters or feet and shaded relief, with an interval that follows the zoom.</p><p>The interactive map needs JavaScript. Related maps: <a href="/terrain">3D Terrain</a>, <a href="/elevation">Elevation</a>, <a href="/true-color-earth">True Color</a>, <a href="/night-lights">Night Lights</a>, <a href="/tectonic-plates">Plates</a>, <a href="/time-zones">Time Zones</a>, <a href="/land-cover">Land Cover</a>. Data: Contour Lines Map, Hillshade Map, 3D Terrain Map, Elevation Map.</p></div></noscript>
 </main>

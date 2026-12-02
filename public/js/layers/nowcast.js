@@ -27,13 +27,9 @@
       s.on = true; s.buildId = 0; s.idx = 0; s.model = null; s.timer = null;
       const st = document.createElement("style"); st.textContent = STYLE; document.head.appendChild(st); s.style = st;
 
-      /* ----- dock: play / prev / next, slider across +0..+120 min, readout ----- */
-      const root = ctx.dock("nowcast");
-      root.innerHTML =
-        '<div class="tabs"><button data-a="prev" aria-label="Earlier">&#9664;</button><button data-a="play" aria-label="Play">&#9654;</button><button data-a="next" aria-label="Later">&#9654;&#9654;</button></div>' +
-        '<input type="range" min="0" max="' + STEPS + '" value="0" aria-label="Minutes ahead">' +
-        '<div class="readout">Loading radar</div>';
-      const range = root.querySelector("input"), readout = root.querySelector(".readout"), playBtn = root.querySelector('[data-a="play"]');
+      /* ----- the timeline bar: slider across Now .. +120 min ----- */
+      const tr = ctx.transport({ count: STEPS + 1, nowIndex: 0, onScrub: (i) => { stop(); show(i); }, onToggle: () => play(), onStep: (d) => { stop(); show(s.idx + d); }, onNow: () => { stop(); show(0); } });
+      s.tr = tr;
       const clock = (t) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
       /* ----- the picture: one image source whose picture is swapped per step; each step is encoded once (PNG blob) when first needed ----- */
@@ -62,10 +58,10 @@
         return rec.ready;
       }
       async function show(i) {
-        s.idx = Math.max(0, Math.min(STEPS, i)); range.value = s.idx;
+        s.idx = Math.max(0, Math.min(STEPS, i));
         const m = s.model; if (!m) return;
         const want = s.idx, g = gen;
-        readout.innerHTML = "<b>" + (want ? "+" + want * 10 + " min" : "Now") + "</b>&nbsp;" + E(clock(m.builtAt + want * 600000));
+        tr.update({ index: want, text: clock(m.builtAt + want * 600000), sub: want ? "+" + want * 10 + " min" : "Now" });
         const url = await ensure(want);
         if (!url || g !== gen || want !== s.idx || !ctx.isOn()) return;
         const src = map.getSource("nowcast-img");
@@ -75,16 +71,12 @@
           map.addLayer({ id: "nowcast-img", type: "raster", source: "nowcast-img", paint: { "raster-opacity": 0.85, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
         }
       }
-      function stop() { clearInterval(s.timer); s.timer = null; playBtn.innerHTML = "&#9654;"; playBtn.setAttribute("aria-label", "Play"); }
+      function stop() { clearInterval(s.timer); s.timer = null; tr.update({ playing: false }); }
       function play() {
         if (s.timer) return stop();
-        playBtn.innerHTML = "&#10074;&#10074;"; playBtn.setAttribute("aria-label", "Pause");
+        tr.update({ playing: true });
         s.timer = setInterval(() => show(s.idx >= STEPS ? 0 : s.idx + 1), 600);
       }
-      root.querySelector('[data-a="prev"]').onclick = () => { stop(); show(s.idx - 1); };
-      root.querySelector('[data-a="next"]').onclick = () => { stop(); show(s.idx + 1); };
-      playBtn.onclick = play;
-      range.oninput = () => { stop(); show(Number(range.value)); };
 
       /* ----- building the forecast ----- */
       let worker = null, pending = {};
@@ -205,6 +197,7 @@
       if (s.click) map.off("click", s.click);
       if (s.popup) s.popup.remove();
       if (s.removeImage) s.removeImage();
+      if (s.tr) s.tr.destroy();
       if (s.style) s.style.remove();
       map.getCanvas().style.cursor = "";
       delete Earthdar.nowcast;

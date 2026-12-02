@@ -23,8 +23,8 @@
       ".rd-legend{gap:8px}.rd-legend canvas{display:block;width:120px;height:12px;border:1px solid #000;flex:none}" +
       ".rd-legend span,.rd-key span{font:400 .8rem/1 var(--font-mono);font-variant-numeric:tabular-nums}" +
       ".rd-key{gap:6px}.rd-key i{display:inline-block;width:12px;height:12px;border:1px solid #000;flex:none}.rd-key i+span{margin-right:8px}" +
-      ".dock .rd-bands .tabs>button{min-width:46px;padding:0 10px}" +
-      "@media (max-width:640px){.rd-legend canvas{width:80px}.rd-legend,.rd-key{padding:0 10px}.dock .rd-bands .tabs>button{min-width:40px;padding:0 6px}}";
+      "#bar .rd-bands .tabs>button{min-width:46px;padding:0 10px}" +
+      "@media (max-width:640px){.rd-legend canvas{width:80px}.rd-legend,.rd-key{padding:0 10px}#bar .rd-bands .tabs>button{min-width:40px;padding:0 6px}}";
     document.head.appendChild(s);
   })();
 

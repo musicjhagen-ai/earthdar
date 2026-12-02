@@ -48,12 +48,20 @@
     <input type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"><ul hidden></ul>
   </form>
 </header>
-<nav class="strip tabs" id="strip" aria-label="Layers"></nav>
 
 <main class="stage">
   <div id="map" role="application" aria-label="Airport Weather and Flight Conditions Map"></div>
   <div class="notice" id="notice" role="status" hidden></div>
-  <div class="dock" id="dock" hidden></div>
+  <nav id="layers" aria-label="Layers" hidden></nav>
+  <div id="bottom">
+    <div id="legend" hidden></div>
+    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div><div class="slot slot-ctl"></div></div>
+  </div>
+  <aside id="panel" aria-label="Details" hidden>
+    <div class="ph"><button type="button" class="back" aria-label="Back" title="Back (Esc)" hidden>&#9664;</button><h2></h2><button type="button" class="x" aria-label="Close" title="Close (Esc)">&times;</button></div>
+    <div class="pb"></div><div class="pf" hidden></div>
+  </aside>
+  <div id="menu" role="menu" hidden></div>
   <aside class="ad-slot" data-slot="map-corner" hidden></aside>
   <noscript><div class="noscript"><h2>Airport Weather and Flight Conditions Map</h2><p>Every large and medium airport colored by its live flight category (VFR, MVFR, IFR, LIFR), with the decoded METAR and raw report.</p><p>The interactive map needs JavaScript. Related maps: <a href="/flights">Flights</a>, <a href="/fog-visibility">Fog</a>, <a href="/wind">Wind Map</a>, <a href="/satellite">Satellite</a>, <a href="/traffic-cameras">Traffic Cameras</a>, <a href="/traffic">Traffic</a>, <a href="/ships">Ships</a>, <a href="/trains">Trains</a>. Data: Airports and Flight Conditions, Live Flight Tracker, Visibility, Fog Risk and Cloud Base, Wind Forecast Map, Live Satellite Imagery.</p></div></noscript>
 </main>

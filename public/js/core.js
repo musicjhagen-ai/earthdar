@@ -1,11 +1,45 @@
-/* Earthdar core: the map (a 3D globe by default, or flat), the layer registry, the layer strip, the dock, and a reusable timeline for animated layers.
-   Every map page is static HTML (build-pages.mjs) that carries its own configuration as JSON in <script id="earthdar-page">:
-     { slug, title, cat, layers: [ids switched on at open], extras: [ids offered as tabs], view: {center, zoom}, params: {layerId: {...}}, defs: {id: {label, title, region?}} }
-   The strip shows this page's layers and extras; a regional one (it has a region) only while you look at or around that region (or while it is on).
-   A layer is registered by its own file (js/layers/*.js):
+/* Earthdar core: the map (a 3D globe by default, or flat), the layer registry, and the whole map-page interface.
+
+   THE INTERFACE (one shell for every map page; nothing in a layer file needs to draw its own chrome)
+     top bar   brand | page title | Maps | search                       (template)
+     left      #layers   the layer list: one connected vertical strip, active = green; overlays have a check box. A phone shows one chip
+                         (bottom bar, names the active layer) that opens the same list upward. Hidden when the page has one layer.
+     right     map controls, one connected column: + - | Globe Flat | Locate | Base map (basemaps.js adds the last one)
+     right     #panel    ONE side panel (a bottom sheet on a phone): place forecast, item list, item detail. Esc = back, then close.
+     bottom    #bar      ONE bar: timeline (Play, step, scrubber, time + age, Now) and/or the filter tabs of a live feed
+     bottom    #legend   directly above the bar, bottom-right: color bar + a unit button that cycles units
+   Every map page is static HTML (build-pages.mjs) that carries its configuration as JSON in <script id="earthdar-page">:
+     { slug, title, cat, layers: [ids switched on at open], extras: [ids offered in the list], view: {center, zoom}, params: {layerId: {...}}, defs: {id: {label, title, region?}} }
+   A regional layer (it has a region) is offered only while you look at or around that region (or while it is on).
+   Clicking a weather map (cat "weather", or a page that lists the "forecast" layer) opens the place forecast in the panel: there is no forecast layer to switch on.
+
+   A LAYER is registered by its own file (js/layers/*.js):
      Earthdar.register({ id, cat, label, title, kind: "field" | "overlay" | "points", help?, on(ctx), off(ctx) })
-   "field" layers cover the map (radar, wind, satellite...): only one at a time. Others sit on top, any number.
-   ctx gives a layer everything it needs: map, getJSON, notice, esc, store, params, dock (its own control strip), timeline(), popup(), isGlobe(). */
+   "field" layers cover the map (radar, satellite, one temperature map ...): only one at a time. Others sit on top, any number.
+
+   THE LAYER-FACING API (ctx, given to on(ctx) and off(ctx))
+     ctx.map, ctx.esc(s), ctx.store.get/set(k, v), ctx.getJSON(url), ctx.params, ctx.state (yours), ctx.isOn(), ctx.isGlobe(), ctx.notice(text) (a short message over the map; "" clears)
+     ctx.pointer(layerId, handler)         map click + hand cursor on a map layer; returns an unsubscribe function. Clicks on it never open the place forecast.
+     ctx.timeline(key, frames, opts)       raster frames: frames [{ time (s), tiles: [url] , label? }], opts { tileSize, maxzoom, opacity, start (index of "now"), fmt(time), attribution, before }.
+                                           Draws the bottom timeline bar (Play, step, scrubber, time + age, Now), keys Space / Left / Right / Home. Returns { show(i), stop(), destroy() }.
+     ctx.transport({ count, nowIndex, onScrub(i), onToggle(), onStep(d), onNow() })
+                                           the same bar for a layer that draws its own frames (wind fields, nowcast). Returns { update({ index, playing, text, sub }), destroy() }.
+     ctx.legend({ key?, lo, hi, grad | draw(canvas), unit, onUnit() })
+                                           the color bar above the bar. grad = CSS gradient; draw(canvas) paints your own (canvas is 150 x 12). lo / hi = the end labels (text).
+                                           unit = the label of the unit button (click calls onUnit(), then update({ unit })). A legend with the same key on two layers is drawn once. Returns { update(spec), remove() }.
+     ctx.filters([{ key, label, options: [[value, text], ...], value, onChange(value, all) }], { readout: true })
+                                           the filter tabs of a live feed in the bottom bar: one connected group per entry (label = the tooltip). With readout a text cell follows.
+                                           Returns { set(key, value), readout(html), remove() }.
+     ctx.setItems(items, { noun, sorts: [[label, compare]] })   a live feed's items as a LIST in the panel (items: { id, lngLat, time?, mag?..., badge, badgeColor, title, sub, detail }),
+                                           ctx.openItem(id) opens one; detail = { title, sub, rows: [[label, value]], link: { href, label }, onClose() }. A List tab is added to the bar.
+     ctx.detail({ lngLat, title, sub, rows, link, track })      a key / value detail in the panel, with the selected-item frame on the map (a live thing you clicked: aircraft, station ...).
+     ctx.panel.open({ title, body (html string) | node, footer (html), onBack(), onClose(), lngLat })   your own panel content; ctx.panel.close(); ctx.panel.isOpen().
+                                           onBack makes a back cell (Esc calls it); lngLat puts the selected-item frame on the map. Panel text is yours: escape it with ctx.esc.
+     ctx.mark(lngLat) / ctx.unmark()       the selected-item frame alone.
+     ctx.popup(lngLat, html)               LEGACY: the html (first <b>..</b> = the title) goes into the panel. On weather maps a layer's value (wind speed ...) is added to the place forecast.
+     ctx.dock(name)                        LEGACY: a bare element in the bottom bar. By name: "tl*" the timeline area, "legend" / "units" the legend area (a "units" row of tabs becomes one cycling
+                                           button), anything else the filter area. Old layers keep working through it; new code uses the calls above.
+   Window API: Earthdar.map, .register, .activate, .deactivate, .reload, .esc, .store, .getJSON, .notice, .page, .isGlobe, .openMenu(anchor, items, pick, side) (a small list menu, used by basemaps.js). */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -16,43 +50,45 @@
     set(k, v) { try { localStorage.setItem("earthdar." + k, v); } catch (e) {} },
   };
   async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); }
+  const phone = () => window.matchMedia("(max-width: 640px)").matches;
+
+  // icons: square, solid, 20 px
+  const ico = (d) => '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + d + '"/></svg>';
+  const I = window.EdIcons = {
+    play: ico("M6 3.5v13l11-6.5z"), pause: ico("M5 3.5h4v13H5zM11 3.5h4v13h-4z"),
+    prev: ico("M4 3.5h2v13H4zM17 3.5v13L7 10z"), next: ico("M14 3.5h2v13h-2zM3 3.5v13l10-6.5z"),
+  };
 
   let CFG;
-  try { CFG = JSON.parse($("earthdar-page").textContent); } catch (e) { CFG = { slug: "radar", layers: ["radar"], extras: [], view: { center: [-30, 25], zoom: 1.9 }, params: {}, defs: {} }; }
-  const defs = {};            // id -> definition (registered by the layer files)
-  const order = [];           // registration order
-  const on = new Set();       // active layer ids
-  const noticeTimers = {};
+  try { CFG = JSON.parse($("earthdar-page").textContent); } catch (e) { CFG = { slug: "radar", cat: "weather", layers: ["radar"], extras: [], view: { center: [-30, 25], zoom: 1.9 }, params: {}, defs: {} }; }
+  const defs = {}, order = [], on = new Set(), noticeTimers = {};
 
   /* ---------- the map ---------- */
   let proj = store.get("proj", "globe") === "flat" ? "mercator" : "globe";
   const box = $("map"), W = box.clientWidth || window.innerWidth, H = box.clientHeight || window.innerHeight;
-  const startZoom = CFG.view.zoom < 3 ? CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.5, Math.min(W, H) / 730))) : CFG.view.zoom;   // a whole-Earth view is scaled to the screen
+  // a whole-Earth view is scaled to the free part of the screen (the bottom bar takes about 70 px)
+  const startZoom = CFG.view.zoom < 3 ? CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.7, Math.min(W, H - 70) / 740))) : CFG.view.zoom;
   const minZ = () => (proj === "globe" ? 0.4 : 1);
   const map = new maplibregl.Map({
-    container: "map",
-    style: "https://tiles.openfreemap.org/styles/liberty",
+    container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
     center: CFG.view.center, zoom: Math.max(minZ(), startZoom), minZoom: minZ(), maxZoom: 14,
     attributionControl: { compact: true, customAttribution: 'Provided as is, no warranty. Not for safety-critical use. · <a href="/terms">Terms</a> · <a href="/sources">Sources</a> · <a href="/api" rel="nofollow">API</a>' },
     hash: "view",
   });
-  // the style is ready: draw as a globe (or flat), and let the layers start (they do not wait for every background tile)
   let styleReady = false, onStyle = null;
   map.once("style.load", () => { map.setProjection({ type: proj }); styleReady = true; if (onStyle) onStyle(); });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
-  // Globe | Flat: one connected pair in the zoom group, remembered
   class ProjControl {
     onAdd() {
       const c = (this.el = document.createElement("div"));
       c.className = "maplibregl-ctrl maplibregl-ctrl-group ctrl-proj";
-      const ico = (inner) => '<svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true">' + inner + "</svg>";
+      const ic = (inner) => '<svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true">' + inner + "</svg>";
       c.innerHTML =
-        '<button type="button" data-p="globe" title="Globe" aria-label="Globe">' + ico('<circle cx="10" cy="10" r="7.5"/><ellipse cx="10" cy="10" rx="3.2" ry="7.5"/><path d="M2.5 10h15"/>') + "</button>" +
-        '<button type="button" data-p="mercator" title="Flat map" aria-label="Flat map">' + ico('<rect x="2.5" y="4.5" width="15" height="11"/><path d="M2.5 10h15M8 4.5v11M13 4.5v11"/>') + "</button>";
+        '<button type="button" data-p="globe" title="Globe" aria-label="Globe">' + ic('<circle cx="10" cy="10" r="7.5"/><ellipse cx="10" cy="10" rx="3.2" ry="7.5"/><path d="M2.5 10h15"/>') + "</button>" +
+        '<button type="button" data-p="mercator" title="Flat map" aria-label="Flat map">' + ic('<rect x="2.5" y="4.5" width="15" height="11"/><path d="M2.5 10h15M8 4.5v11M13 4.5v11"/>') + "</button>";
       c.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setProj(b.dataset.p); });
-      this.paint();
-      return c;
+      this.paint(); return c;
     }
     onRemove() { this.el.remove(); }
     paint() { this.el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === proj))); }
@@ -64,11 +100,8 @@
     if (p === proj) return;
     proj = p; store.set("proj", p === "globe" ? "globe" : "flat");
     map.setMinZoom(minZ()); if (map.getZoom() < minZ()) map.setZoom(minZ());
-    map.setProjection({ type: p }); projCtl.paint();
-    map.fire("earthdar:projection", { type: p });
-    map.triggerRepaint();
+    map.setProjection({ type: p }); projCtl.paint(); map.fire("earthdar:projection", { type: p }); map.triggerRepaint();
   }
-  // true while the map is drawn as a globe (the globe turns into the flat map by itself when you zoom in close)
   const isGlobe = () => (map.transform && typeof map.transform.isGlobeRendering === "boolean" ? map.transform.isGlobeRendering : proj === "globe");
 
   function notice(key, text) {
@@ -78,18 +111,231 @@
     n.hidden = !all.length; n.textContent = all.join(" · ");
   }
 
-  /* ---------- timeline: lazy frames, play/pause, slider, readout ---------- */
-  // frames: [{ time (seconds), tiles: [url] | url-fn }], opts: { tileSize, maxzoom, opacity, fmt(time) }
+  /* ---------- the page furniture (static in templates/map.html) ---------- */
+  const stage = document.querySelector(".stage");
+  const slot = { time: stage.querySelector(".slot-time"), ctl: stage.querySelector(".slot-ctl"), chip: stage.querySelector(".slot-chip") };
+  const legendEl = $("legend"), barEl = $("bar"), panelEl = $("panel"), menuEl = $("menu"), bottomEl = $("bottom");
+  const rootStyle = document.documentElement.style;
+  const panelOpen = () => !panelEl.hidden;
+  const panelW = () => (panelOpen() && !phone() ? 340 : 0);
+  const pad = () => map.setPadding({ top: 0, left: 0, right: panelW(), bottom: Math.max(0, bottomEl.offsetHeight - 20) });
+  const sync = () => {
+    const has = (el) => [...el.children].some((c) => !c.hidden);
+    legendEl.hidden = !has(legendEl);
+    barEl.hidden = !(has(slot.time) || has(slot.ctl) || (!slot.chip.hidden && phone()));
+    rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px");
+  };
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => { rootStyle.setProperty("--dock-h", bottomEl.offsetHeight + "px"); rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px"); pad(); }).observe(bottomEl);
+    new ResizeObserver(() => rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px")).observe(barEl);
+  }
+
+  /* ---------- small popup menu (base map, ...) ---------- */
+  let menuAnchor = null;
+  function closeMenu() { menuEl.hidden = true; menuAnchor = null; }
+  function openMenu(anchor, items, pick, side) {
+    if (menuAnchor === anchor && !menuEl.hidden) return closeMenu();
+    menuAnchor = anchor;
+    menuEl.innerHTML = items.map((it) => '<button type="button" role="menuitem" data-id="' + esc(it.id) + '" aria-pressed="' + !!it.on + '" title="' + esc(it.title || it.label) + '">' + esc(it.label) + "</button>").join("");
+    menuEl.hidden = false;
+    const a = anchor.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    menuEl.style.left = menuEl.style.right = menuEl.style.top = menuEl.style.bottom = "auto";
+    if (side === "right") { menuEl.style.right = (s.right - a.left + 6) + "px"; menuEl.style.top = (a.top - s.top) + "px"; }
+    else { menuEl.style.left = (a.left - s.left) + "px"; menuEl.style.bottom = (s.bottom - a.top + 6) + "px"; }
+    menuEl.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; pick(b.dataset.id); closeMenu(); };
+  }
+  document.addEventListener("click", (e) => { if (!menuEl.hidden && !menuEl.contains(e.target) && !(menuAnchor && menuAnchor.contains(e.target))) closeMenu(); });
+
+  /* ---------- the side panel (bottom sheet on a phone) ---------- */
+  const P = { mode: null, list: false, point: null, sections: {}, marker: null, ring: null, owner: null, onBack: null, onClose: null, last: null };
+  function setPanel(open) {
+    panelEl.hidden = !open;
+    rootStyle.setProperty("--panel-w", panelW() + "px");
+    document.body.classList.toggle("has-panel", open);
+    pad(); syncListBtn();
+  }
+  function header(title, back) { panelEl.querySelector("h2").textContent = title; panelEl.querySelector(".back").hidden = !back; }
+  function clearMarks() { if (P.marker) { P.marker.remove(); P.marker = null; } if (P.ring) { P.ring.remove(); P.ring = null; } }
+  function reset() { P.mode = null; P.point = null; P.sections = {}; P.owner = null; P.onBack = null; P.onClose = null; pointSeq++; clearMarks(); }
+  function closePanel() {
+    const cb = P.onClose; const wasList = P.mode === "list" || P.mode === "detail";
+    reset(); setPanel(false); if (wasList && P.list) store.set("list.closed", "1");
+    if (cb) try { cb(); } catch (e) { console.error(e); }
+  }
+  function mark(lngLat) {
+    if (P.ring) P.ring.remove();
+    const el = document.createElement("div"); el.className = "sel-ring"; P.ring = new maplibregl.Marker({ element: el }).setLngLat(lngLat).addTo(map);
+  }
+  function unmark() { if (P.ring) { P.ring.remove(); P.ring = null; } }
+  panelEl.querySelector(".x").onclick = closePanel;
+  panelEl.querySelector(".back").onclick = () => back();
+  function back() { if (P.onBack) { const f = P.onBack; f(); } else if (P.mode === "detail" && P.list) showList(); else closePanel(); }
+  const bodyEl = () => panelEl.querySelector(".pb"), footEl = () => panelEl.querySelector(".pf");
+
+  /** the generic panel: ctx.panel.open */
+  function openPanel(owner, o) {
+    reset(); P.mode = "custom"; P.owner = owner; P.onBack = o.onBack || null; P.onClose = o.onClose || null;
+    header(o.title || "", !!o.onBack);
+    const pb = bodyEl(); pb.onclick = null; pb.innerHTML = "";
+    if (o.node) pb.appendChild(o.node); else pb.innerHTML = o.body || "";
+    const pf = footEl(); pf.onclick = null; pf.hidden = !o.footer; pf.innerHTML = o.footer || "";
+    if (o.lngLat) mark(o.lngLat);
+    setPanel(true);
+  }
+  // key / value detail (quake, aircraft ...)
+  function showDetail(d, fromList, owner) {
+    reset(); P.mode = "detail"; P.owner = owner || null; P.onClose = d.onClose || null;
+    header(d.title, !!(fromList && P.list));
+    const pb = bodyEl(); pb.onclick = null;
+    pb.innerHTML = (d.sub ? '<p class="sub">' + esc(d.sub) + "</p>" : "") +
+      '<dl class="kv">' + d.rows.map((r) => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>").join("") + "</dl>" +
+      (d.link && /^https:\/\//.test(d.link.href) ? '<a class="ext" href="' + esc(d.link.href) + '" target="_blank" rel="noopener">' + esc(d.link.label) + " &#8599;</a>" : "");
+    const pf = footEl(); pf.hidden = true; pf.innerHTML = ""; pf.onclick = null;
+    if (d.lngLat) { mark(d.lngLat); if (d.fly !== false && !phone()) map.easeTo({ center: d.lngLat, duration: 500 }); }
+    setPanel(true);
+  }
+  // list (quakes ...)
+  let items = [], itemOpts = {}, sortIdx = 0, listOwner = null;
+  function showList() {
+    reset(); P.mode = "list"; P.owner = listOwner;
+    header(items.length.toLocaleString() + " " + (itemOpts.noun || "items"), false);
+    const pb = bodyEl(), sorts = itemOpts.sorts || [];
+    const arr = items.slice(); if (sorts[sortIdx]) arr.sort(sorts[sortIdx][1]);
+    pb.innerHTML = (sorts.length > 1 ? '<div class="tabs sorts" role="group" aria-label="Sort">' + sorts.map((s, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (i === sortIdx) + '">' + esc(s[0]) + "</button>").join("") + "</div>" : "") +
+      (arr.length ? '<div class="rows">' + arr.slice(0, 200).map((it) => '<button type="button" class="row" data-id="' + esc(it.id) + '"><i class="badge" style="background:' + esc(it.badgeColor || "var(--sky-2)") + '">' + esc(it.badge) + '</i><span class="t">' + esc(it.title) + '</span><span class="s">' + esc(it.sub) + "</span></button>").join("") + "</div>" : '<p class="sub empty">' + esc(itemOpts.empty || "Nothing to show") + "</p>");
+    pb.onclick = (e) => {
+      const so = e.target.closest(".sorts button"); if (so) { sortIdx = Number(so.dataset.i); return showList(); }
+      const r = e.target.closest(".row"); if (r) openItem(r.dataset.id);
+    };
+    const pf = footEl(); pf.hidden = true; pf.onclick = null;
+    setPanel(true);
+  }
+  function openItem(id) {
+    const it = items.find((x) => x.id === id); if (!it) return;
+    showDetail(Object.assign({ lngLat: it.lngLat }, it.detail), true, listOwner);
+    if (phone()) map.easeTo({ center: it.lngLat, duration: 500 });
+  }
+  let listBtn = null;
+  function syncListBtn() { if (listBtn) listBtn.setAttribute("aria-pressed", String(panelOpen() && P.mode === "list")); }
+  function setItems(owner, newItems, opts) {
+    items = newItems; itemOpts = opts || {}; P.list = true; listOwner = owner;
+    if (!listBtn) {
+      const w = document.createElement("div"); w.className = "dock-part list-tab"; w.dataset.owner = owner;
+      w.innerHTML = '<div class="tabs"><button type="button" title="List">List</button></div>';
+      slot.ctl.insertBefore(w, slot.ctl.firstChild); listBtn = w.querySelector("button"); sync();
+      listBtn.onclick = () => { if (panelOpen() && P.mode === "list") closePanel(); else { store.set("list.closed", "0"); showList(); } };
+    }
+    if (P.mode === "list") showList();
+    else if (!P.mode && !phone() && store.get("list.closed", "0") !== "1") showList();
+    syncListBtn();
+  }
+  function dropItems(owner) {
+    if (listOwner !== owner) return;
+    items = []; P.list = false; listOwner = null;
+    if (listBtn) { listBtn.closest(".list-tab").remove(); listBtn = null; }
+    if (P.mode === "list" || P.mode === "detail") { reset(); setPanel(false); }
+  }
+
+  /* ---------- the place forecast: what is at the place you clicked ---------- */
+  const units = { t: store.get("u.t", "C"), w: store.get("u.w", "kmh") };
+  const T = (c) => (units.t === "F" ? Math.round(c * 1.8 + 32) + "°" : Math.round(c) + "°");
+  const WU = { kmh: [3.6, "km/h"], mph: [2.23694, "mph"], kt: [1.94384, "kt"], ms: [1, "m/s"] };
+  const Wd = (m) => Math.round(m * WU[units.w][0]);
+  const sym = (x) => (x || "").replace(/_(day|night|polartwilight)$/, "").replace(/partlycloudy/, "partly cloudy").replace(/clearsky/, "clear sky").replace(/([a-z])and([a-z])/g, "$1 and $2").replace(/^(light|heavy)/, "$1 ").replace(/(rain|snow|sleet)(showers?)/, "$1 $2").replace(/^(.)/, (c) => c.toUpperCase());
+  let pointSeq = 0;
+  async function showPoint(lngLat) {
+    reset(); const seq = pointSeq; P.mode = "point"; P.point = lngLat;
+    const el = document.createElement("div"); el.className = "sel-pin"; P.marker = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(lngLat).addTo(map);
+    const coords = Math.abs(lngLat.lat).toFixed(2) + (lngLat.lat >= 0 ? "° N" : "° S") + ", " + Math.abs(lngLat.lng).toFixed(2) + (lngLat.lng >= 0 ? "° E" : "° W");
+    header(coords, false);
+    const pb = bodyEl(); pb.onclick = null; pb.innerHTML = '<div class="sect"><p class="sub">Loading</p></div>';
+    const pf = footEl(); pf.hidden = false;
+    pf.innerHTML = '<div class="tabs"><button type="button" class="cycle" data-u="t" title="Units">' + (units.t === "F" ? "°F" : "°C") + '</button><button type="button" class="cycle" data-u="w" title="Units">' + WU[units.w][1] + '</button></div><span class="src"></span>';
+    pf.onclick = (e) => {
+      const b = e.target.closest(".cycle"); if (!b) return;
+      if (b.dataset.u === "t") units.t = units.t === "C" ? "F" : "C"; else { const k = Object.keys(WU); units.w = k[(k.indexOf(units.w) + 1) % k.length]; }
+      store.set("u.t", units.t); store.set("u.w", units.w); showPointData(P.last, seq);
+      pf.querySelector('[data-u="t"]').textContent = units.t === "F" ? "°F" : "°C"; pf.querySelector('[data-u="w"]').textContent = WU[units.w][1];
+    };
+    setPanel(true);
+    fetch("https://photon.komoot.io/reverse?lang=en&lat=" + lngLat.lat.toFixed(3) + "&lon=" + lngLat.lng.toFixed(3)).then((r) => r.json()).then((d) => {
+      if (seq !== pointSeq || !d.features || !d.features[0]) return; const p = d.features[0].properties;
+      const name = [p.name || p.city || p.county, p.state || p.country].filter(Boolean).join(", "); if (name) header(name, false);
+    }).catch(() => {});
+    try {
+      const d = await getJSON("/api/point?lat=" + lngLat.lat.toFixed(2) + "&lon=" + lngLat.lng.toFixed(2));
+      if (seq !== pointSeq) return; P.last = d; showPointData(d, seq);
+    } catch (e) { if (seq === pointSeq) setSection("9", '<p class="sub">Forecast unavailable here</p>'); }
+  }
+  function showPointData(d, seq) {
+    if (!d || seq !== pointSeq) return;
+    const now = d.series[0], rows = d.series.filter((_, i) => i % 3 === 0).slice(0, 9);
+    setSection("9",
+      '<div class="now"><b>' + T(now.temp) + "</b><span>" + esc(sym(now.symbol)) + "</span></div>" +
+      '<dl class="kv"><dt>Wind</dt><dd>' + Wd(now.wind) + " " + WU[units.w][1] + "</dd><dt>Humidity</dt><dd>" + Math.round(now.rh) + "%</dd><dt>Pressure</dt><dd>" + Math.round(now.pres) + " hPa</dd><dt>Cloud</dt><dd>" + Math.round(now.cloud) + "%</dd></dl>" +
+      '<table class="fc"><tr><th>Time</th><th>Temp</th><th>Wind</th><th>Rain</th></tr>' + rows.map((r) => "<tr><td>" + new Date(r.time).toLocaleTimeString([], { hour: "numeric" }) + "</td><td>" + T(r.temp) + "</td><td>" + Wd(r.wind) + "</td><td>" + (r.precip ? r.precip.toFixed(1) + " mm" : "") + "</td></tr>").join("") + "</table>");
+    const src = footEl().querySelector(".src"); if (src) src.textContent = d.credit || "";
+  }
+  function setSection(key, html) {
+    P.sections[key] = html;
+    bodyEl().innerHTML = Object.keys(P.sections).sort().map((k) => '<div class="sect">' + P.sections[k] + "</div>").join("");
+  }
+  // a layer popup (legacy): on a weather map a value joins the place forecast, anywhere else the html fills the panel
+  function popup(lngLat, html) {
+    const m = /^\s*<b[^>]*>([\s\S]*?)<\/b>([\s\S]*)$/.exec(html);
+    const near = P.mode === "point" && P.point && Math.abs(P.point.lat - lngLat.lat) < 0.01 && Math.abs(P.point.lng - lngLat.lng) < 0.01;
+    if (near) { setSection("0" + (m ? m[1].replace(/<[^>]+>/g, "") : "layer"), '<div class="layer-val">' + (m ? '<span class="lbl">' + m[1] + "</span>" + m[2] : html) + "</div>"); return { remove() {} }; }
+    reset(); P.mode = "html";
+    header(m ? m[1].replace(/<[^>]+>/g, "") : "Details", false);
+    const pb = bodyEl(); pb.onclick = null; pb.innerHTML = '<div class="sect layer-val">' + (m ? m[2] : html) + "</div>";
+    const pf = footEl(); pf.hidden = true; pf.onclick = null;
+    mark(lngLat); setPanel(true);
+    return { remove() { if (P.mode === "html") closePanel(); } };
+  }
+  const placeForecast = CFG.cat === "weather" || CFG.layers.concat(CFG.extras).includes("forecast");
+  const pointerLayers = new Set(["quakes", "flights", "events", "gdacs", "storms-pts", "sats", "alerts-fill"]);
+  map.on("click", (e) => {
+    if (!placeForecast || booting) return;
+    if (map.queryRenderedFeatures(e.point, { layers: [...pointerLayers].filter((l) => map.getLayer(l)) }).length) return;
+    showPoint(e.lngLat);
+  });
+
+  /* ---------- the transport: play, step, scrubber, time and age, Now ---------- */
+  const ctrls = [];                         // the controllers the keys can drive (the newest wins)
+  let current = null;
+  // only the newest timeline is shown (Rain Soon over Radar, a second wind field over the first); the older ones come back when it goes
+  function showNewest() { ctrls.forEach((k, i) => { k.root.hidden = i < ctrls.length - 1; }); sync(); }
+  function transport(ctx, o) {
+    const root = ctx.dock("tl");
+    root.innerHTML =
+      '<div class="tabs"><button type="button" data-a="prev" title="Back (Left arrow)" aria-label="Back">' + I.prev + '</button><button type="button" data-a="play" class="play" title="Play (Space)" aria-label="Play">' + I.play + '</button><button type="button" data-a="next" title="Forward (Right arrow)" aria-label="Forward">' + I.next + "</button></div>" +
+      '<div class="scrub"><input type="range" min="0" max="' + Math.max(0, o.count - 1) + '" value="0" aria-label="Time"><i class="now-mark"></i></div>' +
+      '<div class="readout">--</div><div class="tabs"><button type="button" data-a="now" title="Now (Home)">Now</button></div>';
+    const range = root.querySelector("input"), label = root.querySelector(".readout"), playBtn = root.querySelector('[data-a="play"]'), nowBtn = root.querySelector('[data-a="now"]'), mk = root.querySelector(".now-mark");
+    const nowIdx = o.nowIndex != null ? o.nowIndex : o.count - 1;
+    mk.style.setProperty("--f", o.count > 1 ? nowIdx / (o.count - 1) : 1);
+    const ctl = { toggle: () => o.onToggle(), step: (d) => o.onStep(d), now: () => o.onNow() };
+    root.querySelector('[data-a="prev"]').onclick = () => ctl.step(-1);
+    root.querySelector('[data-a="next"]').onclick = () => ctl.step(1);
+    nowBtn.onclick = ctl.now; playBtn.onclick = ctl.toggle;
+    range.oninput = () => o.onScrub(Number(range.value));
+    ctrls.push(ctl); current = ctl; ctl.root = root; showNewest();
+    return {
+      el: root,
+      update(s) {
+        if (s.index != null) { range.value = s.index; nowBtn.setAttribute("aria-pressed", String(s.index === nowIdx)); }
+        if (s.playing != null) { playBtn.innerHTML = s.playing ? I.pause : I.play; playBtn.setAttribute("aria-label", s.playing ? "Pause" : "Play"); }
+        if (s.text != null) label.innerHTML = "<b>" + esc(s.text) + "</b>" + (s.sub ? '<span class="sub">' + esc(s.sub) + "</span>" : "");
+      },
+      destroy() { const i = ctrls.indexOf(ctl); if (i >= 0) ctrls.splice(i, 1); current = ctrls[ctrls.length - 1] || null; root.remove(); showNewest(); sync(); },
+    };
+  }
+  // raster frames with their own play loop
   function timeline(ctx, key, frames, opts) {
     opts = opts || {};
     const made = new Set();
     let idx = 0, timer = null;
-    const root = ctx.dock("tl-" + key);
-    root.innerHTML =
-      '<div class="tabs"><button data-a="prev" aria-label="Earlier frame">&#9664;</button><button data-a="play" aria-label="Play">&#9654;</button><button data-a="next" aria-label="Later frame">&#9654;&#9654;</button></div>' +
-      '<input type="range" min="0" max="' + Math.max(0, frames.length - 1) + '" value="0" aria-label="Time">' +
-      '<div class="readout">--</div>';
-    const range = root.querySelector("input"), label = root.querySelector(".readout"), playBtn = root.querySelector('[data-a="play"]');
+    const nowIdx = opts.start != null ? opts.start : frames.length - 1;
     const lid = (i) => key + "-f" + i;
     function ensure(i) {
       if (i < 0 || i >= frames.length || made.has(i)) return;
@@ -97,76 +343,131 @@
       map.addSource(lid(i), { type: "raster", tiles: frames[i].tiles, tileSize: opts.tileSize || 256, maxzoom: opts.maxzoom || 7, attribution: opts.attribution || "" });
       map.addLayer({ id: lid(i), type: "raster", source: lid(i), paint: { "raster-opacity": 0, "raster-fade-duration": 0, "raster-resampling": opts.resampling || "linear" } }, opts.before === undefined ? firstSymbol() : opts.before);
     }
+    function rel(t) { const m = Math.round((t - Date.now() / 1000) / 60); if (Math.abs(m) < 3) return ""; return (m < 0 ? "−" : "+") + Math.abs(m) + " min"; }
+    const tr = transport(ctx, {
+      count: frames.length, nowIndex: nowIdx,
+      onScrub: (i) => { stop(); show(i); }, onToggle: () => play(), onStep: (d) => { stop(); show(idx + d); }, onNow: () => { stop(); show(nowIdx); },
+    });
     function show(i) {
       if (!frames.length) return;
       idx = Math.max(0, Math.min(frames.length - 1, i));
       ensure(idx); ensure(idx + 1);
-      range.value = idx;
       made.forEach((k) => { if (map.getLayer(lid(k))) map.setPaintProperty(lid(k), "raster-opacity", k === idx ? (opts.opacity || 0.85) : 0); });
-      label.innerHTML = "<b>" + esc((opts.fmt || defaultFmt)(frames[idx].time)) + "</b>" + (frames[idx].label ? "&nbsp;" + esc(frames[idx].label) : "");
+      tr.update({ index: idx, text: (opts.fmt || defaultFmt)(frames[idx].time), sub: frames[idx].label || rel(frames[idx].time) });
     }
-    function stop() { clearInterval(timer); timer = null; playBtn.innerHTML = "&#9654;"; playBtn.setAttribute("aria-label", "Play"); }
+    function stop() { clearInterval(timer); timer = null; tr.update({ playing: false }); }
     function play() {
       if (timer) return stop();
-      playBtn.innerHTML = "&#10074;&#10074;"; playBtn.setAttribute("aria-label", "Pause");
-      for (let i = 0; i < frames.length; i++) ensure(i);   // the whole loop is fetched only when you press play
+      tr.update({ playing: true });
+      for (let i = 0; i < frames.length; i++) ensure(i);
       timer = setInterval(() => show(idx >= frames.length - 1 ? 0 : idx + 1), 700);
     }
-    root.querySelector('[data-a="prev"]').onclick = () => { stop(); show(idx - 1); };
-    root.querySelector('[data-a="next"]').onclick = () => { stop(); show(idx + 1); };
-    playBtn.onclick = play;
-    range.oninput = () => { stop(); show(Number(range.value)); };
-    show(opts.start != null ? opts.start : frames.length - 1);
-    return {
-      stop, show,
-      destroy() {
-        stop();
-        made.forEach((k) => { if (map.getLayer(lid(k))) map.removeLayer(lid(k)); if (map.getSource(lid(k))) map.removeSource(lid(k)); });
-        made.clear(); root.remove();
-      },
-    };
+    show(nowIdx);
+    return { stop, show, destroy() { stop(); tr.destroy(); made.forEach((k) => { if (map.getLayer(lid(k))) map.removeLayer(lid(k)); if (map.getSource(lid(k))) map.removeSource(lid(k)); }); made.clear(); } };
   }
   function firstSymbol() { const l = map.getStyle().layers.find((x) => x.type === "symbol"); return l && l.id; }
   function defaultFmt(t) { return new Date(t * 1000).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
 
-  /* ---------- popups ---------- */
-  let popup = null;
-  function showPopup(lngLat, html, maxWidth) {
-    if (popup) popup.remove();
-    popup = new maplibregl.Popup({ maxWidth: maxWidth || "270px" }).setLngLat(lngLat).setHTML(html).addTo(map);
-    return popup;
+  /* ---------- the legend ---------- */
+  const shared = {};   // legends with the same key (the radar ramp of Radar and HD Radar) are drawn once
+  function legend(ctx, spec) {
+    if (spec.key && shared[spec.key]) { shared[spec.key].n++; const sh = shared[spec.key]; return { update() {}, remove() { if (--sh.n <= 0) { sh.h.remove(); delete shared[spec.key]; } } }; }
+    const el = ctx.dock("legend");
+    const paint = (s) => {
+      spec = Object.assign(spec, s || {});
+      el.innerHTML = '<div class="readout lg"><span class="lo">' + esc(spec.lo || "") + "</span>" + (spec.draw ? '<canvas width="150" height="12" aria-hidden="true"></canvas>' : '<i class="grad" style="background:' + esc(spec.grad || "none") + '"></i>') + '<span class="hi">' + esc(spec.hi || "") + "</span></div>" +
+        (spec.unit ? '<button type="button" class="cycle" title="Units">' + esc(spec.unit) + "</button>" : "");
+      if (spec.draw) spec.draw(el.querySelector("canvas"));
+      const cy = el.querySelector(".cycle"); if (cy) cy.onclick = () => { if (spec.onUnit) spec.onUnit(); };
+    };
+    paint();
+    const h = { update: paint, remove() { if (spec.key && shared[spec.key]) { if (--shared[spec.key].n > 0) return; delete shared[spec.key]; } el.remove(); sync(); } };
+    if (spec.key) shared[spec.key] = { n: 1, h };
+    return h;
   }
-  const hand = () => { map.getCanvas().style.cursor = "pointer"; };
-  const unhand = () => { map.getCanvas().style.cursor = ""; };
-  function pointer(layerId, handler) {
-    map.on("click", layerId, handler); map.on("mouseenter", layerId, hand); map.on("mouseleave", layerId, unhand);
-    return () => { map.off("click", layerId, handler); map.off("mouseenter", layerId, hand); map.off("mouseleave", layerId, unhand); };
+
+  /* ---------- the filter tabs of a live feed ---------- */
+  function filters(ctx, groups, opts) {
+    const el = ctx.dock("filters"), val = {};
+    groups.forEach((g) => { val[g.key] = g.value; });
+    el.innerHTML = groups.map((g) => '<div class="tabs" data-g="' + esc(g.key) + '" title="' + esc(g.label || "") + '">' + g.options.map((o) => '<button type="button" data-v="' + esc(o[0]) + '" aria-pressed="false">' + esc(o[1]) + "</button>").join("") + "</div>").join("") +
+      (opts && opts.readout ? '<div class="readout"></div>' : "");
+    const paint = () => el.querySelectorAll(".tabs").forEach((t) => t.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(val[t.dataset.g])))));
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-v]"); if (!b) return;
+      const k = b.parentElement.dataset.g, g = groups.find((x) => x.key === k); val[k] = b.dataset.v; paint();
+      if (g.onChange) g.onChange(b.dataset.v, Object.assign({}, val));
+    });
+    paint();
+    return { set(k, v) { val[k] = v; paint(); }, readout(html) { const r = el.querySelector(".readout"); if (r) r.innerHTML = html; }, remove() { el.remove(); sync(); } };
   }
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener("keydown", (e) => {
+    const tg = e.target, typing = tg && (tg.tagName === "TEXTAREA" || tg.tagName === "SELECT" || (tg.tagName === "INPUT" && tg.type !== "range"));
+    if (e.key === "Escape") {
+      if (!menuEl.hidden) return closeMenu();
+      const lay = $("layers"); if (lay.classList.contains("open")) return lay.classList.remove("open");
+      if (panelOpen() && !typing) return back();
+      return;
+    }
+    if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { const i = document.querySelector("#search input"); if (i) { e.preventDefault(); if (phone()) $("search").classList.add("open"); i.focus(); } return; }
+    if (typing || e.ctrlKey || e.metaKey || e.altKey || !current) return;
+    if (e.key === " " && tg.tagName !== "BUTTON") { e.preventDefault(); current.toggle(); }
+    else if (e.key === "ArrowLeft" && tg.tagName !== "INPUT") { e.preventDefault(); for (let n = e.shiftKey ? 6 : 1; n > 0; n--) current.step(-1); }
+    else if (e.key === "ArrowRight" && tg.tagName !== "INPUT") { e.preventDefault(); for (let n = e.shiftKey ? 6 : 1; n > 0; n--) current.step(1); }
+    else if (e.key === "Home") { e.preventDefault(); current.now(); }
+  });
 
   /* ---------- registry ---------- */
   function makeCtx(id) {
-    let row = null;
+    const parts = [];
     const c = {
       id, map, esc, store, getJSON, isOn: () => on.has(id), isGlobe,
       params: (CFG.params && CFG.params[id]) || {},
       notice: (t) => notice(id, t),
-      popup: showPopup, pointer, firstSymbol,
+      popup, pointer, firstSymbol,
       timeline: (key, frames, opts) => timeline(c, id + "-" + key, frames, opts),
+      transport: (o) => transport(c, o),
+      legend: (spec) => legend(c, spec),
+      filters: (groups, opts) => filters(c, groups, opts),
+      setItems: (list, opts) => setItems(id, list, opts), openItem,
+      detail: (d) => showDetail(d, false, id),
+      mark, unmark,
+      panel: { open: (o) => openPanel(id, o), close: () => { if (panelOpen()) closePanel(); }, isOpen: () => panelOpen() },
       dock(name) {
-        if (!row) { row = document.createElement("div"); row.className = "dock-row"; row.dataset.layer = id; $("dock").appendChild(row); }
         const el = document.createElement("div");
-        el.className = "dock-part"; el.dataset.name = name;
-        row.appendChild(el); syncDock();
-        return el;
+        el.className = "dock-part"; el.dataset.name = name; el.dataset.layer = id;
+        const target = /^tl/.test(name) ? slot.time : /^(legend|units)$/.test(name) ? legendEl : slot.ctl;
+        target.appendChild(el); parts.push(el);
+        if (name === "units") cycleUnits(el);
+        sync(); return el;
       },
-      clearDock() { if (row) row.remove(); row = null; syncDock(); },
+      clearDock() { parts.forEach((p) => p.remove()); parts.length = 0; sync(); },
       state: {},
     };
     return c;
   }
-  function syncDock() { $("dock").hidden = ![...$("dock").children].some((r) => !r.hidden); }
-  // the map's credits and buttons sit above the dock, whatever height it has
-  if (window.ResizeObserver) new ResizeObserver(() => { const d = $("dock"); document.documentElement.style.setProperty("--dock-h", (d.hidden ? 0 : d.offsetHeight) + "px"); }).observe($("dock"));
+  // a row of unit tabs (legacy dock("units")) becomes one cell that cycles through them
+  function cycleUnits(el) {
+    const build = () => {
+      const tabs = el.querySelector(".tabs"); if (!tabs) return;
+      const btns = [...tabs.querySelectorAll("button")]; if (!btns.length) return;
+      let cy = el.querySelector(".cycle");
+      if (!cy) { cy = document.createElement("button"); cy.type = "button"; cy.className = "cycle"; cy.title = "Units"; el.classList.add("cycled"); el.appendChild(cy); cy.onclick = () => { const bs = [...el.querySelectorAll(".tabs button")], i = bs.findIndex((b) => b.getAttribute("aria-pressed") === "true"); bs[(i + 1) % bs.length].click(); }; }
+      const cur = btns.find((b) => b.getAttribute("aria-pressed") === "true") || btns[0];
+      if (cy.textContent !== cur.textContent) cy.textContent = cur.textContent;
+    };
+    new MutationObserver(build).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    build();
+  }
+  const hand = () => { map.getCanvas().style.cursor = "pointer"; };
+  const unhand = () => { map.getCanvas().style.cursor = ""; };
+  function pointer(layerId, handler) {
+    pointerLayers.add(layerId);
+    map.on("click", layerId, handler); map.on("mouseenter", layerId, hand); map.on("mouseleave", layerId, unhand);
+    return () => { map.off("click", layerId, handler); map.off("mouseenter", layerId, hand); map.off("mouseleave", layerId, unhand); };
+  }
   function register(def) { defs[def.id] = def; order.push(def.id); def.ctx = null; }
   function activate(id) {
     const d = defs[id]; if (!d || on.has(id)) return;
@@ -175,51 +476,61 @@
     d.ctx = makeCtx(id);
     const fail = (e) => { console.error(id, e); if (d.ctx) d.ctx.notice("This layer failed to load"); };
     try { const r = d.on(d.ctx); if (r && r.catch) r.catch(fail); } catch (e) { fail(e); }
-    saveState(); renderStrip(true);
+    saveState(); renderLayers(true);
   }
   function deactivate(id) {
     const d = defs[id]; if (!d || !on.has(id)) return;
     try { d.off(d.ctx); } catch (e) { console.error(id, e); }
+    if (P.owner === id && panelOpen()) closePanel();
+    dropItems(id);
     d.ctx.notice(""); d.ctx.clearDock(); d.ctx = null; on.delete(id);
-    saveState(); renderStrip(true);
+    saveState(); renderLayers(true);
   }
   function toggle(id) { on.has(id) ? deactivate(id) : activate(id); }
-  // what you switched on is remembered per page (the page's own layers always open on)
   let booting = true;
   function saveState() { if (!booting) store.set("on." + CFG.slug, [...on].filter((id) => CFG.extras.includes(id)).join(",")); }
 
-  /* ---------- the strip: this page's layers and extras; a regional one only near its region ---------- */
-  const info = (id) => { const d = defs[id] || {}, c = CFG.defs[id] || {}; return { label: c.label || d.label || id, title: c.title || d.title || c.label || d.label || id, region: c.region || null, help: d.help || "" }; };
+  /* ---------- the layer list ---------- */
+  const info = (id) => { const d = defs[id] || {}, c = CFG.defs[id] || {}; return { label: c.label || d.label || id, title: c.title || d.title || c.label || d.label || id, region: c.region || null, help: d.help || "", kind: d.kind }; };
   const lonHit = (a0, a1, b0, b1) => [-360, 0, 360].some((k) => a0 + k <= b1 && a1 + k >= b0);
   /** is the view on or around one of the region boxes [w, s, e, n]: they overlap, and the view is not wider than about 4x the region (regions count as at least 6 degrees) */
   function nearRegion(boxes) {
     const b = map.getBounds(), c = map.getCenter(), w = b.getWest(), s = b.getSouth(), n = b.getNorth();
     let e = b.getEast(); if (e < w) e += 360;
     const view = Math.max((e - w) * Math.cos(c.lat * RAD), n - s);
-    return boxes.some(([bw, bs, be, bn]) => {
-      const size = Math.max((be - bw) * Math.cos(((bs + bn) / 2) * RAD), bn - bs, 6);
-      return view <= 4 * size && lonHit(w, e, bw, be) && s <= bn && n >= bs;
-    });
+    return boxes.some(([bw, bs, be, bn]) => { const size = Math.max((be - bw) * Math.cos(((bs + bn) / 2) * RAD), bn - bs, 6); return view <= 4 * size && lonHit(w, e, bw, be) && s <= bn && n >= bs; });
   }
-  let stripSig = "";
-  function renderStrip(force) {
-    const nav = $("strip");
-    const ids = CFG.layers.concat(CFG.extras).filter((id) => defs[id] && (on.has(id) || !info(id).region || nearRegion(info(id).region)));
-    on.forEach((id) => { if (!ids.includes(id)) ids.push(id); });
-    const sig = ids.map((id) => id + (on.has(id) ? "1" : "0")).join(",");
-    if (sig === stripSig && !force) return;
-    stripSig = sig; nav.innerHTML = "";
-    ids.forEach((id) => {
+  let sig = "";
+  function renderLayers(force) {
+    const nav = $("layers");
+    const ids = CFG.layers.concat(CFG.extras).filter((id) => id !== "forecast" && defs[id] && (on.has(id) || !info(id).region || nearRegion(info(id).region)));
+    on.forEach((id) => { if (!ids.includes(id) && id !== "forecast") ids.push(id); });
+    const s = ids.map((id) => id + (on.has(id) ? "1" : "0")).join(",");
+    if (s === sig && !force) return;
+    sig = s; nav.innerHTML = "";
+    nav.hidden = ids.length < 2; slot.chip.hidden = ids.length < 2;
+    // one exclusive group first (the maps of this page), then the overlays you can add (check boxes)
+    const first = ids.filter((id) => info(id).kind === "field" || CFG.layers.includes(id)), rest = ids.filter((id) => !first.includes(id));
+    const mk = (id, overlay) => {
       const i = info(id), b = document.createElement("button");
-      b.type = "button"; b.textContent = i.label; b.setAttribute("aria-pressed", String(on.has(id)));
-      b.title = i.help ? i.title + ": " + i.help : i.title;
-      b.onclick = () => toggle(id);
-      nav.appendChild(b);
-    });
+      b.type = "button"; b.setAttribute("aria-pressed", String(on.has(id))); b.title = i.help ? i.title + ": " + i.help : i.title;
+      b.innerHTML = "<span>" + esc(i.label) + "</span>" + (overlay ? '<i class="ck"></i>' : "");
+      b.onclick = () => { toggle(id); if (phone()) nav.classList.remove("open"); };
+      return b;
+    };
+    first.forEach((id) => nav.appendChild(mk(id, false)));
+    if (rest.length && first.length) nav.appendChild(document.createElement("hr"));
+    rest.forEach((id) => nav.appendChild(mk(id, true)));
+    // the phone chip names what is on
+    const act = first.find((id) => on.has(id)) || ids.find((id) => on.has(id));
+    slot.chip.innerHTML = '<button type="button" class="chip" aria-haspopup="true" title="Layers"><span>' + esc(act ? info(act).label : "Layers") + '</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4z"/></svg></button>';
+    slot.chip.firstChild.onclick = (e) => { e.stopPropagation(); nav.classList.toggle("open"); };
+    sync();
   }
+  document.addEventListener("click", (e) => { const nav = $("layers"); if (nav.classList.contains("open") && !nav.contains(e.target) && !slot.chip.contains(e.target)) nav.classList.remove("open"); });
 
   function reload(id) { if (on.has(id)) { deactivate(id); activate(id); } }
-  window.Earthdar = { map, register, activate, deactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD };
+  window.Earthdar = { map, register, activate, deactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu };
   window.addEventListener("DOMContentLoaded", boot);
   if (document.readyState !== "loading") setTimeout(boot, 0);
   let booted = false;
@@ -229,13 +540,10 @@
     const start = () => {
       const q = new URLSearchParams(location.search).get("layers");
       if (q) q.split(",").filter((x) => defs[x]).forEach(activate);
-      else {
-        CFG.layers.forEach(activate);
-        store.get("on." + CFG.slug, "").split(",").filter((x) => CFG.extras.includes(x) && defs[x]).forEach(activate);
-      }
-      booting = false; saveState(); renderStrip(true);
+      else { CFG.layers.forEach(activate); store.get("on." + CFG.slug, "").split(",").filter((x) => CFG.extras.includes(x) && defs[x]).forEach(activate); }
+      booting = false; saveState(); renderLayers(true);
       // regional layers come and go with the view: after every move, and once the map has its real size (first idle)
-      map.on("moveend", () => renderStrip(false)); map.on("idle", () => renderStrip(false)); map.on("resize", () => renderStrip(false));
+      map.on("moveend", () => renderLayers(false)); map.on("idle", () => renderLayers(false)); map.on("resize", () => { renderLayers(false); sync(); });
     };
     if (styleReady) start(); else onStyle = start;
     // the (i) starts minimized; Terms, Sources and API live inside it

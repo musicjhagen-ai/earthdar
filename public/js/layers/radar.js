@@ -19,7 +19,8 @@ Earthdar.register({
       attribution: 'Weather data via <a href="https://librewxr.net" target="_blank" rel="noopener">LibreWXR (librewxr.net)</a>',
       fmt: (t) => new Date(t * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
     });
+    ctx.state.legend = ctx.legend({ key: "rain", lo: "Light", hi: "Heavy", grad: "linear-gradient(90deg,#a8d8f0,#3b8ee0 22%,#2fbf4a 45%,#ffe34a 62%,#ff9a1f 76%,#e3281f 88%,#b4169a)" });
     ctx.state.refresh = setInterval(() => Earthdar.reload("radar"), 10 * 60 * 1000);
   },
-  off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.tl) ctx.state.tl.destroy(); },
+  off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.legend) ctx.state.legend.remove(); if (ctx.state.tl) ctx.state.tl.destroy(); },
 });

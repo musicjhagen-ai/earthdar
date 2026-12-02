@@ -46,16 +46,10 @@
   const bus = new Set();   // called when a unit changes
   const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 
-  /* ---------- one-time styles (legend in the dock) ---------- */
+  /* ---------- one-time styles (unit and mode tabs) ---------- */
   (function css() {
     const s = document.createElement("style");
-    s.textContent =
-      ".gfs-legend{gap:8px}.gfs-legend canvas{display:block;width:120px;height:12px;border:1px solid #000;flex:none}" +
-      ".gfs-legend canvas.alt{width:60px}" +
-      ".gfs-legend span{font:400 .8rem/1 var(--font-mono);font-variant-numeric:tabular-nums}" +
-      ".dock .gfs-units .tabs>button{min-width:48px;padding:0 10px}" +
-      ".dock .gfs-modes .tabs>button{min-width:84px;padding:0 12px}" +
-      "@media (max-width:640px){.gfs-legend canvas{width:80px}.gfs-legend canvas.alt{width:40px}.gfs-legend{padding:0 10px}}";
+    s.textContent = "#bar .gfs-units .tabs>button{min-width:48px;padding:0 10px}#bar .gfs-modes .tabs>button{min-width:84px;padding:0 12px}";
     document.head.appendChild(s);
   })();
 
@@ -236,27 +230,21 @@
   function join(ctx, man, m) {
     m.ctx = ctx; m.id = ctx.id;
     if (!clock.members.length) { clock.man = man; clock.idx = nearestIdx(man); clock.token++; Earthdar.map.on("click", onMapClick); }
-    const root = ctx.dock("tl");
-    root.innerHTML =
-      '<div class="tabs"><button data-a="prev" aria-label="Earlier">&#9664;</button><button data-a="play" aria-label="Play">&#9654;</button><button data-a="next" aria-label="Later">&#9654;&#9654;</button></div>' +
-      '<input type="range" min="0" max="' + (clock.man.hours.length - 1) + '" value="0" aria-label="Forecast time"><div class="readout">--</div>';
-    const range = root.querySelector("input"), label = root.querySelector(".readout"), pb = root.querySelector('[data-a="play"]');
-    root.querySelector('[data-a="prev"]').onclick = () => { stop(); go(clock.idx - 1); };
-    root.querySelector('[data-a="next"]').onclick = () => { stop(); go(clock.idx + 1); };
-    pb.onclick = play;
-    range.oninput = () => { stop(); go(Number(range.value)); };
-    m.sync = () => {
-      range.value = clock.idx; pb.innerHTML = clock.playing ? "&#10074;&#10074;" : "&#9654;"; pb.setAttribute("aria-label", clock.playing ? "Pause" : "Play");
-      label.innerHTML = "<b>" + Earthdar.esc(fmtValid(clock.idx)) + "</b>&nbsp;+" + clock.man.hours[clock.idx] + "&nbsp;h";
-    };
+    const tr = ctx.transport({
+      count: clock.man.hours.length, nowIndex: nearestIdx(clock.man),
+      onScrub: (i) => { stop(); go(i); }, onToggle: play, onStep: (d) => { stop(); go(clock.idx + d); }, onNow: () => { stop(); go(nearestIdx(clock.man)); },
+    });
+    m.sync = () => tr.update({ index: clock.idx, playing: clock.playing, text: fmtValid(clock.idx), sub: clock.man.hours[clock.idx] ? "+" + clock.man.hours[clock.idx] + " h" : "" });
+    m.tr = tr; const root = tr.el;
     m.root = root;
     clock.members.push(m); m.sync(); showTransport();
-    if (!catsHooked) { catsHooked = true; const nav = document.getElementById("cats"); if (nav) nav.addEventListener("click", () => setTimeout(showTransport, 0)); }
+    
   }
   function leave(m) {
     const i = clock.members.indexOf(m); if (i < 0) return;
     clock.members.splice(i, 1);
     if (!clock.members.length) { stop(); Earthdar.map.off("click", onMapClick); }
+    if (m.tr) { m.tr.destroy(); m.tr = null; }
     else showTransport();
   }
 
@@ -282,23 +270,19 @@
   /** A small color bar with the low and high value. spec(): { stops, text(v), unit, pow?, extra?: { stops, label } } is called again whenever units change.
       extra adds a second, shorter bar (rain and snow share one legend). */
   function legend(ctx, spec) {
-    const root = ctx.dock("legend");
-    root.innerHTML = '<div class="readout gfs-legend"><span class="lo"></span><canvas width="120" height="12"></canvas><span class="hi"></span><canvas class="alt" width="60" height="12" hidden></canvas><span class="alt2" hidden></span></div>';
-    const cv = root.querySelector("canvas"), cv2 = root.querySelector("canvas.alt"), lo = root.querySelector(".lo"), hi = root.querySelector(".hi"), l2 = root.querySelector(".alt2");
-    const bar = (c, stops, pow) => {
-      const g = c.getContext("2d"), n = c.width, lut = lutFrom(stops, n, pow), b8 = new Uint8Array(lut.buffer);
-      g.fillStyle = "#eaf6ff"; g.fillRect(0, 0, n, c.height);
-      for (let x = 0; x < n; x++) { g.fillStyle = "rgba(" + b8[x * 4] + "," + b8[x * 4 + 1] + "," + b8[x * 4 + 2] + "," + b8[x * 4 + 3] / 255 + ")"; g.fillRect(x, 0, 1, c.height); }
+    const bar = (c, stops, pow, x0, w) => {
+      const g = c.getContext("2d"), lut = lutFrom(stops, w, pow), b8 = new Uint8Array(lut.buffer);
+      for (let x = 0; x < w; x++) { g.fillStyle = "rgba(" + b8[x * 4] + "," + b8[x * 4 + 1] + "," + b8[x * 4 + 2] + "," + b8[x * 4 + 3] / 255 + ")"; g.fillRect(x0 + x, 0, 1, c.height); }
     };
-    const paint = () => {
+    const view = () => {
       const s = spec();
-      bar(cv, s.stops, s.pow);
-      lo.textContent = s.text(s.stops[0][0]); hi.textContent = s.text(s.stops[s.stops.length - 1][0]) + (s.unit ? " " + s.unit : "");
-      cv2.hidden = l2.hidden = !s.extra;
-      if (s.extra) { bar(cv2, s.extra.stops, s.pow); l2.textContent = s.extra.label; }
+      return { lo: s.text(s.stops[0][0]), hi: s.text(s.stops[s.stops.length - 1][0]) + (s.unit ? " " + s.unit : "") + (s.extra ? "  " + s.extra.label : ""),
+        draw: (c) => { const g = c.getContext("2d"); g.fillStyle = "#eaf6ff"; g.fillRect(0, 0, c.width, c.height); if (s.extra) { bar(c, s.stops, s.pow, 0, 100); bar(c, s.extra.stops, s.pow, 104, 46); } else bar(c, s.stops, s.pow, 0, c.width); } };
     };
-    bus.add(paint); paint();
-    return () => { bus.delete(paint); root.remove(); };
+    const h = ctx.legend(view());
+    const paint = () => h.update(view());
+    bus.add(paint);
+    return () => { bus.delete(paint); h.remove(); };
   }
 
   /* ---------- Wind particles (wind at 10 m, jet stream at 250 hPa) ---------- */

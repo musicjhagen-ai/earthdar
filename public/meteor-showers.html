@@ -48,12 +48,20 @@
     <input type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"><ul hidden></ul>
   </form>
 </header>
-<nav class="strip tabs" id="strip" aria-label="Layers"></nav>
 
 <main class="stage">
   <div id="map" role="application" aria-label="Meteor Shower Calendar and Map"></div>
   <div class="notice" id="notice" role="status" hidden></div>
-  <div class="dock" id="dock" hidden></div>
+  <nav id="layers" aria-label="Layers" hidden></nav>
+  <div id="bottom">
+    <div id="legend" hidden></div>
+    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div><div class="slot slot-ctl"></div></div>
+  </div>
+  <aside id="panel" aria-label="Details" hidden>
+    <div class="ph"><button type="button" class="back" aria-label="Back" title="Back (Esc)" hidden>&#9664;</button><h2></h2><button type="button" class="x" aria-label="Close" title="Close (Esc)">&times;</button></div>
+    <div class="pb"></div><div class="pf" hidden></div>
+  </aside>
+  <div id="menu" role="menu" hidden></div>
   <aside class="ad-slot" data-slot="map-corner" hidden></aside>
   <noscript><div class="noscript"><h2>Meteor Shower Calendar and Map</h2><p>The next meteor showers with their peak night, hourly rate and moon, and the latitudes where the radiant climbs high.</p><p>The interactive map needs JavaScript. Related maps: <a href="/stargazing">Stargazing</a>, <a href="/clouds">Clouds</a>, <a href="/day-night">Day &amp; Night</a>, <a href="/satellites">Satellites</a>, <a href="/iss-tracker">ISS Tracker</a>, <a href="/aurora">Aurora</a>, <a href="/rocket-launches">Launches</a>, <a href="/sunrise-sunset-moon">Sun &amp; Moon</a>. Data: Meteor Showers and Where to See Them, Stargazing Forecast, Cloud Cover Forecast, Day and Night on Earth.</p></div></noscript>
 </main>

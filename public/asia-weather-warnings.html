@@ -48,12 +48,20 @@
     <input type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"><ul hidden></ul>
   </form>
 </header>
-<nav class="strip tabs" id="strip" aria-label="Layers"></nav>
 
 <main class="stage">
   <div id="map" role="application" aria-label="Asia Weather Warnings"></div>
   <div class="notice" id="notice" role="status" hidden></div>
-  <div class="dock" id="dock" hidden></div>
+  <nav id="layers" aria-label="Layers" hidden></nav>
+  <div id="bottom">
+    <div id="legend" hidden></div>
+    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div><div class="slot slot-ctl"></div></div>
+  </div>
+  <aside id="panel" aria-label="Details" hidden>
+    <div class="ph"><button type="button" class="back" aria-label="Back" title="Back (Esc)" hidden>&#9664;</button><h2></h2><button type="button" class="x" aria-label="Close" title="Close (Esc)">&times;</button></div>
+    <div class="pb"></div><div class="pf" hidden></div>
+  </aside>
+  <div id="menu" role="menu" hidden></div>
   <aside class="ad-slot" data-slot="map-corner" hidden></aside>
   <noscript><div class="noscript"><h2>Asia Weather Warnings</h2><p>Official weather warnings from Asian weather services, including India, Indonesia, South Korea, Thailand, Saudi Arabia, Kazakhstan and Russia.</p><p>The interactive map needs JavaScript. Related maps: <a href="/weather-warnings">World Warnings</a>, <a href="/hurricanes">Hurricanes</a>, <a href="/disaster-alerts">Disasters</a>, <a href="/floods">Floods</a>, <a href="/earthquakes">Earthquakes</a>, <a href="/wildfires">Wildfires</a>, <a href="/volcanoes">Volcanoes</a>, <a href="/natural-events">Natural Events</a>. Data: Weather Warnings Worldwide, India Weather and Disaster Alerts, Hurricane, Typhoon and Cyclone Tracks, UN and EU Disaster Alerts (GDACS), River Flood Alerts (GloFAS).</p></div></noscript>
 </main>

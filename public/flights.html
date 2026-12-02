@@ -48,12 +48,20 @@
     <input type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"><ul hidden></ul>
   </form>
 </header>
-<nav class="strip tabs" id="strip" aria-label="Layers"></nav>
 
 <main class="stage">
   <div id="map" role="application" aria-label="Live Flight Tracker"></div>
   <div class="notice" id="notice" role="status" hidden></div>
-  <div class="dock" id="dock" hidden></div>
+  <nav id="layers" aria-label="Layers" hidden></nav>
+  <div id="bottom">
+    <div id="legend" hidden></div>
+    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div><div class="slot slot-ctl"></div></div>
+  </div>
+  <aside id="panel" aria-label="Details" hidden>
+    <div class="ph"><button type="button" class="back" aria-label="Back" title="Back (Esc)" hidden>&#9664;</button><h2></h2><button type="button" class="x" aria-label="Close" title="Close (Esc)">&times;</button></div>
+    <div class="pb"></div><div class="pf" hidden></div>
+  </aside>
+  <div id="menu" role="menu" hidden></div>
   <aside class="ad-slot" data-slot="map-corner" hidden></aside>
   <noscript><div class="noscript"><h2>Live Flight Tracker</h2><p>Live aircraft positions from community ADS-B receivers: callsign, type, altitude and speed of planes in the air right now.</p><p>The interactive map needs JavaScript. Related maps: <a href="/airport-weather">Airports</a>, <a href="/jet-stream">Jet Stream</a>, <a href="/wind">Wind Map</a>, <a href="/traffic-cameras">Traffic Cameras</a>, <a href="/traffic">Traffic</a>, <a href="/ships">Ships</a>, <a href="/trains">Trains</a>. Data: Live Flight Tracker, Airports and Flight Conditions, Jet Stream Wind Map, Wind Forecast Map.</p></div></noscript>
 </main>
@@ -80,7 +88,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"flights","title":"Live Flight Tracker","cat":"transport","layers":["flights"],"extras":["airports","jet","wind"],"view":{"center":[-96,38],"zoom":5.2},"params":{},"ads":true,"defs":{"flights":{"label":"Flights","title":"Live Flight Tracker"},"airports":{"label":"Airports","title":"Airports and Flight Conditions"},"jet":{"label":"Jet Stream","title":"Jet Stream Wind Map"},"wind":{"label":"Wind","title":"Wind Forecast Map"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"flights","title":"Live Flight Tracker","cat":"transport","layers":["flights"],"extras":["airports","jet","wind"],"view":{"center":[-96,38],"zoom":7},"params":{},"ads":true,"defs":{"flights":{"label":"Flights","title":"Live Flight Tracker"},"airports":{"label":"Airports","title":"Airports and Flight Conditions"},"jet":{"label":"Jet Stream","title":"Jet Stream Wind Map"},"wind":{"label":"Wind","title":"Wind Forecast Map"}}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
 <script src="/js/layers/flights.js"></script>

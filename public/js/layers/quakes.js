@@ -1,4 +1,4 @@
-/* Earthquakes: USGS worldwide feed. */
+/* Earthquakes: USGS worldwide feed or EMSC. The quakes are a list in the side panel (ctx.setItems); a dot or a row opens the detail there; the filters are the bottom bar (ctx.filters). */
 Earthdar.register({
   id: "quakes", cat: "hazards", label: "Earthquakes", title: "Live Earthquake Map", kind: "points", help: "Earthquakes colored by depth and sized by magnitude (USGS or EMSC)",
   on(ctx) {
@@ -12,46 +12,44 @@ Earthdar.register({
         "circle-opacity": 0.8, "circle-stroke-color": "#000", "circle-stroke-width": 1 } });
     }
     map.setLayoutProperty("quakes", "visibility", "visible");
-    const root = ctx.dock("quakes");
-    root.innerHTML =
-      '<div class="tabs" data-g="src"><button data-v="usgs">USGS</button><button data-v="emsc">EMSC</button></div>' +
-      '<div class="tabs" data-g="range"><button data-v="hour">Hour</button><button data-v="day">Day</button><button data-v="week">Week</button><button data-v="month">Month</button></div>' +
-      '<div class="tabs" data-g="min"><button data-v="all">All</button><button data-v="2.5">M2.5+</button><button data-v="4.5">M4.5+</button></div>' +
-      '<div class="readout">--</div>';
-    const count = root.querySelector(".readout");
-    function marks() { root.querySelectorAll(".tabs").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === s[g.dataset.g])))); }
+    ctx.legend({ lo: "0 km", hi: "700 km", grad: "linear-gradient(90deg,#ffd000,#ff7a00 10%,#d1001f 43%,#6a0013)" });
+    s.filters = ctx.filters([
+      { key: "range", label: "Time range", value: s.range, options: [["hour", "Hour"], ["day", "Day"], ["week", "Week"], ["month", "Month"]], onChange: (v) => { s.range = v; ctx.store.set("q.range", v); load(); } },
+      { key: "min", label: "Magnitude", value: s.min, options: [["all", "All"], ["2.5", "2.5+"], ["4.5", "4.5+"]], onChange: (v) => { s.min = v; ctx.store.set("q.min", v); load(); } },
+      { key: "src", label: "Source", value: s.src, options: [["usgs", "USGS"], ["emsc", "EMSC"]], onChange: (v) => { s.src = v; ctx.store.set("q.src", v); load(); } },
+    ]);
     async function emsc(s) {
       const ms = { hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6 }[s.range], mm = s.min === "all" ? 0 : s.min;
       const r = await ctx.getJSON("https://www.seismicportal.eu/fdsnws/event/1/query?format=json&limit=1000&orderby=time&minmag=" + mm + "&starttime=" + new Date(Date.now() - ms).toISOString().slice(0, 19));
-      const features = r.features.map((f) => ({ type: "Feature", geometry: { type: "Point", coordinates: [f.geometry.coordinates[0], f.geometry.coordinates[1]] },
-        properties: { mag: f.properties.mag, place: f.properties.flynn_region, time: Date.parse(f.properties.time), depth: f.properties.depth, tsunami: 0, url: "https://www.emsc-csem.org/Earthquake_information/earthquake.php?id=" + f.properties.source_id } }));
+      const features = r.features.map((f) => ({ type: "Feature", id: f.id, geometry: { type: "Point", coordinates: [f.geometry.coordinates[0], f.geometry.coordinates[1]] },
+        properties: { id: String(f.id || f.properties.source_id), mag: f.properties.mag, place: f.properties.flynn_region, time: Date.parse(f.properties.time), depth: f.properties.depth, tsunami: 0, url: "https://www.emsc-csem.org/Earthquake_information/earthquake.php?id=" + f.properties.source_id } }));
       return { type: "FeatureCollection", count: features.length, features };
     }
-    // USGS answers browsers directly (CORS open, cached 60 s), so the quake feed never touches our Worker
     async function usgs(s) {
       const d = await ctx.getJSON("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/" + s.min + "_" + s.range + ".geojson");
       const features = d.features.map((f) => ({ type: "Feature", id: f.id, geometry: f.geometry,
-        properties: { mag: f.properties.mag, place: f.properties.place, time: f.properties.time, depth: f.geometry && f.geometry.coordinates ? f.geometry.coordinates[2] : null, tsunami: f.properties.tsunami || 0, url: f.properties.url } }));
+        properties: { id: String(f.id), mag: f.properties.mag, place: f.properties.place, time: f.properties.time, depth: f.geometry && f.geometry.coordinates ? f.geometry.coordinates[2] : null, tsunami: f.properties.tsunami || 0, url: f.properties.url } }));
       return { type: "FeatureCollection", count: features.length, features };
     }
+    const depthColor = (d) => (d < 70 ? "#ffd000" : d < 300 ? "#ff7a00" : d < 700 ? "#d1001f" : "#6a0013");
+    const ago = (t) => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
+    const item = (f) => { const p = f.properties, E = ctx.esc; return {
+      id: p.id, lngLat: f.geometry.coordinates, time: p.time, mag: p.mag || 0,
+      badge: Number(p.mag).toFixed(1), badgeColor: depthColor(p.depth || 0), title: p.place || "Unknown place", sub: ago(p.time) + " · " + Math.round(p.depth || 0) + " km deep",
+      detail: { title: "M" + Number(p.mag).toFixed(1), sub: p.place || "", rows: [["Time", new Date(p.time).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })], ["Depth", Math.round(p.depth || 0) + " km"], ["Location", f.geometry.coordinates[1].toFixed(2) + ", " + f.geometry.coordinates[0].toFixed(2)]].concat(Number(p.tsunami) ? [["Tsunami", "Message issued"]] : []), link: /^https:\/\//.test(p.url || "") ? { href: p.url, label: "Details" } : null },
+    }; };
     async function load() {
       try {
         const d = s.src === "emsc" ? await emsc(s) : await usgs(s);
         map.getSource("quakes").setData(d);
-        count.innerHTML = "<b>" + d.count.toLocaleString() + "</b>&nbsp;quakes"; ctx.notice("");
+        ctx.setItems(d.features.map(item), { noun: "quakes", empty: "No quakes in this range", sorts: [["Newest", (a, b) => b.time - a.time], ["Largest", (a, b) => b.mag - a.mag]] });
+        ctx.notice("");
       } catch (e) { ctx.notice("Earthquakes unavailable"); }
     }
-    root.addEventListener("click", (e) => {
-      const v = e.target.dataset && e.target.dataset.v; if (!v) return;
-      const g = e.target.parentElement.dataset.g; s[g] = v; ctx.store.set("q." + g, v); marks(); load();
-    });
-    marks(); load();
+    load();
     s.refresh = setInterval(load, 60000);
     s.un = ctx.pointer("quakes", (e) => {
-      const f = e.features[0], p = f.properties, E = ctx.esc;
-      ctx.popup(f.geometry.coordinates, "<b>M" + Number(p.mag).toFixed(1) + "</b>" + E(p.place || "") +
-        "<div class='m'>" + new Date(p.time).toLocaleString() + "<br>depth " + Math.round(p.depth) + " km" + (Number(p.tsunami) ? "<br>tsunami message issued" : "") + "</div>" +
-        (/^https:\/\//.test(p.url || "") ? "<a href='" + E(p.url) + "' target='_blank' rel='noopener'>details</a>" : ""));
+      ctx.openItem(e.features[0].properties.id);
     });
   },
   off(ctx) {

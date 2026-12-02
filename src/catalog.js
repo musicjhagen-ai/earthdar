@@ -573,7 +573,7 @@ const PAGE_DEFS = [
   // ================= Transport
   { slug: "flights", title: "Live Flight Tracker", menu: "Flights", cat: "transport", tag: "Live",
     description: "Live aircraft positions from community ADS-B receivers: callsign, type, altitude and speed of planes in the air right now.",
-    layers: ["flights"], extras: ["airports", "jet", "wind"], view: { center: [-96, 38], zoom: 5.2 },
+    layers: ["flights"], extras: ["airports", "jet", "wind"], view: { center: [-96, 38], zoom: 7 },
     keywords: "plane planes aircraft airplanes adsb flightradar airport callsign" },
   { slug: "traffic-cameras", title: "Live Traffic Cameras", menu: "Traffic Cameras", cat: "transport", tag: "Live",
     description: "Thousands of live road cameras on one map: California, London, Finland, Hong Kong, British Columbia, New Zealand, Austin and more.",

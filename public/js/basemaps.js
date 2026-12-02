@@ -6,7 +6,7 @@
    labels stays under the labels; one that sat on top stays on top. MapLibre applies the change as a diff, so nothing the app drew is reloaded.
 
    Self-mounting: this file only needs a <script src="/js/basemaps.js"></script> anywhere after core.js. It waits for window.Earthdar and the map's style, adds one
-   connected tab group (Map | Light | Dark | Satellite) to the map's bottom-left, and restores the base map you chose last time (localStorage "earthdar.base").
+   button (a list: Map, Light, Dark, Satellite) to the map controls column (top right), and restores the base map you chose last time (localStorage "earthdar.base").
    Licenses: OpenFreeMap styles and tiles: free, commercial use allowed, credit "OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap" (added by MapLibre from the style).
    Satellite: tiles.versatiles.org (Sentinel-2 CC BY 4.0, NASA Blue Marble public domain, national orthophotos under open licenses), credit link versatiles.org/sources. */
 (function () {
@@ -100,36 +100,22 @@
   }
   let pending = null;
 
-  /* ---------- the control: connected tabs, square, bottom-left of the map (above the dock) ---------- */
-  function injectCss() {
-    if (document.getElementById("ed-base-css")) return;
-    const st = document.createElement("style"); st.id = "ed-base-css";
-    st.textContent =
-      ".ctrl-base { display: flex; }" +
-      ".ctrl-base button { width: auto !important; min-width: 0; height: 29px; padding: 0 10px; margin: 0; border: 0; background: var(--sky-2, #b4dbf5); color: #000; cursor: pointer; font: 700 .8rem/1 var(--font-head, system-ui); letter-spacing: .08em; text-transform: uppercase; }" +
-      ".ctrl-base button + button { border-top: 0 !important; border-left: 1px solid #000 !important; }" +
-      ".ctrl-base button:hover { background: var(--paper, #eaf6ff); }" +
-      '.ctrl-base button[aria-pressed="true"] { background: var(--green, #2fb457); }' +
-      '@media (max-width: 640px) { .ctrl-base button { padding: 0 8px; font-size: .74rem; letter-spacing: .05em; } }';
-    document.head.appendChild(st);
-  }
+  /* ---------- the control: one button in the map controls column (top right); it opens a short list to its left ---------- */
   class BaseControl {
     onAdd() {
       const c = (this.el = document.createElement("div"));
-      c.className = "maplibregl-ctrl maplibregl-ctrl-group ctrl-base";
-      c.setAttribute("role", "group"); c.setAttribute("aria-label", "Base map");
-      c.innerHTML = TABS.map((id) => { const b = byId(id); return '<button type="button" data-b="' + id + '" title="' + b.title + '" aria-label="' + b.title + '">' + b.label + "</button>"; }).join("");
-      c.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set(b.dataset.b); });
-      this.paint();
+      c.className = "maplibregl-ctrl maplibregl-ctrl-group ctrl-basebtn";
+      c.innerHTML = '<button type="button" title="Base map" aria-label="Base map" aria-haspopup="true"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><path d="M10 3l7.5 4-7.5 4-7.5-4z"/><path d="M2.5 10.5l7.5 4 7.5-4M2.5 13.5l7.5 4 7.5-4"/></svg></button>';
+      c.firstChild.onclick = (e) => { e.stopPropagation(); window.Earthdar.openMenu(c.firstChild, TABS.map((id) => ({ id, label: byId(id).label, title: byId(id).title, on: id === cur })), (id) => set(id), "right"); };
       return c;
     }
     onRemove() { this.el.remove(); }
-    paint() { this.el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.b === cur))); }
+    paint() {}
   }
   function mount(position) {
     if (!map) return;
-    unmount(); injectCss();
-    ctl = new BaseControl(); map.addControl(ctl, position || "bottom-left");
+    unmount();
+    ctl = new BaseControl(); map.addControl(ctl, position || "top-right");
   }
   function unmount() { if (ctl) { map.removeControl(ctl); ctl = null; } }
 

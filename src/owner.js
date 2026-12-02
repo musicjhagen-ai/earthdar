@@ -163,7 +163,7 @@ async function stats(env, url) {
   const site = await loadSite(env), need = [];
   if (!env.CF_ANALYTICS_TOKEN) need.push("CF_ANALYTICS_TOKEN");
   if (!env.CF_ACCOUNT_ID) need.push("CF_ACCOUNT_ID");
-  if (!site.stats.token) need.push("beacon token");
+  if (!site.stats.token && !site.stats.tag) need.push("site tag");   // automatic Web Analytics setup has a site tag and no beacon token
   if (need.length) return { connected: false, need };
   const tag = await siteTag(env, site);
   if (!tag) return { connected: false, need: ["site tag"] };
@@ -171,7 +171,8 @@ async function stats(env, url) {
   const vars = { acc: env.CF_ACCOUNT_ID, from: from.toISOString(), to: to.toISOString(), tag };
   const dim = range === "24h" ? "datetimeHour" : "date";
   const [main, series] = await Promise.allSettled([gql(env, STATS_Q, vars), gql(env, seriesQ(dim), vars)]);
-  if (main.status === "rejected") return { connected: false, need: [], error: main.reason.message };
+  if (main.status === "rejected") { console.error("owner stats query failed: " + main.reason.message); return { connected: false, need: [], error: main.reason.message }; }
+  if (series.status === "rejected") console.error("owner stats series failed: " + series.reason.message);
   const a = main.value, list = (rows, empty) => (rows || []).map((r) => ({ k: Object.values(r.dimensions)[0] || empty, n: r.count }));
   const t = (a.total && a.total[0]) || { count: 0, sum: { visits: 0 } };
   return {
@@ -190,13 +191,13 @@ async function usage(env) {
     gql(env, RQ, { acc: env.CF_ACCOUNT_ID, from: yest.toISOString(), to: now.toISOString() }),
   ]);
   const out = { connected: true, limit: FREE_REQUESTS, r2Limit: FREE_R2_BYTES, requests: null, errors: null, r2: null, buckets: [] };
-  if (w.status === "fulfilled") { out.requests = 0; out.errors = 0; for (const x of w.value.w || []) { out.requests += x.sum.requests; out.errors += x.sum.errors; } } else out.requestsError = w.reason.message;
+  if (w.status === "fulfilled") { out.requests = 0; out.errors = 0; for (const x of w.value.w || []) { out.requests += x.sum.requests; out.errors += x.sum.errors; } } else { out.requestsError = w.reason.message; console.error("owner usage workers query failed: " + w.reason.message); }
   if (r.status === "fulfilled") {
     const by = {};
     for (const x of r.value.r || []) { const b = x.dimensions.bucketName; by[b] = Math.max(by[b] || 0, x.max.payloadSize + x.max.metadataSize); }
     out.buckets = Object.entries(by).map(([name, bytes]) => ({ name, bytes }));
     out.r2 = out.buckets.reduce((s, b) => s + b.bytes, 0);
-  } else out.r2Error = r.reason.message;
+  } else { out.r2Error = r.reason.message; console.error("owner usage r2 query failed: " + r.reason.message); }
   return out;
 }
 async function jobs(env) {

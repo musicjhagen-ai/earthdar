@@ -49,12 +49,20 @@
     <input type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"><ul hidden></ul>
   </form>
 </header>
-<nav class="strip tabs" id="strip" aria-label="Layers"></nav>
 
 <main class="stage">
   <div id="map" role="application" aria-label="Mérida Weather Radar"></div>
   <div class="notice" id="notice" role="status" hidden></div>
-  <div class="dock" id="dock" hidden></div>
+  <nav id="layers" aria-label="Layers" hidden></nav>
+  <div id="bottom">
+    <div id="legend" hidden></div>
+    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div><div class="slot slot-ctl"></div></div>
+  </div>
+  <aside id="panel" aria-label="Details" hidden>
+    <div class="ph"><button type="button" class="back" aria-label="Back" title="Back (Esc)" hidden>&#9664;</button><h2></h2><button type="button" class="x" aria-label="Close" title="Close (Esc)">&times;</button></div>
+    <div class="pb"></div><div class="pf" hidden></div>
+  </aside>
+  <div id="menu" role="menu" hidden></div>
   <aside class="ad-slot" data-slot="map-corner" hidden></aside>
   <noscript><div class="noscript"><h2>Mérida Weather Radar</h2><p>Mérida weather radar: live rain and snow map for Mérida, Yucatan, Mexico, with a 30-minute forecast and the next 24 hours.</p><p>The interactive map needs JavaScript. Related maps: <a href="/mexico-weather-radar">Mexico Radar</a>, <a href="/radar">World Radar</a>, <a href="/rain-next-2-hours">Rain Soon</a>, <a href="/weather-forecast">Forecast</a>. Data: Live Weather Radar, Rain in the Next 2 Hours, Weather Forecast for Any Place.</p></div></noscript>
 </main>

@@ -4,7 +4,7 @@
 .aq-unit { display: flex; align-items: center; padding: 0 12px; white-space: nowrap; font: 400 .8rem/1 var(--font-mono); background: var(--paper); border-right: 1px solid var(--ink); }
 .aq-legend i { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-width: 46px; padding: 0 8px; border-left: 1px solid var(--ink); font: 400 .8rem/1 var(--font-mono); font-style: normal; color: #000; white-space: nowrap; }
 .aq-unit + i, .aq-legend i:first-child { border-left: 0; }
-.dock .tabs > button[data-v="ug"] { text-transform: none; }
+#bar .tabs > button[data-v="ug"] { text-transform: none; }
 .aq-img { display: flex; align-items: center; padding: 2px 8px; background: #fff; }
 .aq-img img { display: block; height: 44px; width: auto; max-width: 100%; }
 .dock-part .aq-legend { width: 100%; }

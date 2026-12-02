@@ -2,7 +2,7 @@
    ads on for this page. Loaded with defer. Without placeholders it does nothing at all, not even a request.
      landing page   landing-top, landing-bottom   a clean full-width slot between sections
      category page  category                      the same
-     map page       map-corner                    a small square collapsible box under the map controls, never over the map's own controls
+     map page       map-corner                    a small square collapsible box at the bottom-left of the map above the bar (a tab at the top-left on a phone), never over the map's own controls
    Rules enforced here (the Worker enforces them too, in /data/site.json):
      - ads must be On globally, with a publisher ID and a slot ID for this placement
      - a map page shows ads only if its catalog flag (page.ads in <script id="earthdar-page">) is true AND the owner listed its slug
@@ -92,15 +92,9 @@
         bar.appendChild(btn);
         if (collapsed) aside.classList.add("collapsed"); else aside.classList.add("pending");
         paint();
-        // sit just under the map's own controls (zoom, globe/flat, locate), whatever their height
-        const place = () => {
-          const ctl = document.querySelector(".maplibregl-ctrl-top-right");
-          if (ctl && stage) aside.style.top = Math.round(ctl.getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 10) + "px";
-        };
-        place(); window.addEventListener("resize", place); setTimeout(place, 600); setTimeout(place, 2500);
         // hide while a layer whose data does not allow ads is on
         const bad = {}; (ads.block || []).forEach((id) => { if (page.defs && page.defs[id]) bad[page.defs[id].label] = 1; });
-        const strip = document.getElementById("strip");
+        const strip = document.getElementById("layers");
         if (strip && Object.keys(bad).length) {
           const check = () => {
             const hit = Array.prototype.some.call(strip.querySelectorAll('button[aria-pressed="true"]'), (b) => bad[b.textContent]);

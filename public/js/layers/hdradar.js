@@ -22,9 +22,10 @@ Earthdar.register({
       const f = t[0];  // newest first
       add("hd-jp", { src: { tiles: ["https://www.jma.go.jp/bosai/jmatile/data/nowc/" + f.basetime + "/none/" + f.validtime + "/surf/hrpns/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 10 }, attribution: "Radar: Japan Meteorological Agency" }, [122, 20, 150, 47]);
     } catch (e) { /* Japan unavailable: the other regions still work */ }
-    ctx.dock("info").innerHTML = '<div class="readout">USA · Canada · Germany · Japan, latest</div>';
+    ctx.state.legend = ctx.legend({ key: "rain", lo: "Light", hi: "Heavy", grad: "linear-gradient(90deg,#a8d8f0,#3b8ee0 22%,#2fbf4a 45%,#ffe34a 62%,#ff9a1f 76%,#e3281f 88%,#b4169a)" });
   },
   off(ctx) {
+    if (ctx.state.legend) ctx.state.legend.remove();
     (ctx.state.ids || []).forEach((id) => { if (ctx.map.getLayer(id)) ctx.map.removeLayer(id); if (ctx.map.getSource(id)) ctx.map.removeSource(id); });
   },
 });
