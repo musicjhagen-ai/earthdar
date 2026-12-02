@@ -323,7 +323,9 @@ function cityPage(c) {
   const lists = [{ id: "nearby", title: "Nearby cities", items: nearby }];
   const rel = [pageBySlugLocal(r.page), pageBySlugLocal("radar"), pageBySlugLocal("rain-next-2-hours"), pageBySlugLocal("weather-forecast")].filter(Boolean).filter((q, i, a) => a.indexOf(q) === i);
   return renderMap({
-    slug: "radar/" + c.slug, title: c.name + " Weather Radar", seoTitle, description, cat: "weather-radar", layers: ["radar"], extras, view: { center: [c.lon, c.lat], zoom: c.pop > 2e6 ? 8 : 8.6 }, params: {}, ads: false,
+    slug: "radar/" + c.slug, title: c.name + " Weather Radar", seoTitle, description, cat: "weather-radar", layers: ["radar"], extras, view: { center: [c.lon, c.lat], zoom: c.pop > 2e6 ? 8 : 8.6 }, params: {},
+    // same rule as every map page: ads only when the radar and every non-regional extra allow ad-supported use (regional ones carry their own flag)
+    ads: ["radar", ...extras].every((id) => LAYERS[id] && (LAYERS[id].ads || LAYERS[id].region)),
     og: r.page, ogAlt: c.name + " weather radar on Earthdar", crumbs: [["Radar", "/weather-radar"], [parent ? parent.menu : "World Radar", "/" + (parent ? parent.slug : "radar")]], about, faq, lists,
     related: rel.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })), forecastHtml, place: c,
   });
