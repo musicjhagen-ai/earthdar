@@ -9,6 +9,7 @@ import { warningsCron, serveWarnings } from "./warnings.js";
 
 // Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
 //   /api/status                          what is on, and where each layer's data comes from
+//   /api/geo                             the visitor's approximate position {lat, lon} in whole degrees, private to the browser (the landing page logo)
 //   /api/quakes?range=hour|day|week|month&min=all|1.0|2.5|4.5|significant     USGS earthquakes (public domain)
 //   /api/flights?lat=&lon=&dist=         aircraft near a point, max 250 nautical miles (adsb.lol, ODbL)
 //   /api/radar/maps                      radar frame list (LibreWXR, RainViewer-compatible); tiles are proxied below
@@ -161,6 +162,19 @@ async function sats(url) {
   return new Response(res.body, { headers: { "content-type": "text/plain; charset=utf-8", "access-control-allow-origin": "*", "cache-control": "public, max-age=7200" } });
 }
 
+// ---------- visitor location (the radar-globe logo on the landing page, public/js/logo.js) ----------
+// Where Cloudflare puts the visitor, to whole degrees (about 100 km): no city, no IP, nothing logged or stored. It must never be cached for everyone:
+// the answer is private to the visitor's browser (cache-control: private) and this route does not use the shared cache. Cost: one Worker request per
+// landing visit (the free plan allows 100,000 a day); the browser keeps the answer in sessionStorage and the HTTP cache for an hour, so a visit that
+// comes back within the session does not ask again.
+function geo(request) {
+  const cf = request.cf || {}, lat = Math.round(parseFloat(cf.latitude)), lon = Math.round(parseFloat(cf.longitude));
+  const ok = Number.isFinite(lat) && Number.isFinite(lon);
+  return new Response(JSON.stringify(ok ? { lat, lon } : { lat: null, lon: null }), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": ok ? "private, max-age=3600" : "private, no-store" },
+  });
+}
+
 // ---------- status ----------
 function status() {
   return json(
@@ -200,6 +214,7 @@ const inner = {
       if (url.pathname.startsWith("/api/ocean/")) { const r = await ocean(request, env, ctx); if (r) return r; }   // NDBC buoys and DART (src/ocean.js)
       switch (url.pathname) {
         case "/api/status": return status();
+        case "/api/geo": return geo(request);
         case "/api/quakes": return await cached(request, ctx, 60, () => quakes(url));
         case "/api/flights": return await cached(request, ctx, 10, () => flights(url));
         case "/api/radar/maps": return await cached(request, ctx, 120, () => radarMaps(url, env));

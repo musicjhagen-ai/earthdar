@@ -61,6 +61,8 @@ function write(rel, content) {
 
 /* ---------- shared pieces ---------- */
 const BRAND = '<a class="brand" href="/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>';
+// the landing page's mark: the same icon, wrapped so that public/js/logo.js can put the animated radar globe in its place (the SVG stays for no-JS)
+const BRAND_LANDING = BRAND.replace(/<svg /, '<span class="rl" data-radar-logo><svg ').replace("</svg>", "</svg></span>");
 const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
 // scripts at the end of every page: stats on all pages; the ad script only where the catalog says every data source allows ads
 const tail = (ads) => '<script src="/js/stats.js" defer></script>' + (ads ? '\n<script src="/js/ads.js" defer></script>' : "");
@@ -136,11 +138,11 @@ function globeSvg() {
   for (let lat = -60; lat <= 60; lat += 20) { const pts = []; for (let lon = -180; lon <= 180; lon += 3) pts.push(pr(lon, lat)); trace(pts); }
   for (let lon = -180; lon < 180; lon += 20) { const pts = []; for (let lat = -90; lat <= 90; lat += 3) pts.push(pr(lon, lat)); trace(pts); }
   const sweep = "M0 0 L" + (R * Math.cos(-0.35)).toFixed(1) + " " + (R * Math.sin(-0.35)).toFixed(1) + " A100 100 0 0 0 " + (R * Math.cos(-1.45)).toFixed(1) + " " + (R * Math.sin(-1.45)).toFixed(1) + " Z";
-  return '<svg class="globe" viewBox="-104 -104 208 208" fill="none" stroke="#000" aria-hidden="true" focusable="false">' +
+  return '<div class="globe rl" data-radar-logo><svg viewBox="-104 -104 208 208" fill="none" stroke="#000" aria-hidden="true" focusable="false">' +
     '<defs><linearGradient id="sw" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb457" stop-opacity=".55"/><stop offset="1" stop-color="#2fb457" stop-opacity="0"/></linearGradient><clipPath id="gc"><circle r="100"/></clipPath></defs>' +
     '<circle r="100" fill="#eaf6ff" stroke-width="1.4"/><g clip-path="url(#gc)"><path d="' + lines.join("") + '" stroke-width=".7" opacity=".55"/>' +
     '<path d="' + sweep + '" fill="url(#sw)" stroke="none"/><path d="M0 0L' + (R * Math.cos(-0.35)).toFixed(1) + " " + (R * Math.sin(-0.35)).toFixed(1) + '" stroke="#2fb457" stroke-width="1.6"/></g>' +
-    '<circle r="66" stroke-width=".8" opacity=".7"/><circle r="33" stroke-width=".8" opacity=".7"/><path d="M-100 0H100M0 -100V100" stroke-width=".8" opacity=".7"/><circle r="3.2" fill="#2fb457" stroke-width="1.2"/></svg>';
+    '<circle r="66" stroke-width=".8" opacity=".7"/><circle r="33" stroke-width=".8" opacity=".7"/><path d="M-100 0H100M0 -100V100" stroke-width=".8" opacity=".7"/><circle r="3.2" fill="#2fb457" stroke-width="1.2"/></svg></div>';
 }
 
 const crumbsLd = (u, list) => ({ "@type": "BreadcrumbList", "@id": u + "#crumbs", itemListElement: list.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
@@ -159,7 +161,7 @@ function landing() {
   ] };
   return fill(tpl("landing.html"), {
     MARK, HEAD: head({ title: SITE.seoTitle, description, path: "/", jsonld, og: "index", ogAlt: "Earthdar: a live weather radar on a 3D globe" }),
-    GLOBE: globeSvg(), CATS: catTabs(null), MENU: menu(null, null, true), FOOT, BRAND, HOMES: JSON.stringify(homes),
+    GLOBE: globeSvg(), CATS: catTabs(null), MENU: menu(null, null, true), FOOT, BRAND: BRAND_LANDING, HOMES: JSON.stringify(homes),
     SUMMARY: esc(SITE.tagline + ": weather radar, wind, satellite, hazards, space, ocean, air, radio, transport and terrain."), TAIL: tail(true),
   });
 }
