@@ -79,6 +79,8 @@ function head({ title, description, path: p, type = "website", robots, jsonld, o
   return [
     '<meta charset="utf-8">',
     '<meta name="google-adsense-account" content="ca-pub-4165768582427597">',
+    // visits not counted: the owner's own devices (switch in /owner) and automated browsers (our test and preview runs); drops the Web Analytics report Cloudflare adds to the page
+    '<script>(function(){try{if(!(navigator.webdriver||localStorage.getItem("earthdar.nocount")==="1"))return}catch(e){if(!navigator.webdriver)return}var x=/cdn-cgi.rum|cloudflareinsights/;var sb=navigator.sendBeacon;if(sb)navigator.sendBeacon=function(u){return x.test(String(u))?true:sb.apply(this,arguments)};var f=window.fetch;if(f)window.fetch=function(u){return x.test(String(u&&u.url||u))?Promise.resolve(new Response(null,{status:204})):f.apply(this,arguments)};var o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(x.test(String(u)))this.send=function(){};return o.apply(this,arguments)}})()</script>',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     "<title>" + esc(title) + "</title>",
     '<meta name="description" content="' + esc(description) + '">',

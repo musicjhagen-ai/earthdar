@@ -195,7 +195,13 @@
   $("save-conn").addEventListener("click", () => save("conn-note"));
 
   /* ---------- start ---------- */
+  // the owner's own visits are not counted: signing in marks this browser (every page reads earthdar.nocount and drops the analytics report)
+  const NOCOUNT = "earthdar.nocount";
+  function paintCount() { let c = false; try { c = localStorage.getItem(NOCOUNT) === "0"; } catch (e) {} $("count-me").setAttribute("aria-pressed", String(c)); }
+  $("count-me").addEventListener("click", () => { try { localStorage.setItem(NOCOUNT, localStorage.getItem(NOCOUNT) === "0" ? "1" : "0"); } catch (e) {} paintCount(); });
   async function enter() {
+    try { if (localStorage.getItem(NOCOUNT) === null) localStorage.setItem(NOCOUNT, "1"); } catch (e) {}
+    paintCount();
     show("stats");
     await Promise.all([loadSite().catch(() => {}), loadStats()]);
   }
