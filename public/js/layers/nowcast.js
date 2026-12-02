@@ -71,7 +71,7 @@
         const src = map.getSource("nowcast-img");
         if (src) src.updateImage({ url, coordinates: m.coords });
         else {
-          map.addSource("nowcast-img", { type: "image", url, coordinates: m.coords });
+          map.addSource("nowcast-img", { type: "image", url, coordinates: m.coords, attribution: 'Forecast from weather data via <a href="https://librewxr.net" target="_blank" rel="noopener">LibreWXR (librewxr.net)</a>' });
           map.addLayer({ id: "nowcast-img", type: "raster", source: "nowcast-img", paint: { "raster-opacity": 0.85, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
         }
       }

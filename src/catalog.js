@@ -46,7 +46,7 @@ const FI = [19.5, 59.5, 32, 70.2], NO = [4, 57.5, 31.5, 71.5], NL = [3.2, 50.7, 
 
 export const LAYERS = {
   // ---- weather
-  radar:      { cat: "weather", label: "Radar", title: "Live Weather Radar", ads: false },                 // LibreWXR public server: written OK needed before ads
+  radar:      { cat: "weather", label: "Radar", title: "Live Weather Radar", ads: true },                  // LibreWXR API data: CC BY 4.0, "no ban on commercial use" (librewxr.net/terms, 2026-11-17); credit "Weather data via LibreWXR (librewxr.net)"; Italian (DPC) tiles CC BY-SA 4.0
   hdradar:    { cat: "weather", label: "HD Radar", title: "High-Resolution Weather Radar", ads: true },   // NOAA public domain, ECCC OGL-Canada, DWD GeoNutzV, JMA open license
   satellite:  { cat: "weather", label: "Satellite", title: "Live Satellite Imagery", ads: true },
   infrared:   { cat: "weather", label: "Infrared", title: "Infrared Satellite Imagery", ads: true },
@@ -54,7 +54,7 @@ export const LAYERS = {
   snow:       { cat: "weather", label: "Snow Cover", title: "Snow Cover from Satellite", ads: true },
   clouds:     { cat: "weather", label: "Observed Clouds", title: "Observed Cloud Cover from Satellite", ads: true },
   forecast:   { cat: "weather", label: "Point Forecast", title: "Weather Forecast for Any Place", ads: true },    // MET Norway: CC BY 4.0 / NLOD
-  nowcast:    { cat: "weather", label: "Rain Soon", title: "Rain in the Next 2 Hours", ads: false },        // built from the LibreWXR radar
+  nowcast:    { cat: "weather", label: "Rain Soon", title: "Rain in the Next 2 Hours", ads: true },         // built from the LibreWXR radar (CC BY 4.0, commercial use allowed)
   wind:       { cat: "weather", label: "Wind", title: "Wind Forecast Map", ads: true },
   temp:       { cat: "weather", label: "Temperature", title: "Air Temperature Forecast", ads: true },
   pressure:   { cat: "weather", label: "Pressure", title: "Sea-Level Pressure and Isobars", ads: true },

@@ -30,12 +30,22 @@ for (const p of list) {
   if (n && n % 12 === 0) { await browser.close(); await launch(); }   // a fresh browser now and then keeps memory low
   n++;
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  // the picture is the map alone: no top bar, layer strip or page text, so the map fills the whole frame from the start
+  await page.addInitScript(() => {
+    const s = document.createElement("style");
+    s.textContent = ".bar,.strip,.below,.noscript{display:none!important} :root{--bar:0px!important;--strip:0px!important} html,body{height:100%!important;overflow:hidden!important} .stage{height:100vh!important}";
+    const add = () => document.documentElement.appendChild(s);
+    if (document.documentElement) add();
+    else new MutationObserver((_, o) => { if (document.documentElement) { add(); o.disconnect(); } }).observe(document, { childList: true });
+  });
   const t0 = Date.now();
   if (live) await page.route(/\/(data|api)\//, async (route) => { const u = new URL(route.request().url()); if (u.hostname !== "localhost") return route.continue(); try { await route.fulfill({ response: await route.fetch({ url: "https://earthdar.com" + u.pathname + u.search }) }); } catch (e) { await route.abort(); } });
   try {
     await page.goto(base + "/" + p.slug + "?og=1", { waitUntil: "load", timeout: 45000 });
     await page.waitForFunction(() => window.Earthdar && Earthdar.map, null, { timeout: 30000 });
     await page.evaluate(() => new Promise((res) => { const m = Earthdar.map, stop = setTimeout(res, 30000); (function chk() { if (m.loaded() && !m.isMoving()) { clearTimeout(stop); res(); } else setTimeout(chk, 300); })(); }));
+    // whole-globe views: zoom in a little so the Earth fills the picture
+    await page.evaluate(() => { const m = Earthdar.map; m.resize(); if (m.getZoom() < 2.6) m.jumpTo({ zoom: m.getZoom() + 0.9 }); });
     await page.waitForTimeout(extraWait);   // frames, tiles and the radar smoothing arrive after the map is idle
     await page.addStyleTag({ content: HIDE });
     await page.waitForTimeout(400);

@@ -66,7 +66,8 @@ async function siteJson(request, env, ctx) {
 }
 async function adsTxtRoute(request, env, ctx) {
   return cachedPublic(request, ctx, async () => {
-    const txt = adsTxt(await loadSite(env));
+    // the publisher ID saved in /owner wins; ADSENSE_PUB (wrangler.toml, public value) lets Google verify the site before it is saved
+    const txt = adsTxt(await loadSite(env)) || adsTxt({ ads: { pub: env.ADSENSE_PUB } });
     return txt ? new Response(txt, { headers: publicHeaders("text/plain; charset=utf-8") }) : new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=60" } });
   });
 }

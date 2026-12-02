@@ -16,6 +16,7 @@ Earthdar.register({
     for (let i = 0; i < frames.length; i++) if (frames[i].time <= now) start = i;
     ctx.state.tl = ctx.timeline("radar", frames, {
       tileSize: 512, maxzoom: 7, opacity: 0.9, start,
+      attribution: 'Weather data via <a href="https://librewxr.net" target="_blank" rel="noopener">LibreWXR (librewxr.net)</a>',
       fmt: (t) => new Date(t * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
     });
     ctx.state.refresh = setInterval(() => Earthdar.reload("radar"), 10 * 60 * 1000);

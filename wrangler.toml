@@ -13,6 +13,7 @@ run_worker_first = ["/api/*", "/data/gfs/*", "/data/radio/*", "/data/cams/*", "/
 not_found_handling = "404-page"
 
 [vars]
+ADSENSE_PUB = "ca-pub-4165768582427597"   # public AdSense publisher ID (it appears in every ad); /owner can override it
 # RADIO_CONTACT (an email for PSK Reporter) is stored as a secret, not here: npx wrangler secret put RADIO_CONTACT
 RADAR_ORIGIN = "https://api.librewxr.net"   # later: our own LibreWXR server
 
