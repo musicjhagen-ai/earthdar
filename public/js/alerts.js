@@ -118,8 +118,12 @@
       const k = c && c.push && c.push.key;
       if (!/^[A-Za-z0-9_-]{80,100}$/.test(k || "")) return;
       vapid = k;
-      const go = () => setTimeout(() => { map.addControl(new AlertsControl(), "top-right"); sync(); }, 0);   // after the Base map button
-      if (map.isStyleLoaded() || (map.style && map.style._loaded)) go(); else map.once("style.load", go);
+      // after the Base map button (basemaps.js adds it once the style has loaded); a control needs no style, so after 8 s it goes in anyway
+      const t0 = Date.now();
+      (function place() {
+        if (!document.querySelector(".ctrl-basebtn") && Date.now() - t0 < 8000) return setTimeout(place, 100);
+        map.addControl(new AlertsControl(), "top-right"); sync();
+      })();
     });
   }
   (function wait() { if (window.Earthdar && window.Earthdar.map) start(); else setTimeout(wait, 30); })();

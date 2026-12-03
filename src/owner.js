@@ -58,9 +58,11 @@ async function catalog() {
 }
 
 /* ---------- the public routes ---------- */
-async function cachedPublic(request, ctx, make) {
+// the cache key carries the deploy version, so a deploy that changes a public value (a wrangler.toml var such as VAPID_PUBLIC) shows at once
+const cacheKey = (origin, path, env) => new Request(origin + path + "?v=" + ((env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "0"), { method: "GET" });
+async function cachedPublic(request, env, ctx, make) {
   const hasCache = typeof caches !== "undefined" && caches.default;
-  const key = new Request(new URL(request.url).toString(), { method: "GET" });
+  const u = new URL(request.url), key = cacheKey(u.origin, u.pathname, env);
   if (hasCache) { const hit = await caches.default.match(key); if (hit) return hit; }
   const res = await make();
   if (hasCache && res.ok) ctx.waitUntil(caches.default.put(key, res.clone()));
@@ -68,21 +70,21 @@ async function cachedPublic(request, ctx, make) {
 }
 const publicHeaders = (type) => ({ "content-type": type, "cache-control": "public, max-age=300", "x-content-type-options": "nosniff" });
 async function siteJson(request, env, ctx) {
-  return cachedPublic(request, ctx, async () => {
+  return cachedPublic(request, env, ctx, async () => {
     const [site, { pages }] = await Promise.all([loadSite(env), catalog()]);
     return new Response(JSON.stringify(publicSite(site, pages, /^[A-Za-z0-9_-]{80,100}$/.test(env.VAPID_PUBLIC || "") ? env.VAPID_PUBLIC : "")), { headers: publicHeaders("application/json; charset=utf-8") });
   });
 }
 async function adsTxtRoute(request, env, ctx) {
-  return cachedPublic(request, ctx, async () => {
+  return cachedPublic(request, env, ctx, async () => {
     // the publisher ID saved in /owner wins; ADSENSE_PUB (wrangler.toml, public value) lets Google verify the site before it is saved
     const txt = adsTxt(await loadSite(env)) || adsTxt({ ads: { pub: env.ADSENSE_PUB } });
     return txt ? new Response(txt, { headers: publicHeaders("text/plain; charset=utf-8") }) : new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=60" } });
   });
 }
-async function purge(url) {
+async function purge(url, env) {
   if (typeof caches === "undefined" || !caches.default) return;
-  for (const p of ["/data/site.json", "/ads.txt"]) await caches.default.delete(new Request(url.origin + p, { method: "GET" }));
+  for (const p of ["/data/site.json", "/ads.txt"]) await caches.default.delete(cacheKey(url.origin, p, env));
 }
 
 /* ---------- the page ---------- */
@@ -286,7 +288,7 @@ async function api(request, env, ctx, url) {
       if (!r.ok) return fail(r.error, 400);
       r.site.updated = new Date(now).toISOString();
       await store.put("site.json", r.site);
-      await purge(url);
+      await purge(url, env);
       return json({ ok: true, site: r.site });
     }
     if (route === "stats" && request.method === "GET") return json(await stats(env, url));
