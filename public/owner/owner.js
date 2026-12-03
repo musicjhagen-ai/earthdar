@@ -1,10 +1,13 @@
 /* Owner dashboard: sign in (password, then the emailed code), Stats and Ads. Talks only to /api/owner/*; every number and setting lives on the server. */
+import * as S from "./stats-lib.js";
+
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
   function el(tag, props, ...kids) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
+      if (v == null || v === false) continue;
       if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (k === "on") for (const [e, f] of Object.entries(v)) n.addEventListener(e, f);
       else if (v === true) n.setAttribute(k, ""); else if (v !== false && v != null) n.setAttribute(k, v);
     }
@@ -74,76 +77,254 @@
   $("nav").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) { show(b.dataset.view); if (b.dataset.view === "stats") loadStats(); } });
 
   /* ---------- Stats ---------- */
-  let range = "7d";
+  // state: range, metric, comparison, filters ([key, value], one per key, AND), the breakdown tab and its sort; the last answer is kept to repaint
+  let range = "7d", metric = "visits", compare = true, filters = [], dim = "path", sortBy = "count", sortDir = "desc", showAll = false;
+  let data = null, mode = "none", seq = 0, shapes = null;
+  const DIM_NAMES = { path: "Page", country: "Country", referrer: "Referrer", device: "Device", browser: "Browser", os: "OS" };
+  const METRIC_NAMES = { visits: "Visits", views: "Page views" };
+  const SPAN = { "24h": "24 hours", "7d": "7 days", "30d": "30 days" };
   const need = (d) => (d && d.need && d.need.length ? "Needs: " + d.need.join(", ") : d && d.error ? d.error : "");
-  function kpi(label, value, sub, meter, off, tip) {
-    return el("div", { class: "kpi" + (off ? " off" : ""), title: tip || null },
+  const errObj = (e) => ({ error: e.message, connected: false });
+  const panelErr = (p) => (data && data.errors && data.errors[p]) || "";
+  function kpi(label, value, sub, opts) {
+    const o = opts || {};
+    const t = el(o.click ? "button" : "div", { type: o.click ? "button" : null, class: "kpi" + (o.off ? " off" : "") + (o.active ? " on" : ""), title: o.tip || null, "aria-pressed": o.click ? String(!!o.active) : null, on: o.click ? { click: o.click } : null },
       el("span", { class: "k", text: label }), el("span", { class: "v", text: value }),
-      sub ? el("span", { class: "s", text: sub }) : null,
-      meter != null ? el("span", { class: "meter" }, el("i")) : null);
-  }
-  function meterTile(label, value, sub, frac, tip) {
-    const t = kpi(label, value, sub, frac, false, tip);
-    const i = t.querySelector(".meter > i"); if (i) i.style.width = Math.max(1, Math.min(100, frac * 100)) + "%";
+      sub ? el("span", { class: "s" + (o.subClass ? " " + o.subClass : ""), text: sub, title: o.subTip || null }) : null,
+      o.meter != null ? el("span", { class: "meter" }, el("i")) : null);
+    if (o.meter != null) t.querySelector(".meter > i").style.width = Math.max(1, Math.min(100, o.meter * 100)) + "%";
     return t;
   }
-  function panel(title, rows, empty) {
-    const max = Math.max(1, ...rows.map((r) => r.n));
-    const body = rows.length ? rows.map((r) => {
-      const bar = el("i"); bar.style.width = (r.n / max * 100) + "%";
-      return el("div", { class: "row" }, bar, el("span", { text: r.k }), el("span", { text: fmt(r.n) }));
-    }) : [el("p", { class: "none-line", text: empty || "No data" })];
-    return el("div", { class: "panel" }, el("h2", { text: title }), el("div", { class: "rows" }, body));
-  }
-  async function loadStats() {
-    $("ranges").querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === range)));
-    const kp = $("kpis"), lists = $("lists");
-    // 24 h is the last 24 hours; 7 d and 30 d are whole local days (today plus the days before), so the totals and the bars cover the same time
-    const days = range === "30d" ? 30 : range === "7d" ? 7 : 0, start = new Date();
-    if (days) { start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1)); } else start.setTime(start.getTime() - 24 * 3600e3);
-    const [s, u, j] = await Promise.all([api("stats?range=" + range + "&from=" + encodeURIComponent(start.toISOString())).catch(errObj), api("usage").catch(errObj), api("jobs").catch(errObj)]);
-    if (s.error && s.error === "Signed out") return;
+  let usageData = {}, jobsData = {};
+  function paintKpis() {
+    const kp = $("kpis"), s = data || {}, u = usageData;
     kp.replaceChildren();
     const sOff = s.connected !== true;
-    kp.append(
-      kpi("Views", sOff ? "Not connected" : fmt(s.views), null, null, sOff, "Page views in the selected range (Cloudflare Web Analytics, sampled). " + need(s)),
-      kpi("Visits", sOff ? "Not connected" : fmt(s.visits), null, null, sOff, "Cloudflare counts visits, not people. " + need(s)),
-    );
-    if (u.connected === true && u.requests != null) kp.append(meterTile("Requests today", fmt(u.requests), "of " + fmt(u.limit) + " free" + (u.errors ? " · " + fmt(u.errors) + " errors" : ""), u.requests / u.limit, "Worker requests since 00:00 UTC; the free plan allows " + fmt(u.limit) + " a day"));
-    else kp.append(kpi("Requests today", "Not connected", null, null, true, need(u) || u.requestsError || ""));
-    if (u.connected === true && u.r2 != null) kp.append(meterTile("R2 storage", bytes(u.r2), "of " + bytes(u.r2Limit) + " free", u.r2 / u.r2Limit, u.buckets.map((b) => b.name + " " + bytes(b.bytes)).join(", ")));
-    else kp.append(kpi("R2 storage", "Not connected", null, null, true, need(u) || u.r2Error || ""));
-    $("stats-note").textContent = sOff ? "" : s.clean ? "Estimates · bots and your devices left out" : "Estimates";
-    $("stats-note").title = "Cloudflare Web Analytics samples page loads, so the numbers are estimates. " + (s.clean ? "Automated (headless) browsers and other host names are left out; " : "") + "devices signed in to /owner are not counted (Count Me). Ad and tracker blockers also hide some real visitors.";
+    const cur = sOff ? null : s.hours ? S.sum(s.hours, mode) : S.est(s.total || {}, mode);
+    const prev = sOff || !s.prev ? null : S.sum(s.prev, mode);
+    const vs = "vs the previous " + SPAN[range];
+    const ch = (c, p, fmtP) => (compare && p != null ? { sub: S.change(c, p) || "\u2013", subTip: vs + ": " + fmtP(p) } : {});
+    const tip = (base) => base + (sOff ? " " + need(s) : "");
+    const mk = (label, key, c, p, t) => { const x = ch(c, p, fmt); return kpi(label, sOff ? "Not connected" : fmt(c), x.sub, { off: sOff, tip: tip(t), subTip: x.subTip, active: metric === key, click: sOff ? null : () => setMetric(key) }); };
+    kp.append(mk("Visits", "visits", cur && cur.v, prev && prev.v, "Visits: page views that came from another site or were typed in. Cloudflare counts visits, not people."),
+      mk("Page views", "views", cur && cur.n, prev && prev.n, "Every page load"));
+    const vpv = (x) => (x && x.v ? x.n / x.v : null);
+    const r = vpv(cur), rp = vpv(prev);
+    kp.append(kpi("Views per visit", sOff || r == null ? "-" : r.toFixed(2), compare && rp != null && r != null ? S.change(r, rp) || "\u2013" : null, { off: sOff, tip: "Page views divided by visits", subTip: rp != null ? vs + ": " + rp.toFixed(2) : null }));
+    const lm = sOff || !s.load ? null : S.loadMs(s.load.p50), lp = sOff || !s.loadPrev ? null : S.loadMs(s.loadPrev.p50);
+    kp.append(kpi("Load time", S.msText(lm), compare && lm != null && lp != null ? S.change(lm, lp) || "\u2013" : null,
+      { off: sOff, tip: panelErr("load") ? "Not available: " + panelErr("load") : "Median page load time (Cloudflare Web Analytics)", subTip: lp != null ? vs + ": " + S.msText(lp) : null }));
+    if (u.connected === true && u.requests != null) kp.append(kpi("Requests today", fmt(u.requests), "of " + fmt(u.limit) + " free" + (u.errors ? " · " + fmt(u.errors) + " errors" : ""), { meter: u.requests / u.limit, tip: "Worker requests since 00:00 UTC; the free plan allows " + fmt(u.limit) + " a day" }));
+    else kp.append(kpi("Requests today", "Not connected", null, { off: true, tip: need(u) || u.requestsError || "" }));
+    if (u.connected === true && u.r2 != null) kp.append(kpi("R2 storage", bytes(u.r2), "of " + bytes(u.r2Limit) + " free", { meter: u.r2 / u.r2Limit, tip: u.buckets.map((b) => b.name + " " + bytes(b.bytes)).join(", ") }));
+    else kp.append(kpi("R2 storage", "Not connected", null, { off: true, tip: need(u) || u.r2Error || "" }));
+  }
 
-    const ser = $("series");
-    ser.replaceChildren();
-    // one bar per local hour (24 h) or local day (7 d, 30 d), empty ones included, from the hourly rows the Worker sends
-    const bars = [];
-    if (!sOff && s.hours) {
-      const step = days ? 0 : 3600e3, t0 = start.getTime();
-      if (days) for (let i = 0; i < days; i++) { const d = new Date(start); d.setDate(d.getDate() + i); bars.push({ at: d, n: 0 }); }
-      else { const h0 = Math.ceil(t0 / step) * step; for (let t = h0 - step; t <= Date.now(); t += step) bars.push({ at: new Date(t), n: 0 }); }
-      for (const h of s.hours) {
-        const t = Date.parse(h.t); if (!(t >= 0)) continue;
-        let i = -1;
-        if (days) { const d = new Date(t); d.setHours(0, 0, 0, 0); i = bars.findIndex((b) => b.at.getTime() === d.getTime()); }
-        else i = bars.findIndex((b) => t >= b.at.getTime() && t < b.at.getTime() + step);
-        if (i >= 0) bars[i].n += h.n;
-      }
+  /* the chart: one bar per local hour or day, the previous period as a faint step line */
+  const tipEl = $("s-tip");
+  function showTip(ev, text) {
+    tipEl.textContent = text; tipEl.hidden = false;
+    const w = tipEl.offsetWidth, h = tipEl.offsetHeight, vw = document.documentElement.clientWidth;
+    let x = ev.clientX + 14, y = ev.clientY - h - 12;
+    if (x + w > vw - 8) x = Math.max(8, ev.clientX - w - 14);
+    if (y < 8) y = ev.clientY + 18;
+    tipEl.style.left = x + "px"; tipEl.style.top = y + "px";
+  }
+  const hideTip = () => { tipEl.hidden = true; };
+  function paintChart() {
+    const box = $("chart"), s = data || {};
+    box.replaceChildren();
+    $("series-h").textContent = METRIC_NAMES[metric] + (range === "24h" ? " per hour" : " per day");
+    if (s.connected !== true) { box.append(el("p", { class: "none-line", text: need(s) || "Not connected" })); return; }
+    if (!s.hours) { box.append(el("p", { class: "none-line", text: "Not available", title: panelErr("hours") })); return; }
+    const now = new Date(Date.parse(s.to) || Date.now()), start = new Date(Date.parse(s.from));
+    const cur = S.buckets(s.hours, range, start, now, mode), key = metric === "visits" ? "v" : "n";
+    const prev = compare && s.prev ? S.buckets(s.prev, range, start, now, mode, S.RANGE_MS[range]) : null;
+    const max = Math.max(1, ...cur.map((b) => b[key]), ...(prev ? prev.map((b) => b[key]) : []));
+    const label = (d) => (range === "24h" ? d.toLocaleString("en-US", { weekday: "short", hour: "numeric" }) : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }));
+    const bars = el("div", { class: "cbars" });
+    cur.forEach((b) => { const i = el("i"); if (b[key]) i.style.height = Math.max(1.5, b[key] / max * 100) + "%"; else i.className = "zero"; bars.append(i); });
+    const plot = el("div", { class: "plot" }, bars);
+    if (prev) {
+      const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
+      svg.setAttribute("viewBox", "0 0 " + cur.length + " 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "prevline"); svg.setAttribute("aria-hidden", "true");
+      let d = ""; prev.forEach((b, i) => { const y = (100 - b[key] / max * 100).toFixed(2); d += (i ? "L" : "M") + i + " " + y + "L" + (i + 1) + " " + y; });
+      path.setAttribute("d", d); path.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(path); plot.append(svg);
     }
-    const label = (d) => days ? d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : d.toLocaleString("en-US", { weekday: "short", hour: "numeric" });
-    if (bars.length > 1) {
-      const max = Math.max(1, ...bars.map((x) => x.n));
-      for (const x of bars) { const b = el("i", { title: label(x.at) + ": " + fmt(x.n) + " views" }); if (x.n) b.style.height = Math.max(2, x.n / max * 100) + "%"; else b.className = "zero"; ser.append(b); }
-      $("series-h").textContent = range === "24h" ? "Views per hour" : "Views per day";
-      $("p-series").hidden = false;
-    } else $("p-series").hidden = true;
+    const pick = (ev) => { const r = bars.getBoundingClientRect(); return Math.max(0, Math.min(cur.length - 1, Math.floor((ev.clientX - r.left) / r.width * cur.length))); };
+    let lit = null;
+    plot.addEventListener("pointermove", (ev) => {
+      const i = pick(ev), b = cur[i];
+      if (lit) lit.classList.remove("hi"); lit = bars.children[i]; lit.classList.add("hi");
+      showTip(ev, label(b.at) + "\n" + METRIC_NAMES[metric] + " " + fmt(b[key]) + (prev ? "\nPrevious " + fmt(prev[i][key]) : ""));
+    });
+    plot.addEventListener("pointerleave", () => { if (lit) lit.classList.remove("hi"); lit = null; hideTip(); });
+    const axis = el("div", { class: "xaxis" }, el("span", { text: label(cur[0].at) }), el("span", { text: label(cur[Math.floor((cur.length - 1) / 2)].at) }), el("span", { text: label(cur[cur.length - 1].at) }));
+    box.append(el("div", { class: "ymax", text: fmt(max) }), plot, axis);
+  }
 
-    lists.replaceChildren();
-    if (!sOff) lists.append(panel("Top pages", s.pages), panel("Countries", s.countries), panel("Referrers", s.referrers), panel("Devices", s.devices));
+  /* the breakdown table */
+  const totalFor = () => { const s = data || {}; const t = s.hours ? S.sum(s.hours, mode) : S.est(s.total || {}, mode); return metric === "visits" ? t.v : t.n; };
+  const filterOf = (k) => { const f = filters.find((x) => x[0] === k); return f ? f[1] : undefined; };
+  function paintTable() {
+    $("dims").querySelectorAll("[data-dim]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dim === dim)));
+    const head = $("thead"), body = $("tbody"), s = data || {};
+    const arrow = (k) => (sortBy === k ? (sortDir === "asc" ? " \u25b2" : " \u25bc") : "");
+    const th = (k, text, cls, tip) => el("th", { class: cls || null, "aria-sort": sortBy === k ? (sortDir === "asc" ? "ascending" : "descending") : null },
+      el("button", { type: "button", class: "sort", title: tip, text: text + arrow(k), on: { click: () => { if (sortBy === k) sortDir = sortDir === "asc" ? "desc" : "asc"; else { sortBy = k; sortDir = k === "name" ? "asc" : "desc"; } paintTable(); } } }));
+    head.replaceChildren(th("name", DIM_NAMES[dim], "name", "Sort by name"), th("count", METRIC_NAMES[metric], "num", "Sort by count"), el("th", { class: "num share", text: "Share" }));
+    body.replaceChildren();
+    const rows = s.tables && s.tables[dim], err = panelErr("t_" + dim);
+    $("more-wrap").hidden = true; $("table-note").textContent = "";
+    if (s.connected !== true || !rows) {
+      body.append(el("tr", {}, el("td", { colspan: "3", class: "none", text: s.connected !== true ? (need(s) || "Not connected") : "Not available", title: err || null })));
+      return;
+    }
+    const all = S.tableRows(rows, dim, metric, mode, totalFor(), sortBy, sortDir), shown = showAll ? all : all.slice(0, 15), active = filterOf(dim);
+    for (const r of shown) {
+      const on = active !== undefined && active === r.k;
+      const bar = el("i", { class: "sharebar" }); bar.style.width = (Math.min(1, r.share) * 100).toFixed(1) + "%";
+      const tr = el("tr", { tabindex: "0", class: on ? "on" : null, title: on ? "Remove this filter" : "Filter by " + DIM_NAMES[dim].toLowerCase() + ": " + r.name,
+        on: { click: () => toggleFilter(dim, r.k), keydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFilter(dim, r.k); } } } },
+        el("td", { class: "name" }, el("span", { text: r.name })), el("td", { class: "num", text: fmt(r.c) }), el("td", { class: "num share" }, bar, el("span", { text: (r.share * 100).toFixed(r.share < 0.1 ? 1 : 0) + "%" })));
+      body.append(tr);
+    }
+    if (!all.length) body.append(el("tr", {}, el("td", { colspan: "3", class: "none", text: "No data" })));
+    if (all.length > 15) { $("more-wrap").hidden = false; $("more").textContent = showAll ? "Top 15" : "Show all"; $("more").setAttribute("aria-pressed", String(showAll)); }
+    $("table-note").textContent = all.length > 15 ? (showAll ? all.length : 15) + " of " + all.length : "";
+  }
+  $("dims").addEventListener("click", (e) => { const b = e.target.closest("[data-dim]"); if (!b) return; dim = b.dataset.dim; showAll = false; paintTable(); });
+  $("more").addEventListener("click", () => { showAll = !showAll; paintTable(); });
 
-    const jobs = $("jobs");
+  /* the map: visits by country (Equal Earth projection; shapes: Natural Earth 110m, /owner/countries-110m.json) */
+  const MAP_W = 560, MAP_TOP = 84, MAP_BOTTOM = -56;
+  function project(lon, lat) {
+    const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
+    const l = lon * Math.PI / 180, t = Math.asin(M * Math.sin(lat * Math.PI / 180)), t2 = t * t, t6 = t2 * t2 * t2;
+    return [l * Math.cos(t) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2))), t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))];
+  }
+  let mapSvg = null, mapPaths = {};
+  async function buildMap() {
+    if (mapSvg) return mapSvg;
+    if (!shapes) { const r = await fetch("/owner/countries-110m.json", { credentials: "same-origin" }); if (!r.ok) throw new Error("map " + r.status); shapes = (await r.json()).c; }
+    const k = MAP_W / 2 / project(180, 0)[0], top = project(0, MAP_TOP)[1] * k, bottom = project(0, MAP_BOTTOM)[1] * k;
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", (-MAP_W / 2) + " " + (-top).toFixed(1) + " " + MAP_W + " " + (top - bottom).toFixed(1));
+    svg.setAttribute("class", "world"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Visits by country");
+    const list = [];
+    for (const [code, rings] of Object.entries(shapes)) {
+      if (code === "AQ") continue;
+      let d = "", area = 0;
+      for (const flat of rings) {
+        let x = flat[0], y = flat[1]; const pts = [];
+        for (let i = 0; i < flat.length; i += 2) { if (i) { x += flat[i]; y += flat[i + 1]; } const p = project(x / 10, y / 10); pts.push([p[0] * k, -p[1] * k]); }
+        let a = 0; for (let i = 0; i < pts.length; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length]; a += x1 * y2 - x2 * y1; }
+        area += Math.abs(a / 2);
+        d += "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
+      }
+      list.push({ code, d, area });
+    }
+    list.sort((a, b) => b.area - a.area);   // big ones first, so an enclave (Lesotho in South Africa) is drawn on top
+    for (const c of list) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", c.d); p.dataset.code = c.code; svg.append(p); mapPaths[c.code] = p; }
+    let lit = null;
+    svg.addEventListener("pointermove", (ev) => {
+      const p = ev.target.closest && ev.target.closest("path");
+      if (lit && lit !== p) lit.classList.remove("hi");
+      if (!p) { lit = null; hideTip(); return; }
+      lit = p; p.classList.add("hi");
+      const c = mapCounts[p.dataset.code] || 0;
+      showTip(ev, S.countryName(p.dataset.code) + "\n" + METRIC_NAMES[metric] + " " + fmt(c));
+    });
+    svg.addEventListener("pointerleave", () => { if (lit) lit.classList.remove("hi"); lit = null; hideTip(); });
+    svg.addEventListener("click", (ev) => { const p = ev.target.closest && ev.target.closest("path"); if (p) toggleFilter("country", p.dataset.code); });
+    mapSvg = svg;
+    return svg;
+  }
+  let mapCounts = {};
+  async function paintMap() {
+    const box = $("s-map"), legend = $("s-legend"), s = data || {}, rows = s.tables && s.tables.country;
+    legend.replaceChildren();
+    if (s.connected !== true || !rows) {
+      box.replaceChildren(el("p", { class: "none-line", text: s.connected !== true ? (need(s) || "Not connected") : "Not available", title: panelErr("t_country") || null }));
+      return;
+    }
+    let svg;
+    try { svg = await buildMap(); } catch (e) { console.error("owner stats map: " + e.message); box.replaceChildren(el("p", { class: "none-line", text: "Map not available", title: e.message })); return; }
+    if (svg.parentNode !== box) box.replaceChildren(svg);
+    mapCounts = {};
+    for (const r of S.tableRows(rows, "country", metric, mode, 0)) mapCounts[String(r.k).toUpperCase()] = (mapCounts[String(r.k).toUpperCase()] || 0) + r.c;
+    const max = Math.max(0, ...Object.values(mapCounts)), active = filterOf("country");
+    for (const [code, p] of Object.entries(mapPaths)) {
+      p.setAttribute("class", "c" + S.mapClass(mapCounts[code] || 0, max) + (active === code ? " sel" : ""));
+    }
+    // the legend: square steps, each with its range in a tooltip
+    const edges = [0, 1, 2, 3, 4, 5].map((i) => Math.ceil(max * (i / 5) ** 2));
+    legend.append(el("span", { class: "lo", text: "0" }));
+    for (let i = 0; i <= 5; i++) {
+      const tipText = i === 0 ? "None" : fmt(Math.max(1, edges[i - 1] + (i > 1 ? 1 : 0))) + " to " + fmt(edges[i]);
+      legend.append(el("i", { class: "c" + i, title: tipText }));
+    }
+    legend.append(el("span", { class: "hi", text: fmt(max) }));
+  }
+
+  /* filters */
+  function toggleFilter(key, value) {
+    const i = filters.findIndex((f) => f[0] === key);
+    if (i >= 0 && filters[i][1] === value) filters.splice(i, 1);
+    else if (i >= 0) filters[i] = [key, value];
+    else filters.push([key, value]);
+    showAll = false;
+    loadStats();
+  }
+  function paintChips() {
+    const box = $("chips");
+    box.replaceChildren();
+    box.hidden = !filters.length;
+    for (const [k, v] of filters) {
+      box.append(el("button", { type: "button", class: "fchip", title: "Remove this filter", on: { click: () => toggleFilter(k, v) } },
+        el("span", { text: DIM_NAMES[k] + ": " }), el("b", { text: S.label(k, v) }), el("span", { class: "x", text: "\u00d7", "aria-hidden": "true" })));
+    }
+    if (filters.length > 1) box.append(el("button", { type: "button", class: "fchip clear", text: "Clear", title: "Remove all filters", on: { click: () => { filters = []; loadStats(); } } }));
+  }
+
+  function paintAll() {
+    paintKpis(); paintChart(); paintTable(); paintMap(); paintChips();
+    const s = data || {};
+    const note = s.connected !== true ? "" : (mode === "none" ? "Estimates (sampled)" : "Estimates") + (s.clean ? " · bots and your devices left out" : "");
+    $("stats-note").textContent = note;
+    $("stats-note").title = "Cloudflare Web Analytics samples page loads, so the numbers are estimates" + (mode === "raw" ? " (each sampled count is scaled by its sample interval)" : mode === "none" ? " (the sample interval was not available, so these are sampled counts)" : "") + ". " +
+      (s.clean ? "Automated (headless) browsers and other host names are left out; " : "") + "devices signed in to /owner are not counted (Count Me). Ad and tracker blockers also hide some real visitors.";
+  }
+  function setMetric(m) {
+    metric = m;
+    $("metric").querySelectorAll("[data-metric]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.metric === m)));
+    paintAll();
+  }
+  $("metric").addEventListener("click", (e) => { const b = e.target.closest("[data-metric]"); if (b) setMetric(b.dataset.metric); });
+  $("compare").addEventListener("click", () => { compare = !compare; $("compare").setAttribute("aria-pressed", String(compare)); paintAll(); });
+
+  async function loadStats(fresh) {
+    const my = ++seq;
+    $("ranges").querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === range)));
+    const btn = $("refresh"); btn.disabled = true; btn.setAttribute("aria-pressed", "true"); $("v-stats").classList.add("loading");
+    const q = new URLSearchParams({ range, from: S.rangeStart(range).toISOString() });
+    for (const [k, v] of filters) q.set(k, v);
+    if (fresh) q.set("fresh", "1");
+    const calls = [api("stats?" + q.toString()).catch(errObj)];
+    if (fresh || !usageData.connected) calls.push(api("usage").catch(errObj), api("jobs").catch(errObj));
+    const [s, u, j] = await Promise.all(calls);
+    if (my !== seq) return;   // a newer request (another range or filter) is on its way
+    btn.disabled = false; btn.setAttribute("aria-pressed", "false"); $("v-stats").classList.remove("loading");
+    if (s.error === "Signed out") return;
+    data = s; mode = S.scaleMode(s);
+    if (u) usageData = u;
+    if (j) jobsData = j;
+    $("updated").textContent = s.connected === true ? "Updated " + new Date(Date.parse(s.at) || Date.now()).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
+    paintAll();
+    paintJobs();
+  }
+  function paintJobs() {
+    const jobs = $("jobs"), j = jobsData;
     jobs.replaceChildren();
     for (const r of j.jobs || []) {
       jobs.append(el("div", { class: "row", title: r.key + (r.at ? " · " + new Date(r.at).toLocaleString("en-US") : "") },
@@ -151,8 +332,8 @@
     }
     if (!(j.jobs || []).length) jobs.append(el("p", { class: "none-line", text: j.error || "No data" }));
   }
-  const errObj = (e) => ({ error: e.message, connected: false });
-  $("ranges").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.range) range = b.dataset.range; loadStats(); });
+  $("ranges").addEventListener("click", (e) => { const b = e.target.closest("[data-range]"); if (!b) return; range = b.dataset.range; loadStats(); });
+  $("refresh").addEventListener("click", () => loadStats(true));
 
   /* ---------- Ads and settings ---------- */
   let site = null, pages = [], placements = [], on = new Set(), adsOn = false, fallback = false;

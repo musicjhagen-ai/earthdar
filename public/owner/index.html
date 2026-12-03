@@ -57,16 +57,50 @@
         <button type="button" data-range="24h" aria-pressed="false" title="Last 24 hours">24 h</button>
         <button type="button" data-range="7d" aria-pressed="true" title="Last 7 days">7 d</button>
         <button type="button" data-range="30d" aria-pressed="false" title="Last 30 days">30 d</button>
-        <button type="button" id="refresh" title="Load the numbers again">Refresh</button>
       </nav>
+      <nav class="tabs" aria-label="Compare">
+        <button type="button" id="compare" aria-pressed="true" title="Compare with the period before">Previous period</button>
+      </nav>
+      <span class="refresh">
+        <nav class="tabs" aria-label="Reload"><button type="button" id="refresh" aria-pressed="false" title="Load the numbers again from Cloudflare">Refresh</button></nav>
+        <span class="note" id="updated"></span>
+      </span>
       <nav class="tabs" aria-label="This device">
         <button type="button" id="count-me" aria-pressed="false" title="Count this device's visits in the stats. Off: your own visits on this browser are not counted.">Count Me</button>
       </nav>
       <span class="note" id="stats-note"></span>
     </div>
+    <div class="fchips" id="chips" aria-label="Filters" hidden></div>
     <div class="kpis" id="kpis"></div>
-    <div class="panel" id="p-series" hidden><h2 id="series-h">Views</h2><div class="bars" id="series"></div></div>
-    <div class="lists" id="lists"></div>
+    <div class="panel" id="p-series">
+      <div class="phead">
+        <h2 id="series-h">Visits</h2>
+        <nav class="tabs" id="metric" aria-label="Metric">
+          <button type="button" data-metric="visits" aria-pressed="true" title="Visits: page views that came from another site or were typed in">Visits</button>
+          <button type="button" data-metric="views" aria-pressed="false" title="Every page load">Page views</button>
+        </nav>
+      </div>
+      <div class="chart" id="chart"></div>
+    </div>
+    <div class="split">
+      <div class="panel" id="p-map">
+        <div class="phead"><h2>Location</h2><span class="legend" id="s-legend"></span></div>
+        <div class="worldmap" id="s-map"></div>
+      </div>
+      <div class="panel" id="p-table">
+        <div class="tabscroll"><nav class="tabs" id="dims" aria-label="Breakdown">
+          <button type="button" data-dim="path" aria-pressed="true" title="Pages">Pages</button>
+          <button type="button" data-dim="country" aria-pressed="false" title="Countries">Countries</button>
+          <button type="button" data-dim="referrer" aria-pressed="false" title="Referrers: the site a visit came from">Referrers</button>
+          <button type="button" data-dim="device" aria-pressed="false" title="Devices">Devices</button>
+          <button type="button" data-dim="browser" aria-pressed="false" title="Browsers">Browsers</button>
+          <button type="button" data-dim="os" aria-pressed="false" title="Operating systems">OS</button>
+        </nav></div>
+        <div class="tablewrap"><table class="stats" id="table"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+        <div class="tablefoot"><nav class="tabs" id="more-wrap" hidden><button type="button" id="more" aria-pressed="false">Show all</button></nav><span class="note" id="table-note"></span></div>
+      </div>
+    </div>
+    <div class="stip" id="s-tip" role="tooltip" hidden></div>
     <div class="panel"><h2>Data jobs</h2><div class="rows" id="jobs"></div></div>
     <div class="panel" id="p-connect">
       <h2>Connection</h2>
@@ -104,6 +138,6 @@
     <div class="savebar sticky"><button type="button" class="go" id="save-ads">Save</button><span class="note" id="ads-note"></span><span class="note warn" id="fallback" hidden title="This bucket deletes every file after 5 days. Create the earthdar-owner bucket (see wrangler.toml).">Temporary storage</span></div>
   </section>
 </main>
-<script src="/owner/owner.js"></script>
+<script type="module" src="/owner/owner.js"></script>
 </body>
 </html>

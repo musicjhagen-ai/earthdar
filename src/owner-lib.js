@@ -223,3 +223,61 @@ export function jsonStore(bucket, prefix = "") {
     async del(k) { await bucket.delete(prefix + k); },
   };
 }
+
+/* ---------- Stats: dashboard filters and the GraphQL queries (Cloudflare Web Analytics, dataset rumPageloadEventsAdaptiveGroups) ----------
+   The page sends filters as query params (?country=US&path=/radar); only these keys are read, each value is checked here and goes into the
+   query as a GraphQL VARIABLE ($f_country ...), never into the query text. Several filters combine with AND. */
+export const STAT_DIMS = { path: "requestPath", country: "countryName", referrer: "refererHost", device: "deviceType", browser: "userAgentBrowser", os: "userAgentOS" };
+export const FILTER_MAX = 200;
+/** { ok: true, filters: [[key, value], ...] sorted by key } or { ok: false, error }. An empty value is allowed (it is the Direct referrer, the Unknown country ...). */
+export function parseStatsFilters(params) {
+  const filters = [];
+  for (const key of Object.keys(STAT_DIMS)) {
+    const all = params.getAll(key);
+    if (!all.length) continue;
+    if (all.length > 1) return { ok: false, error: "One value per filter" };
+    const v = all[0];
+    if (typeof v !== "string" || v.length > FILTER_MAX) return { ok: false, error: "Filter too long" };
+    if (/[\u0000-\u001f\u007f]/.test(v)) return { ok: false, error: "Bad filter" };
+    if (key === "country" && v && !/^[A-Z0-9]{2}$/.test(v)) return { ok: false, error: "Bad country" };
+    if (key === "path" && v && v[0] !== "/") return { ok: false, error: "Bad path" };
+    filters.push([key, v]);
+  }
+  return { ok: true, filters };
+}
+
+// earthdar.com only, and no headless (automated) browsers; `clean: false` is the plain fallback for when Cloudflare refuses one of these fields
+const COND_BASE = ["{datetime_geq: $from}", "{datetime_leq: $to}", "{siteTag: $tag}"];
+const COND_CLEAN = ['{requestHost_in: ["earthdar.com", "www.earthdar.com"]}', '{userAgentBrowser_notlike: "%Headless%"}'];
+/** the filter argument, the variable declarations and the variable values for the dashboard filters */
+export function statsWhere(filters, clean) {
+  const conds = COND_BASE.concat(clean ? COND_CLEAN : []), decl = [], vars = {};
+  for (const [key, value] of filters) {
+    const dim = STAT_DIMS[key];
+    if (!dim) throw new Error("unknown filter " + key);
+    decl.push("$f_" + key + ": String!"); conds.push("{" + dim + ": $f_" + key + "}"); vars["f_" + key] = String(value);
+  }
+  return { where: "filter: {AND: [" + conds.join(", ") + "]}", decl, vars };
+}
+// each panel is its own query, so a field Cloudflare refuses empties only that panel
+//   si: ask for avg { sampleInterval } (the page scales sampled counts with it); conf: the total also asks Cloudflare's own estimate (confidence)
+export const STAT_PANELS = ["total", "hours", "prev", "load", "loadPrev"].concat(Object.keys(STAT_DIMS).map((k) => "t_" + k));
+export function statsQuery(panel, filters, { clean = true, si = true, conf = false } = {}) {
+  const { where, decl, vars } = statsWhere(filters, clean);
+  const head = "query ($acc: String!, $from: Time!, $to: Time!, $tag: String!" + decl.map((d) => ", " + d).join("") + ") { viewer { accounts(filter: {accountTag: $acc}) { ";
+  const m = "count sum { visits }" + (si ? " avg { sampleInterval }" : "");
+  let body;
+  if (panel === "total") body = "rows: rumPageloadEventsAdaptiveGroups(limit: 1, " + where + ") { " + m + (conf ? " confidence(level: 0.95) { count { estimate sampleSize } sum { visits { estimate } } }" : "") + " }";
+  // one row per hour (30 days = 720): the page sums them into the owner's local hours or days, so days end at local midnight, not UTC
+  else if (panel === "hours" || panel === "prev") body = "rows: rumPageloadEventsAdaptiveGroups(limit: 1000, orderBy: [datetimeHour_ASC], " + where + ") { " + m + " dimensions { datetimeHour } }";
+  else if (panel === "load" || panel === "loadPrev") body = "rows: rumPerformanceEventsAdaptiveGroups(limit: 1, " + where + ") { count quantiles { pageLoadTimeP50 } }";
+  else if (panel.startsWith("t_") && STAT_DIMS[panel.slice(2)]) body = "rows: rumPageloadEventsAdaptiveGroups(limit: 100, orderBy: [count_DESC], " + where + ") { " + m + " dimensions { " + STAT_DIMS[panel.slice(2)] + " } }";
+  else throw new Error("unknown panel " + panel);
+  return { query: head + body + " } } }", vars };
+}
+/** the Cache API key part for one stats answer: range, start rounded down to 5 minutes, the filters (sorted) and the deploy version */
+export function statsCacheKey(range, fromMs, filters, version) {
+  const q = new URLSearchParams({ range, from: String(Math.floor(fromMs / 300e3) * 300e3), v: version || "0" });
+  for (const [k, v] of filters) q.set(k, v);
+  return "stats?" + q.toString();
+}

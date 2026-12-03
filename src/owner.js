@@ -9,7 +9,7 @@
    Dev only: DEV_LOG_CODE=1 in .dev.vars prints the code to the console (and only on localhost). */
 import {
   PLACEMENTS, SESSION_TTL, CODE_TTL, emptySite, normalizeSite, publicSite, adsTxt, jsonStore, verifyPassword, signToken, readToken, secretOk, ipKey,
-  lockStatus, recordFailure, clearFailures, allowSend, createChallenge, checkCode, randomBytes, hex,
+  lockStatus, recordFailure, clearFailures, allowSend, createChallenge, checkCode, randomBytes, hex, parseStatsFilters, statsQuery, statsCacheKey, STAT_PANELS,
 } from "./owner-lib.js";
 
 const FROM = "noreply@earthdar.com";
@@ -142,19 +142,15 @@ async function gql(env, query, variables) {
   if (!acc) throw new Error("No data for this account");
   return acc;
 }
-// Views and visits of earthdar.com only. CLEAN also drops page loads from headless (automated) browsers, the only bot traffic the beacon can see;
-// if Cloudflare refuses a CLEAN field the query runs again without it (BASE), so the page never goes blank over a filter.
-const BASE = "{datetime_geq: $from}, {datetime_leq: $to}, {siteTag: $tag}";
-const CLEAN = BASE + ', {requestHost_in: ["earthdar.com", "www.earthdar.com"]}, {userAgentBrowser_notlike: "%Headless%"}';
-const statsQ = (f) => {
-  const F = "filter: {AND: [" + f + "]}";
-  const group = (alias, dim, limit = 10) => alias + ": rumPageloadEventsAdaptiveGroups(limit: " + limit + ", orderBy: [count_DESC], " + F + ") { count dimensions { " + dim + " } }";
-  return "query ($acc: String!, $from: Time!, $to: Time!, $tag: String!) { viewer { accounts(filter: {accountTag: $acc}) { total: rumPageloadEventsAdaptiveGroups(limit: 1, " + F + ") { count sum { visits } } " +
-    [group("pages", "requestPath"), group("countries", "countryName"), group("referrers", "refererHost"), group("devices", "deviceType")].join(" ") +
-    // one row per hour (30 days = 720 rows): the page sums them into the owner's own local hours or days, so days end at local midnight, not UTC
-    " series: rumPageloadEventsAdaptiveGroups(limit: 800, orderBy: [datetimeHour_ASC], " + F + ") { count dimensions { datetimeHour } } } } }";
-};
+// Views and visits of earthdar.com only, without headless (automated) browsers, the only bot traffic the beacon can see (owner-lib.js statsQuery).
+// Every panel is its own GraphQL query (Promise.allSettled): a field Cloudflare refuses empties only that panel, with the reason in its tooltip.
+// The total runs first and finds what this account accepts (clean filter, avg sampleInterval, confidence); the other panels then use that, with one
+// plain retry each. The Worker only builds queries and passes rows on; the page scales, sums and formats (10 ms CPU on the free plan).
 const RANGES = { "24h": 24 * 3600e3, "7d": 7 * 86400e3, "30d": 30 * 86400e3 };
+const STATS_TTL = 300;   // seconds: one stats answer is reused for 5 minutes (Refresh skips it)
+const short = (m) => String(m || "error").replace(/\s+/g, " ").slice(0, 160);
+const rowsOf = (a) => (a && a.rows) || [];
+const pick = (r) => ({ n: r.count, v: r.sum ? r.sum.visits : null, s: r.avg ? r.avg.sampleInterval : null });
 
 /** the Web Analytics site tag (the id the GraphQL API filters on): the saved one, else looked up from the beacon token */
 async function siteTag(env, site) {
@@ -167,8 +163,7 @@ async function siteTag(env, site) {
     return hit ? hit.site_tag : "";
   } catch (e) { return ""; }
 }
-async function stats(env, url) {
-  const range = RANGES[url.searchParams.get("range")] ? url.searchParams.get("range") : "7d";
+async function statsData(env, range, from, to, filters) {
   const site = await loadSite(env), need = [];
   if (!env.CF_ANALYTICS_TOKEN) need.push("CF_ANALYTICS_TOKEN");
   if (!env.CF_ACCOUNT_ID) need.push("CF_ACCOUNT_ID");
@@ -176,25 +171,66 @@ async function stats(env, url) {
   if (need.length) return { connected: false, need };
   const tag = await siteTag(env, site);
   if (!tag) return { connected: false, need: ["site tag"] };
+  const P = RANGES[range], cur = { acc: env.CF_ACCOUNT_ID, from: from.toISOString(), to: to.toISOString(), tag };
+  const prev = { ...cur, from: new Date(from.getTime() - P).toISOString(), to: new Date(to.getTime() - P).toISOString() };
+  const run = (panel, opts, vars) => { const q = statsQuery(panel, filters, opts); return gql(env, q.query, { ...vars, ...q.vars }); };
+  const errors = {};
+  // 1. the total, trying the richest form first
+  let total = null, mode = null;
+  for (const opts of [{ clean: true, si: true, conf: true }, { clean: true, si: true }, { clean: true, si: false }, { clean: false, si: false }]) {
+    try { total = await run("total", opts, cur); mode = opts; break; }
+    catch (e) { console.error("owner stats total " + JSON.stringify(opts) + " refused: " + short(e.message)); errors.total = short(e.message); }
+  }
+  if (!mode) return { connected: false, need: [], error: errors.total };
+  delete errors.total;
+  const opts = { clean: mode.clean, si: mode.si };
+  // 2. everything else at once
+  const panels = STAT_PANELS.filter((p) => p !== "total");
+  const got = await Promise.allSettled(panels.map(async (p) => {
+    const vars = p === "prev" || p === "loadPrev" ? prev : cur;
+    try { return await run(p, opts, vars); }
+    catch (e) {
+      console.error("owner stats " + p + " refused: " + short(e.message));
+      if (!opts.si && !opts.clean) throw e;
+      return run(p, { clean: false, si: false }, vars);
+    }
+  }));
+  const out = {
+    connected: true, range, clean: opts.clean, sampled: opts.si, from: cur.from, to: cur.to, prevFrom: prev.from, prevTo: prev.to, at: new Date().toISOString(),
+    total: null, hours: null, prev: null, load: null, loadPrev: null, tables: {}, errors,
+  };
+  const t = rowsOf(total)[0];
+  out.total = t ? pick(t) : { n: 0, v: 0, s: null };
+  if (t && t.confidence) out.total.est = { n: t.confidence.count.estimate, size: t.confidence.count.sampleSize, v: t.confidence.sum ? t.confidence.sum.visits.estimate : null };
+  panels.forEach((p, i) => {
+    const g = got[i];
+    if (g.status !== "fulfilled") { errors[p] = short(g.reason && g.reason.message); console.error("owner stats " + p + " failed: " + errors[p]); return; }
+    const rows = rowsOf(g.value);
+    if (p === "hours" || p === "prev") out[p] = rows.map((r) => ({ t: r.dimensions.datetimeHour, ...pick(r) }));
+    else if (p === "load" || p === "loadPrev") out[p] = rows[0] ? { p50: rows[0].quantiles.pageLoadTimeP50, n: rows[0].count } : null;
+    else out.tables[p.slice(2)] = rows.map((r) => ({ k: Object.values(r.dimensions)[0] ?? "", ...pick(r) }));
+  });
+  return out;
+}
+async function stats(request, env, ctx, url) {
+  const range = RANGES[url.searchParams.get("range")] ? url.searchParams.get("range") : "7d";
+  const f = parseStatsFilters(url.searchParams);
+  if (!f.ok) return fail(f.error, 400);
   const to = new Date();
   // the page sends the start of its range (local midnight N-1 days ago for 7 d / 30 d), so the totals match the bars; anything odd falls back to a rolling range
   let from = new Date(Date.parse(url.searchParams.get("from") || "") || to.getTime() - RANGES[range]);
   if (!(to - from > 0 && to - from <= RANGES[range] + 86400e3)) from = new Date(to.getTime() - RANGES[range]);
-  const vars = { acc: env.CF_ACCOUNT_ID, from: from.toISOString(), to: to.toISOString(), tag };
-  let a, clean = true;
-  try { a = await gql(env, statsQ(CLEAN), vars); }
-  catch (e) {
-    console.error("owner stats clean query failed, using the plain one: " + e.message);
-    clean = false;
-    try { a = await gql(env, statsQ(BASE), vars); } catch (e2) { console.error("owner stats query failed: " + e2.message); return { connected: false, need: [], error: e2.message }; }
+  const hasCache = typeof caches !== "undefined" && caches.default;
+  const key = hasCache && new Request(url.origin + "/api/owner/cache/" + statsCacheKey(range, from.getTime(), f.filters, env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id), { method: "GET" });
+  if (hasCache && url.searchParams.get("fresh") !== "1") {
+    const hit = await caches.default.match(key);
+    if (hit) { const body = await hit.json(); body.cached = true; return json(body); }
   }
-  const list = (rows, empty) => (rows || []).map((r) => ({ k: Object.values(r.dimensions)[0] || empty, n: r.count }));
-  const t = (a.total && a.total[0]) || { count: 0, sum: { visits: 0 } };
-  return {
-    connected: true, range, clean, from: from.toISOString(), to: to.toISOString(), views: t.count, visits: t.sum.visits,
-    pages: list(a.pages, "/"), countries: list(a.countries, "Unknown"), referrers: list(a.referrers, "Direct"), devices: list(a.devices, "Unknown"),
-    hours: (a.series || []).map((r) => ({ t: r.dimensions.datetimeHour, n: r.count })),
-  };
+  const body = await statsData(env, range, from, to, f.filters);
+  if (hasCache && body.connected) {
+    ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + STATS_TTL } })).catch((e) => console.error("owner stats cache: " + e.message)));
+  }
+  return json(body);
 }
 async function usage(env) {
   if (!env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID) return { connected: false, need: ["CF_ANALYTICS_TOKEN", "CF_ACCOUNT_ID"].filter((k) => !env[k]) };
@@ -304,7 +340,7 @@ async function api(request, env, ctx, url) {
       await purge(url, env);
       return json({ ok: true, site: r.site });
     }
-    if (route === "stats" && request.method === "GET") return json(await stats(env, url));
+    if (route === "stats" && request.method === "GET") return stats(request, env, ctx, url);
     if (route === "usage" && request.method === "GET") return json(await usage(env));
     if (route === "jobs" && request.method === "GET") return json(await jobs(env));
   } catch (e) { console.error("owner api " + route + ": " + (e && e.message)); return fail("Something went wrong", 500); }

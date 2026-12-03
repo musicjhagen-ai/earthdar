@@ -349,3 +349,136 @@ test("public routes: /ads.txt is 404 and /data/site.json is empty until somethin
     assert.equal(await t.call("GET", "/"), null);
   } finally { t.restore(); }
 });
+
+/* ---------------------------------------------------------------- Stats: filters, queries, sampling (no network) */
+import * as SL from "../public/owner/stats-lib.js";
+const qp = (s) => new URLSearchParams(s);
+
+test("stats filters: only the allowlisted keys, one value each, length capped, checked per kind", () => {
+  assert.deepEqual(L.parseStatsFilters(qp("range=7d&from=x&fresh=1")), { ok: true, filters: [] });
+  assert.deepEqual(L.parseStatsFilters(qp("country=US&path=/radar&evil=1&query=x")), { ok: true, filters: [["path", "/radar"], ["country", "US"]] });
+  assert.deepEqual(L.parseStatsFilters(qp("referrer=")).filters, [["referrer", ""]], "empty = Direct");
+  assert.deepEqual(L.parseStatsFilters(qp("browser=Chrome&os=Windows&device=desktop")).filters, [["device", "desktop"], ["browser", "Chrome"], ["os", "Windows"]]);
+  assert.equal(L.parseStatsFilters(qp("country=US&country=FR")).ok, false);
+  assert.equal(L.parseStatsFilters(qp("country=United States")).ok, false);
+  assert.equal(L.parseStatsFilters(qp("country=us")).ok, false);
+  assert.equal(L.parseStatsFilters(qp("path=radar")).ok, false, "a path starts with /");
+  assert.equal(L.parseStatsFilters(qp("path=/" + "a".repeat(L.FILTER_MAX))).ok, false);
+  assert.equal(L.parseStatsFilters(qp("path=/" + "a".repeat(L.FILTER_MAX - 1))).ok, true);
+  assert.equal(L.parseStatsFilters(qp("referrer=a%0Ab")).ok, false, "no control characters");
+});
+
+test("stats queries: filters become GraphQL variables, never query text; every panel builds; clean and fallback forms", () => {
+  const evil = '/x"}]}) { count } } } } query { x: viewer { accounts { a: rumPageloadEventsAdaptiveGroups(limit: 1, filter: {}) { count';
+  const filters = L.parseStatsFilters(qp("path=" + encodeURIComponent(evil) + "&country=US&referrer=")).filters;
+  for (const p of L.STAT_PANELS) {
+    const q = L.statsQuery(p, filters, { clean: true, si: true, conf: p === "total" });
+    assert.ok(!q.query.includes(evil) && !q.query.includes("evil") && !q.query.includes('"US"'), p + ": no user value in the query text");
+    assert.deepEqual(q.vars, { f_path: evil, f_country: "US", f_referrer: "" });
+    assert.match(q.query, /\$f_path: String!, \$f_country: String!, \$f_referrer: String!/);
+    assert.match(q.query, /\{requestPath: \$f_path\}, \{countryName: \$f_country\}, \{refererHost: \$f_referrer\}/);
+    assert.match(q.query, /requestHost_in: \["earthdar.com", "www.earthdar.com"\]/);
+    let depth = 0; for (const ch of q.query) { depth += ch === "{" ? 1 : ch === "}" ? -1 : 0; assert.ok(depth >= 0); }
+    assert.equal(depth, 0, p + ": braces balance");
+  }
+  assert.match(L.statsQuery("total", [], { conf: true }).query, /avg \{ sampleInterval \} confidence\(level: 0.95\)/);
+  assert.match(L.statsQuery("t_country", []).query, /orderBy: \[count_DESC\].*dimensions \{ countryName \}/);
+  assert.match(L.statsQuery("hours", []).query, /limit: 1000, orderBy: \[datetimeHour_ASC\]/);
+  assert.match(L.statsQuery("load", []).query, /rumPerformanceEventsAdaptiveGroups\(limit: 1, .*quantiles \{ pageLoadTimeP50 \}/);
+  const plain = L.statsQuery("t_os", [["os", "Linux"]], { clean: false, si: false }).query;
+  assert.ok(!/requestHost_in|Headless|sampleInterval/.test(plain), "the fallback has no clean filter and no sample interval");
+  assert.throws(() => L.statsQuery("t_evil", []), /unknown panel/);
+  assert.throws(() => L.statsWhere([["ip", "1"]], true), /unknown filter/);
+});
+
+test("stats cache key: range, start rounded to 5 minutes, filters, deploy version", () => {
+  const t = Date.UTC(2026, 11, 2, 10, 3, 12);
+  assert.equal(L.statsCacheKey("24h", t, [], "v1"), L.statsCacheKey("24h", t + 100e3, [], "v1"));
+  assert.notEqual(L.statsCacheKey("24h", t, [], "v1"), L.statsCacheKey("24h", t + 200e3, [], "v1"));
+  assert.notEqual(L.statsCacheKey("24h", t, [], "v1"), L.statsCacheKey("24h", t, [], "v2"));
+  assert.notEqual(L.statsCacheKey("24h", t, [["country", "US"]], "v1"), L.statsCacheKey("24h", t, [["country", "FR"]], "v1"));
+  assert.notEqual(L.statsCacheKey("7d", t, [], "v1"), L.statsCacheKey("30d", t, [], "v1"));
+});
+
+test("sampling: a 30 d answer with heavier sampling scales above a 7 d one (each row by its own interval)", () => {
+  const h = (n, s, v = Math.round(n / 2)) => ({ t: "2026-12-01T10:00:00Z", n, v, s });
+  // 7 d: nothing sampled, 70 views. 30 d: the same week and more, but Cloudflare kept one row in 10 (raw count 30, its own estimate 300)
+  const d7 = { total: { n: 70, v: 35, s: 1, est: { n: 70, size: 70, v: 35 } }, hours: [h(40, 1), h(30, 1)] };
+  const d30 = { total: { n: 30, v: 15, s: 10, est: { n: 300, size: 30, v: 150 } }, hours: [h(20, 10), h(8, 10), h(2, 10, 1)] };
+  assert.equal(SL.scaleMode(d30), "raw");
+  const w = SL.sum(d7.hours, SL.scaleMode(d7)), m = SL.sum(d30.hours, SL.scaleMode(d30));
+  assert.equal(w.n, 70); assert.equal(m.n, 300); assert.ok(m.n > w.n && m.v > w.v);
+  // rows with different intervals are scaled one by one, not by one global factor
+  assert.deepEqual(SL.sum([h(10, 1, 5), h(10, 20, 4)], "raw"), { n: 210, v: 85 });
+  // a count that already is the estimate (count = estimate, not the sample size) is used as it is
+  assert.equal(SL.scaleMode({ total: { n: 300, v: 150, s: 10, est: { n: 300, size: 30, v: 150 } } }), "scaled");
+  // no confidence block: counts that are whole multiples of their interval are estimates already; others are raw rows
+  assert.equal(SL.scaleMode({ total: { n: 300, v: 150, s: 10 }, hours: [h(200, 10), h(100, 10)] }), "scaled");
+  assert.equal(SL.scaleMode({ total: { n: 37, v: 15, s: 10 }, hours: [h(23, 10), h(14, 10)] }), "raw");
+  // no sample interval at all (Cloudflare refused the field): raw counts
+  assert.equal(SL.scaleMode({ total: { n: 37, v: 15, s: null } }), "none");
+  assert.deepEqual(SL.est({ n: 37, v: 15, s: null }, "none"), { n: 37, v: 15 });
+});
+
+test("stats page math: local buckets, previous period shift, change text, sorting, names, map classes", () => {
+  const now = new Date(2026, 11, 3, 15, 30), start = SL.rangeStart("7d", now);
+  assert.equal(start.getHours(), 0); assert.equal(start.getDate(), 27);
+  const rows = [{ t: new Date(2026, 11, 3, 9).toISOString(), n: 5, v: 2, s: 1 }, { t: new Date(2026, 10, 27, 1).toISOString(), n: 3, v: 1, s: 1 }, { t: new Date(2026, 10, 1).toISOString(), n: 99, v: 9, s: 1 }];
+  const b = SL.buckets(rows, "7d", start, now, "scaled");
+  assert.equal(b.length, 7); assert.equal(b[0].n, 3); assert.equal(b[6].n, 5); assert.equal(b.reduce((a, x) => a + x.n, 0), 8, "rows outside the range are left out");
+  const prevRow = [{ t: new Date(now.getTime() - SL.RANGE_MS["7d"]).toISOString(), n: 4, v: 4, s: 2 }];
+  assert.equal(SL.buckets(prevRow, "7d", start, now, "raw", SL.RANGE_MS["7d"])[6].n, 8, "the previous period lines up one range later");
+  assert.equal(SL.buckets([], "24h", SL.rangeStart("24h", now), now, "raw").length, 25);
+  assert.equal(SL.change(112, 100), "+12%"); assert.equal(SL.change(92, 100), "\u22128%"); assert.equal(SL.change(5, 0), "New"); assert.equal(SL.change(0, 0), "");
+  const t = [{ k: "US", n: 50, v: 20, s: 1 }, { k: "DE", n: 10, v: 8, s: 1 }, { k: "", n: 30, v: 1, s: 1 }, { k: "BR", n: 30, v: 12, s: 1 }];
+  assert.deepEqual(SL.tableRows(t, "country", "views", "scaled", 120).map((r) => r.name), ["United States", "Brazil", "Unknown", "Germany"]);
+  assert.deepEqual(SL.tableRows(t, "country", "visits", "scaled", 41, "count", "asc").map((r) => r.k), ["", "DE", "BR", "US"]);
+  assert.deepEqual(SL.tableRows(t, "country", "views", "scaled", 120, "name", "asc").map((r) => r.name), ["Brazil", "Germany", "United States", "Unknown"]);
+  assert.equal(SL.tableRows(t, "country", "views", "scaled", 120)[0].share, 50 / 120);
+  assert.equal(SL.label("referrer", ""), "Direct"); assert.equal(SL.label("path", ""), "/"); assert.equal(SL.label("device", "mobile"), "Mobile");
+  assert.equal(SL.countryName("GB"), "United Kingdom"); assert.equal(SL.countryName("T1"), "Tor");
+  assert.equal(SL.mapClass(0, 10), 0); assert.equal(SL.mapClass(10, 10), 5); assert.equal(SL.mapClass(1, 1000), 1);
+  assert.equal(SL.loadMs(1500000), 1500); assert.equal(SL.loadMs(1500), 1500); assert.equal(SL.msText(1500), "1.50 s"); assert.equal(SL.msText(840), "840 ms");
+});
+
+test("flow: /api/owner/stats runs one query per panel with the filters as variables, survives a refused panel, caches, and Refresh skips the cache", async () => {
+  const t = await boot();
+  const realFetch = globalThis.fetch, realCaches = globalThis.caches, realErr = console.error;
+  const sent = [], errors = [];
+  const store = new Map();
+  globalThis.caches = { default: { match: async (k) => (store.has(k.url) ? new Response(store.get(k.url)) : undefined), put: async (k, r) => { store.set(k.url, await r.text()); } } };
+  console.error = (...a) => errors.push(a.join(" "));
+  globalThis.fetch = async (url, init) => {
+    const body = JSON.parse(init.body), q = body.query;
+    sent.push(body);
+    const ok = (rows) => new Response(JSON.stringify({ data: { viewer: { accounts: [{ rows }] } } }), { headers: { "content-type": "application/json" } });
+    if (/userAgentOS/.test(q)) return new Response(JSON.stringify({ errors: [{ message: "unknown field userAgentOS" }] }));   // a refused panel
+    if (/pageLoadTimeP50/.test(q)) return ok([{ count: 9, quantiles: { pageLoadTimeP50: 1234000 } }]);
+    if (/datetimeHour/.test(q)) return ok([{ count: 3, sum: { visits: 2 }, avg: { sampleInterval: 1 }, dimensions: { datetimeHour: body.variables.from } }]);
+    if (/dimensions \{ (\w+) \}/.test(q)) return ok([{ count: 7, sum: { visits: 3 }, avg: { sampleInterval: 1 }, dimensions: { [/dimensions \{ (\w+) \}/.exec(q)[1]]: "x" } }]);
+    return ok([{ count: 10, sum: { visits: 4 }, avg: { sampleInterval: 1 }, confidence: { count: { estimate: 10, sampleSize: 10 }, sum: { visits: { estimate: 4 } } } }]);
+  };
+  try {
+    await signIn(t);
+    t.env.CF_ANALYTICS_TOKEN = "test-token"; t.env.CF_ACCOUNT_ID = "acc"; t.env.CF_SITE_TAG = "abcdef0123456789abcdef";
+    assert.equal((await t.call("GET", "/api/owner/stats?range=7d&country=united")).status, 400);
+    const r = await t.call("GET", "/api/owner/stats?range=7d&country=US&path=%2Fradar");
+    assert.equal(r.status, 200);
+    const d = r.json;
+    assert.equal(d.connected, true); assert.equal(d.clean, true); assert.equal(d.sampled, true);
+    assert.deepEqual(d.total, { n: 10, v: 4, s: 1, est: { n: 10, size: 10, v: 4 } });
+    assert.equal(d.load.p50, 1234000); assert.equal(d.hours.length, 1); assert.equal(d.prev.length, 1);
+    assert.deepEqual(Object.keys(d.tables).sort(), ["browser", "country", "device", "path", "referrer"]);
+    assert.ok(d.errors.t_os && !d.tables.os, "the refused panel is empty, with its reason");
+    assert.ok(errors.some((e) => /^owner stats t_os/.test(e)), "the failure is logged for wrangler tail");
+    for (const b of sent) { assert.equal(b.variables.f_country, "US"); assert.equal(b.variables.f_path, "/radar"); assert.ok(!b.query.includes("/radar")); }
+    assert.equal(new Date(d.prevTo).getTime(), new Date(d.to).getTime() - 7 * 86400e3, "the previous period is one range earlier");
+    const n = sent.length;
+    const again = await t.call("GET", "/api/owner/stats?range=7d&country=US&path=%2Fradar");
+    assert.equal(sent.length, n, "the second load comes from the cache"); assert.equal(again.json.cached, true);
+    await t.call("GET", "/api/owner/stats?range=7d&country=US&path=%2Fradar&fresh=1");
+    assert.ok(sent.length > n, "Refresh asks Cloudflare again");
+    t.env.SESSION_SECRET = randomBytes(32).toString("hex");
+    assert.equal((await t.call("GET", "/api/owner/stats?range=7d&fresh=1")).status, 401, "no session, no stats, cached or not");
+  } finally { globalThis.fetch = realFetch; globalThis.caches = realCaches; console.error = realErr; t.restore(); }
+});
