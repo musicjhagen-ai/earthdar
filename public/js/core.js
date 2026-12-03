@@ -86,7 +86,7 @@
   const map = new maplibregl.Map({
     container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
     center: CFG.view.center, zoom: Math.max(minZ(), startZoom), minZoom: minZ(), maxZoom: 14,
-    attributionControl: { compact: true, customAttribution: 'Provided as is, no warranty. Not for safety-critical use. · <a href="/terms">Terms</a> · <a href="/sources">Sources</a> · <a href="/api" rel="nofollow">API</a>' },
+    attributionControl: { compact: true, customAttribution: 'Provided as is, no warranty. Not for safety-critical use. · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/sources">Sources</a> · <a href="/api" rel="nofollow">API</a>' },
     hash: "view",
   });
   let styleReady = false, onStyle = null;

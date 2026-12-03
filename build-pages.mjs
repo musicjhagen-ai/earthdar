@@ -15,7 +15,7 @@
 //                              each page kind rendered once with @@TOKEN@@ placeholders that src/events-route.js fills from R2 (src/events.js fillShell)
 //   sitemap.xml (+ sitemap-pages.xml, sitemap-cities-N.xml when there are more than 1000 addresses), robots.txt, manifest.webmanifest
 // Generated pages start with a marker comment; a generated page whose map was removed from the catalog is deleted on the next build.
-// Hand-written pages (api.html, sources.html, terms.html) are never touched. lastmod dates come from seo-lastmod.json (a page's date moves only
+// Hand-written pages (api.html, sources.html, terms.html, privacy.html) are never touched. lastmod dates come from seo-lastmod.json (a page's date moves only
 // when its content changes).
 
 import fs from "node:fs";
@@ -70,7 +70,7 @@ function write(rel, content) {
 const BRAND = '<a class="brand" href="/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>';
 // the landing page's mark: the same icon, wrapped so that public/js/logo.js can put the animated radar globe in its place (the SVG stays for no-JS)
 const BRAND_LANDING = BRAND.replace(/<svg /, '<span class="rl" data-radar-logo><svg ').replace("</svg>", "</svg></span>");
-const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
+const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
 // scripts at the end of every page: stats on all pages; the ad script only where the catalog says every data source allows ads
 const tail = (ads) => '<script src="/js/stats.js" defer></script>' + (ads ? '\n<script src="/js/ads.js" defer></script>' : "");
 

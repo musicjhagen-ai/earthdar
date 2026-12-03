@@ -7,7 +7,7 @@
   if (window.__edGear) return; window.__edGear = 1;
   const boxes = Array.prototype.slice.call(document.querySelectorAll("[data-gear]"));
   if (!boxes.length) return;
-  try { if (window.matchMedia("(display-mode: standalone)").matches || String(document.referrer).indexOf("android-app://") === 0) return; } catch (e) { /* old browser */ }
+  try { if (window.matchMedia("(display-mode: standalone)").matches || String(document.referrer).indexOf("android-app://") === 0 || sessionStorage.getItem("earthdar.app") === "1") return; } catch (e) { /* old browser */ }
 
   // [name on the tile, Amazon search words]
   const KITS = {

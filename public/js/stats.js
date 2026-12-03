@@ -4,6 +4,8 @@
 (function () {
   "use strict";
   if (window.__edStats) return; window.__edStats = 1;
+  // inside the Android app (Trusted Web Activity) only the first page has an android-app:// referrer: remember it for this window, gear.js reads it
+  try { if (String(document.referrer).indexOf("android-app://") === 0) sessionStorage.setItem("earthdar.app", "1"); } catch (e) { /* storage blocked */ }
   if (/^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|.*\.localhost)$/.test(location.hostname)) return;
   const site = window.__edSite || (window.__edSite = fetch("/data/site.json", { credentials: "omit" }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
   site.then((c) => {

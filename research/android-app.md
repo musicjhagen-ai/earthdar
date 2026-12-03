@@ -1,5 +1,6 @@
 # Earthdar on Google Play (Android app): research and plan
 
+Status 2026-12-03: Play developer account verified; Bubblewrap project, upload key and store graphics built in `../earthdar-android/` (outside this repo); `assetlinks.json` (upload key) and `/privacy` deployed. Nothing uploaded to Play yet.
 Status 2026-12-02: research only. No Play account, no keystore, nothing published. The site is already installable: `public/manifest.webmanifest`
 (name Earthdar, theme #cfe9fb, icons 192/512/maskable 512, start `/radar`, display standalone) and `public/sw.js` (push only).
 

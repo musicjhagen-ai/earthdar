@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.earthdar.app",
+      "sha256_cert_fingerprints": [
+        "6F:A9:5A:F9:37:F7:E3:BE:E7:76:B8:3B:6E:AE:A6:4F:64:7E:DB:06:4A:0A:97:5F:3E:C0:FF:EF:DB:71:4E:4B"
+      ]
+    }
+  }
+]
