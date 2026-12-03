@@ -5,6 +5,9 @@ Earthdar.register({
   on(ctx) {
     const map = ctx.map, s = ctx.state;
     s.range = ctx.store.get("q.range", "day"); s.min = ctx.store.get("q.min", "2.5"); s.src = ctx.params.source === "emsc" || ctx.params.source === "usgs" ? ctx.params.source : ctx.store.get("q.src", "usgs");
+    // an earthquake page (/earthquakes/<date-mag-place>) marks its quake (params.event: { id, lon, lat, mag, depth, time, place }) and opens on a range that holds it
+    const ev = ctx.params.event && isFinite(ctx.params.event.lon) && isFinite(ctx.params.event.lat) ? ctx.params.event : null;
+    if (ev) { const age = Date.now() - ev.time; s.range = age < 864e5 ? "day" : age < 6048e5 ? "week" : "month"; s.min = age < 6048e5 ? "2.5" : "4.5"; }
     if (!map.getSource("quakes")) {
       map.addSource("quakes", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "quakes", type: "circle", source: "quakes", paint: {
@@ -13,10 +16,25 @@ Earthdar.register({
         "circle-opacity": 0.8, "circle-stroke-color": "#000", "circle-stroke-width": 1 } });
     }
     map.setLayoutProperty("quakes", "visibility", "visible");
+    if (ev) {
+      if (!map.getSource("quake-ev")) {
+        map.addSource("quake-ev", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+        const r = ["+", ["interpolate", ["linear"], ["get", "mag"], 1, 3, 3, 6, 5, 14, 7, 30], 7];
+        map.addLayer({ id: "quake-ev", type: "circle", source: "quake-ev", paint: { "circle-radius": r, "circle-opacity": 0, "circle-stroke-color": "#000", "circle-stroke-width": 4 } });
+        map.addLayer({ id: "quake-ev-in", type: "circle", source: "quake-ev", paint: { "circle-radius": r, "circle-opacity": 0, "circle-stroke-color": "#2fb457", "circle-stroke-width": 2 } });
+        map.addLayer({ id: "quake-ev-name", type: "symbol", source: "quake-ev", layout: { "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 2.2], "text-anchor": "top", "text-allow-overlap": true }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 2 } });
+      }
+      map.getSource("quake-ev").setData({ type: "Feature", geometry: { type: "Point", coordinates: [ev.lon, ev.lat] }, properties: { mag: Number(ev.mag) || 0, label: "M" + Number(ev.mag).toFixed(1) } });
+      ["quake-ev", "quake-ev-in", "quake-ev-name"].forEach((id) => map.setLayoutProperty(id, "visibility", "visible"));
+      s.unEv = ctx.pointer("quake-ev", () => {
+        if (ctx.openItem(String(ev.id))) return;   // in the feed: its own detail
+        ctx.detail({ lngLat: [ev.lon, ev.lat], title: "M" + Number(ev.mag).toFixed(1), sub: ev.place || "", rows: [["Time", new Date(ev.time).toLocaleString([], { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })], ["Depth", Math.round(ev.depth || 0) + " km"], ["Location", ev.lat.toFixed(2) + ", " + ev.lon.toFixed(2)]] });
+      });
+    }
     ctx.legend({ key: "quake-depth", lo: "0 km", hi: "700 km", grad: "linear-gradient(90deg,#ffd000,#ff7a00 10%,#d1001f 43%,#6a0013)" });
     s.filters = ctx.filters([
-      { key: "range", label: "Time range", value: s.range, options: [["hour", "Hour"], ["day", "Day"], ["week", "Week"], ["month", "Month"]], onChange: (v) => { s.range = v; ctx.store.set("q.range", v); load(); } },
-      { key: "min", label: "Magnitude", value: s.min, options: [["all", "All"], ["2.5", "2.5+"], ["4.5", "4.5+"]], onChange: (v) => { s.min = v; ctx.store.set("q.min", v); load(); } },
+      { key: "range", label: "Time range", value: s.range, options: [["hour", "Hour"], ["day", "Day"], ["week", "Week"], ["month", "Month"]], onChange: (v) => { s.range = v; if (!ev) ctx.store.set("q.range", v); load(); } },
+      { key: "min", label: "Magnitude", value: s.min, options: [["all", "All"], ["2.5", "2.5+"], ["4.5", "4.5+"]], onChange: (v) => { s.min = v; if (!ev) ctx.store.set("q.min", v); load(); } },
     ].concat(ctx.params.source ? [] : [{ key: "src", label: "Source", value: s.src, options: [["usgs", "USGS"], ["emsc", "EMSC"]], onChange: (v) => { s.src = v; ctx.store.set("q.src", v); load(); } }]));
     async function emsc(s) {
       const ms = { hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6 }[s.range], mm = s.min === "all" ? 0 : s.min;
@@ -53,7 +71,7 @@ Earthdar.register({
     });
   },
   off(ctx) {
-    clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un();
-    if (ctx.map.getLayer("quakes")) ctx.map.setLayoutProperty("quakes", "visibility", "none");
+    clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un(); if (ctx.state.unEv) ctx.state.unEv();
+    ["quakes", "quake-ev", "quake-ev-in", "quake-ev-name"].forEach((id) => { if (ctx.map.getLayer(id)) ctx.map.setLayoutProperty(id, "visibility", "none"); });
   },
 });

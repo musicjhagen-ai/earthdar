@@ -245,6 +245,22 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .below .fc-box .m, .below .part > .m { margin: 8px 0 0; font: 400 .85rem/1.4 var(--font-mono); }
 .below #fc-units { display: inline-flex; border: 1px solid var(--ink); }
 .below #fc-units button { min-height: 40px; min-width: 56px; margin: 0; border-left: 0; }
+/* event pages (src/events.js): the facts table, its Active tag, and a strip of event links (also under the hurricanes, earthquakes, meteor and eclipse maps) */
+.below .facts { max-width: 820px; }
+.below .facts th { width: 34%; font-size: .9rem; }
+.below .facts td a { color: inherit; text-underline-offset: .2em; }
+.below .ev-text { max-width: 78ch; margin: 4px 0 0; }
+.ev-tag { display: inline-block; margin-left: 8px; padding: 4px 8px 3px; border: 1px solid var(--ink); background: var(--green); font: 700 .8rem/1 var(--font-head); letter-spacing: .1em; vertical-align: 2px; }
+.below .ev-links { padding-top: 18px; }
+.below .ev-links .tabs { display: inline-flex; max-width: 100%; border: 1px solid var(--ink); }
+.below .ev-links .tabs > a { min-height: 44px; margin: 0; border-left: 0; text-align: center; }
+.below .ev-links .tabs > a:last-child { border-right: 0; }
+@media (max-width: 640px) {
+  .below .ev-links .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-width: 1px 0 0 1px; }
+  .below .ev-links .tabs > a, .below .ev-links .tabs > a:last-child { min-width: 0; padding: 0 10px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: .9rem; }
+  .below .ev-links .tabs > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .below .facts th { width: 40%; }
+}
 
 /* tiles with a picture: the picture on top, the text under it, same square connected tiles */
 .tile.has-img { padding: 0; min-height: 0; }

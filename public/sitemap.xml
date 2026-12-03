@@ -35,8 +35,8 @@
   <url><loc>https://earthdar.com/weather-stations</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/temperature-now</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/wind-now</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/earthquakes</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/hurricanes</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/earthquakes</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/hurricanes</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/wildfires</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/volcanoes</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/natural-events</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -68,8 +68,8 @@
   <url><loc>https://earthdar.com/stargazing</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/rocket-launches</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/sunrise-sunset-moon</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/solar-eclipses</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/meteor-showers</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/sea-temperature</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/waves</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/swell</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -121,6 +121,49 @@
   <url><loc>https://earthdar.com/australia-weather-radar</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/india-weather-radar</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/radar/cities</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/calendar</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/upcoming</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/quadrantids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/lyrids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/eta-aquariids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/southern-delta-aquariids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/perseids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/orionids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/leonids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/geminids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/ursids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/quadrantids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/lyrids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/eta-aquariids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/southern-delta-aquariids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/perseids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/orionids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/leonids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/geminids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/ursids-2027</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/quadrantids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/lyrids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/eta-aquariids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/southern-delta-aquariids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/perseids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/orionids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/leonids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/geminids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/meteor-showers/ursids-2028</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2026-02-17</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2026-08-12</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-02-06</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2028-01-26</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2028-07-22</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/lunar-eclipses/2026-03-03</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/lunar-eclipses/2026-08-28</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/lunar-eclipses/2027-02-20</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/lunar-eclipses/2027-07-18</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/lunar-eclipses/2027-08-17</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/lunar-eclipses/2028-01-12</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/lunar-eclipses/2028-07-06</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/lunar-eclipses/2028-12-31</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/radar/adelaide</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
   <url><loc>https://earthdar.com/radar/ahmedabad</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
   <url><loc>https://earthdar.com/radar/albuquerque</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>

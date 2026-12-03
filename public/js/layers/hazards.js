@@ -197,11 +197,40 @@
           ctx.notice(""); publish();
         } catch (e) { ctx.notice("Storm tracks unavailable"); s.filters.readout("Unavailable"); }
       }
-      await load();
-      s.refresh = setInterval(load, 30 * 60000);
-      s.un = ctx.pointer("storms-pts", (e) => ctx.openItem(e.features[0].properties.id));
+      // a storm page (/hurricanes/<year>/<name>) draws that storm's whole track (params.event: { id, name, active, track: [[lng, lat, kt, time]] });
+      // the live feed of active storms is loaded only while the storm itself is active
+      const ev = ctx.params.event && Array.isArray(ctx.params.event.track) && ctx.params.event.track.length ? ctx.params.event : null;
+      if (ev) {
+        ensure(map, "storm-ev", [
+          { id: "storm-ev-line", type: "line", filter: ["==", ["geometry-type"], "LineString"], paint: { "line-color": "#000", "line-width": 2.5 } },
+          { id: "storm-ev-pts", type: "circle", filter: ["==", ["get", "k"], "pt"], paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, 3, 6, 6], "circle-color": ["get", "color"], "circle-stroke-color": "#000", "circle-stroke-width": 1 } },
+          { id: "storm-ev-last", type: "circle", filter: ["==", ["get", "k"], "last"], paint: { "circle-radius": 9, "circle-color": ["get", "color"], "circle-stroke-color": "#000", "circle-stroke-width": 2 } },
+          { id: "storm-ev-name", type: "symbol", filter: ["==", ["get", "k"], "last"], layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-offset": [0, 1.4], "text-allow-overlap": true }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 2 } },
+        ]);
+        show(map, ["storm-ev-line", "storm-ev-pts", "storm-ev-last", "storm-ev-name"], true);
+        // one line without jumps over the date line (longitudes continue past 180)
+        let prev = null;
+        const coords = ev.track.map((p) => { let x = p[0]; if (prev != null) { while (x - prev > 180) x -= 360; while (prev - x > 180) x += 360; } prev = x; return [x, p[1]]; });
+        const pts = ev.track.map((p, i) => { const c = ssOf(p[2] || 0); return { type: "Feature", geometry: { type: "Point", coordinates: coords[i] }, properties: { k: i === ev.track.length - 1 ? "last" : "pt", i, color: c[1], name: nice(ev.name) } }; });
+        map.getSource("storm-ev").setData({ type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "LineString", coordinates: coords }, properties: {} }].concat(pts) });
+        const peak = ev.track.reduce((a, p) => Math.max(a, p[2] || 0), 0), pc = ssOf(peak), last = ev.track[ev.track.length - 1];
+        const ptDetail = (i) => { const p = ev.track[i], c = ssOf(p[2] || 0); ctx.detail({ lngLat: coords[i], key: "storm-ev", title: nice(ev.name), sub: c[2], rows: [["Time", when(Date.parse(p[3]))], ["Wind", spd(p[2] || 0)], ["Class", c[2]], ["Position", where([p[0], p[1]])]] }); };
+        s.evPublish = () => s.filters.readout("<b>" + ctx.esc(nice(ev.name)) + "</b> · peak " + pc[2] + " · " + spd(peak) + (ev.active ? " · Active" : ""));
+        if (!ev.active) {
+          s.evPublish();
+          ctx.setItems([{ id: "storm-ev", lngLat: coords[coords.length - 1], time: Date.parse(last[3]), kt: peak, badge: SHORT_SS[pc[2]], badgeColor: lite(pc[1]), title: nice(ev.name), sub: pc[2] + " · " + spd(peak),
+            detail: { title: nice(ev.name), sub: "Peak " + pc[2], rows: [["Peak wind", spd(peak)], ["First tracked", when(Date.parse(ev.track[0][3]))], ["Last tracked", when(Date.parse(last[3]))], ["Track points", String(ev.track.length)]] } }], { noun: "storm" });
+        }
+        s.unEv = ctx.pointer("storm-ev-pts", (e) => ptDetail(e.features[0].properties.i));
+        s.unEv2 = ctx.pointer("storm-ev-last", () => ptDetail(ev.track.length - 1));
+      }
+      if (!ev || ev.active) {
+        await load();
+        s.refresh = setInterval(load, 30 * 60000);
+        s.un = ctx.pointer("storms-pts", (e) => ctx.openItem(e.features[0].properties.id));
+      }
     },
-    off(ctx) { const s = ctx.state; clearInterval(s.refresh); if (s.un) s.un(); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["storms-line", "storms-pts", "storms-name"], false); },
+    off(ctx) { const s = ctx.state; clearInterval(s.refresh); [s.un, s.unEv, s.unEv2].forEach((u) => u && u()); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["storms-line", "storms-pts", "storms-name", "storm-ev-line", "storm-ev-pts", "storm-ev-last", "storm-ev-name"], false); },
   });
 
   /* ---------- US severe weather alerts (NWS) ---------- */

@@ -223,3 +223,14 @@ Works as is (this is what the dev server does), but it means a deploy of 18 MB f
 3. Add the `indices.js` script tag to `public/index.html`, deploy the site.
 4. Option B (the in-Worker cron, `src/gfs.js`) still runs the same code but there is much more of it (22 fields and about 15 derived grids per hour at 0.5 degree, 17 MB downloaded per hour, 570 R2 writes per run);
    CPU, memory and subrequest counts were not re-measured and the option was never proven, so use the GitHub Action.
+
+## Event pages data (storms and earthquakes)
+
+`.github/workflows/events.yml`, hourly at :23 (storms on hours divisible by 3 and on manual runs; a manual run can re-read everything with "full"):
+`node pipeline/events/build-events.mjs [--only storms,quakes] [--out dir] [--upload] [--full]`. Without `--upload` it is a dry run that reads and writes `--out` only.
+R2 keys (bucket earthdar-gfs, no expiry rule matches `events/`): `events/storms/index.json`, `events/storms/<year>/<slug>.json` (track `[[lon, lat, kt, mb, time]]`),
+`events/quakes/index.json` (with `aliases`, old slug -> new), `events/quakes/e/<slug>.json`. Served only as pages by `src/events-route.js`, never as raw data.
+Sources (public domain): NOAA NCEI IBTrACS (ACTIVE every run, last3years when its Last-Modified changes), NOAA NHC ATCF best tracks (`ftp.nhc.noaa.gov/atcf/btk`, files changed in the last 20 days)
+and `CurrentStorms.json`, the JTWC RSS and warning texts (active West Pacific, Indian Ocean and Southern Hemisphere storms and their latest position), and USGS FDSN
+(`minmagnitude=6` and `minsig=600`, since 2024). A storm record is replaced only by a source that reaches further in time (NHC wins a tie); a storm or quake, once listed, is never removed.
+

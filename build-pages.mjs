@@ -9,6 +9,10 @@
 //   radar/<city>.html          one page per city (/radar/london): the map zoomed to the city, a live forecast table and nearby cities
 //   radar/cities.html          the list of every city page, by country
 //   404.html                   shown (with status 404) for every unknown address: wrangler.toml has not_found_handling = "404-page"
+//   meteor-showers/<shower>-<year>.html, solar-eclipses/<date>.html, lunar-eclipses/<date>.html   one page per sky event (src/sky-events.js),
+//                              plus the hubs meteor-showers/calendar.html and solar-eclipses/upcoming.html
+//   src/generated/shells.js    the page shells of the Worker-served event pages (/hurricanes/<year>/<name>, /earthquakes/<...>, their hubs):
+//                              each page kind rendered once with @@TOKEN@@ placeholders that src/events-route.js fills from R2 (src/events.js fillShell)
 //   sitemap.xml (+ sitemap-pages.xml, sitemap-cities-N.xml when there are more than 1000 addresses), robots.txt, manifest.webmanifest
 // Generated pages start with a marker comment; a generated page whose map was removed from the catalog is deleted on the next build.
 // Hand-written pages (api.html, sources.html, terms.html) are never touched. lastmod dates come from seo-lastmod.json (a page's date moves only
@@ -23,6 +27,8 @@ import { CITIES } from "./src/cities.js";
 import { REGIONS, radarOf, regionBySlug } from "./src/radar-regions.js";
 import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
 import { pageProducts, layersOf } from "./src/products.js";
+import { linksHtml } from "./src/events.js";
+import { yearsNow, meteorEvents, meteorPage, solarEvents, solarPage, lunarEvents, lunarPage, meteorHub, eclipseHub } from "./src/sky-events.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(root, "public");
@@ -228,15 +234,17 @@ function renderMap(s) {
   const cfg = { slug: s.slug, title: s.title, cat: s.cat, layers: s.layers, extras: s.extras, view: s.view, params: s.params || {}, ads: s.ads, defs };
   // the layer list: one row per product (src/products.js); ads:false views and sources are left out on a page whose ads flag is true
   const pro = pageProducts({ slug: s.slug, layers: s.layers, extras: s.extras, params: s.params || {}, ads: s.ads });
+  for (const [k, o] of Object.entries(s.open || {})) if (pro.products[k]) pro.open[k] = o;   // an event page opens a product on a fixed source (a quake page: USGS)
   if (s.ads) for (const [k, P] of Object.entries(pro.products)) for (const x of [...(P.views || []), ...(P.sources || []), ...(P.views || []).flatMap((v) => v.sources || [])]) must(x.ads !== false, s.slug + ": " + k + " offers " + x.key + " (ads: false) on a page with ads");
   const cat = CATEGORIES.find((c) => c.slug === s.cat), faq = s.faq && s.faq.length ? s.faq : null;
   const graph = [
     { "@type": "WebPage", "@id": u + "#page", url: u, name: s.title, description: s.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
       breadcrumb: { "@id": u + "#crumbs" }, mainEntity: { "@id": u + "#map" }, primaryImageOfPage: ogImage(s.og) ? { "@type": "ImageObject", url: url(ogImage(s.og)), width: 1200, height: 630 } : undefined,
-      about: s.place ? { "@type": "Place", name: s.place.name, address: { "@type": "PostalAddress", addressRegion: s.place.region || undefined, addressCountry: s.place.cc }, geo: { "@type": "GeoCoordinates", latitude: s.place.lat, longitude: s.place.lon } } : undefined },
+      about: s.place ? { "@type": "Place", name: s.place.name, address: { "@type": "PostalAddress", addressRegion: s.place.region || undefined, addressCountry: s.place.cc }, geo: { "@type": "GeoCoordinates", latitude: s.place.lat, longitude: s.place.lon } } : s.aboutLd || undefined },
     { "@type": "Map", "@id": u + "#map", name: s.title, description: s.description, url: u, isAccessibleForFree: true },
     crumbsLd(u, [["Earthdar", SITE.origin + "/"]].concat(s.crumbs.map(([n, p]) => [n, url(p)])).concat([[s.title, u]])),
     faqLd(u, faq),
+    ...(s.ld || []).map((x) => (typeof x === "string" ? x : Object.assign({ "@id": u + "#event" }, x))),
   ].filter(Boolean);
   const noscript = "<h2>" + esc(s.title) + "</h2><p>" + esc(s.description) + "</p><p>The interactive map needs JavaScript. Related maps: " +
     s.related.slice(0, 8).map((q) => '<a href="' + q.href + '">' + esc(q.name) + "</a>").join(", ") + ". Data: " + esc(s.layers.concat(s.extras).map((id) => LAYERS[id].title).join(", ")) + ".</p>";
@@ -244,8 +252,8 @@ function renderMap(s) {
   const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
   const sec = (id, h, body) => '<section class="part" id="' + id + '"><h2>' + esc(h) + "</h2>" + body + "</section>";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => q.html || linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
-  const below = '<div class="below" id="below">' +
-    (s.forecastHtml || "") +
+  const below = '<div class="below" id="below">' +   // topHtml: an event page's facts and links, or a catalog page's strip of event links
+    (s.topHtml || "") + (s.forecastHtml || "") +
     '<section class="about" id="about"><details><summary><h2>About this map</h2></summary><div class="about-in">' + s.about.map((t) => "<p>" + esc(t) + "</p>").join("") +
       (cred.length ? '<p class="data">Data from ' + cred.join(", ") + ".</p>" : "") + faqHtml + "</div></details></section>" +
     (s.lists || []).map((l) => sec(l.id, l.title, tiles(l.items))).join("") +
@@ -287,8 +295,17 @@ function mapPage(p) {
   return renderMap({
     slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, view: p.view, params: p.params, ads: p.ads, hidden: p.hidden,
     og: p.slug, ogAlt: p.title + " on Earthdar", crumbs: [[cat.name, "/" + cat.slug]], about, faq, lists, related: related.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
+    topHtml: EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "",
   });
 }
+// the event pages of a map, as one compact strip of links under it (src/events.js linksHtml)
+const YEARS = yearsNow(), THIS_YEAR = new Date().getUTCFullYear();
+const EVENT_LINKS = {
+  hurricanes: [2024, 2025].concat(YEARS.filter((y) => y <= THIS_YEAR)).filter((y, i, a) => a.indexOf(y) === i).reverse().map((y) => ["/hurricanes/" + y, y + " storms"]),
+  earthquakes: [["/earthquakes/significant", "Significant earthquakes"]],
+  "meteor-showers": [["/meteor-showers/calendar", "Meteor shower calendar"]],
+  "solar-eclipses": [["/solar-eclipses/upcoming", "All eclipses"]],
+};
 const pageBySlugLocal = (slug) => PAGES.find((q) => q.slug === slug);
 
 /* ---------- city radar pages: /radar/<city> ---------- */
@@ -356,6 +373,73 @@ function cityIndex() {
   });
 }
 
+/* ---------- sky event pages (static): meteor showers, solar and lunar eclipses, and their hubs ---------- */
+const readStatic = (f) => JSON.parse(fs.readFileSync(path.join(OUT, "data/static", f), "utf8"));
+const METEOR_EVENTS = meteorEvents(readStatic("meteors.json"), YEARS);
+const ECLIPSES = readStatic("eclipses.json"), SOLAR_EVENTS = solarEvents(ECLIPSES, YEARS), LUNAR_EVENTS = lunarEvents(ECLIPSES, YEARS);
+/** an event page: the parent catalog map (layers, extras, ads, og image) opened on one event */
+function eventPage(parentSlug, ev, layers, extras) {
+  const P = pageBySlugLocal(parentSlug), ids = layers.concat(extras);
+  return renderMap({
+    slug: ev.slug, title: ev.title, seoTitle: ev.seoTitle, description: ev.description, cat: P.cat, layers, extras, view: ev.view, params: ev.params,
+    ads: ids.every((id) => LAYERS[id].ads || LAYERS[id].region), og: P.slug, ogAlt: ev.title + " on Earthdar", crumbs: ev.crumbs,
+    about: [ABOUT[P.slug] || P.description], faq: null, lists: [], related: relatedTiles(P).concat([P]).map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
+    topHtml: ev.topHtml, ld: [ev.ld],
+  });
+}
+const meteorPages = () => METEOR_EVENTS.map((ev) => [ev, meteorPage(ev, METEOR_EVENTS)]);
+const solarPages = () => SOLAR_EVENTS.map((ev) => [ev, solarPage(ev, SOLAR_EVENTS, LUNAR_EVENTS)]);
+const lunarPages = () => LUNAR_EVENTS.map((ev) => [ev, lunarPage(ev, LUNAR_EVENTS, SOLAR_EVENTS)]);
+/** a hub: the category template with groups of tiles */
+function hubPage(slug, h, catSlug, crumbs) {
+  const u = url("/" + slug);
+  const jsonld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "CollectionPage", "@id": u + "#page", url: u, name: h.title, description: h.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
+      mainEntity: { "@type": "ItemList", itemListElement: h.items.map(([href, name], i) => ({ "@type": "ListItem", position: i + 1, url: url(href), name })) } },
+    crumbsLd(u, [["Earthdar", SITE.origin + "/"]].concat(crumbs.map(([n, p]) => [n, url(p)])).concat([[h.title, u]])),
+  ] };
+  return fill(tpl("category.html"), {
+    MARK, HEAD: head({ title: h.seoTitle, description: h.description, path: "/" + slug, jsonld, og: crumbs[crumbs.length - 1][1].slice(1), ogAlt: h.title + " on Earthdar" }), BRAND, CATS: catTabs(catSlug),
+    NAME: esc(h.title), DESC: esc(h.description), LINKS: '      <nav class="tabs" aria-label="' + esc(h.title) + '">' + h.links.map(([href, t]) => '<a href="' + href + '"' + (href === "/" + slug ? ' aria-current="page"' : "") + ">" + esc(t) + "</a>").join("") + "</nav>",
+    MENU: h.groups.map(([name, tiles]) => '<section class="group"><h2>' + esc(name) + "<span>" + tiles.length + '</span></h2><div class="tiles">' + tiles.join("") + "</div></section>").join("\n"), EXTRA: "", FOOT, TAIL: tail(true),
+  });
+}
+
+/* ---------- shells of the Worker-served event pages (src/events-route.js fills them; tokens: src/events.js fillShell) ---------- */
+// storms: the Storm Tracks product with Wind and Satellite (all public domain or ads-safe: the page's ads flag follows the same rule as the catalog);
+// quakes: the Earthquakes product on USGS (Auto would switch to GeoNet or Geoscience Australia near those countries and drop the epicenter mark), with plates
+function shells() {
+  const T = (k) => "@@" + k + "@@";
+  const mapShell = (parentSlug, layers, extras, crumbs, open) => {
+    const P = pageBySlugLocal(parentSlug);
+    return renderMap({
+      slug: T("PATH"), title: T("TITLE"), seoTitle: T("SEOTITLE"), description: T("DESC"), cat: P.cat, layers, extras, view: T("VIEW"), params: T("PARAMS"), open,
+      ads: layers.concat(extras).every((id) => LAYERS[id].ads || LAYERS[id].region), og: P.slug, ogAlt: T("TITLE"), crumbs,
+      about: [ABOUT[P.slug] || P.description], faq: null, lists: [], related: relatedTiles(P).concat([P]).map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
+      topHtml: T("BELOW"), aboutLd: T("ABOUT"), ld: [T("LD")],
+    });
+  };
+  const hub = (catSlug) => fill(tpl("category.html"), {
+    MARK, HEAD: head({ title: T("SEOTITLE"), description: T("DESC"), path: "/" + T("PATH"), og: catSlug === "hazards" ? T("CRUMBPATH") : catSlug, ogAlt: T("TITLE"),
+      jsonld: { "@context": "https://schema.org", "@graph": [
+        { "@type": "CollectionPage", "@id": url("/" + T("PATH")) + "#page", url: url("/" + T("PATH")), name: T("TITLE"), description: T("DESC"), isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" }, mainEntity: T("LD") },
+        crumbsLd(url("/" + T("PATH")), [["Earthdar", SITE.origin + "/"], ["Hazards", url("/hazards")], [T("CRUMB"), url("/" + T("CRUMBPATH"))], [T("TITLE"), url("/" + T("PATH"))]]),
+      ] } }),
+    BRAND, CATS: catTabs(catSlug), NAME: T("TITLE"), DESC: T("DESC"), LINKS: T("LINKS"), MENU: T("MENU"), EXTRA: "", FOOT, TAIL: tail(true),
+  });
+  const out = {
+    storm: mapShell("hurricanes", ["storms"], ["wind", "satellite"], [["Hazards", "/hazards"], ["Hurricanes", "/hurricanes"], [T("YEAR"), "/hurricanes/" + T("YEAR")]]),
+    quake: mapShell("earthquakes", ["quakes"], ["plates", "tsunami"], [["Hazards", "/hazards"], ["Earthquakes", "/earthquakes"], ["Significant", "/earthquakes/significant"]], { quakes: { source: "usgs" } }),
+    hub: hub("hazards"),
+  };
+  // the hub's og image follows its section (hurricanes / earthquakes): both exist as /og/<slug>.png
+  out.hub = out.hub.replace(/\/og\/default\.png/g, "/og/@@CRUMBPATH@@.png");
+  for (const [k, v] of Object.entries(out)) must(!/\{\{\w+\}\}/.test(v), "shell " + k + " has an unfilled template variable");
+  return "// GENERATED by build-pages.mjs (shells()): the page shells of the Worker-served event pages. Do not edit; run `npm run build`.\n" +
+    "// Each is a whole page with @@TOKEN@@ placeholders, filled by src/events-route.js with src/events.js fillShell.\n" +
+    "export const SHELLS = " + JSON.stringify(out) + ";\n";
+}
+
 /* ---------- manifest, sitemaps, robots ---------- */
 function manifest() {
   return JSON.stringify({
@@ -389,7 +473,11 @@ function sitemaps() {
   const pages = [item("/", "index.html", "1.0")]
     .concat(CATEGORIES.filter((c) => pagesIn(c.slug).length).map((c) => item("/" + c.slug, c.slug + ".html", "0.7")))
     .concat(PAGES.filter((p) => !p.hidden).map((p) => item("/" + p.slug, p.slug + ".html", p.slug === "radar" ? "0.9" : p.cat === "weather-radar" ? "0.8" : "0.8")))
-    .concat([item("/radar/cities", "radar/cities.html", "0.6")]);
+    .concat([item("/radar/cities", "radar/cities.html", "0.6")])
+    .concat([item("/meteor-showers/calendar", "meteor-showers/calendar.html", "0.6"), item("/solar-eclipses/upcoming", "solar-eclipses/upcoming.html", "0.6")])
+    .concat(METEOR_EVENTS.map((ev) => item("/meteor-showers/" + ev.slug, "meteor-showers/" + ev.slug + ".html", "0.6")))
+    .concat(SOLAR_EVENTS.map((ev) => item("/solar-eclipses/" + ev.id, "solar-eclipses/" + ev.id + ".html", "0.6")))
+    .concat(LUNAR_EVENTS.map((ev) => item("/lunar-eclipses/" + ev.id, "lunar-eclipses/" + ev.id + ".html", "0.6")));
   const cities = CITIES.map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
   const out = {};
   if (pages.length + cities.length <= SITEMAP_MAX) out["sitemap.xml"] = urlset(pages.concat(cities));
@@ -402,7 +490,8 @@ function sitemaps() {
   }
   return out;
 }
-const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\n";
+// sitemap-events.xml is served by the Worker (src/events-route.js): the storm and earthquake pages, which change without a deploy
+const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\nSitemap: " + SITE.origin + "/sitemap-events.xml\n";
 
 /* ---------- run ---------- */
 let changed = 0;
@@ -412,6 +501,12 @@ for (const c of CATEGORIES) if (pagesIn(c.slug).length) put(c.slug + ".html", ca
 for (const p of PAGES) put(p.slug + ".html", mapPage(p));
 for (const c of CITIES) put("radar/" + c.slug + ".html", cityPage(c));
 put("radar/cities.html", cityIndex());
+for (const [ev, pg] of meteorPages()) put(pg.slug + ".html", eventPage("meteor-showers", pg, ["meteors"], ["stargaze", "cloudcover", "daynight"]));
+for (const [ev, pg] of solarPages()) put(pg.slug + ".html", eventPage("solar-eclipses", pg, ["eclipses"], ["sunmoon", "cloudcover"]));
+for (const [ev, pg] of lunarPages()) put(pg.slug + ".html", eventPage("day-night", pg, ["daynight"], ["cloudcover"]));
+put("meteor-showers/calendar.html", hubPage("meteor-showers/calendar", meteorHub(METEOR_EVENTS), "space", [["Space", "/space"], ["Meteor Showers", "/meteor-showers"]]));
+put("solar-eclipses/upcoming.html", hubPage("solar-eclipses/upcoming", eclipseHub(SOLAR_EVENTS, LUNAR_EVENTS), "space", [["Space", "/space"], ["Solar Eclipses", "/solar-eclipses"]]));
+{ const f = path.join(root, "src/generated/shells.js"), txt = shells(); fs.mkdirSync(path.dirname(f), { recursive: true }); if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== txt) { fs.writeFileSync(f, txt); changed++; } }
 put("404.html", notFound());
 put("manifest.webmanifest", manifest());
 for (const [f, x] of Object.entries(sitemaps())) put(f, x);
@@ -419,7 +514,8 @@ put("robots.txt", robots());
 fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + "\n");
 
 // remove generated pages that are no longer in the catalog (and sitemaps that are no longer needed)
-for (const dir of ["", "radar"]) {
+for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "lunar-eclipses"]) {
+  if (!fs.existsSync(path.join(OUT, dir))) continue;
   for (const f of fs.readdirSync(path.join(OUT, dir))) {
     const rel = dir ? dir + "/" + f : f;
     if (written.has(rel)) continue;
@@ -428,4 +524,4 @@ for (const dir of ["", "radar"]) {
     if (fs.readFileSync(path.join(OUT, rel), "utf8").includes(MARK)) { fs.unlinkSync(path.join(OUT, rel)); console.log("removed", rel); changed++; }
   }
 }
-console.log("pages: " + PAGES.length + " maps, " + CITIES.length + " cities, " + CATEGORIES.length + " categories; " + changed + " file(s) written");
+console.log("pages: " + PAGES.length + " maps, " + CITIES.length + " cities, " + CATEGORIES.length + " categories, " + METEOR_EVENTS.length + " meteor showers, " + SOLAR_EVENTS.length + " solar and " + LUNAR_EVENTS.length + " lunar eclipses; " + changed + " file(s) written");

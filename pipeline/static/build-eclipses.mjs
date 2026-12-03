@@ -3,7 +3,8 @@
 // width and duration: the path tables of Fred Espenak, NASA's GSFC eclipse web site (eclipse.gsfc.nasa.gov). NASA permission: "Permission is freely granted to reproduce
 // the data when accompanied by an acknowledgment". Credit: "Eclipse predictions by Fred Espenak, NASA's GSFC".
 //   npm install --no-save astronomy-engine      (or ASTRONOMY_ENGINE=path/to/astronomy.js)
-//   node pipeline/static/build-eclipses.mjs [fromYear toYear]         default: next 14 years
+//   node pipeline/static/build-eclipses.mjs [fromYear toYear]         default: 2026 to 14 years ahead
+// Lunar eclipses ("lunar": kind, greatest eclipse, semi-durations, the point where the Moon is overhead at greatest eclipse) are computed with astronomy-engine.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -12,7 +13,8 @@ const A = await import(process.env.ASTRONOMY_ENGINE ? pathToFileURL(process.env.
 const Astronomy = A.default && A.default.SearchGlobalSolarEclipse ? A.default : A;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const out = path.join(root, "public/data/static/eclipses.json");
-const from = new Date(), toYear = Number(process.argv[3]) || from.getUTCFullYear() + 14;
+// from 2026 by default: the event pages /solar-eclipses/<date> and /lunar-eclipses/<date> keep their eclipse after it has passed
+const from = new Date(Date.UTC(Number(process.argv[2]) || 2026, 0, 1)), toYear = Number(process.argv[3]) || new Date().getUTCFullYear() + 14;
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const r = (x) => Math.round(x * 20) / 20;
 
@@ -73,5 +75,14 @@ for (const g of list) {
   result.push(ev);
   console.log(ev.id, ev.kind, ev.path ? "path " + ev.path.center.reduce((n, l) => n + l.length, 0) + " pts, " + ev.durationSec + " s, " + ev.widthKm + " km" : "no path");
 }
-fs.writeFileSync(out, JSON.stringify({ credit: "Eclipse predictions by Fred Espenak, NASA's GSFC (eclipse.gsfc.nasa.gov); dates and greatest-eclipse points computed with astronomy-engine", built: new Date().toISOString().slice(0, 10), eclipses: result }));
+// lunar eclipses: kind, greatest eclipse, semi-durations (minutes) and the sub-lunar point at greatest eclipse (the middle of the half of the Earth that sees it)
+const lunar = [];
+for (let l = Astronomy.SearchLunarEclipse(from); l.peak.date.getUTCFullYear() <= toYear; l = Astronomy.NextLunarEclipse(l.peak)) {
+  const t = l.peak, v = Astronomy.RotateVector(Astronomy.Rotation_EQJ_EQD(t), Astronomy.GeoVector(Astronomy.Body.Moon, t, true)), eq = Astronomy.EquatorFromVector(v);
+  let lon = (eq.ra - Astronomy.SiderealTime(t)) * 15; lon = ((lon + 540) % 360) - 180;
+  lunar.push({ id: t.date.toISOString().slice(0, 10), kind: String(l.kind).toLowerCase(), peak: t.date.toISOString().slice(0, 19) + "Z", lat: r(eq.dec), lon: r(lon),
+    obscuration: Math.round(l.obscuration * 1000) / 1000, sdPenum: Math.round(l.sd_penum * 10) / 10, sdPartial: Math.round(l.sd_partial * 10) / 10, sdTotal: Math.round(l.sd_total * 10) / 10 });
+}
+console.log(lunar.length, "lunar eclipses:", lunar.map((x) => x.id + " " + x.kind).join(", "));
+fs.writeFileSync(out, JSON.stringify({ lunar, credit: "Eclipse predictions by Fred Espenak, NASA's GSFC (eclipse.gsfc.nasa.gov); dates and greatest-eclipse points computed with astronomy-engine", built: new Date().toISOString().slice(0, 10), eclipses: result }));
 console.log("written", fs.statSync(out).size, "bytes,", result.length, "eclipses");

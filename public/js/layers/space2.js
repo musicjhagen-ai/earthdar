@@ -221,9 +221,10 @@
       s.legend = ctx.legend({ key: "eclipse-kind", lo: "Total", hi: "Annular", grad: "linear-gradient(90deg,#7048e8 50%,#f76707 50%)" });
       const d = await ctx.getJSON("/data/static/eclipses.json");
       if (!ctx.isOn()) return;
-      const list = d.eclipses.filter((x) => Date.parse(x.peak) > Date.now() - 864e5);
+      // an event page (/solar-eclipses/<date>) opens its own eclipse (params.id), also after it has passed
+      const pid = ctx.params.id, list = d.eclipses.filter((x) => Date.parse(x.peak) > Date.now() - 864e5 || x.id === pid);
       s.list = list;
-      s.i = Math.max(0, list.findIndex((x) => x.path));
+      s.i = Math.max(0, pid && list.some((x) => x.id === pid) ? list.findIndex((x) => x.id === pid) : list.findIndex((x) => x.path));
       const when = (x) => new Date(x.peak).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
       const draw = () => {
         const f = [];
@@ -295,11 +296,14 @@
       const now = Date.now(), y = new Date().getUTCFullYear();
       const peakOf = (sh) => { const a = Date.parse(sh.peaks[y]), b = sh.peaks[y + 1] ? Date.parse(sh.peaks[y + 1]) : a; return a > now - 3 * 864e5 ? a : b; };
       // the five showers coming up next (a shower within 3 days after its peak still counts)
-      const list = d.showers.map((sh) => Object.assign({ peak: peakOf(sh) }, sh)).filter((sh) => sh.zhr >= 10 || sh.code === "GEM").sort((a, b) => a.peak - b.peak).slice(0, 5);
-      const sel = { c: ctx.store.get("meteor.sel", list[0].code) };
+      let list = d.showers.map((sh) => Object.assign({ peak: peakOf(sh) }, sh)).filter((sh) => sh.zhr >= 10 || sh.code === "GEM").sort((a, b) => a.peak - b.peak).slice(0, 5);
+      // an event page (/meteor-showers/perseids-2027) opens one shower on the peak of one year (params.code, params.year), also a past one
+      const ev = ctx.params.code && d.showers.find((x) => x.code === ctx.params.code), evPeak = ev && ev.peaks[ctx.params.year] ? Date.parse(ev.peaks[ctx.params.year]) : null;
+      if (evPeak) list = list.filter((x) => x.code !== ev.code).concat([Object.assign({}, ev, { peak: evPeak })]).sort((a, b) => a.peak - b.peak);
+      const sel = { c: evPeak ? ev.code : ctx.store.get("meteor.sel", list[0].code) };
       if (!list.some((x) => x.code === sel.c)) sel.c = list[0].code;
       s.sel = sel;
-      const bar = ctx.filters([{ key: "shower", label: "Meteor shower", value: sel.c, options: list.map((sh) => [sh.code, sh.name.replace("Southern ", "S. ")]), onChange: (v) => { sel.c = v; ctx.store.set("meteor.sel", v); draw(); } }], { readout: true });
+      const bar = ctx.filters([{ key: "shower", label: "Meteor shower", value: sel.c, options: list.map((sh) => [sh.code, sh.name.replace("Southern ", "S. ")]), onChange: (v) => { sel.c = v; if (!evPeak) ctx.store.set("meteor.sel", v); draw(); } }], { readout: true });
       s.bar = bar;
       const band = (dec, a, q) => { const lo = Math.max(-90, dec - (90 - a)), hi = Math.min(90, dec + (90 - a)); return { type: "Feature", geometry: { type: "Polygon", coordinates: [[[-180, lo], [180, lo], [180, hi], [-180, hi], [-180, lo]]] }, properties: { q } }; };
       const draw = () => {
@@ -308,7 +312,7 @@
         map.getSource("meteors").setData({ type: "FeatureCollection", features: [band(sh.dec, 1, 0), band(sh.dec, 30, 1), band(sh.dec, 60, 2)] });
         let moon = "";
         if (window.Astronomy) moon = " · Moon <b>" + Math.round(Astronomy.Illumination(Astronomy.Body.Moon, new Date(sh.peak)).phase_fraction * 100) + "%</b>";
-        bar.readout("Peak <b>" + new Date(sh.peak).toLocaleDateString([], { month: "short", day: "numeric", timeZone: "UTC" }) + "</b> · " + sh.zhr + "/h" + moon);
+        bar.readout("Peak <b>" + new Date(sh.peak).toLocaleDateString([], { month: "short", day: "numeric", year: evPeak ? "numeric" : undefined, timeZone: "UTC" }) + "</b> · " + sh.zhr + "/h" + moon);
       };
       draw();
       s.click = async (e) => {

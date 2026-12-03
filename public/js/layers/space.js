@@ -83,23 +83,32 @@
         map.addLayer({ id: "daynight", type: "fill", source: "daynight", paint: { "fill-color": "#0b1d3a", "fill-opacity": 0.38 } }, ctx.firstSymbol());
         map.addLayer({ id: "sunpos", type: "circle", source: "sunpos", paint: { "circle-radius": 9, "circle-color": "#ffd43b", "circle-stroke-color": "#000", "circle-stroke-width": 2 } });
       }
-      show(map, ["daynight", "sunpos"], true);
+      // a lunar eclipse page (/lunar-eclipses/<date>) freezes the map at greatest eclipse (params.at) and marks where the Moon is overhead (params.moon [lng, lat])
+      const at = ctx.params.at ? new Date(ctx.params.at) : null, moon = Array.isArray(ctx.params.moon) ? ctx.params.moon : null;
+      if (moon && !map.getSource("moonpos")) {
+        map.addSource("moonpos", { type: "geojson", data: empty() });
+        map.addLayer({ id: "moonpos", type: "circle", source: "moonpos", paint: { "circle-radius": 9, "circle-color": "#fff", "circle-stroke-color": "#000", "circle-stroke-width": 2 } });
+      }
+      if (moon) map.getSource("moonpos").setData({ type: "Feature", geometry: { type: "Point", coordinates: moon }, properties: {} });
+      show(map, ["daynight", "sunpos"].concat(moon ? ["moonpos"] : []), true);
       const bar = ctx.filters([], { readout: true }); ctx.state.bar = bar; bar.readout("--");
+      const f = (v, a, b) => Math.abs(v).toFixed(1) + "° " + (v >= 0 ? a : b), when = (d) => d.toLocaleString([], { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }) + " UTC";
       let sunAt = null;
       function tick() {
-        const n = nightPolygon(new Date());
+        const n = nightPolygon(at || new Date());
         map.getSource("daynight").setData({ type: "FeatureCollection", features: [n.poly] });
         map.getSource("sunpos").setData({ type: "Feature", geometry: { type: "Point", coordinates: [n.sun.lon, n.sun.lat] }, properties: {} });
         sunAt = n.sun;
-        bar.readout("Sun over <b>" + Math.abs(n.sun.lat).toFixed(0) + "°" + (n.sun.lat >= 0 ? "N" : "S") + " " + Math.abs(n.sun.lon).toFixed(0) + "°" + (n.sun.lon >= 0 ? "E" : "W") + "</b>");
+        if (at) bar.readout("<b>" + when(at) + "</b>" + (moon ? "&nbsp;· Moon over&nbsp;<b>" + Math.abs(moon[1]).toFixed(0) + "°" + (moon[1] >= 0 ? "N" : "S") + " " + Math.abs(moon[0]).toFixed(0) + "°" + (moon[0] >= 0 ? "E" : "W") + "</b>" : ""));
+        else bar.readout("Sun over <b>" + Math.abs(n.sun.lat).toFixed(0) + "°" + (n.sun.lat >= 0 ? "N" : "S") + " " + Math.abs(n.sun.lon).toFixed(0) + "°" + (n.sun.lon >= 0 ? "E" : "W") + "</b>");
       }
-      tick(); ctx.state.t = setInterval(tick, 30000);
+      tick(); if (!at) ctx.state.t = setInterval(tick, 30000);
       ctx.state.un = ctx.pointer("sunpos", (e) => {
-        const f = (v, a, b) => Math.abs(v).toFixed(1) + "° " + (v >= 0 ? a : b);
-        ctx.detail({ lngLat: e.features[0].geometry.coordinates, title: "Sun", sub: "Overhead now", rows: [["Latitude", f(sunAt.lat, "N", "S")], ["Longitude", f(sunAt.lon, "E", "W")], ["Declination", (sunAt.dec / rad).toFixed(1) + "°"]] });
+        ctx.detail({ lngLat: e.features[0].geometry.coordinates, title: "Sun", sub: at ? "Overhead at " + when(at) : "Overhead now", rows: [["Latitude", f(sunAt.lat, "N", "S")], ["Longitude", f(sunAt.lon, "E", "W")], ["Declination", (sunAt.dec / rad).toFixed(1) + "°"]] });
       });
+      if (moon) ctx.state.un2 = ctx.pointer("moonpos", () => ctx.detail({ lngLat: moon, title: "Moon", sub: "Overhead at " + when(at || new Date()), rows: [["Latitude", f(moon[1], "N", "S")], ["Longitude", f(moon[0], "E", "W")]] }));
     },
-    off(ctx) { clearInterval(ctx.state.t); if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); show(ctx.map, ["daynight", "sunpos"], false); },
+    off(ctx) { clearInterval(ctx.state.t); if (ctx.state.un) ctx.state.un(); if (ctx.state.un2) ctx.state.un2(); if (ctx.state.bar) ctx.state.bar.remove(); show(ctx.map, ["daynight", "sunpos", "moonpos"], false); },
   });
 
   /* ---------- satellites ---------- */

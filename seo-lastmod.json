@@ -128,12 +128,12 @@
   "d": "2026-12-02"
  },
  "earthquakes.html": {
-  "h": "1e928328ce2e",
-  "d": "2026-12-02"
+  "h": "34ca66bb5b3c",
+  "d": "2026-12-03"
  },
  "hurricanes.html": {
-  "h": "68869a4f5bb3",
-  "d": "2026-12-02"
+  "h": "030f6c136a25",
+  "d": "2026-12-03"
  },
  "wildfires.html": {
   "h": "fb07a4438d1d",
@@ -1688,12 +1688,12 @@
   "d": "2026-12-02"
  },
  "solar-eclipses.html": {
-  "h": "36b8df1451d5",
-  "d": "2026-12-02"
+  "h": "b22b53688afd",
+  "d": "2026-12-03"
  },
  "meteor-showers.html": {
-  "h": "6cecdd3c2beb",
-  "d": "2026-12-02"
+  "h": "511fac077a3f",
+  "d": "2026-12-03"
  },
  "waves.html": {
   "h": "6c5b4925f27c",
@@ -1782,5 +1782,177 @@
  "land-cover.html": {
   "h": "7f14262c657a",
   "d": "2026-12-02"
+ },
+ "meteor-showers/calendar.html": {
+  "h": "f1237b3d860c",
+  "d": "2026-12-03"
+ },
+ "solar-eclipses/upcoming.html": {
+  "h": "676a6afbb9b7",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/quadrantids-2026.html": {
+  "h": "715392dfa8f2",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/lyrids-2026.html": {
+  "h": "3f1138f8eb4f",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/eta-aquariids-2026.html": {
+  "h": "7c18c1ae896e",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/southern-delta-aquariids-2026.html": {
+  "h": "8066c91f162d",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/perseids-2026.html": {
+  "h": "fa8364d82be8",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/orionids-2026.html": {
+  "h": "15c396d1105a",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/leonids-2026.html": {
+  "h": "97d4ba49c656",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/geminids-2026.html": {
+  "h": "5b683d425ffe",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/ursids-2026.html": {
+  "h": "b3ba54badf2d",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/quadrantids-2027.html": {
+  "h": "f0b23292f468",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/lyrids-2027.html": {
+  "h": "f2d9ffde80ae",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/eta-aquariids-2027.html": {
+  "h": "192701d77e4d",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/southern-delta-aquariids-2027.html": {
+  "h": "8915ff51c830",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/perseids-2027.html": {
+  "h": "e444b45e4a2f",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/orionids-2027.html": {
+  "h": "516b88f8307a",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/leonids-2027.html": {
+  "h": "6ce086ec5949",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/geminids-2027.html": {
+  "h": "a307902d56e6",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/ursids-2027.html": {
+  "h": "ff51a30a1b09",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/quadrantids-2028.html": {
+  "h": "8b8c0daf8aef",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/lyrids-2028.html": {
+  "h": "3327c3dfc5f8",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/eta-aquariids-2028.html": {
+  "h": "bedaedd7d136",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/southern-delta-aquariids-2028.html": {
+  "h": "76c19f5e5789",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/perseids-2028.html": {
+  "h": "d6c41b542535",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/orionids-2028.html": {
+  "h": "3ffbf9e0d07d",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/leonids-2028.html": {
+  "h": "e5a789830f6b",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/geminids-2028.html": {
+  "h": "29f2613f4a6a",
+  "d": "2026-12-03"
+ },
+ "meteor-showers/ursids-2028.html": {
+  "h": "04bd6db92601",
+  "d": "2026-12-03"
+ },
+ "solar-eclipses/2026-02-17.html": {
+  "h": "9d26c8075d20",
+  "d": "2026-12-03"
+ },
+ "solar-eclipses/2026-08-12.html": {
+  "h": "0569a365daa5",
+  "d": "2026-12-03"
+ },
+ "solar-eclipses/2027-02-06.html": {
+  "h": "34aad4a6032c",
+  "d": "2026-12-03"
+ },
+ "solar-eclipses/2027-08-02.html": {
+  "h": "46ab933af4dd",
+  "d": "2026-12-03"
+ },
+ "solar-eclipses/2028-01-26.html": {
+  "h": "9ad404376926",
+  "d": "2026-12-03"
+ },
+ "solar-eclipses/2028-07-22.html": {
+  "h": "8f5ebf5a0aff",
+  "d": "2026-12-03"
+ },
+ "lunar-eclipses/2026-03-03.html": {
+  "h": "07d4a637f55d",
+  "d": "2026-12-03"
+ },
+ "lunar-eclipses/2026-08-28.html": {
+  "h": "cc7eb4b4c884",
+  "d": "2026-12-03"
+ },
+ "lunar-eclipses/2027-02-20.html": {
+  "h": "539c2f990279",
+  "d": "2026-12-03"
+ },
+ "lunar-eclipses/2027-07-18.html": {
+  "h": "e4774266b79f",
+  "d": "2026-12-03"
+ },
+ "lunar-eclipses/2027-08-17.html": {
+  "h": "9bf33dd1f2e2",
+  "d": "2026-12-03"
+ },
+ "lunar-eclipses/2028-01-12.html": {
+  "h": "9bdc5f83ff9a",
+  "d": "2026-12-03"
+ },
+ "lunar-eclipses/2028-07-06.html": {
+  "h": "8c3865aa85b9",
+  "d": "2026-12-03"
+ },
+ "lunar-eclipses/2028-12-31.html": {
+  "h": "900b2449aa58",
+  "d": "2026-12-03"
  }
 }
