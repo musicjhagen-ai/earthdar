@@ -15,7 +15,8 @@
 //         seoTitle (the <title>, 60 characters at most; the H1 above stays short), keywords also feed the SEO notes in research/seo-keywords.md,
 //         hidden (optional, true: the page is built but kept out of every menu, the category page and the sitemap, and is noindex: for a map that has no data yet),
 //         ads (stored only, no ads are shown: true only when every layer in `layers` and every non-regional extra is ad-safe; the regional
-//         layers carry their own flag, so an ad system can hide the ones with ads:false on a page that carries ads).
+//         layers carry their own flag, so an ad system can hide the ones with ads:false on a page that carries ads),
+//         tool (optional: "orrery" | "moon": the page is not a map but a tool page, built by src/sky-pages.js; it has no layers, so its ads flag is true).
 
 import { REGIONS } from "./radar-regions.js";
 
@@ -484,6 +485,19 @@ const PAGE_DEFS = [
     description: "Click anywhere on Earth for sunrise, sunset, golden hour, twilight, moonrise, moonset and the moon phase on any day.",
     layers: ["sunmoon"], extras: ["daynight", "stargaze"], view: { center: [10, 30], zoom: 2.0 },
     keywords: "golden hour dawn dusk twilight moon phase full moon new moon daylight hours photography" },
+  // `tool`: not a map but a page of its own, built by src/sky-pages.js (templates/sky.html, public/css/sky.css, public/js/sky/<tool>.js); no layers, so `ads` comes out true
+  { slug: "moon-phase", title: "Moon Phase Today", seoTitle: "Moon Phase Today: Next Full Moon and Calendar | Earthdar", menu: "Moon Phase", cat: "space", tag: "Live", tool: "moon",
+    description: "Today's moon phase, illumination and age, the next full and new moon, a phase calendar for any month, and moonrise and moonset for your place.",
+    layers: [], extras: [], view: { center: [0, 0], zoom: 0 },
+    keywords: "lunar phase full moon new moon calendar tonight illumination age waxing waning crescent gibbous quarter moonrise moonset" },
+  { slug: "solar-system", title: "Solar System Live", seoTitle: "Solar System Live: Where the Planets Are Today | Earthdar", menu: "Solar System", cat: "space", tag: "Live", tool: "orrery",
+    description: "Live solar system map: the Sun and the eight planets at their real positions today, with the Moon, any date, and what rises and sets for you.",
+    layers: [], extras: [], view: { center: [0, 0], zoom: 0 },
+    keywords: "orrery planets mercury venus earth mars jupiter saturn uranus neptune sun orbits positions where are the planets tonight alignment" },
+  { slug: "star-map", title: "Star Map Live", seoTitle: "Star Map Live: Stars and Planets Tonight | Earthdar", menu: "Star Map", cat: "space", tag: "Live", tool: "stars",
+    description: "Live star map of the sky above you: stars, constellations, planets and the Moon for your place, with any date and time, the horizon and compass points.",
+    layers: [], extras: [], view: { center: [0, 0], zoom: 0 },
+    keywords: "sky chart planetarium constellations night sky tonight what is overhead visible planets orion big dipper milky way stargazing stars above me" },
   { slug: "solar-eclipses", title: "Solar Eclipse Paths Map", menu: "Eclipses", cat: "space", tag: "Static",
     description: "Paths of the next total and annular solar eclipses, with duration and width, and what you would see from any place you click.",
     layers: ["eclipses"], extras: ["sunmoon", "daynight"], view: { center: [0, 25], zoom: 1.9 },

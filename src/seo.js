@@ -136,6 +136,9 @@ export const ABOUT = {
   "aurora": "The aurora forecast shows the NOAA oval of the northern and southern lights for the next 30 to 90 minutes, with the current Kp index. The oval grows toward the equator in a geomagnetic storm. Clear, dark skies matter as much as the forecast.",
   "day-night": "This map shows where it is day and night right now, with the twilight line (the terminator) and the position of the Sun. Add Night Lights to see the cities in the dark.",
   "stargazing": "The stargazing map scores the night sky from cloud, moisture, the Moon and darkness. Greener places are the best bets for tonight.",
+  "moon-phase": "This page shows today's moon phase: the Moon as it looks now, how much of it is lit, its age since the last new moon and the dates and times of the next new moon, first quarter, full moon and last quarter. The calendar shows the phase of every day of any month, the table gives moonrise and moonset for your place for a week, and the map shows where on Earth the Moon is above the horizon right now. Everything is computed in your browser.",
+  "solar-system": "The solar system map shows the Sun and the eight planets where they are right now, seen from above the plane of the Earth's orbit, with the Moon circling the Earth. The positions come from a standard planetary theory (VSOP87) computed in your browser, so you can run time forward or back and watch the planets move. The Log scale squeezes the distances so that Mercury and Neptune fit on one screen; True shows real distances. Click a planet for its distance from the Sun and the Earth, the constellation it is in and when it rises and sets for your place.",
+  "star-map": "The star map shows the sky above your place at the time in the bar: the 5,000 stars you can see without a telescope, the constellation lines, the Sun, the Moon and the planets, the horizon and the compass points. Drag to look around, zoom with the wheel or a pinch, and click a star, a planet or the Moon for its name and when it rises and sets. Search a place or press Locate to change the place.",
   "sea-temperature": "The sea temperature map shows the daily sea surface temperature of every ocean at 1 km from NASA GHRSST MUR, with an anomaly view that shows warm and cold water compared with normal. Add Storm Tracks to see hurricanes over warm water.",
   "air-quality": "The air quality map shows smoke, dust and haze from satellite aerosol measurements, with Singapore PSI and today's fires. It shows the whole air column, which can differ from what you breathe at ground level.",
   "smoke-and-dust": "This map shows wildfire smoke and desert dust plumes crossing the world, from the OMI aerosol index. Add the fire hotspots to see where the smoke starts.",
@@ -182,6 +185,27 @@ export const FAQ = {
   ],
   "iss-tracker": [
     ["Where is the ISS right now?", "The map shows the live position of the International Space Station and its path for the next 110 minutes."],
+  ],
+  "moon-phase": [
+    ["What is the moon phase today?", "The Moon at the top of the page is drawn for the current time, with its phase name and the percent of its disk that is lit. Use the Day buttons or click a day in the calendar for any other date."],
+    ["When is the next full moon?", "The Next list under the Moon gives the next new moon, first quarter, full moon and last quarter, with dates and times in your time zone."],
+    ["How long is the lunar cycle?", "From one new moon to the next takes about 29.5 days. The time between two full moons ranges from about 29.3 to 29.8 days."],
+    ["Why does the Moon look upside down in the Southern Hemisphere?", "Seen from the south, the sky is turned around, so the Moon appears rotated half a turn compared with the Northern Hemisphere. The North and South buttons show both."],
+    ["What are the phases of the Moon?", "New moon, waxing crescent, first quarter, waxing gibbous, full moon, waning gibbous, last quarter and waning crescent. The Moon is waxing while the lit part grows toward full and waning while it shrinks toward new."],
+  ],
+  "solar-system": [
+    ["Where are the planets right now?", "The map places the Sun and the eight planets at their real positions at the time shown in the bar below it, which starts at the current time. Press Now to come back to the present."],
+    ["Are the planets lined up today?", "Not in a straight line. The planets orbit the Sun in nearly the same plane, so from the Earth they all appear along one band of sky, but each one is at its own place on its orbit. Move the date to see when several of them are on the same side of the Sun."],
+    ["Which planets can I see tonight?", "Click a planet to see whether it is above the horizon now and when it rises and sets for your place. The Sky row says if it is in the morning or the evening sky, and how far from the Sun."],
+    ["Is the map to scale?", "In True scale the distances are real, but the planets are drawn much larger than life so you can see them. In Log scale the distances are compressed so that the whole solar system fits; the angles around the Sun are always real."],
+    ["How far away is Jupiter?", "It changes every day. Jupiter is between about 4 and 6.5 AU from the Earth (590 and 970 million km). Click Jupiter for today's distance."],
+  ],
+  "star-map": [
+    ["What can I see in the sky tonight?", "The chart shows the sky above you right now. Everything above the horizon line is up, the planets and the Moon carry their names, and so do the brightest stars. Press Now to come back to the present."],
+    ["How do I find a constellation?", "Turn on Lines and Names. The lines join the main stars of each constellation and its name sits beside it. Drag the sky to look around, or zoom out to see more of it at once."],
+    ["Can I see the sky from another place or on another night?", "Yes. Search a place or press Locate for the place, and use the buttons, the slider or the date box in the bar for the time. Play runs the sky forward so you can watch the stars turn."],
+    ["Why are there no stars in the daytime?", "The bright sky hides them, as it does outdoors. The Daylight button turns the blue sky off, so you can see the stars at any hour."],
+    ["How accurate is the star map?", "The Sun, the Moon and the planets are computed with astronomy-engine to a small fraction of a degree. The stars are the 5,000 brightest, down to magnitude 6, the faintest a good eye sees under a dark sky."],
   ],
 };
 

@@ -1,0 +1,46 @@
+<!doctype html>
+{{MARK}}
+<html lang="en">
+<head>
+{{HEAD}}
+<link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/sky.css">
+</head>
+<body class="is-sky {{BODYCLASS}}">
+<header class="bar">
+  {{BRAND}}
+  <h1 class="page-title"><span>{{TITLE}}</span></h1>
+  <nav class="tabs" aria-label="Menu"><button type="button" id="maps-btn" aria-expanded="false" aria-controls="maps-menu">Maps</button></nav>
+  <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="Search a place"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="Search a place" aria-label="Search a place" autocomplete="off"><ul hidden></ul>
+    <button type="button" class="locate" aria-label="Use my location" title="Use my location"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.6" fill="#000" stroke="none"/></svg></button>
+  </form>
+</header>
+
+{{MAIN}}
+
+{{BELOW}}
+{{FOOT}}
+
+<div class="maps-menu" id="maps-menu" role="dialog" aria-label="Maps" hidden>
+  <div class="maps-top">
+    <input type="search" id="maps-filter" placeholder="Find a map" aria-label="Find a map" autocomplete="off">
+    <button type="button" id="maps-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="maps-list">
+{{MENU}}
+    <p class="none" hidden>No maps match</p>
+  </div>
+</div>
+
+<script type="application/json" id="earthdar-page">{{CONFIG}}</script>
+<script type="application/json" id="sky-tz">{{TZ}}</script>
+<script src="{{ASTRO_URL}}" integrity="{{ASTRO_SRI}}" crossorigin="anonymous"></script>
+<script src="/js/sky/common.js"></script>
+<script src="/js/sky/{{TOOLJS}}.js"></script>
+<script src="/js/finder.js"></script>
+{{TAIL}}
+</body>
+</html>

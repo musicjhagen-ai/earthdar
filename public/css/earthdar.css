@@ -68,8 +68,11 @@ a { color: var(--ink); text-underline-offset: .2em; }
 .fc td { border: 1px solid #000; padding: 3px 7px; }
 
 /* ---------- map stage ---------- */
-.stage { position: relative; height: calc(100% - var(--bar)); min-height: 320px; }
-#map { position: absolute; inset: 0; background: var(--sky); }
+.stage { position: relative; height: calc(100% - var(--bar)); min-height: 320px; background: #000; }
+/* space behind the map: black, with the real stars drawn once by js/stars.js (the map's own canvas is transparent around the globe) */
+#map { position: absolute; inset: 0; background: transparent; }
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s; pointer-events: none; }
+#stars.on { opacity: 1; }
 
 .readout { display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-left: 1px solid var(--ink); white-space: nowrap; font: 400 .9rem/1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .readout b { font-weight: 600; }
@@ -96,7 +99,7 @@ a { color: var(--ink); text-underline-offset: .2em; }
 .page code, .page pre { font-family: var(--font-mono); font-size: .9rem; }
 .page pre { background: var(--paper); border: 1px solid var(--ink); padding: 12px 14px; overflow-x: auto; margin: 0 0 14px; }
 .page table { border-collapse: collapse; width: 100%; margin: 0 0 14px; background: var(--paper); }
-.page th, .page td { border: 1px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
+.page th, .page td { border: 1px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .page th { background: var(--sky-2); font: 700 .95rem/1.2 var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
 
 /* ---------- phones ---------- */

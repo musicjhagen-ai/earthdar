@@ -90,7 +90,8 @@
     hash: "view",
   });
   let styleReady = false, onStyle = null;
-  map.once("style.load", () => { map.setProjection({ type: proj }); styleReady = true; if (onStyle) onStyle(); });
+  // space is black with real stars behind the map (js/stars.js): the only "sky" is MapLibre's thin atmosphere glow at the edge of the globe (it fades out by zoom 7); no sky or fog colors
+  map.once("style.load", () => { map.setProjection({ type: proj }); map.setSky({ "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] }); styleReady = true; if (onStyle) onStyle(); });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
   class ProjControl {

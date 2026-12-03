@@ -29,6 +29,7 @@ import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
 import { pageProducts, layersOf } from "./src/products.js";
 import { linksHtml } from "./src/events.js";
 import { yearsNow, meteorEvents, meteorPage, solarEvents, solarPage, lunarEvents, lunarPage, meteorHub, eclipseHub } from "./src/sky-events.js";
+import { skyPage } from "./src/sky-pages.js";   // the Space tool pages that are not maps (a catalog page with `tool`): Solar System, Moon Phase
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(root, "public");
@@ -210,6 +211,7 @@ function scriptsFor(page, pro) {
   for (const f of files) tags.push('<script src="/js/layers/' + f + '.js"></script>');
   tags.push('<script src="/js/basemaps.js"></script>');   // the base map tabs (Map | Light | Dark | Satellite): after core.js and the layer files
   tags.push('<script src="/js/alerts.js" defer></script>');   // the Alerts bell (web push) under the base map button
+  tags.push('<script src="/js/stars.js" defer></script>');   // the star background behind the map (drawn once; the data is /data/static/stars.json)
   return tags.join("\n");
 }
 
@@ -277,6 +279,7 @@ function renderMap(s) {
 
 /** a catalog map or a country radar page */
 function mapPage(p) {
+  if (p.tool) return skyPage(p, { head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, menu, SITE, CATEGORIES, ABOUT, FAQ, crumbsLd, faqLd, relatedTiles, linkTile, ogImage });   // not a map: src/sky-pages.js
   const cat = CATEGORIES.find((c) => c.slug === p.cat), region = regionBySlug(p.slug);
   let about, faq = FAQ[p.slug], lists = [], related;
   if (region) {

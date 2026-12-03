@@ -1,0 +1,55 @@
+/* Star Map (src/sky-pages.js tool "stars", public/js/sky/stars.js). Loaded with the Space tool pages' styles (css/sky.css): same rules, sky blue chrome, black 1px rules,
+   green = active, square, every group of buttons one strip of connected tabs. The only dark area is the sky itself. The strips on the left (.bodies), the zoom group
+   (.view-ctl) and the panel (.sky-panel) are the ones of the Solar System page; what is new here is the sky, the place label and the time bar. */
+.sky-stage[data-tool="stars"] { background: #02040a; }
+.sky-stage[data-tool="stars"] > canvas { outline: none; cursor: grab; }
+.sky-stage[data-tool="stars"].is-drag > canvas { cursor: grabbing; }
+
+/* the place the sky is drawn for: a label at the top, between the strip of toggles and the zoom buttons */
+.chart-place { position: absolute; z-index: 3; top: 8px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 460px); padding: 6px 12px; background: var(--sky); border: 1px solid var(--ink); font: 400 .85rem/1.25 var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.chart-place:empty { display: none; }
+
+/* the toggles: the same strip as the list of bodies on the Solar System page (the bodies' rules in css/sky.css); here one row of four words */
+[data-tool="stars"] .bodies { width: 150px; }
+[data-tool="stars"] .bodies button { height: 40px; }
+
+/* the time bar: Play, speed, back, slider, date and time, forward, Now */
+.chart-bar { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--sky); border-top: 1px solid var(--ink); }
+.chart-bar > * + * { border-left: 1px solid var(--ink); }
+.chart-bar .tabs > button { min-height: 47px; min-width: 46px; padding: 0 12px; margin: 0; border-left: 1px solid var(--ink); border-right: 0; font-size: .95rem; }
+.chart-bar .tabs > button:first-child { border-left: 0; }
+.chart-bar .tabs > button svg { width: 18px; height: 18px; fill: #000; display: block; margin: auto; }
+.chart-bar .tabs > button.play { min-width: 56px; }
+.chart-bar .tabs > button[aria-pressed="true"] { background: var(--green); }
+.chart-bar .tabs > button:hover { background: var(--paper); }
+.chart-bar .tabs > button[aria-pressed="true"]:hover { background: var(--green-hover); }
+.chart-bar #c-speed > button { min-width: 44px; padding: 0 8px; }
+.chart-bar .scrub { flex: 1 1 160px; min-width: 120px; }
+.chart-bar .when { display: flex; align-items: stretch; }
+.chart-bar .when input { width: 214px; padding: 0 12px; border: 0; background: var(--paper); color: var(--ink); font: 400 .88rem/1 var(--font-mono); -webkit-appearance: none; appearance: none; border-radius: 0; }
+.chart-bar .when input::-webkit-calendar-picker-indicator { cursor: pointer; }
+
+.sky-stage[data-tool="stars"]:has(> .ad-slot:not([hidden])) .bodies { max-height: calc(100% - var(--barh) - 300px); }
+
+@media (max-width: 640px) {
+  .sky-stage[data-tool="stars"] { min-height: 520px; }
+  [data-tool="stars"] .bodies { width: auto; }
+  [data-tool="stars"] .bodies button { flex: 1 1 0; justify-content: center; padding: 0 4px; height: 43px; font-size: .9rem; letter-spacing: .06em; }
+  .chart-place { left: 8px; top: 52px; transform: none; max-width: calc(100% - 60px); font-size: .78rem; padding: 5px 9px; }
+  .chart-bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .chart-bar > * + * { border-left: 1px solid var(--ink); }
+  .chart-bar .cb-play { grid-column: 1 / span 3; grid-row: 1; border-left: 0; }
+  .chart-bar .cb-speed { grid-column: 4 / span 6; grid-row: 1; }
+  .chart-bar .cb-now { grid-column: 10 / span 3; grid-row: 1; }
+  .chart-bar .cb-back { grid-column: 1 / span 3; grid-row: 2; border-left: 0; }
+  .chart-bar .cb-when { grid-column: 4 / span 6; grid-row: 2; }
+  .chart-bar .cb-fwd { grid-column: 10 / span 3; grid-row: 2; }
+  .chart-bar .cb-scrub { grid-column: 1 / span 12; grid-row: 3; border-left: 0; min-height: 44px; }
+  .chart-bar > :nth-child(n+4) { border-top: 1px solid var(--ink); }
+  .chart-bar > .cb-play, .chart-bar > .cb-speed, .chart-bar > .cb-now { border-top: 0; }
+  .chart-bar .tabs { min-width: 0; }
+  .chart-bar .tabs > button { flex: 1 1 0; min-width: 0; padding: 0 4px; min-height: 44px; }
+  .chart-bar .when input { width: 100%; min-width: 0; font-size: .74rem; padding: 0 6px; min-height: 44px; }
+  .chart-bar #c-speed > button { padding: 0 2px; }
+  .chart-bar .scrub { --sp: 12px; padding: 0 12px; }
+}
