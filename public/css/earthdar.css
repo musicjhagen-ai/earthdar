@@ -245,6 +245,11 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .below .fc-box .m, .below .part > .m { margin: 8px 0 0; font: 400 .85rem/1.4 var(--font-mono); }
 .below #fc-units { display: inline-flex; border: 1px solid var(--ink); }
 .below #fc-units button { min-height: 40px; min-width: 56px; margin: 0; border-left: 0; }
+/* Gear (public/js/gear.js): Amazon search links below some maps and on the eclipse, meteor and storm hubs; hidden until the owner saves a tag */
+.gear[hidden], .gear-list:has(> .gear[hidden]) { display: none; }
+.gear h2 .paid { display: inline-block; margin-left: 8px; padding: 3px 6px 2px; border: 1px solid var(--ink); background: var(--paper); font: 500 .72rem/1 var(--font-mono); letter-spacing: .04em; text-transform: none; vertical-align: 3px; }
+.group.gear h2 .paid { margin-left: 0; vertical-align: 0; }
+.gear .tile { min-height: 72px; }
 /* event pages (src/events.js): the facts table, its Active tag, and a strip of event links (also under the hurricanes, earthquakes, meteor and eclipse maps) */
 .below .facts { max-width: 820px; }
 .below .facts th { width: 34%; font-size: .9rem; }

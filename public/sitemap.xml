@@ -32,7 +32,7 @@
   <url><loc>https://earthdar.com/upper-air</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/hong-kong-weather</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/singapore-weather</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/weather-stations</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/weather-stations</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/temperature-now</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/wind-now</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/earthquakes</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -63,9 +63,9 @@
   <url><loc>https://earthdar.com/north-america-weather-warnings</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/satellites</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/iss-tracker</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/aurora</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/aurora</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/day-night</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/stargazing</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/stargazing</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/rocket-launches</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/sunrise-sunset-moon</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/solar-eclipses</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -84,9 +84,9 @@
   <url><loc>https://earthdar.com/air-quality-sensors</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/wildfire-smoke</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/no2-map</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/radio-propagation</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/ham-radio-spots</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/tropo-ducting</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/radio-propagation</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/ham-radio-spots</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/tropo-ducting</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/ground-stations</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/flights</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/traffic-cameras</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>

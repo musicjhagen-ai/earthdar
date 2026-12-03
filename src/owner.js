@@ -48,7 +48,7 @@ async function loadSite(env) {
   const s = await storeOf(env).get("site.json");
   const d = defaultSite(env);   // fill anything a save lacks or left blank
   if (!s || s.v !== 1) return d;
-  return { ...d, ...s, ads: { ...d.ads, ...s.ads, pub: (s.ads && s.ads.pub) || d.ads.pub, slots: { ...d.ads.slots, ...filled(s.ads && s.ads.slots) } }, stats: { ...d.stats, ...filled(s.stats) } };
+  return { ...d, ...s, aff: { ...d.aff, ...s.aff }, ads: { ...d.ads, ...s.ads, pub: (s.ads && s.ads.pub) || d.ads.pub, slots: { ...d.ads.slots, ...filled(s.ads && s.ads.slots) } }, stats: { ...d.stats, ...filled(s.stats) } };
 }
 /** the catalog as the ads rule needs it. Loaded on demand so that the other routes do not pay for it. */
 async function catalog() {
@@ -70,7 +70,7 @@ const publicHeaders = (type) => ({ "content-type": type, "cache-control": "publi
 async function siteJson(request, env, ctx) {
   return cachedPublic(request, ctx, async () => {
     const [site, { pages }] = await Promise.all([loadSite(env), catalog()]);
-    return new Response(JSON.stringify(publicSite(site, pages)), { headers: publicHeaders("application/json; charset=utf-8") });
+    return new Response(JSON.stringify(publicSite(site, pages, /^[A-Za-z0-9_-]{80,100}$/.test(env.VAPID_PUBLIC || "") ? env.VAPID_PUBLIC : "")), { headers: publicHeaders("application/json; charset=utf-8") });
   });
 }
 async function adsTxtRoute(request, env, ctx) {

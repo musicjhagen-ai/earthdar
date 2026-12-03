@@ -155,6 +155,15 @@ test("site settings are validated; off or incomplete means no ads in the public 
   assert.equal(off.stats.token, "a".repeat(32));
   assert.deepEqual(L.publicSite(null, pages), { v: 1, ads: { on: false }, stats: { token: "" } });
 });
+test("Amazon tag: checked, published only when valid, independent of ads", () => {
+  const pages = pagesFor();
+  assert.equal(L.normalizeSite({ ads: {}, aff: { amazon: "bad tag" } }, pages).ok, false);
+  const r = L.normalizeSite({ ads: {}, aff: { amazon: " earthdar-20 " } }, pages);
+  assert.equal(r.ok, true); assert.equal(r.site.aff.amazon, "earthdar-20");
+  assert.deepEqual(L.publicSite(r.site, pages).aff, { amazon: "earthdar-20" });
+  assert.equal(L.publicSite(L.normalizeSite({ ads: {} }, pages).site, pages).aff, undefined);
+  assert.equal(L.publicSite(null, pages, "K".repeat(87)).push.key, "K".repeat(87));
+});
 test("ads.txt line comes from the publisher ID", () => {
   assert.equal(L.adsTxt({ ads: { pub: "ca-pub-1234567890123456" } }), "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n");
   assert.equal(L.adsTxt(L.emptySite()), "");

@@ -154,7 +154,9 @@ export async function allowSend(store, now = Date.now()) {
    source of the page allows ad-supported use). A page whose `ads` is false can never be switched on: not when saving, not when serving. */
 export const PLACEMENTS = ["landing-top", "landing-bottom", "category", "map-corner"];
 const PUB = /^ca-pub-\d{10,20}$/, SLOT = /^\d{6,20}$/, TOKEN = /^[A-Za-z0-9]{16,64}$/;
-export const emptySite = () => ({ v: 1, ads: { on: false, pub: "", slots: Object.fromEntries(PLACEMENTS.map((p) => [p, ""])), pages: [] }, stats: { token: "", tag: "" }, updated: null });
+// an Amazon Associates tracking ID (store ID), like earthdar-20; empty = no affiliate links anywhere (public/js/gear.js)
+export const AMAZON_TAG = /^[A-Za-z0-9][A-Za-z0-9-]{0,62}-\d{2}$/;
+export const emptySite = () => ({ v: 1, ads: { on: false, pub: "", slots: Object.fromEntries(PLACEMENTS.map((p) => [p, ""])), pages: [] }, aff: { amazon: "" }, stats: { token: "", tag: "" }, updated: null });
 
 /** check what the owner sends; { ok: true, site } or { ok: false, error } */
 export function normalizeSite(input, pages) {
@@ -178,6 +180,9 @@ export function normalizeSite(input, pages) {
     if (!p.ads) return bad(p.slug + ": its data sources do not allow ads, so ads cannot be switched on there");
     if (!seen.has(slug)) { seen.add(slug); site.ads.pages.push(slug); }
   }
+  const amazon = String((input.aff && input.aff.amazon) || "").trim();
+  if (amazon && !AMAZON_TAG.test(amazon)) return bad("Amazon tag looks like earthdar-20");
+  site.aff.amazon = amazon;
   for (const k of ["token", "tag"]) {
     const v = String(st[k] || "").trim();
     if (v && !TOKEN.test(v)) return bad("Analytics " + k + " is letters and digits only");
@@ -187,11 +192,14 @@ export function normalizeSite(input, pages) {
 }
 
 /** what GET /data/site.json says: only what a page needs (never the email, never the site tag). A page with ads:false is dropped here even if an older save lists it. */
-export function publicSite(site, pages) {
+export function publicSite(site, pages, push) {
   const s = site && site.v === 1 ? site : emptySite();
   const allowed = new Set(pages.filter((p) => p.ads).map((p) => p.slug));
   const on = s.ads.on === true && PUB.test(s.ads.pub || "");
   const out = { v: 1, ads: { on: false }, stats: { token: TOKEN.test((s.stats && s.stats.token) || "") ? s.stats.token : "" } };
+  const amazon = s.aff && s.aff.amazon;
+  if (AMAZON_TAG.test(amazon || "")) out.aff = { amazon };   // affiliate links (public/js/gear.js): independent of the ads switch
+  if (push) out.push = { key: push };   // the public VAPID key for web push alerts (public/js/alerts.js)
   if (!on) return out;
   const slugs = (s.ads.pages || []).filter((x) => allowed.has(x));
   const slots = {};

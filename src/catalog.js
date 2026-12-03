@@ -7,6 +7,7 @@
 // LAYER   id (the registry id used by the layer file; never renamed), cat, label (2-3 words, strip tab), title (full name, region spelled out),
 //         region (only for regional layers: [west, south, east, north] or a list of such boxes; the layer is offered on a page only while the
 //         user is looking at or around that area), ads (true only when every data source of the layer allows ad-supported use; when unsure false).
+//         noCommercial (true when the data license FORBIDS commercial use outright, not merely unconfirmed: a page with such a layer gets no Gear links)
 // PAGE    slug (URL /<slug>), title (H1 and <title>), menu (2-3 words), description (one plain sentence, the meta description), cat,
 //         layers (switched on when the page opens), extras (related layers offered as tabs; regional ones only near their region),
 //         view { center: [lng, lat], zoom } (zoom is for a ~730 px high map and is scaled for smaller screens when it shows the whole globe),
@@ -70,7 +71,7 @@ export const LAYERS = {
   cape:       { cat: "weather", label: "Storm Energy", title: "Thunderstorm Energy (CAPE)", ads: true },
   jet:        { cat: "weather", label: "Jet Stream", title: "Jet Stream Wind Map", ads: true },
   thickness:  { cat: "weather", label: "Thickness", title: "Thickness and 500 hPa Height", ads: true },
-  "hk-rain":  { cat: "weather", label: "Hong Kong Rain", title: "Hong Kong Rain Forecast", region: [112.5, 21, 116, 24], ads: false },   // HKO: commercial use needs written permission
+  "hk-rain":  { cat: "weather", label: "Hong Kong Rain", title: "Hong Kong Rain Forecast", region: [112.5, 21, 116, 24], ads: false, noCommercial: true },   // HKO: commercial use needs written permission
   "sg-rain":  { cat: "weather", label: "Singapore Rain", title: "Singapore Rain Gauges and Forecast", region: [102.5, 0.5, 105.2, 2.3], ads: false },   // data.gov.sg wording to confirm
 
   // ---- hazards
@@ -207,7 +208,7 @@ export const LAYERS = {
   waveperiod: { cat: "ocean", label: "Wave Period", title: "Wave Period Forecast", ads: true },
   surf:       { cat: "ocean", label: "Surf Spots", title: "Surf Spots and Surf Forecast", ads: true },
   tides:      { cat: "ocean", label: "Tide Stations", title: "Tide Times and Tide Stations (NOAA)", ads: true },
-  "ca-tides": { cat: "ocean", label: "Canada Tides", title: "Canada Tide Stations (Canadian Hydrographic Service)", region: [-142, 41, -52, 84], ads: false },   // CHS licence forbids commercial use
+  "ca-tides": { cat: "ocean", label: "Canada Tides", title: "Canada Tide Stations (Canadian Hydrographic Service)", region: [-142, 41, -52, 84], ads: false, noCommercial: true },   // CHS licence forbids commercial use
   buoys:      { cat: "ocean", label: "Ocean Buoys", title: "Ocean Buoys: Waves, Wind and Water Temperature", ads: true },
   seaice:     { cat: "ocean", label: "Sea Ice", title: "Sea Ice Concentration and Extent", ads: true },
   chlorophyll: { cat: "ocean", label: "Chlorophyll", title: "Ocean Chlorophyll from Satellite", ads: true },

@@ -128,11 +128,11 @@
   "d": "2026-12-02"
  },
  "earthquakes.html": {
-  "h": "34ca66bb5b3c",
+  "h": "43ff9d6a32b8",
   "d": "2026-12-03"
  },
  "hurricanes.html": {
-  "h": "030f6c136a25",
+  "h": "9026ada3f85f",
   "d": "2026-12-03"
  },
  "wildfires.html": {
@@ -196,16 +196,16 @@
   "d": "2026-12-02"
  },
  "aurora.html": {
-  "h": "30be3c184dc8",
-  "d": "2026-12-02"
+  "h": "72a91756510d",
+  "d": "2026-12-03"
  },
  "day-night.html": {
   "h": "a7eb8a2701c5",
   "d": "2026-12-02"
  },
  "stargazing.html": {
-  "h": "3bbcf325a5b0",
-  "d": "2026-12-02"
+  "h": "c953af57b16e",
+  "d": "2026-12-03"
  },
  "sea-temperature.html": {
   "h": "f7f11ea2090a",
@@ -224,16 +224,16 @@
   "d": "2026-12-02"
  },
  "radio-propagation.html": {
-  "h": "f94a832cdf67",
-  "d": "2026-12-02"
+  "h": "33bf227d01bd",
+  "d": "2026-12-03"
  },
  "ham-radio-spots.html": {
-  "h": "756411503491",
-  "d": "2026-12-02"
+  "h": "59edec53963c",
+  "d": "2026-12-03"
  },
  "tropo-ducting.html": {
-  "h": "6d709e93fca6",
-  "d": "2026-12-02"
+  "h": "04e2fbbc1a15",
+  "d": "2026-12-03"
  },
  "ground-stations.html": {
   "h": "7262acd91475",
@@ -1624,8 +1624,8 @@
   "d": "2026-12-02"
  },
  "weather-stations.html": {
-  "h": "0fc0459a8c99",
-  "d": "2026-12-02"
+  "h": "a0693508cdde",
+  "d": "2026-12-03"
  },
  "temperature-now.html": {
   "h": "0064b9f3502e",
@@ -1688,11 +1688,11 @@
   "d": "2026-12-02"
  },
  "solar-eclipses.html": {
-  "h": "b22b53688afd",
+  "h": "1f7ba199832e",
   "d": "2026-12-03"
  },
  "meteor-showers.html": {
-  "h": "511fac077a3f",
+  "h": "136f664afc27",
   "d": "2026-12-03"
  },
  "waves.html": {
@@ -1784,143 +1784,143 @@
   "d": "2026-12-02"
  },
  "meteor-showers/calendar.html": {
-  "h": "f1237b3d860c",
+  "h": "8356e2a1d1de",
   "d": "2026-12-03"
  },
  "solar-eclipses/upcoming.html": {
-  "h": "676a6afbb9b7",
+  "h": "5aaf7840523f",
   "d": "2026-12-03"
  },
  "meteor-showers/quadrantids-2026.html": {
-  "h": "715392dfa8f2",
+  "h": "37d739249eab",
   "d": "2026-12-03"
  },
  "meteor-showers/lyrids-2026.html": {
-  "h": "3f1138f8eb4f",
+  "h": "f793f097a706",
   "d": "2026-12-03"
  },
  "meteor-showers/eta-aquariids-2026.html": {
-  "h": "7c18c1ae896e",
+  "h": "0c0f60c2eea6",
   "d": "2026-12-03"
  },
  "meteor-showers/southern-delta-aquariids-2026.html": {
-  "h": "8066c91f162d",
+  "h": "d0e903a290d9",
   "d": "2026-12-03"
  },
  "meteor-showers/perseids-2026.html": {
-  "h": "fa8364d82be8",
+  "h": "c7092dcf8398",
   "d": "2026-12-03"
  },
  "meteor-showers/orionids-2026.html": {
-  "h": "15c396d1105a",
+  "h": "cade9d1f1956",
   "d": "2026-12-03"
  },
  "meteor-showers/leonids-2026.html": {
-  "h": "97d4ba49c656",
+  "h": "73e2c5546899",
   "d": "2026-12-03"
  },
  "meteor-showers/geminids-2026.html": {
-  "h": "5b683d425ffe",
+  "h": "b781f2e66072",
   "d": "2026-12-03"
  },
  "meteor-showers/ursids-2026.html": {
-  "h": "b3ba54badf2d",
+  "h": "c89e53376eea",
   "d": "2026-12-03"
  },
  "meteor-showers/quadrantids-2027.html": {
-  "h": "f0b23292f468",
+  "h": "a5d621219f75",
   "d": "2026-12-03"
  },
  "meteor-showers/lyrids-2027.html": {
-  "h": "f2d9ffde80ae",
+  "h": "81c55c5746c1",
   "d": "2026-12-03"
  },
  "meteor-showers/eta-aquariids-2027.html": {
-  "h": "192701d77e4d",
+  "h": "5c663435c4bc",
   "d": "2026-12-03"
  },
  "meteor-showers/southern-delta-aquariids-2027.html": {
-  "h": "8915ff51c830",
+  "h": "a91565b9a9e3",
   "d": "2026-12-03"
  },
  "meteor-showers/perseids-2027.html": {
-  "h": "e444b45e4a2f",
+  "h": "36be3b0276fb",
   "d": "2026-12-03"
  },
  "meteor-showers/orionids-2027.html": {
-  "h": "516b88f8307a",
+  "h": "21e418539b81",
   "d": "2026-12-03"
  },
  "meteor-showers/leonids-2027.html": {
-  "h": "6ce086ec5949",
+  "h": "ad006b32cb4b",
   "d": "2026-12-03"
  },
  "meteor-showers/geminids-2027.html": {
-  "h": "a307902d56e6",
+  "h": "1f9913af8c05",
   "d": "2026-12-03"
  },
  "meteor-showers/ursids-2027.html": {
-  "h": "ff51a30a1b09",
+  "h": "00329269126b",
   "d": "2026-12-03"
  },
  "meteor-showers/quadrantids-2028.html": {
-  "h": "8b8c0daf8aef",
+  "h": "40a6514198da",
   "d": "2026-12-03"
  },
  "meteor-showers/lyrids-2028.html": {
-  "h": "3327c3dfc5f8",
+  "h": "b2657ea5fb67",
   "d": "2026-12-03"
  },
  "meteor-showers/eta-aquariids-2028.html": {
-  "h": "bedaedd7d136",
+  "h": "a56136a3facf",
   "d": "2026-12-03"
  },
  "meteor-showers/southern-delta-aquariids-2028.html": {
-  "h": "76c19f5e5789",
+  "h": "1dbff95bb3c3",
   "d": "2026-12-03"
  },
  "meteor-showers/perseids-2028.html": {
-  "h": "d6c41b542535",
+  "h": "9a5f70e85246",
   "d": "2026-12-03"
  },
  "meteor-showers/orionids-2028.html": {
-  "h": "3ffbf9e0d07d",
+  "h": "f16c3ac025d9",
   "d": "2026-12-03"
  },
  "meteor-showers/leonids-2028.html": {
-  "h": "e5a789830f6b",
+  "h": "b13786bd3faa",
   "d": "2026-12-03"
  },
  "meteor-showers/geminids-2028.html": {
-  "h": "29f2613f4a6a",
+  "h": "59e2ec5cc6b6",
   "d": "2026-12-03"
  },
  "meteor-showers/ursids-2028.html": {
-  "h": "04bd6db92601",
+  "h": "de52c80908cc",
   "d": "2026-12-03"
  },
  "solar-eclipses/2026-02-17.html": {
-  "h": "9d26c8075d20",
+  "h": "cf9c9582c7c1",
   "d": "2026-12-03"
  },
  "solar-eclipses/2026-08-12.html": {
-  "h": "0569a365daa5",
+  "h": "3f132db24681",
   "d": "2026-12-03"
  },
  "solar-eclipses/2027-02-06.html": {
-  "h": "34aad4a6032c",
+  "h": "442ec5f63770",
   "d": "2026-12-03"
  },
  "solar-eclipses/2027-08-02.html": {
-  "h": "46ab933af4dd",
+  "h": "c756150c7712",
   "d": "2026-12-03"
  },
  "solar-eclipses/2028-01-26.html": {
-  "h": "9ad404376926",
+  "h": "0ca98393a8fd",
   "d": "2026-12-03"
  },
  "solar-eclipses/2028-07-22.html": {
-  "h": "8f5ebf5a0aff",
+  "h": "cea8f78e237e",
   "d": "2026-12-03"
  },
  "lunar-eclipses/2026-03-03.html": {

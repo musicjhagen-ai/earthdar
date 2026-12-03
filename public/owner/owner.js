@@ -161,7 +161,7 @@
   }
   function paintSite() {
     adsOn = site.ads.on === true; on = new Set(site.ads.pages);
-    $("pub").value = site.ads.pub || ""; $("a-token").value = site.stats.token || ""; $("a-tag").value = site.stats.tag || "";
+    $("pub").value = site.ads.pub || ""; $("amazon").value = (site.aff && site.aff.amazon) || ""; $("a-token").value = site.stats.token || ""; $("a-tag").value = site.stats.tag || "";
     const slots = $("slots"); slots.replaceChildren();
     for (const p of placements) slots.append(el("label", { class: "fld", title: "AdSense ad unit ID for " + SLOT_NAMES[p] }, el("span", { text: SLOT_NAMES[p] || p }),
       el("input", { id: "slot-" + p, value: site.ads.slots[p] || "", autocomplete: "off", spellcheck: "false", inputmode: "numeric", placeholder: "1234567890", on: { input: () => dirty(true) } })));
@@ -175,13 +175,14 @@
   }
   async function save(noteId) {
     const slots = {}; for (const p of placements) slots[p] = $("slot-" + p).value.trim();
-    const body = { ads: { on: adsOn, pub: $("pub").value.trim(), slots, pages: [...on] }, stats: { token: $("a-token").value.trim(), tag: $("a-tag").value.trim() } };
+    const body = { ads: { on: adsOn, pub: $("pub").value.trim(), slots, pages: [...on] }, aff: { amazon: $("amazon").value.trim() }, stats: { token: $("a-token").value.trim(), tag: $("a-tag").value.trim() } };
     const note = $(noteId); note.textContent = "Saving";
     try { const r = await api("site", body); site = r.site; paintSite(); $("ads-note").textContent = $("conn-note").textContent = "Saved " + clock(); }
     catch (e) { note.textContent = e.message; }
   }
   $("ads-on").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; adsOn = b.dataset.on === "true"; paintOn(); dirty(true); });
   $("pub").addEventListener("input", () => dirty(true));
+  $("amazon").addEventListener("input", () => dirty(true));
   for (const id of ["a-token", "a-tag"]) $(id).addEventListener("input", () => dirty(true));
   $("pages-filter").addEventListener("input", paintPages);
   const bulk = (yes) => {
