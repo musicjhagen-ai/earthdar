@@ -98,7 +98,10 @@
   async function loadStats() {
     $("ranges").querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === range)));
     const kp = $("kpis"), lists = $("lists");
-    const [s, u, j] = await Promise.all([api("stats?range=" + range).catch(errObj), api("usage").catch(errObj), api("jobs").catch(errObj)]);
+    // 24 h is the last 24 hours; 7 d and 30 d are whole local days (today plus the days before), so the totals and the bars cover the same time
+    const days = range === "30d" ? 30 : range === "7d" ? 7 : 0, start = new Date();
+    if (days) { start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1)); } else start.setTime(start.getTime() - 24 * 3600e3);
+    const [s, u, j] = await Promise.all([api("stats?range=" + range + "&from=" + encodeURIComponent(start.toISOString())).catch(errObj), api("usage").catch(errObj), api("jobs").catch(errObj)]);
     if (s.error && s.error === "Signed out") return;
     kp.replaceChildren();
     const sOff = s.connected !== true;
@@ -110,14 +113,29 @@
     else kp.append(kpi("Requests today", "Not connected", null, null, true, need(u) || u.requestsError || ""));
     if (u.connected === true && u.r2 != null) kp.append(meterTile("R2 storage", bytes(u.r2), "of " + bytes(u.r2Limit) + " free", u.r2 / u.r2Limit, u.buckets.map((b) => b.name + " " + bytes(b.bytes)).join(", ")));
     else kp.append(kpi("R2 storage", "Not connected", null, null, true, need(u) || u.r2Error || ""));
-    $("stats-note").textContent = sOff ? "" : "Cloudflare samples these numbers";
-    $("stats-note").title = "Web Analytics counts a sample of page loads and rounds; treat the numbers as estimates.";
+    $("stats-note").textContent = sOff ? "" : s.clean ? "Estimates · bots and your devices left out" : "Estimates";
+    $("stats-note").title = "Cloudflare Web Analytics samples page loads, so the numbers are estimates. " + (s.clean ? "Automated (headless) browsers and other host names are left out; " : "") + "devices signed in to /owner are not counted (Count Me). Ad and tracker blockers also hide some real visitors.";
 
     const ser = $("series");
     ser.replaceChildren();
-    if (!sOff && s.series && s.series.length > 1) {
-      const max = Math.max(1, ...s.series.map((x) => x.n));
-      for (const x of s.series) { const b = el("i", { title: x.t.replace("T", " ").replace(":00:00Z", ":00") + ": " + fmt(x.n) + " views" }); if (x.n) b.style.height = Math.max(2, x.n / max * 100) + "%"; else b.className = "zero"; ser.append(b); }
+    // one bar per local hour (24 h) or local day (7 d, 30 d), empty ones included, from the hourly rows the Worker sends
+    const bars = [];
+    if (!sOff && s.hours) {
+      const step = days ? 0 : 3600e3, t0 = start.getTime();
+      if (days) for (let i = 0; i < days; i++) { const d = new Date(start); d.setDate(d.getDate() + i); bars.push({ at: d, n: 0 }); }
+      else { const h0 = Math.ceil(t0 / step) * step; for (let t = h0 - step; t <= Date.now(); t += step) bars.push({ at: new Date(t), n: 0 }); }
+      for (const h of s.hours) {
+        const t = Date.parse(h.t); if (!(t >= 0)) continue;
+        let i = -1;
+        if (days) { const d = new Date(t); d.setHours(0, 0, 0, 0); i = bars.findIndex((b) => b.at.getTime() === d.getTime()); }
+        else i = bars.findIndex((b) => t >= b.at.getTime() && t < b.at.getTime() + step);
+        if (i >= 0) bars[i].n += h.n;
+      }
+    }
+    const label = (d) => days ? d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : d.toLocaleString("en-US", { weekday: "short", hour: "numeric" });
+    if (bars.length > 1) {
+      const max = Math.max(1, ...bars.map((x) => x.n));
+      for (const x of bars) { const b = el("i", { title: label(x.at) + ": " + fmt(x.n) + " views" }); if (x.n) b.style.height = Math.max(2, x.n / max * 100) + "%"; else b.className = "zero"; ser.append(b); }
       $("series-h").textContent = range === "24h" ? "Views per hour" : "Views per day";
       $("p-series").hidden = false;
     } else $("p-series").hidden = true;
