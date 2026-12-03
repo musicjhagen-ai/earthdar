@@ -143,7 +143,7 @@ import * as S from "./stats-lib.js";
     const max = Math.max(1, ...cur.map((b) => b[key]), ...(prev ? prev.map((b) => b[key]) : []));
     const label = (d) => (range === "24h" ? d.toLocaleString("en-US", { weekday: "short", hour: "numeric" }) : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }));
     const bars = el("div", { class: "cbars" });
-    cur.forEach((b) => { const i = el("i"); if (b[key]) i.style.height = Math.max(1.5, b[key] / max * 100) + "%"; else i.className = "zero"; bars.append(i); });
+    cur.forEach((b) => { const i = el("i"); if (b[key]) { i.style.height = Math.max(1.5, b[key] / max * 100) + "%"; i.append(el("b", { text: fmt(b[key]) })); } else i.className = "zero"; bars.append(i); });
     const plot = el("div", { class: "plot" }, bars);
     if (prev) {
       const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
@@ -159,8 +159,26 @@ import * as S from "./stats-lib.js";
       showTip(ev, label(b.at) + "\n" + METRIC_NAMES[metric] + " " + fmt(b[key]) + (prev ? "\nPrevious " + fmt(prev[i][key]) : ""));
     });
     plot.addEventListener("pointerleave", () => { if (lit) lit.classList.remove("hi"); lit = null; hideTip(); });
+    // click (or tap) a bar to pin its numbers under the chart; click it again for the period summary
+    const unit = range === "24h" ? "hour" : "day", total = cur.reduce((a, b) => a + b[key], 0), prevTotal = prev ? prev.reduce((a, b) => a + b[key], 0) : null;
+    const peak = cur.reduce((a, b) => (b[key] > a[key] ? b : a), cur[0]);
+    const pinLine = el("div", { class: "cpin", "aria-live": "polite" });
+    let pinned = -1;
+    const avg = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
+    const summary = () => [["Total", fmt(total) + (prevTotal != null ? " (previous " + fmt(prevTotal) + ")" : "")], ["Avg per " + unit, avg(total / cur.length)],
+      ...(range === "30d" ? [["Avg per week", avg(total / cur.length * 7)]] : []), ["Peak", peak[key] ? fmt(peak[key]) + " · " + label(peak.at) : "–"]];
+    const paintPin = () => {
+      const rows = pinned < 0 ? summary() : [[label(cur[pinned].at), METRIC_NAMES[metric] + " " + fmt(cur[pinned][key])], ...(prev ? [["Previous", fmt(prev[pinned][key])]] : []), ["Share", total ? (cur[pinned][key] / total * 100).toFixed(1) + "%" : "–"]];
+      pinLine.replaceChildren(...rows.map((r) => el("span", {}, el("em", { text: r[0] }), el("b", { text: r[1] }))));
+      Array.prototype.forEach.call(bars.children, (c, j) => c.classList.toggle("on", j === pinned));
+    };
+    plot.addEventListener("click", (ev) => { const i = pick(ev); pinned = pinned === i ? -1 : i; paintPin(); });
+    paintPin();
     const axis = el("div", { class: "xaxis" }, el("span", { text: label(cur[0].at) }), el("span", { text: label(cur[Math.floor((cur.length - 1) / 2)].at) }), el("span", { text: label(cur[cur.length - 1].at) }));
-    box.append(el("div", { class: "ymax", text: fmt(max) }), plot, axis);
+    box.append(el("div", { class: "ymax", text: fmt(max) }), plot, axis, pinLine);
+    // numbers on the bars only when each bar is wide enough to hold one
+    const need = Math.max(...cur.map((b) => fmt(b[key]).length)) * 7 + 8, fit = () => bars.classList.toggle("tight", bars.clientWidth / cur.length < need);
+    fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(bars);
   }
 
   /* the breakdown table */
