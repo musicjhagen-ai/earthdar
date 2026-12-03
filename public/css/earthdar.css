@@ -382,6 +382,23 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .ctrl-basebtn button:hover { background: var(--paper); }
 .ctrl-basebtn svg { display: block; width: 19px; height: 19px; margin: auto; }
 .maplibregl-ctrl-top-right .maplibregl-ctrl-group { margin-top: 8px; }
+/* Alerts (public/js/alerts.js): the bell under Base map, green while an alert is on, and its menu of check boxes to its left */
+.ctrl-alerts button { display: block; width: 29px; height: 29px; padding: 0; border: 0; background: var(--sky-2); cursor: pointer; }
+.ctrl-alerts button:hover { background: var(--paper); }
+.ctrl-alerts button[aria-pressed="true"] { background: var(--green); }
+.ctrl-alerts button[aria-pressed="true"]:hover { background: var(--green-hover); }
+.ctrl-alerts svg { display: block; width: 19px; height: 19px; margin: auto; }
+#alerts-menu { position: absolute; z-index: 8; display: flex; flex-direction: column; min-width: 230px; max-width: calc(100% - 56px); background: var(--sky); border: 1px solid var(--ink); }
+#alerts-menu[hidden] { display: none; }
+#alerts-menu[aria-busy="true"] { cursor: progress; }
+#alerts-menu button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: 0; border-top: 1px solid var(--ink); background: var(--sky-2); color: var(--ink); text-align: left; cursor: pointer;
+  font: 700 .9rem/1.1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+#alerts-menu button:first-child { border-top: 0; }
+#alerts-menu button:hover { background: var(--paper); }
+#alerts-menu button[aria-checked="true"] { background: var(--green); }
+#alerts-menu button[aria-checked="true"]:hover { background: var(--green-hover); }
+#alerts-menu .ck { flex: none; width: 14px; height: 14px; border: 1.5px solid var(--ink); position: relative; }
+#alerts-menu button[aria-checked="true"] .ck::after { content: ""; position: absolute; left: 3px; top: 0; width: 4px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(40deg); }
 
 /* popup menu (base map) */
 #menu { position: absolute; z-index: 8; display: flex; flex-direction: column; min-width: 120px; background: var(--sky); border: 1px solid var(--ink); }

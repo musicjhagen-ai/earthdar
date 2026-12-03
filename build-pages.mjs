@@ -209,6 +209,7 @@ function scriptsFor(page, pro) {
   tags.push('<script src="/js/core.js"></script>');
   for (const f of files) tags.push('<script src="/js/layers/' + f + '.js"></script>');
   tags.push('<script src="/js/basemaps.js"></script>');   // the base map tabs (Map | Light | Dark | Satellite): after core.js and the layer files
+  tags.push('<script src="/js/alerts.js" defer></script>');   // the Alerts bell (web push) under the base map button
   return tags.join("\n");
 }
 
@@ -454,7 +455,7 @@ function shells() {
 /* ---------- manifest, sitemaps, robots ---------- */
 function manifest() {
   return JSON.stringify({
-    name: "Earthdar: Live Weather Radar and Earth Maps", short_name: "Earthdar", description: SITE.seoDescription, id: "/", start_url: "/radar", scope: "/", display: "standalone",
+    name: "Earthdar", short_name: "Earthdar", description: SITE.seoDescription, id: "/", start_url: "/radar", scope: "/", display: "standalone",
     background_color: "#cfe9fb", theme_color: "#cfe9fb", categories: ["weather", "utilities"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

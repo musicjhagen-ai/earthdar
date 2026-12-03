@@ -21,6 +21,9 @@ CF_SITE_TAG = "761da2ddf73948d795c66d2f0985b310"   # Cloudflare Web Analytics si
 CF_ACCOUNT_ID = "e11b162c06f5d50542da8fccfebbfb69"   # Cloudflare account id (not a secret)
 # RADIO_CONTACT (an email for PSK Reporter) is stored as a secret, not here: npx wrangler secret put RADIO_CONTACT
 RADAR_ORIGIN = "https://api.librewxr.net"   # later: our own LibreWXR server
+# web push alerts (src/push.js, public/js/alerts.js): the PUBLIC VAPID key, published in /data/site.json. The private key is only a GitHub secret
+# (VAPID_PRIVATE_KEY, used by pipeline/push/send-push.mjs); a new pair means every browser has to switch its alerts on again.
+VAPID_PUBLIC = "BM29y9pZIiRt8emEbiiDnxKEx66UT02V13BL5EhZLMa_54xs3M87SOwUzzEL4BJ4ugMpmvVcNBI0kFgu3EE85zE"
 
 [[routes]]
 pattern = "earthdar.com"

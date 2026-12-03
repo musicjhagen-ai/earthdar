@@ -1,0 +1,9 @@
+{
+  "name": "earthdar-push",
+  "private": true,
+  "type": "module",
+  "description": "Web push sender for Earthdar alerts (send-push.mjs), run by .github/workflows/events.yml",
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
+}

@@ -7,10 +7,12 @@ import { metar } from "./aviation.js";
 import { ocean } from "./ocean.js";
 import { warningsCron, serveWarnings } from "./warnings.js";
 import { eventsRoute } from "./events-route.js";
+import { pushRoute } from "./push.js";
 
 // Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
 //   /api/status                          what is on, and where each layer's data comes from
 //   /api/geo                             the visitor's approximate position {lat, lon} in whole degrees, private to the browser (the landing page logo)
+//   /api/push                            POST / DELETE: save or remove one browser's push alerts (src/push.js; the sending runs in a GitHub Action)
 //   /api/quakes?range=hour|day|week|month&min=all|1.0|2.5|4.5|significant     USGS earthquakes (public domain)
 //   /api/flights?lat=&lon=&dist=         aircraft near a point, max 250 nautical miles (adsb.lol, ODbL)
 //   /api/radar/maps                      radar frame list (LibreWXR, RainViewer-compatible); tiles are proxied below
@@ -203,6 +205,7 @@ const inner = {
     }
     const owned = await ownerRoute(request, env, ctx);   // /owner, /api/owner/*, /data/site.json, /ads.txt (src/owner.js)
     if (owned) return owned;
+    if (url.pathname === "/api/push") return pushRoute(request, env);   // push alert subscriptions (src/push.js)
     if (url.pathname.startsWith("/data/warnings/")) return serveWarnings(request, env);   // R2 warnings/ (src/warnings.js, filled by the cron)
     // R2-backed data written by the GitHub Actions (pipeline/): /data/<prefix>/... is stored under the key <prefix>/... (gfs/ is stored without a prefix)
     if (url.pathname.startsWith("/data/") && R2_DATA.has(url.pathname.split("/")[2])) return serveGfs(request, env);
