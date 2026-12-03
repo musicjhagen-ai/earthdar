@@ -124,7 +124,7 @@ export function stormPage(st, siblings) {
     LD: null, BELOW: below,
   };
 }
-export const classShort = (kt) => (kt >= 64 ? "Cat " + catOf(kt) : kt >= 34 ? "TS" : "TD");
+export const classShort = (kt) => (kt >= 64 ? "Category " + catOf(kt) : kt >= 34 ? "Tropical Storm" : "Depression");
 
 /** /hurricanes/<year>: every named storm of the year, by basin */
 export function stormHub(year, list, years) {

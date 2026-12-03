@@ -64,7 +64,7 @@ export async function eventsRoute(request, env, ctx) {
   if (!(path === "/sitemap-events.xml" || path.startsWith("/hurricanes/") || path.startsWith("/earthquakes/"))) return null;
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("GET only", { status: 405 });
   if (path.length > 1 && path.endsWith("/")) return Response.redirect(new URL(path.replace(/\/+$/, "") + url.search, url).toString(), 301);
-  const cache = caches.default, key = new Request(url.origin + path, { method: "GET" });
+  const cache = caches.default, key = new Request(url.origin + path + "?v=" + ((env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "0"), { method: "GET" });   // a new deploy starts a fresh cache
   const hit = await cache.match(key);
   if (hit) return request.method === "HEAD" ? new Response(null, hit) : hit;
   let res;
