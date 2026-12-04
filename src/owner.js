@@ -248,7 +248,8 @@ async function usage(env) {
     const by = {};
     for (const x of r.value.r || []) { const b = x.dimensions.bucketName; by[b] = Math.max(by[b] || 0, x.max.payloadSize + x.max.metadataSize); }
     out.buckets = Object.entries(by).map(([name, bytes]) => ({ name, bytes }));
-    out.r2 = out.buckets.reduce((s, b) => s + b.bytes, 0);
+    out.r2 = out.buckets.reduce((s, b) => s + b.bytes, 0);   // the whole account: the free 10 GB is shared by every site on it
+    out.r2Own = out.buckets.filter((b) => /^earthdar/i.test(b.name)).reduce((s, b) => s + b.bytes, 0);   // this site's buckets only
   } else { out.r2Error = r.reason.message; console.error("owner usage r2 query failed: " + r.reason.message); }
   return out;
 }

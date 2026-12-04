@@ -117,7 +117,7 @@ import { createSearch } from "./search.js";
       { off: sOff, tip: panelErr("load") ? "Not available: " + panelErr("load") : "Median page load time (Cloudflare Web Analytics)", subTip: lp != null ? vs + ": " + S.msText(lp) : null }));
     if (u.connected === true && u.requests != null) kp.append(kpi("Requests today", fmt(u.requests), "of " + fmt(u.limit) + " free" + (u.errors ? " · " + fmt(u.errors) + " errors" : ""), { meter: u.requests / u.limit, tip: "Worker requests since 00:00 UTC; the free plan allows " + fmt(u.limit) + " a day" }));
     else kp.append(kpi("Requests today", "Not connected", null, { off: true, tip: need(u) || u.requestsError || "" }));
-    if (u.connected === true && u.r2 != null) kp.append(kpi("R2 storage", bytes(u.r2), "of " + bytes(u.r2Limit) + " free", { meter: u.r2 / u.r2Limit, tip: u.buckets.map((b) => b.name + " " + bytes(b.bytes)).join(", ") }));
+    if (u.connected === true && u.r2 != null) kp.append(kpi("R2 storage", bytes(u.r2Own != null ? u.r2Own : u.r2), "account " + bytes(u.r2) + " of " + bytes(u.r2Limit) + " free", { meter: u.r2 / u.r2Limit, tip: "Big number: Earthdar's own buckets. The free " + bytes(u.r2Limit) + " is shared by every site on the account. " + u.buckets.map((b) => b.name + " " + bytes(b.bytes)).join(", ") }));
     else kp.append(kpi("R2 storage", "Not connected", null, { off: true, tip: need(u) || u.r2Error || "" }));
   }
 
