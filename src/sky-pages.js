@@ -3,6 +3,7 @@
 // visitor's browser with astronomy-engine (the same pinned copy as the Sun and Moon map, public/js/layers/space2.js); the Moon picture is public/img/moon-lroc-2k.webp.
 // build-pages.mjs calls skyPage(page, helpers); the helpers are its own head(), menu(), footer and so on, so these pages share every part of the site's frame.
 import { CITIES } from "./cities.js";
+import { satPage } from "./sat-pages.js";   // the visible-pass pages (tool "passes" and "train") have their own template and script
 
 const ASTRO = { url: "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js", sri: "sha384-LTVHvxfbG3XHla4Lu0C0s9U18B2sBOuzJIeOoVHm2t05SOOORvMbBMEVjXrGau9g" };
 
@@ -118,6 +119,7 @@ export const SKY_TOOLS = {
 
 /** the whole page of a tool entry of the catalog */
 export function skyPage(p, h) {
+  if (p.tool === "passes" || p.tool === "train") return satPage(p, h);
   const tool = SKY_TOOLS[p.tool]; if (!tool) throw new Error(p.slug + ": unknown tool " + p.tool);
   const { esc, url } = h, u = url("/" + p.slug), cat = h.CATEGORIES.find((c) => c.slug === p.cat), faq = (h.FAQ[p.slug] || []).length ? h.FAQ[p.slug] : null;
   const about = [h.ABOUT[p.slug] || p.description];

@@ -16,7 +16,7 @@
 //         hidden (optional, true: the page is built but kept out of every menu, the category page and the sitemap, and is noindex: for a map that has no data yet),
 //         ads (stored only, no ads are shown: true only when every layer in `layers` and every non-regional extra is ad-safe; the regional
 //         layers carry their own flag, so an ad system can hide the ones with ads:false on a page that carries ads),
-//         tool (optional: "orrery" | "moon": the page is not a map but a tool page, built by src/sky-pages.js; it has no layers, so its ads flag is true).
+//         tool (optional: "orrery" | "moon" | "stars" | "passes" | "train": the page is not a map but a tool page, built by src/sky-pages.js (passes and train: src/sat-pages.js); it has no layers, so its ads flag is true).
 
 import { REGIONS } from "./radar-regions.js";
 import { SEASONAL } from "./seasonal.js";   // White Christmas, Snowfall and the Extremes pages: their layers, layer files and map pages
@@ -466,6 +466,15 @@ const PAGE_DEFS = [
     description: "ISS tracker: the live position of the International Space Station and its path over the next 110 minutes.",
     layers: ["satellites"], extras: ["daynight"], view: { center: [0, 20], zoom: 1.9 }, params: { satellites: { group: "stations" } },
     keywords: "international space station iss tiangong orbit overhead where is the right now" },
+  // `tool: "passes" | "train"`: built by src/sat-pages.js (templates/passes.html, public/js/sat-engine.js + sat-view.js); the 100+ city pages /satellite-passes/<city> are made there too
+  { slug: "satellite-passes", title: "ISS and Starlink Passes Tonight", seoTitle: "ISS and Starlink Passes Tonight: Visible Satellite Passes", menu: "Sat Passes", cat: "space", tag: "Live", tool: "passes",
+    description: "Visible ISS, Tiangong, Hubble and Starlink passes for your place or 100 cities: time, direction, height and brightness for the next 10 nights.",
+    layers: [], extras: [], view: { center: [0, 0], zoom: 0 },
+    keywords: "iss pass tonight visible overhead starlink tiangong hubble satellite flyover sighting spot the station when can i see the space station near me" },
+  { slug: "starlink-train", title: "What's That Line of Lights in the Sky?", seoTitle: "What's That Line of Lights in the Sky? Starlink Train", menu: "Starlink Train", cat: "space", tag: "Live", tool: "train",
+    description: "A line of lights in the sky is usually a Starlink train. See which Starlink launch can be seen from your place in the next nights, and when.",
+    layers: [], extras: [], view: { center: [0, 0], zoom: 0 },
+    keywords: "starlink train line of lights in the sky string of lights satellites tonight ufo lights moving in a line spacex launch visible" },
   { slug: "aurora", title: "Aurora Forecast Map", seoTitle: "Aurora Forecast Map: Northern Lights Tonight | Earthdar", menu: "Aurora", cat: "space", tag: "Forecast",
     description: "Aurora forecast map: the northern and southern lights oval for the next 30 to 90 minutes from NOAA, with the current Kp index.",
     layers: ["aurora"], extras: ["daynight", "cloudcover"], view: { center: [-30, 66], zoom: 2.3 },

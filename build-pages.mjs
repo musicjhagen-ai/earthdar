@@ -35,6 +35,7 @@ import { auroraPages, AURORA_DIRS, AURORA_LINKS } from "./src/aurora-pages.js"; 
 import { CITIES as ECL27_CITIES, cityPage as eclipse27CityPage, hubData as eclipse27HubData, ECLIPSE2027_ADDRESSES } from "./src/eclipse2027-pages.js";   // /solar-eclipses/2027-08-02/<city>
 import { SEASONAL } from "./src/seasonal.js";
 import { belowHtml, backlinks, extremesHub, HUB } from "./src/seasonal-pages.js";   // White Christmas, Snowfall and the Extremes pages (catalog entries: src/seasonal.js)
+import { satCityPages, satSitemapItems, satLinks } from "./src/sat-pages.js";   // the visible-pass pages: /satellite-passes/<city> (the hub and /starlink-train are catalog pages)
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(root, "public");
@@ -307,7 +308,7 @@ function mapPage(p) {
   return renderMap({
     slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, view: p.view, params: p.params, ads: p.ads, hidden: p.hidden,
     og: p.slug, ogAlt: p.title + " on Earthdar", crumbs: [[cat.name, "/" + cat.slug]], about, faq, lists, related: related.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
-    topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + belowHtml(p.slug, { root, esc }), gear: GEAR[p.slug],
+    topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + satLinks(p.slug, linksHtml) + belowHtml(p.slug, { root, esc }), gear: GEAR[p.slug],
     extraHead: SEASONAL_SLUGS.has(p.slug) ? ['<link rel="stylesheet" href="/css/seasonal.css">'] : [],
   });
 }
@@ -521,7 +522,8 @@ function sitemaps() {
     .concat(SOLAR_EVENTS.map((ev) => item("/solar-eclipses/" + ev.id, "solar-eclipses/" + ev.id + ".html", "0.6")))
     .concat(ECLIPSE2027_ADDRESSES.map((p) => item(p, p.slice(1) + ".html", p.endsWith("/cities") ? "0.7" : "0.6")))
     .concat(LUNAR_EVENTS.map((ev) => item("/lunar-eclipses/" + ev.id, "lunar-eclipses/" + ev.id + ".html", "0.6")))
-    .concat(AURORA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)));   // the aurora hubs and city pages (src/aurora-pages.js)
+    .concat(AURORA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
+    .concat(satSitemapItems(item));   // satellite passes; the aurora hubs and city pages (src/aurora-pages.js)
   const cities = CITIES.map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
   const out = {};
   if (pages.length + cities.length <= SITEMAP_MAX) out["sitemap.xml"] = urlset(pages.concat(cities));
@@ -535,7 +537,7 @@ function sitemaps() {
   return out;
 }
 // sitemap-events.xml is served by the Worker (src/events-route.js): the storm and earthquake pages, which change without a deploy
-const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\nSitemap: " + SITE.origin + "/sitemap-events.xml\nSitemap: " + SITE.origin + "/sitemap-today.xml\n";   // sitemap-today.xml: the Worker (src/today-route.js)
+const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nAllow: /api/orbits\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\nSitemap: " + SITE.origin + "/sitemap-events.xml\nSitemap: " + SITE.origin + "/sitemap-today.xml\n";   // sitemap-today.xml: the Worker (src/today-route.js)
 
 /* ---------- run ---------- */
 let changed = 0;
@@ -558,6 +560,9 @@ put("meteor-showers/calendar.html", hubPage("meteor-showers/calendar", meteorHub
 }
 put("solar-eclipses/upcoming.html", hubPage("solar-eclipses/upcoming", eclipseHub(SOLAR_EVENTS, LUNAR_EVENTS), "space", [["Space", "/space"], ["Solar Eclipses", "/solar-eclipses"]], "eclipse"));
 { const au = auroraPages({ renderMap, head, tpl, fill, catTabs, gearGroup, pageBySlugLocal, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of au.files) put(rel, html); AURORA_SITEMAP = au.sitemap; }   // src/aurora-pages.js
+// the visible-pass city pages (src/sat-pages.js), and the removal of one whose city left the list
+for (const [rel, html] of satCityPages({ head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, menu, SITE, CATEGORIES, crumbsLd, faqLd, linkTile })) put(rel, html);
+{ const dir = path.join(OUT, "satellite-passes"); for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) { const rel = "satellite-passes/" + f; if (f.endsWith(".html") && !written.has(rel) && fs.readFileSync(path.join(OUT, rel), "utf8").includes(MARK)) { fs.unlinkSync(path.join(OUT, rel)); console.log("removed", rel); changed++; } } }
 { const f = path.join(root, "src/generated/shells.js"), txt = shells(); fs.mkdirSync(path.dirname(f), { recursive: true }); if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== txt) { fs.writeFileSync(f, txt); changed++; } }
 put("404.html", notFound());
 put("manifest.webmanifest", manifest());

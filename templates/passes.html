@@ -1,0 +1,40 @@
+<!doctype html>
+{{MARK}}
+<html lang="en">
+<head>
+{{HEAD}}
+<link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/passes.css">
+</head>
+<body class="is-site is-passes">
+<header class="bar">
+  {{BRAND}}
+  <h1 class="page-title"><span>{{TITLE}}</span></h1>
+  <nav class="tabs" aria-label="Menu"><button type="button" id="maps-btn" aria-expanded="false" aria-controls="maps-menu">Maps</button></nav>
+  <div class="spacer"></div>
+</header>
+
+{{MAIN}}
+
+{{BELOW}}
+{{FOOT}}
+
+<div class="maps-menu" id="maps-menu" role="dialog" aria-label="Maps" hidden>
+  <div class="maps-top">
+    <input type="search" id="maps-filter" placeholder="Find a map" aria-label="Find a map" autocomplete="off">
+    <button type="button" id="maps-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="maps-list">
+{{MENU}}
+    <p class="none" hidden>No maps match</p>
+  </div>
+</div>
+
+<script type="application/json" id="passes-page">{{CONFIG}}</script>
+<script src="{{SAT_URL}}" integrity="{{SAT_SRI}}" crossorigin="anonymous"></script>
+<script src="/js/sat-engine.js"></script>
+<script src="/js/sat-view.js"></script>
+<script src="/js/finder.js"></script>
+{{TAIL}}
+</body>
+</html>
