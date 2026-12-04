@@ -114,7 +114,7 @@ export function stormPage(st, siblings) {
   const view = st.active && st.last ? Object.assign(fitView(pts.slice(-12), 2.6, 5), {}) : fitView(pts, 2, 5.5);
   const sib = (siblings || []).filter((x) => x.slug !== st.slug).slice(0, 12).map((x) => tileHtml(stormPath(x), x.name, x.active ? "Active" : classShort(x.peakKt), stormName(x) + " (" + x.year + ")"));
   const below = factsHtml({ heading: name, tag: st.active ? "Active" : "", rows, text }) +
-    linksHtml([["/hurricanes/" + y, "All " + y + " storms"], ["/hurricanes", "Live tracker"]], "Storms") +
+    linksHtml([["/hurricanes/" + y, "All " + y + " storms"], ["/hurricanes", "Live tracker"], ["/today", "Today on Earth"]], "Storms") +
     tilesSection("storms", "Other " + y + " storms", sib);
   return {
     PATH: stormPath(st).slice(1), TITLE: title, SEOTITLE: seoTitle, DESC: description, YEAR: String(y),
@@ -190,7 +190,7 @@ export function quakePage(q, nearby) {
   ];
   const text = "A magnitude " + M + " earthquake struck " + pl.full[0].toLowerCase() + pl.full.slice(1) + " on " + fmtLong(q.time) + " at " + fmtTime(q.time) + ", at a depth of " + deep + " km. The map opens on the epicenter with the latest quakes around it.";
   const sib = (nearby || []).filter((x) => x.slug !== q.slug).slice(0, 12).map((x) => tileHtml(quakePath(x), "M" + magText(x.mag) + " " + quakePlace(x.place).area, fmtDate(x.time), "M" + magText(x.mag) + " earthquake, " + quakePlace(x.place).full));
-  const below = factsHtml({ heading: title, rows, text }) + linksHtml([["/earthquakes/significant", "Significant earthquakes"], ["/earthquakes", "Live map"]], "Earthquakes") + tilesSection("quakes", "Other significant earthquakes", sib);
+  const below = factsHtml({ heading: title, rows, text }) + linksHtml([["/earthquakes/significant", "Significant earthquakes"], ["/earthquakes", "Live map"], ["/today", "Today on Earth"]], "Earthquakes") + tilesSection("quakes", "Other significant earthquakes", sib);
   return {
     PATH: quakePath(q).slice(1), TITLE: title, SEOTITLE: seoTitle, DESC: description,
     VIEW: { center: [q.lon, q.lat], zoom: 5 },

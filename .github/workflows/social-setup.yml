@@ -1,0 +1,40 @@
+name: Social profile (Bluesky and Mastodon)
+# Run by hand, once per account (and again only to change the bio): sets the display name, the bio, the profile picture and the BOT marking of the Earthdar
+# accounts, from pipeline/social/profile.mjs (Bluesky: the "bot" self-label of the AT Protocol bot guide; Mastodon: the bot flag, discoverable, four profile
+# fields). It needs the same secrets as the posting step: BLUESKY_HANDLE + BLUESKY_APP_PASSWORD, MASTODON_INSTANCE + MASTODON_TOKEN (the Mastodon token also
+# needs the scope write:accounts for this one run; the posting step needs only write:statuses). A platform without its secrets is skipped.
+# Nothing is posted. The secrets stay in GitHub: nobody has to run anything on a personal computer.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Which account"
+        type: choice
+        options: [both, bluesky, mastodon]
+        default: both
+      dry:
+        description: "Only print what would be set"
+        type: boolean
+        default: false
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Set the profiles
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          PLATFORM: ${{ inputs.platform }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          ONLY=""
+          if [ "$PLATFORM" = "bluesky" ] || [ "$PLATFORM" = "mastodon" ]; then ONLY="--only $PLATFORM"; fi
+          DRYFLAG=""
+          if [ "$DRY" = "true" ]; then DRYFLAG="--dry"; fi
+          node pipeline/social/post.mjs --setup $ONLY $DRYFLAG

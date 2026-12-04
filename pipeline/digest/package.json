@@ -1,0 +1,9 @@
+{
+  "name": "earthdar-digest",
+  "private": true,
+  "type": "module",
+  "description": "The Moon and the sky events of the daily Today on Earth digest (build-digest.mjs), run by .github/workflows/events.yml",
+  "dependencies": {
+    "astronomy-engine": "2.1.19"
+  }
+}

@@ -29,6 +29,7 @@ import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
 import { pageProducts, layersOf } from "./src/products.js";
 import { linksHtml } from "./src/events.js";
 import { yearsNow, meteorEvents, meteorPage, solarEvents, solarPage, lunarEvents, lunarPage, meteorHub, eclipseHub } from "./src/sky-events.js";
+import { feedLinks } from "./src/today.js";   // Today on Earth: the Atom feed links in the <head> of the pages that have a feed (the page shell is in shells() below)
 import { skyPage } from "./src/sky-pages.js";   // the Space tool pages that are not maps (a catalog page with `tool`): Solar System, Moon Phase
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -111,6 +112,7 @@ function head({ title, description, path: p, type = "website", robots, jsonld, o
     '<link rel="manifest" href="/manifest.webmanifest">',
     '<link rel="preload" href="/fonts/BarlowSemiCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>',
     '<link rel="preload" href="/fonts/B612-Regular.ttf" as="font" type="font/ttf" crossorigin>',
+    ...feedLinks(p),
     ...extra,
     jsonld ? '<script type="application/ld+json">' + JSON.stringify(jsonld).replace(/</g, "\\u003c") + "</script>" : "",
   ].filter(Boolean).join("\n");
@@ -305,8 +307,8 @@ function mapPage(p) {
 // the event pages of a map, as one compact strip of links under it (src/events.js linksHtml)
 const YEARS = yearsNow(), THIS_YEAR = new Date().getUTCFullYear();
 const EVENT_LINKS = {
-  hurricanes: [2024, 2025].concat(YEARS.filter((y) => y <= THIS_YEAR)).filter((y, i, a) => a.indexOf(y) === i).reverse().map((y) => ["/hurricanes/" + y, y + " storms"]),
-  earthquakes: [["/earthquakes/significant", "Significant earthquakes"]],
+  hurricanes: [2024, 2025].concat(YEARS.filter((y) => y <= THIS_YEAR)).filter((y, i, a) => a.indexOf(y) === i).reverse().map((y) => ["/hurricanes/" + y, y + " storms"]).concat([["/today", "Today on Earth"]]),
+  earthquakes: [["/earthquakes/significant", "Significant earthquakes"], ["/today", "Today on Earth"]],
   "meteor-showers": [["/meteor-showers/calendar", "Meteor shower calendar"]],
   "solar-eclipses": [["/solar-eclipses/upcoming", "All eclipses"]],
 };
@@ -442,10 +444,17 @@ function shells() {
       ] } }),
     BRAND, CATS: catTabs(catSlug), NAME: T("TITLE"), DESC: T("DESC"), LINKS: T("LINKS"), MENU: T("MENU"), EXTRA: gearGroup(T("CRUMBPATH")), FOOT, TAIL: tail(true),
   });
+  // Today on Earth (src/today.js, src/today-route.js): a category-style page with its own stylesheet, no ads (the page has no catalog entry, so the owner cannot switch them on)
+  const todayShell = () => fill(tpl("category.html"), {
+    MARK, HEAD: head({ title: T("SEOTITLE"), description: T("DESC"), path: "/" + T("PATH"), og: "today", ogAlt: T("TITLE"), extra: ['<link rel="stylesheet" href="/css/today.css">'],
+      jsonld: { "@context": "https://schema.org", "@graph": T("LD") } }),
+    BRAND, CATS: catTabs(null), NAME: T("TITLE"), DESC: T("LEDE"), LINKS: T("LINKS"), MENU: T("MENU"), EXTRA: "", FOOT, TAIL: tail(false),
+  });
   const out = {
     storm: mapShell("hurricanes", ["storms"], ["wind", "satellite"], [["Hazards", "/hazards"], ["Hurricanes", "/hurricanes"], [T("YEAR"), "/hurricanes/" + T("YEAR")]], undefined, "storm"),
     quake: mapShell("earthquakes", ["quakes"], ["plates", "tsunami"], [["Hazards", "/hazards"], ["Earthquakes", "/earthquakes"], ["Significant", "/earthquakes/significant"]], { quakes: { source: "usgs" } }, "quake"),
     hub: hub("hazards"),
+    today: todayShell(),
   };
   // the hub's og image follows its section (hurricanes / earthquakes): both exist as /og/<slug>.png
   out.hub = out.hub.replace(/\/og\/default\.png/g, "/og/@@CRUMBPATH@@.png");
@@ -506,7 +515,7 @@ function sitemaps() {
   return out;
 }
 // sitemap-events.xml is served by the Worker (src/events-route.js): the storm and earthquake pages, which change without a deploy
-const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\nSitemap: " + SITE.origin + "/sitemap-events.xml\n";
+const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\nSitemap: " + SITE.origin + "/sitemap-events.xml\nSitemap: " + SITE.origin + "/sitemap-today.xml\n";   // sitemap-today.xml: the Worker (src/today-route.js)
 
 /* ---------- run ---------- */
 let changed = 0;
