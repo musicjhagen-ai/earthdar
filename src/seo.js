@@ -3,6 +3,7 @@
 // Rules: 2-4 plain sentences per map, American English, no claims the data cannot back (no "no ads": ads may come later), no explainer text on the map.
 
 import { SEASONAL } from "./seasonal.js";
+import { SEVERE } from "./severe.js";
 
 /** the credit line "Data from ..." of a layer: [text, url] (the same sources as public/sources.html) */
 export const CREDITS = {
@@ -96,8 +97,8 @@ for (const id of ["temp", "pressure", "humidity", "cloudcover", "gusts", "rain",
 
 /** "About this map": 2-4 plain sentences per page */
 export const ABOUT = {
-  "radar": "This is a free live weather radar for the whole Earth. It shows rain and snow as they fell over the last 2 hours and as they are expected to move in the next 30 minutes, using ground radar where countries share it (the United States, Canada, Europe, Japan, Taiwan, Malaysia, the Philippines and more) and a satellite rain estimate everywhere else. Switch between a 3D globe and a flat map, press play for the loop, and open HD Radar for sharper 1 km pictures over the US, Canada, Germany and Japan.",
-  "hd-radar": "HD Radar shows the national radar composites of the United States (NOAA), Canada (Environment and Climate Change Canada), Germany (DWD) and Japan (JMA) at about 1 km resolution. Each one appears only where its country has radar coverage, on top of the global radar. The picture is the latest one, refreshed every few minutes.",
+  "radar": "This is a free live weather radar for the whole Earth. It shows rain and snow as they fell over the last 2 hours and as they are expected to move in the next 30 minutes, using ground radar where countries share it (the United States, Canada, Europe, Japan, Taiwan, Malaysia, the Philippines and more) and a satellite rain estimate everywhere else. Switch between a 3D globe and a flat map, press play for the loop, and open HD Radar for sharper 1 km pictures over the US, Canada, Germany and Japan. In the US the official National Weather Service tornado, severe thunderstorm and flash flood warnings are outlined on the radar, and the Severe Outlook extra adds the Storm Prediction Center risk areas.",
+  "hd-radar": "HD Radar shows the national radar composites of the United States (NOAA), Canada (Environment and Climate Change Canada), Germany (DWD) and Japan (JMA) at about 1 km resolution. Each one appears only where its country has radar coverage, on top of the global radar. The picture is the latest one, refreshed every few minutes. Official National Weather Service tornado, severe thunderstorm and flash flood warnings are outlined on top in the US.",
   "rain-next-2-hours": "Rain Soon looks at how the radar rain has been moving and carries it forward to estimate when rain will start or stop at a spot. Click the map for a minute-by-minute timeline for the next 2 hours. It works best for showers and fronts that are already on the radar, not for storms that have not formed yet.",
   "satellite": "This satellite weather map shows the Earth as the GOES and Himawari weather satellites see it, refreshed every 10 minutes, with the last 2 hours as a loop. Clouds, storms and hurricanes are easy to follow from space. Open Infrared to see clouds at night.",
   "infrared-satellite": "Infrared satellite imagery measures the temperature of cloud tops, so it works day and night. The coldest, brightest clouds are the tallest storms. The data comes from the GOES and Himawari weather satellites.",
@@ -124,7 +125,7 @@ export const ABOUT = {
   "volcanoes": "The volcano map shows erupting and restless volcanoes from NASA open events, with New Zealand volcano alert levels from GeoNet. Click a volcano for the latest report.",
   "natural-events": "This map shows open natural events tracked by NASA: wildfires, volcanoes, storms, floods, dust, sea and lake ice and more, each with its source link.",
   "disaster-alerts": "This map shows orange and red alerts for earthquakes, tropical cyclones, floods, volcanoes, droughts and fires from GDACS, the Global Disaster Alert and Coordination System of the UN and the European Commission.",
-  "weather-alerts": "This map shows severe weather warnings from official agencies: the National Weather Service for the US, plus Canada, the UK, Ireland, New Zealand, India, Africa and the Pacific when you look at those regions. Always follow the instructions of your local authority.",
+  "weather-alerts": "This map shows severe weather warnings from official agencies: the National Weather Service for the US, plus Canada, the UK, Ireland, New Zealand, India, Africa and the Pacific when you look at those regions. Always follow the instructions of your local authority. For the risk of tornadoes and severe storms before they form, open the Severe Outlook extra or the severe weather outlook map.",
   "floods": "The flood map shows river flood alerts worldwide from GloFAS, the Copernicus global flood forecast, with England flood warnings from the Environment Agency.",
   "heat-stress": "The heat stress map shows the wet-bulb globe temperature (WBGT) in the sun, the number used to judge the risk of working or exercising in the heat. It combines temperature, humidity, wind and sun.",
   "fire-weather": "The fire weather map shows the Hot-Dry-Windy index, a measure of how much the weather helps a wildfire spread. High values with active hotspots mean extra care.",
@@ -160,6 +161,7 @@ export const FAQ = {
     ["Is there a live weather radar for the whole world?", "Yes. This map combines the ground radars that countries share (the US, Canada, Europe, Japan, Taiwan, Malaysia, the Philippines and more) with a satellite rain estimate for the rest of the Earth, on one globe."],
     ["How often does the radar update?", "The loop shows the last 2 hours in steps of about 10 minutes and the next 30 minutes as a forecast, and the map reloads itself every 10 minutes."],
     ["Is the radar free?", "Yes. It is free and needs no account or app."],
+    ["Does the radar show tornado warnings?", "In the United States, yes. The official National Weather Service tornado (red), severe thunderstorm (orange) and flash flood (green) warnings are outlined on the radar, and a click opens the warning text. Switch them off under Extras, Storm Warnings. The Severe Outlook extra adds the Storm Prediction Center risk areas, watches and discussions."],
   ],
   "hd-radar": [
     ["Which countries have HD radar?", "The United States, Canada, Germany and Japan. Each shows its national 1 km radar composite where it has coverage."],
@@ -213,6 +215,7 @@ export const FAQ = {
 
 // White Christmas, Snowfall and the Extremes pages: credits, About text and FAQ live in src/seasonal.js
 Object.assign(CREDITS, SEASONAL.CREDITS); Object.assign(ABOUT, SEASONAL.ABOUT); Object.assign(FAQ, SEASONAL.FAQ);
+Object.assign(CREDITS, SEVERE.CREDITS); Object.assign(ABOUT, SEVERE.ABOUT); Object.assign(FAQ, SEVERE.FAQ);
 
 /** words used in the About text of the region pages by radar kind */
 export const KIND_TEXT = {

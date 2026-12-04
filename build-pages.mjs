@@ -34,6 +34,7 @@ import { skyPage } from "./src/sky-pages.js";   // the Space tool pages that are
 import { auroraPages, AURORA_DIRS, AURORA_LINKS } from "./src/aurora-pages.js";   // /northern-lights/<city>, /southern-lights/<city> and their hubs
 import { CITIES as ECL27_CITIES, cityPage as eclipse27CityPage, hubData as eclipse27HubData, ECLIPSE2027_ADDRESSES } from "./src/eclipse2027-pages.js";   // /solar-eclipses/2027-08-02/<city>
 import { SEASONAL } from "./src/seasonal.js";
+import { SEVERE } from "./src/severe.js";   // the severe weather outlook page: its Gear kit, the links to it from related maps and the static category table under the map
 import { belowHtml, backlinks, extremesHub, HUB } from "./src/seasonal-pages.js";   // White Christmas, Snowfall and the Extremes pages (catalog entries: src/seasonal.js)
 import { satCityPages, satSitemapItems, satLinks } from "./src/sat-pages.js";   // the visible-pass pages: /satellite-passes/<city> (the hub and /starlink-train are catalog pages)
 
@@ -52,7 +53,7 @@ const FILE_OF = {};
 for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_OF[id] = f;
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
-const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "aviation", "wind", "indices", "snow",
+const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "aviation", "wind", "indices", "snow",
   "ocean", "ocean-tides", "ocean-gibs", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
@@ -192,10 +193,11 @@ function categoryPage(c) {
   ] };
   const links = isRadar ? '      <nav class="tabs" aria-label="Radar"><a href="/radar">World radar</a><a href="/radar/cities">All ' + CITIES.length + " cities</a></nav>" : "";
   const spaceLinks = c.slug === "space" ? '      <nav class="tabs" aria-label="Aurora">' + AURORA_LINKS.map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the aurora city pages
+  const hazardLinks = c.slug === "hazards" ? '      <nav class="tabs" aria-label="Severe weather">' + [["/severe-weather-outlook", "Severe weather outlook"], ["/weather-alerts", "Weather alerts"], ["/radar", "Radar with warnings"]].map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the severe weather pages, first on the Hazards hub
   const first = ps.slice(0, 1).map((p) => p.slug)[0];
   return fill(tpl("category.html"), {
     MARK, HEAD: head({ title, description: c.description, path: "/" + c.slug, jsonld, og: ps.some((p) => p.slug === "radar") ? "radar" : first, ogAlt: (c.h1 || c.name) + " on Earthdar" }),
-    BRAND, CATS: catTabs(c.slug), NAME: esc(c.h1 || c.name), DESC: esc(c.description), LINKS: links + spaceLinks,
+    BRAND, CATS: catTabs(c.slug), NAME: esc(c.h1 || c.name), DESC: esc(c.description), LINKS: links + spaceLinks + hazardLinks,
     MENU: menu(null, c.slug, true), EXTRA: "", FOOT, TAIL: tail(true),
   });
 }
@@ -210,6 +212,7 @@ function scriptsFor(page, pro) {
   // the page's own layers and every layer its products can switch on (a view, a source, what Auto picks)
   const ids = [...new Set(page.layers.concat(page.extras, ...Object.values(pro.products).map(layersOf)))], need = new Set(ids.map((id) => FILE_OF[id]));
   if (need.has("indices") || need.has("ocean") || need.has("snow")) need.add("wind");   // indices.js, ocean.js and snow.js use window.EarthdarGfs (wind.js)
+  if (need.has("severe")) need.add("hazards");   // severe.js uses the helpers hazards.js exports (window.EarthdarHaz)
   if ([...need].some((f) => REGIONAL_FILES.has(f))) need.add("regions");
   const files = ORDER.filter((f) => need.has(f));
   const tags = [];
@@ -244,7 +247,7 @@ function renderMap(s) {
   for (const id of s.layers.concat(s.extras)) { const L = LAYERS[id]; defs[id] = { label: L.label, title: L.title }; if (L.region) defs[id].region = boxesOf(id); }
   const cfg = { slug: s.slug, title: s.title, cat: s.cat, layers: s.layers, extras: s.extras, view: s.view, params: s.params || {}, ads: s.ads, defs };
   // the layer list: one row per product (src/products.js); ads:false views and sources are left out on a page whose ads flag is true
-  const pro = pageProducts({ slug: s.slug, layers: s.layers, extras: s.extras, params: s.params || {}, ads: s.ads });
+  const pro = pageProducts({ slug: s.slug, layers: s.layers, extras: s.extras, on: s.on, params: s.params || {}, ads: s.ads });
   for (const [k, o] of Object.entries(s.open || {})) if (pro.products[k]) pro.open[k] = o;   // an event page opens a product on a fixed source (a quake page: USGS)
   if (s.ads) for (const [k, P] of Object.entries(pro.products)) for (const x of [...(P.views || []), ...(P.sources || []), ...(P.views || []).flatMap((v) => v.sources || [])]) must(x.ads !== false, s.slug + ": " + k + " offers " + x.key + " (ads: false) on a page with ads");
   const cat = CATEGORIES.find((c) => c.slug === s.cat), faq = s.faq && s.faq.length ? s.faq : null;
@@ -301,22 +304,23 @@ function mapPage(p) {
     ];
     related = REGIONS.filter((r) => r.slug !== p.slug).map((r) => pageBySlugLocal(r.slug)).concat([pageBySlugLocal("radar")]).filter(Boolean);
     related = [pageBySlugLocal("radar")].concat(related.filter((q) => q.slug !== "radar")).filter(Boolean);
+    if (region.slug === "us-weather-radar") related.splice(1, 0, pageBySlugLocal("severe-weather-outlook"));   // the US radar page links to the severe weather outlook first
   } else {
     about = [ABOUT[p.slug] || p.description];
     related = withBacklinks(p.slug, relatedTiles(p));
   }
   return renderMap({
-    slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, view: p.view, params: p.params, ads: p.ads, hidden: p.hidden,
+    slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, on: p.on, view: p.view, params: p.params, ads: p.ads, hidden: p.hidden,
     og: p.slug, ogAlt: p.title + " on Earthdar", crumbs: [[cat.name, "/" + cat.slug]], about, faq, lists, related: related.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
-    topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + satLinks(p.slug, linksHtml) + belowHtml(p.slug, { root, esc }), gear: GEAR[p.slug],
-    extraHead: SEASONAL_SLUGS.has(p.slug) ? ['<link rel="stylesheet" href="/css/seasonal.css">'] : [],
+    topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + satLinks(p.slug, linksHtml) + belowHtml(p.slug, { root, esc }) + SEVERE.belowHtml(p.slug, esc), gear: GEAR[p.slug],
+    extraHead: SEASONAL_SLUGS.has(p.slug) ? ['<link rel="stylesheet" href="/css/seasonal.css">'] : p.slug === "severe-weather-outlook" ? ['<link rel="stylesheet" href="/css/severe.css">'] : [],
   });
 }
 // White Christmas, Snowfall and the Extremes pages (src/seasonal.js): their own stylesheet, and the new maps first in the "Related maps" of the maps they belong with
 const SEASONAL_SLUGS = new Set(SEASONAL.PAGES.map((p) => p.slug));
 const HUB_AS_PAGE = { slug: HUB.slug, menu: HUB.menu, tag: HUB.tag, description: HUB.description };
 function withBacklinks(slug, related) {
-  const first = backlinks(slug).map((s) => (s === HUB.slug ? HUB_AS_PAGE : PAGES.find((q) => q.slug === s))).filter(Boolean);
+  const first = (SEVERE.BACKLINKS[slug] || []).concat(backlinks(slug)).filter((s, i, a) => a.indexOf(s) === i).map((s) => (s === HUB.slug ? HUB_AS_PAGE : PAGES.find((q) => q.slug === s))).filter(Boolean);
   return first.concat(related.filter((q) => !first.some((f) => f.slug === q.slug)));
 }
 // the event pages of a map, as one compact strip of links under it (src/events.js linksHtml)
@@ -335,6 +339,7 @@ const pageBySlugLocal = (slug) => PAGES.find((q) => q.slug === slug);
 const GEAR = { "solar-eclipses": "eclipse", "meteor-showers": "sky", stargazing: "sky", aurora: "sky", hurricanes: "storm", earthquakes: "quake",
   "radio-propagation": "radio", "tropo-ducting": "radio", "ham-radio-spots": "radio", "weather-stations": "station" };
 Object.assign(GEAR, SEASONAL.GEAR);   // the "winter" kit under White Christmas, Snowfall and the cold and snowy extremes
+Object.assign(GEAR, SEVERE.GEAR);     // the "storm" kit under the severe weather outlook
 const gearOk = (ids) => ids.every((id) => !LAYERS[id].noCommercial);
 const GEAR_JS = '<script src="/js/gear.js" defer></script>';
 /** the placeholder below a map (kit: eclipse | sky | storm | quake | radio | station, or a @@TOKEN@@ in a Worker shell) */

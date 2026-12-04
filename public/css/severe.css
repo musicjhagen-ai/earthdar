@@ -1,0 +1,23 @@
+/* Severe Weather Outlook (public/js/layers/severe.js, src/severe.js): the color key above the bar (names, not a gradient), the hatched swatch, and the risk table under the map.
+   Loaded by the layer file itself (and by the /severe-weather-outlook page for the table). Shared with the panel texts of warnings.css (.long, .lbl). */
+#legend .sev-lg { flex: 1 1 auto; flex-wrap: wrap; gap: 4px 14px; padding: 6px 12px; white-space: normal; }
+#legend .sev-lg .k { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: .8rem; }
+#legend .sev-lg .k i { flex: none; width: 14px; height: 14px; border: 2px solid var(--ink); }
+#legend .sev-lg .k i.hatch { background: repeating-linear-gradient(135deg, #fff 0 2px, #000 2px 3px); border-width: 1px; }
+#legend .sev-lg .k.none { opacity: .75; }
+#panel .rich .lbl { margin: 10px 0 4px; font: 700 .85rem/1.2 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+#panel .rich .long { white-space: pre-line; overflow-wrap: anywhere; }
+#panel .rich details.txt { margin: 10px 0 0; border: 1px solid var(--ink); background: var(--paper); }
+#panel .rich details.txt summary { padding: 8px 10px; cursor: pointer; font: 700 .85rem/1.2 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+#panel .rich details.txt summary:hover { background: var(--sky-2); }
+#panel .rich details.txt > .long, #panel .rich details.txt > .lbl { margin-left: 10px; margin-right: 10px; }
+#panel .rich details.txt > .long:last-child { margin-bottom: 10px; }
+.below .sev-t { max-width: 860px; }
+.below .sev-t td { vertical-align: top; }
+.below .sev-t td:first-child { white-space: nowrap; }
+.sev-sw { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid var(--ink); vertical-align: -2px; }
+@media (min-width: 641px) { .below .sev-t td:nth-child(2) { white-space: nowrap; } }
+@media (max-width: 640px) {
+  #legend .sev-lg { padding: 6px 10px; gap: 4px 10px; justify-content: flex-start; }
+  #legend .sev-lg .k { font-size: .76rem; }
+}

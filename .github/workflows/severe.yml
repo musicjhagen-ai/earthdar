@@ -1,0 +1,34 @@
+name: Severe weather (SPC)
+# NOAA Storm Prediction Center (public domain): the convective outlooks of days 1 to 3, the active tornado and severe thunderstorm watches and the active mesoscale
+# discussions -> ONE small file, R2 severe/spc.json (served by the site Worker as /data/gfs/severe/spc.json, Cache-Control max-age=60; the map layer reads it).
+# pipeline/severe/build-severe.mjs does the work (plain Node 22, no npm package beyond what `npm ci` already installs for wrangler).
+# The raw downloads and their ETags are kept in a cache folder (actions/cache, a new entry per run, the last one is restored), so most of the about 20 requests of a run
+# answer "304 Not Modified"; a run takes about 10 seconds. Nothing is written when every source fails (the old file stays in R2).
+# Cost: the repo is public, so Actions minutes are free; about 288 R2 writes a day (free tier: 1,000,000 a month); no Worker CPU (the Worker only serves the file).
+# GitHub may start a scheduled run a few minutes late; a run that is still going when the next one starts is cancelled.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+concurrency: { group: severe, cancel-in-progress: true }
+jobs:
+  severe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Restore and save the download cache
+        uses: actions/cache@v4
+        with:
+          path: severe-cache
+          key: severe-${{ github.run_id }}
+          restore-keys: severe-
+      - run: node pipeline/severe/build-severe.mjs --out severe-out --cache severe-cache
+      - name: Upload to R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node node_modules/wrangler/bin/wrangler.js r2 object put earthdar-gfs/severe/spc.json --file severe-out/severe/spc.json --content-type application/json --cache-control "public, max-age=60" --remote
