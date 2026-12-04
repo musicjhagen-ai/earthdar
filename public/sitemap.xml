@@ -63,7 +63,7 @@
   <url><loc>https://earthdar.com/north-america-weather-warnings</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/satellites</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/iss-tracker</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/aurora</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/aurora</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/day-night</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/stargazing</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/rocket-launches</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -167,6 +167,68 @@
   <url><loc>https://earthdar.com/lunar-eclipses/2028-01-12</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/lunar-eclipses/2028-07-06</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/lunar-eclipses/2028-12-31</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://earthdar.com/southern-lights</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/fairbanks</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/anchorage</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/seattle</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/portland-oregon</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/denver</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/fargo</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/minneapolis</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/duluth</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/marquette</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/milwaukee</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/chicago</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/detroit</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/new-york-city</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/boston</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/portland-maine</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/yellowknife</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/whitehorse</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/inuvik</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/churchill</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/edmonton</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/calgary</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/saskatoon</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/winnipeg</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/toronto</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/vancouver</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/lerwick</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/inverness</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/aberdeen</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/glasgow</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/edinburgh</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/belfast</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/manchester</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/london</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/dublin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/reykjavik</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/nuuk</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/tromso</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/alta</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/longyearbyen</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/oslo</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/abisko</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/kiruna</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/stockholm</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/rovaniemi</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/ivalo</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/helsinki</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/copenhagen</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/murmansk</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/tallinn</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/riga</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/vilnius</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/berlin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/hamburg</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/northern-lights/amsterdam</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/southern-lights/hobart</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/southern-lights/melbourne</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/southern-lights/christchurch</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/southern-lights/dunedin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/southern-lights/queenstown</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/southern-lights/invercargill</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/radar/adelaide</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>
   <url><loc>https://earthdar.com/radar/ahmedabad</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>
   <url><loc>https://earthdar.com/radar/albuquerque</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>

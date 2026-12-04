@@ -16,7 +16,7 @@
   "d": "2026-12-03"
  },
  "space.html": {
-  "h": "02c70f3b8998",
+  "h": "1b7c8639262b",
   "d": "2026-12-04"
  },
  "ocean.html": {
@@ -196,8 +196,8 @@
   "d": "2026-12-03"
  },
  "aurora.html": {
-  "h": "1dfdc4346568",
-  "d": "2026-12-03"
+  "h": "59be21580f7a",
+  "d": "2026-12-04"
  },
  "day-night.html": {
   "h": "6aa890f4cc9e",
@@ -1965,6 +1965,254 @@
  },
  "star-map.html": {
   "h": "14201aa8c379",
+  "d": "2026-12-04"
+ },
+ "northern-lights.html": {
+  "h": "2a0de4e10952",
+  "d": "2026-12-04"
+ },
+ "southern-lights.html": {
+  "h": "f7eecf63a3b6",
+  "d": "2026-12-04"
+ },
+ "northern-lights/fairbanks.html": {
+  "h": "9bd2b395d289",
+  "d": "2026-12-04"
+ },
+ "northern-lights/anchorage.html": {
+  "h": "c550087927b5",
+  "d": "2026-12-04"
+ },
+ "northern-lights/seattle.html": {
+  "h": "8c53c543d35b",
+  "d": "2026-12-04"
+ },
+ "northern-lights/portland-oregon.html": {
+  "h": "e9506f833341",
+  "d": "2026-12-04"
+ },
+ "northern-lights/denver.html": {
+  "h": "3385afdc8057",
+  "d": "2026-12-04"
+ },
+ "northern-lights/fargo.html": {
+  "h": "dfab766967cd",
+  "d": "2026-12-04"
+ },
+ "northern-lights/minneapolis.html": {
+  "h": "35da6014e02f",
+  "d": "2026-12-04"
+ },
+ "northern-lights/duluth.html": {
+  "h": "d66e0261f556",
+  "d": "2026-12-04"
+ },
+ "northern-lights/marquette.html": {
+  "h": "3ff5e77e7919",
+  "d": "2026-12-04"
+ },
+ "northern-lights/milwaukee.html": {
+  "h": "77f945a9a061",
+  "d": "2026-12-04"
+ },
+ "northern-lights/chicago.html": {
+  "h": "a9e5ed8ad622",
+  "d": "2026-12-04"
+ },
+ "northern-lights/detroit.html": {
+  "h": "ecab9b7f071d",
+  "d": "2026-12-04"
+ },
+ "northern-lights/new-york-city.html": {
+  "h": "882ff24a0c8a",
+  "d": "2026-12-04"
+ },
+ "northern-lights/boston.html": {
+  "h": "2bb72892c99f",
+  "d": "2026-12-04"
+ },
+ "northern-lights/portland-maine.html": {
+  "h": "169c33608fa4",
+  "d": "2026-12-04"
+ },
+ "northern-lights/yellowknife.html": {
+  "h": "aa2a8a7fab15",
+  "d": "2026-12-04"
+ },
+ "northern-lights/whitehorse.html": {
+  "h": "99cf74c65fc6",
+  "d": "2026-12-04"
+ },
+ "northern-lights/inuvik.html": {
+  "h": "1dccafee51ec",
+  "d": "2026-12-04"
+ },
+ "northern-lights/churchill.html": {
+  "h": "bda7bfff2cac",
+  "d": "2026-12-04"
+ },
+ "northern-lights/edmonton.html": {
+  "h": "845cfdb0e1b6",
+  "d": "2026-12-04"
+ },
+ "northern-lights/calgary.html": {
+  "h": "b808271636af",
+  "d": "2026-12-04"
+ },
+ "northern-lights/saskatoon.html": {
+  "h": "bce158a99e6a",
+  "d": "2026-12-04"
+ },
+ "northern-lights/winnipeg.html": {
+  "h": "a9279530ff3e",
+  "d": "2026-12-04"
+ },
+ "northern-lights/toronto.html": {
+  "h": "7c3a8bb11661",
+  "d": "2026-12-04"
+ },
+ "northern-lights/vancouver.html": {
+  "h": "4507f32b7cae",
+  "d": "2026-12-04"
+ },
+ "northern-lights/lerwick.html": {
+  "h": "cc8aaf808f5b",
+  "d": "2026-12-04"
+ },
+ "northern-lights/inverness.html": {
+  "h": "e78b0827daef",
+  "d": "2026-12-04"
+ },
+ "northern-lights/aberdeen.html": {
+  "h": "8bcf95f61fa3",
+  "d": "2026-12-04"
+ },
+ "northern-lights/glasgow.html": {
+  "h": "99b54aff0744",
+  "d": "2026-12-04"
+ },
+ "northern-lights/edinburgh.html": {
+  "h": "1493ef4ee1f9",
+  "d": "2026-12-04"
+ },
+ "northern-lights/belfast.html": {
+  "h": "7ecb9559ba6d",
+  "d": "2026-12-04"
+ },
+ "northern-lights/manchester.html": {
+  "h": "b2b0ab28ecaa",
+  "d": "2026-12-04"
+ },
+ "northern-lights/london.html": {
+  "h": "412fe9a84fc5",
+  "d": "2026-12-04"
+ },
+ "northern-lights/dublin.html": {
+  "h": "e66066f16c0c",
+  "d": "2026-12-04"
+ },
+ "northern-lights/reykjavik.html": {
+  "h": "6456ce674be0",
+  "d": "2026-12-04"
+ },
+ "northern-lights/nuuk.html": {
+  "h": "b5bcccf311b8",
+  "d": "2026-12-04"
+ },
+ "northern-lights/tromso.html": {
+  "h": "49aa71f2a58b",
+  "d": "2026-12-04"
+ },
+ "northern-lights/alta.html": {
+  "h": "53de9e2dc9a5",
+  "d": "2026-12-04"
+ },
+ "northern-lights/longyearbyen.html": {
+  "h": "195369189bf0",
+  "d": "2026-12-04"
+ },
+ "northern-lights/oslo.html": {
+  "h": "c969566837f0",
+  "d": "2026-12-04"
+ },
+ "northern-lights/abisko.html": {
+  "h": "7f2c6f33cb13",
+  "d": "2026-12-04"
+ },
+ "northern-lights/kiruna.html": {
+  "h": "27a1431ec974",
+  "d": "2026-12-04"
+ },
+ "northern-lights/stockholm.html": {
+  "h": "dbcb4ef6ae63",
+  "d": "2026-12-04"
+ },
+ "northern-lights/rovaniemi.html": {
+  "h": "a1276a5b6d38",
+  "d": "2026-12-04"
+ },
+ "northern-lights/ivalo.html": {
+  "h": "f7f7aca08e7a",
+  "d": "2026-12-04"
+ },
+ "northern-lights/helsinki.html": {
+  "h": "ef16b1dcbea6",
+  "d": "2026-12-04"
+ },
+ "northern-lights/copenhagen.html": {
+  "h": "28c5b4faee6b",
+  "d": "2026-12-04"
+ },
+ "northern-lights/murmansk.html": {
+  "h": "b31cc9fb8599",
+  "d": "2026-12-04"
+ },
+ "northern-lights/tallinn.html": {
+  "h": "91bee7aec76c",
+  "d": "2026-12-04"
+ },
+ "northern-lights/riga.html": {
+  "h": "2e4b6a36023e",
+  "d": "2026-12-04"
+ },
+ "northern-lights/vilnius.html": {
+  "h": "b6aa73c68edb",
+  "d": "2026-12-04"
+ },
+ "northern-lights/berlin.html": {
+  "h": "8b71ddb7e1e9",
+  "d": "2026-12-04"
+ },
+ "northern-lights/hamburg.html": {
+  "h": "e589c15cda0e",
+  "d": "2026-12-04"
+ },
+ "northern-lights/amsterdam.html": {
+  "h": "ffaafca4fdea",
+  "d": "2026-12-04"
+ },
+ "southern-lights/hobart.html": {
+  "h": "02de8e595fe9",
+  "d": "2026-12-04"
+ },
+ "southern-lights/melbourne.html": {
+  "h": "807ead5eacca",
+  "d": "2026-12-04"
+ },
+ "southern-lights/christchurch.html": {
+  "h": "d2db98cb795e",
+  "d": "2026-12-04"
+ },
+ "southern-lights/dunedin.html": {
+  "h": "8bec6cc37c71",
+  "d": "2026-12-04"
+ },
+ "southern-lights/queenstown.html": {
+  "h": "91295dd2fbc8",
+  "d": "2026-12-04"
+ },
+ "southern-lights/invercargill.html": {
+  "h": "4e7fd3ac4d79",
   "d": "2026-12-04"
  }
 }
