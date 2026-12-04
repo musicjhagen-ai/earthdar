@@ -1,4 +1,5 @@
 // Tests of the aurora maths and the storm alert (no network, no dependencies):  node pipeline/aurora/test-aurora.mjs
+// With AURORA_RAW=<folder of saved NOAA files> it also reads the real files (products_alerts.json, products_noaa-planetary-k-index-forecast.json, ...).
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { AuroraCalc as A } from "../../src/aurora-lib.js";
@@ -61,8 +62,8 @@ ok("outlook: midsummer in the Arctic has no darkness", () => {
 });
 
 /* ---------------- the NOAA parsers (the real files of 2026-12-04, when kept next to the tests) ---------------- */
-const raw = "C:/Users/JoeHa/AppData/Local/Temp/claude/a4faa49ead6bbc7c/74e99e29-6bd9-48bb-bd03-d2fa61b24cff/scratchpad/aurora/raw/";
-if (existsSync(raw + "products_alerts.json")) ok("the parsers read NOAA's real files", () => {
+const raw = (process.env.AURORA_RAW || "").replace(/\/?$/, "/");   // a folder with saved NOAA files (products_alerts.json ...): AURORA_RAW=<folder> node pipeline/aurora/test-aurora.mjs
+if (process.env.AURORA_RAW && existsSync(raw + "products_alerts.json")) ok("the parsers read NOAA's real files", () => {
   const now = Date.UTC(2026, 11, 4, 0, 25);
   const m = parseMessages(JSON.parse(readFileSync(raw + "products_alerts.json", "utf8")), now);
   assert.equal(m.watch.g, 1); assert.deepEqual(m.watch.days, { "2026-12-03": 0, "2026-12-04": 1, "2026-12-05": 1 });
