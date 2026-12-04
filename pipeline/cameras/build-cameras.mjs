@@ -1,16 +1,15 @@
 // Speed cameras, red-light cameras and license plate cameras (ALPR / ANPR) from OpenStreetMap, as 10-degree cell files the browser loads for the area on screen,
 // and the camera counts of the cities that have their own page.
 //   node pipeline/cameras/build-cameras.mjs --out cameras-out [--upload] [--snapshot src/cameras-cities.json]
-//   node pipeline/cameras/build-cameras.mjs --out cameras-out --raw <folder>     read (and, when missing, save) the Overpass answers in that folder instead of asking again
+//   node pipeline/cameras/build-cameras.mjs --out cameras-out --raw <folder>     read (and, when missing, save) the Postpass answers in that folder (speed.json, alpr.json) instead of asking again
 // Runs weekly in .github/workflows/cameras.yml.
 //
 // Data: (c) OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright). The data is community-mapped and incomplete; the pages say so.
-// Source: the Overpass API, FOUR global requests one minute apart (usage policy: https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances):
-//   speed      highway=speed_camera, and man_made=surveillance with enforcement=maxspeed | average_speed | traffic_signals
-//   plates     surveillance:type=ALPR (what DeFlock.me contributors map) or ANPR
-//   relations  relations type=enforcement (the speed or red-light rule) ...
-//   devices    ... and their device members (the camera nodes), which are not always tagged as cameras themselves
-// A polite User-Agent without personal data, a wait and a retry with a longer wait on 429 / 5xx / timeouts, and a second public server when the first stays busy.
+// Source: Postpass (Geofabrik's SQL API over a current OSM database, https://postpass.geofabrik.de), TWO global requests one minute apart; the Overpass API is too busy for this:
+//   speed      highway=speed_camera, and man_made=surveillance with enforcement=maxspeed | average_speed | traffic_signals   (about 80,000 points, 17 MB, under a minute)
+//   plates     surveillance:type=ALPR (what DeFlock.me contributors map) or ANPR                                         (about 160,000 points, 61 MB, about 40 s)
+// Points (OSM nodes) only: cameras mapped as ways and enforcement relations whose devices carry no camera tag are not included.
+// A polite User-Agent without personal data, a retry with a longer wait on any failure.
 // Exit 3 (nothing published) when an answer is far smaller than expected, so a bad run never replaces good data.
 //
 // Output (same for both layers, in <out>/speed/ and <out>/plates/):
@@ -21,55 +20,56 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { QUERIES, parseCsv, speedRows, plateRows, relationInfo, groupCells, CELL, countByPlace, thinPlaces, slugify, regionCode } from "./lib.mjs";
+import { QUERIES, parseGeoJson, speedRows, plateRows, groupCells, CELL, countByPlace, thinPlaces, slugify, regionCode } from "./lib.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : true); };
 const OUT = path.resolve(arg("out", "cameras-out"));
 const RAW = arg("raw", "") && path.resolve(arg("raw"));
 const SNAP = arg("snapshot", "") && path.resolve(arg("snapshot"));
 const UPLOAD = process.argv.includes("--upload");
-const MIN = { speed: Number(process.env.CAMERAS_MIN_SPEED) || 20000, plates: Number(process.env.CAMERAS_MIN_PLATES) || 5000 };   // a smaller answer is a failed run
+const MIN = { speed: Number(process.env.CAMERAS_MIN_SPEED) || 45000, plates: Number(process.env.CAMERAS_MIN_PLATES) || 95000 };   // about 60% of what Postpass answered on 2026-12-04 (79,554 and 160,486); a smaller answer is a failed run
 const UA = "Earthdar (https://earthdar.com)";
-const SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+const POSTPASS = "https://postpass.geofabrik.de/api/interpreter";
+const FILES = { speed: "speed.json", plates: "alpr.json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
-async function overpass(name, query) {
-  if (RAW) { const f = path.join(RAW, name + ".txt"); if (fs.existsSync(f)) { console.log(name + ": from " + f); return fs.readFileSync(f, "utf8"); } }
-  let wait = 30000, last = "";
-  for (let attempt = 0; attempt < 10; attempt++) {
-    const server = SERVERS[attempt % SERVERS.length];
+/** one Postpass query: the GeoJSON text (from the --raw folder when it is there) */
+async function postpass(name, query) {
+  const file = RAW && path.join(RAW, FILES[name]);
+  if (file && fs.existsSync(file)) { console.log(name + ": from " + file); return fs.readFileSync(file, "utf8"); }
+  let wait = 20000, last = "";
+  for (let attempt = 0; attempt < 6; attempt++) {
     try {
       const t0 = Date.now();
-      const r = await fetch(server, { method: "POST", headers: { "user-agent": UA, "content-type": "application/x-www-form-urlencoded", accept: "*/*" }, body: "data=" + encodeURIComponent(query), signal: AbortSignal.timeout(20 * 60 * 1000) });
+      const r = await fetch(POSTPASS, { method: "POST", headers: { "user-agent": UA, "content-type": "application/x-www-form-urlencoded", accept: "application/json" }, body: "data=" + encodeURIComponent(query), signal: AbortSignal.timeout(10 * 60 * 1000) });
       const text = await r.text();
-      if (r.ok && !/<remark>.*(runtime error|timed out)|^\s*<\?xml|<html/i.test(text.slice(0, 600))) {
-        console.log(name + ": " + (text.length / 1e6).toFixed(1) + " MB in " + Math.round((Date.now() - t0) / 1000) + " s from " + new URL(server).host);
-        if (RAW) { fs.mkdirSync(RAW, { recursive: true }); fs.writeFileSync(path.join(RAW, name + ".txt"), text); }
+      if (r.ok && /^\s*\{/.test(text) && text.includes('"features"')) {
+        console.log(name + ": " + (text.length / 1e6).toFixed(1) + " MB in " + Math.round((Date.now() - t0) / 1000) + " s");
+        if (file) { fs.mkdirSync(RAW, { recursive: true }); fs.writeFileSync(file, text); }
         return text;
       }
-      last = "HTTP " + r.status + " " + text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 160);
+      last = "HTTP " + r.status + " " + text.replace(/\s+/g, " ").slice(0, 160);
     } catch (e) { last = e.message; }
     console.log(name + ": attempt " + (attempt + 1) + " failed (" + last + "), waiting " + Math.round(wait / 1000) + " s");
     await sleep(wait); wait = Math.min(wait * 2, 10 * 60 * 1000);
   }
-  throw new Error(name + ": Overpass kept failing: " + last);
+  throw new Error(name + ": Postpass kept failing: " + last);
 }
 
 const t0 = Date.now();
 const texts = {};
 for (const [name, q] of Object.entries(QUERIES)) {
-  const cached = RAW && fs.existsSync(path.join(RAW, name + ".txt"));
-  texts[name] = await overpass(name, q);
-  if (!cached) await sleep(60000);   // one request a minute at most
+  const cached = RAW && fs.existsSync(path.join(RAW, FILES[name]));
+  texts[name] = await postpass(name, q);
+  if (!cached) await sleep(60000);   // a minute between the two requests
 }
-const rel = relationInfo(JSON.parse(texts.relations));
-const speed = speedRows(parseCsv(texts.speed), rel, parseCsv(texts.devices));
-const plates = plateRows(parseCsv(texts.plates));
+const speed = speedRows(parseGeoJson(texts.speed));
+const plates = plateRows(parseGeoJson(texts.plates));
 const by = (rows, i, v) => rows.filter((r) => r[i] === v).length;
 const bySpeed = { speed: by(speed, 2, "s"), average: by(speed, 2, "a"), red: by(speed, 2, "r") };
 const flock = by(plates, 3, "Flock Safety");
-console.log("speed cameras " + bySpeed.speed + ", average speed " + bySpeed.average + ", red light " + bySpeed.red + " (" + rel.size + " enforcement devices); plate readers " + plates.length + " (" + flock + " Flock Safety)");
+console.log("speed cameras " + bySpeed.speed + ", average speed " + bySpeed.average + ", red light " + bySpeed.red + "; plate readers " + plates.length + " (" + flock + " Flock Safety)");
 if (speed.length < MIN.speed || plates.length < MIN.plates) { console.error("answers too small (" + speed.length + " < " + MIN.speed + " or " + plates.length + " < " + MIN.plates + "): nothing published"); process.exit(3); }
 
 const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");

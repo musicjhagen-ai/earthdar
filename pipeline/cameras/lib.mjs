@@ -13,34 +13,26 @@
 // Both are cut into 10-degree cells: cells/<x>_<y>.json with x = floor((lon + 180) / 10), y = floor((lat + 90) / 10).
 
 export const CELL = 10;
-export const COLS = ["::type", "::id", "::lat", "::lon", "highway", "man_made", "enforcement", "surveillance:type", "maxspeed", "direction", "camera:direction", "operator", "brand", "manufacturer"];
-const COL_LIST = COLS.map((c) => (c.startsWith("::") ? c : '"' + c + '"')).join(",");
-
-const HEAD = '[out:csv(' + COL_LIST + ';false;"\\t")][timeout:900][maxsize:2147483648];';
-const ENF = "^(maxspeed|average_speed|traffic_signals|red_light)$";
-const REL_ENF = "^(maxspeed|average_speed|traffic_signals|red_light)$";
-/** the three Overpass requests (one global query each) */
+/** the two Postpass requests (Geofabrik's OSM SQL API, https://postpass.geofabrik.de; points = OSM nodes; one global query each) */
 export const QUERIES = {
-  speed: HEAD + '(nwr["highway"="speed_camera"];nwr["man_made"="surveillance"]["enforcement"~"' + ENF + '"];);out center;',
-  plates: HEAD + '(nwr["surveillance:type"~"^(ALPR|ANPR|alpr|anpr)$"];);out center;',
-  devices: HEAD + 'rel["type"="enforcement"]["enforcement"~"' + REL_ENF + '"]->.r;node(r.r:"device");out;',
-  relations: '[out:json][timeout:900][maxsize:2147483648];rel["type"="enforcement"]["enforcement"~"' + REL_ENF + '"];out body;',
+  speed: "SELECT osm_id, tags, geom FROM postpass_point WHERE tags->>'highway'='speed_camera' OR (tags->>'man_made'='surveillance' AND tags->>'enforcement' IN ('maxspeed','average_speed','traffic_signals'))",
+  plates: "SELECT osm_id, tags, geom FROM postpass_point WHERE tags->>'surveillance:type' IN ('ALPR','ANPR')",
 };
+const KEEP = ["highway", "man_made", "enforcement", "surveillance:type", "maxspeed", "direction", "camera:direction", "operator", "brand", "manufacturer"];
 
 const clean = (s, n) => String(s == null ? "" : s).replace(/[\t\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const r5 = (x) => Math.round(Number(x) * 1e5) / 1e5;
 
-/** Overpass CSV text (tab separated, no header, columns COLS) into objects; a row with the wrong number of columns or no position is skipped */
-export function parseCsv(text) {
-  const out = [];
-  for (const line of String(text).split("\n")) {
-    if (!line) continue;
-    const f = line.split("\t");
-    if (f.length !== COLS.length) continue;
-    const lat = parseFloat(f[2]), lon = parseFloat(f[3]);
+/** a Postpass GeoJSON FeatureCollection (object or text) into flat objects { type: "node", id, lat, lon, <the tags we use> }; a feature that is no point or has no sane position is skipped */
+export function parseGeoJson(data) {
+  const j = typeof data === "string" ? JSON.parse(data) : data, out = [];
+  for (const f of (j && j.features) || []) {
+    const g = f.geometry, p = f.properties || {};
+    if (!g || g.type !== "Point" || p.osm_id == null) continue;
+    const lon = Number(g.coordinates[0]), lat = Number(g.coordinates[1]);
     if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) continue;
-    const o = { type: f[0], id: f[1], lat, lon };
-    for (let i = 4; i < COLS.length; i++) o[COLS[i]] = f[i];
+    const t = p.tags || {}, o = { type: "node", id: String(p.osm_id), lat, lon };
+    for (const k of KEEP) if (t[k] != null) o[k] = String(t[k]);
     out.push(o);
   }
   return out;

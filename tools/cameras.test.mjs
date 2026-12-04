@@ -1,17 +1,18 @@
 // Tests for the speed camera and license plate camera data (pipeline/cameras/lib.mjs) and the catalog entries:  node tools/cameras.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { COLS, parseCsv, speedRows, plateRows, relationInfo, groupCells, cellKey, speedType, cleanDir, brandName, osmEditUrl, osmUrl, slugify, regionCode, countByPlace, thinPlaces, radiusFor, distKm, QUERIES } from "../pipeline/cameras/lib.mjs";
+import { parseGeoJson, speedRows, plateRows, relationInfo, groupCells, cellKey, speedType, cleanDir, brandName, osmEditUrl, osmUrl, slugify, regionCode, countByPlace, thinPlaces, radiusFor, distKm, QUERIES } from "../pipeline/cameras/lib.mjs";
 import { LAYERS, PAGES, LAYER_FILES } from "../src/catalog.js";
 import { CREDITS, ABOUT, FAQ } from "../src/seo.js";
 
-/** one Overpass CSV line with the columns of COLS; `t` = tag values by column name */
-const line = (type, id, lat, lon, t = {}) => [type, id, lat, lon, ...COLS.slice(4).map((c) => (t[c] == null ? "" : t[c]))].join("\t");
+/** one Postpass feature as a line of JSON (the first argument is ignored: Postpass points are all nodes); `t` = the tags */
+const line = (type, id, lat, lon, t = {}) => JSON.stringify({ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: { osm_id: id, tags: t } });
+const parseCsv = (text) => parseGeoJson({ features: text.split("\n").filter(Boolean).map((l) => JSON.parse(l)) });
 
-test("parseCsv: reads rows, skips short rows and impossible positions", () => {
-  const text = [line("node", 1, 33.45, -112.07, { highway: "speed_camera" }), "node\t2\t1", line("node", 3, 95, 10), line("node", 4, 0, 0), line("way", 5, 51.5, -0.1, { highway: "speed_camera" }), ""].join("\n");
+test("parseGeoJson: reads points, skips impossible positions and non-points", () => {
+  const text = [line("node", 1, 33.45, -112.07, { highway: "speed_camera" }), JSON.stringify({ geometry: { type: "LineString", coordinates: [] }, properties: { osm_id: 2 } }), line("node", 3, 95, 10), line("node", 4, 0, 0), line("way", 5, 51.5, -0.1, { highway: "speed_camera" }), ""].join("\n");
   const rows = parseCsv(text);
-  assert.deepEqual(rows.map((r) => r.type + r.id), ["node1", "way5"]);
+  assert.deepEqual(rows.map((r) => r.type + r.id), ["node1", "node5"]);
   assert.equal(rows[0].highway, "speed_camera");
 });
 
@@ -38,7 +39,7 @@ test("speedRows: types, limit, direction, operator, one row per OSM id, relation
   const rel = relationInfo({ elements: [{ type: "relation", tags: { type: "enforcement", enforcement: "average_speed", maxspeed: "100" }, members: [{ type: "node", ref: 20, role: "device" }, { type: "node", ref: 21, role: "device" }, { type: "way", ref: 99, role: "from" }] }] });
   assert.deepEqual([...rel.keys()], ["20", "21"]);
   const out = speedRows(rows, rel, devices);
-  assert.deepEqual(out.map((r) => r[6]), ["n10", "n11", "w12", "n20"]);
+  assert.deepEqual(out.map((r) => r[6]), ["n10", "n11", "n12", "n20"]);
   assert.deepEqual(out[0], [8.2, 50.1, "s", "50", "90", "Stadt Frankfurt", "n10"]);
   assert.equal(out[1][2], "r"); assert.equal(out[1][4], "180");
   assert.equal(out[2][3], "30 mph");
@@ -87,11 +88,9 @@ test("OpenStreetMap links", () => {
 });
 
 test("queries: global, polite, the tags that matter", () => {
-  assert.match(QUERIES.speed, /highway"="speed_camera"/);
-  assert.match(QUERIES.plates, /surveillance:type"~"\^\(ALPR\|ANPR/);
-  assert.match(QUERIES.relations, /type"="enforcement"/);
-  assert.match(QUERIES.devices, /r\.r:"device"/);
-  for (const q of Object.values(QUERIES)) assert.match(q, /\[timeout:\d+\]/);
+  assert.match(QUERIES.speed, /highway'='speed_camera'/);
+  assert.match(QUERIES.plates, /surveillance:type' IN \('ALPR','ANPR'\)/);
+  for (const q of Object.values(QUERIES)) assert.match(q, /^SELECT osm_id, tags, geom FROM postpass_point WHERE /);
 });
 
 test("city labels and slugs", () => {
