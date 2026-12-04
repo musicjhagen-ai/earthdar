@@ -71,7 +71,7 @@
   <url><loc>https://earthdar.com/moon-phase</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/solar-system</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/star-map</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/solar-eclipses</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/meteor-showers</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/sea-temperature</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/waves</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -125,7 +125,7 @@
   <url><loc>https://earthdar.com/india-weather-radar</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/radar/cities</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/meteor-showers/calendar</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
-  <url><loc>https://earthdar.com/solar-eclipses/upcoming</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/upcoming</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/meteor-showers/quadrantids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/meteor-showers/lyrids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/meteor-showers/eta-aquariids-2026</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
@@ -156,9 +156,128 @@
   <url><loc>https://earthdar.com/solar-eclipses/2026-02-17</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/solar-eclipses/2026-08-12</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/solar-eclipses/2027-02-06</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
-  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/solar-eclipses/2028-01-26</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/solar-eclipses/2028-07-22</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/cities</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/cadiz</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tarifa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/algeciras</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/gibraltar</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/jerez-de-la-frontera</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/chiclana-de-la-frontera</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/conil-de-la-frontera</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/marbella</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/estepona</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/ronda</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/malaga</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/granada</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/almeria</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/ceuta</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/melilla</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/seville</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/cordoba</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/madrid</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/valencia</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/barcelona</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/faro</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/lisbon</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/porto</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tangier</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tetouan</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/chefchaouen</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/al-hoceima</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/nador</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/oujda</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/fes</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/rabat</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/casablanca</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/marrakech</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/oran</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/sidi-bel-abbes</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tlemcen</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/mostaganem</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tiaret</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/medea</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/algiers</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/djelfa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/m-sila</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/setif</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/batna</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/biskra</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/constantine</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tebessa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tunis</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/sousse</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/monastir</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/kairouan</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/mahdia</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/sfax</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/kasserine</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/gafsa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/gabes</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tozeur</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/houmt-souk</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/zarzis</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tripoli</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/misrata</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/benghazi</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/ajdabiya</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/al-bayda</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/derna</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tobruk</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/alexandria</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/marsa-matruh</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/siwa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/cairo</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/el-minya</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/asyut</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/sohag</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/qena</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/luxor</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/edfu</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/aswan</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/abu-simbel</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/hurghada</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/marsa-alam</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/sharm-el-sheikh</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/jeddah</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/mecca</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/taif</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/al-bahah</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/abha</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/khamis-mushait</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/jizan</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/najran</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/medina</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/riyadh</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/sanaa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/marib</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/aden</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/bosaso</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/hafun</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/mogadishu</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/khartoum</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/addis-ababa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/nairobi</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/doha</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/dubai</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/baghdad</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/male</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/tel-aviv</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/jerusalem</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/amman</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/beirut</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/nicosia</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/istanbul</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/athens</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/valletta</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/rome</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/berlin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/paris</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/london</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/dublin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/solar-eclipses/2027-08-02/amsterdam</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/lunar-eclipses/2026-03-03</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/lunar-eclipses/2026-08-28</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/lunar-eclipses/2027-02-20</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>

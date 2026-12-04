@@ -1688,8 +1688,8 @@
   "d": "2026-12-03"
  },
  "solar-eclipses.html": {
-  "h": "7352082d0e4a",
-  "d": "2026-12-03"
+  "h": "25696fbe3674",
+  "d": "2026-12-04"
  },
  "meteor-showers.html": {
   "h": "75904d8c6ec4",
@@ -1788,8 +1788,8 @@
   "d": "2026-12-03"
  },
  "solar-eclipses/upcoming.html": {
-  "h": "2bf3dff539c3",
-  "d": "2026-12-03"
+  "h": "058213433ac5",
+  "d": "2026-12-04"
  },
  "meteor-showers/quadrantids-2026.html": {
   "h": "91a86cd9d7c6",
@@ -1912,8 +1912,8 @@
   "d": "2026-12-03"
  },
  "solar-eclipses/2027-08-02.html": {
-  "h": "b5e793cc1baa",
-  "d": "2026-12-03"
+  "h": "6a9972e56cf5",
+  "d": "2026-12-04"
  },
  "solar-eclipses/2028-01-26.html": {
   "h": "f78a999c0d0b",
@@ -2213,6 +2213,482 @@
  },
  "southern-lights/invercargill.html": {
   "h": "4e7fd3ac4d79",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/cities.html": {
+  "h": "7dea0eda25eb",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/cadiz.html": {
+  "h": "a99af2489b2f",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tarifa.html": {
+  "h": "2776b8103677",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/algeciras.html": {
+  "h": "03495ebe5023",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/gibraltar.html": {
+  "h": "d82a57348686",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/jerez-de-la-frontera.html": {
+  "h": "889e877fbbcb",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/chiclana-de-la-frontera.html": {
+  "h": "aeb4de3801cb",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/conil-de-la-frontera.html": {
+  "h": "d65d86da2678",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/marbella.html": {
+  "h": "7e2c86942acc",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/estepona.html": {
+  "h": "5730c7a216f1",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/ronda.html": {
+  "h": "38b279478f03",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/malaga.html": {
+  "h": "46cfdd3f9d32",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/granada.html": {
+  "h": "0ae717c97bc6",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/almeria.html": {
+  "h": "b71247fdc883",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/ceuta.html": {
+  "h": "d7cd74a6325e",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/melilla.html": {
+  "h": "abab20ae23cd",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/seville.html": {
+  "h": "9dc96b141059",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/cordoba.html": {
+  "h": "901509cc80fd",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/madrid.html": {
+  "h": "e0189f2c959c",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/valencia.html": {
+  "h": "c45c6dde3d83",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/barcelona.html": {
+  "h": "4ede2d8c4679",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/faro.html": {
+  "h": "7c943ee04dfb",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/lisbon.html": {
+  "h": "244e26a2df17",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/porto.html": {
+  "h": "abf41998c10c",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tangier.html": {
+  "h": "b4c69e07f268",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tetouan.html": {
+  "h": "f637cbe99659",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/chefchaouen.html": {
+  "h": "4836992f7968",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/al-hoceima.html": {
+  "h": "1405371c8263",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/nador.html": {
+  "h": "e9407bca5420",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/oujda.html": {
+  "h": "705e1b2947e6",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/fes.html": {
+  "h": "1a039164ef67",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/rabat.html": {
+  "h": "924eb9bd69a9",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/casablanca.html": {
+  "h": "37275acfc83b",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/marrakech.html": {
+  "h": "ba8205db3140",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/oran.html": {
+  "h": "e20085d20776",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/sidi-bel-abbes.html": {
+  "h": "82b5e8275ada",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tlemcen.html": {
+  "h": "83018ab846f3",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/mostaganem.html": {
+  "h": "2962dbad2111",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tiaret.html": {
+  "h": "7125b5abc123",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/medea.html": {
+  "h": "a46d86a45275",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/algiers.html": {
+  "h": "910f9a4291a5",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/djelfa.html": {
+  "h": "465c852cbd1c",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/m-sila.html": {
+  "h": "f2eacfae1286",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/setif.html": {
+  "h": "6dfe8a6c0cbe",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/batna.html": {
+  "h": "2373d509d447",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/biskra.html": {
+  "h": "2990e201de7d",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/constantine.html": {
+  "h": "1d80a2b90193",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tebessa.html": {
+  "h": "583a9b7ace1a",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tunis.html": {
+  "h": "3e86d524f544",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/sousse.html": {
+  "h": "ab2c22be16ba",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/monastir.html": {
+  "h": "bb03a8489772",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/kairouan.html": {
+  "h": "fcaf2e795aee",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/mahdia.html": {
+  "h": "43299ca98dd2",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/sfax.html": {
+  "h": "8eb4f4ae455c",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/kasserine.html": {
+  "h": "f16fa3817a3a",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/gafsa.html": {
+  "h": "0f2fe12684f6",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/gabes.html": {
+  "h": "2b0249a1a451",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tozeur.html": {
+  "h": "9239b7782885",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/houmt-souk.html": {
+  "h": "210153eb360d",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/zarzis.html": {
+  "h": "4a7688d11ee6",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tripoli.html": {
+  "h": "76a88af7eb21",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/misrata.html": {
+  "h": "db9565654afa",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/benghazi.html": {
+  "h": "fa8703d42e55",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/ajdabiya.html": {
+  "h": "ac84f67cab57",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/al-bayda.html": {
+  "h": "ddccdcaac1e9",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/derna.html": {
+  "h": "abd33e426400",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tobruk.html": {
+  "h": "5d8a62603c0d",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/alexandria.html": {
+  "h": "daa745b72dda",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/marsa-matruh.html": {
+  "h": "2f7f245fa702",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/siwa.html": {
+  "h": "21cf63c09c8c",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/cairo.html": {
+  "h": "6c551cc5b88c",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/el-minya.html": {
+  "h": "991b7c486c21",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/asyut.html": {
+  "h": "b8a6cf67887e",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/sohag.html": {
+  "h": "b96031e52116",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/qena.html": {
+  "h": "7979e0194f7c",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/luxor.html": {
+  "h": "746edb2b5671",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/edfu.html": {
+  "h": "7eee05a9a92a",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/aswan.html": {
+  "h": "63a8f6dd90c4",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/abu-simbel.html": {
+  "h": "caab0ad92a5c",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/hurghada.html": {
+  "h": "a391c963eaa2",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/marsa-alam.html": {
+  "h": "dce9d3655ccb",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/sharm-el-sheikh.html": {
+  "h": "5976e3c43320",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/jeddah.html": {
+  "h": "682b56d4f373",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/mecca.html": {
+  "h": "cd0657d16474",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/taif.html": {
+  "h": "8886c306beb6",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/al-bahah.html": {
+  "h": "c292585eaa0a",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/abha.html": {
+  "h": "8895734fe14f",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/khamis-mushait.html": {
+  "h": "c1ce6776458e",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/jizan.html": {
+  "h": "4aef9f527755",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/najran.html": {
+  "h": "994fbd4125d2",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/medina.html": {
+  "h": "f83fd9af0436",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/riyadh.html": {
+  "h": "9983e1f7d79f",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/sanaa.html": {
+  "h": "aae2a61880f9",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/marib.html": {
+  "h": "aa6024645866",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/aden.html": {
+  "h": "1816f645a28b",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/bosaso.html": {
+  "h": "605205355141",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/hafun.html": {
+  "h": "f41ea2c7e7d0",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/mogadishu.html": {
+  "h": "b50daf42ba92",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/khartoum.html": {
+  "h": "2f463c350d66",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/addis-ababa.html": {
+  "h": "79409a9bb408",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/nairobi.html": {
+  "h": "febe3263ced2",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/doha.html": {
+  "h": "09935e0d059a",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/dubai.html": {
+  "h": "15bb0f03d74f",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/baghdad.html": {
+  "h": "8e11ea2c20af",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/male.html": {
+  "h": "83f2cbb37b9e",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/tel-aviv.html": {
+  "h": "b6cf1adf25ce",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/jerusalem.html": {
+  "h": "452f755a4d9e",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/amman.html": {
+  "h": "6b47dfe63803",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/beirut.html": {
+  "h": "26a9355ab2bb",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/nicosia.html": {
+  "h": "4ddb37560c47",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/istanbul.html": {
+  "h": "471a1796bbb8",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/athens.html": {
+  "h": "eddca800c380",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/valletta.html": {
+  "h": "b6191e972d70",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/rome.html": {
+  "h": "bda562f8420f",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/berlin.html": {
+  "h": "b83d1b7054b5",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/paris.html": {
+  "h": "2b29fd20ab5f",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/london.html": {
+  "h": "729b8676a4fb",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/dublin.html": {
+  "h": "1a1fee02117d",
+  "d": "2026-12-04"
+ },
+ "solar-eclipses/2027-08-02/amsterdam.html": {
+  "h": "72d03a21ffef",
   "d": "2026-12-04"
  }
 }

@@ -8,6 +8,9 @@ import { esc, fitText, fmtDate, fmtLong, fmtShort, fmtTime, fmtWhen, latLon, fac
 import { eclipse2027Hub, ECLIPSE2027_LINK } from "./eclipse2027-pages.js";   // the city pages of the eclipse of August 2, 2027: its event page lists them
 
 export const FIRST_YEAR = 2026;
+// a missing yearly fact (a new year comes into range before its data is added) leaves that page out with a warning instead of stopping the build
+const warned = new Set();
+const warnOnce = (msg) => { if (!warned.has(msg)) { warned.add(msg); console.warn("sky-events: " + msg); } return false; };
 export const yearsNow = (now = new Date()) => { const out = []; for (let y = FIRST_YEAR; y <= now.getUTCFullYear() + 2; y++) out.push(y); return out; };
 
 /* ---------- meteor showers: the major annual showers (IMO 2026 Meteor Shower Calendar) ---------- */
@@ -31,7 +34,7 @@ export function meteorEvents(meteors, years) {
   const out = [];
   for (const sh of meteors.showers) {
     const m = SHOWERS[sh.code]; if (!m) continue;
-    for (const y of years) { const peak = sh.peaks[y]; if (!peak) throw new Error("meteors.json has no " + y + " peak for " + sh.code + ": run pipeline/static/build-meteors.mjs"); out.push({ slug: m.slug + "-" + y, code: sh.code, year: y, sh, m, peak: peak.replace(/Z$/, ":00Z"), moon: sh.moon && sh.moon[y] }); }
+    for (const y of years) { const peak = sh.peaks[y]; if (!peak) { warnOnce("meteors.json has no " + y + " peak for " + sh.code + ": run pipeline/static/build-meteors.mjs (page left out)"); continue; } out.push({ slug: m.slug + "-" + y, code: sh.code, year: y, sh, m, peak: peak.replace(/Z$/, ":00Z"), moon: sh.moon && sh.moon[y] }); }
   }
   return out.sort((a, b) => Date.parse(a.peak) - Date.parse(b.peak));
 }
@@ -97,8 +100,8 @@ function checkTime(id, peakIso, td) {
 }
 
 export function solarEvents(eclipses, years) {
-  return eclipses.eclipses.filter((e) => years.includes(Number(e.id.slice(0, 4))) && e.kind !== "partial").map((e) => {
-    const n = SOLAR[e.id]; if (!n) throw new Error("no NASA facts for the solar eclipse of " + e.id + " (src/sky-events.js SOLAR)");
+  return eclipses.eclipses.filter((e) => years.includes(Number(e.id.slice(0, 4))) && e.kind !== "partial" && (SOLAR[e.id] || warnOnce("no NASA facts for the solar eclipse of " + e.id + " (src/sky-events.js SOLAR): page left out"))).map((e) => {
+    const n = SOLAR[e.id];
     checkTime(e.id, e.peak, n.td);
     return { id: e.id, e, n };
   });
@@ -139,8 +142,8 @@ export function solarPage(ev, all, lunar) {
 const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export function lunarEvents(eclipses, years) {
-  return (eclipses.lunar || []).filter((l) => years.includes(Number(l.id.slice(0, 4)))).map((l) => {
-    const n = LUNAR[l.id]; if (!n) throw new Error("no NASA facts for the lunar eclipse of " + l.id + " (src/sky-events.js LUNAR)");
+  return (eclipses.lunar || []).filter((l) => years.includes(Number(l.id.slice(0, 4))) && (LUNAR[l.id] || warnOnce("no NASA facts for the lunar eclipse of " + l.id + " (src/sky-events.js LUNAR): page left out"))).map((l) => {
+    const n = LUNAR[l.id];
     if (n.kind !== l.kind) throw new Error("lunar eclipse " + l.id + ": NASA says " + n.kind + ", computed " + l.kind);
     checkTime(l.id, l.peak, n.td);
     return { id: l.id, l, n };
