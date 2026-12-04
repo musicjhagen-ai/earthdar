@@ -5,6 +5,7 @@
 //   /meteor-showers/calendar, /solar-eclipses/upcoming       the hub pages
 // Years: from 2026 (the first year with these pages; a page never disappears) to the current year + 2.
 import { esc, fitText, fmtDate, fmtLong, fmtShort, fmtTime, fmtWhen, latLon, factsHtml, linksHtml, tileHtml, tilesSection, fitView } from "./events.js";
+import { eclipse2027Hub, ECLIPSE2027_LINK } from "./eclipse2027-pages.js";   // the city pages of the eclipse of August 2, 2027: its event page lists them
 
 export const FIRST_YEAR = 2026;
 export const yearsNow = (now = new Date()) => { const out = []; for (let y = FIRST_YEAR; y <= now.getUTCFullYear() + 2; y++) out.push(y); return out; };
@@ -127,7 +128,8 @@ export function solarPage(ev, all, lunar) {
   return {
     slug: "solar-eclipses/" + ev.id, title, seoTitle, description,
     view: { center: mid, zoom: 2.2 }, params: { eclipses: { id: ev.id } },
-    topHtml: factsHtml({ heading: title, rows, text }) + linksHtml([["/solar-eclipses/upcoming", "All eclipses"], ["/solar-eclipses", "Eclipse paths"]], "Eclipses") +
+    topHtml: factsHtml({ heading: title, rows, text }) + linksHtml([["/solar-eclipses/upcoming", "All eclipses"], ["/solar-eclipses", "Eclipse paths"]].concat(ev.id === "2027-08-02" ? [ECLIPSE2027_LINK] : []), "Eclipses") +
+      (ev.id === "2027-08-02" ? eclipse2027Hub() : "") +
       tilesSection("solar", "Other solar eclipses", all.filter((x) => x.id !== ev.id).map((x) => tileHtml("/solar-eclipses/" + x.id, fmtDate(x.e.peak), KIND[x.n.kind]))) +
       tilesSection("lunar", "Lunar eclipses", lunar.filter((x) => Math.abs(Date.parse(x.l.peak) - Date.parse(e.peak)) < 200 * 864e5).map((x) => tileHtml("/lunar-eclipses/" + x.id, fmtDate(x.l.peak), KIND[x.n.kind]))),
     ld: { "@type": "Event", name: title, startDate: e.peak, description, eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", location: { "@type": "Place", name: n.path }, isAccessibleForFree: true },
@@ -196,7 +198,7 @@ export function eclipseHub(solar, lunar) {
     description: "Every solar and lunar eclipse from " + y0 + " to " + y1 + ": dates, times, paths of totality and where each one is seen, with a map for each.",
     groups: [["Solar eclipses", solar.map((x) => tileHtml("/solar-eclipses/" + x.id, fmtDate(x.e.peak), KIND[x.n.kind] + " · " + x.n.path.split(",")[0], KIND[x.n.kind] + " solar eclipse: " + x.n.path))],
       ["Lunar eclipses", lunar.map((x) => tileHtml("/lunar-eclipses/" + x.id, fmtDate(x.l.peak), KIND[x.n.kind], KIND[x.n.kind] + " lunar eclipse, seen from " + lower(x.n.seen)))]],
-    links: [["/solar-eclipses", "Eclipse paths"], ["/solar-eclipses/upcoming", "All eclipses"]],
+    links: [["/solar-eclipses", "Eclipse paths"], ["/solar-eclipses/upcoming", "All eclipses"], ["/solar-eclipses/2027-08-02/cities", "2027 cities"]],
     items: solar.map((x) => ["/solar-eclipses/" + x.id, KIND[x.n.kind] + " solar eclipse, " + fmtDate(x.e.peak)]).concat(lunar.map((x) => ["/lunar-eclipses/" + x.id, KIND[x.n.kind] + " lunar eclipse, " + fmtDate(x.l.peak)])),
   };
 }
