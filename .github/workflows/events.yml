@@ -26,6 +26,8 @@ jobs:
           sparse-checkout: |
             pipeline/events
             pipeline/push
+            pipeline/extremes
+            pipeline/lib
             src/events.js
             package.json
           sparse-checkout-cone-mode: false
@@ -39,6 +41,16 @@ jobs:
           ONLY=quakes
           if [ "$(( $(date -u +%H) % 3 ))" = "0" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then ONLY=storms,quakes; fi
           node pipeline/events/build-events.mjs --only "$ONLY" --out events-out --upload ${{ inputs.full && '--full' || '' }}
+      # Extremes right now (pipeline/extremes/build-extremes.mjs): hottest, coldest, windiest, rainiest, snowiest, highest waves, biggest quakes of the week ->
+      # R2 extremes/latest.json (served at /data/gfs/extremes/latest.json). About 5 s of work and 15 MB downloaded from NOAA, USGS and the Aviation Weather Center.
+      # Its own step: a failure here never stops the events build or the push alerts.
+      - name: Extremes right now
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/extremes/build-extremes.mjs --out extremes-out --upload
       - name: Push alerts
         if: ${{ !cancelled() }}
         continue-on-error: true

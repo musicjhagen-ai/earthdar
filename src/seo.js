@@ -2,6 +2,8 @@
 // build-pages.mjs reads it; nothing here is drawn on the map itself (the About section sits below the map, closed by default).
 // Rules: 2-4 plain sentences per map, American English, no claims the data cannot back (no "no ads": ads may come later), no explainer text on the map.
 
+import { SEASONAL } from "./seasonal.js";
+
 /** the credit line "Data from ..." of a layer: [text, url] (the same sources as public/sources.html) */
 export const CREDITS = {
   radar: ["LibreWXR (NOAA, ECCC, EUMETNET OPERA, JMA and other national radars)", "https://librewxr.net"],
@@ -208,6 +210,9 @@ export const FAQ = {
     ["How accurate is the star map?", "The Sun, the Moon and the planets are computed with astronomy-engine to a small fraction of a degree. The stars are the 5,000 brightest, down to magnitude 6, the faintest a good eye sees under a dark sky."],
   ],
 };
+
+// White Christmas, Snowfall and the Extremes pages: credits, About text and FAQ live in src/seasonal.js
+Object.assign(CREDITS, SEASONAL.CREDITS); Object.assign(ABOUT, SEASONAL.ABOUT); Object.assign(FAQ, SEASONAL.FAQ);
 
 /** words used in the About text of the region pages by radar kind */
 export const KIND_TEXT = {
