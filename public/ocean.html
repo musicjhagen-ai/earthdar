@@ -34,6 +34,7 @@
 <link rel="preload" href="/fonts/B612-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://earthdar.com/ocean#page","url":"https://earthdar.com/ocean","name":"Ocean Maps","description":"Waves, swell, surf, tides, buoys, sea temperature, sea ice and plankton.","isPartOf":{"@type":"WebSite","name":"Earthdar","url":"https://earthdar.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://earthdar.com/sea-temperature","name":"Sea Temperature Map"},{"@type":"ListItem","position":2,"url":"https://earthdar.com/waves","name":"Live Ocean Wave Height Map"},{"@type":"ListItem","position":3,"url":"https://earthdar.com/swell","name":"Swell Forecast Map"},{"@type":"ListItem","position":4,"url":"https://earthdar.com/surf","name":"Surf Spots and Surf Forecast"},{"@type":"ListItem","position":5,"url":"https://earthdar.com/tides","name":"Tide Times and Tide Stations"},{"@type":"ListItem","position":6,"url":"https://earthdar.com/buoys","name":"Live Ocean Buoys Map"},{"@type":"ListItem","position":7,"url":"https://earthdar.com/sea-ice","name":"Sea Ice Map of the Arctic and Antarctic"},{"@type":"ListItem","position":8,"url":"https://earthdar.com/chlorophyll","name":"Ocean Chlorophyll Map"},{"@type":"ListItem","position":9,"url":"https://earthdar.com/highest-waves-right-now","name":"Highest Waves Right Now"}]}},{"@type":"BreadcrumbList","@id":"https://earthdar.com/ocean#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Earthdar","item":"https://earthdar.com/"},{"@type":"ListItem","position":2,"name":"Ocean","item":"https://earthdar.com/ocean"}]}]}</script>
 <link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/ticker.css">
 </head>
 <body class="is-site">
 <header class="bar">
@@ -41,6 +42,7 @@
   <nav class="tabs cats" aria-label="Categories"><a href="/weather-radar">Radar</a><a href="/weather">Weather</a><a href="/hazards">Hazards</a><a href="/space">Space</a><a href="/ocean" aria-current="page">Ocean</a><a href="/air">Air</a><a href="/radio">Radio</a><a href="/transport">Transport</a><a href="/earth">Earth</a></nav>
   <div class="spacer"></div>
 </header>
+<div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Today on Earth">Live</a><div class="tk-view" role="region" aria-label="Latest earthquakes and storms"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
 <main>
   <section class="head">
     <div class="head-in">
@@ -57,6 +59,7 @@
 </main>
 <footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>
 <script src="/js/finder.js"></script>
+<script src="/js/ticker.js" defer></script>
 <script src="/js/stats.js" defer></script>
 <script src="/js/ads.js" defer></script>
 </body>

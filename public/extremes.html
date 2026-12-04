@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="/css/seasonal.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://earthdar.com/extremes#page","url":"https://earthdar.com/extremes","name":"Weather Extremes Right Now","description":"Weather extremes right now: the hottest, coldest, windiest, rainiest and snowiest places on Earth, the highest waves and the biggest quake. Hourly.","isPartOf":{"@type":"WebSite","name":"Earthdar","url":"https://earthdar.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://earthdar.com/hottest-place-on-earth","name":"Hottest Place on Earth Right Now"},{"@type":"ListItem","position":2,"url":"https://earthdar.com/coldest-place-on-earth","name":"Coldest Place on Earth Right Now"},{"@type":"ListItem","position":3,"url":"https://earthdar.com/windiest-place-on-earth","name":"Windiest Place on Earth Right Now"},{"@type":"ListItem","position":4,"url":"https://earthdar.com/rainiest-place-on-earth","name":"Rainiest Place on Earth Today"},{"@type":"ListItem","position":5,"url":"https://earthdar.com/snowiest-place-on-earth","name":"Snowiest Place on Earth Today"},{"@type":"ListItem","position":6,"url":"https://earthdar.com/highest-waves-right-now","name":"Highest Waves Right Now"},{"@type":"ListItem","position":7,"url":"https://earthdar.com/biggest-earthquake-this-week","name":"Biggest Earthquake This Week"},{"@type":"ListItem","position":8,"url":"https://earthdar.com/white-christmas","name":"White Christmas Odds Map"},{"@type":"ListItem","position":9,"url":"https://earthdar.com/snowfall-forecast","name":"Snowfall Forecast Map"}]}},{"@type":"BreadcrumbList","@id":"https://earthdar.com/extremes#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Earthdar","item":"https://earthdar.com/"},{"@type":"ListItem","position":2,"name":"Weather","item":"https://earthdar.com/weather"},{"@type":"ListItem","position":3,"name":"Weather Extremes Right Now","item":"https://earthdar.com/extremes"}]}]}</script>
 <link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/ticker.css">
 </head>
 <body class="is-site">
 <header class="bar">
@@ -42,6 +43,7 @@
   <nav class="tabs cats" aria-label="Categories"><a href="/weather-radar">Radar</a><a href="/weather" aria-current="page">Weather</a><a href="/hazards">Hazards</a><a href="/space">Space</a><a href="/ocean">Ocean</a><a href="/air">Air</a><a href="/radio">Radio</a><a href="/transport">Transport</a><a href="/earth">Earth</a></nav>
   <div class="spacer"></div>
 </header>
+<div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Today on Earth">Live</a><div class="tk-view" role="region" aria-label="Latest earthquakes and storms"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
 <main>
   <section class="head">
     <div class="head-in">
@@ -61,6 +63,7 @@
 </main>
 <footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>
 <script src="/js/finder.js"></script>
+<script src="/js/ticker.js" defer></script>
 <script src="/js/stats.js" defer></script>
 <script src="/js/ads.js" defer></script>
 <script src="/js/extremes-hub.js" defer></script>

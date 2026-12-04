@@ -4,6 +4,7 @@
 <head>
 {{HEAD}}
 <link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/ticker.css">
 </head>
 <body class="is-site">
 <header class="bar">
@@ -11,6 +12,7 @@
   {{CATS}}
   <div class="spacer"></div>
 </header>
+<div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Today on Earth">Live</a><div class="tk-view" role="region" aria-label="Latest earthquakes and storms"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
 <main>
   <section class="head">
     <div class="head-in">
@@ -27,6 +29,7 @@
 </main>
 {{FOOT}}
 <script src="/js/finder.js"></script>
+<script src="/js/ticker.js" defer></script>
 {{TAIL}}
 </body>
 </html>

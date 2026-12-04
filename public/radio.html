@@ -34,6 +34,7 @@
 <link rel="preload" href="/fonts/B612-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://earthdar.com/radio#page","url":"https://earthdar.com/radio","name":"Radio Maps","description":"HF propagation, ham radio spots, tropospheric ducting and satellite ground stations.","isPartOf":{"@type":"WebSite","name":"Earthdar","url":"https://earthdar.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://earthdar.com/radio-propagation","name":"HF Radio Propagation Map"},{"@type":"ListItem","position":2,"url":"https://earthdar.com/ham-radio-spots","name":"Ham Radio Spots Map"},{"@type":"ListItem","position":3,"url":"https://earthdar.com/tropo-ducting","name":"Tropospheric Ducting Forecast"},{"@type":"ListItem","position":4,"url":"https://earthdar.com/ground-stations","name":"Satellite Ground Stations Map"}]}},{"@type":"BreadcrumbList","@id":"https://earthdar.com/radio#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Earthdar","item":"https://earthdar.com/"},{"@type":"ListItem","position":2,"name":"Radio","item":"https://earthdar.com/radio"}]}]}</script>
 <link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/ticker.css">
 </head>
 <body class="is-site">
 <header class="bar">
@@ -41,6 +42,7 @@
   <nav class="tabs cats" aria-label="Categories"><a href="/weather-radar">Radar</a><a href="/weather">Weather</a><a href="/hazards">Hazards</a><a href="/space">Space</a><a href="/ocean">Ocean</a><a href="/air">Air</a><a href="/radio" aria-current="page">Radio</a><a href="/transport">Transport</a><a href="/earth">Earth</a></nav>
   <div class="spacer"></div>
 </header>
+<div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Today on Earth">Live</a><div class="tk-view" role="region" aria-label="Latest earthquakes and storms"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
 <main>
   <section class="head">
     <div class="head-in">
@@ -57,6 +59,7 @@
 </main>
 <footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>
 <script src="/js/finder.js"></script>
+<script src="/js/ticker.js" defer></script>
 <script src="/js/stats.js" defer></script>
 <script src="/js/ads.js" defer></script>
 </body>

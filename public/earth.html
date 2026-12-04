@@ -34,6 +34,7 @@
 <link rel="preload" href="/fonts/B612-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://earthdar.com/earth#page","url":"https://earthdar.com/earth","name":"Earth Maps","description":"True color imagery, city lights at night, 3D terrain, elevation, tectonic plates, time zones and land cover.","isPartOf":{"@type":"WebSite","name":"Earthdar","url":"https://earthdar.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://earthdar.com/true-color-earth","name":"True Color Earth Map"},{"@type":"ListItem","position":2,"url":"https://earthdar.com/night-lights","name":"Earth at Night Map"},{"@type":"ListItem","position":3,"url":"https://earthdar.com/terrain","name":"3D Terrain and Hillshade Map"},{"@type":"ListItem","position":4,"url":"https://earthdar.com/topographic-map","name":"Topographic Map with Contour Lines"},{"@type":"ListItem","position":5,"url":"https://earthdar.com/elevation","name":"Elevation Map"},{"@type":"ListItem","position":6,"url":"https://earthdar.com/tectonic-plates","name":"Tectonic Plates Map"},{"@type":"ListItem","position":7,"url":"https://earthdar.com/time-zones","name":"World Time Zones Map"},{"@type":"ListItem","position":8,"url":"https://earthdar.com/land-cover","name":"Land Cover Map of the World"}]}},{"@type":"BreadcrumbList","@id":"https://earthdar.com/earth#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Earthdar","item":"https://earthdar.com/"},{"@type":"ListItem","position":2,"name":"Earth","item":"https://earthdar.com/earth"}]}]}</script>
 <link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/ticker.css">
 </head>
 <body class="is-site">
 <header class="bar">
@@ -41,6 +42,7 @@
   <nav class="tabs cats" aria-label="Categories"><a href="/weather-radar">Radar</a><a href="/weather">Weather</a><a href="/hazards">Hazards</a><a href="/space">Space</a><a href="/ocean">Ocean</a><a href="/air">Air</a><a href="/radio">Radio</a><a href="/transport">Transport</a><a href="/earth" aria-current="page">Earth</a></nav>
   <div class="spacer"></div>
 </header>
+<div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Today on Earth">Live</a><div class="tk-view" role="region" aria-label="Latest earthquakes and storms"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
 <main>
   <section class="head">
     <div class="head-in">
@@ -57,6 +59,7 @@
 </main>
 <footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>
 <script src="/js/finder.js"></script>
+<script src="/js/ticker.js" defer></script>
 <script src="/js/stats.js" defer></script>
 <script src="/js/ads.js" defer></script>
 </body>
