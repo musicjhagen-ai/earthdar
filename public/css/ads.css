@@ -27,3 +27,6 @@
   .ad-slot[data-slot="landing-top"], .ad-slot[data-slot="landing-bottom"], .ad-slot[data-slot="category"] { width: calc(100% - 32px); margin: 20px auto; }
   .ad-slot[data-slot="map-corner"] { top: 0; bottom: auto; width: 328px; max-width: calc(100% - 52px); border-width: 0 1px 1px 0; }
 }
+
+/* tool pages (Moon Phase): the in-page slot spans the column like the sections around it */
+.sky-page .ad-slot[data-slot="category"] { width: 100%; max-width: none; margin: 28px 0; }

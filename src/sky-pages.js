@@ -66,6 +66,7 @@ function moonMain(noscript) {
     '    <div class="tabs cal-tabs" id="cal-tabs" role="group" aria-label="Month"><button type="button" data-m="-1" aria-label="Previous month" title="Previous month">&lsaquo;</button><span class="cal-title" id="cal-title" aria-live="polite"></span><button type="button" data-m="1" aria-label="Next month" title="Next month">&rsaquo;</button><button type="button" data-m="today" title="This month">Today</button></div>\n' +
     '    <div class="cal-grid" id="cal-grid" role="grid" aria-label="Moon phase by day"></div>\n' +
     '  </section>\n' +
+    '  <aside class="ad-slot" data-slot="category" hidden></aside>\n' +
     '  <section class="part" id="rise"><h2>Moonrise and moonset</h2>\n' +
     '    <div class="place-bar" id="place-line"><button type="button" class="cycle" data-a="locate" title="Use my location">Locate</button><span class="src" title="Place for the times"></span></div>\n' +
     '    <table class="sky-table"><thead><tr><th>Day</th><th>Moonrise</th><th>Moonset</th><th>Lit</th></tr></thead><tbody id="week-body"></tbody></table>\n' +
@@ -136,7 +137,7 @@ export function skyPage(p, h) {
     '<section class="about" id="about"><details><summary><h2>About this page</h2></summary><div class="about-in">' + about.map((t) => "<p>" + esc(t) + "</p>").join("") + '<p class="data">Data from ' + cred.join(", ") + ".</p>" + faqHtml + "</div></details></section>" +
     '<section class="part" id="related"><h2>Related maps</h2>' + tiles(related.slice(0, 12)) + "</section>" +
     '<nav class="tabs back" aria-label="Back"><a href="#" data-top>Back to the top</a></nav></div>';
-  const cfg = { slug: p.slug, title: p.title, cat: p.cat, layers: [], extras: [], view: { center: [0, 0], zoom: 0 }, params: {}, ads: p.ads, defs: {} };
+  const cfg = { slug: p.slug, title: p.title, cat: p.cat, layers: [], extras: [], view: { center: [0, 0], zoom: 0 }, params: {}, ads: p.ads, tool: p.tool, defs: {} };
   return h.fill(h.tpl("sky.html"), {
     MARK: h.MARK, HEAD: h.head({ title: p.seoTitle, description: p.description, path: "/" + p.slug, robots: p.hidden ? "noindex" : undefined, jsonld: { "@context": "https://schema.org", "@graph": graph }, og: p.slug, ogAlt: p.title + " on Earthdar", extra: ['<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'].concat(tool.css ? ['<link rel="stylesheet" href="/css/' + tool.css + '.css">'] : []) }),
     BODYCLASS: tool.body, BRAND: h.BRAND, TITLE: esc(p.title), MAIN: tool.main(noscript), BELOW: below, FOOT: h.FOOT, MENU: h.menu(p.slug, null, false),

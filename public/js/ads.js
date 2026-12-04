@@ -2,6 +2,7 @@
    ads on for this page. Loaded with defer. Without placeholders it does nothing at all, not even a request.
      landing page   landing-top, landing-bottom   a clean full-width slot between sections
      category page  category                      the same
+     tool page      category                      (Moon Phase) a full-width slot between two sections; tool pages with a sky stage use map-corner
      map page       map-corner                    a small square collapsible box at the bottom-left of the map above the bar (a tab at the top-left on a phone), never over the map's own controls
    Rules enforced here (the Worker enforces them too, in /data/site.json):
      - ads must be On globally, with a publisher ID and a slot ID for this placement
@@ -27,7 +28,7 @@
     if (isMap && (ads.pages || []).indexOf(page.slug) < 0) return;
     const mine = asides.filter((a) => {
       const n = a.getAttribute("data-slot");
-      return (isMap ? n === "map-corner" : n !== "map-corner") && /^\d{6,20}$/.test((ads.slots || {})[n] || "");
+      return (isMap ? n === "map-corner" || (page.tool && n === "category") : n !== "map-corner") &&/^\d{6,20}$/.test((ads.slots || {})[n] || "");
     });
     if (mine.length) start(ads, mine);
   });
