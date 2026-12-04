@@ -1,0 +1,14 @@
+/* Growing zone and frost date city pages (src/garden-pages.js): a small map, then the numbers. Same look as the aurora city pages: square, black rules, sky blue. */
+body:has(.gz-card) .stage { height: clamp(300px, 46vh, 460px); min-height: 300px; }
+@media (max-width: 640px) { body:has(.gz-card) .stage { height: 300px; } }
+
+.below .gz-facts { max-width: 820px; }
+.gz-facts td b { font-weight: 600; }
+.gz-chip { display: inline-block; min-width: 3.2em; margin-right: 10px; padding: 2px 8px; border: 2px solid var(--ink); text-align: center; font-weight: 700; vertical-align: baseline; overflow-wrap: normal; }
+.below .gz-cal { width: 100%; max-width: 820px; table-layout: fixed; }
+.below .gz-cal th, .below .gz-cal td { overflow-wrap: anywhere; }
+.below .gz-cal th[scope="col"]:first-child, .below .gz-cal th[scope="row"] { width: 44%; }
+.below .gz-note { max-width: 78ch; margin: 8px 0 0; font: 400 .85rem/1.4 var(--font-mono); }
+.below .gz-zones { display: flex; flex-wrap: wrap; gap: 4px; max-width: 820px; margin: 10px 0 0; }
+.below .gz-zones a { min-width: 3.1em; padding: 4px 8px; border: 2px solid var(--ink); text-align: center; font-weight: 700; color: inherit; text-decoration: none; }
+@media (max-width: 640px) { .below .gz-cal { font-size: .8rem; } }

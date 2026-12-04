@@ -11,6 +11,7 @@
 // Used by src/catalog.js (pageProducts), build-pages.mjs (inlines it into every map page) and tools/check-catalog.mjs (every layer has a product).
 
 import { SEASONAL } from "./seasonal.js";
+import { GARDEN } from "./garden.js";
 import { SEVERE } from "./severe.js";
 
 const US =[[-170, 17, -64, 72]];
@@ -273,6 +274,7 @@ export const PRODUCTS = {
 };
 
 SEASONAL.extendProducts(PRODUCTS);   // the White Christmas, Extremes and Snowfall rows (src/seasonal.js)
+GARDEN.extendProducts(PRODUCTS);     // the Growing Zones and Frost Dates rows (src/garden.js)
 SEVERE.extendProducts(PRODUCTS);     // the Storm Warnings and Severe Outlook rows (src/severe.js)
 
 // layers that no longer have a row of their own and are not folded into a product

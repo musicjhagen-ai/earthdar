@@ -20,6 +20,7 @@
 //         tool (optional: "orrery" | "moon" | "stars" | "passes" | "train": the page is not a map but a tool page, built by src/sky-pages.js (passes and train: src/sat-pages.js); it has no layers, so its ads flag is true).
 
 import { REGIONS } from "./radar-regions.js";
+import { GARDEN } from "./garden.js";   // Growing Zones and Frost Dates maps (layers, layer file, pages)
 import { SEASONAL } from "./seasonal.js";   // White Christmas, Snowfall and the Extremes pages: their layers, layer files and map pages
 import { SEVERE } from "./severe.js";       // the SPC severe weather outlook layer and page (the NWS storm warnings layer `storm-warn` is listed below)
 
@@ -668,6 +669,7 @@ const PAGE_DEFS = [
 
 // ---- seasonal and extremes pages (src/seasonal.js)
 Object.assign(LAYERS, SEASONAL.LAYERS); Object.assign(LAYER_FILES, SEASONAL.LAYER_FILES); PAGE_DEFS.push(...SEASONAL.PAGES);
+Object.assign(LAYERS, GARDEN.LAYERS); Object.assign(LAYER_FILES, GARDEN.LAYER_FILES); PAGE_DEFS.push(...GARDEN.PAGES);   // src/garden.js
 
 // ---- the severe weather outlook layer and page (src/severe.js), listed in the Hazards menu right after the weather alerts map
 Object.assign(LAYERS, SEVERE.LAYERS); Object.assign(LAYER_FILES, SEVERE.LAYER_FILES);

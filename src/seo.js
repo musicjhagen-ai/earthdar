@@ -3,6 +3,7 @@
 // Rules: 2-4 plain sentences per map, American English, no claims the data cannot back (no "no ads": ads may come later), no explainer text on the map.
 
 import { SEASONAL } from "./seasonal.js";
+import { GARDEN } from "./garden.js";
 import { SEVERE } from "./severe.js";
 
 /** the credit line "Data from ..." of a layer: [text, url] (the same sources as public/sources.html) */
@@ -215,6 +216,7 @@ export const FAQ = {
 
 // White Christmas, Snowfall and the Extremes pages: credits, About text and FAQ live in src/seasonal.js
 Object.assign(CREDITS, SEASONAL.CREDITS); Object.assign(ABOUT, SEASONAL.ABOUT); Object.assign(FAQ, SEASONAL.FAQ);
+Object.assign(CREDITS, GARDEN.CREDITS); Object.assign(ABOUT, GARDEN.ABOUT); Object.assign(FAQ, GARDEN.FAQ);   // Growing Zones and Frost Dates: src/garden.js
 Object.assign(CREDITS, SEVERE.CREDITS); Object.assign(ABOUT, SEVERE.ABOUT); Object.assign(FAQ, SEVERE.FAQ);
 
 /** words used in the About text of the region pages by radar kind */
