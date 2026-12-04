@@ -22,6 +22,7 @@ const OUT = arg("out", "pipeline/out/orbits"), UPLOAD = !!arg("upload", false), 
 const UA = "Earthdar/1.0 (+https://earthdar.com)";
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const KEY = "orbits/orbits.json", LAUNCHES = 12, MAX_AGE_DAYS = 7;
+const BASE = process.env.CELESTRAK_BASE || "https://celestrak.org";   // only a test points it elsewhere (a local stand-in server)
 
 // what the brightness estimate needs: standard magnitude (1000 km, 90 degree phase), fitted to Heavens-Above (public/js/sat-engine.js magnitude())
 const FIXED = [
@@ -80,7 +81,7 @@ let problem = null;
 // 1. ISS, Tiangong, Hubble: the Brightest group
 let fixed = prev && prev.fixed ? prev.fixed : [];
 try {
-  const text = LOCAL ? readFileSync(join(LOCAL, "visual.csv"), "utf8") : await celestrak("https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv");
+  const text = LOCAL ? readFileSync(join(LOCAL, "visual.csv"), "utf8") : await celestrak(BASE + "/NORAD/elements/gp.php?GROUP=visual&FORMAT=csv");
   const rows = csv(text), got = [];
   for (const f of FIXED) { const r = rows.find((x) => num(x.NORAD_CAT_ID) === f.id); if (r && fresh(r)) got.push({ id: f.id, kind: f.kind, name: f.name, label: f.name, std: f.std, row: el(r) }); else log("missing or stale:", f.name); }
   if (got.length) fixed = got;
@@ -91,7 +92,7 @@ try {
 let launches = prev && prev.launches ? prev.launches : [];
 if (!(problem instanceof Stop)) {
   try {
-    const text = LOCAL ? readFileSync(join(LOCAL, "starlink.csv"), "utf8") : await celestrak("https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=csv");
+    const text = LOCAL ? readFileSync(join(LOCAL, "starlink.csv"), "utf8") : await celestrak(BASE + "/NORAD/elements/gp.php?GROUP=starlink&FORMAT=csv");
     const by = {};
     for (const r of csv(text)) { if (!/^STARLINK/.test(r.OBJECT_NAME) || !fresh(r) || altKm(r) > 700) continue; (by[r.OBJECT_ID.slice(0, 8)] = by[r.OBJECT_ID.slice(0, 8)] || []).push(r); }
     const ids = Object.keys(by).filter((k) => by[k].length >= 4).sort().reverse().slice(0, LAUNCHES);
@@ -101,7 +102,7 @@ if (!(problem instanceof Stop)) {
       let { date, site } = meta[id] || {};
       if (!date && !NO_SATCAT && !(problem instanceof Stop)) {
         try {   // a launch seen for the first time: its date and site from the SATCAT (one small query)
-          const rows = csv(await celestrak("https://celestrak.org/satcat/records.php?INTDES=" + id + "&FORMAT=csv"));
+          const rows = csv(await celestrak(BASE + "/satcat/records.php?INTDES=" + id + "&FORMAT=csv"));
           if (rows[0]) { date = rows[0].LAUNCH_DATE; site = rows[0].LAUNCH_SITE; }
           await new Promise((res) => setTimeout(res, 1500));
         } catch (e) { problem = e; log("SATCAT failed:", e.message); }
@@ -115,7 +116,8 @@ if (!(problem instanceof Stop)) {
 }
 
 if (!fixed.length) { console.error("nothing to write: no orbit data at all"); process.exit(1); }
-const file = { v: 1, made: new Date(now).toISOString().slice(0, 19) + "Z", src: "CelesTrak GP data", fixed, launches };
+// "made" says how old the data is: when a part failed it keeps the time of the earlier file instead of claiming a fresh one
+const file = { v: 1, made: problem && prev && prev.made ? prev.made : new Date(now).toISOString().slice(0, 19) + "Z", src: "CelesTrak GP data", fixed, launches };
 const body = JSON.stringify(file);
 await write(body);
 log("orbits.json:", body.length, "bytes,", fixed.length, "fixed objects,", launches.length, "launches,", launches.reduce((n, l) => n + l.rows.length, 0), "satellites");

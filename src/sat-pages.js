@@ -87,7 +87,7 @@ const NOSCRIPT = (h, title, text, links) => '<noscript><p class="pp-wait">' + h.
 
 function tabsHtml(mode) {
   if (mode === "train") return "";
-  return '<div class="tabs pp-tabs" id="pp-tabs" role="group" aria-label="Object"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="iss" aria-pressed="false">ISS</button><button type="button" data-f="tiangong" aria-pressed="false">Tiangong</button><button type="button" data-f="starlink" aria-pressed="false">Starlink</button><button type="button" data-f="hubble" aria-pressed="false">Hubble</button></div>';
+  return '<div class="tabs pp-tabs" id="pp-tabs" role="group" aria-label="Object"><button type="button" data-f="all" aria-pressed="true" title="Everything that can be seen">All</button><button type="button" data-f="iss" aria-pressed="false" title="International Space Station">ISS</button><button type="button" data-f="tiangong" aria-pressed="false" title="Chinese space station">Tiangong</button><button type="button" data-f="starlink" aria-pressed="false" title="Starlink trains and single satellites from the newest launches">Starlink</button><button type="button" data-f="hubble" aria-pressed="false" title="Hubble Space Telescope">Hubble</button></div>';
 }
 function mainHtml(h, mode, place, noscript) {
   const where = place ? "<b>" + h.esc(place.name) + "</b><span>" + h.esc(place.sub) + "</span>" : "<b>&nbsp;</b><span>&nbsp;</span>";
