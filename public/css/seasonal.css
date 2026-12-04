@@ -1,0 +1,18 @@
+/* White Christmas, Snowfall and the Extremes pages (src/seasonal.js): the tables under the maps and the live line on the /extremes tiles. Loaded after earthdar.css. */
+.below .xmas-t, .below .xt-t { max-width: 960px; }
+.below h3 { margin: 22px 0 6px; font: 700 1rem/1.1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; }
+.below .fc td, .below .fc th { vertical-align: top; }
+.below .fc td.num, .below .fc th.num { text-align: right; white-space: nowrap; }
+.below .fc td a { color: inherit; text-underline-offset: .2em; }
+.below .fc .sub { display: block; font-size: .78rem; color: #1d2b36; }
+.below .xt-tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--ink); margin: 4px 0 6px; }
+.below .xt-tabs button { min-height: 40px; min-width: 64px; margin: 0; border-left: 0; }
+.below .xt-note { max-width: 78ch; margin: 8px 0 0; font: 400 .85rem/1.4 var(--font-mono); }
+.tile .live { margin-top: 6px; min-height: 1.1em; font: 500 .85rem/1.2 var(--font-mono); overflow-wrap: anywhere; }
+.head-in .tabs[aria-label="Extremes"] { flex-wrap: wrap; max-width: 100%; }
+.head-in .tabs[aria-label="Extremes"] > a { flex: 1 1 auto; text-align: center; }
+@media (max-width: 640px) {
+  .below .xmas-t th:nth-child(n+4), .below .xmas-t td:nth-child(n+4) { display: none; }
+  .below .fc { font-size: .8rem; }
+  .below .fc th, .below .fc td { padding: 6px 7px; }
+}

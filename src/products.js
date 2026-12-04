@@ -10,6 +10,8 @@
 // `std: false` = the product sits in the Extras row (collapsed, at the bottom of the layer list).
 // Used by src/catalog.js (pageProducts), build-pages.mjs (inlines it into every map page) and tools/check-catalog.mjs (every layer has a product).
 
+import { SEASONAL } from "./seasonal.js";
+
 const US = [[-170, 17, -64, 72]];
 const AFRICA = [-20, -36, 52, 38], SOUTH_ASIA = [60, 5, 100, 38], OCEANIA = [110, -50, 180, 0], SE_ASIA = [90, -12, 141, 25], CARIBBEAN = [-90, 8, -58, 28];
 
@@ -268,6 +270,8 @@ export const PRODUCTS = {
   timezones: { label: "Time Zones", std: false, tip: "Time zones with a live clock for each", absorbs: { timezones: "self" } },
   landcover: { label: "Land Cover", std: false, tip: "Forest, crops, grass, cities at 10 m", absorbs: { landcover: "self" } },
 };
+
+SEASONAL.extendProducts(PRODUCTS);   // the White Christmas, Extremes and Snowfall rows (src/seasonal.js)
 
 // layers that no longer have a row of their own and are not folded into a product
 export const RETIRED = { forecast: "Point Forecast: already built in (a click on any weather map opens the place forecast); the no-op layer leaves the list for good" };

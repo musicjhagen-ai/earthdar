@@ -19,6 +19,7 @@
 //         tool (optional: "orrery" | "moon": the page is not a map but a tool page, built by src/sky-pages.js; it has no layers, so its ads flag is true).
 
 import { REGIONS } from "./radar-regions.js";
+import { SEASONAL } from "./seasonal.js";   // White Christmas, Snowfall and the Extremes pages: their layers, layer files and map pages
 
 export const SITE = {
   name: "Earthdar",
@@ -652,6 +653,9 @@ const PAGE_DEFS = [
     layers: ["landcover"], extras: ["truecolor", "nightlights"], view: { center: [10, 25], zoom: 1.9 },
     keywords: "forest cropland farmland grassland urban built-up wetland worldcover esa vegetation" },
 ];
+
+// ---- seasonal and extremes pages (src/seasonal.js)
+Object.assign(LAYERS, SEASONAL.LAYERS); Object.assign(LAYER_FILES, SEASONAL.LAYER_FILES); PAGE_DEFS.push(...SEASONAL.PAGES);
 
 // ---- weather radar by country (generated from src/radar-regions.js; the 300+ city pages under /radar/<city> come from src/cities.js and are built by build-pages.mjs)
 const regionPage = (r) => {

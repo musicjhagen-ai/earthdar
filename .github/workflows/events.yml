@@ -47,6 +47,7 @@ jobs:
             pipeline/lib
             pipeline/digest
             pipeline/social
+            pipeline/extremes
             src/events.js
             src/aurora-alert.js
             src/aurora-lib.js
@@ -75,6 +76,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
         run: node pipeline/aurora/build-aurora.mjs
+      # Extremes right now (pipeline/extremes/build-extremes.mjs): hottest, coldest, windiest, rainiest, snowiest, highest waves, biggest quakes of the week ->
+      # R2 extremes/latest.json (served at /data/gfs/extremes/latest.json). About 5 s of work and 15 MB downloaded from NOAA, USGS and the Aviation Weather Center.
+      # Its own step: a failure here never stops the events build or the push alerts.
+      - name: Extremes right now
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/extremes/build-extremes.mjs --out extremes-out --upload
       - name: Push alerts
         if: ${{ !cancelled() }}
         continue-on-error: true

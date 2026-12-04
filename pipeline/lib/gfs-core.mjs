@@ -103,8 +103,9 @@ export function thin(v, k) {
 const thin05 = (v) => { const o = new Float32Array(720 * 361); for (let j = 0; j < 361; j++) for (let i = 0; i < 720; i++) o[j * 720 + i] = v[j * 2 * 1440 + i * 2]; return o; };   // 0.25 -> 0.5 degree
 
 /** Download and decode some fields of one forecast hour. want = subset of WANT. Returns { values: {key: Float32Array 720x361}, meta: {key: grib field info} }.
-    Neighbouring messages in the file are fetched with one range request. */
-export async function fetchFields(fetchFn, id, fh, want) {
+    Neighbouring messages in the file are fetched with one range request.
+    opts.full = true keeps the full 0.25 degree grid (1440 x 721, row 0 = 90 N, column 0 = 0 E) instead of thinning to the 0.5 degree working grid (the extremes build uses it). */
+export async function fetchFields(fetchFn, id, fh, want, opts = {}) {
   const url = fileUrl(id, fh);
   const idx = await retry(async () => { const r = await fetchFn(url + ".idx"); if (!r.ok) throw new Error("idx " + r.status); return r.text(); });
   const lines = idx.split("\n").filter(Boolean).map((l) => ({ off: +l.split(":")[1], line: l }));
@@ -131,7 +132,7 @@ export async function fetchFields(fetchFn, id, fh, want) {
       const key = g.keys[n], v = f.decode();
       if (key === "pressure") for (let i = 0; i < v.length; i++) v[i] /= 100;      // Pa -> hPa
       if (key === "snod") for (let i = 0; i < v.length; i++) if (v[i] !== v[i]) v[i] = 0;   // snow depth has a bitmap (no value over open sea): no snow
-      values[key] = thin05(v); meta[key] = f;
+      values[key] = opts.full ? v : thin05(v); meta[key] = f;
     });
   }
   return { values, meta };
