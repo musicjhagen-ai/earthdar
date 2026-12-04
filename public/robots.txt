@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /api
 Disallow: /api/
+Allow: /api/orbits
 Disallow: /data/
 Disallow: /owner
 Allow: /

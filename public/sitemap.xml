@@ -63,6 +63,8 @@
   <url><loc>https://earthdar.com/north-america-weather-warnings</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/satellites</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/iss-tracker</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/starlink-train</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/aurora</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/day-night</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/stargazing</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
@@ -358,6 +360,115 @@
   <url><loc>https://earthdar.com/southern-lights/dunedin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/southern-lights/queenstown</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/southern-lights/invercargill</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/new-york-city</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/los-angeles</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/chicago</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/houston</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/phoenix</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/philadelphia</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/san-antonio</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/san-diego</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/dallas</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/austin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/san-jose</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/san-francisco</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/seattle</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/denver</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/washington</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/nashville</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/boston</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/portland</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/las-vegas</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/detroit</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/minneapolis</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/atlanta</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/miami</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/tampa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/orlando</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/charlotte</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/kansas-city</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/new-orleans</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/honolulu</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/baltimore</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/toronto</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/montreal</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/vancouver</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/calgary</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/edmonton</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/ottawa</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/london</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/birmingham</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/manchester</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/glasgow</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/edinburgh</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/liverpool</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/leeds</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/cardiff</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/belfast</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/dublin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/paris</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/berlin</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/madrid</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/barcelona</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/rome</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/milan</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/amsterdam</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/vienna</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/zuerich</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/munich</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/lisbon</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/prague</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/budapest</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/copenhagen</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/stockholm</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/oslo</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/tokyo</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/osaka</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/delhi</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/mumbai</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/bengaluru</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/hyderabad</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/chennai</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/kolkata</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/singapore</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/kuala-lumpur</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/manila</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/sydney</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/melbourne</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/brisbane</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/perth</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/adelaide</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/canberra</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/mexico-city</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/sao-paulo</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/rio-de-janeiro</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/salt-lake-city</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/st-louis</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/pittsburgh</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/anchorage</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/auckland</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/wellington</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/moscow</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/istanbul</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/seoul</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/beijing</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/shanghai</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/hong-kong</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/bangkok</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/jakarta</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/karachi</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/dhaka</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/dubai</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/buenos-aires</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/bogota</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/lima</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/santiago</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/cairo</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/lagos</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/johannesburg</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/cape-town</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/nairobi</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://earthdar.com/satellite-passes/casablanca</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://earthdar.com/radar/adelaide</loc><lastmod>2026-12-04</lastmod><priority>0.5</priority></url>
   <url><loc>https://earthdar.com/radar/ahmedabad</loc><lastmod>2026-12-04</lastmod><priority>0.5</priority></url>
   <url><loc>https://earthdar.com/radar/albuquerque</loc><lastmod>2026-12-04</lastmod><priority>0.5</priority></url>
