@@ -1,0 +1,31 @@
+/* Tap water city pages (src/water-pages.js): facts tables and record lists under the page head. Same look as the rest: sky blue, black rules, square.
+   Loaded by the page's own <link>, only on /tap-water/<city>. */
+.wt { max-width: 900px; margin: 0 auto; padding: 0 16px 40px; }
+.wt-asof, .wt .m { font-size: .86rem; opacity: .85; margin: 12px 0; }
+.wt-sys { margin-top: 26px; }
+.wt-sys h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; overflow-wrap: anywhere; }
+.wt-id { font: 400 .78rem var(--font-mono, monospace); opacity: .7; }
+.wt-sys h3 { margin: 20px 0 6px; font-size: 1rem; }
+.wt table { width: 100%; border-collapse: collapse; }
+.wt-facts th[scope="row"] { width: 34%; text-align: left; vertical-align: top; }
+.wt-facts td, .wt-viol td, .wt-pfas td { overflow-wrap: anywhere; }
+.wt-viol, .wt-pfas { margin-top: 4px; font-size: .92rem; }
+.wt-viol th, .wt-viol td, .wt-pfas th, .wt-pfas td { text-align: left; padding: 6px 8px; vertical-align: top; border: 1px solid var(--ink, #000); }
+.wt-viol thead th, .wt-pfas thead th { background: var(--sky-2, #cfe9fb); }
+/* a color square in front of the record, never a verdict word: orange = at least one violation on file, red = PFOA or PFOS at or above 4.0 ppt */
+.wt-v::before, .wt-p0::before, .wt-p1::before, .wt-p2::before, .wt-p3::before, .wt-p4::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 1px solid #000; background: #7da7c4; vertical-align: -1px; }
+.wt-v.has::before { background: #f76707; }
+.wt-p0::before { background: #b8c4cc; }
+.wt-p2::before { background: #f2c230; }
+.wt-p3::before { background: #d6336c; }
+.wt-p4::before { background: #9c36b5; }
+.wt-pfas tr.over th, .wt-pfas tr.over td { background: #ffe3ec; font-weight: 600; }
+.wt-links { margin: 14px 0 4px; line-height: 1.8; }
+.wt .faq dt { margin-top: 12px; font-weight: 600; }
+.wt .faq dd { margin: 4px 0 0; }
+@media (max-width: 640px) {
+  .wt { padding: 0 12px 32px; }
+  .wt-facts th[scope="row"] { width: 38%; }
+  .wt-viol, .wt-pfas { font-size: .82rem; }
+  .wt-viol th, .wt-viol td, .wt-pfas th, .wt-pfas td { padding: 5px 5px; }
+}
