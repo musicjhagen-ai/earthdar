@@ -233,6 +233,159 @@
     off(ctx) { const s = ctx.state; clearInterval(s.refresh); [s.un, s.unEv, s.unEv2].forEach((u) => u && u()); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["storms-line", "storms-pts", "storms-name", "storm-ev-line", "storm-ev-pts", "storm-ev-last", "storm-ev-name"], false); },
   });
 
+  /* ---------- NWS storm warnings: the official polygons of tornado, severe thunderstorm, flash flood, extreme wind and special marine warnings ----------
+     The same open source as the US Alerts layer below (api.weather.gov: CORS open, public domain, edge-cached for 5 s), read by the browser itself, so nothing runs on our side.
+     The polygons are the National Weather Service's own: never redrawn, merged or invented here. Only fetched while the view touches US territory. Drawn above the radar
+     with a black casing, an outline and a light fill in the colors of the NWS warning displays; a click opens the warning text. The SPC outlook layer (severe.js) reuses the helpers below. */
+  window.EarthdarHaz = { ensure, show, https, when, ago, left, where, centre, lite, bands, choose };
+  const NWS_AREAS = [[-180, 17, -64, 72], [172, 50, 180, 56], [143, 12, 147, 21], [-171, -15, -168, -13]];   // the United States and its territories: where an NWS warning can exist
+  const NWS_BASE = window.EARTHDAR_NWS_BASE || "https://api.weather.gov/alerts/active";                      // (a test can point it at a saved file)
+  const SW = [   // [id, NWS event, tab label, outline color, draw order (the last is on top), list badge, tab tooltip]
+    ["tor", "Tornado Warning", "Tornado", "#ff0000", 5, "TOR", "Tornado Warning: a tornado is happening or about to"],
+    ["eww", "Extreme Wind Warning", "Wind", "#ff5c00", 4, "EWW", "Extreme Wind Warning: a hurricane's eyewall or a derecho is about to hit"],
+    ["svr", "Severe Thunderstorm Warning", "Severe", "#ffa500", 3, "SVR", "Severe Thunderstorm Warning: wind of 58 mph or more or hail of 1 inch or more"],
+    ["smw", "Special Marine Warning", "Marine", "#ffe14d", 2, "SMW", "Special Marine Warning: a storm over the water with strong wind or waterspouts"],
+    ["ffw", "Flash Flood Warning", "Flood", "#0b8a38", 1, "FFW", "Flash Flood Warning: flooding is happening or about to"],
+  ].map((a) => ({ id: a[0], ev: a[1], label: a[2], color: a[3], rank: a[4], badge: a[5], tip: a[6] }));
+  const SW_MORE = { id: "more", label: "More", color: "#4dabf7", rank: 0, badge: "SPS", tip: "Special Weather Statements, Snow Squall and Dust Storm Warnings that have an outline", events: ["Special Weather Statement", "Snow Squall Warning", "Dust Storm Warning"] };
+  const SW_BY_EV = {}; SW.forEach((t) => { SW_BY_EV[t.ev] = t; }); SW_MORE.events.forEach((e) => { SW_BY_EV[e] = SW_MORE; });
+  const SW_ON = "tor,eww,svr,smw,ffw";
+  const nwsUrl = (events) => NWS_BASE + "?status=actual&message_type=alert,update&event=" + events.map(encodeURIComponent).join(",");
+  const inNws = (map) => {
+    const b = map.getBounds(), s = b.getSouth(), n = b.getNorth(); let w = b.getWest(), e = b.getEast();
+    if (map.getZoom() < 2 || e < w || e - w >= 340) return true;
+    return NWS_AREAS.some((a) => s <= a[3] && n >= a[1] && [-360, 0, 360].some((k) => w + k <= a[2] && e + k >= a[0]));
+  };
+  const cap1 = (t) => (t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : "");
+  /** one NWS alert (GeoJSON feature) -> what the layer draws and lists; null when it has no outline, is a cancellation or has ended */
+  function swParse(f, now) {
+    const p = f.properties || {}, g = f.geometry, t = SW_BY_EV[p.event];
+    if (!t || !g || !/Polygon$/.test(g.type) || p.messageType === "Cancel") return null;
+    const ends = Date.parse(p.ends || p.expires || "") || 0;
+    if (ends && ends < now) return null;
+    const par = p.parameters || {}, one = (k) => (par[k] && par[k][0]) || "", text = p.description || "";
+    const vt = /\.([A-Z]{4})\.([A-Z]{2})\.([A-Z])\.(\d{4})\./.exec(one("VTEC"));
+    const block = (k) => { const m = new RegExp("(?:^|\\n)\\s*" + k + "\\.\\.\\.([\\s\\S]*?)(?:\\n\\s*\\n|$)", "i").exec(text); return m ? m[1].replace(/\s+/g, " ").trim() : ""; };
+    const tdmg = one("tornadoDamageThreat"), sdmg = one("thunderstormDamageThreat"), fdmg = one("flashFloodDamageThreat");
+    let tag = "";
+    if (tdmg === "CATASTROPHIC" || /TORNADO EMERGENCY/i.test(text)) tag = "Tornado emergency";
+    else if (fdmg === "CATASTROPHIC" || /FLASH FLOOD EMERGENCY/i.test(text)) tag = "Flash flood emergency";
+    else if (t.id === "tor" && (tdmg === "CONSIDERABLE" || /PARTICULARLY DANGEROUS SITUATION/i.test(text))) tag = "PDS tornado warning";
+    else if (t.id === "svr" && sdmg) tag = sdmg === "DESTRUCTIVE" ? "Destructive storm" : "Considerable damage";
+    else if (t.id === "ffw" && fdmg === "CONSIDERABLE") tag = "Considerable damage";
+    const office = (one("AWIPSidentifier").slice(-3) || (vt ? vt[1].slice(1) : "")).toUpperCase();
+    return { id: "sw:" + (p.id || f.id), key: vt ? vt[1] + vt[2] + vt[3] + vt[4] : "", t, geometry: g, p, sent: Date.parse(p.sent || p.effective || "") || 0, ends, tag, em: tag ? 1 : 0, office,
+      hazard: block("HAZARD"), source: block("SOURCE"), impact: block("IMPACT"),
+      det: one("tornadoDetection") || one("flashFloodDetection"), gust: one("maxWindGust"), windThreat: one("windThreat"), hail: one("maxHailSize"), hailThreat: one("hailThreat") };
+  }
+  Earthdar.register({
+    id: "storm-warn", cat: "hazards", label: "Storm Warnings", title: "Tornado and Severe Thunderstorm Warnings (NWS)", kind: "overlay", help: "Official National Weather Service tornado, severe thunderstorm and flash flood warnings, drawn as outlines (United States)",
+    on(ctx) {
+      const map = ctx.map, s = ctx.state, E = ctx.esc;
+      if (!document.querySelector('link[href="/css/severe.css"]')) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/css/severe.css"; document.head.appendChild(l); }   // the panel's warning text
+      const saved = ctx.store.get("storm-warn.on", SW_ON).split(",");
+      s.shown = new Set(SW.concat([SW_MORE]).map((t) => t.id).filter((id) => saved.includes(id)));
+      s.main = []; s.more = null; s.items = new Map(); s.at = 0; s.lastFetch = 0;
+      ensure(map, "stormwarn", [
+        { id: "sw-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": ["case", ["==", ["get", "em"], 1], 0.34, 0.14] } },
+        { id: "sw-casing", type: "line", layout: { "line-join": "round" }, paint: { "line-color": "#000", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "em"], 1], 4.4, 2.8], 6, ["case", ["==", ["get", "em"], 1], 6.4, 4.4], 10, ["case", ["==", ["get", "em"], 1], 7.6, 5.4]] } },
+        { id: "sw-line", type: "line", layout: { "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "em"], 1], 2.4, 1.2], 6, ["case", ["==", ["get", "em"], 1], 4.2, 2.4], 10, ["case", ["==", ["get", "em"], 1], 5.2, 3.2]] } },
+      ]);
+      // zoomed out (the radar opens on the whole Atlantic) a warning is a few pixels: one dot per warning until the outline is big enough to see
+      ensure(map, "stormwarn-pt", [{ id: "sw-dot", type: "circle", maxzoom: 4.9, layout: { "circle-sort-key": ["get", "rank"] }, paint: { "circle-color": ["get", "color"], "circle-stroke-color": "#000",
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "em"], 1], 6.5, 4.5], 4.8, ["case", ["==", ["get", "em"], 1], 8, 6]], "circle-stroke-width": ["case", ["==", ["get", "em"], 1], 2.4, 1.6],
+        "circle-opacity": ["interpolate", ["linear"], ["zoom"], 3.8, 1, 4.9, 0], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 3.8, 1, 4.9, 0] } }]);
+      const LAYERS = ["sw-fill", "sw-casing", "sw-line", "sw-dot"];
+      show(map, LAYERS, true);
+
+      /* ---- the bar: one toggle per kind of warning (the swatch is the legend) and the count ---- */
+      const bar = () => {
+        if (s.filters) return;
+        s.filters = ctx.filters([{ key: "kinds", label: "Official National Weather Service warnings", multi: true, value: [...s.shown],
+          options: SW.concat([SW_MORE]).map((t) => [t.id, t.label, { color: t.color, title: t.tip }]),
+          onChange: (v, on) => { if (on) s.shown.add(v); else s.shown.delete(v); ctx.store.set("storm-warn.on", [...s.shown].join(",")); if (v === "more" && on && !s.more) load(true); else draw(); } }], { readout: true });
+      };
+      const noBar = () => { if (s.filters) { s.filters.remove(); s.filters = null; } };
+
+      /* ---- data ---- */
+      async function load(force) {
+        if (!ctx.isOn()) return;
+        if (!inNws(map)) { s.out = true; draw(); return; }
+        s.out = false;
+        if (!force && Date.now() - s.lastFetch < 20000) { draw(); return; }
+        if (document.hidden && s.lastFetch && !force) return;
+        s.lastFetch = Date.now();
+        try {
+          const d = await ctx.getJSON(nwsUrl(SW.map((t) => t.ev)));
+          let more = s.more;
+          if (s.shown.has("more")) { const m = await ctx.getJSON(nwsUrl(SW_MORE.events)); more = m.features || []; }
+          if (!ctx.isOn()) return;
+          s.main = d.features || []; s.more = more; s.at = Date.now(); ctx.notice(""); draw();
+        } catch (e) { s.lastFetch = 0; ctx.notice("NWS warnings unavailable"); }
+      }
+
+      /* ---- drawing: the newest message of each warning (a statement that updates a warning replaces it), the most severe on top ---- */
+      function draw() {
+        if (!ctx.isOn()) return;
+        const src = map.getSource("stormwarn"); if (!src) return;
+        const dots = map.getSource("stormwarn-pt");
+        if (s.out) { noBar(); src.setData(empty()); if (dots) dots.setData(empty()); ctx.setItems([], { quiet: true }); return; }
+        bar();
+        const now = Date.now(), byKey = new Map(), all = [];
+        (s.main || []).concat(s.shown.has("more") && s.more ? s.more : []).forEach((f) => {
+          const a = swParse(f, now); if (!a) return;
+          const old = a.key && byKey.get(a.key);
+          if (old) { if (a.sent >= old.sent) { all[all.indexOf(old)] = a; byKey.set(a.key, a); } return; }
+          if (a.key) byKey.set(a.key, a);
+          all.push(a);
+        });
+        const shown = all.filter((a) => s.shown.has(a.t.id)).sort((x, y) => x.t.rank - y.t.rank || y.ends - x.ends);
+        src.setData({ type: "FeatureCollection", features: shown.map((a) => ({ type: "Feature", geometry: a.geometry, properties: { id: a.id, color: a.t.color, em: a.em } })) });
+        if (dots) dots.setData({ type: "FeatureCollection", features: shown.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: centre(a.geometry) }, properties: { id: a.id, color: a.t.color, em: a.em, rank: a.t.rank + a.em * 10 } })) });
+        const list = shown.map(item); s.items = new Map(list.map((x) => [x.id, x]));
+        const n = shown.length, by = {}; shown.forEach((a) => { by[a.t.label] = (by[a.t.label] || 0) + 1; });
+        s.filters.readout(n ? "<b>" + n.toLocaleString() + "</b>&nbsp;" + (n === 1 ? "warning" : "warnings") : "No warnings",
+          (n ? Object.entries(by).map(([k, v]) => v + " " + k.toLowerCase()).join(", ") + ". " : "") + "Official NWS warnings" + (s.at ? ", read " + when(s.at) : ""));
+        ctx.setItems(list, { noun: "warnings", empty: "No warnings right now", quiet: true, sorts: [["Severity", (a, b) => b.rank - a.rank || a.ends - b.ends], ["Ends soon", (a, b) => a.ends - b.ends], ["Newest", (a, b) => b.sent - a.sent]] });
+      }
+      function item(a) {
+        const p = a.p, c = centre(a.geometry), t = a.t, rows = [];
+        const add = (k, v) => { if (v) rows.push([k, v]); };
+        add("Alert", a.tag);
+        add("Issued", a.sent ? when(a.sent) + " (" + ago(a.sent) + ")" : "");
+        add("Expires", a.ends ? when(a.ends) + " · " + left(a.ends) : "Further notice");
+        add("Hazard", a.hazard); add("Source", a.source.length > 200 ? a.source.slice(0, 199) + "…" : a.source);
+        add("Detection", cap1(a.det));
+        add("Wind", a.gust ? a.gust.toLowerCase() + (a.windThreat ? " · " + a.windThreat.toLowerCase() : "") : "");
+        add("Hail", a.hail ? Number(a.hail).toFixed(2).replace(/0$/, "") + " in" + (a.hailThreat ? " · " + a.hailThreat.toLowerCase() : "") : "");
+        add("Area", (p.areaDesc || "").length > 240 ? p.areaDesc.slice(0, 239) + "…" : p.areaDesc);
+        add("Issued by", p.senderName);
+        // the full NWS text, unchanged, closed under one heading so that the link stays in sight
+        const parts = [["Warning text", p.description], ["What to do", p.instruction]].filter((x) => x[1]);
+        const body = parts.length ? '<details class="txt"><summary>Warning text</summary>' + parts.map((x, i) => (i ? '<h3 class="lbl">' + E(x[0]) + "</h3>" : "") + '<p class="long">' + E(x[1]) + "</p>").join("") + "</details>" : "";
+        const href = a.office ? "https://forecast.weather.gov/wwamap/wwatxtget.php?cwa=" + encodeURIComponent(a.office) + "&wwa=" + encodeURIComponent(p.event) : "https://www.weather.gov/alerts";
+        return { id: a.id, lngLat: c, rank: t.rank + (a.em ? 10 : 0), ends: a.ends || 9e15, sent: a.sent, badge: t.badge, badgeColor: t.color, title: p.event + (a.tag ? " · " + a.tag : ""),
+          sub: (p.areaDesc || "").split(";")[0].slice(0, 38) + (a.ends ? " · " + left(a.ends) : ""),
+          detail: { title: p.event, sub: p.headline || "", rows, body, link: { href, label: "Official NWS warning text" } } };
+      }
+
+      load(true);
+      s.refresh = setInterval(load, 60000); s.tick = setInterval(draw, 30000);
+      const onMove = () => { if (!ctx.isOn()) return; const was = s.out; load(was && inNws(map)); };
+      const onSee = () => { if (!document.hidden && ctx.isOn() && Date.now() - s.lastFetch > 60000) load(true); };
+      map.on("moveend", onMove); document.addEventListener("visibilitychange", onSee);
+      s.off = () => { map.off("moveend", onMove); document.removeEventListener("visibilitychange", onSee); };
+      let last = null;
+      const click = (e) => {   // a dot and an outline can both answer one click: handle it once, with everything under the pointer
+        if (e.originalEvent === last) return; last = e.originalEvent;
+        const ids = [...new Set(map.queryRenderedFeatures(e.point, { layers: ["sw-dot", "sw-fill"] }).map((f) => f.properties.id))], list = ids.map((id) => s.items.get(id)).filter(Boolean).sort((a, b) => b.rank - a.rank || a.ends - b.ends);
+        if (list.length > 1) choose(ctx, e.lngLat, list, "warnings here"); else if (list.length) ctx.openItem(list[0].id, { move: false });
+      };
+      const un = ["sw-dot", "sw-fill"].map((l) => ctx.pointer(l, click)); s.un = () => un.forEach((f) => f());
+    },
+    off(ctx) { const s = ctx.state; clearInterval(s.refresh); clearInterval(s.tick); if (s.off) s.off(); if (s.un) s.un(); if (s.filters) s.filters.remove(); s.filters = null; show(ctx.map, ["sw-fill", "sw-casing", "sw-line", "sw-dot"], false); },
+  });
+
   /* ---------- US severe weather alerts (NWS) ---------- */
   const SEV = { Extreme: [4, "#e03131", "Extreme"], Severe: [3, "#f76707", "Severe"], Moderate: [2, "#fcc419", "Moderate"] }, SEV_MIN = [1, "#74c0fc", "Minor"];
   Earthdar.register({

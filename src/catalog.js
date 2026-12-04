@@ -10,6 +10,7 @@
 //         noCommercial (true when the data license FORBIDS commercial use outright, not merely unconfirmed: a page with such a layer gets no Gear links)
 // PAGE    slug (URL /<slug>), title (H1 and <title>), menu (2-3 words), description (one plain sentence, the meta description), cat,
 //         layers (switched on when the page opens), extras (related layers offered as tabs; regional ones only near their region),
+//         on (optional: ids of extras that are switched on when the page opens, like the storm warnings on /radar; they stay in the Extras row and the visitor can switch them off for good),
 //         view { center: [lng, lat], zoom } (zoom is for a ~730 px high map and is scaled for smaller screens when it shows the whole globe),
 //         tag (one short word on the tile), keywords (place and topic words for the search box), params (per-layer options for this page),
 //         seoTitle (the <title>, 60 characters at most; the H1 above stays short), keywords also feed the SEO notes in research/seo-keywords.md,
@@ -20,6 +21,7 @@
 
 import { REGIONS } from "./radar-regions.js";
 import { SEASONAL } from "./seasonal.js";   // White Christmas, Snowfall and the Extremes pages: their layers, layer files and map pages
+import { SEVERE } from "./severe.js";       // the SPC severe weather outlook layer and page (the NWS storm warnings layer `storm-warn` is listed below)
 
 export const SITE = {
   name: "Earthdar",
@@ -33,7 +35,7 @@ export const SITE = {
 export const CATEGORIES = [
   { slug: "weather-radar", name: "Radar", h1: "Weather Radar by Country and City", seoTitle: "Weather Radar by Country and City: Live Maps | Earthdar", description: "Weather radar maps by country: the US, Canada, the UK, Europe, Japan, Australia, India and more, with a radar page for 300 cities." },
   { slug: "weather", name: "Weather", h1: "Weather Maps", seoTitle: "Weather Maps: Radar, Wind, Satellite, Forecasts | Earthdar", description: "Radar, satellite, wind, temperature, rain and snow maps for the whole world, and live weather stations." },
-  { slug: "hazards", name: "Hazards", h1: "Hazard Maps", seoTitle: "Hazard Maps: Earthquakes, Hurricanes, Wildfires | Earthdar", description: "Earthquakes, hurricanes, wildfires, volcanoes, tsunamis, floods, droughts and official weather warnings worldwide." },
+  { slug: "hazards", name: "Hazards", h1: "Hazard Maps", seoTitle: "Hazard Maps: Earthquakes, Hurricanes, Wildfires | Earthdar", description: "Earthquakes, hurricanes, wildfires, volcanoes, tsunamis, floods, droughts, the severe weather outlook and official weather warnings worldwide." },
   { slug: "space", name: "Space", h1: "Space Maps", seoTitle: "Space Maps: Star Map, Moon Phase, ISS and Aurora | Earthdar", description: "A live star map, the solar system, the moon phase, the ISS and satellites, rocket launches, the aurora, eclipses, meteor showers and the clearest skies." },
   { slug: "ocean", name: "Ocean", h1: "Ocean Maps", seoTitle: "Ocean Maps: Waves, Tides, Buoys, Sea Temperature | Earthdar", description: "Waves, swell, surf, tides, buoys, sea temperature, sea ice and plankton." },
   { slug: "air", name: "Air", h1: "Air Quality Maps", seoTitle: "Air Quality Maps: Smoke, Dust and Haze | Earthdar", description: "Air quality stations, citizen sensors, wildfire smoke, dust, haze and nitrogen dioxide from monitoring networks and satellites." },
@@ -83,6 +85,7 @@ export const LAYERS = {
   events:     { cat: "hazards", label: "Natural Events", title: "NASA Natural Events", ads: true },
   gdacs:      { cat: "hazards", label: "Disaster Alerts", title: "UN and EU Disaster Alerts (GDACS)", ads: false },    // reuse terms not captured
   alerts:     { cat: "hazards", label: "US Alerts", title: "US Severe Weather Alerts", region: US, ads: true },
+  "storm-warn": { cat: "hazards", label: "Storm Warnings", title: "Tornado and Severe Thunderstorm Warnings (NWS)", ads: true },   // NWS storm-based warning polygons read by the browser from api.weather.gov: US government work, public domain; drawn only where the view is on US territory
   firewx:     { cat: "hazards", label: "Fire Weather", title: "Fire Weather Index (Hot-Dry-Windy)", ads: true },
   heat:       { cat: "hazards", label: "Heat Stress", title: "Heat Stress (WBGT)", ads: true },
   glofas:     { cat: "hazards", label: "River Floods", title: "River Flood Alerts (GloFAS)", ads: true },
@@ -224,7 +227,7 @@ export const LAYERS = {
 export const LAYER_FILES = {
   radar: ["radar"], hdradar: ["hdradar"],
   gibs: ["satellite", "infrared", "satrain", "snow", "clouds", "fires", "sst", "aerosol", "truecolor", "nightlights"],
-  forecast: ["forecast"], nowcast: ["nowcast"], hazards: ["events", "gdacs", "storms", "alerts"],
+  forecast: ["forecast"], nowcast: ["nowcast"], hazards: ["events", "gdacs", "storms", "alerts", "storm-warn"],
   space: ["aurora", "daynight", "satellites"], quakes: ["quakes"], flights: ["flights"],
   wind: ["wind", "temp", "pressure", "humidity", "cloudcover", "gusts"],
   indices: ["rain", "feels", "dewpoint", "snowlevel", "snowdepth", "visibility", "cape", "jet", "thickness", "firewx", "heat", "stargaze"],
@@ -252,11 +255,11 @@ const PAGE_DEFS = [
   // ================= Weather
   { slug: "radar", title: "World Weather Radar", seoTitle: "World Weather Radar: Live Global Radar Map | Earthdar", menu: "World Radar", cat: "weather", tag: "Live",
     description: "Free live world weather radar on a 3D globe: rain and snow anywhere, the last 2 hours of radar plus a 30-minute forecast. No sign-up needed.",
-    layers: ["radar"], extras: ["hdradar", "nowcast", "satrain", "forecast", "hk-rain", "sg-rain"], view: { center: [-60, 32], zoom: 2.2 },
+    layers: ["radar"], extras: ["storm-warn", "spc", "hdradar", "nowcast", "satrain", "forecast", "hk-rain", "sg-rain"], on: ["storm-warn"], view: { center: [-60, 32], zoom: 2.2 },
     keywords: "rain snow precipitation storm doppler world weather radar global full earth live map worldwide" },
   { slug: "hd-radar", title: "HD Weather Radar", seoTitle: "HD Weather Radar Map: US, Canada, Germany, Japan | Earthdar", menu: "HD Radar", cat: "weather", tag: "Live",
     description: "Sharp 1 km live weather radar for the United States, Canada, Germany and Japan, updated every few minutes. Free, no sign-up.",
-    layers: ["hdradar"], extras: ["radar", "nowcast", "forecast"], view: { center: [-96, 38], zoom: 3.6 },
+    layers: ["hdradar"], extras: ["storm-warn", "spc", "radar", "nowcast", "forecast"], on: ["storm-warn"], view: { center: [-96, 38], zoom: 3.6 },
     keywords: "nexrad mrms usa canada germany japan doppler hd radar high resolution live map" },
   { slug: "rain-next-2-hours", title: "Rain Radar: Next 2 Hours", seoTitle: "Rain Radar: Will It Rain in the Next 2 Hours? | Earthdar", menu: "Rain Soon", cat: "weather", tag: "Nowcast",
     description: "Will it rain soon? A rain radar forecast for the next 2 hours, built from how the radar rain is moving, with a minute-by-minute timeline for any spot.",
@@ -378,7 +381,7 @@ const PAGE_DEFS = [
     keywords: "gdacs un eu emergency drought flood cyclone alerts disaster map" },
   { slug: "weather-alerts", title: "Severe Weather Alerts Map", seoTitle: "Weather Alerts Map: Severe Weather Warnings | Earthdar", menu: "Weather Alerts", cat: "hazards", tag: "Live",
     description: "Weather alerts map: official severe weather warnings for the US, Canada, UK, Ireland, New Zealand, India, Africa and the Pacific on one map.",
-    layers: ["alerts"], extras: ["ca-alerts", "uk-warnings", "ie-warnings", "nz-alerts", "in-alerts", "af-alerts"], view: { center: [-98, 40], zoom: 3.2 },
+    layers: ["alerts"], extras: ["spc", "ca-alerts", "uk-warnings", "ie-warnings", "nz-alerts", "in-alerts", "af-alerts"], view: { center: [-98, 40], zoom: 3.2 },
     keywords: "us usa warnings watches tornado flood heat winter storm nws national weather service map alert" },
   { slug: "floods", title: "Flood Map: Satellite Flood Detection", menu: "Floods", cat: "hazards", tag: "Daily",
     description: "Flood water seen by the VIIRS and MODIS satellites over the last 3 days, with river flood alerts from GloFAS and England flood warnings.",
@@ -665,6 +668,10 @@ const PAGE_DEFS = [
 
 // ---- seasonal and extremes pages (src/seasonal.js)
 Object.assign(LAYERS, SEASONAL.LAYERS); Object.assign(LAYER_FILES, SEASONAL.LAYER_FILES); PAGE_DEFS.push(...SEASONAL.PAGES);
+
+// ---- the severe weather outlook layer and page (src/severe.js), listed in the Hazards menu right after the weather alerts map
+Object.assign(LAYERS, SEVERE.LAYERS); Object.assign(LAYER_FILES, SEVERE.LAYER_FILES);
+PAGE_DEFS.splice(PAGE_DEFS.findIndex((p) => p.slug === "weather-alerts") + 1, 0, ...SEVERE.PAGES);
 
 // ---- weather radar by country (generated from src/radar-regions.js; the 300+ city pages under /radar/<city> come from src/cities.js and are built by build-pages.mjs)
 const regionPage = (r) => {

@@ -36,9 +36,10 @@
                                            multi = every option is a toggle (value = an array, onChange(value, isOn, all)); option.color = a small square of the data color in front of the word;
                                            option.title = its tooltip; phone: false hides the group on a phone (the bar there is one row that scrolls sideways).
                                            With readout a text cell follows. Returns { set(key, value), get(key), readout(html, title?), remove() }.
-     ctx.setItems(items, { noun, label?, sorts: [[name, compare]], empty, onOpen(item) })
+     ctx.setItems(items, { noun, label?, sorts: [[name, compare]], empty, onOpen(item), quiet? })
                                            this layer's items as a LIST in the panel. Every layer has its own list: with more than one layer on, the core shows them in one list with a section
                                            per layer (label = the section name, default the layer's name); sort tabs are shared by name. A re-sent list keeps the scroll position. A List tab is added to the bar.
+                                           quiet = a list that never opens the panel by itself and is dropped again while it is empty (the storm warnings that are on by default on the radar pages).
                                            item = { id (unique on the page), lngLat, badge, badgeColor, badgeText? (default: black or white by contrast), title, sub, detail }; detail = an object or a function(item)
                                            called when the item opens (it may draw its own map state).
      ctx.openItem(id, { move? })           opens an item of any list in the panel (the map moves to it unless move is false); returns false when no list has it.
@@ -303,6 +304,7 @@
   }
   function syncListBtn() { if (listBtn) listBtn.setAttribute("aria-pressed", String(panelOpen() && P.mode === "list")); }
   function setItems(owner, newItems, opts) {
+    if (opts && opts.quiet && !newItems.length) return dropItems(owner);
     lists.set(owner, { items: newItems, opts: opts || {} }); P.list = true;
     if (!listBtn) {
       const w = document.createElement("div"); w.className = "dock-part list-tab";
@@ -311,7 +313,7 @@
       listBtn.onclick = () => { if (panelOpen() && P.mode === "list") closePanel(); else { store.set("list.closed", "0"); showList(); } };
     }
     if (P.mode === "list") showList(true);
-    else if (!P.mode && !phone() && store.get("list.closed", "0") !== "1") showList();
+    else if (!P.mode && !phone() && !(opts && opts.quiet) && store.get("list.closed", "0") !== "1") showList();
     syncListBtn();
   }
   function dropItems(owner) {
@@ -615,7 +617,7 @@
      One row per product in the layer list (src/products.js). A product has views (connected tabs in the legend row: Visible | Infrared ...), sources (ONE cell in the
      legend row that opens a menu; the first is "Auto", which picks the best source for the place in view) and may sit in the Extras row. Underneath it switches the
      layers (radar, hdradar, gibs ...) on and off; they keep their ids, so ?layers=hdradar, stored state and Earthdar.activate("hdradar") are forwarded (PRO.fwd).
-     <script id="earthdar-products">: { start: [keys on at open], std: [keys], extras: [keys], open: { key: { view?, views?, source? } }, fwd: { layerId: [key, role, viewOrSourceKey] },
+     <script id="earthdar-products">: { start: [keys on at open], soft: [keys of extras on at open that the visitor can switch off for good], std: [keys], extras: [keys], open: { key: { view?, views?, source? } }, fwd: { layerId: [key, role, viewOrSourceKey] },
        products: { key: { label, tip, box?, multi?, layers?, views?: [{ key, label, tip, layers, params?, ads?, sources? }], sources?: [{ key, label, tip, layers?, params?, box?, ads?, name?, pick?, gate? }] } } }
      pick = how Auto chooses: { type: "box", rules: [{ box: [[w,s,e,n]...], minZoom?, name, layers?, params? }], fallback } or { type: "lon", rules: [{ lon, name, params }] } (nearest sub-satellite longitude)
      multi = the views are options that can be on together (Relief: 3D + Shading).
@@ -768,6 +770,10 @@
 
   // the layer list: standard rows, then one Extras row that opens the rest (check boxes)
   let proSig = "", extrasTouched = false;
+  // PRO.soft = the extras that a page switches on at open but lets the visitor switch off for good (the storm warnings on the radar pages)
+  const isSoft = (k) => !!(PRO && PRO.soft && PRO.soft.includes(k));
+  const softOff = () => { const a = store.get("off." + CFG.slug, "").split(",").filter(Boolean); return PRO && PRO.soft ? a.filter((k) => PRO.soft.includes(k)) : []; };
+  function softMark(k, off) { const a = softOff().filter((x) => x !== k); if (off) a.push(k); store.set("off." + CFG.slug, a.join(",")); }
   function renderProducts() {
     const nav = $("layers");
     const sig = PRO.std.concat(PRO.extras).map((k) => k + (pst[k] && pst[k].on ? 1 : 0)).join(",") + extrasOpen + extrasTouched;   // moves and idles call this often: redraw only on a change (a tooltip over a row must survive)
@@ -779,12 +785,12 @@
       const P = PRO.products[key], b = document.createElement("button");
       b.type = "button"; b.setAttribute("aria-pressed", String(!!(pst[key] && pst[key].on))); b.title = P.tip;
       b.innerHTML = "<span>" + esc(P.label) + "</span>" + (overlay ? '<i class="ck"></i>' : "");
-      b.onclick = () => { pst[key] && pst[key].on ? stopProduct(key) : startProduct(key, null, true); if (phone()) nav.classList.remove("open"); };
+      b.onclick = () => { const was = !!(pst[key] && pst[key].on); was ? stopProduct(key) : startProduct(key, null, true); if (isSoft(key)) softMark(key, was); if (phone()) nav.classList.remove("open"); };
       return b;
     };
     PRO.std.forEach((k) => nav.appendChild(row(k, false)));
     if (PRO.extras.length) {
-      const anyOn = PRO.extras.some((k) => pst[k] && pst[k].on), open = extrasOpen || (anyOn && !extrasTouched);   // opens by itself while an extra is on, until you close it
+      const anyOn = PRO.extras.some((k) => pst[k] && pst[k].on && !isSoft(k)), open = extrasOpen || (anyOn && !extrasTouched);   // opens by itself while an extra is on (not one the page itself switched on), until you close it
       const h = document.createElement("button");
       h.type = "button"; h.className = "xhead"; h.setAttribute("aria-expanded", String(open)); h.title = tr("ui.extras_tip", "Layers that are not part of the standard set, in one place");
       h.innerHTML = "<span>" + esc(tr("ui.extras", "Extras")) + "</span><b class=\"n\">" + PRO.extras.length + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + (open ? "M2 4l4 4 4-4z" : "M4 2l4 4-4 4z") + '"/></svg>';
@@ -878,7 +884,8 @@
         if (q) q.split(",").forEach((id) => { if (PRO.fwd[id] && PRO.products[PRO.fwd[id][0]]) { forward(id); linked = true; } else if (defs[id] && !PRO.fwd[id]) { activate(id); linked = true; } });
         if (!linked) {
           CFG.layers.filter((id) => !PRO.fwd[id] && defs[id]).forEach(activate);   // a layer with no product (the retired Point Forecast) runs as before
-          PRO.start.forEach((k) => startProduct(k));
+          const off = softOff();   // a default-on extra that the visitor switched off stays off (earthdar.off.<slug>)
+          PRO.start.forEach((k) => { if (!off.includes(k)) startProduct(k); });
           store.get("on." + CFG.slug, "").split(",").forEach((id) => { const f = PRO.fwd[id]; if (f && PRO.products[f[0]] && !(pst[f[0]] && pst[f[0]].on)) startProduct(f[0]); });
         }
       }

@@ -1,0 +1,67 @@
+436 
+WFUS54 KMEG 010009
+TORMEG
+ARC035-077-107-123-MSC033-137-143-010100-
+/O.NEW.KMEG.TO.W.0041.230401T0009Z-230401T0100Z/
+
+BULLETIN - EAS ACTIVATION REQUESTED
+Tornado Warning
+National Weather Service Memphis TN
+709 PM CDT Fri Mar 31 2023
+
+The National Weather Service in Memphis has issued a
+
+* Tornado Warning for...
+  Eastern Lee County in eastern Arkansas...
+  Southeastern St. Francis County in eastern Arkansas...
+  Northeastern Phillips County in eastern Arkansas...
+  Southwestern Crittenden County in eastern Arkansas...
+  Western DeSoto County in northwestern Mississippi...
+  Tunica County in northwestern Mississippi...
+  Northwestern Tate County in northwestern Mississippi...
+
+* Until 800 PM CDT.
+    
+* At 708 PM CDT, a confirmed large and extremely dangerous tornado
+  was located near St Francis National Park, moving east at 55 mph.
+
+  This is a PARTICULARLY DANGEROUS SITUATION. TAKE COVER NOW!
+
+  HAZARD...Damaging tornado.
+
+  SOURCE...Radar confirmed tornado.
+
+  IMPACT...You are in a life-threatening situation. Flying debris 
+           may be deadly to those caught without shelter. Mobile 
+           homes will be destroyed. Considerable damage to homes, 
+           businesses, and vehicles is likely and complete 
+           destruction is possible.
+
+* Locations impacted include...
+  Hernando, Marianna, Hughes, St Francis National Park, Helena-West
+  Helena, Coldwater, Walls, Tunica, Horseshoe Lake, Lexa, Lake
+  Cormorant, Eudora, Brickeys, North Tunica, Arkabutla, Pinckney,
+  Phillipp, Robinsonville, Lagrange and Cody.
+
+PRECAUTIONARY/PREPAREDNESS ACTIONS...
+
+To repeat, a large, extremely dangerous and potentially deadly
+tornado is on the ground. To protect your life, TAKE COVER NOW! Move
+to a storm shelter or an interior room on the lowest floor of a
+sturdy building. Avoid windows. If you are outdoors, in a mobile
+home, or in a vehicle, move to the closest substantial shelter and
+protect yourself from flying debris.
+
+&&
+
+LAT...LON 3499 9044 3499 9015 3470 8993 3454 9075
+      3477 9085
+TIME...MOT...LOC 0008Z 249DEG 47KT 3464 9066 
+
+TORNADO...OBSERVED
+TORNADO DAMAGE THREAT...CONSIDERABLE
+MAX HAIL SIZE...1.75 IN
+
+$$
+ 
+SMW

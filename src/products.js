@@ -11,8 +11,9 @@
 // Used by src/catalog.js (pageProducts), build-pages.mjs (inlines it into every map page) and tools/check-catalog.mjs (every layer has a product).
 
 import { SEASONAL } from "./seasonal.js";
+import { SEVERE } from "./severe.js";
 
-const US = [[-170, 17, -64, 72]];
+const US =[[-170, 17, -64, 72]];
 const AFRICA = [-20, -36, 52, 38], SOUTH_ASIA = [60, 5, 100, 38], OCEANIA = [110, -50, 180, 0], SE_ASIA = [90, -12, 141, 25], CARIBBEAN = [-90, 8, -58, 28];
 
 export const PRODUCTS = {
@@ -272,6 +273,7 @@ export const PRODUCTS = {
 };
 
 SEASONAL.extendProducts(PRODUCTS);   // the White Christmas, Extremes and Snowfall rows (src/seasonal.js)
+SEVERE.extendProducts(PRODUCTS);     // the Storm Warnings and Severe Outlook rows (src/severe.js)
 
 // layers that no longer have a row of their own and are not folded into a product
 export const RETIRED = { forecast: "Point Forecast: already built in (a click on any weather map opens the place forecast); the no-op layer leaves the list for good" };
@@ -392,6 +394,13 @@ export function pageProducts(page) {
     if (f.role === "retired" || std.includes(f.product)) continue;
     add(PRODUCTS[f.product].std ? std : extras, f.product);
   }
+  // `on`: extras the page switches on at open (the storm warnings on /radar). They stay in the Extras row, and the visitor can switch them off for good (core.js: PRO.soft)
+  const soft = [];
+  for (const id of page.on || []) {
+    const f = FATE[id]; if (!f) throw new Error(page.slug + ": layer without a product: " + id);
+    if (f.role === "retired" || !(std.includes(f.product) || extras.includes(f.product))) throw new Error(page.slug + ": `on` names " + id + " but the page does not offer it");
+    add(start, f.product); add(soft, f.product);
+  }
   const products = {}, drop = [];
   for (const k of std.concat(extras)) {
     const pj = productFor(k, ads);
@@ -406,5 +415,5 @@ export function pageProducts(page) {
   for (const k of Object.keys(open)) if (!Object.keys(open[k]).length || !products[k]) delete open[k];
   const fwd = {};
   for (const k of Object.keys(products)) for (const [id, how] of Object.entries(PRODUCTS[k].absorbs)) { const f = FATE[id]; fwd[id] = [k, f.role, f.key]; void how; }
-  return { start: kept(start), std: kept(std), extras: kept(extras), products, open, fwd };
+  return { start: kept(start), soft: kept(soft).filter((k) => extras.includes(k)), std: kept(std), extras: kept(extras), products, open, fwd };
 }
