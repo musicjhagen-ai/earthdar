@@ -8,7 +8,7 @@ binding = "ASSETS"
 # Every page is a static file built by `node build-pages.mjs` (/radar is public/radar.html, / is public/index.html): static files cost nothing and
 # have no request limit, while the free Workers plan allows 100,000 Worker requests a day. The Worker therefore runs only for the data routes below
 # (/data/<prefix>/* is read from the R2 bucket GFS under the key <prefix>/*; /data/warnings/* is written by the cron below; /data/static/* is a plain static file).
-run_worker_first = ["/api/*", "/data/gfs/*", "/data/radio/*", "/data/cams/*", "/data/traffic/*", "/data/ev/*", "/data/air/*", "/data/waves/*", "/data/warnings/*", "/data/site.json", "/ads.txt", "/owner", "/owner/*", "/hurricanes/*", "/earthquakes/*", "/sitemap-events.xml"]
+run_worker_first = ["/api/*", "/data/gfs/*", "/data/radio/*", "/data/cams/*", "/data/traffic/*", "/data/ev/*", "/data/air/*", "/data/waves/*", "/data/aurora/*", "/data/warnings/*", "/data/site.json", "/ads.txt", "/owner", "/owner/*", "/hurricanes/*", "/earthquakes/*", "/sitemap-events.xml"]
 # /hurricanes/<year>[/<name>], /earthquakes/<...> and /sitemap-events.xml are event pages filled from R2 by the Worker (src/events-route.js; /hurricanes
 # and /earthquakes themselves stay static files). Each is cached at the edge, so a page costs one Worker request.
 # an unknown address gets public/404.html with status 404

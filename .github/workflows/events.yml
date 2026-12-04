@@ -2,6 +2,9 @@ name: Event pages (storms and earthquakes)
 # Keeps the data of the Worker-served event pages in R2 (pipeline/events/build-events.mjs, src/events-route.js):
 #   events/quakes/*   every run (hourly): USGS quakes of magnitude 6+ or significance 600+ since 2024 (public domain)
 #   events/storms/*   every 3 hours (and on a manual run): NOAA IBTrACS, NOAA NHC best tracks, JTWC warnings (public domain)
+#   aurora (pipeline/aurora/build-aurora.mjs, before the push step): NOAA SWPC Kp forecast, OVATION, solar wind and NOAA GFS cloud cover sampled at the places of the
+#                northern and southern lights city pages -> R2 aurora/state.json (the pages), aurora/alert.json (the storm alert state: the push step and other features read it).
+#                Its own step: a NOAA outage never fails the events build, and the push step still runs.
 #   push alerts (pipeline/push/send-push.mjs, after the build): web push to the browsers that switched alerts on (R2 push/*); needs the secret
 #                VAPID_PRIVATE_KEY, without it a dry run that sends and writes nothing. Its own step, so a push problem never fails the events build.
 # Plain Node 22; only the push step installs one npm package (web-push). Only changed files are written (a quiet hour writes nothing).
@@ -26,7 +29,13 @@ jobs:
           sparse-checkout: |
             pipeline/events
             pipeline/push
+            pipeline/aurora
+            pipeline/lib
             src/events.js
+            src/aurora-alert.js
+            src/aurora-lib.js
+            src/aurora-places.js
+            public/js/aurora-calc.js
             package.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
@@ -39,6 +48,13 @@ jobs:
           ONLY=quakes
           if [ "$(( $(date -u +%H) % 3 ))" = "0" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then ONLY=storms,quakes; fi
           node pipeline/events/build-events.mjs --only "$ONLY" --out events-out --upload ${{ inputs.full && '--full' || '' }}
+      - name: Aurora state and storm alert
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/aurora/build-aurora.mjs
       - name: Push alerts
         if: ${{ !cancelled() }}
         continue-on-error: true

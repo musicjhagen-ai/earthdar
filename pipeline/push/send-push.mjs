@@ -9,12 +9,17 @@
 // per browser: { <id>: { <event key>: time } }, kept 45 days), push/meta.json ({ count }: src/push.js refuses new browsers at 20,000).
 // Alerts: a named storm that is active within 500 km; a quake of magnitude 6+ within 300 km or 7+ within 1,000 km in the last 6 hours; aurora when the
 // Kp forecast for the next 12 hours reaches the browser's geomagnetic latitude, in its evening or night, once a night. A browser whose push service
-// answers 404 or 410 is deleted. Without VAPID_PRIVATE_KEY (GitHub secret) it runs as a dry run: it reads and reports, sends and writes nothing.
+// answers 404 or 410 is deleted. An aurora STORM (Kp 6+ forecast or reached, a G2+ watch, a surge of OVATION power: R2 aurora/alert.json, written by
+// pipeline/aurora/build-aurora.mjs just before this step) gets one alert per storm and browser (key "aurora-storm:<storm id>", src/aurora-alert.js
+// stormAlertFor) to the browsers that asked for aurora alerts and are far enough north or south to see it; it replaces that night's ordinary aurora
+// alert and a tap opens the nearest city page (/northern-lights/<city>). Without VAPID_PRIVATE_KEY (GitHub secret) it runs as a dry run: it reads and reports, sends and writes nothing.
 // --test <id> sends one test alert to that browser only (no sent log). Nothing here prints a key or a whole push address.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
 import webpush from "web-push";
 import { stormTerm, classShort, stormPath, quakePlace, magText } from "../../src/events.js";
+import { geomagLat, reach } from "../../src/aurora-lib.js";
+import { stormAlertFor, auroraUrl } from "../../src/aurora-alert.js";   // the aurora storm alert (state: R2 aurora/alert.json, written by pipeline/aurora/build-aurora.mjs)
 
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i < 0 ? d : process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : true; };
 const DIR = arg("dir", null), TEST = arg("test", null), KEY_FILE = arg("key-file", null);
@@ -86,11 +91,10 @@ function km(lat1, lon1, lat2, lon2) {
   const a = Math.sin((lat2 - lat1) * RAD / 2) ** 2 + Math.cos(lat1 * RAD) * Math.cos(lat2 * RAD) * Math.sin((lon2 - lon1) * RAD / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
 }
-// geomagnetic latitude on a centered dipole (IGRF-14 pole for 2025: 80.8 N, 72.6 W)
-const POLE_LAT = 80.8 * RAD, POLE_LON = -72.6 * RAD;
-const magLat = (lat, lon) => Math.asin(Math.sin(lat * RAD) * Math.sin(POLE_LAT) + Math.cos(lat * RAD) * Math.cos(POLE_LAT) * Math.cos(lon * RAD - POLE_LON)) / RAD;
-// how far toward the equator an aurora can be seen low in the sky (the oval's edge, 66.5 - 2 per Kp step, plus about 3 degrees of view)
-export const auroraReach = (kp) => 66.5 - 2.05 * kp - 3;
+// geomagnetic latitude (an eccentric dipole of the IGRF) and how far toward the equator an aurora can be seen low in the sky (the oval's edge, 66.5 - 2.05 per
+// Kp step, plus about 3 degrees of view): the same functions as the "Kp needed" of the city pages (public/js/aurora-calc.js, src/aurora-lib.js)
+const magLat = geomagLat;
+export const auroraReach = reach;
 const round10 = (x) => (x < 100 ? Math.round(x / 10) * 10 || 10 : Math.round(x / 10) * 10);
 
 /* ---------------------------------------------------------------- the alerts of one browser */
@@ -115,12 +119,14 @@ export function alertsFor(sub, ev, now) {
       if ((q.mag >= 7 && d <= QUAKE7_KM) || (q.mag >= 6 && d <= QUAKE6_KM)) out.push({ key: "quake:" + q.id, ttl: 3 * 3600, urgency: "high", payload: { title: quakeText(q, d), url: "/earthquakes/" + q.slug, tag: "quake-" + q.id } });
     }
   }
-  if (sub.c.aurora && ev.kp != null && ev.kp >= 3) {
+  const stormAlert = stormAlertFor(sub, ev.aurora, now);   // a storm (Kp 6+, G2 watch, power surge) gets its own alert, once per storm; it replaces the nightly one
+  if (stormAlert) out.push(stormAlert);
+  else if (sub.c.aurora && ev.kp != null && ev.kp >= 3) {
     const local = new Date(now + sub.lon / 15 * 3600e3), h = local.getUTCHours();
     if (h >= 17 || h < 3) {
       const night = new Date(local.getTime() - 12 * 3600e3).toISOString().slice(0, 10);
       if (Math.abs(magLat(sub.lat, sub.lon)) >= auroraReach(ev.kp))
-        out.push({ key: "aurora:" + night, ttl: 6 * 3600, urgency: "normal", payload: { title: "Aurora tonight · Kp " + Math.round(ev.kp) + " forecast", url: "/aurora", tag: "aurora" } });
+        out.push({ key: "aurora:" + night, ttl: 6 * 3600, urgency: "normal", payload: { title: "Aurora tonight · Kp " + Math.round(ev.kp) + " forecast", url: auroraUrl(sub.lat, sub.lon), tag: "aurora" } });
     }
   }
   return out;
@@ -129,7 +135,7 @@ export function alertsFor(sub, ev, now) {
 /* ---------------------------------------------------------------- events */
 async function events(store, subs, now) {
   const want = (k) => subs.some((s) => s.c[k]);
-  const ev = { storms: [], quakes: [], kp: null };
+  const ev = { storms: [], quakes: [], kp: null, aurora: null };
   if (want("storms")) {
     const idx = (await store.get("events/storms/index.json")) || { storms: [] };
     const act = idx.storms.filter((s) => s.active && s.last && now - Date.parse(s.end) < 2 * 864e5);
@@ -152,6 +158,8 @@ async function events(store, subs, now) {
         .filter((x) => Number.isFinite(x.kp) && x.t + 3 * 3600e3 > now && x.t < now + 12 * 3600e3);
       if (kps.length) ev.kp = Math.max(...kps.map((x) => x.kp));
     } catch (e) { log("::warning::Kp forecast:", e.message); }
+    // the storm state written by pipeline/aurora/build-aurora.mjs (the step before this one): active, storm id, peak Kp; ignored when it is more than 3 hours old
+    try { const a = await store.get("aurora/alert.json"); ev.aurora = a && a.v === 1 && now - Date.parse(a.updated) < 3 * 3600e3 ? a : null; } catch (e) { log("::warning::aurora/alert.json:", e.message); }
   }
   return ev;
 }
@@ -195,7 +203,7 @@ if (TEST) {
   jobs.push([id, { key: "test", ttl: 600, urgency: "normal", payload: { title: "Earthdar test alert", url: "/radar", tag: "test" } }]);
 } else {
   const list = Object.values(subs);
-  const ev = list.length ? await events(store, list, now) : { storms: [], quakes: [], kp: null };
+  const ev = list.length ? await events(store, list, now) : { storms: [], quakes: [], kp: null, aurora: null };
   log("events: active storms", ev.storms.length, "· recent M6+ quakes", ev.quakes.length, "· Kp next 12 h", ev.kp);
   for (const [id, s] of Object.entries(subs)) for (const a of alertsFor(s, ev, now)) if (!(sent[id] && sent[id][a.key])) jobs.push([id, a]);
 }
@@ -210,7 +218,7 @@ await pool(jobs, 10, async ([id, a]) => {
   try {
     await webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify(a.payload), { TTL: a.ttl, urgency: a.urgency, timeout: 20000 });
     ok++;
-    if (a.key !== "test") { (sent[id] = sent[id] || {})[a.key] = now; sentChanged = true; }
+    if (a.key !== "test") { (sent[id] = sent[id] || {})[a.key] = now; for (const k of a.also || []) sent[id][k] = now; sentChanged = true; }   // also: the nightly alert a storm alert replaces
   } catch (e) {
     if (e.statusCode === 404 || e.statusCode === 410) {
       gone++; delete subs[id]; delete sent[id]; indexChanged = sentChanged = true;

@@ -1,0 +1,150 @@
+// The places that get a "Northern lights tonight" page (/northern-lights/<slug>) or a "Southern lights tonight" page (/southern-lights/<slug>): where people
+// search for the aurora. One list for the page builder (src/aurora-pages.js), the data job (pipeline/aurora/build-aurora.mjs: OVATION and cloud cover per place)
+// and the push sender (the nearest page for an alert). Add a place here and run the build; the data job picks it up on its next run.
+//   slug, name (full: the name when two places share one, used in titles and text), cc, country (the hub's group), region, lat, lon (degrees, the city center), tz (IANA, for the local times),
+//   note (one sentence: where to look from, kept to what is generally known), tour (a GetYourGuide search, only where such tours are sold)
+export const PLACES = [
+  // ---- United States
+  { slug: "fairbanks", name: "Fairbanks", cc: "US", country: "United States", region: "Alaska", lat: 64.838, lon: -147.716, tz: "America/Anchorage", tour: "northern lights tour Fairbanks",
+    note: "Cleary Summit and Murphy Dome, both north of town, sit above the city lights." },
+  { slug: "anchorage", name: "Anchorage", cc: "US", country: "United States", region: "Alaska", lat: 61.218, lon: -149.9, tz: "America/Anchorage", tour: "northern lights tour Anchorage",
+    note: "Eklutna Lake, Hatcher Pass and the roads north toward Talkeetna have dark northern horizons." },
+  { slug: "seattle", name: "Seattle", cc: "US", country: "United States", region: "Washington", lat: 47.606, lon: -122.332, tz: "America/Los_Angeles",
+    note: "Face north from a place away from the city: Hurricane Ridge in Olympic National Park or the Skagit Valley give a darker northern sky." },
+  { slug: "portland-oregon", name: "Portland", full: "Portland, Oregon", cc: "US", country: "United States", region: "Oregon", lat: 45.515, lon: -122.678, tz: "America/Los_Angeles",
+    note: "The Oregon coast and the high desert east of the Cascades are darker than the Willamette Valley." },
+  { slug: "denver", name: "Denver", cc: "US", country: "United States", region: "Colorado", lat: 39.739, lon: -104.99, tz: "America/Denver",
+    note: "Rocky Mountain National Park and the Pawnee National Grassland to the north have darker horizons." },
+  { slug: "fargo", name: "Fargo", cc: "US", country: "United States", region: "North Dakota", lat: 46.877, lon: -96.79, tz: "America/Chicago",
+    note: "The flat horizon north of town is ideal: drive out of the city onto any quiet section road and face north." },
+  { slug: "minneapolis", name: "Minneapolis", cc: "US", country: "United States", region: "Minnesota", lat: 44.978, lon: -93.265, tz: "America/Chicago",
+    note: "The Twin Cities glow washes out the north: Lake Mille Lacs and the north woods are one to two hours away." },
+  { slug: "duluth", name: "Duluth", cc: "US", country: "United States", region: "Minnesota", lat: 46.787, lon: -92.1, tz: "America/Chicago",
+    note: "Lake Superior's North Shore, from Gooseberry Falls State Park north, has wide dark skies." },
+  { slug: "marquette", name: "Marquette", cc: "US", country: "United States", region: "Michigan", lat: 46.543, lon: -87.396, tz: "America/Detroit",
+    note: "Presque Isle Park and the Lake Superior shore north of town give open views over the water." },
+  { slug: "milwaukee", name: "Milwaukee", cc: "US", country: "United States", region: "Wisconsin", lat: 43.039, lon: -87.906, tz: "America/Chicago",
+    note: "The Northern Kettle Moraine State Forest, about an hour northwest, has open dark spots." },
+  { slug: "chicago", name: "Chicago", cc: "US", country: "United States", region: "Illinois", lat: 41.878, lon: -87.63, tz: "America/Chicago",
+    note: "Lake Michigan is dark water to the east: for a northern view, go to a state park well north of the city." },
+  { slug: "detroit", name: "Detroit", cc: "US", country: "United States", region: "Michigan", lat: 42.331, lon: -83.046, tz: "America/Detroit",
+    note: "Michigan's Thumb, around Port Austin about two hours north, has far darker skies than the metro area." },
+  { slug: "new-york-city", name: "New York City", cc: "US", country: "United States", region: "New York", lat: 40.713, lon: -74.006, tz: "America/New_York",
+    note: "The Catskills are the nearest dark skies to the north." },
+  { slug: "boston", name: "Boston", cc: "US", country: "United States", region: "Massachusetts", lat: 42.36, lon: -71.059, tz: "America/New_York",
+    note: "Plum Island on the coast and the hills around Mount Monadnock in New Hampshire are the nearest darker spots." },
+  { slug: "portland-maine", name: "Portland", full: "Portland, Maine", cc: "US", country: "United States", region: "Maine", lat: 43.661, lon: -70.255, tz: "America/New_York",
+    note: "Go inland away from the coastal glow: the lakes of western Maine and Acadia National Park to the northeast have dark skies." },
+  // ---- Canada
+  { slug: "yellowknife", name: "Yellowknife", cc: "CA", country: "Canada", region: "Northwest Territories", lat: 62.454, lon: -114.372, tz: "America/Yellowknife", tour: "northern lights tour Yellowknife",
+    note: "The Ingraham Trail and Prelude Lake, east of town, give a dark sky over the water." },
+  { slug: "whitehorse", name: "Whitehorse", cc: "CA", country: "Canada", region: "Yukon", lat: 60.721, lon: -135.055, tz: "America/Whitehorse", tour: "northern lights tour Whitehorse",
+    note: "Fish Lake and Takhini Hot Springs, both outside town, are well-known places to watch." },
+  { slug: "inuvik", name: "Inuvik", cc: "CA", country: "Canada", region: "Northwest Territories", lat: 68.36, lon: -133.723, tz: "America/Inuvik", tour: "northern lights tour Inuvik",
+    note: "Inuvik is far north of the Arctic Circle: the sky is dark enough from late summer to spring." },
+  { slug: "churchill", name: "Churchill", cc: "CA", country: "Canada", region: "Manitoba", lat: 58.768, lon: -94.165, tz: "America/Winnipeg", tour: "northern lights tour Churchill",
+    note: "Churchill sits under the oval on Hudson Bay: any spot at the edge of town with a northern view works." },
+  { slug: "edmonton", name: "Edmonton", cc: "CA", country: "Canada", region: "Alberta", lat: 53.546, lon: -113.494, tz: "America/Edmonton",
+    note: "Elk Island National Park, east of the city, is a Dark Sky Preserve with open northern views." },
+  { slug: "calgary", name: "Calgary", cc: "CA", country: "Canada", region: "Alberta", lat: 51.045, lon: -114.057, tz: "America/Edmonton",
+    note: "Go north of the city onto the open prairie: Calgary's glow fills the south and the north horizon stays dark." },
+  { slug: "saskatoon", name: "Saskatoon", cc: "CA", country: "Canada", region: "Saskatchewan", lat: 52.158, lon: -106.67, tz: "America/Regina",
+    note: "The flat horizon is ideal: drive north of the city lights onto any quiet grid road." },
+  { slug: "winnipeg", name: "Winnipeg", cc: "CA", country: "Canada", region: "Manitoba", lat: 49.895, lon: -97.138, tz: "America/Winnipeg",
+    note: "Birds Hill Provincial Park and the roads north of the Perimeter Highway have dark northern horizons." },
+  { slug: "toronto", name: "Toronto", cc: "CA", country: "Canada", region: "Ontario", lat: 43.653, lon: -79.383, tz: "America/Toronto",
+    note: "Torrance Barrens Dark-Sky Preserve in Muskoka, about two hours north, is the nearest big dark sky." },
+  { slug: "vancouver", name: "Vancouver", cc: "CA", country: "Canada", region: "British Columbia", lat: 49.283, lon: -123.121, tz: "America/Vancouver",
+    note: "Go north of the city on the Sea to Sky Highway toward Squamish for a darker horizon." },
+  // ---- United Kingdom and Ireland
+  { slug: "lerwick", name: "Lerwick", cc: "GB", country: "United Kingdom", region: "Shetland", lat: 60.155, lon: -1.145, tz: "Europe/London",
+    note: "Shetland is one of the best places in the UK: the cliffs at Eshaness, northwest of Lerwick, have wide northern views." },
+  { slug: "inverness", name: "Inverness", cc: "GB", country: "United Kingdom", region: "Scotland", lat: 57.478, lon: -4.225, tz: "Europe/London", tour: "northern lights tour Inverness",
+    note: "Across the firth, the Black Isle and the coast toward Tain have open northern horizons." },
+  { slug: "aberdeen", name: "Aberdeen", cc: "GB", country: "United Kingdom", region: "Scotland", lat: 57.15, lon: -2.094, tz: "Europe/London",
+    note: "Cairngorms National Park, an International Dark Sky Park, is about an hour and a half west." },
+  { slug: "glasgow", name: "Glasgow", cc: "GB", country: "United Kingdom", region: "Scotland", lat: 55.864, lon: -4.252, tz: "Europe/London",
+    note: "Galloway Forest Park, a Dark Sky Park about an hour and a half south, is the nearest large dark area." },
+  { slug: "edinburgh", name: "Edinburgh", cc: "GB", country: "United Kingdom", region: "Scotland", lat: 55.953, lon: -3.189, tz: "Europe/London", tour: "northern lights tour Edinburgh",
+    note: "Cramond and Granton look north across the Firth of Forth." },
+  { slug: "belfast", name: "Belfast", cc: "GB", country: "United Kingdom", region: "Northern Ireland", lat: 54.597, lon: -5.93, tz: "Europe/London",
+    note: "The north Antrim coast, from Ballintoy to Torr Head, is dark with a sea horizon to the north." },
+  { slug: "manchester", name: "Manchester", cc: "GB", country: "United Kingdom", region: "England", lat: 53.481, lon: -2.243, tz: "Europe/London",
+    note: "The Forest of Bowland, about an hour north, has dark sky sites." },
+  { slug: "london", name: "London", cc: "GB", country: "United Kingdom", region: "England", lat: 51.507, lon: -0.128, tz: "Europe/London",
+    note: "London's glow is huge: the north Norfolk coast faces north over the sea and is a few hours away." },
+  { slug: "dublin", name: "Dublin", cc: "IE", country: "Ireland", region: "Leinster", lat: 53.35, lon: -6.26, tz: "Europe/Dublin",
+    note: "Head north along the coast toward Skerries and Balbriggan for a darker northern horizon." },
+  // ---- Iceland, Greenland, the Nordic countries and Russia
+  { slug: "reykjavik", name: "Reykjavik", cc: "IS", country: "Iceland", region: "Capital Region", lat: 64.147, lon: -21.943, tz: "Atlantic/Reykjavik", tour: "northern lights tour Reykjavik",
+    note: "The Grótta lighthouse at the north end of the Seltjarnarnes peninsula and Thingvellir National Park, 45 minutes east, are popular places to watch." },
+  { slug: "nuuk", name: "Nuuk", cc: "GL", country: "Greenland", region: "Sermersooq", lat: 64.175, lon: -51.739, tz: "America/Nuuk", tour: "northern lights tour Nuuk",
+    note: "Nuuk sits under the oval: any dark spot outside the town lights works." },
+  { slug: "tromso", name: "Tromsø", cc: "NO", country: "Norway", region: "Troms", lat: 69.649, lon: 18.956, tz: "Europe/Oslo", tour: "northern lights tour Tromso",
+    note: "Prestvannet lake, on the edge of town, and Kvaløya island, west of the city, are popular places to watch." },
+  { slug: "alta", name: "Alta", cc: "NO", country: "Norway", region: "Finnmark", lat: 69.968, lon: 23.272, tz: "Europe/Oslo", tour: "northern lights tour Alta",
+    note: "Alta's inland climate is drier and clearer than the coast, which is why it calls itself the northern lights town." },
+  { slug: "longyearbyen", name: "Longyearbyen", cc: "NO", country: "Norway", region: "Svalbard", lat: 78.223, lon: 15.627, tz: "Arctic/Longyearbyen", tour: "northern lights tour Longyearbyen",
+    note: "The polar night lasts from mid-November to late January: it is dark at noon." },
+  { slug: "oslo", name: "Oslo", cc: "NO", country: "Norway", region: "Oslo", lat: 59.914, lon: 10.752, tz: "Europe/Oslo",
+    note: "Nordmarka, the forest just north of the city, has dark open spots." },
+  { slug: "abisko", name: "Abisko", cc: "SE", country: "Sweden", region: "Lapland", lat: 68.349, lon: 18.831, tz: "Europe/Stockholm", tour: "northern lights tour Abisko",
+    note: "Abisko is known for a dry patch of clear sky, and the Aurora Sky Station sits on Mount Nuolja above the town." },
+  { slug: "kiruna", name: "Kiruna", cc: "SE", country: "Sweden", region: "Lapland", lat: 67.855, lon: 20.225, tz: "Europe/Stockholm", tour: "northern lights tour Kiruna",
+    note: "Kiruna sits under the oval: any dark spot outside the town lights works." },
+  { slug: "stockholm", name: "Stockholm", cc: "SE", country: "Sweden", region: "Stockholm", lat: 59.329, lon: 18.069, tz: "Europe/Stockholm",
+    note: "Go north of the city into the Uppland countryside and face north." },
+  { slug: "rovaniemi", name: "Rovaniemi", cc: "FI", country: "Finland", region: "Lapland", lat: 66.503, lon: 25.729, tz: "Europe/Helsinki", tour: "northern lights tour Rovaniemi",
+    note: "Rovaniemi is on the Arctic Circle and under the oval: the Ounasvaara hill is a popular viewpoint." },
+  { slug: "ivalo", name: "Ivalo", cc: "FI", country: "Finland", region: "Lapland", lat: 68.657, lon: 27.539, tz: "Europe/Helsinki", tour: "northern lights tour Ivalo",
+    note: "Ivalo is about 300 km north of the Arctic Circle: the shore of Lake Inari has wide open views." },
+  { slug: "helsinki", name: "Helsinki", cc: "FI", country: "Finland", region: "Uusimaa", lat: 60.17, lon: 24.941, tz: "Europe/Helsinki",
+    note: "Nuuksio National Park, northwest of the city, is a darker spot to face north." },
+  { slug: "copenhagen", name: "Copenhagen", cc: "DK", country: "Denmark", region: "Capital Region", lat: 55.676, lon: 12.568, tz: "Europe/Copenhagen",
+    note: "Go north to the Zealand coast or the countryside away from the city and face north." },
+  { slug: "murmansk", name: "Murmansk", cc: "RU", country: "Russia", region: "Murmansk Oblast", lat: 68.971, lon: 33.075, tz: "Europe/Moscow",
+    note: "Murmansk is north of the Arctic Circle and under the oval; the coast at Teriberka is a favorite spot." },
+  // ---- the Baltics, Germany and the Netherlands
+  { slug: "tallinn", name: "Tallinn", cc: "EE", country: "Estonia", region: "Harju", lat: 59.437, lon: 24.754, tz: "Europe/Tallinn",
+    note: "Lahemaa National Park on the north coast has an open sea horizon to the north." },
+  { slug: "riga", name: "Riga", cc: "LV", country: "Latvia", region: "Riga", lat: 56.95, lon: 24.105, tz: "Europe/Riga",
+    note: "The coast of the Gulf of Riga, north of the city, gives a darker northern sky." },
+  { slug: "vilnius", name: "Vilnius", cc: "LT", country: "Lithuania", region: "Vilnius", lat: 54.687, lon: 25.28, tz: "Europe/Vilnius",
+    note: "Aukštaitija National Park, northeast of the city, has dark skies." },
+  { slug: "berlin", name: "Berlin", cc: "DE", country: "Germany", region: "Berlin", lat: 52.52, lon: 13.405, tz: "Europe/Berlin",
+    note: "Go north to the Müritz National Park or the Baltic coast for a clear horizon." },
+  { slug: "hamburg", name: "Hamburg", cc: "DE", country: "Germany", region: "Hamburg", lat: 53.551, lon: 9.994, tz: "Europe/Berlin",
+    note: "The North Sea and Baltic coasts of Schleswig-Holstein give open horizons to the north." },
+  { slug: "amsterdam", name: "Amsterdam", cc: "NL", country: "The Netherlands", region: "North Holland", lat: 52.37, lon: 4.896, tz: "Europe/Amsterdam",
+    note: "Texel and the other Wadden islands face north over the sea and are far darker than the mainland." },
+  // ---- the southern lights
+  { slug: "hobart", name: "Hobart", cc: "AU", country: "Australia", region: "Tasmania", lat: -42.882, lon: 147.327, tz: "Australia/Hobart", tour: "aurora australis tour Hobart",
+    note: "Bruny Island and the south-facing coast at Cockle Creek are dark with open southern horizons." },
+  { slug: "melbourne", name: "Melbourne", cc: "AU", country: "Australia", region: "Victoria", lat: -37.814, lon: 144.963, tz: "Australia/Melbourne",
+    note: "Face south over the water from Wilsons Promontory or Phillip Island." },
+  { slug: "christchurch", name: "Christchurch", cc: "NZ", country: "New Zealand", region: "Canterbury", lat: -43.532, lon: 172.636, tz: "Pacific/Auckland",
+    note: "Banks Peninsula faces south over the Pacific, and Lake Tekapo, about three hours away, is a Dark Sky Reserve." },
+  { slug: "dunedin", name: "Dunedin", cc: "NZ", country: "New Zealand", region: "Otago", lat: -45.879, lon: 170.503, tz: "Pacific/Auckland",
+    note: "The Otago Peninsula and the Catlins coast face south over the Pacific." },
+  { slug: "queenstown", name: "Queenstown", cc: "NZ", country: "New Zealand", region: "Otago", lat: -45.031, lon: 168.663, tz: "Pacific/Auckland",
+    note: "Go south along Lake Wakatipu to Kingston or Garston for a clear southern view." },
+  { slug: "invercargill", name: "Invercargill", cc: "NZ", country: "New Zealand", region: "Southland", lat: -46.413, lon: 168.354, tz: "Pacific/Auckland",
+    note: "Bluff, south of town, looks out over the sea toward Stewart Island, a Dark Sky Sanctuary." },
+];
+
+export const southern = (p) => p.lat < 0;
+/** the page of a place: /northern-lights/<slug> or /southern-lights/<slug> */
+export const placePath = (p) => (southern(p) ? "/southern-lights/" : "/northern-lights/") + p.slug;
+export const placeBySlug = Object.fromEntries(PLACES.map((p) => [p.slug, p]));
+
+const RAD = Math.PI / 180;
+/** great-circle distance in km */
+export function distKm(a, b) {
+  const h = Math.sin(((b.lat - a.lat) * RAD) / 2) ** 2 + Math.cos(a.lat * RAD) * Math.cos(b.lat * RAD) * Math.sin(((b.lon - a.lon) * RAD) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+/** the places of the same hemisphere nearest to a point, closest first */
+export function nearest(lat, lon, n = 6, exclude) {
+  const here = { lat, lon };
+  return PLACES.filter((p) => p.slug !== exclude && southern(p) === lat < 0).map((p) => [p, distKm(here, p)]).sort((a, b) => a[1] - b[1]).slice(0, n);
+}
