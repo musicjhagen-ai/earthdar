@@ -17,6 +17,7 @@
   <div class="spacer"></div>
   <nav class="tabs" id="nav" aria-label="Owner" hidden>
     <button type="button" data-view="stats" aria-pressed="true">Stats</button>
+    <button type="button" data-view="search" aria-pressed="false" title="Google Search Console">Search</button>
     <button type="button" data-view="ads" aria-pressed="false">Ads</button>
     <button type="button" id="logout" title="Sign out of this browser">Log out</button>
   </nav>
@@ -109,6 +110,43 @@
         <label class="fld" title="The Web Analytics site tag. Optional: when empty, the Worker looks it up from the beacon token."><span>Site tag</span><input id="a-tag" autocomplete="off" spellcheck="false"></label>
       </div>
       <div class="savebar"><button type="button" class="go" id="save-conn">Save</button><span class="note" id="conn-note"></span></div>
+    </div>
+  </section>
+
+  <section class="app" id="v-search" hidden>
+    <div class="toolbar">
+      <nav class="tabs" id="g-ranges" aria-label="Range">
+        <button type="button" data-range="7d" aria-pressed="false" title="Last 7 days">7 d</button>
+        <button type="button" data-range="28d" aria-pressed="true" title="Last 28 days">28 d</button>
+        <button type="button" data-range="3m" aria-pressed="false" title="Last 3 months">3 m</button>
+      </nav>
+      <span class="refresh">
+        <nav class="tabs" aria-label="Reload"><button type="button" id="g-refresh" aria-pressed="false" title="Load the numbers again from Google">Refresh</button></nav>
+        <span class="note" id="g-updated"></span>
+      </span>
+      <span class="note" id="g-note" title="Google Search Console: searches where earthdar.com showed up. Google's numbers run about 2 days behind."></span>
+    </div>
+    <div class="kpis g-kpis" id="g-kpis"></div>
+    <div class="panel">
+      <div class="phead">
+        <h2 id="g-series-h">Clicks per day</h2>
+        <nav class="tabs" id="g-metric" aria-label="Metric">
+          <button type="button" data-metric="c" aria-pressed="true" title="Clicks from Google Search to earthdar.com">Clicks</button>
+          <button type="button" data-metric="i" aria-pressed="false" title="Times earthdar.com showed up in results">Impressions</button>
+          <button type="button" data-metric="pos" aria-pressed="false" title="Average position in results (1 is the top)">Position</button>
+        </nav>
+      </div>
+      <div class="chart" id="g-chart"></div>
+    </div>
+    <div class="panel">
+      <div class="tabscroll"><nav class="tabs" id="g-dims" aria-label="Breakdown">
+        <button type="button" data-dim="query" aria-pressed="true" title="What people searched">Queries</button>
+        <button type="button" data-dim="page" aria-pressed="false" title="Pages shown in results">Pages</button>
+        <button type="button" data-dim="country" aria-pressed="false" title="Countries">Countries</button>
+        <button type="button" data-dim="device" aria-pressed="false" title="Devices">Devices</button>
+      </nav></div>
+      <div class="tablewrap"><table class="stats g-table"><thead><tr id="g-thead"></tr></thead><tbody id="g-tbody"></tbody></table></div>
+      <div class="tablefoot"><nav class="tabs" id="g-more-wrap" hidden><button type="button" id="g-more" aria-pressed="false">Show all</button></nav><span class="note" id="g-table-note"></span></div>
     </div>
   </section>
 

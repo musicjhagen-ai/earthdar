@@ -7,6 +7,7 @@
    Bindings: OWNER (R2 bucket earthdar-owner: settings, codes, lockout counters; no expiry rule), MAIL (send_email), GFS (read-only here: job times).
    Without OWNER the code falls back to the GFS bucket under owner/, but that bucket expires every object after 5 days, so the settings would vanish.
    Dev only: DEV_LOG_CODE=1 in .dev.vars prints the code to the console (and only on localhost). */
+import { gscRoute } from "./gsc.js";
 import {
   PLACEMENTS, SESSION_TTL, CODE_TTL, emptySite, normalizeSite, publicSite, adsTxt, jsonStore, verifyPassword, signToken, readToken, secretOk, ipKey,
   lockStatus, recordFailure, clearFailures, allowSend, createChallenge, checkCode, randomBytes, hex, parseStatsFilters, statsQuery, statsCacheKey, STAT_PANELS,
@@ -341,6 +342,7 @@ async function api(request, env, ctx, url) {
       return json({ ok: true, site: r.site });
     }
     if (route === "stats" && request.method === "GET") return stats(request, env, ctx, url);
+    if (route === "search" && request.method === "GET") return json(await gscRoute(env, ctx, url));
     if (route === "usage" && request.method === "GET") return json(await usage(env));
     if (route === "jobs" && request.method === "GET") return json(await jobs(env));
   } catch (e) { console.error("owner api " + route + ": " + (e && e.message)); return fail("Something went wrong", 500); }

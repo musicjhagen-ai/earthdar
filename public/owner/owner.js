@@ -1,5 +1,6 @@
-/* Owner dashboard: sign in (password, then the emailed code), Stats and Ads. Talks only to /api/owner/*; every number and setting lives on the server. */
+/* Owner dashboard: sign in (password, then the emailed code), Stats, Search (search.js) and Ads. Talks only to /api/owner/*; every number and setting lives on the server. */
 import * as S from "./stats-lib.js";
+import { createSearch } from "./search.js";
 
 (function () {
   "use strict";
@@ -35,12 +36,12 @@ import * as S from "./stats-lib.js";
   }
 
   /* ---------- views ---------- */
-  const VIEWS = ["setup", "login", "code", "stats", "ads"];
+  const VIEWS = ["setup", "login", "code", "stats", "search", "ads"];
   let view = "stats";
   function show(name) {
     $("boot").hidden = true;
     for (const v of VIEWS) $("v-" + v).hidden = v !== name;
-    const app = name === "stats" || name === "ads";
+    const app = name === "stats" || name === "search" || name === "ads";
     $("nav").hidden = !app;
     if (app) { view = name; $("nav").querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === name))); }
     const first = { login: "password", code: "code" }[name];
@@ -74,7 +75,7 @@ import * as S from "./stats-lib.js";
   });
   $("code-back").addEventListener("click", () => { say("m-login", ""); show("login"); });
   $("logout").addEventListener("click", async () => { try { await api("logout", {}, { quiet: true }); } catch (e) { /* the cookie is cleared by the server when it can */ } show("login"); });
-  $("nav").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) { show(b.dataset.view); if (b.dataset.view === "stats") loadStats(); } });
+  $("nav").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) { show(b.dataset.view); if (b.dataset.view === "stats") loadStats(); if (b.dataset.view === "search") G.load(); } });
 
   /* ---------- Stats ---------- */
   // state: range, metric, comparison, filters ([key, value], one per key, AND), the breakdown tab and its sort; the last answer is kept to repaint
@@ -412,6 +413,9 @@ import * as S from "./stats-lib.js";
   $("all-off").addEventListener("click", () => bulk(false));
   $("save-ads").addEventListener("click", () => save("ads-note"));
   $("save-conn").addEventListener("click", () => save("conn-note"));
+
+  /* ---------- Search (Google Search Console) ---------- */
+  const G = createSearch({ $, el, api, kpi, fmt, showTip, hideTip });
 
   /* ---------- start ---------- */
   // the owner's own visits are not counted: signing in marks this browser (every page reads earthdar.nocount and drops the analytics report)
