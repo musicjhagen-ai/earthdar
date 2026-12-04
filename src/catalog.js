@@ -22,6 +22,7 @@
 import { REGIONS } from "./radar-regions.js";
 import { SEASONAL } from "./seasonal.js";   // White Christmas, Snowfall and the Extremes pages: their layers, layer files and map pages
 import { SEVERE } from "./severe.js";       // the SPC severe weather outlook layer and page (the NWS storm warnings layer `storm-warn` is listed below)
+import { CAMERAS } from "./cameras.js";     // the speed camera and license plate camera layers and pages (src/cameras.js)
 
 export const SITE = {
   name: "Earthdar",
@@ -672,6 +673,10 @@ Object.assign(LAYERS, SEASONAL.LAYERS); Object.assign(LAYER_FILES, SEASONAL.LAYE
 // ---- the severe weather outlook layer and page (src/severe.js), listed in the Hazards menu right after the weather alerts map
 Object.assign(LAYERS, SEVERE.LAYERS); Object.assign(LAYER_FILES, SEVERE.LAYER_FILES);
 PAGE_DEFS.splice(PAGE_DEFS.findIndex((p) => p.slug === "weather-alerts") + 1, 0, ...SEVERE.PAGES);
+
+// ---- the speed camera and license plate camera layers and pages (src/cameras.js), listed in the Transport menu right after the traffic cameras
+Object.assign(LAYERS, CAMERAS.LAYERS); Object.assign(LAYER_FILES, CAMERAS.LAYER_FILES);
+PAGE_DEFS.splice(PAGE_DEFS.findIndex((p) => p.slug === "traffic-cameras") + 1, 0, ...CAMERAS.PAGES);
 
 // ---- weather radar by country (generated from src/radar-regions.js; the 300+ city pages under /radar/<city> come from src/cities.js and are built by build-pages.mjs)
 const regionPage = (r) => {

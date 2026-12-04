@@ -12,6 +12,7 @@
 
 import { SEASONAL } from "./seasonal.js";
 import { SEVERE } from "./severe.js";
+import { CAMERAS } from "./cameras.js";
 
 const US =[[-170, 17, -64, 72]];
 const AFRICA = [-20, -36, 52, 38], SOUTH_ASIA = [60, 5, 100, 38], OCEANIA = [110, -50, 180, 0], SE_ASIA = [90, -12, 141, 25], CARIBBEAN = [-90, 8, -58, 28];
@@ -274,6 +275,7 @@ export const PRODUCTS = {
 
 SEASONAL.extendProducts(PRODUCTS);   // the White Christmas, Extremes and Snowfall rows (src/seasonal.js)
 SEVERE.extendProducts(PRODUCTS);     // the Storm Warnings and Severe Outlook rows (src/severe.js)
+CAMERAS.extendProducts(PRODUCTS);   // the Speed Cameras and Plate Cameras rows (src/cameras.js)
 
 // layers that no longer have a row of their own and are not folded into a product
 export const RETIRED = { forecast: "Point Forecast: already built in (a click on any weather map opens the place forecast); the no-op layer leaves the list for good" };
