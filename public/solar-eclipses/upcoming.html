@@ -34,6 +34,7 @@
 <link rel="preload" href="/fonts/B612-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://earthdar.com/solar-eclipses/upcoming#page","url":"https://earthdar.com/solar-eclipses/upcoming","name":"Solar and Lunar Eclipses","description":"Every solar and lunar eclipse from 2026 to 2028: dates, times, paths of totality and where each one is seen, with a map for each.","isPartOf":{"@type":"WebSite","name":"Earthdar","url":"https://earthdar.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://earthdar.com/solar-eclipses/2026-02-17","name":"Annular solar eclipse, Feb 17, 2026"},{"@type":"ListItem","position":2,"url":"https://earthdar.com/solar-eclipses/2026-08-12","name":"Total solar eclipse, Aug 12, 2026"},{"@type":"ListItem","position":3,"url":"https://earthdar.com/solar-eclipses/2027-02-06","name":"Annular solar eclipse, Feb 6, 2027"},{"@type":"ListItem","position":4,"url":"https://earthdar.com/solar-eclipses/2027-08-02","name":"Total solar eclipse, Aug 2, 2027"},{"@type":"ListItem","position":5,"url":"https://earthdar.com/solar-eclipses/2028-01-26","name":"Annular solar eclipse, Jan 26, 2028"},{"@type":"ListItem","position":6,"url":"https://earthdar.com/solar-eclipses/2028-07-22","name":"Total solar eclipse, Jul 22, 2028"},{"@type":"ListItem","position":7,"url":"https://earthdar.com/lunar-eclipses/2026-03-03","name":"Total lunar eclipse, Mar 3, 2026"},{"@type":"ListItem","position":8,"url":"https://earthdar.com/lunar-eclipses/2026-08-28","name":"Partial lunar eclipse, Aug 28, 2026"},{"@type":"ListItem","position":9,"url":"https://earthdar.com/lunar-eclipses/2027-02-20","name":"Penumbral lunar eclipse, Feb 20, 2027"},{"@type":"ListItem","position":10,"url":"https://earthdar.com/lunar-eclipses/2027-07-18","name":"Penumbral lunar eclipse, Jul 18, 2027"},{"@type":"ListItem","position":11,"url":"https://earthdar.com/lunar-eclipses/2027-08-17","name":"Penumbral lunar eclipse, Aug 17, 2027"},{"@type":"ListItem","position":12,"url":"https://earthdar.com/lunar-eclipses/2028-01-12","name":"Partial lunar eclipse, Jan 12, 2028"},{"@type":"ListItem","position":13,"url":"https://earthdar.com/lunar-eclipses/2028-07-06","name":"Partial lunar eclipse, Jul 6, 2028"},{"@type":"ListItem","position":14,"url":"https://earthdar.com/lunar-eclipses/2028-12-31","name":"Total lunar eclipse, Dec 31, 2028"}]}},{"@type":"BreadcrumbList","@id":"https://earthdar.com/solar-eclipses/upcoming#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Earthdar","item":"https://earthdar.com/"},{"@type":"ListItem","position":2,"name":"Space","item":"https://earthdar.com/space"},{"@type":"ListItem","position":3,"name":"Solar Eclipses","item":"https://earthdar.com/solar-eclipses"},{"@type":"ListItem","position":4,"name":"Solar and Lunar Eclipses","item":"https://earthdar.com/solar-eclipses/upcoming"}]}]}</script>
 <link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/ticker.css">
 </head>
 <body class="is-site">
 <header class="bar">
@@ -41,6 +42,7 @@
   <nav class="tabs cats" aria-label="Categories"><a href="/weather-radar">Radar</a><a href="/weather">Weather</a><a href="/hazards">Hazards</a><a href="/space" aria-current="page">Space</a><a href="/ocean">Ocean</a><a href="/air">Air</a><a href="/radio">Radio</a><a href="/transport">Transport</a><a href="/earth">Earth</a></nav>
   <div class="spacer"></div>
 </header>
+<div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Today on Earth">Live</a><div class="tk-view" role="region" aria-label="Latest earthquakes and storms"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
 <main>
   <section class="head">
     <div class="head-in">
@@ -58,6 +60,7 @@
 </main>
 <footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>
 <script src="/js/finder.js"></script>
+<script src="/js/ticker.js" defer></script>
 <script src="/js/stats.js" defer></script>
 <script src="/js/ads.js" defer></script>
 </body>
