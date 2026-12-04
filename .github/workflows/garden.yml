@@ -1,0 +1,30 @@
+name: Growing zones and frost dates
+# Rebuilds public/data/static/garden-stations.json and garden-cities.json (pipeline/garden/build-garden.mjs) from NOAA data: the 1991-2020 U.S. Climate Normals (frost dates)
+# and the GHCN-Daily yearly lowest temperatures read through the NOAA Regional Climate Centers' ACIS service (growing zones). Both are public domain, no key.
+# The normals do not change until the 1996-2025 set (2031), so this runs by hand or once a year; it commits the two small files (about 1 MB) and the next deploy ships them.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 6 15 2 *"
+concurrency: { group: garden, cancel-in-progress: false }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the station and city files
+        run: node pipeline/garden/build-garden.mjs
+      - name: Test
+        run: node --test tools/garden.test.mjs
+      - name: Commit the new data
+        run: |
+          if git diff --quiet -- public/data/static/garden-stations.json public/data/static/garden-cities.json; then echo "no change"; exit 0; fi
+          git config user.name "earthdar-bot"; git config user.email "bot@earthdar.com"
+          git add public/data/static/garden-stations.json public/data/static/garden-cities.json
+          git commit -m "garden: refresh growing zone and frost date data"
+          git push

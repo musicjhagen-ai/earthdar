@@ -33,6 +33,7 @@ import { feedLinks } from "./src/today.js";   // Today on Earth: the Atom feed l
 import { skyPage } from "./src/sky-pages.js";   // the Space tool pages that are not maps (a catalog page with `tool`): Solar System, Moon Phase
 import { waterPages, WATER_DIRS, WATER_LINKS } from "./src/water-pages.js";   // /tap-water/<city>-<st> and their hub
 import { auroraPages, AURORA_DIRS, AURORA_LINKS } from "./src/aurora-pages.js";   // /northern-lights/<city>, /southern-lights/<city> and their hubs
+import { gardenPages, GARDEN_DIRS, GARDEN_LINKS } from "./src/garden-pages.js";   // /growing-zone/<city> and its hub (the maps: src/garden.js)
 import { CITIES as ECL27_CITIES, cityPage as eclipse27CityPage, hubData as eclipse27HubData, ECLIPSE2027_ADDRESSES } from "./src/eclipse2027-pages.js";   // /solar-eclipses/2027-08-02/<city>
 import { SEASONAL } from "./src/seasonal.js";
 import { SEVERE } from "./src/severe.js";   // the severe weather outlook page: its Gear kit, the links to it from related maps and the static category table under the map
@@ -58,7 +59,7 @@ for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_O
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
 const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "snow",
-  "ocean", "ocean-tides", "ocean-gibs", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water"];
+  "ocean", "ocean-tides", "ocean-gibs", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -197,11 +198,12 @@ function categoryPage(c) {
   ] };
   const links = isRadar ? '      <nav class="tabs" aria-label="Radar"><a href="/radar">World radar</a><a href="/radar/cities">All ' + CITIES.length + " cities</a></nav>" : "";
   const spaceLinks = c.slug === "space" ? '      <nav class="tabs" aria-label="Aurora">' + AURORA_LINKS.map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the aurora city pages
-  const hazardLinks = c.slug === "hazards" ? '      <nav class="tabs" aria-label="Severe weather">' + [["/severe-weather-outlook", "Severe weather outlook"], ["/weather-alerts", "Weather alerts"], ["/radar", "Radar with warnings"], ...WATER_LINKS].map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the severe weather pages, first on the Hazards hub
+  const earthLinks = c.slug === "earth" ? '      <nav class="tabs" aria-label="Growing zones">' + GARDEN_LINKS.map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the growing zone city pages
+  const hazardLinks = c.slug === "hazards" ? '      <nav class="tabs" aria-label="Severe weather">' + [["/severe-weather-outlook", "Severe weather outlook"], ["/weather-alerts", "Weather alerts"], ["/radar", "Radar with warnings"]].map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the severe weather pages, first on the Hazards hub
   const first = ps.slice(0, 1).map((p) => p.slug)[0];
   return fill(tpl("category.html"), {
     MARK, HEAD: head({ title, description: c.description, path: "/" + c.slug, jsonld, og: ps.some((p) => p.slug === "radar") ? "radar" : first, ogAlt: (c.h1 || c.name) + " on Earthdar" }),
-    BRAND, CATS: catTabs(c.slug), NAME: esc(c.h1 || c.name), DESC: esc(c.description), LINKS: links + spaceLinks + hazardLinks,
+    BRAND, CATS: catTabs(c.slug), NAME: esc(c.h1 || c.name), DESC: esc(c.description), LINKS: links + spaceLinks + earthLinks + hazardLinks,
     MENU: menu(null, c.slug, true), EXTRA: "", FOOT, TAIL: tail(true),
   });
 }
@@ -336,6 +338,7 @@ const EVENT_LINKS = {
   "solar-eclipses": [["/solar-eclipses/upcoming", "All eclipses"], ["/solar-eclipses/2027-08-02/cities", "2027 eclipse cities"]],
   aurora: AURORA_LINKS,   // the aurora city pages (src/aurora-pages.js)
   "tap-water": WATER_LINKS, "pfas-map": WATER_LINKS,   // the tap water city pages (src/water-pages.js)
+  "growing-zones": GARDEN_LINKS, "frost-dates": GARDEN_LINKS,   // the growing zone city pages (src/garden-pages.js)
 };
 const pageBySlugLocal = (slug) => PAGES.find((q) => q.slug === slug);
 
@@ -523,6 +526,7 @@ function urlset(items) {
 }
 let WATER_SITEMAP = [];    // filled by the tap water pages below
 let AURORA_SITEMAP = [], CAMERA_SITEMAP = [];   // filled by the aurora pages below
+let GARDEN_SITEMAP = [];   // filled by the growing zone pages below
 function sitemaps() {
   const item = (loc, rel, pri) => ({ loc, mod: dateOf(rel), pri });
   const pages = [item("/", "index.html", "1.0")]
@@ -538,6 +542,7 @@ function sitemaps() {
     .concat(AURORA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(WATER_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(CAMERA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
+    .concat(GARDEN_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(satSitemapItems(item));   // satellite passes; the aurora hubs and city pages (src/aurora-pages.js)
   const cities = CITIES.map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
   const out = {};
@@ -582,6 +587,7 @@ put("solar-eclipses/upcoming.html", hubPage("solar-eclipses/upcoming", eclipseHu
 { const wt = waterPages({ tpl, fill, catTabs, head, BRAND, FOOT, tail, MARK, crumbsLd, faqLd, url, SITE }); for (const [rel, html] of wt.files) put(rel, html); WATER_SITEMAP = wt.sitemap; }   // src/water-pages.js
 // the speed camera and license plate camera city pages and hubs (src/cameras-pages.js)
 { const cp = cameraPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of cp.files) put(rel, html); CAMERA_SITEMAP = cp.sitemap; }
+{ const gp = gardenPages({ renderMap, head, tpl, fill, catTabs, pageBySlugLocal, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of gp.files) put(rel, html); GARDEN_SITEMAP = gp.sitemap; }   // src/garden-pages.js
 // the visible-pass city pages (src/sat-pages.js), and the removal of one whose city left the list
 for (const [rel, html] of satCityPages({ head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, menu, SITE, CATEGORIES, crumbsLd, faqLd, linkTile })) put(rel, html);
 { const dir = path.join(OUT, "satellite-passes"); for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) { const rel = "satellite-passes/" + f; if (f.endsWith(".html") && !written.has(rel) && fs.readFileSync(path.join(OUT, rel), "utf8").includes(MARK)) { fs.unlinkSync(path.join(OUT, rel)); console.log("removed", rel); changed++; } } }
@@ -594,7 +600,7 @@ changed += I18N.finish(write);   // the browser dictionaries (public/i18n/<lang>
 fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + "\n");
 
 // remove generated pages that are no longer in the catalog (and sitemaps that are no longer needed)
-for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses", ...AURORA_DIRS, ...WATER_DIRS, ...CAMERA_DIRS, ...I18N.dirs(OUT)]) {
+for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses", ...AURORA_DIRS, ...WATER_DIRS, ...CAMERA_DIRS, ...GARDEN_DIRS, ...I18N.dirs(OUT)]) {
   if (!fs.existsSync(path.join(OUT, dir))) continue;
   for (const f of fs.readdirSync(path.join(OUT, dir))) {
     const rel = dir ? dir + "/" + f : f;
