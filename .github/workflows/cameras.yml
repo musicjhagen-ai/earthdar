@@ -1,0 +1,33 @@
+name: Speed and license plate cameras
+# Reads the speed cameras, red-light cameras and license plate cameras (ALPR / ANPR) of the whole world from OpenStreetMap (Overpass API, ODbL) and uploads them to the R2 bucket
+# earthdar-gfs as 10-degree cell files (cams/speed/..., cams/plates/..., served at /data/cams/speed/... and /data/cams/plates/...), plus cams/cities.json. Four global Overpass
+# requests one minute apart with a User-Agent of "Earthdar", retries with longer and longer waits and a second public server when the first stays busy (usage policy of the
+# Overpass API). Nothing is published when an answer is far smaller than expected (exit 3). No secret beyond the Cloudflare token the other jobs use.
+# The counts of the city pages (src/cameras-pages.js) come from src/cameras-cities.json: the job rewrites it and commits it when it changed, so the next deploy has fresh numbers.
+on:
+  schedule:
+    - cron: "41 2 * * 0"
+  workflow_dispatch: {}
+concurrency: { group: cameras, cancel-in-progress: false }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Build and upload cams/speed, cams/plates and cams/cities.json
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/cameras/build-cameras.mjs --out cameras-out --snapshot src/cameras-cities.json --upload
+      - name: Commit the city counts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/cameras-cities.json
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "cameras: city counts updated from OpenStreetMap" && git pull --rebase origin main && git push; fi

@@ -5,6 +5,7 @@
 import { SEASONAL } from "./seasonal.js";
 import { SEVERE } from "./severe.js";
 import { WATER } from "./water.js";
+import { CAMERAS } from "./cameras.js";
 
 /** the credit line "Data from ..." of a layer: [text, url] (the same sources as public/sources.html) */
 export const CREDITS = {
@@ -218,6 +219,7 @@ export const FAQ = {
 Object.assign(CREDITS, SEASONAL.CREDITS); Object.assign(ABOUT, SEASONAL.ABOUT); Object.assign(FAQ, SEASONAL.FAQ);
 Object.assign(CREDITS, SEVERE.CREDITS); Object.assign(ABOUT, SEVERE.ABOUT); Object.assign(FAQ, SEVERE.FAQ);
 Object.assign(CREDITS, WATER.CREDITS); Object.assign(ABOUT, WATER.ABOUT); Object.assign(FAQ, WATER.FAQ);
+Object.assign(CREDITS, CAMERAS.CREDITS); Object.assign(ABOUT, CAMERAS.ABOUT); Object.assign(FAQ, CAMERAS.FAQ);
 
 /** words used in the About text of the region pages by radar kind */
 export const KIND_TEXT = {
