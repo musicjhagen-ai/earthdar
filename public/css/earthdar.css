@@ -71,8 +71,8 @@ a { color: var(--ink); text-underline-offset: .2em; }
 .stage { position: relative; height: calc(100% - var(--bar)); min-height: 320px; background: #000; }
 /* space behind the map: black, with the real stars drawn once by js/stars.js (the map's own canvas is transparent around the globe) */
 #map { position: absolute; inset: 0; background: transparent; }
-#stars { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s; pointer-events: none; }
-#stars.on { opacity: 1; }
+#stars, #stars-mw { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s; pointer-events: none; }
+#stars.on, #stars-mw.on { opacity: 1; }   /* #stars-mw: the Milky Way as a small picture, stretched by the browser */
 
 .readout { display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-left: 1px solid var(--ink); white-space: nowrap; font: 400 .9rem/1 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .readout b { font-weight: 600; }

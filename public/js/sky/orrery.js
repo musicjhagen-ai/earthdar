@@ -106,15 +106,30 @@
 
   /* ---------- layout, stars ---------- */
   function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  // the stars: the real ones (the data and the drawing of js/stars.js, the same as the star background of the maps), one fixed view, drawn once per size; the planets are
+  // drawn at once and the stars come a moment after the page has loaded. Without them (the files did not load) the old scatter of dots is drawn.
+  let realSky = null, skyFailed = false;
   function makeStars() {
     starsCv = document.createElement("canvas"); starsCv.width = Math.round(L.W * dpr); starsCv.height = Math.round(L.H * dpr);
-    const s = starsCv.getContext("2d"), rnd = mulberry(20261203), n = Math.round((L.W * L.H) / 2600), tints = ["#ffffff", "#cfe0ff", "#fff1d6", "#ffd9c4"];
+    const s = starsCv.getContext("2d");
+    if (realSky) { const E = window.EarthdarStars; E.paintField(s, starsCv.width, starsCv.height, dpr, realSky, E.staticView(starsCv.width, starsCv.height), { mwAlpha: 0.55, maxMag: 5.3 }); return; }
+    if (!skyFailed) return;
+    const rnd = mulberry(20261203), n = Math.round((L.W * L.H) / 2600), tints = ["#ffffff", "#cfe0ff", "#fff1d6", "#ffd9c4"];
     s.scale(dpr, dpr);
     for (let i = 0; i < n; i++) {
       const x = rnd() * L.W, y = rnd() * L.H, m = rnd(), r = m > 0.985 ? 1.5 : m > 0.9 ? 1.05 : 0.7;
       s.globalAlpha = 0.25 + rnd() * 0.65; s.fillStyle = tints[Math.floor(rnd() * tints.length)];
       s.beginPath(); s.arc(x, y, r, 0, 6.2832); s.fill();
     }
+  }
+  function loadSky() {
+    const fail = () => { skyFailed = true; makeStars(); render(false); };
+    const go = () => {
+      const sc = document.createElement("script"); sc.src = "/js/stars.js";
+      sc.onload = () => { const E = window.EarthdarStars; if (!E || !E.paintField) return fail(); Promise.all([E.stars(), E.milkyWay().catch(() => null)]).then(([st, mw]) => { realSky = { st, mw }; makeStars(); render(false); }, fail); };
+      sc.onerror = fail; document.head.appendChild(sc);
+    };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
   }
   function layout() {
     const W = stage.clientWidth, H = stage.clientHeight, ph = W <= 640, barH = bar.offsetHeight, open = !panel.hidden;
@@ -361,6 +376,7 @@
   S.place.onChange(() => { lastHtml = ""; pf.dataset.t = ""; renderPanel(true); });
   new ResizeObserver(() => { layout(); render(false); }).observe(stage);
   paintScale(); paintBar(); layout();
+  loadSky();
   const start = location.hash.slice(1);
   if (byId[start]) select(start); else render(true);
   if (document.fonts && document.fonts.load) document.fonts.load('700 13px "Barlow Semi Condensed"').then(() => { fontReady = true; render(false); }).catch(() => {});

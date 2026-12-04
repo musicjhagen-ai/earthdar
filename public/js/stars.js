@@ -6,9 +6,8 @@
      /data/static/sky.json      names, constellations and their lines (Star Map only)
 
    WHAT THIS FILE DOES
-     - On a map page (body.is-map) it draws the star background ONCE onto a canvas behind the map: black space, the stars in their real brightness and color
-       (from B-V), the Milky Way as a faint band. Nothing is redrawn when the globe moves; only a window resize redraws it. The map's own canvas is transparent
-       around the globe, so the stars show there (and in the flat map where it is zoomed out far enough).
+     - On a map page (body.is-map) it draws the star background behind the map: black space, the stars in their real brightness and color (from B-V), the Milky Way
+       as a faint band. On the globe it is a real celestial sphere seen from the map's camera (see backdrop() below); the flat map gets one fixed view.
      - It offers the shared pieces as window.EarthdarStars: data loaders, the color of a star, how big and bright a star of a magnitude is drawn, a stereographic
        view of the sky (project, and a low-resolution picture drawn per pixel for the Milky Way and the sky color).
    Directions are unit vectors in the J2000 equatorial frame (x to the vernal equinox, z to the north celestial pole), the same frame astronomy-engine calls EQJ. */
@@ -88,25 +87,31 @@
   };
   /** pixels per stereographic unit so that the edge of `span` pixels (half of it from the center) is `fov / 2` radians away from the center */
   Sky.scaleFor = (span, fov) => span / 2 / (2 * Math.tan(fov / 4));
-  /** the picture of a view, one pixel per `step` screen pixels: shade(vx, vy, vz, data, index) writes the RGBA of the direction; returns a small canvas */
+  /** the picture of a view, one pixel per `step` screen pixels: shade(vx, vy, vz, data, index) writes the RGBA of the direction; returns a small canvas
+      (the shared one, or `target`). s = pixels per stereographic unit; with persp (a pinhole camera) s = the focal length in pixels. */
   const rasterCanvas = document.createElement("canvas");
-  let rasterImg = null;
-  Sky.raster = (w, h, step, basis, s, cx, cy, shade) => {
-    const lw = Math.max(2, Math.ceil(w / step)), lh = Math.max(2, Math.ceil(h / step));
-    if (rasterCanvas.width !== lw || rasterCanvas.height !== lh) { rasterCanvas.width = lw; rasterCanvas.height = lh; }
-    const g = rasterCanvas.getContext("2d"), R = basis[0], U = basis[1], F = basis[2];
-    if (!rasterImg || rasterImg.width !== lw || rasterImg.height !== lh) rasterImg = g.createImageData(lw, lh);
-    const img = rasterImg, d = img.data;
-    const sx = w / lw, sy = h / lh;
+  Sky.raster = (w, h, step, basis, s, cx, cy, shade, persp, target) => {
+    const lw = Math.max(2, Math.ceil(w / step)), lh = Math.max(2, Math.ceil(h / step)), cvs = target || rasterCanvas;
+    if (cvs.width !== lw || cvs.height !== lh) { cvs.width = lw; cvs.height = lh; }
+    const g = cvs.getContext("2d"), R = basis[0], U = basis[1], F = basis[2];
+    let img = cvs._img;
+    if (!img || img.width !== lw || img.height !== lh) img = cvs._img = g.createImageData(lw, lh);
+    const d = img.data, sx = w / lw, sy = h / lh;
     for (let y = 0; y < lh; y++) {
       const py = -(((y + 0.5) * sy - cy) / s);
       for (let x = 0; x < lw; x++) {
-        const px = ((x + 0.5) * sx - cx) / s, rho2 = px * px + py * py, k = 4 / (4 + rho2), c = (4 - rho2) / (4 + rho2);
-        shade(F[0] * c + (R[0] * px + U[0] * py) * k, F[1] * c + (R[1] * px + U[1] * py) * k, F[2] * c + (R[2] * px + U[2] * py) * k, d, (y * lw + x) * 4);
+        const px = ((x + 0.5) * sx - cx) / s;
+        if (persp) {
+          const n = 1 / Math.sqrt(1 + px * px + py * py);
+          shade((F[0] + R[0] * px + U[0] * py) * n, (F[1] + R[1] * px + U[1] * py) * n, (F[2] + R[2] * px + U[2] * py) * n, d, (y * lw + x) * 4);
+        } else {
+          const rho2 = px * px + py * py, k = 4 / (4 + rho2), c = (4 - rho2) / (4 + rho2);
+          shade(F[0] * c + (R[0] * px + U[0] * py) * k, F[1] * c + (R[1] * px + U[1] * py) * k, F[2] * c + (R[2] * px + U[2] * py) * k, d, (y * lw + x) * 4);
+        }
       }
     }
     g.putImageData(img, 0, 0);
-    return rasterCanvas;
+    return cvs;
   };
   /** the brightness (0 to 1) of the Milky Way in a direction */
   Sky.mwAt = (mw, vx, vy, vz) => {
@@ -118,52 +123,116 @@
     return ((dt[ya * W + xa] * (1 - fx) + dt[ya * W + xb] * fx) * (1 - fy) + (dt[yb * W + xa] * (1 - fx) + dt[yb * W + xb] * fx) * fy) / 255;
   };
 
-  /* ---------- the background of every map page ---------- */
+  /* ---------- the sky seen from a map camera ---------- */
+  /** Greenwich mean sidereal time at a moment (ms since 1970), in radians */
+  Sky.gmst = (ms) => ((((280.46061837 + 360.98564736629 * (ms / 864e5 + 2440587.5 - 2451545)) % 360) + 360) % 360) * D2R;
+  /** The camera of a map on the globe, as a basis [right, up, forward] in the J2000 frame. The camera looks down on the point (lat, lng) of the Earth, so at pitch 0 it looks
+      toward the antipode: right ascension = lng + 180 deg + sidereal time, declination = -lat. Bearing turns the picture (the direction that is up on the screen),
+      pitch tips the camera over the horizon of that point, as MapLibre does. */
+  Sky.mapBasis = (lat, lng, bearing, pitch, ms) => {
+    const a = lng * D2R + Sky.gmst(ms), p = lat * D2R, cp = Math.cos(p), sp = Math.sin(p), ca = Math.cos(a), sa = Math.sin(a);
+    const C = [cp * ca, cp * sa, sp], N = [-sp * ca, -sp * sa, cp], E = [-sa, ca, 0];   // up, north and east at that point, in the sky's frame
+    const b = bearing * D2R, t = pitch * D2R, cb = Math.cos(b), sb = Math.sin(b), ct = Math.cos(t), st = Math.sin(t);
+    const U = [cb * N[0] + sb * E[0], cb * N[1] + sb * E[1], cb * N[2] + sb * E[2]], R = [-sb * N[0] + cb * E[0], -sb * N[1] + cb * E[1], -sb * N[2] + cb * E[2]];
+    return [R, [st * C[0] + ct * U[0], st * C[1] + ct * U[1], st * C[2] + ct * U[2]], [-ct * C[0] + st * U[0], -ct * C[1] + st * U[1], -ct * C[2] + st * U[2]]];
+  };
+  /** the fixed view of the pages that do not follow a camera: toward Sagittarius, where the Milky Way is brightest, turned so that the band runs across the picture */
+  Sky.staticView = (W, H) => ({ basis: Sky.basis(282 * D2R, -22 * D2R, -0.6), s: Sky.scaleFor(Math.max(W, H * 1.2), 100 * D2R), cx: W / 2, cy: H / 2, persp: false });
+
+  /** The star field on a canvas context g of W x H pixels (dpr = pixels per CSS pixel): the Milky Way, then the stars, faint to bright.
+      data = { st, mw }; view = { basis, cx, cy, s, persp }. opt.mwCanvas: a small canvas that gets the Milky Way (stretch it with CSS) instead of drawing it into g;
+      opt.mwStep: screen pixels per pixel of that picture; opt.mwAlpha: the strength of the Milky Way; opt.maxMag: leave out the stars fainter than this. */
+  Sky.paintField = (g, W, H, dpr, data, view, opt) => {
+    opt = opt || {};
+    g.clearRect(0, 0, W, H);
+    const R = view.basis[0], U = view.basis[1], F = view.basis[2], cx = view.cx, cy = view.cy, s = view.s, persp = !!view.persp;
+    if (data.mw) {
+      const ga = opt.mwAlpha == null ? 1 : opt.mwAlpha, mw = data.mw;
+      const mwc = Sky.raster(W, H, opt.mwStep || 5 * dpr, view.basis, s, cx, cy, (vx, vy, vz, d, i) => {
+        const m = Sky.mwAt(mw, vx, vy, vz), a = Math.pow(m, 1.05) * 0.62 * ga;
+        d[i] = 168 + 30 * m; d[i + 1] = 186 + 24 * m; d[i + 2] = 226; d[i + 3] = a * 255;
+      }, persp, opt.mwCanvas);
+      if (!opt.mwCanvas) { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(mwc, 0, 0, W, H); }
+    }
+    const st = data.st, k = dpr * Math.max(0.9, Math.min(1.35, W / dpr / 1100)), fmin = persp ? 0.02 : -0.6, maxMag = opt.maxMag == null ? 99 : opt.maxMag;
+    let lastCol = -1;
+    for (let q = 0; q < st.n; q++) {
+      const i = st.order[q], ux = st.ux[i], uy = st.uy[i], uz = st.uz[i], f = ux * F[0] + uy * F[1] + uz * F[2];
+      if (f < fmin) continue;
+      const sc = persp ? s / f : (2 / (1 + f)) * s, x = cx + sc * (ux * R[0] + uy * R[1] + uz * R[2]);
+      if (x < -8 || x > W + 8) continue;
+      const y = cy - sc * (ux * U[0] + uy * U[1] + uz * U[2]);
+      if (y < -8 || y > H + 8) continue;
+      const m = st.mag[i];
+      if (m > maxMag) continue;
+      const r = Sky.starRadius(m, k);
+      if (st.col[i] !== lastCol) { g.fillStyle = st.fills[st.col[i]]; lastCol = st.col[i]; }
+      if (m < 2.4) { Sky.glow(g, x, y, r * 4.2, st.palette[st.col[i]], 0.3 * Math.min(1, (2.9 - m) / 2.5)); g.fillStyle = st.fills[st.col[i]]; }
+      g.globalAlpha = Sky.starAlpha(m);
+      g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    }
+    g.globalAlpha = 1;
+  };
+
+  /* ---------- the background of every map page ----------
+     Globe: a real celestial sphere seen from the map's camera. On every map move, rotation or pitch (once per animation frame, from the map's own move events) the
+     stars are drawn again for the direction the camera looks in, with a constant field of view (MapLibre's own: the stars are at infinity, zoom does not scale them);
+     the stars are on a canvas, the Milky Way a small picture (one pixel per ~15 screen pixels) stretched by CSS, so a frame costs about a millisecond.
+     Flat map (and any page without a map to follow): one fixed view, drawn again only when the window is resized. */
   function backdrop() {
     const stage = document.querySelector(".stage");
     if (!stage || document.getElementById("stars")) return;
-    const cv = document.createElement("canvas");
-    cv.id = "stars"; cv.setAttribute("aria-hidden", "true");
-    stage.insertBefore(cv, stage.firstChild);
-    let data = null, timer = 0;
-    const paint = () => {
-      if (!data) return;
+    const cv = document.createElement("canvas"), mwCv = document.createElement("canvas");
+    cv.id = "stars"; mwCv.id = "stars-mw"; cv.setAttribute("aria-hidden", "true"); mwCv.setAttribute("aria-hidden", "true");
+    stage.insertBefore(cv, stage.firstChild); stage.insertBefore(mwCv, cv);   // the Milky Way, the stars, then the map
+    const map = window.Earthdar && window.Earthdar.map, isGlobe = () => !!(map && map.transform && (typeof map.transform.isGlobeRendering === "boolean" ? map.transform.isGlobeRendering : true));
+    let data = null, dpr = 1, cssW = 0, cssH = 0, mode = "", last = null, raf = 0, lastAt = 0, resized = true, timer = 0;
+    Sky.paintMs = 0; Sky.paints = 0;
+    const size = () => {
       const w = stage.clientWidth, h = stage.clientHeight;
-      if (!w || !h) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(5e6 / (w * h)));   // at most about 5 million pixels, whatever the screen
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      const g = cv.getContext("2d"), W = cv.width, H = cv.height;
-      g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
-      // looking toward Sagittarius, where the Milky Way is brightest, turned so that the band runs across the picture
-      const basis = Sky.basis(282 * D2R, -22 * D2R, -0.6), s = Sky.scaleFor(Math.max(W, H * 1.2), 100 * D2R);
-      const cx = W / 2, cy = H / 2;
-      // the Milky Way: a soft picture at a quarter of the size, laid over black
-      const mwc = Sky.raster(W, H, 5 * dpr, basis, s, cx, cy, (vx, vy, vz, d, i) => {
-        const m = Sky.mwAt(data.mw, vx, vy, vz), a = Math.pow(m, 1.05) * 0.62;
-        d[i] = 168 + 30 * m; d[i + 1] = 186 + 24 * m; d[i + 2] = 226; d[i + 3] = a * 255;
-      });
-      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.drawImage(mwc, 0, 0, W, H);
-      // the stars, faint to bright
-      const st = data.st, F = basis[2], R = basis[0], U = basis[1], k = dpr * Math.max(0.9, Math.min(1.35, W / dpr / 1100));
-      let lastCol = -1;
-      for (let q = 0; q < st.n; q++) {
-        const i = st.order[q], f = st.ux[i] * F[0] + st.uy[i] * F[1] + st.uz[i] * F[2];
-        if (f < -0.6) continue;
-        const sc = (2 / (1 + f)) * s, x = cx + sc * (st.ux[i] * R[0] + st.uy[i] * R[1] + st.uz[i] * R[2]), y = cy - sc * (st.ux[i] * U[0] + st.uy[i] * U[1] + st.uz[i] * U[2]);
-        if (x < -8 || y < -8 || x > W + 8 || y > H + 8) continue;
-        const m = st.mag[i], r = Sky.starRadius(m, k);
-        if (st.col[i] !== lastCol) { g.fillStyle = st.fills[st.col[i]]; lastCol = st.col[i]; }
-        if (m < 2.4) { Sky.glow(g, x, y, r * 4.2, st.palette[st.col[i]], 0.3 * Math.min(1, (2.9 - m) / 2.5)); g.fillStyle = st.fills[st.col[i]]; }
-        g.globalAlpha = Sky.starAlpha(m);
-        g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-      }
-      g.globalAlpha = 1;
-      cv.classList.add("on");
+      if (!w || !h) return false;
+      const d = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(5e6 / (w * h)));   // at most about 5 million pixels, whatever the screen
+      if (w !== cssW || h !== cssH || d !== dpr) { cssW = w; cssH = h; dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); resized = true; }
+      return true;
     };
-    const again = () => { clearTimeout(timer); timer = setTimeout(paint, 200); };
-    Promise.all([Sky.stars(), Sky.milkyWay().catch(() => ({ w: 2, h: 2, data: new Uint8Array(4) }))]).then(([st, mw]) => {
-      data = { st, mw }; paint();
+    const read = () => {
+      const T = map.transform, c = map.getCenter(), pt = T.centerPoint || { x: cssW / 2, y: cssH / 2 };
+      return { globe: isGlobe(), lat: c.lat, lng: c.lng, b: map.getBearing(), p: map.getPitch(), cx: pt.x, cy: pt.y, fov: T.fovInRadians != null ? T.fovInRadians : (T.fov || 36.87) * D2R };
+    };
+    const same = (a, b) => b && a.globe === b.globe && a.lat === b.lat && a.lng === b.lng && a.b === b.b && a.p === b.p && a.cx === b.cx && a.cy === b.cy && a.fov === b.fov;
+    const frame = (force) => {
+      raf = 0;
+      if (!data || document.hidden || !size()) return;
+      const c = map ? read() : { globe: false };
+      const t0 = performance.now(), g = cv.getContext("2d");
+      if (c.globe) {
+        if (!force && !resized && same(c, last)) return;
+        const W = cv.width, H = cv.height, s = (cssH / 2) / Math.tan(c.fov / 2) * dpr;
+        Sky.paintField(g, W, H, dpr, data, { basis: Sky.mapBasis(c.lat, c.lng, c.b, c.p, Date.now()), cx: c.cx * dpr, cy: c.cy * dpr, s, persp: true }, { mwCanvas: mwCv, mwStep: Math.max(5 * dpr, Math.sqrt((W * H) / 9000)) });
+        mode = "sphere";
+      } else {
+        if (mode === "static" && !resized && !force) return;
+        const W = cv.width, H = cv.height;
+        Sky.paintField(g, W, H, dpr, data, Sky.staticView(W, H), { mwCanvas: mwCv, mwStep: 5 * dpr });
+        mode = "static";
+      }
+      last = c; resized = false; lastAt = t0;
+      Sky.paintMs = performance.now() - t0; Sky.paints++;
+      cv.classList.add("on"); mwCv.classList.add("on");
+    };
+    // from the map's own move events: at most one picture per animation frame (a second event in the same frame waits for the next one)
+    const onCam = () => {
+      if (!data) return;
+      if (performance.now() - lastAt < 9) { if (!raf) raf = requestAnimationFrame(() => frame(false)); return; }
+      frame(false);
+    };
+    Promise.all([Sky.stars(), Sky.milkyWay().catch(() => null)]).then(([st, mw]) => {
+      data = { st, mw }; frame(true);
+      if (map) { map.on("move", onCam); map.on("resize", onCam); map.on("render", onCam); }
+      const again = () => { if (!raf) raf = requestAnimationFrame(() => { size(); frame(true); }); };
       if (window.ResizeObserver) new ResizeObserver(again).observe(stage); else window.addEventListener("resize", again);
+      // the Earth turns under the stars: a new picture now and then, so that a page left open follows the sky
+      timer = setInterval(() => { if (mode === "sphere" && !document.hidden) frame(true); }, 20000);
     }).catch(() => { /* no stars: the black stays */ });
   }
   if (document.body && document.body.classList.contains("is-map") && !document.getElementById("sky")) {   // a map page (the Space tool pages have #sky and draw their own sky)
