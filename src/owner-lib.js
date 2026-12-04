@@ -156,7 +156,8 @@ export const PLACEMENTS = ["landing-top", "landing-bottom", "category", "map-cor
 const PUB = /^ca-pub-\d{10,20}$/, SLOT = /^\d{6,20}$/, TOKEN = /^[A-Za-z0-9]{16,64}$/;
 // an Amazon Associates tracking ID (store ID), like earthdar-20; empty = no affiliate links anywhere (public/js/gear.js)
 export const AMAZON_TAG = /^[A-Za-z0-9][A-Za-z0-9-]{0,62}-\d{2}$/;
-export const emptySite = () => ({ v: 1, ads: { on: false, pub: "", slots: Object.fromEntries(PLACEMENTS.map((p) => [p, ""])), pages: [] }, aff: { amazon: "" }, stats: { token: "", tag: "" }, updated: null });
+export const GYG_ID = /^[A-Za-z0-9]{4,20}$/;   // GetYourGuide partner ID (tours: aurora, eclipse trips; public/js/trips.js)
+export const emptySite = () => ({ v: 1, ads: { on: false, pub: "", slots: Object.fromEntries(PLACEMENTS.map((p) => [p, ""])), pages: [] }, aff: { amazon: "", gyg: "" }, stats: { token: "", tag: "" }, updated: null });
 
 /** check what the owner sends; { ok: true, site } or { ok: false, error } */
 export function normalizeSite(input, pages) {
@@ -183,6 +184,9 @@ export function normalizeSite(input, pages) {
   const amazon = String((input.aff && input.aff.amazon) || "").trim();
   if (amazon && !AMAZON_TAG.test(amazon)) return bad("Amazon tag looks like earthdar-20");
   site.aff.amazon = amazon;
+  const gyg = String((input.aff && input.aff.gyg) || "").trim();
+  if (gyg && !GYG_ID.test(gyg)) return bad("GetYourGuide partner ID is letters and digits");
+  site.aff.gyg = gyg;
   for (const k of ["token", "tag"]) {
     const v = String(st[k] || "").trim();
     if (v && !TOKEN.test(v)) return bad("Analytics " + k + " is letters and digits only");
@@ -198,7 +202,9 @@ export function publicSite(site, pages, push) {
   const on = s.ads.on === true && PUB.test(s.ads.pub || "");
   const out = { v: 1, ads: { on: false }, stats: { token: TOKEN.test((s.stats && s.stats.token) || "") ? s.stats.token : "" } };
   const amazon = s.aff && s.aff.amazon;
-  if (AMAZON_TAG.test(amazon || "")) out.aff = { amazon };   // affiliate links (public/js/gear.js): independent of the ads switch
+  if (AMAZON_TAG.test(amazon || "")) out.aff = { amazon };
+  const gyg = s.aff && s.aff.gyg;
+  if (GYG_ID.test(gyg || "")) out.aff = Object.assign(out.aff || {}, { gyg });   // affiliate links (public/js/gear.js): independent of the ads switch
   if (push) out.push = { key: push };   // the public VAPID key for web push alerts (public/js/alerts.js)
   if (!on) return out;
   const slugs = (s.ads.pages || []).filter((x) => allowed.has(x));
