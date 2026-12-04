@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://earthdar.com/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+  <url><loc>https://earthdar.com/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
   <url><loc>https://earthdar.com/weather-radar</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://earthdar.com/weather</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://earthdar.com/hazards</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
@@ -35,8 +35,8 @@
   <url><loc>https://earthdar.com/weather-stations</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/temperature-now</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/wind-now</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/earthquakes</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
-  <url><loc>https://earthdar.com/hurricanes</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/earthquakes</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://earthdar.com/hurricanes</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/wildfires</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/volcanoes</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://earthdar.com/natural-events</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>

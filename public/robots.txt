@@ -7,3 +7,4 @@ Allow: /
 
 Sitemap: https://earthdar.com/sitemap.xml
 Sitemap: https://earthdar.com/sitemap-events.xml
+Sitemap: https://earthdar.com/sitemap-today.xml

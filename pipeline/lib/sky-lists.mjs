@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { yearsNow, meteorEvents, solarEvents, lunarEvents } from "../../src/sky-events.js";
-import { log } from "./r2store.mjs";
+import { log } from "./r2store-digest.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const readStatic = (f) => JSON.parse(readFileSync(join(root, "public/data/static", f), "utf8"));

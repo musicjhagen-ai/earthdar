@@ -227,7 +227,7 @@ test("collector: M6+ and strongly felt M5 only, storms after the baseline, auror
   assert.deepEqual((await collect({ store: fakeStore(data), now: T0, state, cfg })).candidates.filter((c) => c.kind === "storm").map((c) => c.key), ["storm:AL022027:named"]);
   // aurora: nothing without its file, a candidate with it, once per level and day
   assert.ok(!(await collect({ store: fakeStore(data), now: T0, state, cfg })).candidates.some((c) => c.kind === "aurora"));
-  data["aurora/state.json"] = { updated: new Date().toISOString(), kp: 6.5 };
+  data["aurora/alert.json"] = { updated: new Date().toISOString(), now: { kp: 6.5 } };
   const withA = await collect({ store: fakeStore(data), now: Date.now(), state, cfg });
   assert.equal(withA.candidates.filter((c) => c.kind === "aurora").length, 1);
   // digest: off, too early, then due
