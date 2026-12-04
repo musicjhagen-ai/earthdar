@@ -1,0 +1,11 @@
+{
+  "note": "Protected terms: brand, product and data-source names that stay exactly as written in every language. A translation that drops one is rejected (tools/i18n.mjs apply and fill) and file-mode translators are told to keep them. Case-sensitive, whole words. Add a term here when a translator keeps getting one wrong.",
+  "protected": [
+    "Earthdar",
+    "Kp", "ISS", "NOAA", "NASA", "GFS", "USGS", "EMSC", "GOES", "Himawari", "IMERG", "MODIS", "VIIRS", "FIRMS", "EONET", "GDACS", "GloFAS", "IBTrACS", "NCEI", "NCEP",
+    "ECCC", "DWD", "JMA", "OPERA", "EUMETNET", "LibreWXR", "MET Norway", "OpenStreetMap", "OpenFreeMap", "MapLibre", "Copernicus", "Sentinel-2",
+    "HF", "VHF", "UHF", "METAR", "TAF", "AIS", "ADS-B", "UTC", "GPS", "API", "NDBC", "DART", "WMO", "NDMA", "BGS", "GeoNet", "MetService",
+    "PSK Reporter", "Starlink", "Hubble", "Tiangong", "SpaceX", "Photon", "Locationforecast", "Heavens-Above", "CelesTrak",
+    "NWS", "ENSO", "SST", "UV", "PM2.5", "NO2", "CO2", "°C", "°F", "km/h", "mph"
+  ]
+}

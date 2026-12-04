@@ -9,7 +9,8 @@
   if (window.__edAlerts) return; window.__edAlerts = 1;
   if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window) || !window.isSecureContext) return;
 
-  const ITEMS = [["storms", "Hurricanes near me"], ["quakes", "Big earthquakes near me"], ["aurora", "Aurora tonight"]];
+  const tr = window.t || ((key, en, vars) => (vars ? en.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : en));   // t() of public/js/i18n.js on translated pages
+  const ITEMS = [["storms", tr("ui.alert_storms", "Hurricanes near me")], ["quakes", tr("ui.alert_quakes", "Big earthquakes near me")], ["aurora", tr("ui.alert_aurora", "Aurora tonight")]];
   const KEY = "earthdar.alerts";
   const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } };
   const keep = (v) => { try { if (ITEMS.some(([k]) => v[k])) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) { /* private mode */ } };
@@ -24,7 +25,7 @@
     if (!btn) return;
     const on = anyOn(saved);
     btn.setAttribute("aria-pressed", String(on));
-    btn.title = note || "Alerts";
+    btn.title = note || tr("ui.alerts", "Alerts");
     if (!menu) return;
     menu.querySelectorAll("[data-k]").forEach((b) => b.setAttribute("aria-checked", String(saved[b.dataset.k] === true)));
     menu.setAttribute("aria-busy", String(busy));
@@ -51,7 +52,7 @@
     try {
       if (anyOn(next)) {
         const perm = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
-        if (perm !== "granted") { note = "Alerts blocked in this browser"; throw new Error("denied"); }
+        if (perm !== "granted") { note = tr("ui.alerts_blocked", "Alerts blocked in this browser"); throw new Error("denied"); }
         const reg = await registration();
         const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(vapid) }));
         const j = sub.toJSON(), at = await where();
@@ -66,7 +67,7 @@
       }
       keep(saved);
     } catch (e) {
-      if (!note) note = e.message === "Full" ? "Alerts are full" : "Alerts could not be saved";
+      if (!note) note = e.message === "Full" ? tr("ui.alerts_full", "Alerts are full") : tr("ui.alerts_not_saved", "Alerts could not be saved");
       console.warn("Earthdar alerts:", e.message);
     }
     busy = false; paint();
@@ -87,7 +88,7 @@
     const stage = document.querySelector(".stage");
     if (!menu) {
       menu = document.createElement("div");
-      menu.id = "alerts-menu"; menu.setAttribute("role", "menu"); menu.setAttribute("aria-label", "Alerts"); menu.hidden = true;
+      menu.id = "alerts-menu"; menu.setAttribute("role", "menu"); menu.setAttribute("aria-label", tr("ui.alerts", "Alerts")); menu.hidden = true;
       menu.innerHTML = ITEMS.map(([k, label]) => '<button type="button" role="menuitemcheckbox" data-k="' + k + '" aria-checked="false" title="' + label + '"><span class="ck" aria-hidden="true"></span><span>' + label + "</span></button>").join("");
       menu.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) change(b.dataset.k); });
       stage.appendChild(menu);
@@ -104,7 +105,7 @@
     onAdd() {
       const c = (this.el = document.createElement("div"));
       c.className = "maplibregl-ctrl maplibregl-ctrl-group ctrl-alerts";
-      c.innerHTML = '<button type="button" title="Alerts" aria-label="Alerts" aria-haspopup="true" aria-expanded="false" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><path d="M5 14.5V9a5 5 0 0 1 10 0v5.5l1.5 1.5h-13z"/><path d="M8.3 17.2a1.8 1.8 0 0 0 3.4 0"/></svg></button>';
+      c.innerHTML = '<button type="button" title="' + tr("ui.alerts", "Alerts") + '" aria-label="' + tr("ui.alerts", "Alerts") + '" aria-haspopup="true" aria-expanded="false" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><path d="M5 14.5V9a5 5 0 0 1 10 0v5.5l1.5 1.5h-13z"/><path d="M8.3 17.2a1.8 1.8 0 0 0 3.4 0"/></svg></button>';
       btn = c.firstChild;
       btn.onclick = (e) => { e.stopPropagation(); if (menu && !menu.hidden) close(); else open(); };
       paint();

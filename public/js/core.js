@@ -59,6 +59,9 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const RAD = Math.PI / 180;
+  // tr(key, English, {vars}): the text in the page's language (public/js/i18n.js and /i18n/<lang>.js are on translated pages only; the English text is the fallback)
+  const tr = window.t || ((key, en, vars) => (vars ? en.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : en));
+  const LOCALE = window.t ? window.t.locale : undefined;   // the language of a translated page, for numbers and dates (undefined: the browser's own)
   const store = {
     get(k, d) { try { const v = localStorage.getItem("earthdar." + k); return v === null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("earthdar." + k, v); } catch (e) {} },
@@ -86,7 +89,7 @@
   const map = new maplibregl.Map({
     container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
     center: CFG.view.center, zoom: Math.max(minZ(), startZoom), minZoom: minZ(), maxZoom: 14,
-    attributionControl: { compact: true, customAttribution: 'Provided as is, no warranty. Not for safety-critical use. · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/sources">Sources</a> · <a href="/api" rel="nofollow">API</a>' },
+    attributionControl: { compact: true, customAttribution: esc(tr("ui.attribution", "Provided as is, no warranty. Not for safety-critical use.")) + ' · <a href="/terms">' + esc(tr("chrome.terms", "Terms")) + '</a> · <a href="/privacy">' + esc(tr("chrome.privacy", "Privacy")) + '</a> · <a href="/sources">' + esc(tr("chrome.sources", "Sources")) + '</a> · <a href="/api" rel="nofollow">' + esc(tr("chrome.api", "API")) + "</a>" },
     hash: "view",
   });
   let styleReady = false, onStyle = null;
@@ -100,8 +103,8 @@
       c.className = "maplibregl-ctrl maplibregl-ctrl-group ctrl-proj";
       const ic = (inner) => '<svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true">' + inner + "</svg>";
       c.innerHTML =
-        '<button type="button" data-p="globe" title="Globe" aria-label="Globe">' + ic('<circle cx="10" cy="10" r="7.5"/><ellipse cx="10" cy="10" rx="3.2" ry="7.5"/><path d="M2.5 10h15"/>') + "</button>" +
-        '<button type="button" data-p="mercator" title="Flat map" aria-label="Flat map">' + ic('<rect x="2.5" y="4.5" width="15" height="11"/><path d="M2.5 10h15M8 4.5v11M13 4.5v11"/>') + "</button>";
+        '<button type="button" data-p="globe" title="' + esc(tr("ui.globe", "Globe")) + '" aria-label="' + esc(tr("ui.globe", "Globe")) + '">' + ic('<circle cx="10" cy="10" r="7.5"/><ellipse cx="10" cy="10" rx="3.2" ry="7.5"/><path d="M2.5 10h15"/>') + "</button>" +
+        '<button type="button" data-p="mercator" title="' + esc(tr("ui.flat_map", "Flat map")) + '" aria-label="' + esc(tr("ui.flat_map", "Flat map")) + '">' + ic('<rect x="2.5" y="4.5" width="15" height="11"/><path d="M2.5 10h15M8 4.5v11M13 4.5v11"/>') + "</button>";
       c.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setProj(b.dataset.p); });
       this.paint(); return c;
     }
@@ -238,7 +241,7 @@
       if (d.first) pb.insertBefore(w, pb.firstChild); else pb.appendChild(w);
       if (d.render) try { d.render(w); } catch (e) { console.error(e); }
     }
-    if (d.link && /^https:\/\//.test(d.link.href)) { const a = document.createElement("a"); a.className = "ext"; a.href = d.link.href; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = esc(d.link.label || "Details") + " &#8599;"; pb.appendChild(a); }
+    if (d.link && /^https:\/\//.test(d.link.href)) { const a = document.createElement("a"); a.className = "ext"; a.href = d.link.href; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = esc(d.link.label || tr("chrome.details", "Details")) + " &#8599;"; pb.appendChild(a); }
     const pf = footEl(); pf.hidden = true; pf.innerHTML = ""; pf.onclick = null;
     if (d.lngLat) mark(d.lngLat);
     setPanel(true);
@@ -263,22 +266,22 @@
     const owners = [...lists.entries()], multi = owners.length > 1;
     const total = owners.reduce((n, [, l]) => n + l.items.length, 0);
     const first = owners.length ? owners[0][1].opts : {};
-    header(multi ? total.toLocaleString() + " items" : total.toLocaleString() + " " + (first.noun || "items"), false);
+    header(multi ? tr("ui.n_items", "{n} items", { n: total.toLocaleString(LOCALE) }) : total.toLocaleString(LOCALE) + " " + (first.noun || tr("ui.items", "items")), false);
     const labels = []; owners.forEach(([, l]) => (l.opts.sorts || []).forEach((s) => { if (!labels.includes(s[0])) labels.push(s[0]); }));
     if (!labels.includes(sortLabel)) sortLabel = labels[0] || null;
     const pb = bodyEl();
     const rowOf = (it) => '<button type="button" class="row" data-id="' + esc(it.id) + '"><i class="badge" style="background:' + esc(String(it.badgeColor || "var(--sky-2)").split(";")[0]) + ";color:" + esc(it.badgeText || (it.badgeColor ? contrast(it.badgeColor) : "#000")) + '">' + esc(it.badge) + '</i><span class="t">' + esc(it.title) + '</span><span class="s">' + esc(it.sub) + "</span></button>";
-    let html = labels.length > 1 ? '<div class="tabs sorts" role="group" aria-label="Sort">' + labels.map((s) => '<button type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === sortLabel) + '">' + esc(s) + "</button>").join("") + "</div>" : "";
+    let html = labels.length > 1 ? '<div class="tabs sorts" role="group" aria-label="' + esc(tr("ui.sort", "Sort")) + '">' + labels.map((s) => '<button type="button" data-s="' + esc(s) + '" aria-pressed="' + (s === sortLabel) + '">' + esc(s) + "</button>").join("") + "</div>" : "";
     let shown = 0;
     owners.forEach(([id, l]) => {
       const sorts = l.opts.sorts || [], cmp = (sorts.find((s) => s[0] === sortLabel) || sorts[0] || [])[1];
       const arr = l.items.slice(); if (cmp) arr.sort(cmp);
-      if (multi) html += '<div class="lh"><span>' + esc(ownerLabel(id, l.opts)) + "</span><b>" + arr.length.toLocaleString() + "</b></div>";
+      if (multi) html += '<div class="lh"><span>' + esc(ownerLabel(id, l.opts)) + "</span><b>" + arr.length.toLocaleString(LOCALE) + "</b></div>";
       if (arr.length) html += '<div class="rows">' + arr.slice(0, 200).map(rowOf).join("") + "</div>";
-      else if (multi) html += '<p class="sub empty">' + esc(l.opts.empty || "Nothing to show") + "</p>";
+      else if (multi) html += '<p class="sub empty">' + esc(l.opts.empty || tr("ui.nothing_to_show", "Nothing to show")) + "</p>";
       shown += arr.length;
     });
-    if (!shown && !multi) html += '<p class="sub empty">' + esc(first.empty || "Nothing to show") + "</p>";
+    if (!shown && !multi) html += '<p class="sub empty">' + esc(first.empty || tr("ui.nothing_to_show", "Nothing to show")) + "</p>";
     pb.innerHTML = html;
     pb.onclick = (e) => {
       const so = e.target.closest(".sorts button"); if (so) { sortLabel = so.dataset.s; return showList(true); }
@@ -303,7 +306,7 @@
     lists.set(owner, { items: newItems, opts: opts || {} }); P.list = true;
     if (!listBtn) {
       const w = document.createElement("div"); w.className = "dock-part list-tab";
-      w.innerHTML = '<div class="tabs"><button type="button" title="List">List</button></div>';
+      w.innerHTML = '<div class="tabs"><button type="button" title="' + esc(tr("ui.list", "List")) + '">' + esc(tr("ui.list", "List")) + "</button></div>";
       slot.ctl.insertBefore(w, slot.ctl.firstChild); listBtn = w.querySelector("button"); sync();
       listBtn.onclick = () => { if (panelOpen() && P.mode === "list") closePanel(); else { store.set("list.closed", "0"); showList(); } };
     }
@@ -332,9 +335,9 @@
     const el = document.createElement("div"); el.className = "sel-pin"; P.marker = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(lngLat).addTo(map);
     const coords = Math.abs(lngLat.lat).toFixed(2) + (lngLat.lat >= 0 ? "° N" : "° S") + ", " + Math.abs(lngLat.lng).toFixed(2) + (lngLat.lng >= 0 ? "° E" : "° W");
     header(coords, false);
-    const pb = bodyEl(); pb.onclick = null; pb.innerHTML = '<div class="sect"><p class="sub">Loading</p></div>';
+    const pb = bodyEl(); pb.onclick = null; pb.innerHTML = '<div class="sect"><p class="sub">' + esc(tr("ui.loading", "Loading")) + "</p></div>";
     const pf = footEl(); pf.hidden = false;
-    pf.innerHTML = '<div class="tabs"><button type="button" class="cycle" data-u="t" title="Units">' + (units.t === "F" ? "°F" : "°C") + '</button><button type="button" class="cycle" data-u="w" title="Units">' + WU[units.w][1] + '</button></div><span class="src"></span>';
+    pf.innerHTML = '<div class="tabs"><button type="button" class="cycle" data-u="t" title="' + esc(tr("ui.units", "Units")) + '">' + (units.t === "F" ? "°F" : "°C") + '</button><button type="button" class="cycle" data-u="w" title="' + esc(tr("ui.units", "Units")) + '">' + WU[units.w][1] + '</button></div><span class="src"></span>';
     pf.onclick = (e) => {
       const b = e.target.closest(".cycle"); if (!b) return;
       if (b.dataset.u === "t") units.t = units.t === "C" ? "F" : "C"; else { const k = Object.keys(WU); units.w = k[(k.indexOf(units.w) + 1) % k.length]; }
@@ -349,15 +352,15 @@
     try {
       const d = await getJSON("/api/point?lat=" + lngLat.lat.toFixed(2) + "&lon=" + lngLat.lng.toFixed(2));
       if (seq !== pointSeq) return; P.last = d; showPointData(d, seq);
-    } catch (e) { if (seq === pointSeq) setSection("9", '<p class="sub">Forecast unavailable here</p>'); }
+    } catch (e) { if (seq === pointSeq) setSection("9", '<p class="sub">' + esc(tr("ui.forecast_unavailable", "Forecast unavailable here")) + "</p>"); }
   }
   function showPointData(d, seq) {
     if (!d || seq !== pointSeq) return;
     const now = d.series[0], rows = d.series.filter((_, i) => i % 3 === 0).slice(0, 9);
     setSection("9",
       '<div class="now"><b>' + T(now.temp) + "</b><span>" + esc(sym(now.symbol)) + "</span></div>" +
-      '<dl class="kv"><dt>Wind</dt><dd>' + Wd(now.wind) + " " + WU[units.w][1] + "</dd><dt>Humidity</dt><dd>" + Math.round(now.rh) + "%</dd><dt>Pressure</dt><dd>" + Math.round(now.pres) + " hPa</dd><dt>Cloud</dt><dd>" + Math.round(now.cloud) + "%</dd></dl>" +
-      '<table class="fc"><tr><th>Time</th><th>Temp</th><th>Wind</th><th>Rain</th></tr>' + rows.map((r) => "<tr><td>" + new Date(r.time).toLocaleTimeString([], { hour: "numeric" }) + "</td><td>" + T(r.temp) + "</td><td>" + Wd(r.wind) + "</td><td>" + (r.precip ? r.precip.toFixed(1) + " mm" : "") + "</td></tr>").join("") + "</table>");
+      '<dl class="kv"><dt>' + esc(tr("ui.wind", "Wind")) + "</dt><dd>" + Wd(now.wind) + " " + WU[units.w][1] + "</dd><dt>" + esc(tr("ui.humidity", "Humidity")) + "</dt><dd>" + Math.round(now.rh) + "%</dd><dt>" + esc(tr("ui.pressure", "Pressure")) + "</dt><dd>" + Math.round(now.pres) + " hPa</dd><dt>" + esc(tr("ui.cloud", "Cloud")) + "</dt><dd>" + Math.round(now.cloud) + "%</dd></dl>" +
+      '<table class="fc"><tr><th>' + esc(tr("ui.time", "Time")) + "</th><th>" + esc(tr("ui.temp", "Temp")) + "</th><th>" + esc(tr("ui.wind", "Wind")) + "</th><th>" + esc(tr("ui.rain", "Rain")) + "</th></tr>" + rows.map((r) => "<tr><td>" + new Date(r.time).toLocaleTimeString(LOCALE, { hour: "numeric" }) + "</td><td>" + T(r.temp) + "</td><td>" + Wd(r.wind) + "</td><td>" + (r.precip ? r.precip.toFixed(1) + " mm" : "") + "</td></tr>").join("") + "</table>");
     const src = footEl().querySelector(".src"); if (src) src.textContent = d.credit || "";
   }
   function setSection(key, html) {
@@ -370,7 +373,7 @@
     const near = P.mode === "point" && P.point && Math.abs(P.point.lat - lngLat.lat) < 0.01 && Math.abs(P.point.lng - lngLat.lng) < 0.01;
     if (near) { setSection("0" + (m ? m[1].replace(/<[^>]+>/g, "") : "layer"), '<div class="layer-val">' + (m ? '<span class="lbl">' + m[1] + "</span>" + m[2] : html) + "</div>"); return { remove() {} }; }
     reset(); P.mode = "html";
-    header(m ? m[1].replace(/<[^>]+>/g, "") : "Details", false);
+    header(m ? m[1].replace(/<[^>]+>/g, "") : tr("chrome.details", "Details"), false);
     const pb = bodyEl(); pb.onclick = null; pb.innerHTML = '<div class="sect layer-val">' + (m ? m[2] : html) + "</div>";
     const pf = footEl(); pf.hidden = true; pf.onclick = null;
     mark(lngLat); setPanel(true);
@@ -392,9 +395,9 @@
   function transport(ctx, o) {
     const root = ctx.dock("tl");
     root.innerHTML =
-      '<div class="tabs"><button type="button" data-a="prev" title="Back (Left arrow)" aria-label="Back">' + I.prev + '</button><button type="button" data-a="play" class="play" title="Play (Space)" aria-label="Play">' + I.play + '</button><button type="button" data-a="next" title="Forward (Right arrow)" aria-label="Forward">' + I.next + "</button></div>" +
-      '<div class="scrub"><input type="range" min="0" max="' + Math.max(0, o.count - 1) + '" value="0" aria-label="Time"><i class="now-mark"></i></div>' +
-      '<div class="readout">--</div><div class="tabs"><button type="button" data-a="now" title="Now (Home)">Now</button></div>';
+      '<div class="tabs"><button type="button" data-a="prev" title="' + esc(tr("ui.back_key", "Back (Left arrow)")) + '" aria-label="' + esc(tr("chrome.back", "Back")) + '">' + I.prev + '</button><button type="button" data-a="play" class="play" title="' + esc(tr("ui.play_key", "Play (Space)")) + '" aria-label="' + esc(tr("ui.play", "Play")) + '">' + I.play + '</button><button type="button" data-a="next" title="' + esc(tr("ui.forward_key", "Forward (Right arrow)")) + '" aria-label="' + esc(tr("ui.forward", "Forward")) + '">' + I.next + "</button></div>" +
+      '<div class="scrub"><input type="range" min="0" max="' + Math.max(0, o.count - 1) + '" value="0" aria-label="' + esc(tr("ui.time", "Time")) + '"><i class="now-mark"></i></div>' +
+      '<div class="readout">--</div><div class="tabs"><button type="button" data-a="now" title="' + esc(tr("ui.now_key", "Now (Home)")) + '">' + esc(tr("ui.now", "Now")) + "</button></div>";
     const range = root.querySelector("input"), label = root.querySelector(".readout"), playBtn = root.querySelector('[data-a="play"]'), nowBtn = root.querySelector('[data-a="now"]'), mk = root.querySelector(".now-mark");
     const nowIdx = o.nowIndex != null ? o.nowIndex : o.count - 1;
     mk.style.setProperty("--f", o.count > 1 ? nowIdx / (o.count - 1) : 1);
@@ -408,7 +411,7 @@
       el: root,
       update(s) {
         if (s.index != null) { range.value = s.index; nowBtn.setAttribute("aria-pressed", String(s.index === nowIdx)); }
-        if (s.playing != null) { playBtn.innerHTML = s.playing ? I.pause : I.play; playBtn.setAttribute("aria-label", s.playing ? "Pause" : "Play"); }
+        if (s.playing != null) { playBtn.innerHTML = s.playing ? I.pause : I.play; playBtn.setAttribute("aria-label", s.playing ? tr("ui.pause", "Pause") : tr("ui.play", "Play")); }
         if (s.text != null) label.innerHTML = "<b>" + esc(s.text) + "</b>" + (s.sub ? '<span class="sub">' + esc(s.sub) + "</span>" : "");
       },
       destroy() { const i = ctrls.indexOf(ctl); if (i >= 0) ctrls.splice(i, 1); current = ctrls[ctrls.length - 1] || null; root.remove(); showNewest(); sync(); },
@@ -450,7 +453,7 @@
     return { stop, show, destroy() { stop(); tr.destroy(); made.forEach((k) => { if (map.getLayer(lid(k))) map.removeLayer(lid(k)); if (map.getSource(lid(k))) map.removeSource(lid(k)); }); made.clear(); } };
   }
   function firstSymbol() { const l = map.getStyle().layers.find((x) => x.type === "symbol"); return l && l.id; }
-  function defaultFmt(t) { return new Date(t * 1000).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+  function defaultFmt(t) { return new Date(t * 1000).toLocaleString(LOCALE, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
 
   /* ---------- the legend ---------- */
   const shared = {};   // legends with the same key (the radar ramp of Radar and HD Radar) are drawn once
@@ -466,7 +469,7 @@
       const f = nums(es[0]), l = nums(es[es.length - 1]), fmt = (v) => (Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100));
       const units = cm.getAttribute("units") || "", n = Math.min(es.length, 48), cols = [];
       for (let i = 0; i < n; i++) cols.push("rgb(" + es[Math.round(i * (es.length - 1) / (n - 1))].getAttribute("rgb") + ")");
-      return { lo: f.length ? fmt(f[0]) : "Low", hi: (l.length ? fmt(l[l.length - 1]) : "High") + (units ? " " + units : ""), grad: "linear-gradient(90deg," + cols.join(",") + ")" };
+      return { lo: f.length ? fmt(f[0]) : tr("ui.low", "Low"), hi: (l.length ? fmt(l[l.length - 1]) : tr("ui.high", "High")) + (units ? " " + units : ""), grad: "linear-gradient(90deg," + cols.join(",") + ")" };
     }));
   }
   function legend(ctx, spec) {
@@ -476,7 +479,7 @@
     const paint = (s) => {
       spec = Object.assign(spec, s || {});
       el.innerHTML = '<div class="readout lg"><span class="lo">' + esc(spec.lo || "") + "</span>" + (spec.draw ? '<canvas width="150" height="12" aria-hidden="true"></canvas>' : '<i class="grad" style="background:' + esc(spec.grad || "none") + '"></i>') + '<span class="hi">' + esc(spec.hi || "") + "</span></div>" +
-        (spec.unit ? '<button type="button" class="cycle" title="Units">' + esc(spec.unit) + "</button>" : "");
+        (spec.unit ? '<button type="button" class="cycle" title="' + esc(tr("ui.units", "Units")) + '">' + esc(spec.unit) + "</button>" : "");
       if (spec.draw) spec.draw(el.querySelector("canvas"));
       const cy = el.querySelector(".cycle"); if (cy) cy.onclick = () => { if (spec.onUnit) spec.onUnit(); };
     };
@@ -566,7 +569,7 @@
       const tabs = el.querySelector(".tabs"); if (!tabs) return;
       const btns = [...tabs.querySelectorAll("button")]; if (!btns.length) return;
       let cy = el.querySelector(".cycle");
-      if (!cy) { cy = document.createElement("button"); cy.type = "button"; cy.className = "cycle"; cy.title = "Units"; el.classList.add("cycled"); el.appendChild(cy); cy.onclick = () => { const bs = [...el.querySelectorAll(".tabs button")], i = bs.findIndex((b) => b.getAttribute("aria-pressed") === "true"); bs[(i + 1) % bs.length].click(); }; }
+      if (!cy) { cy = document.createElement("button"); cy.type = "button"; cy.className = "cycle"; cy.title = tr("ui.units", "Units"); el.classList.add("cycled"); el.appendChild(cy); cy.onclick = () => { const bs = [...el.querySelectorAll(".tabs button")], i = bs.findIndex((b) => b.getAttribute("aria-pressed") === "true"); bs[(i + 1) % bs.length].click(); }; }
       const cur = btns.find((b) => b.getAttribute("aria-pressed") === "true") || btns[0];
       if (cy.textContent !== cur.textContent) cy.textContent = cur.textContent;
     };
@@ -587,7 +590,7 @@
     if (d.kind === "field") order.forEach((o) => { if (defs[o].kind !== "field" || !on.has(o)) return; const k = PRO && productOf(o); if (k && k !== applying) stopProduct(k); else deactivate(o); });
     on.add(id);
     d.ctx = makeCtx(id);
-    const fail = (e) => { console.error(id, e); if (d.ctx) d.ctx.notice("This layer failed to load"); };
+    const fail = (e) => { console.error(id, e); if (d.ctx) d.ctx.notice(tr("ui.layer_failed", "This layer failed to load")); };
     try { const r = d.on(d.ctx); if (r && r.catch) r.catch(fail); } catch (e) { fail(e); }
     saveState(); renderLayers(true);
   }
@@ -713,7 +716,7 @@
     if (vs.length < 2) return;
     const el = st.viewsEl = st.pctx.dock("legend"); el.dataset.name = "views";
     const pressed = (v) => (P.multi ? st.views.includes(v.key) : v.key === st.view);
-    el.innerHTML = '<div class="tabs" role="group" aria-label="' + esc(P.label + " view") + '">' + vs.map((v) => '<button type="button" data-v="' + esc(v.key) + '" aria-pressed="' + pressed(v) + '" title="' + esc(v.tip) + '"><span>' + esc(v.label) + "</span></button>").join("") + "</div>";
+    el.innerHTML = '<div class="tabs" role="group" aria-label="' + esc(tr("ui.view_of", "{name} view", { name: P.label })) + '">' + vs.map((v) => '<button type="button" data-v="' + esc(v.key) + '" aria-pressed="' + pressed(v) + '" title="' + esc(v.tip) + '"><span>' + esc(v.label) + "</span></button>").join("") + "</div>";
     el.onclick = (e) => {
       const b = e.target.closest("button[data-v]"); if (!b) return;
       const k = "p." + CFG.slug + "." + key;
@@ -737,8 +740,8 @@
       if (!st.on) return;
       if (list.length < 2) { if (st.srcEl) { st.srcEl.remove(); st.srcEl = null; sync(); } return; }
       if (!st.srcEl) { st.srcEl = st.pctx.dock("legend"); st.srcEl.dataset.name = "source"; }
-      const cur = list.find((x) => x.key === st.source) || list[0], who = keys.length > 1 ? P.label : "Source";
-      st.srcEl.innerHTML = '<button type="button" class="cycle src" aria-haspopup="menu" title="' + esc(who + ": " + (cur.key === "auto" ? "Auto, now " + st.resolved : cur.label) + ". " + (cur.tip || "")) + '"><span class="k">' + esc(who) + "</span><b>" + esc(cur.key === "auto" ? "Auto" : cur.label) + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg></button>';
+      const cur = list.find((x) => x.key === st.source) || list[0], who = keys.length > 1 ? P.label : tr("ui.source", "Source");
+      st.srcEl.innerHTML = '<button type="button" class="cycle src" aria-haspopup="menu" title="' + esc(who + ": " + (cur.key === "auto" ? tr("ui.auto_now", "Auto, now {name}", { name: st.resolved }) : cur.label) + ". " + (cur.tip || "")) + '"><span class="k">' + esc(who) + "</span><b>" + esc(cur.key === "auto" ? tr("ui.auto", "Auto") : cur.label) + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg></button>';
       st.srcEl.querySelector("button").onclick = (e) => {
         e.stopPropagation();
         openMenu(e.currentTarget, list.map((x, i) => ({ id: x.key, label: x.label, title: x.tip, on: x.key === cur.key, sep: i === 1, dim: !!(x.box && !nearRegion(x.box)), note: x.key === "auto" && cur.key === "auto" ? st.resolved : "" })), (id) => {
@@ -783,14 +786,14 @@
     if (PRO.extras.length) {
       const anyOn = PRO.extras.some((k) => pst[k] && pst[k].on), open = extrasOpen || (anyOn && !extrasTouched);   // opens by itself while an extra is on, until you close it
       const h = document.createElement("button");
-      h.type = "button"; h.className = "xhead"; h.setAttribute("aria-expanded", String(open)); h.title = "Layers that are not part of the standard set, in one place";
-      h.innerHTML = "<span>Extras</span><b class=\"n\">" + PRO.extras.length + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + (open ? "M2 4l4 4 4-4z" : "M4 2l4 4-4 4z") + '"/></svg>';
+      h.type = "button"; h.className = "xhead"; h.setAttribute("aria-expanded", String(open)); h.title = tr("ui.extras_tip", "Layers that are not part of the standard set, in one place");
+      h.innerHTML = "<span>" + esc(tr("ui.extras", "Extras")) + "</span><b class=\"n\">" + PRO.extras.length + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + (open ? "M2 4l4 4 4-4z" : "M4 2l4 4-4 4z") + '"/></svg>';
       h.onclick = (e) => { e.stopPropagation(); extrasTouched = true; extrasOpen = !open; store.set("extras." + CFG.slug, extrasOpen ? "1" : "0"); renderProducts(); };
       nav.appendChild(h);
       if (open) PRO.extras.forEach((k) => nav.appendChild(row(k, true)));
     }
     const act = PRO.std.concat(PRO.extras).find((k) => pst[k] && pst[k].on);
-    slot.chip.innerHTML = '<button type="button" class="chip" aria-haspopup="true" title="Layers"><span>' + esc(act ? PRO.products[act].label : "Layers") + '</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4z"/></svg></button>';
+    slot.chip.innerHTML = '<button type="button" class="chip" aria-haspopup="true" title="' + esc(tr("chrome.layers", "Layers")) + '"><span>' + esc(act ? PRO.products[act].label : tr("chrome.layers", "Layers")) + '</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4z"/></svg></button>';
     slot.chip.firstChild.onclick = (e) => { e.stopPropagation(); nav.classList.toggle("open"); };
     sync();
   }
@@ -829,7 +832,7 @@
     rest.forEach((id) => nav.appendChild(mk(id, true)));
     // the phone chip names what is on
     const act = first.find((id) => on.has(id)) || ids.find((id) => on.has(id));
-    slot.chip.innerHTML = '<button type="button" class="chip" aria-haspopup="true" title="Layers"><span>' + esc(act ? info(act).label : "Layers") + '</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4z"/></svg></button>';
+    slot.chip.innerHTML = '<button type="button" class="chip" aria-haspopup="true" title="' + esc(tr("chrome.layers", "Layers")) + '"><span>' + esc(act ? info(act).label : tr("chrome.layers", "Layers")) + '</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4z"/></svg></button>';
     slot.chip.firstChild.onclick = (e) => { e.stopPropagation(); nav.classList.toggle("open"); };
     sync();
   }

@@ -7,7 +7,9 @@
     "build": "node build-pages.mjs",
     "check": "node tools/check-catalog.mjs",
     "dev": "node build-pages.mjs && wrangler dev --port 8960",
-    "deploy": "node build-pages.mjs && node tools/check-catalog.mjs && wrangler deploy"
+    "deploy": "node build-pages.mjs && node tools/check-catalog.mjs && wrangler deploy",
+    "i18n": "node tools/i18n.mjs",
+    "i18n:test": "node tools/i18n.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.151.0"
