@@ -602,3 +602,13 @@ html:not([lang="en"]) .foot .tabs { flex-wrap: wrap; }
 html:not([lang="en"]) .foot .tabs > a { flex: 1 1 auto; min-width: 0; padding-left: 10px; padding-right: 10px; text-align: center; overflow-wrap: anywhere; }
 html:not([lang="en"]) .head h1 { overflow-wrap: anywhere; hyphens: auto; }
 @media (max-width: 640px) { html:not([lang="en"]) .head h1 { font-size: clamp(2rem, 11vw, 3rem); letter-spacing: .03em; } }
+
+/* scroll cues (public/js/cues.js): a small triangle at an end of a sideways-scrolling row while more is hidden that way */
+.cue { position: absolute; z-index: 3; width: 20px; display: flex; align-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.cue.on { opacity: 1; pointer-events: auto; }
+.cue-l { justify-content: flex-start; padding-left: 4px; background: linear-gradient(to right, var(--cue-bg) 45%, transparent); }
+.cue-r { justify-content: flex-end; padding-right: 4px; background: linear-gradient(to left, var(--cue-bg) 45%, transparent); }
+.cue::before { content: ""; width: 6px; height: 9px; background: var(--ink, #000); opacity: .7; }
+.cue-l::before { clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.cue-r::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.cue:hover::before { opacity: 1; }
