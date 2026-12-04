@@ -21,7 +21,8 @@
 
 import { REGIONS } from "./radar-regions.js";
 import { SEASONAL } from "./seasonal.js";   // White Christmas, Snowfall and the Extremes pages: their layers, layer files and map pages
-import { SEVERE } from "./severe.js";       // the SPC severe weather outlook layer and page (the NWS storm warnings layer `storm-warn` is listed below)
+import { WATER } from "./water.js";        // the Tap Water and PFAS layers and maps (US); their city pages are built from src/water-pages.js
+import { SEVERE } from "./severe.js";      // the SPC severe weather outlook layer and page (the NWS storm warnings layer `storm-warn` is listed below)
 
 export const SITE = {
   name: "Earthdar",
@@ -672,6 +673,9 @@ Object.assign(LAYERS, SEASONAL.LAYERS); Object.assign(LAYER_FILES, SEASONAL.LAYE
 // ---- the severe weather outlook layer and page (src/severe.js), listed in the Hazards menu right after the weather alerts map
 Object.assign(LAYERS, SEVERE.LAYERS); Object.assign(LAYER_FILES, SEVERE.LAYER_FILES);
 PAGE_DEFS.splice(PAGE_DEFS.findIndex((p) => p.slug === "weather-alerts") + 1, 0, ...SEVERE.PAGES);
+
+// ---- tap water and PFAS maps (src/water.js), listed in the Hazards menu at its end
+Object.assign(LAYERS, WATER.LAYERS); Object.assign(LAYER_FILES, WATER.LAYER_FILES); PAGE_DEFS.push(...WATER.PAGES);
 
 // ---- weather radar by country (generated from src/radar-regions.js; the 300+ city pages under /radar/<city> come from src/cities.js and are built by build-pages.mjs)
 const regionPage = (r) => {

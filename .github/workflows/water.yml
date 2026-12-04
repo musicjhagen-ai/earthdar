@@ -1,0 +1,31 @@
+name: Tap water and PFAS (EPA)
+# Monthly (EPA's SDWA download is refreshed each quarter and sometimes in between; UCMR 5 is final): downloads EPA's SDWA bulk file (about 560 MB), the UCMR 5 PFAS results and the
+# Water System Boundaries service areas, builds the map files into R2 (water/: manifest, points, one polygon file per state) and the city records src/generated/water-cities.json.
+# The city pages /tap-water/<city> are static files made by `npm run build` from that JSON: the job commits the JSON when it changed, and the pages follow with the next deploy.
+# All sources are US federal data (public domain); no key or secret is needed besides the Cloudflare ones every R2 job uses. See pipeline/water/build-water.mjs for the sources and terms.
+on:
+  schedule:
+    - cron: "17 5 20 * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Build and upload water/*
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/water/build-water.mjs --out water-out --upload
+      - name: Commit the city records when they changed
+        run: |
+          git config user.name "earthdar-bot"
+          git config user.email "earthdar-bot@users.noreply.github.com"
+          git add src/generated/water-cities.json
+          git diff --cached --quiet || { git commit -m "water: city records from the EPA data of $(date -u +%Y-%m-%d)" && git push; }
