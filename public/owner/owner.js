@@ -341,6 +341,30 @@ import { createSearch } from "./search.js";
     $("updated").textContent = s.connected === true ? "Updated " + new Date(Date.parse(s.at) || Date.now()).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
     paintAll();
     paintJobs();
+    loadAvgs(fresh, range === "30d" && !filters.length && !fresh ? s : null);
+  }
+  /* the averages row at the top: visits per hour, day, week, month and year from the last 30 days of the whole site (no filters, whatever range is shown).
+     The span starts at the first hour with a visit when the site is younger than the range, so a new site is not averaged over empty days. */
+  let avgData = null, avgSeq = 0;
+  async function loadAvgs(fresh, reuse) {
+    const my = ++avgSeq;
+    if (reuse) avgData = reuse;
+    else if (fresh || !avgData) { const a = await api("stats?" + new URLSearchParams({ range: "30d", from: S.rangeStart("30d").toISOString() }).toString() + (fresh ? "&fresh=1" : "")).catch(errObj); if (my !== avgSeq) return; avgData = a; }
+    paintAvgs();
+  }
+  function paintAvgs() {
+    const box = $("avgs"), a = avgData || {}; box.replaceChildren();
+    const UNITS = [["Avg per hour", 1], ["Avg per day", 24], ["Avg per week", 168], ["Avg per month", 730.5], ["Avg per year", 8766]];
+    if (a.connected !== true || !a.hours) { for (const [k] of UNITS) box.append(kpi(k, "-", null, { off: true, tip: need(a) || "Not available" })); return; }
+    const m = S.scaleMode(a), now = Date.parse(a.to) || Date.now();
+    let start = Date.parse(a.from), total = 0;
+    const seen = a.hours.filter((r) => S.est(r, m).v > 0).map((r) => Date.parse(r.t)).filter((t) => t >= 0);
+    if (seen.length) start = Math.max(start, Math.min(...seen));
+    for (const r of a.hours) total += S.est(r, m).v;
+    const hours = Math.max(1, (now - start) / 3600e3), perHour = total / hours;
+    const days = Math.round(hours / 24);
+    const show = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
+    for (const [k, f] of UNITS) box.append(kpi(k, show(perHour * f), null, { tip: "Visits " + k.toLowerCase().replace("avg ", "") + ", from the last " + (days < 30 ? days + " days (since the first visit)" : "30 days") + (f > 720 ? "; a projection" : "") }));
   }
   function paintJobs() {
     const jobs = $("jobs"), j = jobsData;

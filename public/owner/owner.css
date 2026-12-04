@@ -210,3 +210,7 @@ table.stats td.name { min-width: 10em; }
 .g-table td.name a { color: inherit; }
 @media (max-width: 760px) { .g-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cbars.dense { gap: 0; } .cbars.dense > i { min-width: 0; border-width: 0 0 0 1px; } .cbars.dense > i.zero { border: 0; }
+
+/* the averages row at the top of Stats: five tiles, visits per hour to per year */
+.avgs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 760px) { .avgs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .avgs > :last-child { grid-column: 1 / -1; } }
