@@ -54,6 +54,8 @@ jobs:
             src/aurora-places.js
             src/today.js
             src/sky-events.js
+            src/eclipse2027-pages.js
+            src/eclipse2027.json
             public/js/aurora-calc.js
             public/data/static/meteors.json
             public/data/static/eclipses.json
