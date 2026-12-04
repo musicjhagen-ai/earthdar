@@ -1,0 +1,60 @@
+name: Translations
+# Keeps the translations of earthdar.com up to date (i18n/, tools/i18n.mjs, README "Languages"): finds the strings, reports what is missing or stale, translates only those
+# with Cloudflare Workers AI (@cf/meta/m2m100-1.2b) and commits the translation memory (i18n/*.json). INERT without the secret: when CF_AI_TOKEN does not exist the job
+# ends after a notice and changes nothing. Needs the repository secret CF_AI_TOKEN (a Workers AI API token); CF_ACCOUNT_ID is the account id used in wrangler.toml.
+# Free-plan limit: the engine stops by itself when Workers AI says the daily allowance is used; the rest follows in the next run (--limit strings per language and run).
+on:
+  workflow_dispatch:
+    inputs:
+      limit: { description: "strings per language in this run", default: "400" }
+  push:
+    branches: [main]
+    paths:
+      - "src/catalog.js"
+      - "src/seo.js"
+      - "src/seasonal.js"
+      - "src/*-pages.js"
+      - "templates/**"
+      - "build-pages.mjs"
+      - "public/js/**"
+      - "i18n/config.mjs"
+      - "i18n/names.mjs"
+      - "i18n/glossary.json"
+      - "i18n/client.mjs"
+concurrency: { group: i18n, cancel-in-progress: false }
+permissions:
+  contents: write
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || 'e11b162c06f5d50542da8fccfebbfb69' }}
+    steps:
+      - name: Secret check
+        id: gate
+        run: |
+          if [ -z "$CF_AI_TOKEN" ]; then echo "CF_AI_TOKEN is not set: nothing to do (add the secret to switch the translations on)"; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'yes'
+        with: { node-version: 22 }
+      - run: npm ci
+        if: steps.gate.outputs.go == 'yes'
+      - name: Find the strings and report
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          node tools/i18n.mjs extract
+          node tools/i18n.mjs status
+      - name: Translate what is missing or stale
+        if: steps.gate.outputs.go == 'yes'
+        run: node tools/i18n.mjs fill --engine cf --limit "${{ inputs.limit || '400' }}"
+      - name: Commit the translation memory
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A i18n/*.json
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "i18n: translations updated by Workers AI" && git pull --rebase origin main && git push; fi

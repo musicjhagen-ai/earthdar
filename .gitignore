@@ -14,3 +14,7 @@ catalog-additions/
 research/ux/
 proto/
 proto2/
+
+# translations: the string scan and the work files of ill --engine file (i18n/)
+i18n/.scan.json
+i18n/work/

@@ -10,7 +10,7 @@
     try {
       const homes = JSON.parse(homesEl.textContent), layers = (new URLSearchParams(location.search).get("layers") || "").split(",").filter(Boolean);
       if (layers.length || /(^|[#&])view=/.test(location.hash)) {
-        location.replace("/" + ((layers.length && homes[layers[0]]) || "radar") + (layers.length ? "?layers=" + encodeURIComponent(layers.join(",")) : "") + location.hash);
+        location.replace((window.t ? window.t.base : "") + "/" + ((layers.length && homes[layers[0]]) || "radar") + (layers.length ? "?layers=" + encodeURIComponent(layers.join(",")) : "") + location.hash);
         return;
       }
     } catch (e) { /* show the landing page */ }

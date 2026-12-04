@@ -2,6 +2,7 @@
    The section is plain HTML written by build-pages.mjs, closed by default; nothing is added to the map itself. */
 (function () {
   "use strict";
+  const tr = window.t || ((key, en) => en);
   const about = document.getElementById("about"), det = about && about.querySelector("details");
   if (!det) return;
   function open() { det.open = true; about.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -9,7 +10,7 @@
     const box = document.querySelector(".maplibregl-ctrl-attrib-inner");
     if (!box || box.querySelector("[data-about]")) return;
     const a = document.createElement("a");
-    a.href = "#about"; a.dataset.about = "1"; a.textContent = "About";
+    a.href = "#about"; a.dataset.about = "1"; a.textContent = tr("ui.about", "About");
     a.addEventListener("click", (e) => { e.preventDefault(); open(); });
     box.appendChild(document.createTextNode(" · ")); box.appendChild(a);
   }

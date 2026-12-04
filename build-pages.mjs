@@ -36,6 +36,7 @@ import { CITIES as ECL27_CITIES, cityPage as eclipse27CityPage, hubData as eclip
 import { SEASONAL } from "./src/seasonal.js";
 import { belowHtml, backlinks, extremesHub, HUB } from "./src/seasonal-pages.js";   // White Christmas, Snowfall and the Extremes pages (catalog entries: src/seasonal.js)
 import { satCityPages, satSitemapItems, satLinks } from "./src/sat-pages.js";   // the visible-pass pages: /satellite-passes/<city> (the hub and /starlink-train are catalog pages)
+import { createI18n } from "./i18n/build.mjs";   // translated copies of the pages in the scope of i18n/config.mjs (public/<lang>/...), hreflang links, language menu
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(root, "public");
@@ -506,8 +507,10 @@ function dateOf(rel) {
   return lastmod[rel].d;
 }
 function urlset(items) {
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    items.map((i) => "  <url><loc>" + url(i.loc) + "</loc><lastmod>" + i.mod + "</lastmod><priority>" + i.pri + "</priority></url>").join("\n") + "\n</urlset>\n";
+  // a translated page lists all its language versions (hreflang), itself included
+  const alt = (i) => I18N.alternates(i.loc).map(([L, p]) => '<xhtml:link rel="alternate" hreflang="' + L.hreflang + '" href="' + url(p) + '"/>').concat(I18N.alternates(i.loc).length ? ['<xhtml:link rel="alternate" hreflang="x-default" href="' + url(I18N.alternates(i.loc)[0][1]) + '"/>'] : []).join("");
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    items.map((i) => "  <url><loc>" + url(i.loc) + "</loc>" + alt(i) + "<lastmod>" + i.mod + "</lastmod><priority>" + i.pri + "</priority></url>").join("\n") + "\n</urlset>\n";
 }
 let AURORA_SITEMAP = [];   // filled by the aurora pages below
 function sitemaps() {
@@ -526,9 +529,12 @@ function sitemaps() {
     .concat(satSitemapItems(item));   // satellite passes; the aurora hubs and city pages (src/aurora-pages.js)
   const cities = CITIES.map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
   const out = {};
-  if (pages.length + cities.length <= SITEMAP_MAX) out["sitemap.xml"] = urlset(pages.concat(cities));
+  // the translated copies of the pages in scope (i18n/): their own sitemap file, so sitemap.xml turns into an index
+  const translated = pages.flatMap((i) => I18N.alternates(i.loc).slice(1).map(([L, p]) => ({ loc: p, mod: dateOf(L.code + "/" + (i.loc === "/" ? "index" : i.loc.slice(1)) + ".html"), pri: i.pri })));
+  if (!translated.length && pages.length + cities.length <= SITEMAP_MAX) out["sitemap.xml"] = urlset(pages.concat(cities));
   else {
     const files = [["sitemap-pages.xml", pages]];
+    if (translated.length) files.push(["sitemap-i18n.xml", translated]);
     for (let i = 0; i * SITEMAP_MAX < cities.length; i++) files.push(["sitemap-cities-" + (i + 1) + ".xml", cities.slice(i * SITEMAP_MAX, (i + 1) * SITEMAP_MAX)]);
     for (const [f, list] of files) out[f] = urlset(list);
     out["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -541,7 +547,8 @@ const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nAllow: /ap
 
 /* ---------- run ---------- */
 let changed = 0;
-const put = (rel, c) => { if (write(rel, c)) changed++; };
+const I18N = createI18n({ SITE, CATEGORIES, PAGES, LAYERS, pagesIn });   // i18n/: which pages are translated is i18n/config.mjs
+const put = (rel, c) => { for (const [r, h] of I18N.pages(rel, c)) if (write(r, h)) changed++; };   // a page in scope also writes its translated copies
 put("index.html", landing());
 for (const c of CATEGORIES) if (pagesIn(c.slug).length) put(c.slug + ".html", categoryPage(c));
 for (const p of PAGES) put(p.slug + ".html", mapPage(p));
@@ -568,10 +575,11 @@ put("404.html", notFound());
 put("manifest.webmanifest", manifest());
 for (const [f, x] of Object.entries(sitemaps())) put(f, x);
 put("robots.txt", robots());
+changed += I18N.finish(write);   // the browser dictionaries (public/i18n/<lang>.js), the string scan, the missing-translations report
 fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + "\n");
 
 // remove generated pages that are no longer in the catalog (and sitemaps that are no longer needed)
-for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses", ...AURORA_DIRS]) {
+for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses", ...AURORA_DIRS, ...I18N.dirs(OUT)]) {
   if (!fs.existsSync(path.join(OUT, dir))) continue;
   for (const f of fs.readdirSync(path.join(OUT, dir))) {
     const rel = dir ? dir + "/" + f : f;

@@ -578,3 +578,20 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 }
 #legend > .dock-part:not([data-name="views"]):not([data-name="source"]) { border-left: 0; }
 #legend > .dock-part:not([data-name="views"]):not([data-name="source"]):not([hidden]) ~ .dock-part:not([data-name="views"]):not([data-name="source"]) { border-left: 1px solid var(--ink); }
+
+/* ---------- language menu (written into the pages that have translations by i18n/build.mjs; public/js/lang.js) ----------
+   The current language in its own name; the list is a menu fixed under the bar (like the Maps menu), closed by public/js/lang.js on a click elsewhere, Esc, scroll or resize. Logical properties (inset-inline-end ...) so that a right-to-left language can be added later. */
+.lang { position: relative; display: flex; border-left: 1px solid var(--ink); }
+.lang > summary { display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--sky-2); color: var(--ink); font: 700 .95rem/1 var(--font-head); letter-spacing: .06em; list-style: none; cursor: pointer; user-select: none; white-space: nowrap; }
+.lang > summary::-webkit-details-marker { display: none; }
+.lang > summary::after { content: ""; flex: none; border: 4px solid transparent; border-top: 5px solid var(--ink); border-bottom: 0; }
+.lang > summary:hover { background: var(--paper); }
+.lang[open] > summary { background: var(--green); }
+.bar:has(.lang[open]) { z-index: 50; }
+.lang > .tabs { position: fixed; inset-inline-end: 0; top: var(--bar); flex-direction: column; min-width: 160px; border: 1px solid var(--ink); border-top: 0; background: var(--paper); z-index: 40; }
+.lang .tabs > a { justify-content: flex-start; min-height: 44px; margin: 0; padding: 0 16px; border: 0; border-top: 1px solid var(--ink); text-transform: none; letter-spacing: .04em; white-space: nowrap; }
+.lang .tabs > a:first-child { border-top: 0; }
+.lang .tabs > a[aria-current="true"] { background: var(--green); }
+@media (max-width: 640px) {
+  .lang > summary { padding: 0 10px; font-size: .85rem; letter-spacing: .02em; }
+}

@@ -148,6 +148,7 @@ body.is-moon { height: auto; min-height: 100%; display: flex; flex-direction: co
 .sky-table { width: 100%; max-width: 760px; border-collapse: collapse; background: var(--paper); font: 400 .9rem/1.3 var(--font-mono); }
 .sky-table th { background: var(--sky-2); font: 700 .95rem/1.2 var(--font-head); letter-spacing: .08em; text-transform: uppercase; text-align: left; }
 .sky-table th, .sky-table td { border: 1px solid var(--ink); padding: 8px 10px; white-space: nowrap; }
+.sky-table th { white-space: normal; overflow-wrap: anywhere; }   /* a translated heading (German: Monduntergang) may be longer than its column: it wraps */
 .sky-table .lit { display: inline-flex; align-items: center; gap: 8px; }
 
 /* where the Moon is up */

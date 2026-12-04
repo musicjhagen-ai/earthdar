@@ -11,6 +11,7 @@
    Satellite: tiles.versatiles.org (Sentinel-2 CC BY 4.0, NASA Blue Marble public domain, national orthophotos under open licenses), credit link versatiles.org/sources. */
 (function () {
   "use strict";
+  const tr = window.t || ((key, en, vars) => (vars ? en.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : en));   // t() of public/js/i18n.js on translated pages
   const OFM = "https://tiles.openfreemap.org/styles/";
   const SAT_TILES = "https://tiles.versatiles.org/tiles/satellite-raster/{z}/{x}/{y}";
   const SAT_ATTR = 'Imagery: Copernicus Sentinel-2, NASA, national orthophotos (<a href="https://versatiles.org/sources/" target="_blank" rel="noopener">VersaTiles</a>)';
@@ -18,11 +19,11 @@
 
   // id, label (the tab), title (the tooltip), url (an OpenFreeMap style) or build (makes a style from another)
   const list = [
-    { id: "streets", label: "Map", title: "Streets", url: OFM + "liberty" },
-    { id: "light", label: "Light", title: "Light", url: OFM + "positron" },
-    { id: "bright", label: "Bright", title: "Bright", url: OFM + "bright" },
-    { id: "dark", label: "Dark", title: "Dark", url: OFM + "dark" },
-    { id: "satellite", label: "Satellite", title: "Satellite", url: OFM + "liberty", build: satellite },
+    { id: "streets", label: tr("ui.base_map", "Map"), title: tr("ui.base_streets", "Streets"), url: OFM + "liberty" },
+    { id: "light", label: tr("ui.base_light", "Light"), title: tr("ui.base_light", "Light"), url: OFM + "positron" },
+    { id: "bright", label: tr("ui.base_bright", "Bright"), title: tr("ui.base_bright", "Bright"), url: OFM + "bright" },
+    { id: "dark", label: tr("ui.base_dark", "Dark"), title: tr("ui.base_dark", "Dark"), url: OFM + "dark" },
+    { id: "satellite", label: tr("ui.base_satellite", "Satellite"), title: tr("ui.base_satellite", "Satellite"), url: OFM + "liberty", build: satellite },
   ];
   const TABS = ["streets", "light", "dark", "satellite"];   // what the control shows (Bright stays available through set("bright"))
   const byId = (id) => list.find((b) => b.id === id);
@@ -105,7 +106,7 @@
     onAdd() {
       const c = (this.el = document.createElement("div"));
       c.className = "maplibregl-ctrl maplibregl-ctrl-group ctrl-basebtn";
-      c.innerHTML = '<button type="button" title="Base map" aria-label="Base map" aria-haspopup="true"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><path d="M10 3l7.5 4-7.5 4-7.5-4z"/><path d="M2.5 10.5l7.5 4 7.5-4M2.5 13.5l7.5 4 7.5-4"/></svg></button>';
+      c.innerHTML = '<button type="button" title="' + tr("ui.base_map_button", "Base map") + '" aria-label="' + tr("ui.base_map_button", "Base map") + '" aria-haspopup="true"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true"><path d="M10 3l7.5 4-7.5 4-7.5-4z"/><path d="M2.5 10.5l7.5 4 7.5-4M2.5 13.5l7.5 4 7.5-4"/></svg></button>';
       c.firstChild.onclick = (e) => { e.stopPropagation(); window.Earthdar.openMenu(c.firstChild, TABS.map((id) => ({ id, label: byId(id).label, title: byId(id).title, on: id === cur })), (id) => set(id), "right"); };
       return c;
     }
@@ -126,7 +127,7 @@
       if (e.sourceId !== SAT_ID) return;
       const st = e.error && e.error.status;
       if (st !== 429 && st !== 503) return;
-      window.Earthdar.notice("base", "Satellite tiles are slow, retrying");
+      window.Earthdar.notice("base", tr("ui.sat_slow", "Satellite tiles are slow, retrying"));
       if (timer) return;
       timer = setTimeout(() => { timer = null; const s = map.getSource(SAT_ID); if (s && s.setTiles) s.setTiles([SAT_TILES]); }, 5000);
     });
