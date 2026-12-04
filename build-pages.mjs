@@ -30,6 +30,7 @@ import { pageProducts, layersOf } from "./src/products.js";
 import { linksHtml } from "./src/events.js";
 import { yearsNow, meteorEvents, meteorPage, solarEvents, solarPage, lunarEvents, lunarPage, meteorHub, eclipseHub } from "./src/sky-events.js";
 import { skyPage } from "./src/sky-pages.js";   // the Space tool pages that are not maps (a catalog page with `tool`): Solar System, Moon Phase
+import { CITIES as ECL27_CITIES, cityPage as eclipse27CityPage, hubData as eclipse27HubData, ECLIPSE2027_ADDRESSES } from "./src/eclipse2027-pages.js";   // /solar-eclipses/2027-08-02/<city>
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(root, "public");
@@ -308,7 +309,7 @@ const EVENT_LINKS = {
   hurricanes: [2024, 2025].concat(YEARS.filter((y) => y <= THIS_YEAR)).filter((y, i, a) => a.indexOf(y) === i).reverse().map((y) => ["/hurricanes/" + y, y + " storms"]),
   earthquakes: [["/earthquakes/significant", "Significant earthquakes"]],
   "meteor-showers": [["/meteor-showers/calendar", "Meteor shower calendar"]],
-  "solar-eclipses": [["/solar-eclipses/upcoming", "All eclipses"]],
+  "solar-eclipses": [["/solar-eclipses/upcoming", "All eclipses"], ["/solar-eclipses/2027-08-02/cities", "2027 eclipse cities"]],
 };
 const pageBySlugLocal = (slug) => PAGES.find((q) => q.slug === slug);
 
@@ -492,6 +493,7 @@ function sitemaps() {
     .concat([item("/meteor-showers/calendar", "meteor-showers/calendar.html", "0.6"), item("/solar-eclipses/upcoming", "solar-eclipses/upcoming.html", "0.6")])
     .concat(METEOR_EVENTS.map((ev) => item("/meteor-showers/" + ev.slug, "meteor-showers/" + ev.slug + ".html", "0.6")))
     .concat(SOLAR_EVENTS.map((ev) => item("/solar-eclipses/" + ev.id, "solar-eclipses/" + ev.id + ".html", "0.6")))
+    .concat(ECLIPSE2027_ADDRESSES.map((p) => item(p, p.slice(1) + ".html", p.endsWith("/cities") ? "0.7" : "0.6")))
     .concat(LUNAR_EVENTS.map((ev) => item("/lunar-eclipses/" + ev.id, "lunar-eclipses/" + ev.id + ".html", "0.6")));
   const cities = CITIES.map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
   const out = {};
@@ -520,6 +522,12 @@ for (const [ev, pg] of meteorPages()) put(pg.slug + ".html", eventPage("meteor-s
 for (const [ev, pg] of solarPages()) put(pg.slug + ".html", eventPage("solar-eclipses", pg, ["eclipses"], ["sunmoon", "cloudcover"], "eclipse"));
 for (const [ev, pg] of lunarPages()) put(pg.slug + ".html", eventPage("day-night", pg, ["daynight"], ["cloudcover"]));
 put("meteor-showers/calendar.html", hubPage("meteor-showers/calendar", meteorHub(METEOR_EVENTS), "space", [["Space", "/space"], ["Meteor Showers", "/meteor-showers"]], "sky"));
+// the 118 city pages of the total solar eclipse of August 2, 2027 and their hub (src/eclipse2027-pages.js)
+{
+  const h = { head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, menu, SITE, crumbsLd, faqLd, ogImage, gearPart, MAPLIBRE };
+  for (const c of ECL27_CITIES) put(c.path.slice(1) + ".html", eclipse27CityPage(c, h));
+  put("solar-eclipses/2027-08-02/cities.html", hubPage("solar-eclipses/2027-08-02/cities", eclipse27HubData(), "space", [["Space", "/space"], ["Solar Eclipses", "/solar-eclipses"]], "eclipse"));
+}
 put("solar-eclipses/upcoming.html", hubPage("solar-eclipses/upcoming", eclipseHub(SOLAR_EVENTS, LUNAR_EVENTS), "space", [["Space", "/space"], ["Solar Eclipses", "/solar-eclipses"]], "eclipse"));
 { const f = path.join(root, "src/generated/shells.js"), txt = shells(); fs.mkdirSync(path.dirname(f), { recursive: true }); if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== txt) { fs.writeFileSync(f, txt); changed++; } }
 put("404.html", notFound());
@@ -529,7 +537,7 @@ put("robots.txt", robots());
 fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + "\n");
 
 // remove generated pages that are no longer in the catalog (and sitemaps that are no longer needed)
-for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "lunar-eclipses"]) {
+for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses"]) {
   if (!fs.existsSync(path.join(OUT, dir))) continue;
   for (const f of fs.readdirSync(path.join(OUT, dir))) {
     const rel = dir ? dir + "/" + f : f;
