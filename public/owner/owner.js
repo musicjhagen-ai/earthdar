@@ -360,11 +360,13 @@ import { createSearch } from "./search.js";
     let start = Date.parse(a.from), total = 0;
     const seen = a.hours.filter((r) => S.est(r, m).v > 0).map((r) => Date.parse(r.t)).filter((t) => t >= 0);
     if (seen.length) start = Math.max(start, Math.min(...seen));
-    for (const r of a.hours) total += S.est(r, m).v;
+    let views = 0;
+    for (const r of a.hours) { const e = S.est(r, m); total += e.v; views += e.n; }
     const hours = Math.max(1, (now - start) / 3600e3), perHour = total / hours;
     const days = Math.round(hours / 24);
     const show = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
-    for (const [k, f] of UNITS) box.append(kpi(k, show(perHour * f), null, { tip: "Visits " + k.toLowerCase().replace("avg ", "") + ", from the last " + (days < 30 ? days + " days (since the first visit)" : "30 days") + (f > 720 ? "; a projection" : "") }));
+    const perHourViews = views / hours;
+    for (const [k, f] of UNITS) box.append(kpi(k, show(perHour * f), show(perHourViews * f) + " page views", { tip: "Visits " + k.toLowerCase().replace("avg ", "") + ", from the last " + (days < 30 ? days + " days (since the first visit)" : "30 days") + (f > 720 ? "; a projection" : "") }));
   }
   function paintJobs() {
     const jobs = $("jobs"), j = jobsData;
