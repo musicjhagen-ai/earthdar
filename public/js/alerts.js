@@ -18,7 +18,9 @@
   const b64 = (s) => { const p = "=".repeat((4 - (s.length % 4)) % 4), raw = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(raw, (c) => c.charCodeAt(0)); };
   const anyOn = (c) => ITEMS.some(([k]) => c[k] === true);
 
+  const listeners = [];   // window.EarthdarAlerts.onChange: the aurora city pages show their own Aurora alerts button
   function paint() {
+    listeners.forEach((f) => { try { f(); } catch (e) { /* a listener must not break the bell */ } });
     if (!btn) return;
     const on = anyOn(saved);
     btn.setAttribute("aria-pressed", String(on));
@@ -118,6 +120,8 @@
       const k = c && c.push && c.push.key;
       if (!/^[A-Za-z0-9_-]{80,100}$/.test(k || "")) return;
       vapid = k;
+      window.EarthdarAlerts = { has: (x) => saved[x] === true, toggle: (x) => change(x), onChange: (f) => { listeners.push(f); } };   // for the buttons on the aurora city pages
+      document.dispatchEvent(new CustomEvent("earthdar:alerts"));
       // after the Base map button (basemaps.js adds it once the style has loaded); a control needs no style, so after 8 s it goes in anyway
       const t0 = Date.now();
       (function place() {

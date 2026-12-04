@@ -30,6 +30,7 @@ import { pageProducts, layersOf } from "./src/products.js";
 import { linksHtml } from "./src/events.js";
 import { yearsNow, meteorEvents, meteorPage, solarEvents, solarPage, lunarEvents, lunarPage, meteorHub, eclipseHub } from "./src/sky-events.js";
 import { skyPage } from "./src/sky-pages.js";   // the Space tool pages that are not maps (a catalog page with `tool`): Solar System, Moon Phase
+import { auroraPages, AURORA_DIRS, AURORA_LINKS } from "./src/aurora-pages.js";   // /northern-lights/<city>, /southern-lights/<city> and their hubs
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(root, "public");
@@ -184,10 +185,11 @@ function categoryPage(c) {
     crumbsLd(u, [["Earthdar", SITE.origin + "/"], [c.name, u]]),
   ] };
   const links = isRadar ? '      <nav class="tabs" aria-label="Radar"><a href="/radar">World radar</a><a href="/radar/cities">All ' + CITIES.length + " cities</a></nav>" : "";
+  const spaceLinks = c.slug === "space" ? '      <nav class="tabs" aria-label="Aurora">' + AURORA_LINKS.map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the aurora city pages
   const first = ps.slice(0, 1).map((p) => p.slug)[0];
   return fill(tpl("category.html"), {
     MARK, HEAD: head({ title, description: c.description, path: "/" + c.slug, jsonld, og: ps.some((p) => p.slug === "radar") ? "radar" : first, ogAlt: (c.h1 || c.name) + " on Earthdar" }),
-    BRAND, CATS: catTabs(c.slug), NAME: esc(c.h1 || c.name), DESC: esc(c.description), LINKS: links,
+    BRAND, CATS: catTabs(c.slug), NAME: esc(c.h1 || c.name), DESC: esc(c.description), LINKS: links + spaceLinks,
     MENU: menu(null, c.slug, true), EXTRA: "", FOOT, TAIL: tail(true),
   });
 }
@@ -309,6 +311,7 @@ const EVENT_LINKS = {
   earthquakes: [["/earthquakes/significant", "Significant earthquakes"]],
   "meteor-showers": [["/meteor-showers/calendar", "Meteor shower calendar"]],
   "solar-eclipses": [["/solar-eclipses/upcoming", "All eclipses"]],
+  aurora: AURORA_LINKS,   // the aurora city pages (src/aurora-pages.js)
 };
 const pageBySlugLocal = (slug) => PAGES.find((q) => q.slug === slug);
 
@@ -483,6 +486,7 @@ function urlset(items) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     items.map((i) => "  <url><loc>" + url(i.loc) + "</loc><lastmod>" + i.mod + "</lastmod><priority>" + i.pri + "</priority></url>").join("\n") + "\n</urlset>\n";
 }
+let AURORA_SITEMAP = [];   // filled by the aurora pages below
 function sitemaps() {
   const item = (loc, rel, pri) => ({ loc, mod: dateOf(rel), pri });
   const pages = [item("/", "index.html", "1.0")]
@@ -492,7 +496,8 @@ function sitemaps() {
     .concat([item("/meteor-showers/calendar", "meteor-showers/calendar.html", "0.6"), item("/solar-eclipses/upcoming", "solar-eclipses/upcoming.html", "0.6")])
     .concat(METEOR_EVENTS.map((ev) => item("/meteor-showers/" + ev.slug, "meteor-showers/" + ev.slug + ".html", "0.6")))
     .concat(SOLAR_EVENTS.map((ev) => item("/solar-eclipses/" + ev.id, "solar-eclipses/" + ev.id + ".html", "0.6")))
-    .concat(LUNAR_EVENTS.map((ev) => item("/lunar-eclipses/" + ev.id, "lunar-eclipses/" + ev.id + ".html", "0.6")));
+    .concat(LUNAR_EVENTS.map((ev) => item("/lunar-eclipses/" + ev.id, "lunar-eclipses/" + ev.id + ".html", "0.6")))
+    .concat(AURORA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)));   // the aurora hubs and city pages (src/aurora-pages.js)
   const cities = CITIES.map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
   const out = {};
   if (pages.length + cities.length <= SITEMAP_MAX) out["sitemap.xml"] = urlset(pages.concat(cities));
@@ -521,6 +526,7 @@ for (const [ev, pg] of solarPages()) put(pg.slug + ".html", eventPage("solar-ecl
 for (const [ev, pg] of lunarPages()) put(pg.slug + ".html", eventPage("day-night", pg, ["daynight"], ["cloudcover"]));
 put("meteor-showers/calendar.html", hubPage("meteor-showers/calendar", meteorHub(METEOR_EVENTS), "space", [["Space", "/space"], ["Meteor Showers", "/meteor-showers"]], "sky"));
 put("solar-eclipses/upcoming.html", hubPage("solar-eclipses/upcoming", eclipseHub(SOLAR_EVENTS, LUNAR_EVENTS), "space", [["Space", "/space"], ["Solar Eclipses", "/solar-eclipses"]], "eclipse"));
+{ const au = auroraPages({ renderMap, head, tpl, fill, catTabs, gearGroup, pageBySlugLocal, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of au.files) put(rel, html); AURORA_SITEMAP = au.sitemap; }   // src/aurora-pages.js
 { const f = path.join(root, "src/generated/shells.js"), txt = shells(); fs.mkdirSync(path.dirname(f), { recursive: true }); if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== txt) { fs.writeFileSync(f, txt); changed++; } }
 put("404.html", notFound());
 put("manifest.webmanifest", manifest());
@@ -529,7 +535,7 @@ put("robots.txt", robots());
 fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + "\n");
 
 // remove generated pages that are no longer in the catalog (and sitemaps that are no longer needed)
-for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "lunar-eclipses"]) {
+for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "lunar-eclipses", ...AURORA_DIRS]) {
   if (!fs.existsSync(path.join(OUT, dir))) continue;
   for (const f of fs.readdirSync(path.join(OUT, dir))) {
     const rel = dir ? dir + "/" + f : f;

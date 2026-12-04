@@ -1,0 +1,63 @@
+/* Aurora city pages (src/aurora-pages.js, public/js/aurora-city.js): a small map, then the live card. Same look as the rest: sky blue, black rules,
+   square, green = the good answer. Loaded by the card's own <link>, only on these pages. */
+
+/* the map is small on these pages so the card starts on the first screen */
+body:has(.aurora-live) .stage { height: clamp(300px, 46vh, 460px); min-height: 300px; }
+@media (max-width: 640px) { body:has(.aurora-live) .stage { height: 300px; } }
+
+/* the chance next to the heading: green when it is good, plain when it is not */
+.ev-tag[data-i="0"], .ev-tag[data-i="1"] { background: var(--paper); }
+.ev-tag[data-i="2"] { background: var(--sky-2); }
+.ev-tag[data-i="3"], .ev-tag[data-i="4"] { background: var(--green); }
+.below .au-facts { max-width: 820px; }
+.au-facts td b { font-weight: 600; }
+.au-facts #au-look { display: flex; align-items: center; gap: 10px; }
+.au-compass { flex: none; width: 34px; height: 34px; }
+.au-compass circle { fill: var(--sky-2); stroke: var(--ink); stroke-width: 1.4; }
+.au-compass path { fill: var(--ink); }
+#au-look-t { min-width: 0; }
+
+/* the next 24 hours: one column per 3-hour block of the Kp forecast */
+.au-slots, .au-chart { max-width: 820px; }
+.below .au-slot-table { width: 100%; max-width: 820px; table-layout: fixed; margin: 14px 0 0; text-align: center; font-size: .85rem; }
+.below .au-slot-table th, .below .au-slot-table td { padding: 6px 2px; text-align: center; overflow: hidden; }
+.below .au-slot-table th[scope="row"], .below .au-slot-table thead th:first-child { width: 22%; padding: 6px 8px; text-align: left; }
+.au-slot-table td.hit { background: var(--green); font-weight: 600; }
+.au-slot-table td.d { background: #0b2540; color: #fff; font-size: .72rem; letter-spacing: .02em; }
+@media (max-width: 640px) {
+  .below .au-slot-table { font-size: .74rem; }
+  .below .au-slot-table th, .below .au-slot-table td { padding: 5px 0; }
+  .below .au-slot-table th[scope="row"], .below .au-slot-table thead th:first-child { width: 20%; padding: 5px 4px; font-size: .74rem; letter-spacing: .02em; }
+  .au-slot-table td.d { font-size: .62rem; letter-spacing: 0; }
+}
+
+/* the Kp forecast of the next three days against the Kp needed here */
+.au-chart svg { display: block; width: 100%; height: auto; margin-top: 14px; background: var(--paper); border: 1px solid var(--ink); }
+.au-chart text { font: 400 16px var(--font-mono); fill: var(--ink); }
+@media (max-width: 640px) { .au-chart text { font-size: 25px; } }
+.au-chart .g { stroke: var(--ink); stroke-width: 1; opacity: .18; }
+.au-chart .b { fill: var(--sky-2); stroke: var(--ink); stroke-width: 1; }
+.au-chart .b.p { fill-opacity: .7; }
+.au-chart .b.hit { fill: var(--green); }
+.au-chart .l { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+.au-chart text.l { stroke: none; fill: var(--ink); font-weight: 600; }
+.au-chart .n { stroke: var(--ink); stroke-width: 1.5; }
+.au-chart .t { stroke: var(--ink); stroke-width: 1; }
+.au-src { margin: 10px 0 0; }
+.below .au-actions { display: inline-flex; margin-top: 14px; border: 1px solid var(--ink); }
+.below .au-actions > button { min-height: 44px; margin: 0; border-left: 0; padding: 0 18px; }
+
+/* the dark hours of every month */
+.below .au-months { max-width: 520px; }
+.below .au-months th, .below .au-months td { width: auto; }
+.below .au-months tbody th { width: 34%; }
+.au-months td { white-space: nowrap; }
+
+/* a place tile with its chance underneath the region (hubs and Nearby places) */
+.tile .au-live { display: block; margin-top: 4px; font: 700 .78rem/1 var(--font-head); letter-spacing: .08em; }
+.tile .au-live[data-i="3"], .tile .au-live[data-i="4"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--green); }
+.au-best .tile { background: var(--paper); }
+
+/* GetYourGuide tours: the same "Paid links" label as the Gear strip */
+.trips h2 .paid { display: inline-block; margin-left: 8px; padding: 3px 6px 2px; border: 1px solid var(--ink); background: var(--paper); font: 500 .72rem/1 var(--font-mono); letter-spacing: .04em; text-transform: none; vertical-align: 3px; }
+.trips .tile { min-height: 72px; }

@@ -17,6 +17,7 @@
     quake: [["Emergency Kit", "earthquake emergency kit"], ["Water Storage", "emergency water storage"]],
     radio: [["Handheld Ham Radio", "handheld ham radio"], ["Antenna", "ham radio antenna"]],
     station: [["Home Weather Station", "home weather station"]],
+    aurora: [["Night Camera", "mirrorless camera low light astrophotography"], ["Camera Tripod", "camera tripod"], ["Hand Warmers", "hand warmers"], ["Thermal Layers", "thermal base layer"]],   // the northern and southern lights city pages
   };
   KITS.hurricanes = KITS.storm; KITS.earthquakes = KITS.quake;   // the Worker-served hubs name their section
 

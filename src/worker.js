@@ -20,7 +20,7 @@ import { pushRoute } from "./push.js";
 // Event pages filled from R2: /hurricanes/<year>[/<name>], /earthquakes/<date-mag-place>, /earthquakes/significant, /sitemap-events.xml (src/events-route.js).
 // Everything else is served from ./public.
 
-const R2_DATA = new Set(["gfs", "radio", "cams", "traffic", "ev", "air", "waves"]);   // /data/<prefix>/... files kept in R2 (wrangler.toml run_worker_first must list the same prefixes)
+const R2_DATA = new Set(["gfs", "radio", "cams", "traffic", "ev", "air", "waves", "aurora"]);   // /data/<prefix>/... files kept in R2 (wrangler.toml run_worker_first must list the same prefixes)
 const RADAR_ORIGIN_DEFAULT = "https://api.librewxr.net";
 const UA = "Earthdar/1.0 (+https://earthdar.com)";
 

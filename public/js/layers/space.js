@@ -39,6 +39,7 @@
         map.addLayer({ id: "aurora", type: "raster", source: "aurora", paint: { "raster-opacity": 1, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
       }
       show(map, ["aurora"], true);
+      const pl = ctx.params && ctx.params.place; if (pl) ctx.mark([pl.lon, pl.lat]);   // a city page (src/aurora-pages.js): the frame on the city
       const bar = ctx.filters([], { readout: true }); ctx.state.bar = bar; bar.readout("Aurora");
       ctx.state.legend = ctx.legend({ key: "aurora", lo: "Low", hi: "High", grad: "linear-gradient(90deg," + AUR.map((a) => "rgb(" + a[1] + "," + a[2] + "," + a[3] + ")").join(",") + ")" });
       const [d, kp] = await Promise.all([
@@ -52,6 +53,9 @@
       const src = map.getSource("aurora"); if (src) src.updateImage({ url: cv.toDataURL("image/png"), coordinates: COORDS });
       const last = kp && kp[kp.length - 1];
       bar.readout("Aurora" + (last ? " · Kp <b>" + Number(last.Kp != null ? last.Kp : last[1]).toFixed(1) + "</b>" : ""));
+      // the fresh OVATION grid for the city pages (public/js/aurora-city.js): rows from latitude -90, 361 columns from longitude 0 (the first one repeated)
+      window.EarthdarAurora = { grid, obs: d["Observation Time"], fc: d["Forecast Time"], kp: last ? Number(last.Kp != null ? last.Kp : last[1]) : null };
+      document.dispatchEvent(new CustomEvent("earthdar:aurora", { detail: window.EarthdarAurora }));
       ctx.state.refresh = setInterval(() => Earthdar.reload("aurora"), 5 * 60000);
     },
     off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.bar) ctx.state.bar.remove(); if (ctx.state.legend) ctx.state.legend.remove(); show(ctx.map, ["aurora"], false); },
