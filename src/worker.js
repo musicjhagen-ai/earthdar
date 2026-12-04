@@ -8,6 +8,7 @@ import { ocean } from "./ocean.js";
 import { warningsCron, serveWarnings } from "./warnings.js";
 import { eventsRoute } from "./events-route.js";
 import { pushRoute } from "./push.js";
+import { todayRoute } from "./today-route.js";   // /today, /today/<date>, /today/archive, /feeds/*.xml, /sitemap-today.xml (R2 today/*)
 
 // Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
 //   /api/status                          what is on, and where each layer's data comes from
@@ -18,6 +19,7 @@ import { pushRoute } from "./push.js";
 //   /api/radar/maps                      radar frame list (LibreWXR, RainViewer-compatible); tiles are proxied below
 //   /api/radar/tile/<path>               one radar tile
 // Event pages filled from R2: /hurricanes/<year>[/<name>], /earthquakes/<date-mag-place>, /earthquakes/significant, /sitemap-events.xml (src/events-route.js).
+// Today on Earth, filled from R2: /today, /today/<date>, /today/archive[/<year>], /feeds/today.xml, /feeds/events.xml, /sitemap-today.xml (src/today-route.js).
 // Everything else is served from ./public.
 
 const R2_DATA = new Set(["gfs", "radio", "cams", "traffic", "ev", "air", "waves", "aurora"]);   // /data/<prefix>/... files kept in R2 (wrangler.toml run_worker_first must list the same prefixes)
@@ -211,7 +213,7 @@ const inner = {
     if (url.pathname.startsWith("/data/") && R2_DATA.has(url.pathname.split("/")[2])) return serveGfs(request, env);
     if (url.pathname.startsWith("/api/radio/")) return radio(url, env, ctx);
     if (url.pathname.startsWith("/api/region/")) return regionProxy(url, env, ctx);
-    if (!url.pathname.startsWith("/api/")) { const ev = await eventsRoute(request, env, ctx); return ev || env.ASSETS.fetch(request); }
+    if (!url.pathname.startsWith("/api/")) { const ev = (await todayRoute(request, env, ctx)) || (await eventsRoute(request, env, ctx)); return ev || env.ASSETS.fetch(request); }
     if (request.method !== "GET") return bad("GET only", 405);
     try {
       if (url.pathname.startsWith("/api/stations/")) return await stationsApi(url, env, ctx);   // NDBC buoys (src/stations.js, caches itself)

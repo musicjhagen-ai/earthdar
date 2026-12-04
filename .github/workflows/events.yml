@@ -7,8 +7,14 @@ name: Event pages (storms and earthquakes)
 #                Its own step: a NOAA outage never fails the events build, and the push step still runs.
 #   push alerts (pipeline/push/send-push.mjs, after the build): web push to the browsers that switched alerts on (R2 push/*); needs the secret
 #                VAPID_PRIVATE_KEY, without it a dry run that sends and writes nothing. Its own step, so a push problem never fails the events build.
-# Plain Node 22; only the push step installs one npm package (web-push). Only changed files are written (a quiet hour writes nothing).
-# Cost: about 20 s a run, 24 runs a day; the repo is public, so Actions minutes are free. R2 writes: a few hundred a month (free tier: 1,000,000).
+#   Today on Earth (pipeline/digest/build-digest.mjs, after the push step): R2 today/* = the data of /today, /today/<date>, /today/archive and the Atom feed
+#                /feeds/today.xml (src/today-route.js). The last 24 hours every run; a finished UTC day once, after midnight UTC. Its own step.
+#   social posts (pipeline/social/post.mjs, last): Bluesky and Mastodon bots, R2 social/state.json. A platform is ON only when its secrets exist
+#                (BLUESKY_HANDLE + BLUESKY_APP_PASSWORD, MASTODON_INSTANCE + MASTODON_TOKEN); with none the step does nothing. Its own step.
+# Plain Node 22; the push step installs one npm package (web-push), the digest step one (astronomy-engine).
+# Only changed files are written (a quiet hour writes nothing).
+# Cost: about 20 s a run for the events, 10 to 20 s more for the digest, 5 s for the bots (more only when they post); 24 runs a day; the repo is public, so
+# Actions minutes are free. R2 writes: a few hundred a month for the events, about 50 a day for today/* (free tier: 1,000,000 a month).
 on:
   schedule:
     - cron: "23 * * * *"
@@ -18,11 +24,19 @@ on:
         description: "Re-read every source in full (IBTrACS last3years, all NHC best tracks)"
         type: boolean
         default: false
+      backfill:
+        description: "Today on Earth: also build the archive pages of the last N finished days (use 14 the first time; 0 = none)"
+        type: string
+        default: "0"
+      social_dry:
+        description: "Bots: only print what would be posted (nothing is posted or saved)"
+        type: boolean
+        default: false
 concurrency: { group: events, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,11 +45,17 @@ jobs:
             pipeline/push
             pipeline/aurora
             pipeline/lib
+            pipeline/digest
+            pipeline/social
             src/events.js
             src/aurora-alert.js
             src/aurora-lib.js
             src/aurora-places.js
+            src/today.js
+            src/sky-events.js
             public/js/aurora-calc.js
+            public/data/static/meteors.json
+            public/data/static/eclipses.json
             package.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
@@ -65,3 +85,28 @@ jobs:
         run: |
           npm ci --prefix pipeline/push --no-audit --no-fund --loglevel=error
           node pipeline/push/send-push.mjs
+      - name: Today on Earth
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+          BACKFILL: ${{ inputs.backfill }}
+          LAUNCHES: ""   # "--launches" adds the next rocket launches (Launch Library 2) once The Space Devs has said yes to this use (the catalog has the layer as ads:false)
+        run: |
+          npm ci --prefix pipeline/digest --no-audit --no-fund --loglevel=error
+          node pipeline/digest/build-digest.mjs --upload --backfill "${BACKFILL:-0}" $LAUNCHES
+      - name: Social posts
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          SOCIAL_DIGEST: "1"          # one daily digest post (about 14:00 UTC); set "0" to turn it off
+          SOCIAL_PER_HOUR: "2"        # caps per platform
+          SOCIAL_PER_DAY: "8"
+        run: node pipeline/social/post.mjs ${{ inputs.social_dry && '--dry' || '' }}
