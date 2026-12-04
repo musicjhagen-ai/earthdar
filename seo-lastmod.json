@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "h": "0ce4106f6296",
+  "h": "2a0367bbec71",
   "d": "2026-12-04"
  },
  "weather-radar.html": {
@@ -8,20 +8,20 @@
   "d": "2026-12-03"
  },
  "weather.html": {
-  "h": "794fee55c1ef",
-  "d": "2026-12-03"
+  "h": "3365177855d7",
+  "d": "2026-12-04"
  },
  "hazards.html": {
-  "h": "41c6588a59d8",
-  "d": "2026-12-03"
+  "h": "df2da6d1c50d",
+  "d": "2026-12-04"
  },
  "space.html": {
   "h": "1b7c8639262b",
   "d": "2026-12-04"
  },
  "ocean.html": {
-  "h": "f6f61230d7ce",
-  "d": "2026-12-03"
+  "h": "5f44f2810da2",
+  "d": "2026-12-04"
  },
  "air.html": {
   "h": "c80905f7cd0d",
@@ -40,1748 +40,1748 @@
   "d": "2026-12-03"
  },
  "radar.html": {
-  "h": "22e54b86ce44",
-  "d": "2026-12-03"
+  "h": "04b05daf8fea",
+  "d": "2026-12-04"
  },
  "hd-radar.html": {
-  "h": "8b8265f6ab55",
-  "d": "2026-12-03"
+  "h": "fe79c8ebdae7",
+  "d": "2026-12-04"
  },
  "rain-next-2-hours.html": {
-  "h": "648aab008652",
-  "d": "2026-12-03"
+  "h": "7dbda460281f",
+  "d": "2026-12-04"
  },
  "satellite.html": {
-  "h": "006041785676",
-  "d": "2026-12-03"
+  "h": "e58040831518",
+  "d": "2026-12-04"
  },
  "infrared-satellite.html": {
-  "h": "a91f2a365b88",
-  "d": "2026-12-03"
+  "h": "563ddbeab0be",
+  "d": "2026-12-04"
  },
  "wind.html": {
-  "h": "0563e8e4e517",
-  "d": "2026-12-03"
+  "h": "0408a7300b2e",
+  "d": "2026-12-04"
  },
  "temperature.html": {
-  "h": "28de3e21793a",
-  "d": "2026-12-03"
+  "h": "69447a552ba4",
+  "d": "2026-12-04"
  },
  "rain-forecast.html": {
-  "h": "ceaf3f3cd10e",
-  "d": "2026-12-03"
+  "h": "26db0b9f250e",
+  "d": "2026-12-04"
  },
  "snow.html": {
-  "h": "5ae8e9683aaf",
-  "d": "2026-12-03"
+  "h": "26eacb64e494",
+  "d": "2026-12-04"
  },
  "clouds.html": {
-  "h": "57a2cc8fc457",
-  "d": "2026-12-03"
+  "h": "980a49dbb850",
+  "d": "2026-12-04"
  },
  "pressure.html": {
-  "h": "3c389a72d4c0",
-  "d": "2026-12-03"
+  "h": "6c94189439b5",
+  "d": "2026-12-04"
  },
  "humidity.html": {
-  "h": "cc647817b2e2",
-  "d": "2026-12-03"
+  "h": "e068a37dede4",
+  "d": "2026-12-04"
  },
  "fog-visibility.html": {
-  "h": "7b62940bacd6",
-  "d": "2026-12-03"
+  "h": "f1ba5e65cb31",
+  "d": "2026-12-04"
  },
  "thunderstorm-risk.html": {
-  "h": "37b8deabd19f",
-  "d": "2026-12-03"
+  "h": "3bf48f76f82a",
+  "d": "2026-12-04"
  },
  "feels-like.html": {
-  "h": "cecdccb9dae2",
-  "d": "2026-12-03"
+  "h": "29aa32a85fb7",
+  "d": "2026-12-04"
  },
  "jet-stream.html": {
-  "h": "4dd7e93709d7",
-  "d": "2026-12-03"
+  "h": "22644ca5909e",
+  "d": "2026-12-04"
  },
  "snow-level.html": {
-  "h": "ee7e60abd054",
-  "d": "2026-12-03"
+  "h": "48f563d5c33c",
+  "d": "2026-12-04"
  },
  "wind-gusts.html": {
-  "h": "cbba4b9f4b41",
-  "d": "2026-12-03"
+  "h": "2a0319969889",
+  "d": "2026-12-04"
  },
  "weather-forecast.html": {
-  "h": "a7981c52a99c",
-  "d": "2026-12-03"
+  "h": "c9737fd809d2",
+  "d": "2026-12-04"
  },
  "upper-air.html": {
-  "h": "e77a14e65028",
-  "d": "2026-12-03"
+  "h": "233ebcaa2636",
+  "d": "2026-12-04"
  },
  "hong-kong-weather.html": {
-  "h": "3b313c44590e",
-  "d": "2026-12-03"
+  "h": "7210c127d3ce",
+  "d": "2026-12-04"
  },
  "singapore-weather.html": {
-  "h": "d3d5eb1e317d",
-  "d": "2026-12-03"
+  "h": "7a8a8c6a0a8d",
+  "d": "2026-12-04"
  },
  "earthquakes.html": {
-  "h": "29238ef6cc83",
+  "h": "5dc2e22808e2",
   "d": "2026-12-04"
  },
  "hurricanes.html": {
-  "h": "fdee71b28dd9",
+  "h": "c1937b93bbae",
   "d": "2026-12-04"
  },
  "wildfires.html": {
-  "h": "6581f28a0e86",
-  "d": "2026-12-03"
+  "h": "aa2068a56801",
+  "d": "2026-12-04"
  },
  "volcanoes.html": {
-  "h": "89a7ef0df7dc",
-  "d": "2026-12-03"
+  "h": "210cb67c88a6",
+  "d": "2026-12-04"
  },
  "natural-events.html": {
-  "h": "a197652b6e8c",
-  "d": "2026-12-03"
+  "h": "cdd41dc09289",
+  "d": "2026-12-04"
  },
  "disaster-alerts.html": {
-  "h": "dc4363970654",
-  "d": "2026-12-03"
+  "h": "7cd1887db46f",
+  "d": "2026-12-04"
  },
  "weather-alerts.html": {
-  "h": "43ebde32ed71",
-  "d": "2026-12-03"
+  "h": "2ef8b3766fd4",
+  "d": "2026-12-04"
  },
  "floods.html": {
-  "h": "a8a5b4ab16f0",
-  "d": "2026-12-03"
+  "h": "ff22f980eb60",
+  "d": "2026-12-04"
  },
  "heat-stress.html": {
-  "h": "f4b1593bdcc9",
-  "d": "2026-12-03"
+  "h": "520e0adfbec6",
+  "d": "2026-12-04"
  },
  "fire-weather.html": {
-  "h": "39b87c6ca506",
-  "d": "2026-12-03"
+  "h": "c1566e3a0955",
+  "d": "2026-12-04"
  },
  "uk-weather-warnings.html": {
-  "h": "2262b3749b44",
-  "d": "2026-12-03"
+  "h": "55c0674e120c",
+  "d": "2026-12-04"
  },
  "canada-weather-alerts.html": {
-  "h": "8148d00054b7",
-  "d": "2026-12-03"
+  "h": "e9023118a1ed",
+  "d": "2026-12-04"
  },
  "australia-bushfires.html": {
-  "h": "76b73d3bd89b",
-  "d": "2026-12-03"
+  "h": "478a0e370711",
+  "d": "2026-12-04"
  },
  "new-zealand-hazards.html": {
-  "h": "90c9d0fad2fc",
-  "d": "2026-12-03"
+  "h": "91b500b053fe",
+  "d": "2026-12-04"
  },
  "india-weather-alerts.html": {
-  "h": "a572c66ac790",
-  "d": "2026-12-03"
+  "h": "55686158a2eb",
+  "d": "2026-12-04"
  },
  "satellites.html": {
-  "h": "0df5af4f5447",
-  "d": "2026-12-03"
+  "h": "0960154a8fb1",
+  "d": "2026-12-04"
  },
  "iss-tracker.html": {
-  "h": "51e4ca1fd6f9",
-  "d": "2026-12-03"
+  "h": "68f56b780554",
+  "d": "2026-12-04"
  },
  "aurora.html": {
-  "h": "59be21580f7a",
+  "h": "a79da93eeba5",
   "d": "2026-12-04"
  },
  "day-night.html": {
-  "h": "6aa890f4cc9e",
-  "d": "2026-12-03"
+  "h": "f5adbaa5160e",
+  "d": "2026-12-04"
  },
  "stargazing.html": {
-  "h": "0f1508dc0f14",
-  "d": "2026-12-03"
+  "h": "dff2ea6dfcb3",
+  "d": "2026-12-04"
  },
  "sea-temperature.html": {
-  "h": "d09a43c44929",
-  "d": "2026-12-03"
+  "h": "e6de6bf11d83",
+  "d": "2026-12-04"
  },
  "air-quality.html": {
-  "h": "df9b990ae6cb",
-  "d": "2026-12-03"
+  "h": "69e442a3e8e2",
+  "d": "2026-12-04"
  },
  "smoke-and-dust.html": {
-  "h": "8767c1af8f9a",
-  "d": "2026-12-03"
+  "h": "b7d7a390e59d",
+  "d": "2026-12-04"
  },
  "singapore-air-quality.html": {
-  "h": "5273ff802957",
-  "d": "2026-12-03"
+  "h": "a5fd2959e859",
+  "d": "2026-12-04"
  },
  "radio-propagation.html": {
-  "h": "87b716c14c5e",
-  "d": "2026-12-03"
+  "h": "02860f1e8ecc",
+  "d": "2026-12-04"
  },
  "ham-radio-spots.html": {
-  "h": "f53df534faef",
-  "d": "2026-12-03"
+  "h": "622600ebfc86",
+  "d": "2026-12-04"
  },
  "tropo-ducting.html": {
-  "h": "1fd4a0d53050",
-  "d": "2026-12-03"
+  "h": "fd92f466f037",
+  "d": "2026-12-04"
  },
  "ground-stations.html": {
-  "h": "3285a17d0da8",
-  "d": "2026-12-03"
+  "h": "3d5f669b517d",
+  "d": "2026-12-04"
  },
  "flights.html": {
-  "h": "e4ce1ed07d3c",
-  "d": "2026-12-03"
+  "h": "39d0d9473a23",
+  "d": "2026-12-04"
  },
  "true-color-earth.html": {
-  "h": "f257f9a99e93",
-  "d": "2026-12-03"
+  "h": "48885dfa81c1",
+  "d": "2026-12-04"
  },
  "night-lights.html": {
-  "h": "7abc0556d3be",
-  "d": "2026-12-03"
+  "h": "75177b32ac5f",
+  "d": "2026-12-04"
  },
  "us-weather-radar.html": {
-  "h": "3efd008961b8",
-  "d": "2026-12-03"
+  "h": "c120c3e2a59b",
+  "d": "2026-12-04"
  },
  "canada-weather-radar.html": {
-  "h": "028fbe3afbd6",
-  "d": "2026-12-03"
+  "h": "825f05c05bf1",
+  "d": "2026-12-04"
  },
  "mexico-weather-radar.html": {
-  "h": "6047b31d1e5b",
-  "d": "2026-12-03"
+  "h": "9c4785bf6dec",
+  "d": "2026-12-04"
  },
  "brazil-weather-radar.html": {
-  "h": "d0be45a98283",
-  "d": "2026-12-03"
+  "h": "36a66ec9ce9d",
+  "d": "2026-12-04"
  },
  "uk-weather-radar.html": {
-  "h": "683f18979c62",
-  "d": "2026-12-03"
+  "h": "7ccd1bc416d2",
+  "d": "2026-12-04"
  },
  "ireland-weather-radar.html": {
-  "h": "c5987690a473",
-  "d": "2026-12-03"
+  "h": "e95c9417ea9c",
+  "d": "2026-12-04"
  },
  "europe-weather-radar.html": {
-  "h": "1b4cee192f19",
-  "d": "2026-12-03"
+  "h": "d81f21e8c793",
+  "d": "2026-12-04"
  },
  "germany-weather-radar.html": {
-  "h": "9ca185fbe07f",
-  "d": "2026-12-03"
+  "h": "7132100f7bb6",
+  "d": "2026-12-04"
  },
  "france-weather-radar.html": {
-  "h": "46ed137a80cc",
-  "d": "2026-12-03"
+  "h": "fea23589208d",
+  "d": "2026-12-04"
  },
  "italy-weather-radar.html": {
-  "h": "81a0769c71c0",
-  "d": "2026-12-03"
+  "h": "e2d95b059c54",
+  "d": "2026-12-04"
  },
  "spain-weather-radar.html": {
-  "h": "b5aa38cd08ed",
-  "d": "2026-12-03"
+  "h": "e135c14fe74f",
+  "d": "2026-12-04"
  },
  "netherlands-weather-radar.html": {
-  "h": "ff73e8b3c32b",
-  "d": "2026-12-03"
+  "h": "ed3c0a1f25bb",
+  "d": "2026-12-04"
  },
  "japan-weather-radar.html": {
-  "h": "e9c205f10d0c",
-  "d": "2026-12-03"
+  "h": "c607dbaaf0de",
+  "d": "2026-12-04"
  },
  "taiwan-weather-radar.html": {
-  "h": "489bd66fa89a",
-  "d": "2026-12-03"
+  "h": "b01797e07f40",
+  "d": "2026-12-04"
  },
  "philippines-weather-radar.html": {
-  "h": "0d5997094a62",
-  "d": "2026-12-03"
+  "h": "aca4e4fb1a42",
+  "d": "2026-12-04"
  },
  "malaysia-weather-radar.html": {
-  "h": "e86d8ced2296",
-  "d": "2026-12-03"
+  "h": "efb0d7fc5d0d",
+  "d": "2026-12-04"
  },
  "australia-weather-radar.html": {
-  "h": "fb9b1c6dda0d",
-  "d": "2026-12-03"
+  "h": "f0ee9655ef1d",
+  "d": "2026-12-04"
  },
  "india-weather-radar.html": {
-  "h": "39c8c5975a4a",
-  "d": "2026-12-03"
+  "h": "22a4867697e6",
+  "d": "2026-12-04"
  },
  "radar/cities.html": {
   "h": "5e14adf1f997",
   "d": "2026-12-03"
  },
  "radar/adelaide.html": {
-  "h": "ce7347816462",
-  "d": "2026-12-03"
+  "h": "34ea67840682",
+  "d": "2026-12-04"
  },
  "radar/ahmedabad.html": {
-  "h": "984e4ec15e8c",
-  "d": "2026-12-03"
+  "h": "e6d116905229",
+  "d": "2026-12-04"
  },
  "radar/albuquerque.html": {
-  "h": "4ed4ee41f2f2",
-  "d": "2026-12-03"
+  "h": "5ce6f3a7cf91",
+  "d": "2026-12-04"
  },
  "radar/alicante.html": {
-  "h": "067e3f0daf31",
-  "d": "2026-12-03"
+  "h": "ccf9ed8513d7",
+  "d": "2026-12-04"
  },
  "radar/amsterdam.html": {
-  "h": "b0e7a88672a8",
-  "d": "2026-12-03"
+  "h": "f238227eeb80",
+  "d": "2026-12-04"
  },
  "radar/anaheim.html": {
-  "h": "a5831892ac3c",
-  "d": "2026-12-03"
+  "h": "e71888d09fb0",
+  "d": "2026-12-04"
  },
  "radar/antipolo.html": {
-  "h": "8052ad97ed3a",
-  "d": "2026-12-03"
+  "h": "1b56754c9dda",
+  "d": "2026-12-04"
  },
  "radar/antwerp.html": {
-  "h": "4c26222dc2e4",
-  "d": "2026-12-03"
+  "h": "6c50b5f70403",
+  "d": "2026-12-04"
  },
  "radar/arhus.html": {
-  "h": "5f701119ae3b",
-  "d": "2026-12-03"
+  "h": "d322e31d18e6",
+  "d": "2026-12-04"
  },
  "radar/arlington.html": {
-  "h": "38980aa616cd",
-  "d": "2026-12-03"
+  "h": "08376fd24392",
+  "d": "2026-12-04"
  },
  "radar/athens.html": {
-  "h": "9d204dcd3485",
-  "d": "2026-12-03"
+  "h": "3696d198a150",
+  "d": "2026-12-04"
  },
  "radar/atlanta.html": {
-  "h": "41442906c4d7",
-  "d": "2026-12-03"
+  "h": "24328c663238",
+  "d": "2026-12-04"
  },
  "radar/aurora.html": {
-  "h": "e806c82ff615",
-  "d": "2026-12-03"
+  "h": "40c5fe4d7b05",
+  "d": "2026-12-04"
  },
  "radar/austin.html": {
-  "h": "463bd3556eda",
-  "d": "2026-12-03"
+  "h": "1ce5ee3e6a7a",
+  "d": "2026-12-04"
  },
  "radar/bakersfield.html": {
-  "h": "4de7a17f33f9",
-  "d": "2026-12-03"
+  "h": "22bb1ee1df2a",
+  "d": "2026-12-04"
  },
  "radar/baltimore.html": {
-  "h": "c9a8afa67f71",
-  "d": "2026-12-03"
+  "h": "bb60104ab216",
+  "d": "2026-12-04"
  },
  "radar/banqiao.html": {
-  "h": "5d2118e8fcc2",
-  "d": "2026-12-03"
+  "h": "6c8b74715632",
+  "d": "2026-12-04"
  },
  "radar/barcelona.html": {
-  "h": "9f6937161d88",
-  "d": "2026-12-03"
+  "h": "d44a862fbc94",
+  "d": "2026-12-04"
  },
  "radar/bari.html": {
-  "h": "845f830910a2",
-  "d": "2026-12-03"
+  "h": "54bdc8039521",
+  "d": "2026-12-04"
  },
  "radar/basel.html": {
-  "h": "73c01e664f08",
-  "d": "2026-12-03"
+  "h": "eaac59e4c2a8",
+  "d": "2026-12-04"
  },
  "radar/belem.html": {
-  "h": "36a619b0d4c7",
-  "d": "2026-12-03"
+  "h": "709306dc36ff",
+  "d": "2026-12-04"
  },
  "radar/belfast.html": {
-  "h": "70abddb1d591",
-  "d": "2026-12-03"
+  "h": "cea815803e06",
+  "d": "2026-12-04"
  },
  "radar/belo-horizonte.html": {
-  "h": "76ba754a8a78",
-  "d": "2026-12-03"
+  "h": "8f2e10e368e6",
+  "d": "2026-12-04"
  },
  "radar/bengaluru.html": {
-  "h": "24cca3cd8253",
-  "d": "2026-12-03"
+  "h": "d99ddb03f4ab",
+  "d": "2026-12-04"
  },
  "radar/bergen.html": {
-  "h": "f41b624e9973",
-  "d": "2026-12-03"
+  "h": "682c4005ca21",
+  "d": "2026-12-04"
  },
  "radar/berlin.html": {
-  "h": "3c0ce2c6ace5",
-  "d": "2026-12-03"
+  "h": "4c7f920a64c5",
+  "d": "2026-12-04"
  },
  "radar/bhopal.html": {
-  "h": "ddc399f650e1",
-  "d": "2026-12-03"
+  "h": "d179be9a921f",
+  "d": "2026-12-04"
  },
  "radar/bielefeld.html": {
-  "h": "3e44a23a772d",
-  "d": "2026-12-03"
+  "h": "f0a6c1f2d8f5",
+  "d": "2026-12-04"
  },
  "radar/bilbao.html": {
-  "h": "1874a02951ef",
-  "d": "2026-12-03"
+  "h": "67526bb61f71",
+  "d": "2026-12-04"
  },
  "radar/birkenhead.html": {
-  "h": "69ee552340a1",
-  "d": "2026-12-03"
+  "h": "fc661582ed3d",
+  "d": "2026-12-04"
  },
  "radar/birmingham.html": {
-  "h": "5c7735cff2ab",
-  "d": "2026-12-03"
+  "h": "daaa0e1a858c",
+  "d": "2026-12-04"
  },
  "radar/bochum.html": {
-  "h": "7e67e4fc0cd6",
-  "d": "2026-12-03"
+  "h": "fd38cfb2b7d6",
+  "d": "2026-12-04"
  },
  "radar/bologna.html": {
-  "h": "d26e74414c0c",
-  "d": "2026-12-03"
+  "h": "a9cb1af6dcf6",
+  "d": "2026-12-04"
  },
  "radar/bonn.html": {
-  "h": "1457ae29d711",
-  "d": "2026-12-03"
+  "h": "a56622fd27b4",
+  "d": "2026-12-04"
  },
  "radar/bordeaux.html": {
-  "h": "5e6786913348",
-  "d": "2026-12-03"
+  "h": "2ea93c1df5db",
+  "d": "2026-12-04"
  },
  "radar/boston.html": {
-  "h": "db33a1f5712c",
-  "d": "2026-12-03"
+  "h": "1f8ca70d53f4",
+  "d": "2026-12-04"
  },
  "radar/bradford.html": {
-  "h": "fa4d3178f175",
-  "d": "2026-12-03"
+  "h": "913cee7ddb04",
+  "d": "2026-12-04"
  },
  "radar/braga.html": {
-  "h": "0741819bda32",
-  "d": "2026-12-03"
+  "h": "38b7b6e36e28",
+  "d": "2026-12-04"
  },
  "radar/brampton.html": {
-  "h": "98b6088e60ef",
-  "d": "2026-12-03"
+  "h": "4212c1daaefd",
+  "d": "2026-12-04"
  },
  "radar/brasilia.html": {
-  "h": "885263cba91c",
-  "d": "2026-12-03"
+  "h": "245fff61d843",
+  "d": "2026-12-04"
  },
  "radar/bratislava.html": {
-  "h": "1d1e09240813",
-  "d": "2026-12-03"
+  "h": "28f598051d47",
+  "d": "2026-12-04"
  },
  "radar/breda.html": {
-  "h": "53a2bc91e7ed",
-  "d": "2026-12-03"
+  "h": "eecd0733c7d9",
+  "d": "2026-12-04"
  },
  "radar/bremen.html": {
-  "h": "d393ec8d670d",
-  "d": "2026-12-03"
+  "h": "dc7230f53d08",
+  "d": "2026-12-04"
  },
  "radar/brisbane.html": {
-  "h": "fb9b584e267c",
-  "d": "2026-12-03"
+  "h": "6d244ba9996b",
+  "d": "2026-12-04"
  },
  "radar/bristol.html": {
-  "h": "94d9ad7bd9ad",
-  "d": "2026-12-03"
+  "h": "b7af1715db8c",
+  "d": "2026-12-04"
  },
  "radar/brno.html": {
-  "h": "b0fb30cbc484",
-  "d": "2026-12-03"
+  "h": "5dd32dabb740",
+  "d": "2026-12-04"
  },
  "radar/brussels.html": {
-  "h": "c1d0beb90c37",
-  "d": "2026-12-03"
+  "h": "1fce97cfefa0",
+  "d": "2026-12-04"
  },
  "radar/budapest.html": {
-  "h": "02dae9ef1203",
-  "d": "2026-12-03"
+  "h": "d14375779452",
+  "d": "2026-12-04"
  },
  "radar/budta.html": {
-  "h": "5bbfaa5791da",
-  "d": "2026-12-03"
+  "h": "f9e600b7346f",
+  "d": "2026-12-04"
  },
  "radar/calgary.html": {
-  "h": "0a98ebfadf8a",
-  "d": "2026-12-03"
+  "h": "c89bdf0a869a",
+  "d": "2026-12-04"
  },
  "radar/caloocan.html": {
-  "h": "4c56f8cf210f",
-  "d": "2026-12-03"
+  "h": "9492c04848d2",
+  "d": "2026-12-04"
  },
  "radar/campinas.html": {
-  "h": "5c6ba2744cad",
-  "d": "2026-12-03"
+  "h": "2bf391ec7d45",
+  "d": "2026-12-04"
  },
  "radar/canberra.html": {
-  "h": "903823d4ab84",
-  "d": "2026-12-03"
+  "h": "2e3aa1827481",
+  "d": "2026-12-04"
  },
  "radar/cardiff.html": {
-  "h": "67a43400d293",
-  "d": "2026-12-03"
+  "h": "3871c5151f47",
+  "d": "2026-12-04"
  },
  "radar/catania.html": {
-  "h": "56db2af8ced3",
-  "d": "2026-12-03"
+  "h": "f24399086c6a",
+  "d": "2026-12-04"
  },
  "radar/cebu-city.html": {
-  "h": "222874503493",
-  "d": "2026-12-03"
+  "h": "59c8baa24030",
+  "d": "2026-12-04"
  },
  "radar/cergy-pontoise.html": {
-  "h": "2939a1a8d93b",
-  "d": "2026-12-03"
+  "h": "a9e432de49a7",
+  "d": "2026-12-04"
  },
  "radar/charleroi.html": {
-  "h": "e327d4af985c",
-  "d": "2026-12-03"
+  "h": "bcaa143e5d74",
+  "d": "2026-12-04"
  },
  "radar/charlotte.html": {
-  "h": "ffe3f4302c17",
-  "d": "2026-12-03"
+  "h": "629d1e027460",
+  "d": "2026-12-04"
  },
  "radar/chennai.html": {
-  "h": "0a89a2f8b446",
-  "d": "2026-12-03"
+  "h": "832089da2390",
+  "d": "2026-12-04"
  },
  "radar/chiba.html": {
-  "h": "fed3b87dfa85",
-  "d": "2026-12-03"
+  "h": "3501c7828a9c",
+  "d": "2026-12-04"
  },
  "radar/chicago.html": {
-  "h": "fc44b24446df",
-  "d": "2026-12-03"
+  "h": "9b515c7f5849",
+  "d": "2026-12-04"
  },
  "radar/chihuahua.html": {
-  "h": "749561987032",
-  "d": "2026-12-03"
+  "h": "cf0b73a20a27",
+  "d": "2026-12-04"
  },
  "radar/cincinnati.html": {
-  "h": "8f4f92013a4c",
-  "d": "2026-12-03"
+  "h": "3bf621e85a88",
+  "d": "2026-12-04"
  },
  "radar/ciudad-juarez.html": {
-  "h": "becff6515caf",
-  "d": "2026-12-03"
+  "h": "8586ef38b7f6",
+  "d": "2026-12-04"
  },
  "radar/ciudad-nezahualcoyotl.html": {
-  "h": "a767fa4e9e1e",
-  "d": "2026-12-03"
+  "h": "e82b27103171",
+  "d": "2026-12-04"
  },
  "radar/cleveland.html": {
-  "h": "2c1f6448cde9",
-  "d": "2026-12-03"
+  "h": "4e5194991dde",
+  "d": "2026-12-04"
  },
  "radar/coimbatore.html": {
-  "h": "e2405ee48dca",
-  "d": "2026-12-03"
+  "h": "0ca30613bd4e",
+  "d": "2026-12-04"
  },
  "radar/colorado-springs.html": {
-  "h": "cd0349e21c85",
-  "d": "2026-12-03"
+  "h": "0c87773d81cd",
+  "d": "2026-12-04"
  },
  "radar/columbus.html": {
-  "h": "7a404b1e9883",
-  "d": "2026-12-03"
+  "h": "05ae581e9090",
+  "d": "2026-12-04"
  },
  "radar/copenhagen.html": {
-  "h": "9ec2baca9933",
-  "d": "2026-12-03"
+  "h": "9fb068b71550",
+  "d": "2026-12-04"
  },
  "radar/cordoba.html": {
-  "h": "23922852fba5",
-  "d": "2026-12-03"
+  "h": "9c6c437cb8f8",
+  "d": "2026-12-04"
  },
  "radar/cork.html": {
-  "h": "e3e4749832dc",
-  "d": "2026-12-03"
+  "h": "5146cfc9237e",
+  "d": "2026-12-04"
  },
  "radar/corpus-christi.html": {
-  "h": "0e44737d11dd",
-  "d": "2026-12-03"
+  "h": "a3d376f0f4d2",
+  "d": "2026-12-04"
  },
  "radar/coventry.html": {
-  "h": "d3cce3b739c0",
-  "d": "2026-12-03"
+  "h": "72b01a094449",
+  "d": "2026-12-04"
  },
  "radar/curitiba.html": {
-  "h": "997a5e18dfe1",
-  "d": "2026-12-03"
+  "h": "5364e9123596",
+  "d": "2026-12-04"
  },
  "radar/dallas.html": {
-  "h": "609f89e91b91",
-  "d": "2026-12-03"
+  "h": "a7740463822a",
+  "d": "2026-12-04"
  },
  "radar/davao.html": {
-  "h": "5882322c1126",
-  "d": "2026-12-03"
+  "h": "a9d7bdd9dcbe",
+  "d": "2026-12-04"
  },
  "radar/debrecen.html": {
-  "h": "34907ca4d2d4",
-  "d": "2026-12-03"
+  "h": "5f58760d3b35",
+  "d": "2026-12-04"
  },
  "radar/delhi.html": {
-  "h": "701451470dc0",
-  "d": "2026-12-03"
+  "h": "a6d1242b94c7",
+  "d": "2026-12-04"
  },
  "radar/denver.html": {
-  "h": "6dd7ac134bd2",
-  "d": "2026-12-03"
+  "h": "4fdd084920f2",
+  "d": "2026-12-04"
  },
  "radar/detroit.html": {
-  "h": "422611cc6e4b",
-  "d": "2026-12-03"
+  "h": "266d043cd2da",
+  "d": "2026-12-04"
  },
  "radar/dortmund.html": {
-  "h": "c14e9cccc136",
-  "d": "2026-12-03"
+  "h": "3ad8201b1608",
+  "d": "2026-12-04"
  },
  "radar/dresden.html": {
-  "h": "0899eb1842c5",
-  "d": "2026-12-03"
+  "h": "ac60de9d1c9e",
+  "d": "2026-12-04"
  },
  "radar/dublin.html": {
-  "h": "4165438361d0",
-  "d": "2026-12-03"
+  "h": "7ec600e7bbef",
+  "d": "2026-12-04"
  },
  "radar/duesseldorf.html": {
-  "h": "80eaed0db545",
-  "d": "2026-12-03"
+  "h": "a3701e34428c",
+  "d": "2026-12-04"
  },
  "radar/duisburg.html": {
-  "h": "e1768ad2d6cb",
-  "d": "2026-12-03"
+  "h": "5be0b4b1c847",
+  "d": "2026-12-04"
  },
  "radar/ecatepec-de-morelos.html": {
-  "h": "e30705bf19f7",
-  "d": "2026-12-03"
+  "h": "e2f71048cb6b",
+  "d": "2026-12-04"
  },
  "radar/edinburgh.html": {
-  "h": "d0d78127571e",
-  "d": "2026-12-03"
+  "h": "28b1d234e3db",
+  "d": "2026-12-04"
  },
  "radar/edmonton.html": {
-  "h": "fc61bcff12f2",
-  "d": "2026-12-03"
+  "h": "5cbe7f425701",
+  "d": "2026-12-04"
  },
  "radar/eindhoven.html": {
-  "h": "505dc4b41c2c",
-  "d": "2026-12-03"
+  "h": "911e27e47e55",
+  "d": "2026-12-04"
  },
  "radar/el-paso.html": {
-  "h": "03627ad9b301",
-  "d": "2026-12-03"
+  "h": "868b8b7cfb1d",
+  "d": "2026-12-04"
  },
  "radar/espoo.html": {
-  "h": "e821e5ae7d99",
-  "d": "2026-12-03"
+  "h": "be2fc18894ae",
+  "d": "2026-12-04"
  },
  "radar/essen.html": {
-  "h": "dd2322d1eb93",
-  "d": "2026-12-03"
+  "h": "edc6012118bf",
+  "d": "2026-12-04"
  },
  "radar/florence.html": {
-  "h": "65278942f270",
-  "d": "2026-12-03"
+  "h": "422a86be759b",
+  "d": "2026-12-04"
  },
  "radar/fort-worth.html": {
-  "h": "5ec0091fb4ea",
-  "d": "2026-12-03"
+  "h": "886ef8f5c14c",
+  "d": "2026-12-04"
  },
  "radar/fortaleza.html": {
-  "h": "faf19fc51bfa",
-  "d": "2026-12-03"
+  "h": "cb39ddbba984",
+  "d": "2026-12-04"
  },
  "radar/frankfurt-am-main.html": {
-  "h": "b435a9ad3105",
-  "d": "2026-12-03"
+  "h": "84857bd74dea",
+  "d": "2026-12-04"
  },
  "radar/fresno.html": {
-  "h": "1bc6a95959ec",
-  "d": "2026-12-03"
+  "h": "a5df71b8dcfe",
+  "d": "2026-12-04"
  },
  "radar/fukuoka.html": {
-  "h": "6d3d0fb8f307",
-  "d": "2026-12-03"
+  "h": "0e81ee087e0a",
+  "d": "2026-12-04"
  },
  "radar/gdansk.html": {
-  "h": "774660aeae2c",
-  "d": "2026-12-03"
+  "h": "6113ec0d5e4f",
+  "d": "2026-12-04"
  },
  "radar/geelong.html": {
-  "h": "626a022552a7",
-  "d": "2026-12-03"
+  "h": "ea0740533e16",
+  "d": "2026-12-04"
  },
  "radar/geneva.html": {
-  "h": "d9c170e3977e",
-  "d": "2026-12-03"
+  "h": "df90f73295c9",
+  "d": "2026-12-04"
  },
  "radar/genoa.html": {
-  "h": "1efe506633e1",
-  "d": "2026-12-03"
+  "h": "e6564748db84",
+  "d": "2026-12-04"
  },
  "radar/gent.html": {
-  "h": "9a937382f631",
-  "d": "2026-12-03"
+  "h": "fb35b6376f60",
+  "d": "2026-12-04"
  },
  "radar/glasgow.html": {
-  "h": "10000bc1e2df",
-  "d": "2026-12-03"
+  "h": "a7b31dcac034",
+  "d": "2026-12-04"
  },
  "radar/goiania.html": {
-  "h": "0125c2af6e78",
-  "d": "2026-12-03"
+  "h": "4b3df74f7e01",
+  "d": "2026-12-04"
  },
  "radar/gold-coast.html": {
-  "h": "61de9d6c7569",
-  "d": "2026-12-03"
+  "h": "5f17d555dcef",
+  "d": "2026-12-04"
  },
  "radar/gothenburg.html": {
-  "h": "a270bb13605d",
-  "d": "2026-12-03"
+  "h": "c3eb34a57157",
+  "d": "2026-12-04"
  },
  "radar/graz.html": {
-  "h": "9d1e41ce94bf",
-  "d": "2026-12-03"
+  "h": "39a1e4639913",
+  "d": "2026-12-04"
  },
  "radar/groningen.html": {
-  "h": "e3b76c4fe16c",
-  "d": "2026-12-03"
+  "h": "cb047cb848dc",
+  "d": "2026-12-04"
  },
  "radar/guadalajara.html": {
-  "h": "4142b69453d7",
-  "d": "2026-12-03"
+  "h": "2192861f7cb3",
+  "d": "2026-12-04"
  },
  "radar/guarulhos.html": {
-  "h": "a80b57c7c575",
-  "d": "2026-12-03"
+  "h": "0b00c9acfaf7",
+  "d": "2026-12-04"
  },
  "radar/hachioji.html": {
-  "h": "7d8bf447626e",
-  "d": "2026-12-03"
+  "h": "7bed3dfd53b3",
+  "d": "2026-12-04"
  },
  "radar/halifax.html": {
-  "h": "7ac1705277a2",
-  "d": "2026-12-03"
+  "h": "25cbaa3ec58d",
+  "d": "2026-12-04"
  },
  "radar/hamamatsu.html": {
-  "h": "7fb7db0fb892",
-  "d": "2026-12-03"
+  "h": "e8b7a4fd1883",
+  "d": "2026-12-04"
  },
  "radar/hamburg.html": {
-  "h": "bff34de461eb",
-  "d": "2026-12-03"
+  "h": "4485d8892020",
+  "d": "2026-12-04"
  },
  "radar/hamilton.html": {
-  "h": "22fe890fde29",
-  "d": "2026-12-03"
+  "h": "0afd6860d282",
+  "d": "2026-12-04"
  },
  "radar/hannover.html": {
-  "h": "db730c43d8b8",
-  "d": "2026-12-03"
+  "h": "93c863cfd307",
+  "d": "2026-12-04"
  },
  "radar/helsinki.html": {
-  "h": "a9de0f4be511",
-  "d": "2026-12-03"
+  "h": "cb8ed8e47cc8",
+  "d": "2026-12-04"
  },
  "radar/hiroshima.html": {
-  "h": "a22adc0834a8",
-  "d": "2026-12-03"
+  "h": "bdb6e3202ec9",
+  "d": "2026-12-04"
  },
  "radar/honolulu.html": {
-  "h": "10ed8cce9a8e",
-  "d": "2026-12-03"
+  "h": "1a8b6c7b1217",
+  "d": "2026-12-04"
  },
  "radar/houston.html": {
-  "h": "e17ee568b7e6",
-  "d": "2026-12-03"
+  "h": "99c936f56b12",
+  "d": "2026-12-04"
  },
  "radar/hyderabad.html": {
-  "h": "ba6a103b246a",
-  "d": "2026-12-03"
+  "h": "bda2a3eade3e",
+  "d": "2026-12-04"
  },
  "radar/indianapolis.html": {
-  "h": "f4963e2b25d1",
-  "d": "2026-12-03"
+  "h": "da3f6511e5e2",
+  "d": "2026-12-04"
  },
  "radar/indore.html": {
-  "h": "e7a0dce4ef25",
-  "d": "2026-12-03"
+  "h": "793c0cfaaf95",
+  "d": "2026-12-04"
  },
  "radar/ipoh.html": {
-  "h": "fe5ae1078ace",
-  "d": "2026-12-03"
+  "h": "41af4129766c",
+  "d": "2026-12-04"
  },
  "radar/jacksonville.html": {
-  "h": "6d25b0ed0a58",
-  "d": "2026-12-03"
+  "h": "cefd26e7dcf1",
+  "d": "2026-12-04"
  },
  "radar/jaipur.html": {
-  "h": "375ddb534c4e",
-  "d": "2026-12-03"
+  "h": "4c1fe9d8e9f6",
+  "d": "2026-12-04"
  },
  "radar/johor-bahru.html": {
-  "h": "369ab8feb57f",
-  "d": "2026-12-03"
+  "h": "83f448500bb3",
+  "d": "2026-12-04"
  },
  "radar/kagoshima.html": {
-  "h": "0e2a6fb3f902",
-  "d": "2026-12-03"
+  "h": "66a231906011",
+  "d": "2026-12-04"
  },
  "radar/kampung-baru-subang.html": {
-  "h": "71b96f855f8d",
-  "d": "2026-12-03"
+  "h": "50d8ef8c37b0",
+  "d": "2026-12-04"
  },
  "radar/kanpur.html": {
-  "h": "e94e5d4ea4de",
-  "d": "2026-12-03"
+  "h": "4c166e1895e9",
+  "d": "2026-12-04"
  },
  "radar/kansas-city.html": {
-  "h": "a04147db7bff",
-  "d": "2026-12-03"
+  "h": "9f87fcfc8e43",
+  "d": "2026-12-04"
  },
  "radar/kaohsiung.html": {
-  "h": "9b44a6083c16",
-  "d": "2026-12-03"
+  "h": "42f9e6ec78b5",
+  "d": "2026-12-04"
  },
  "radar/kawaguchi.html": {
-  "h": "d889255c1e4a",
-  "d": "2026-12-03"
+  "h": "6cf6b609547f",
+  "d": "2026-12-04"
  },
  "radar/kawasaki.html": {
-  "h": "f66542bb455d",
-  "d": "2026-12-03"
+  "h": "9f7d0c7bfb4a",
+  "d": "2026-12-04"
  },
  "radar/kingston-upon-hull.html": {
-  "h": "bbc631cd65b8",
-  "d": "2026-12-03"
+  "h": "4ae69860c892",
+  "d": "2026-12-04"
  },
  "radar/kitakyushu.html": {
-  "h": "ee40a00d3a73",
-  "d": "2026-12-03"
+  "h": "e6a0338f28fc",
+  "d": "2026-12-04"
  },
  "radar/kobe.html": {
-  "h": "c0ecbd9b0adc",
-  "d": "2026-12-03"
+  "h": "d5518898256f",
+  "d": "2026-12-04"
  },
  "radar/koeln.html": {
-  "h": "474c265a9822",
-  "d": "2026-12-03"
+  "h": "51e21b52d1c7",
+  "d": "2026-12-04"
  },
  "radar/kolkata.html": {
-  "h": "2c840a4b345a",
-  "d": "2026-12-03"
+  "h": "c8161de5414e",
+  "d": "2026-12-04"
  },
  "radar/krakow.html": {
-  "h": "0af3d7dc134e",
-  "d": "2026-12-03"
+  "h": "a31506847a55",
+  "d": "2026-12-04"
  },
  "radar/kuala-lumpur.html": {
-  "h": "ff343bbe0713",
-  "d": "2026-12-03"
+  "h": "717e688f437c",
+  "d": "2026-12-04"
  },
  "radar/kumamoto.html": {
-  "h": "4baa88204106",
-  "d": "2026-12-03"
+  "h": "32ba046873f2",
+  "d": "2026-12-04"
  },
  "radar/kyoto.html": {
-  "h": "c676f59bcb44",
-  "d": "2026-12-03"
+  "h": "090abdd58c23",
+  "d": "2026-12-04"
  },
  "radar/las-palmas-de-gran-canaria.html": {
-  "h": "a83eb40500f8",
-  "d": "2026-12-03"
+  "h": "50e2267b3648",
+  "d": "2026-12-04"
  },
  "radar/las-vegas.html": {
-  "h": "d4e375c7d96e",
-  "d": "2026-12-03"
+  "h": "db931bae2d30",
+  "d": "2026-12-04"
  },
  "radar/lausanne.html": {
-  "h": "fea0c16b530a",
-  "d": "2026-12-03"
+  "h": "d22b4be044da",
+  "d": "2026-12-04"
  },
  "radar/laval.html": {
-  "h": "a6c7b3794dad",
-  "d": "2026-12-03"
+  "h": "f8c6b2ac8183",
+  "d": "2026-12-04"
  },
  "radar/le-havre.html": {
-  "h": "5c7162afd140",
-  "d": "2026-12-03"
+  "h": "fa7764fe7e68",
+  "d": "2026-12-04"
  },
  "radar/leeds.html": {
-  "h": "6a007c46bb34",
-  "d": "2026-12-03"
+  "h": "181333b1bcd0",
+  "d": "2026-12-04"
  },
  "radar/leicester.html": {
-  "h": "f9c7d51419ae",
-  "d": "2026-12-03"
+  "h": "c586043c1e50",
+  "d": "2026-12-04"
  },
  "radar/leipzig.html": {
-  "h": "b81c03050528",
-  "d": "2026-12-03"
+  "h": "c7b7a00f7edc",
+  "d": "2026-12-04"
  },
  "radar/leon-de-los-aldama.html": {
-  "h": "2cca7e5e56d8",
-  "d": "2026-12-03"
+  "h": "1f52685301cf",
+  "d": "2026-12-04"
  },
  "radar/lexington.html": {
-  "h": "409de8316d7b",
-  "d": "2026-12-03"
+  "h": "39e383fc6a71",
+  "d": "2026-12-04"
  },
  "radar/lexington-fayette.html": {
-  "h": "feae45a5dc3b",
-  "d": "2026-12-03"
+  "h": "522c75ec6bd8",
+  "d": "2026-12-04"
  },
  "radar/lille.html": {
-  "h": "ef6d8e9dab1f",
-  "d": "2026-12-03"
+  "h": "2fc908818141",
+  "d": "2026-12-04"
  },
  "radar/limerick.html": {
-  "h": "3ce826c15a80",
-  "d": "2026-12-03"
+  "h": "c356e11fcd54",
+  "d": "2026-12-04"
  },
  "radar/linz.html": {
-  "h": "a6c23f6bc901",
-  "d": "2026-12-03"
+  "h": "95ea6891fa26",
+  "d": "2026-12-04"
  },
  "radar/lisbon.html": {
-  "h": "a9990d446aa9",
-  "d": "2026-12-03"
+  "h": "70bb35905c71",
+  "d": "2026-12-04"
  },
  "radar/liverpool.html": {
-  "h": "ceb780a8a873",
-  "d": "2026-12-03"
+  "h": "5eb962d858a4",
+  "d": "2026-12-04"
  },
  "radar/lodz.html": {
-  "h": "78e3a97cf929",
-  "d": "2026-12-03"
+  "h": "aa63e9484774",
+  "d": "2026-12-04"
  },
  "radar/logan-city.html": {
-  "h": "50a59a15a5c2",
-  "d": "2026-12-03"
+  "h": "5e0503dd0a31",
+  "d": "2026-12-04"
  },
  "radar/london.html": {
-  "h": "3a89a8fef36b",
-  "d": "2026-12-03"
+  "h": "9bf630239443",
+  "d": "2026-12-04"
  },
  "radar/long-beach.html": {
-  "h": "55dbb5e460e9",
-  "d": "2026-12-03"
+  "h": "fd1c4db310d2",
+  "d": "2026-12-04"
  },
  "radar/los-angeles.html": {
-  "h": "e100b0ff3633",
-  "d": "2026-12-03"
+  "h": "bc1af3ed4639",
+  "d": "2026-12-04"
  },
  "radar/louisville.html": {
-  "h": "e1195a4df0fb",
-  "d": "2026-12-03"
+  "h": "64deeb3c3fab",
+  "d": "2026-12-04"
  },
  "radar/lublin.html": {
-  "h": "4413b82d18a9",
-  "d": "2026-12-03"
+  "h": "ae0351f15c58",
+  "d": "2026-12-04"
  },
  "radar/lucknow.html": {
-  "h": "c5f56cb8e9e8",
-  "d": "2026-12-03"
+  "h": "eea0429df177",
+  "d": "2026-12-04"
  },
  "radar/ludhiana.html": {
-  "h": "e7a60b7cf893",
-  "d": "2026-12-03"
+  "h": "f4b321b5657b",
+  "d": "2026-12-04"
  },
  "radar/lyon.html": {
-  "h": "48d555206bb5",
-  "d": "2026-12-03"
+  "h": "c6b79de019a3",
+  "d": "2026-12-04"
  },
  "radar/maceio.html": {
-  "h": "4cc882108206",
-  "d": "2026-12-03"
+  "h": "69b911e2c0e5",
+  "d": "2026-12-04"
  },
  "radar/madrid.html": {
-  "h": "2675791996f4",
-  "d": "2026-12-03"
+  "h": "7abd56e5c6b3",
+  "d": "2026-12-04"
  },
  "radar/madurai.html": {
-  "h": "e5c447a79c12",
-  "d": "2026-12-03"
+  "h": "c5e3027fef3c",
+  "d": "2026-12-04"
  },
  "radar/malaga.html": {
-  "h": "6b8b1cc1cb73",
-  "d": "2026-12-03"
+  "h": "dcf7c72516da",
+  "d": "2026-12-04"
  },
  "radar/malingao.html": {
-  "h": "0cac05b465ce",
-  "d": "2026-12-03"
+  "h": "4e11ab3a0b44",
+  "d": "2026-12-04"
  },
  "radar/malmoe.html": {
-  "h": "0ec8507ab146",
-  "d": "2026-12-03"
+  "h": "8af12eeb46e5",
+  "d": "2026-12-04"
  },
  "radar/manaus.html": {
-  "h": "de8ed6f47dca",
-  "d": "2026-12-03"
+  "h": "5ae1e120a381",
+  "d": "2026-12-04"
  },
  "radar/manchester.html": {
-  "h": "47cb0a5c581a",
-  "d": "2026-12-03"
+  "h": "82421223922f",
+  "d": "2026-12-04"
  },
  "radar/manila.html": {
-  "h": "24307b431b0c",
-  "d": "2026-12-03"
+  "h": "ad68da9dab7b",
+  "d": "2026-12-04"
  },
  "radar/marseille.html": {
-  "h": "a26894ed0fbc",
-  "d": "2026-12-03"
+  "h": "d17c98936cac",
+  "d": "2026-12-04"
  },
  "radar/melbourne.html": {
-  "h": "05f2de8440d4",
-  "d": "2026-12-03"
+  "h": "7571b809a216",
+  "d": "2026-12-04"
  },
  "radar/memphis.html": {
-  "h": "e0e3a4e34534",
-  "d": "2026-12-03"
+  "h": "42f65a81b02b",
+  "d": "2026-12-04"
  },
  "radar/merida.html": {
-  "h": "265379a351fc",
-  "d": "2026-12-03"
+  "h": "49879adb3194",
+  "d": "2026-12-04"
  },
  "radar/mesa.html": {
-  "h": "14bef61d392a",
-  "d": "2026-12-03"
+  "h": "da9bb16d0394",
+  "d": "2026-12-04"
  },
  "radar/messina.html": {
-  "h": "7c90164d4ddf",
-  "d": "2026-12-03"
+  "h": "72666946c23e",
+  "d": "2026-12-04"
  },
  "radar/mexicali.html": {
-  "h": "d7d9a8647414",
-  "d": "2026-12-03"
+  "h": "1b2cec0fd92c",
+  "d": "2026-12-04"
  },
  "radar/mexico-city.html": {
-  "h": "ca20114bd73f",
-  "d": "2026-12-03"
+  "h": "cedc3a98c163",
+  "d": "2026-12-04"
  },
  "radar/miami.html": {
-  "h": "191ad3cf091e",
-  "d": "2026-12-03"
+  "h": "fa7c777d8707",
+  "d": "2026-12-04"
  },
  "radar/milan.html": {
-  "h": "b39dcc987a4d",
-  "d": "2026-12-03"
+  "h": "c6bebd38a38b",
+  "d": "2026-12-04"
  },
  "radar/milwaukee.html": {
-  "h": "7cd690f5e67e",
-  "d": "2026-12-03"
+  "h": "f25d7918cbd7",
+  "d": "2026-12-04"
  },
  "radar/minneapolis.html": {
-  "h": "c61900df8027",
-  "d": "2026-12-03"
+  "h": "d2809509d516",
+  "d": "2026-12-04"
  },
  "radar/mississauga.html": {
-  "h": "78626ff177f6",
-  "d": "2026-12-03"
+  "h": "c4f2d2fafb9d",
+  "d": "2026-12-04"
  },
  "radar/monterrey.html": {
-  "h": "f78cc6726b44",
-  "d": "2026-12-03"
+  "h": "24a1e6374579",
+  "d": "2026-12-04"
  },
  "radar/montpellier.html": {
-  "h": "ac13d20795c7",
-  "d": "2026-12-03"
+  "h": "067090f53612",
+  "d": "2026-12-04"
  },
  "radar/montreal.html": {
-  "h": "21cb48aaae94",
-  "d": "2026-12-03"
+  "h": "452ea37b7ce2",
+  "d": "2026-12-04"
  },
  "radar/muenster.html": {
-  "h": "23da2cbe7695",
-  "d": "2026-12-03"
+  "h": "9181862a1d9a",
+  "d": "2026-12-04"
  },
  "radar/mumbai.html": {
-  "h": "43d372f5eb52",
-  "d": "2026-12-03"
+  "h": "e440bf2d07f3",
+  "d": "2026-12-04"
  },
  "radar/munich.html": {
-  "h": "38c2b952413c",
-  "d": "2026-12-03"
+  "h": "604e38621eef",
+  "d": "2026-12-04"
  },
  "radar/murcia.html": {
-  "h": "06f376676d0e",
-  "d": "2026-12-03"
+  "h": "410ce3c5be71",
+  "d": "2026-12-04"
  },
  "radar/nagoya.html": {
-  "h": "d3b3d95cb79a",
-  "d": "2026-12-03"
+  "h": "746387ff2952",
+  "d": "2026-12-04"
  },
  "radar/nagpur.html": {
-  "h": "9c4f8eaeb914",
-  "d": "2026-12-03"
+  "h": "80f4740d2e3e",
+  "d": "2026-12-04"
  },
  "radar/nantes.html": {
-  "h": "5d6d26e206fb",
-  "d": "2026-12-03"
+  "h": "3ad28d496f2a",
+  "d": "2026-12-04"
  },
  "radar/naples.html": {
-  "h": "6eb7929824fc",
-  "d": "2026-12-03"
+  "h": "1d56503ec281",
+  "d": "2026-12-04"
  },
  "radar/nashik.html": {
-  "h": "d1020070fc33",
-  "d": "2026-12-03"
+  "h": "f175afdb3b7b",
+  "d": "2026-12-04"
  },
  "radar/nashville.html": {
-  "h": "25ae11b42266",
-  "d": "2026-12-03"
+  "h": "1fb578f315ef",
+  "d": "2026-12-04"
  },
  "radar/new-orleans.html": {
-  "h": "e02fd1d6ad56",
-  "d": "2026-12-03"
+  "h": "556a48903297",
+  "d": "2026-12-04"
  },
  "radar/new-taipei-city.html": {
-  "h": "ccacdbb3b4d0",
-  "d": "2026-12-03"
+  "h": "a1c4777581a0",
+  "d": "2026-12-04"
  },
  "radar/new-york-city.html": {
-  "h": "e2ff321d3da0",
-  "d": "2026-12-03"
+  "h": "e552bd63501e",
+  "d": "2026-12-04"
  },
  "radar/newcastle.html": {
-  "h": "a44e66178234",
-  "d": "2026-12-03"
+  "h": "ee5ce45d7f02",
+  "d": "2026-12-04"
  },
  "radar/nice.html": {
-  "h": "13b8c895c7e9",
-  "d": "2026-12-03"
+  "h": "eff3a6e23808",
+  "d": "2026-12-04"
  },
  "radar/niigata.html": {
-  "h": "daa4ba9ecc6b",
-  "d": "2026-12-03"
+  "h": "02ca1f27bbf9",
+  "d": "2026-12-04"
  },
  "radar/nottingham.html": {
-  "h": "fde6d4ee1dbb",
-  "d": "2026-12-03"
+  "h": "2f4af33a4422",
+  "d": "2026-12-04"
  },
  "radar/nuremberg.html": {
-  "h": "3b03c3731df9",
-  "d": "2026-12-03"
+  "h": "515049ee2058",
+  "d": "2026-12-04"
  },
  "radar/oakland.html": {
-  "h": "37eb217c1ab7",
-  "d": "2026-12-03"
+  "h": "6c69af8abf97",
+  "d": "2026-12-04"
  },
  "radar/odense.html": {
-  "h": "caefc36b7782",
-  "d": "2026-12-03"
+  "h": "35189e6db744",
+  "d": "2026-12-04"
  },
  "radar/okayama.html": {
-  "h": "926f7acf766d",
-  "d": "2026-12-03"
+  "h": "170303374694",
+  "d": "2026-12-04"
  },
  "radar/oklahoma-city.html": {
-  "h": "c2f6ccc9718e",
-  "d": "2026-12-03"
+  "h": "6ec4d464d874",
+  "d": "2026-12-04"
  },
  "radar/omaha.html": {
-  "h": "34aab55dac6b",
-  "d": "2026-12-03"
+  "h": "b8c753051c42",
+  "d": "2026-12-04"
  },
  "radar/orlando.html": {
-  "h": "d64ef6b3a7b8",
-  "d": "2026-12-03"
+  "h": "65e3667283dd",
+  "d": "2026-12-04"
  },
  "radar/osaka.html": {
-  "h": "e1e507fcc5ff",
-  "d": "2026-12-03"
+  "h": "92cd63aef1c6",
+  "d": "2026-12-04"
  },
  "radar/oslo.html": {
-  "h": "a3e44baa61a4",
-  "d": "2026-12-03"
+  "h": "f8e3833a2d05",
+  "d": "2026-12-04"
  },
  "radar/ostrava.html": {
-  "h": "a3f2ecd3c003",
-  "d": "2026-12-03"
+  "h": "55cff32c88ca",
+  "d": "2026-12-04"
  },
  "radar/ottawa.html": {
-  "h": "00198f6d9bf0",
-  "d": "2026-12-03"
+  "h": "260252878741",
+  "d": "2026-12-04"
  },
  "radar/padua.html": {
-  "h": "d9ba82d23a21",
-  "d": "2026-12-03"
+  "h": "a0a7ed67e2ad",
+  "d": "2026-12-04"
  },
  "radar/palermo.html": {
-  "h": "33b7bd7c2e1a",
-  "d": "2026-12-03"
+  "h": "24533c95d218",
+  "d": "2026-12-04"
  },
  "radar/palma.html": {
-  "h": "2687c9770fd7",
-  "d": "2026-12-03"
+  "h": "a711bc58ce3a",
+  "d": "2026-12-04"
  },
  "radar/paris.html": {
-  "h": "9071f6a368f1",
-  "d": "2026-12-03"
+  "h": "227cf99765a9",
+  "d": "2026-12-04"
  },
  "radar/patna.html": {
-  "h": "01d79c21cc1b",
-  "d": "2026-12-03"
+  "h": "41dc371495b6",
+  "d": "2026-12-04"
  },
  "radar/perth.html": {
-  "h": "da92f613cda5",
-  "d": "2026-12-03"
+  "h": "4b852d05e08b",
+  "d": "2026-12-04"
  },
  "radar/petaling-jaya.html": {
-  "h": "bbd508263caf",
-  "d": "2026-12-03"
+  "h": "e080d00f221d",
+  "d": "2026-12-04"
  },
  "radar/philadelphia.html": {
-  "h": "968bdcf7074e",
-  "d": "2026-12-03"
+  "h": "4b2c21adfe35",
+  "d": "2026-12-04"
  },
  "radar/phoenix.html": {
-  "h": "f323549cddb0",
-  "d": "2026-12-03"
+  "h": "c9bbc5cc1e71",
+  "d": "2026-12-04"
  },
  "radar/pimpri-chinchwad.html": {
-  "h": "46747bf29948",
-  "d": "2026-12-03"
+  "h": "c0af6e24f645",
+  "d": "2026-12-04"
  },
  "radar/portland.html": {
-  "h": "f8d8ac42c7da",
-  "d": "2026-12-03"
+  "h": "12a987d0c134",
+  "d": "2026-12-04"
  },
  "radar/porto.html": {
-  "h": "16b6f6fbd9bb",
-  "d": "2026-12-03"
+  "h": "b6eb6c275a90",
+  "d": "2026-12-04"
  },
  "radar/porto-alegre.html": {
-  "h": "ef0747f811d6",
-  "d": "2026-12-03"
+  "h": "2726f3a6ee02",
+  "d": "2026-12-04"
  },
  "radar/poznan.html": {
-  "h": "c42fabda30dd",
-  "d": "2026-12-03"
+  "h": "b1f85fc67b2e",
+  "d": "2026-12-04"
  },
  "radar/prague.html": {
-  "h": "49c2248fddea",
-  "d": "2026-12-03"
+  "h": "4db5bf029af1",
+  "d": "2026-12-04"
  },
  "radar/puebla.html": {
-  "h": "6974928b589d",
-  "d": "2026-12-03"
+  "h": "5239c434f66c",
+  "d": "2026-12-04"
  },
  "radar/pune.html": {
-  "h": "f52bb7dba238",
-  "d": "2026-12-03"
+  "h": "a07086f064c4",
+  "d": "2026-12-04"
  },
  "radar/quebec.html": {
-  "h": "2b2e2bafb12b",
-  "d": "2026-12-03"
+  "h": "3b400d01b547",
+  "d": "2026-12-04"
  },
  "radar/quezon-city.html": {
-  "h": "7faa515f7470",
-  "d": "2026-12-03"
+  "h": "f016fee7dd60",
+  "d": "2026-12-04"
  },
  "radar/raleigh.html": {
-  "h": "7ffcf7b867a2",
-  "d": "2026-12-03"
+  "h": "180ac4011947",
+  "d": "2026-12-04"
  },
  "radar/reading.html": {
-  "h": "e19b79efc1c6",
-  "d": "2026-12-03"
+  "h": "3e9e04b1afd5",
+  "d": "2026-12-04"
  },
  "radar/recife.html": {
-  "h": "f3417ceb841f",
-  "d": "2026-12-03"
+  "h": "f494799bd2b8",
+  "d": "2026-12-04"
  },
  "radar/reims.html": {
-  "h": "9ae91cbcf933",
-  "d": "2026-12-03"
+  "h": "c7377ab192e0",
+  "d": "2026-12-04"
  },
  "radar/rennes.html": {
-  "h": "6296d044a7d7",
-  "d": "2026-12-03"
+  "h": "ba2d05c42b87",
+  "d": "2026-12-04"
  },
  "radar/rio-de-janeiro.html": {
-  "h": "286b849ecff2",
-  "d": "2026-12-03"
+  "h": "831fd27d3cb7",
+  "d": "2026-12-04"
  },
  "radar/riverside.html": {
-  "h": "7ae57885e3aa",
-  "d": "2026-12-03"
+  "h": "901b6b948774",
+  "d": "2026-12-04"
  },
  "radar/rome.html": {
-  "h": "a53ccf6b0e8e",
-  "d": "2026-12-03"
+  "h": "c259480c0fa0",
+  "d": "2026-12-04"
  },
  "radar/rotterdam.html": {
-  "h": "cc16282b2879",
-  "d": "2026-12-03"
+  "h": "bca75034af88",
+  "d": "2026-12-04"
  },
  "radar/sacramento.html": {
-  "h": "fb29ee0219ee",
-  "d": "2026-12-03"
+  "h": "1fbea4500aaa",
+  "d": "2026-12-04"
  },
  "radar/sagamihara.html": {
-  "h": "b4a9a0d8531d",
-  "d": "2026-12-03"
+  "h": "bb6aeac69940",
+  "d": "2026-12-04"
  },
  "radar/saint-etienne.html": {
-  "h": "93beea375ddc",
-  "d": "2026-12-03"
+  "h": "7bba256c6f46",
+  "d": "2026-12-04"
  },
  "radar/saitama.html": {
-  "h": "e611b030bd23",
-  "d": "2026-12-03"
+  "h": "80e740499726",
+  "d": "2026-12-04"
  },
  "radar/sakai.html": {
-  "h": "01e295dcdf20",
-  "d": "2026-12-03"
+  "h": "9654f7510beb",
+  "d": "2026-12-04"
  },
  "radar/salvador.html": {
-  "h": "2c079ed4212f",
-  "d": "2026-12-03"
+  "h": "55b8708d18eb",
+  "d": "2026-12-04"
  },
  "radar/san-antonio.html": {
-  "h": "fc3424f291cc",
-  "d": "2026-12-03"
+  "h": "c016dbbbf99d",
+  "d": "2026-12-04"
  },
  "radar/san-diego.html": {
-  "h": "bdc30b75674d",
-  "d": "2026-12-03"
+  "h": "cd9db55ab4e3",
+  "d": "2026-12-04"
  },
  "radar/san-francisco.html": {
-  "h": "e0c092a55646",
-  "d": "2026-12-03"
+  "h": "e3ed283b459e",
+  "d": "2026-12-04"
  },
  "radar/san-jose.html": {
-  "h": "efe9b0bbb47a",
-  "d": "2026-12-03"
+  "h": "62ee0981d775",
+  "d": "2026-12-04"
  },
  "radar/santiago-de-queretaro.html": {
-  "h": "40b63343190d",
-  "d": "2026-12-03"
+  "h": "c2fa2b09b431",
+  "d": "2026-12-04"
  },
  "radar/sao-luis.html": {
-  "h": "a447a3a68e55",
-  "d": "2026-12-03"
+  "h": "029fe29b79a3",
+  "d": "2026-12-04"
  },
  "radar/sao-paulo.html": {
-  "h": "a34e10a83eea",
-  "d": "2026-12-03"
+  "h": "99bde47ff82e",
+  "d": "2026-12-04"
  },
  "radar/sapporo.html": {
-  "h": "97adbc24bb92",
-  "d": "2026-12-03"
+  "h": "544a07601a52",
+  "d": "2026-12-04"
  },
  "radar/seattle.html": {
-  "h": "c30e34a5afde",
-  "d": "2026-12-03"
+  "h": "1cb38a0297aa",
+  "d": "2026-12-04"
  },
  "radar/sendai.html": {
-  "h": "e77c6a4aeb6f",
-  "d": "2026-12-03"
+  "h": "d610429f7e69",
+  "d": "2026-12-04"
  },
  "radar/sevilla.html": {
-  "h": "9d6245cbb7e9",
-  "d": "2026-12-03"
+  "h": "6aa86427c7e7",
+  "d": "2026-12-04"
  },
  "radar/shah-alam.html": {
-  "h": "a18e6db21f8b",
-  "d": "2026-12-03"
+  "h": "8dfe068d926f",
+  "d": "2026-12-04"
  },
  "radar/sheffield.html": {
-  "h": "f5fca0599cc6",
-  "d": "2026-12-03"
+  "h": "4ca4ab79a76b",
+  "d": "2026-12-04"
  },
  "radar/shizuoka.html": {
-  "h": "30cf1a709b8d",
-  "d": "2026-12-03"
+  "h": "7fa0ef3e2849",
+  "d": "2026-12-04"
  },
  "radar/singapore.html": {
-  "h": "7f49b00f13a0",
-  "d": "2026-12-03"
+  "h": "61e5eb6d96af",
+  "d": "2026-12-04"
  },
  "radar/stockholm.html": {
-  "h": "88de867194f6",
-  "d": "2026-12-03"
+  "h": "63a98b123a6a",
+  "d": "2026-12-04"
  },
  "radar/strasbourg.html": {
-  "h": "3903c3f5d3aa",
-  "d": "2026-12-03"
+  "h": "4d074791e475",
+  "d": "2026-12-04"
  },
  "radar/stuttgart.html": {
-  "h": "5a3e3f404e3a",
-  "d": "2026-12-03"
+  "h": "b4b5cdb817e8",
+  "d": "2026-12-04"
  },
  "radar/sunshine-coast.html": {
-  "h": "62c218b7b7f3",
-  "d": "2026-12-03"
+  "h": "964148e83234",
+  "d": "2026-12-04"
  },
  "radar/surat.html": {
-  "h": "678ed807092c",
-  "d": "2026-12-03"
+  "h": "32afa42adcbd",
+  "d": "2026-12-04"
  },
  "radar/surrey.html": {
-  "h": "734a13944d80",
-  "d": "2026-12-03"
+  "h": "46ec72560a42",
+  "d": "2026-12-04"
  },
  "radar/sydney.html": {
-  "h": "e4cfc79e2ba6",
-  "d": "2026-12-03"
+  "h": "50213ef434dd",
+  "d": "2026-12-04"
  },
  "radar/szczecin.html": {
-  "h": "ccd1ebaef40f",
-  "d": "2026-12-03"
+  "h": "2858aa77059e",
+  "d": "2026-12-04"
  },
  "radar/taguig.html": {
-  "h": "1a0463f33004",
-  "d": "2026-12-03"
+  "h": "5ec751a6720b",
+  "d": "2026-12-04"
  },
  "radar/taichung.html": {
-  "h": "98fdf7058fdf",
-  "d": "2026-12-03"
+  "h": "e1ede291d93a",
+  "d": "2026-12-04"
  },
  "radar/tainan.html": {
-  "h": "297e8a401c3d",
-  "d": "2026-12-03"
+  "h": "149de189f3da",
+  "d": "2026-12-04"
  },
  "radar/taipei.html": {
-  "h": "fd82d96a6450",
-  "d": "2026-12-03"
+  "h": "a7779affc4a2",
+  "d": "2026-12-04"
  },
  "radar/tampa.html": {
-  "h": "0c79f3887c46",
-  "d": "2026-12-03"
+  "h": "9fcc5e98b80e",
+  "d": "2026-12-04"
  },
  "radar/tampere.html": {
-  "h": "e4e388026960",
-  "d": "2026-12-03"
+  "h": "e74263644d35",
+  "d": "2026-12-04"
  },
  "radar/thane.html": {
-  "h": "72566380f790",
-  "d": "2026-12-03"
+  "h": "b243aa21aa36",
+  "d": "2026-12-04"
  },
  "radar/the-hague.html": {
-  "h": "1bd4764bccca",
-  "d": "2026-12-03"
+  "h": "f1d619f65202",
+  "d": "2026-12-04"
  },
  "radar/thessaloniki.html": {
-  "h": "d499c79242a6",
-  "d": "2026-12-03"
+  "h": "83948d8d7c50",
+  "d": "2026-12-04"
  },
  "radar/tijuana.html": {
-  "h": "479a8a775cab",
-  "d": "2026-12-03"
+  "h": "132fd3a2ad91",
+  "d": "2026-12-04"
  },
  "radar/tilburg.html": {
-  "h": "abb04a385edb",
-  "d": "2026-12-03"
+  "h": "d6fb762a8a71",
+  "d": "2026-12-04"
  },
  "radar/tirunelveli.html": {
-  "h": "eedd9beec0a8",
-  "d": "2026-12-03"
+  "h": "31ec2a8fd4f7",
+  "d": "2026-12-04"
  },
  "radar/tokyo.html": {
-  "h": "29a9ae3c9bc9",
-  "d": "2026-12-03"
+  "h": "02b0402797a5",
+  "d": "2026-12-04"
  },
  "radar/toronto.html": {
-  "h": "79b037e0dfab",
-  "d": "2026-12-03"
+  "h": "adb523059d27",
+  "d": "2026-12-04"
  },
  "radar/toulouse.html": {
-  "h": "dc61b1ac689b",
-  "d": "2026-12-03"
+  "h": "56d21418940a",
+  "d": "2026-12-04"
  },
  "radar/trieste.html": {
-  "h": "356ce0f4e029",
-  "d": "2026-12-03"
+  "h": "639dbd29480b",
+  "d": "2026-12-04"
  },
  "radar/trondheim.html": {
-  "h": "968b5108a5f9",
-  "d": "2026-12-03"
+  "h": "7cc8bbfb6c14",
+  "d": "2026-12-04"
  },
  "radar/tucson.html": {
-  "h": "9db6e57cad5f",
-  "d": "2026-12-03"
+  "h": "9011db876c5b",
+  "d": "2026-12-04"
  },
  "radar/tulsa.html": {
-  "h": "477df17faeb9",
-  "d": "2026-12-03"
+  "h": "99810c05c420",
+  "d": "2026-12-04"
  },
  "radar/turin.html": {
-  "h": "9ba4f017e002",
-  "d": "2026-12-03"
+  "h": "fa622e81f322",
+  "d": "2026-12-04"
  },
  "radar/uppsala.html": {
-  "h": "ef76aabccccc",
-  "d": "2026-12-03"
+  "h": "434f4c84a861",
+  "d": "2026-12-04"
  },
  "radar/utrecht.html": {
-  "h": "0cd9c01a842e",
-  "d": "2026-12-03"
+  "h": "3f35b955396d",
+  "d": "2026-12-04"
  },
  "radar/vadodara.html": {
-  "h": "0d05a5dc3c08",
-  "d": "2026-12-03"
+  "h": "97baad456321",
+  "d": "2026-12-04"
  },
  "radar/valencia.html": {
-  "h": "8f02a2635a28",
-  "d": "2026-12-03"
+  "h": "89bfbeeb84fb",
+  "d": "2026-12-04"
  },
  "radar/valladolid.html": {
-  "h": "714732c85fd4",
-  "d": "2026-12-03"
+  "h": "01f95b361c3b",
+  "d": "2026-12-04"
  },
  "radar/vancouver.html": {
-  "h": "537d17d64c11",
-  "d": "2026-12-03"
+  "h": "627904fae0a9",
+  "d": "2026-12-04"
  },
  "radar/verona.html": {
-  "h": "ebc5ddc9477b",
-  "d": "2026-12-03"
+  "h": "c091eaa22170",
+  "d": "2026-12-04"
  },
  "radar/vienna.html": {
-  "h": "1bc23b9ea5fe",
-  "d": "2026-12-03"
+  "h": "6d6057b81660",
+  "d": "2026-12-04"
  },
  "radar/vigo.html": {
-  "h": "8c19d709b737",
-  "d": "2026-12-03"
+  "h": "4b8200329acd",
+  "d": "2026-12-04"
  },
  "radar/virginia-beach.html": {
-  "h": "1cb57afbe979",
-  "d": "2026-12-03"
+  "h": "bc32e8ccf435",
+  "d": "2026-12-04"
  },
  "radar/warsaw.html": {
-  "h": "a1d4afebff26",
-  "d": "2026-12-03"
+  "h": "66225714f4e4",
+  "d": "2026-12-04"
  },
  "radar/washington.html": {
-  "h": "7cf176dad4a4",
-  "d": "2026-12-03"
+  "h": "296abe67747e",
+  "d": "2026-12-04"
  },
  "radar/wichita.html": {
-  "h": "ad566a42f849",
-  "d": "2026-12-03"
+  "h": "9fa6b24e7fa7",
+  "d": "2026-12-04"
  },
  "radar/winnipeg.html": {
-  "h": "4e2b5f6c35f9",
-  "d": "2026-12-03"
+  "h": "2ca8e78f3e4e",
+  "d": "2026-12-04"
  },
  "radar/wollongong.html": {
-  "h": "0d148c6ccd98",
-  "d": "2026-12-03"
+  "h": "5c13f895fc5b",
+  "d": "2026-12-04"
  },
  "radar/wroclaw.html": {
-  "h": "0dd279b36566",
-  "d": "2026-12-03"
+  "h": "09a58d6e3f3c",
+  "d": "2026-12-04"
  },
  "radar/wuppertal.html": {
-  "h": "25a335b23a26",
-  "d": "2026-12-03"
+  "h": "d77ca4c46547",
+  "d": "2026-12-04"
  },
  "radar/yokohama.html": {
-  "h": "0857d3201a05",
-  "d": "2026-12-03"
+  "h": "9f90eb6c939b",
+  "d": "2026-12-04"
  },
  "radar/zamboanga.html": {
-  "h": "4ed2511d83e9",
-  "d": "2026-12-03"
+  "h": "c58e6438e5f3",
+  "d": "2026-12-04"
  },
  "radar/zapopan.html": {
-  "h": "805452085188",
-  "d": "2026-12-03"
+  "h": "38280ae0695d",
+  "d": "2026-12-04"
  },
  "radar/zaragoza.html": {
-  "h": "8db384cfdcbb",
-  "d": "2026-12-03"
+  "h": "7295f1ea873e",
+  "d": "2026-12-04"
  },
  "radar/zuerich.html": {
-  "h": "b534ee062ca8",
-  "d": "2026-12-03"
+  "h": "4a6d0a945ec4",
+  "d": "2026-12-04"
  },
  "weather-stations.html": {
-  "h": "4744a9b1fd12",
-  "d": "2026-12-03"
+  "h": "d50e82bf505d",
+  "d": "2026-12-04"
  },
  "temperature-now.html": {
-  "h": "5edeb7dd0052",
-  "d": "2026-12-03"
+  "h": "1dae0454cd37",
+  "d": "2026-12-04"
  },
  "wind-now.html": {
-  "h": "6e938ab70f50",
-  "d": "2026-12-03"
+  "h": "cd65e67ce8a9",
+  "d": "2026-12-04"
  },
  "fire-perimeters.html": {
-  "h": "e865257cbe2f",
-  "d": "2026-12-03"
+  "h": "2dbd91c871b3",
+  "d": "2026-12-04"
  },
  "river-levels.html": {
-  "h": "31d391db13d4",
-  "d": "2026-12-03"
+  "h": "3c7c65782505",
+  "d": "2026-12-04"
  },
  "us-drought-monitor.html": {
-  "h": "58133c8d650d",
-  "d": "2026-12-03"
+  "h": "bd869c07976e",
+  "d": "2026-12-04"
  },
  "tsunami-alerts.html": {
-  "h": "bac0403f1db3",
-  "d": "2026-12-03"
+  "h": "47549e5b45d4",
+  "d": "2026-12-04"
  },
  "weather-warnings.html": {
-  "h": "154e17c9696e",
-  "d": "2026-12-03"
+  "h": "901e514c79d8",
+  "d": "2026-12-04"
  },
  "europe-weather-warnings.html": {
-  "h": "a94391378c10",
-  "d": "2026-12-03"
+  "h": "d2e6fb4068bb",
+  "d": "2026-12-04"
  },
  "africa-weather-warnings.html": {
-  "h": "e731b87ad229",
-  "d": "2026-12-03"
+  "h": "7921b62860b1",
+  "d": "2026-12-04"
  },
  "asia-weather-warnings.html": {
-  "h": "033380d003f1",
-  "d": "2026-12-03"
+  "h": "9e38d21c3046",
+  "d": "2026-12-04"
  },
  "latin-america-weather-warnings.html": {
-  "h": "3a2a8591f30e",
-  "d": "2026-12-03"
+  "h": "231a0f316030",
+  "d": "2026-12-04"
  },
  "oceania-weather-warnings.html": {
-  "h": "ae801e67a6ec",
-  "d": "2026-12-03"
+  "h": "5796936c85c5",
+  "d": "2026-12-04"
  },
  "north-america-weather-warnings.html": {
-  "h": "de022199059d",
-  "d": "2026-12-03"
+  "h": "23ccd8492d57",
+  "d": "2026-12-04"
  },
  "rocket-launches.html": {
-  "h": "8ee0bf182220",
-  "d": "2026-12-03"
+  "h": "772bef903aed",
+  "d": "2026-12-04"
  },
  "sunrise-sunset-moon.html": {
-  "h": "2b188782d205",
-  "d": "2026-12-03"
+  "h": "6a00aa691132",
+  "d": "2026-12-04"
  },
  "solar-eclipses.html": {
-  "h": "25696fbe3674",
+  "h": "2f4bacc183fc",
   "d": "2026-12-04"
  },
  "meteor-showers.html": {
-  "h": "75904d8c6ec4",
-  "d": "2026-12-03"
+  "h": "23cadefe25de",
+  "d": "2026-12-04"
  },
  "waves.html": {
-  "h": "1ba7e9efae51",
-  "d": "2026-12-03"
+  "h": "7adb5c73ea18",
+  "d": "2026-12-04"
  },
  "swell.html": {
-  "h": "b9699b9b6a2f",
-  "d": "2026-12-03"
+  "h": "29b3d59d92ce",
+  "d": "2026-12-04"
  },
  "surf.html": {
-  "h": "a87747bc0cc2",
-  "d": "2026-12-03"
+  "h": "e13b8c4302c8",
+  "d": "2026-12-04"
  },
  "tides.html": {
-  "h": "935d1a36e53e",
-  "d": "2026-12-03"
+  "h": "ec6f6482e593",
+  "d": "2026-12-04"
  },
  "buoys.html": {
-  "h": "49cb950744c7",
-  "d": "2026-12-03"
+  "h": "f590d8a0e07e",
+  "d": "2026-12-04"
  },
  "sea-ice.html": {
-  "h": "7a4695e5a482",
-  "d": "2026-12-03"
+  "h": "b9592ed899bf",
+  "d": "2026-12-04"
  },
  "chlorophyll.html": {
-  "h": "8f13a20db0f0",
-  "d": "2026-12-03"
+  "h": "55c21fa24a63",
+  "d": "2026-12-04"
  },
  "air-quality-sensors.html": {
-  "h": "4d85ebe8becf",
-  "d": "2026-12-03"
+  "h": "61e67fa827f7",
+  "d": "2026-12-04"
  },
  "wildfire-smoke.html": {
-  "h": "4f747a00293a",
-  "d": "2026-12-03"
+  "h": "86144859f81d",
+  "d": "2026-12-04"
  },
  "no2-map.html": {
-  "h": "bd98caf54204",
-  "d": "2026-12-03"
+  "h": "c465389368e2",
+  "d": "2026-12-04"
  },
  "traffic-cameras.html": {
-  "h": "fd1894b372d1",
-  "d": "2026-12-03"
+  "h": "239a0ee1768f",
+  "d": "2026-12-04"
  },
  "traffic.html": {
-  "h": "7a6223868a0f",
-  "d": "2026-12-03"
+  "h": "222111e342b2",
+  "d": "2026-12-04"
  },
  "ships.html": {
-  "h": "e93a2c69a04a",
-  "d": "2026-12-03"
+  "h": "94ec771cdc50",
+  "d": "2026-12-04"
  },
  "trains.html": {
-  "h": "d90eaecfdf57",
-  "d": "2026-12-03"
+  "h": "a56e2d993d61",
+  "d": "2026-12-04"
  },
  "ev-charging.html": {
   "h": "e68b88ab1cf1",
   "d": "2026-12-01"
  },
  "airport-weather.html": {
-  "h": "7dbbaa667865",
-  "d": "2026-12-03"
+  "h": "bc8e8a9cd148",
+  "d": "2026-12-04"
  },
  "terrain.html": {
-  "h": "4643762b5658",
-  "d": "2026-12-03"
+  "h": "f71bb18412f7",
+  "d": "2026-12-04"
  },
  "topographic-map.html": {
-  "h": "7a0695276e58",
-  "d": "2026-12-03"
+  "h": "1c1f72bd4a7b",
+  "d": "2026-12-04"
  },
  "elevation.html": {
-  "h": "3ba39c7466a0",
-  "d": "2026-12-03"
+  "h": "2d2cd76026ee",
+  "d": "2026-12-04"
  },
  "tectonic-plates.html": {
-  "h": "2c0895ee417b",
-  "d": "2026-12-03"
+  "h": "5dce1018571f",
+  "d": "2026-12-04"
  },
  "time-zones.html": {
-  "h": "07dee5d12acd",
-  "d": "2026-12-03"
+  "h": "82d1952b1372",
+  "d": "2026-12-04"
  },
  "land-cover.html": {
-  "h": "b591c645009a",
-  "d": "2026-12-03"
+  "h": "34f070c8425c",
+  "d": "2026-12-04"
  },
  "meteor-showers/calendar.html": {
   "h": "14a1aa83c30a",
@@ -1792,179 +1792,179 @@
   "d": "2026-12-04"
  },
  "meteor-showers/quadrantids-2026.html": {
-  "h": "91a86cd9d7c6",
-  "d": "2026-12-03"
+  "h": "d27f7949a115",
+  "d": "2026-12-04"
  },
  "meteor-showers/lyrids-2026.html": {
-  "h": "162cb1984e9c",
-  "d": "2026-12-03"
+  "h": "1d9d9bc08a24",
+  "d": "2026-12-04"
  },
  "meteor-showers/eta-aquariids-2026.html": {
-  "h": "e288fa30c006",
-  "d": "2026-12-03"
+  "h": "ca01aa789f51",
+  "d": "2026-12-04"
  },
  "meteor-showers/southern-delta-aquariids-2026.html": {
-  "h": "b0c4bd29b6a3",
-  "d": "2026-12-03"
+  "h": "4fd0d6484e9e",
+  "d": "2026-12-04"
  },
  "meteor-showers/perseids-2026.html": {
-  "h": "5d9adc9cce70",
-  "d": "2026-12-03"
+  "h": "7a8586fa88e0",
+  "d": "2026-12-04"
  },
  "meteor-showers/orionids-2026.html": {
-  "h": "59b7f4ec6949",
-  "d": "2026-12-03"
+  "h": "70d1b56f32e1",
+  "d": "2026-12-04"
  },
  "meteor-showers/leonids-2026.html": {
-  "h": "8f8cbf28cc11",
-  "d": "2026-12-03"
+  "h": "26ee9a971e0e",
+  "d": "2026-12-04"
  },
  "meteor-showers/geminids-2026.html": {
-  "h": "9259f2bd5078",
-  "d": "2026-12-03"
+  "h": "1730b6c0fd8f",
+  "d": "2026-12-04"
  },
  "meteor-showers/ursids-2026.html": {
-  "h": "691e1c47d5db",
-  "d": "2026-12-03"
+  "h": "f44e381015e3",
+  "d": "2026-12-04"
  },
  "meteor-showers/quadrantids-2027.html": {
-  "h": "dd3b23991021",
-  "d": "2026-12-03"
+  "h": "2a9ad183675f",
+  "d": "2026-12-04"
  },
  "meteor-showers/lyrids-2027.html": {
-  "h": "c8f93b48a61c",
-  "d": "2026-12-03"
+  "h": "8d9e8f382d9e",
+  "d": "2026-12-04"
  },
  "meteor-showers/eta-aquariids-2027.html": {
-  "h": "8ece83eef3df",
-  "d": "2026-12-03"
+  "h": "4754c65afa66",
+  "d": "2026-12-04"
  },
  "meteor-showers/southern-delta-aquariids-2027.html": {
-  "h": "2a12fcc8779f",
-  "d": "2026-12-03"
+  "h": "04b26363c787",
+  "d": "2026-12-04"
  },
  "meteor-showers/perseids-2027.html": {
-  "h": "09ccb9461ce2",
-  "d": "2026-12-03"
+  "h": "638c4be1d05f",
+  "d": "2026-12-04"
  },
  "meteor-showers/orionids-2027.html": {
-  "h": "6d8e700510a2",
-  "d": "2026-12-03"
+  "h": "072a3477cb05",
+  "d": "2026-12-04"
  },
  "meteor-showers/leonids-2027.html": {
-  "h": "92480f899b6d",
-  "d": "2026-12-03"
+  "h": "06416aa06adb",
+  "d": "2026-12-04"
  },
  "meteor-showers/geminids-2027.html": {
-  "h": "fba839b30e7d",
-  "d": "2026-12-03"
+  "h": "5ac62ec0a78a",
+  "d": "2026-12-04"
  },
  "meteor-showers/ursids-2027.html": {
-  "h": "b86b26fac25c",
-  "d": "2026-12-03"
+  "h": "aa804aac78f8",
+  "d": "2026-12-04"
  },
  "meteor-showers/quadrantids-2028.html": {
-  "h": "f7243ffb225f",
-  "d": "2026-12-03"
+  "h": "f695ba75d3dd",
+  "d": "2026-12-04"
  },
  "meteor-showers/lyrids-2028.html": {
-  "h": "f15c0bcec1b4",
-  "d": "2026-12-03"
+  "h": "967bf2ea6ece",
+  "d": "2026-12-04"
  },
  "meteor-showers/eta-aquariids-2028.html": {
-  "h": "be4bcb198eda",
-  "d": "2026-12-03"
+  "h": "51b60db1e1bc",
+  "d": "2026-12-04"
  },
  "meteor-showers/southern-delta-aquariids-2028.html": {
-  "h": "47daa99a0e9f",
-  "d": "2026-12-03"
+  "h": "d06627f7f07a",
+  "d": "2026-12-04"
  },
  "meteor-showers/perseids-2028.html": {
-  "h": "a3dd0027fcca",
-  "d": "2026-12-03"
+  "h": "41ecad1a96e9",
+  "d": "2026-12-04"
  },
  "meteor-showers/orionids-2028.html": {
-  "h": "79e2c199ed45",
-  "d": "2026-12-03"
+  "h": "f65272d384f2",
+  "d": "2026-12-04"
  },
  "meteor-showers/leonids-2028.html": {
-  "h": "5edbf7678276",
-  "d": "2026-12-03"
+  "h": "4fffad52583d",
+  "d": "2026-12-04"
  },
  "meteor-showers/geminids-2028.html": {
-  "h": "bf1a33e41afb",
-  "d": "2026-12-03"
+  "h": "636b4c424212",
+  "d": "2026-12-04"
  },
  "meteor-showers/ursids-2028.html": {
-  "h": "ab5a1c4f7894",
-  "d": "2026-12-03"
+  "h": "0439569a8d97",
+  "d": "2026-12-04"
  },
  "solar-eclipses/2026-02-17.html": {
-  "h": "af3e2840a410",
-  "d": "2026-12-03"
+  "h": "b7f28b4e8558",
+  "d": "2026-12-04"
  },
  "solar-eclipses/2026-08-12.html": {
-  "h": "35c87dae0611",
-  "d": "2026-12-03"
+  "h": "2c6e1cca54e1",
+  "d": "2026-12-04"
  },
  "solar-eclipses/2027-02-06.html": {
-  "h": "d8d1de1bfc74",
-  "d": "2026-12-03"
+  "h": "1039615c77b7",
+  "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02.html": {
-  "h": "6a9972e56cf5",
+  "h": "4c68df42e6d8",
   "d": "2026-12-04"
  },
  "solar-eclipses/2028-01-26.html": {
-  "h": "f78a999c0d0b",
-  "d": "2026-12-03"
+  "h": "3492d2869d10",
+  "d": "2026-12-04"
  },
  "solar-eclipses/2028-07-22.html": {
-  "h": "46dd23f8c45c",
-  "d": "2026-12-03"
+  "h": "a0d4ece89d28",
+  "d": "2026-12-04"
  },
  "lunar-eclipses/2026-03-03.html": {
-  "h": "d5aa696f6ce0",
-  "d": "2026-12-03"
+  "h": "5ae2bede47ce",
+  "d": "2026-12-04"
  },
  "lunar-eclipses/2026-08-28.html": {
-  "h": "6045ba147cf1",
-  "d": "2026-12-03"
+  "h": "ebe6fb0fcb52",
+  "d": "2026-12-04"
  },
  "lunar-eclipses/2027-02-20.html": {
-  "h": "154aebfed790",
-  "d": "2026-12-03"
+  "h": "8cb27f3a7c66",
+  "d": "2026-12-04"
  },
  "lunar-eclipses/2027-07-18.html": {
-  "h": "800fd86be1a9",
-  "d": "2026-12-03"
+  "h": "03de8d1792a0",
+  "d": "2026-12-04"
  },
  "lunar-eclipses/2027-08-17.html": {
-  "h": "f440d9367e1a",
-  "d": "2026-12-03"
+  "h": "cd11ae96b033",
+  "d": "2026-12-04"
  },
  "lunar-eclipses/2028-01-12.html": {
-  "h": "b87786c48c3f",
-  "d": "2026-12-03"
+  "h": "d777a69cb2ac",
+  "d": "2026-12-04"
  },
  "lunar-eclipses/2028-07-06.html": {
-  "h": "147ddf4c91f7",
-  "d": "2026-12-03"
+  "h": "84953750fa89",
+  "d": "2026-12-04"
  },
  "lunar-eclipses/2028-12-31.html": {
-  "h": "6e3d8087c8ff",
-  "d": "2026-12-03"
+  "h": "dc822cf9a7d8",
+  "d": "2026-12-04"
  },
  "moon-phase.html": {
-  "h": "2182076c2198",
+  "h": "a7d8260d0f59",
   "d": "2026-12-04"
  },
  "solar-system.html": {
-  "h": "bc6bf80a3e11",
+  "h": "8a9c677f9c09",
   "d": "2026-12-04"
  },
  "star-map.html": {
-  "h": "14201aa8c379",
+  "h": "190d9510e42d",
   "d": "2026-12-04"
  },
  "northern-lights.html": {
@@ -1976,243 +1976,243 @@
   "d": "2026-12-04"
  },
  "northern-lights/fairbanks.html": {
-  "h": "9bd2b395d289",
+  "h": "1c6d1b8695dd",
   "d": "2026-12-04"
  },
  "northern-lights/anchorage.html": {
-  "h": "c550087927b5",
+  "h": "b86f3998dfbd",
   "d": "2026-12-04"
  },
  "northern-lights/seattle.html": {
-  "h": "8c53c543d35b",
+  "h": "5e055d325f01",
   "d": "2026-12-04"
  },
  "northern-lights/portland-oregon.html": {
-  "h": "e9506f833341",
+  "h": "78dec782cdce",
   "d": "2026-12-04"
  },
  "northern-lights/denver.html": {
-  "h": "3385afdc8057",
+  "h": "0c76f9bfd8c9",
   "d": "2026-12-04"
  },
  "northern-lights/fargo.html": {
-  "h": "dfab766967cd",
+  "h": "cddd75d79016",
   "d": "2026-12-04"
  },
  "northern-lights/minneapolis.html": {
-  "h": "35da6014e02f",
+  "h": "f817bc84969d",
   "d": "2026-12-04"
  },
  "northern-lights/duluth.html": {
-  "h": "d66e0261f556",
+  "h": "5a6e93c7203c",
   "d": "2026-12-04"
  },
  "northern-lights/marquette.html": {
-  "h": "3ff5e77e7919",
+  "h": "af6e7e52bbf0",
   "d": "2026-12-04"
  },
  "northern-lights/milwaukee.html": {
-  "h": "77f945a9a061",
+  "h": "9570a591be4f",
   "d": "2026-12-04"
  },
  "northern-lights/chicago.html": {
-  "h": "a9e5ed8ad622",
+  "h": "452879be17cb",
   "d": "2026-12-04"
  },
  "northern-lights/detroit.html": {
-  "h": "ecab9b7f071d",
+  "h": "b63fb1fa05af",
   "d": "2026-12-04"
  },
  "northern-lights/new-york-city.html": {
-  "h": "882ff24a0c8a",
+  "h": "0d062c1addf7",
   "d": "2026-12-04"
  },
  "northern-lights/boston.html": {
-  "h": "2bb72892c99f",
+  "h": "722af9354b3b",
   "d": "2026-12-04"
  },
  "northern-lights/portland-maine.html": {
-  "h": "169c33608fa4",
+  "h": "740699ee771d",
   "d": "2026-12-04"
  },
  "northern-lights/yellowknife.html": {
-  "h": "aa2a8a7fab15",
+  "h": "47ca3e6e0a0a",
   "d": "2026-12-04"
  },
  "northern-lights/whitehorse.html": {
-  "h": "99cf74c65fc6",
+  "h": "89b9883a3520",
   "d": "2026-12-04"
  },
  "northern-lights/inuvik.html": {
-  "h": "1dccafee51ec",
+  "h": "32d78bd2c415",
   "d": "2026-12-04"
  },
  "northern-lights/churchill.html": {
-  "h": "bda7bfff2cac",
+  "h": "c6d6e67c9775",
   "d": "2026-12-04"
  },
  "northern-lights/edmonton.html": {
-  "h": "845cfdb0e1b6",
+  "h": "f29441628c37",
   "d": "2026-12-04"
  },
  "northern-lights/calgary.html": {
-  "h": "b808271636af",
+  "h": "f95278ae2332",
   "d": "2026-12-04"
  },
  "northern-lights/saskatoon.html": {
-  "h": "bce158a99e6a",
+  "h": "120d8a16625b",
   "d": "2026-12-04"
  },
  "northern-lights/winnipeg.html": {
-  "h": "a9279530ff3e",
+  "h": "8e0619dd3fe7",
   "d": "2026-12-04"
  },
  "northern-lights/toronto.html": {
-  "h": "7c3a8bb11661",
+  "h": "0c9d6c6dbca2",
   "d": "2026-12-04"
  },
  "northern-lights/vancouver.html": {
-  "h": "4507f32b7cae",
+  "h": "2d8b47e6336b",
   "d": "2026-12-04"
  },
  "northern-lights/lerwick.html": {
-  "h": "cc8aaf808f5b",
+  "h": "8b017489fb57",
   "d": "2026-12-04"
  },
  "northern-lights/inverness.html": {
-  "h": "e78b0827daef",
+  "h": "e3c2ea9415b2",
   "d": "2026-12-04"
  },
  "northern-lights/aberdeen.html": {
-  "h": "8bcf95f61fa3",
+  "h": "5d3506a70b51",
   "d": "2026-12-04"
  },
  "northern-lights/glasgow.html": {
-  "h": "99b54aff0744",
+  "h": "53a77551f7f6",
   "d": "2026-12-04"
  },
  "northern-lights/edinburgh.html": {
-  "h": "1493ef4ee1f9",
+  "h": "927bcf8b2439",
   "d": "2026-12-04"
  },
  "northern-lights/belfast.html": {
-  "h": "7ecb9559ba6d",
+  "h": "e32929f5b7ad",
   "d": "2026-12-04"
  },
  "northern-lights/manchester.html": {
-  "h": "b2b0ab28ecaa",
+  "h": "48dafdbaebc9",
   "d": "2026-12-04"
  },
  "northern-lights/london.html": {
-  "h": "412fe9a84fc5",
+  "h": "a8297076bdb6",
   "d": "2026-12-04"
  },
  "northern-lights/dublin.html": {
-  "h": "e66066f16c0c",
+  "h": "dae0cfc97a2d",
   "d": "2026-12-04"
  },
  "northern-lights/reykjavik.html": {
-  "h": "6456ce674be0",
+  "h": "8a76ec8e3354",
   "d": "2026-12-04"
  },
  "northern-lights/nuuk.html": {
-  "h": "b5bcccf311b8",
+  "h": "376bc39b503a",
   "d": "2026-12-04"
  },
  "northern-lights/tromso.html": {
-  "h": "49aa71f2a58b",
+  "h": "b8b97073c531",
   "d": "2026-12-04"
  },
  "northern-lights/alta.html": {
-  "h": "53de9e2dc9a5",
+  "h": "fd82fe4277cb",
   "d": "2026-12-04"
  },
  "northern-lights/longyearbyen.html": {
-  "h": "195369189bf0",
+  "h": "1bdda22b32c4",
   "d": "2026-12-04"
  },
  "northern-lights/oslo.html": {
-  "h": "c969566837f0",
+  "h": "17959d3f2b42",
   "d": "2026-12-04"
  },
  "northern-lights/abisko.html": {
-  "h": "7f2c6f33cb13",
+  "h": "288b7a3e3151",
   "d": "2026-12-04"
  },
  "northern-lights/kiruna.html": {
-  "h": "27a1431ec974",
+  "h": "2a5cef9e0fe8",
   "d": "2026-12-04"
  },
  "northern-lights/stockholm.html": {
-  "h": "dbcb4ef6ae63",
+  "h": "631ad3211026",
   "d": "2026-12-04"
  },
  "northern-lights/rovaniemi.html": {
-  "h": "a1276a5b6d38",
+  "h": "14c3a67ffd62",
   "d": "2026-12-04"
  },
  "northern-lights/ivalo.html": {
-  "h": "f7f7aca08e7a",
+  "h": "bd29e0a9e393",
   "d": "2026-12-04"
  },
  "northern-lights/helsinki.html": {
-  "h": "ef16b1dcbea6",
+  "h": "d58a6cde0376",
   "d": "2026-12-04"
  },
  "northern-lights/copenhagen.html": {
-  "h": "28c5b4faee6b",
+  "h": "88b88f4c2e4b",
   "d": "2026-12-04"
  },
  "northern-lights/murmansk.html": {
-  "h": "b31cc9fb8599",
+  "h": "9704f2784abe",
   "d": "2026-12-04"
  },
  "northern-lights/tallinn.html": {
-  "h": "91bee7aec76c",
+  "h": "ebcc4cf98559",
   "d": "2026-12-04"
  },
  "northern-lights/riga.html": {
-  "h": "2e4b6a36023e",
+  "h": "be8d424cf07b",
   "d": "2026-12-04"
  },
  "northern-lights/vilnius.html": {
-  "h": "b6aa73c68edb",
+  "h": "f075ad405b32",
   "d": "2026-12-04"
  },
  "northern-lights/berlin.html": {
-  "h": "8b71ddb7e1e9",
+  "h": "df93247d5c24",
   "d": "2026-12-04"
  },
  "northern-lights/hamburg.html": {
-  "h": "e589c15cda0e",
+  "h": "278c094e23d0",
   "d": "2026-12-04"
  },
  "northern-lights/amsterdam.html": {
-  "h": "ffaafca4fdea",
+  "h": "3ba8ed1df12f",
   "d": "2026-12-04"
  },
  "southern-lights/hobart.html": {
-  "h": "02de8e595fe9",
+  "h": "4550cdac62e4",
   "d": "2026-12-04"
  },
  "southern-lights/melbourne.html": {
-  "h": "807ead5eacca",
+  "h": "b2e6015b4db2",
   "d": "2026-12-04"
  },
  "southern-lights/christchurch.html": {
-  "h": "d2db98cb795e",
+  "h": "721724858be1",
   "d": "2026-12-04"
  },
  "southern-lights/dunedin.html": {
-  "h": "8bec6cc37c71",
+  "h": "b6c845cc0db6",
   "d": "2026-12-04"
  },
  "southern-lights/queenstown.html": {
-  "h": "91295dd2fbc8",
+  "h": "5d2681a9a84a",
   "d": "2026-12-04"
  },
  "southern-lights/invercargill.html": {
-  "h": "4e7fd3ac4d79",
+  "h": "b538e29f1e86",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/cities.html": {
@@ -2220,475 +2220,515 @@
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/cadiz.html": {
-  "h": "a99af2489b2f",
+  "h": "466f569440ee",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tarifa.html": {
-  "h": "2776b8103677",
+  "h": "229809b427de",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/algeciras.html": {
-  "h": "03495ebe5023",
+  "h": "9ef7232c3836",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/gibraltar.html": {
-  "h": "d82a57348686",
+  "h": "8f4062dd530e",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/jerez-de-la-frontera.html": {
-  "h": "889e877fbbcb",
+  "h": "246dbddd2d18",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/chiclana-de-la-frontera.html": {
-  "h": "aeb4de3801cb",
+  "h": "14f3dba14546",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/conil-de-la-frontera.html": {
-  "h": "d65d86da2678",
+  "h": "e3171e707018",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/marbella.html": {
-  "h": "7e2c86942acc",
+  "h": "9bcd3223fba2",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/estepona.html": {
-  "h": "5730c7a216f1",
+  "h": "2a742d52c4eb",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/ronda.html": {
-  "h": "38b279478f03",
+  "h": "3fab68fb5ff8",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/malaga.html": {
-  "h": "46cfdd3f9d32",
+  "h": "646f92e0f713",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/granada.html": {
-  "h": "0ae717c97bc6",
+  "h": "fbed4de2573c",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/almeria.html": {
-  "h": "b71247fdc883",
+  "h": "610a0179a1fd",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/ceuta.html": {
-  "h": "d7cd74a6325e",
+  "h": "a980e0e72ac4",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/melilla.html": {
-  "h": "abab20ae23cd",
+  "h": "d3e6d50c9d0f",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/seville.html": {
-  "h": "9dc96b141059",
+  "h": "fff2ec1a5f86",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/cordoba.html": {
-  "h": "901509cc80fd",
+  "h": "43c2af4f2bf0",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/madrid.html": {
-  "h": "e0189f2c959c",
+  "h": "dd1c37e3e0ed",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/valencia.html": {
-  "h": "c45c6dde3d83",
+  "h": "81411b34241e",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/barcelona.html": {
-  "h": "4ede2d8c4679",
+  "h": "572a26c8bc00",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/faro.html": {
-  "h": "7c943ee04dfb",
+  "h": "69e228d3bfa7",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/lisbon.html": {
-  "h": "244e26a2df17",
+  "h": "fbad78dbec8e",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/porto.html": {
-  "h": "abf41998c10c",
+  "h": "d98399efe030",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tangier.html": {
-  "h": "b4c69e07f268",
+  "h": "613c85d6b413",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tetouan.html": {
-  "h": "f637cbe99659",
+  "h": "fe6de5c99994",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/chefchaouen.html": {
-  "h": "4836992f7968",
+  "h": "b564f9bf9ced",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/al-hoceima.html": {
-  "h": "1405371c8263",
+  "h": "84ea78c1316f",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/nador.html": {
-  "h": "e9407bca5420",
+  "h": "33affebbe9f3",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/oujda.html": {
-  "h": "705e1b2947e6",
+  "h": "fe7a2a852a3e",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/fes.html": {
-  "h": "1a039164ef67",
+  "h": "76da55fd756f",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/rabat.html": {
-  "h": "924eb9bd69a9",
+  "h": "01a1ddec377c",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/casablanca.html": {
-  "h": "37275acfc83b",
+  "h": "ae31c12f5500",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/marrakech.html": {
-  "h": "ba8205db3140",
+  "h": "85b16795fe86",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/oran.html": {
-  "h": "e20085d20776",
+  "h": "a89d6a000d78",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/sidi-bel-abbes.html": {
-  "h": "82b5e8275ada",
+  "h": "27c0edd33bc7",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tlemcen.html": {
-  "h": "83018ab846f3",
+  "h": "bab9c18bed62",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/mostaganem.html": {
-  "h": "2962dbad2111",
+  "h": "2d549a610f78",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tiaret.html": {
-  "h": "7125b5abc123",
+  "h": "1db10d5d6fe2",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/medea.html": {
-  "h": "a46d86a45275",
+  "h": "485ea4880026",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/algiers.html": {
-  "h": "910f9a4291a5",
+  "h": "15c66a77e8e6",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/djelfa.html": {
-  "h": "465c852cbd1c",
+  "h": "cdb9a8a3a2a7",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/m-sila.html": {
-  "h": "f2eacfae1286",
+  "h": "c83b47159752",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/setif.html": {
-  "h": "6dfe8a6c0cbe",
+  "h": "ac542dc24675",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/batna.html": {
-  "h": "2373d509d447",
+  "h": "a7e49e9c049f",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/biskra.html": {
-  "h": "2990e201de7d",
+  "h": "2b1765a7f716",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/constantine.html": {
-  "h": "1d80a2b90193",
+  "h": "34df182192e4",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tebessa.html": {
-  "h": "583a9b7ace1a",
+  "h": "57ce53f0dcf4",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tunis.html": {
-  "h": "3e86d524f544",
+  "h": "d588f877ad23",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/sousse.html": {
-  "h": "ab2c22be16ba",
+  "h": "71202e5854a6",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/monastir.html": {
-  "h": "bb03a8489772",
+  "h": "ef34df8201d6",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/kairouan.html": {
-  "h": "fcaf2e795aee",
+  "h": "421a72fcee7f",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/mahdia.html": {
-  "h": "43299ca98dd2",
+  "h": "2778c96249dc",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/sfax.html": {
-  "h": "8eb4f4ae455c",
+  "h": "8441d6ce87cc",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/kasserine.html": {
-  "h": "f16fa3817a3a",
+  "h": "fcb1e206cf77",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/gafsa.html": {
-  "h": "0f2fe12684f6",
+  "h": "7f40c72e3782",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/gabes.html": {
-  "h": "2b0249a1a451",
+  "h": "22d3e9a48ae8",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tozeur.html": {
-  "h": "9239b7782885",
+  "h": "5116ecba6fd4",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/houmt-souk.html": {
-  "h": "210153eb360d",
+  "h": "8ae75c40a7b2",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/zarzis.html": {
-  "h": "4a7688d11ee6",
+  "h": "83e933f3467c",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tripoli.html": {
-  "h": "76a88af7eb21",
+  "h": "2c859588fe14",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/misrata.html": {
-  "h": "db9565654afa",
+  "h": "fa705442788d",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/benghazi.html": {
-  "h": "fa8703d42e55",
+  "h": "bcaff1de7f49",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/ajdabiya.html": {
-  "h": "ac84f67cab57",
+  "h": "13a0261c10f5",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/al-bayda.html": {
-  "h": "ddccdcaac1e9",
+  "h": "1c79a07642ca",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/derna.html": {
-  "h": "abd33e426400",
+  "h": "da0b0b264c72",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tobruk.html": {
-  "h": "5d8a62603c0d",
+  "h": "8aea795b3c2b",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/alexandria.html": {
-  "h": "daa745b72dda",
+  "h": "309d2e04717f",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/marsa-matruh.html": {
-  "h": "2f7f245fa702",
+  "h": "14da0a751d84",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/siwa.html": {
-  "h": "21cf63c09c8c",
+  "h": "5bf7e13c0407",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/cairo.html": {
-  "h": "6c551cc5b88c",
+  "h": "55e6d16d21a1",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/el-minya.html": {
-  "h": "991b7c486c21",
+  "h": "ff93bfcc92a1",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/asyut.html": {
-  "h": "b8a6cf67887e",
+  "h": "c84cb3288efc",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/sohag.html": {
-  "h": "b96031e52116",
+  "h": "33d42388a305",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/qena.html": {
-  "h": "7979e0194f7c",
+  "h": "92b8aaf442b1",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/luxor.html": {
-  "h": "746edb2b5671",
+  "h": "e58b913a3b4c",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/edfu.html": {
-  "h": "7eee05a9a92a",
+  "h": "7a8fb9734b07",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/aswan.html": {
-  "h": "63a8f6dd90c4",
+  "h": "e761519b6a9d",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/abu-simbel.html": {
-  "h": "caab0ad92a5c",
+  "h": "1792e265507c",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/hurghada.html": {
-  "h": "a391c963eaa2",
+  "h": "f1f13034374f",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/marsa-alam.html": {
-  "h": "dce9d3655ccb",
+  "h": "f6c54ba09acc",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/sharm-el-sheikh.html": {
-  "h": "5976e3c43320",
+  "h": "f3e51cc5a45a",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/jeddah.html": {
-  "h": "682b56d4f373",
+  "h": "223c33f8f6ef",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/mecca.html": {
-  "h": "cd0657d16474",
+  "h": "dec6eb226650",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/taif.html": {
-  "h": "8886c306beb6",
+  "h": "10f75969dfa8",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/al-bahah.html": {
-  "h": "c292585eaa0a",
+  "h": "ce0388a9255a",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/abha.html": {
-  "h": "8895734fe14f",
+  "h": "4f98362d0e7f",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/khamis-mushait.html": {
-  "h": "c1ce6776458e",
+  "h": "2f1fea336f95",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/jizan.html": {
-  "h": "4aef9f527755",
+  "h": "45f4a3bbf9e0",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/najran.html": {
-  "h": "994fbd4125d2",
+  "h": "831fca9c1ff9",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/medina.html": {
-  "h": "f83fd9af0436",
+  "h": "f09dba36e536",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/riyadh.html": {
-  "h": "9983e1f7d79f",
+  "h": "fd8973916470",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/sanaa.html": {
-  "h": "aae2a61880f9",
+  "h": "dfd62b7300e0",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/marib.html": {
-  "h": "aa6024645866",
+  "h": "eb4b1675b107",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/aden.html": {
-  "h": "1816f645a28b",
+  "h": "6c7ad25e1a59",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/bosaso.html": {
-  "h": "605205355141",
+  "h": "ace2d3ef386a",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/hafun.html": {
-  "h": "f41ea2c7e7d0",
+  "h": "8bf64188494d",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/mogadishu.html": {
-  "h": "b50daf42ba92",
+  "h": "e72bac7efdae",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/khartoum.html": {
-  "h": "2f463c350d66",
+  "h": "8276b6f58ffa",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/addis-ababa.html": {
-  "h": "79409a9bb408",
+  "h": "09248efa74ad",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/nairobi.html": {
-  "h": "febe3263ced2",
+  "h": "bedaf28c1c3a",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/doha.html": {
-  "h": "09935e0d059a",
+  "h": "9a7f75e6f653",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/dubai.html": {
-  "h": "15bb0f03d74f",
+  "h": "814e27dd11e1",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/baghdad.html": {
-  "h": "8e11ea2c20af",
+  "h": "0815349a2e83",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/male.html": {
-  "h": "83f2cbb37b9e",
+  "h": "6e3bb0077d4c",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/tel-aviv.html": {
-  "h": "b6cf1adf25ce",
+  "h": "b7f280dd9bed",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/jerusalem.html": {
-  "h": "452f755a4d9e",
+  "h": "4656fa0efcd2",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/amman.html": {
-  "h": "6b47dfe63803",
+  "h": "21f06eab61fc",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/beirut.html": {
-  "h": "26a9355ab2bb",
+  "h": "db398ebc3d9b",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/nicosia.html": {
-  "h": "4ddb37560c47",
+  "h": "ad4046bb0c79",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/istanbul.html": {
-  "h": "471a1796bbb8",
+  "h": "8024dc1898b6",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/athens.html": {
-  "h": "eddca800c380",
+  "h": "ef07282c4652",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/valletta.html": {
-  "h": "b6191e972d70",
+  "h": "e6e25d08049a",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/rome.html": {
-  "h": "bda562f8420f",
+  "h": "967cdf5f42a0",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/berlin.html": {
-  "h": "b83d1b7054b5",
+  "h": "afc10eaccf55",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/paris.html": {
-  "h": "2b29fd20ab5f",
+  "h": "414e1cb4f8d6",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/london.html": {
-  "h": "729b8676a4fb",
+  "h": "ffcd06a95e35",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/dublin.html": {
-  "h": "1a1fee02117d",
+  "h": "49e9741f0e4d",
   "d": "2026-12-04"
  },
  "solar-eclipses/2027-08-02/amsterdam.html": {
-  "h": "72d03a21ffef",
+  "h": "ffe5106f8a35",
+  "d": "2026-12-04"
+ },
+ "white-christmas.html": {
+  "h": "135f9d00815b",
+  "d": "2026-12-04"
+ },
+ "snowfall-forecast.html": {
+  "h": "4cee8da9b9bb",
+  "d": "2026-12-04"
+ },
+ "hottest-place-on-earth.html": {
+  "h": "e761b265f5d9",
+  "d": "2026-12-04"
+ },
+ "coldest-place-on-earth.html": {
+  "h": "332898256fcd",
+  "d": "2026-12-04"
+ },
+ "windiest-place-on-earth.html": {
+  "h": "63fe9e24534f",
+  "d": "2026-12-04"
+ },
+ "rainiest-place-on-earth.html": {
+  "h": "d8c8114d1d14",
+  "d": "2026-12-04"
+ },
+ "snowiest-place-on-earth.html": {
+  "h": "8ca10c2abfca",
+  "d": "2026-12-04"
+ },
+ "highest-waves-right-now.html": {
+  "h": "1ad055b1afcf",
+  "d": "2026-12-04"
+ },
+ "biggest-earthquake-this-week.html": {
+  "h": "cd215cb3814f",
+  "d": "2026-12-04"
+ },
+ "extremes.html": {
+  "h": "b85092e6dd2f",
   "d": "2026-12-04"
  }
 }

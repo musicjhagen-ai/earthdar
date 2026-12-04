@@ -47,6 +47,16 @@ export function normalizeAurora(raw) {
 
 /** the extremes file -> [{ label, value, place, url? }] or null */
 export function normalizeExtremes(raw) {
+  // the extremes feature's own file (pipeline/extremes/build-extremes.mjs, schema 1): the #1 of each list, with its page
+  if (raw && raw.schema === 1 && raw.hottest) {
+    if (!fresh(Object.assign({ updated: raw.generated }, raw), 24)) return null;
+    const ROWS = [["Hottest", "hottest", "model", "°C", "/hottest-place-on-earth"], ["Coldest", "coldest", "model", "°C", "/coldest-place-on-earth"], ["Windiest", "windiest", "land", " m/s", "/windiest-place-on-earth"],
+      ["Most rain (24 h)", "rainiest", "items", " mm", "/rainiest-place-on-earth"], ["Most snow (24 h)", "snowiest", "items", " cm", "/snowiest-place-on-earth"], ["Highest waves", "waves", "items", " m", "/highest-waves-right-now"]];
+    const US = { "°C": (v) => Math.round(v * 9 / 5 + 32) + "°F", " m/s": (v) => Math.round(v * 2.237) + " mph", " mm": (v) => (v / 25.4).toFixed(1) + " in", " cm": (v) => (v / 2.54).toFixed(1) + " in", " m": (v) => Math.round(v * 3.281) + " ft" };
+    const out = [];
+    for (const [label, k, list, unit, url] of ROWS) { const it = raw[k] && raw[k][list] && raw[k][list][0]; if (it && it.v != null) out.push({ label, value: (Math.round(it.v * 10) / 10) + unit + " (" + US[unit](it.v) + ")", place: [it.place, it.where].filter(Boolean).join(", "), url }); }
+    return out.length ? out : null;
+  }
   let items = Array.isArray(raw) ? raw : raw && typeof raw === "object" ? pick(raw, ["items", "extremes", "records"]) : null;
   if (!items && raw && typeof raw === "object" && !Array.isArray(raw)) {
     if (!fresh(raw, 24)) return null;
