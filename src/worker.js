@@ -9,7 +9,7 @@ import { warningsCron, serveWarnings } from "./warnings.js";
 import { eventsRoute } from "./events-route.js";
 import { pushRoute } from "./push.js";
 import { todayRoute } from "./today-route.js";   // /today, /today/<date>, /today/archive, /feeds/*.xml, /sitemap-today.xml (R2 today/*)
-import { orbitsRoute } from "./orbits.js";
+import { orbitsRoute, issRoute } from "./orbits.js";
 
 // Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
 //   /api/status                          what is on, and where each layer's data comes from
@@ -228,6 +228,7 @@ const inner = {
         case "/api/radar/maps": return await cached(request, ctx, 120, () => radarMaps(url, env));
         case "/api/sats": return await cached(request, ctx, 7200, () => sats(url));
         case "/api/orbits": return await orbitsRoute(request, env, ctx);   // the visible-pass pages' orbit file (src/orbits.js)
+        case "/api/iss": return await issRoute(request, env, ctx);   // the ISS element set for the site background (public/js/earthbg.js)
         case "/api/point": return await cached(request, ctx, 600, () => point(url));
       }
       if (url.pathname.startsWith("/api/radar/tile/")) return await cached(request, ctx, 300, () => radarTile(url, env));

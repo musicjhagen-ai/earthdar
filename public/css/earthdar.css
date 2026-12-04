@@ -612,3 +612,6 @@ html:not([lang="en"]) .head h1 { overflow-wrap: anywhere; hyphens: auto; }
 .cue-l::before { clip-path: polygon(100% 0, 0 50%, 100% 100%); }
 .cue-r::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .cue:hover::before { opacity: 1; }
+
+/* the moving Earth background of the site pages (public/js/earthbg.js): a 4% texture behind everything */
+.earth-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .04; pointer-events: none; }

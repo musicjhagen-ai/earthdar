@@ -16,3 +16,17 @@ export async function orbitsRoute(request, env, ctx) {
   ctx.waitUntil(cache.put(key, res.clone()));
   return res;
 }
+
+// GET /api/iss: only the ISS element set from the same R2 orbit file (about 200 bytes), for the moving Earth background of the site pages
+// (public/js/earthbg.js). Cached like /api/orbits; 404 until the orbit job has run (the background then uses the element set it carries).
+export async function issRoute(request, env, ctx) {
+  const cache = caches.default, key = new Request(new URL("/api/iss", request.url).toString(), { method: "GET" });
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const obj = env.GFS ? await env.GFS.get(KEY) : null;
+  const iss = obj ? ((await obj.json()).fixed || []).find((f) => f.id === 25544) : null;
+  if (!iss) return new Response(JSON.stringify({ error: "no orbit data yet" }), { status: 404, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" } });
+  const res = new Response(JSON.stringify({ row: iss.row }), { headers: HEADERS });
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
