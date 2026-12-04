@@ -511,6 +511,7 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
   #bar .slot-time .readout b { font-size: .85rem; }
   #bar .slot-ctl { order: 3; flex: 1 1 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: none; }
   #bar .slot-ctl::-webkit-scrollbar { display: none; }
+  #bar .slot-ctl:empty { display: none; }   /* a layer with no filters (radar): the timeline gets the whole row instead of sharing it with an empty cell */
   #bar .slot-ctl .dock-part { flex: none; max-width: none; border-top: 0; margin-top: 0; border-left: 1px solid var(--ink); flex-wrap: nowrap; }
   #bar .slot-ctl .dock-part:first-child { border-left: 0; }
   #bar .tabs { flex-wrap: nowrap; flex: none; }
