@@ -917,7 +917,7 @@
     "page.singapore-weather.menu": {"en":"Singapore","ctx":"Short name of the map in the menu tile (2-3 words). (index, weather +131 more)","kind":"page"},
     "page.singapore-weather.seo_title": {"en":"Singapore Weather Radar and Rain Map | Earthdar","ctx":"Title of the map page (browser tab, search results). At most 60 characters if possible. (singapore-weather)","kind":"page"},
     "page.singapore-weather.title": {"en":"Singapore Rain Map","ctx":"Main heading (H1) of a map page; it decides which searches the page ranks for. (index, weather +1 more)","kind":"page"},
-    "page.smoke-and-dust.description": {"en":"Wildfire smoke and desert dust plumes across the world from the OMI aerosol index, with NOAA smoke polygons and fire hotspots.","ctx":"Meta description of the map page and the tooltip of its menu tile (one plain sentence). (index, air +131 more)","kind":"page"},
+    "page.smoke-and-dust.description": {"en":"Wildfire smoke and desert dust plumes across the world from MODIS and OMI satellite aerosol data, with NOAA smoke polygons and fire hotspots.","ctx":"Meta description of the map page and the tooltip of its menu tile (one plain sentence). (index, air +131 more)","kind":"page"},
     "page.smoke-and-dust.menu": {"en":"Smoke & Dust","ctx":"Short name of the map in the menu tile (2-3 words). (index, air +131 more)","kind":"page"},
     "page.smoke-and-dust.seo_title": {"en":"Smoke and Dust Map | Earthdar","ctx":"Title of the map page (browser tab, search results). At most 60 characters if possible. (smoke-and-dust)","kind":"page"},
     "page.smoke-and-dust.title": {"en":"Smoke and Dust Map","ctx":"Main heading (H1) of a map page; it decides which searches the page ranks for. (index, air +1 more)","kind":"page"},
