@@ -23,6 +23,13 @@ export const LANGUAGES = [
   { code: "ja", name: "日本語", english: "Japanese", hreflang: "ja", locale: "ja_JP", dir: "ltr", m2m: "japanese" },
   { code: "fr", name: "Français", english: "French", hreflang: "fr", locale: "fr_FR", dir: "ltr", m2m: "french" },
   { code: "zh", name: "中文", english: "Chinese (Simplified)", hreflang: "zh-Hans", locale: "zh_CN", dir: "ltr", m2m: "chinese" },
+  // wave 2 (2026-12-05): the countries Search Console and the visitor stats show (Iraq, Oman, UAE, Korea, Indonesia, Thailand) plus two big web languages
+  { code: "ar", name: "العربية", english: "Arabic", hreflang: "ar", locale: "ar_AR", dir: "rtl", m2m: "arabic" },
+  { code: "ko", name: "한국어", english: "Korean", hreflang: "ko", locale: "ko_KR", dir: "ltr", m2m: "korean" },
+  { code: "id", name: "Bahasa Indonesia", english: "Indonesian", hreflang: "id", locale: "id_ID", dir: "ltr", m2m: "indonesian" },
+  { code: "th", name: "ไทย", english: "Thai", hreflang: "th", locale: "th_TH", dir: "ltr", m2m: "thai" },
+  { code: "ru", name: "Русский", english: "Russian", hreflang: "ru", locale: "ru_RU", dir: "ltr", m2m: "russian" },
+  { code: "it", name: "Italiano", english: "Italian", hreflang: "it", locale: "it_IT", dir: "ltr", m2m: "italian" },
 ];
 
 /**

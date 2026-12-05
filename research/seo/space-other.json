@@ -1,0 +1,309 @@
+{
+ "site": {
+  "seoTitle": "Earthdar: Live Earth Map, Weather Radar and Satellite",
+  "description": "Free live Earth map: weather radar for the whole world, plus wind, satellite, earthquake, hurricane, aurora and flight maps on one 3D globe. No sign-up.",
+  "where": "src/catalog.js:34-35 (SITE.seoTitle, SITE.seoDescription)",
+  "why": "earth map; live map of earth; earth radar; world weather radar; satellite live"
+ },
+ "category:space": {
+  "seoTitle": "Space Maps: ISS Tracker, Star Map, Moon Phase | Earthdar",
+  "description": "ISS and satellite tracker, live star map, solar system, moon phase, aurora forecast, rocket launches, eclipses, meteor showers and stargazing forecast.",
+  "where": "src/catalog.js:43",
+  "why": "iss tracker; star map; moon phase today; aurora forecast"
+ },
+ "category:radio": {
+  "seoTitle": "Radio Maps: HF Propagation, Ham Radio, Tropo | Earthdar",
+  "description": "HF propagation map and band conditions, live ham radio spots from PSK Reporter, tropospheric ducting forecast and SatNOGS satellite ground stations.",
+  "where": "src/catalog.js:46",
+  "why": "hf propagation map; ham radio propagation; band conditions; tropospheric ducting map"
+ },
+ "category:transport": {
+  "seoTitle": "Transport Maps: Flight Tracker, Ships, Cameras | Earthdar",
+  "description": "Live flight tracker, ships, trains, traffic cameras, speed camera and license plate camera maps, road incidents and airport weather (METAR).",
+  "where": "src/catalog.js:47 (the current description also lists EV charging, but /ev-charging is hidden)",
+  "why": "flight tracker; live traffic cameras; speed camera map; metar map"
+ },
+ "category:earth": {
+  "seoTitle": "Earth Maps: Topographic, Elevation, 3D Terrain | Earthdar",
+  "description": "Topographic map with contour lines, elevation map, 3D terrain, true color Earth, Earth at night, growing zones, frost dates, time zones and plates.",
+  "where": "src/catalog.js:48",
+  "why": "topographic map; elevation map; 3d terrain map; earth at night map; growing zones map"
+ },
+ "satellites": {
+  "seoTitle": "Satellite Tracker: Live Satellite Map and ISS | Earthdar",
+  "description": "Live satellite tracker map: the ISS, Starlink, GPS and thousands of other satellites from CelesTrak data, with the orbit of any satellite you click.",
+  "keywords": "starlink gps orbit tle celestrak tiangong satellite tracker satellite tracker live map live satellite map starlink map satellite map real time satellite live",
+  "where": "src/catalog.js:468",
+  "why": "satellite tracker live map; satellite live; starlink satellite map; satellite tracker"
+ },
+ "iss-tracker": {
+  "seoTitle": "ISS Tracker: Where Is the ISS Right Now? Live Map | Earthdar",
+  "description": "Where is the ISS right now? Live ISS tracker map of the International Space Station's position and its path for the next 110 minutes, from CelesTrak data.",
+  "keywords": "international space station iss tiangong orbit overhead where is the right now iss tracker live iss live map iss live location space station live map iss location",
+  "where": "src/catalog.js:472",
+  "why": "iss tracker; where is the iss right now; iss live map; iss tracker live"
+ },
+ "satellite-passes": {
+  "seoTitle": "ISS Pass Tonight: Visible ISS and Starlink Passes | Earthdar",
+  "description": "ISS pass tonight and visible Tiangong, Hubble and Starlink passes for your place or 100 cities: time, direction, height and brightness for 10 nights.",
+  "keywords": "iss pass tonight visible overhead starlink tiangong hubble satellite flyover sighting spot the station when can i see the space station near me iss flyby tonight iss passover tonight is the space station passing tonight",
+  "where": "src/catalog.js:477",
+  "why": "iss pass tonight; iss flyby tonight; space station pass tonight; starlink pass"
+ },
+ "starlink-train": {
+  "seoTitle": "Starlink Train Tonight: Line of Lights in the Sky | Earthdar",
+  "description": "Starlink train tonight: a line of lights moving across the sky is usually new Starlink satellites. See which launch is visible from your place, and when.",
+  "keywords": "starlink train line of lights in the sky string of lights satellites tonight ufo lights moving in a line spacex launch visible starlink train tonight near me what is the line of lights in the sky",
+  "where": "src/catalog.js:481",
+  "why": "starlink train tonight; what is the line of lights in the sky; string of lights in the sky tonight"
+ },
+ "aurora": {
+  "seoTitle": "Aurora Forecast Map: Northern Lights Tonight | Earthdar",
+  "description": "Aurora forecast and northern lights map: the aurora oval for the next 30 to 90 minutes from NOAA, the current Kp index, and the southern lights too.",
+  "keywords": "northern lights southern kp index borealis australis swpc aurora forecast tonight northern lights forecast aurora map northern lights map aurora tonight kp index today aurora borealis forecast",
+  "where": "src/catalog.js:485 (title kept; description and keywords extended)",
+  "why": "aurora forecast; northern lights forecast; aurora map; northern lights map tonight; kp index today"
+ },
+ "day-night": {
+  "seoTitle": "Day and Night Map: Live World Daylight Map | Earthdar",
+  "description": "Live day and night map of the world: where it is day and night on Earth right now, with the position of the Sun and the twilight line (terminator).",
+  "keywords": "terminator sunrise sunset sun position daylight day night map world day and night map live world day night map live earth day night map",
+  "where": "src/catalog.js:489",
+  "why": "day and night map; day and night map live; world day night map live"
+ },
+ "stargazing": {
+  "seoTitle": "Stargazing Forecast Map: Clear Sky Tonight | Earthdar",
+  "description": "Stargazing forecast map: where the sky is clear tonight, with cloud cover, moisture, the Moon and darkness combined in one score for every place.",
+  "keywords": "stars astronomy dark sky clear night moon milky way stargazing forecast stargazing tonight clear sky tonight clear sky map tonight stargazing forecast tonight",
+  "where": "src/catalog.js:493",
+  "why": "stargazing forecast; stargazing tonight; clear sky tonight map"
+ },
+ "rocket-launches": {
+  "seoTitle": "Rocket Launch Schedule: Next Launches on a Map | Earthdar",
+  "description": "Rocket launch schedule on a map: next SpaceX, NASA, Rocket Lab and other launches with a live countdown, pad, rocket and mission, from Launch Library 2.",
+  "keywords": "spacex falcon starship nasa rocket lab ariane long march cape canaveral vandenberg kourou countdown launch pad rocket launch schedule next rocket launch rocket launches today spacex launch schedule",
+  "where": "src/catalog.js:497 (no seoTitle field yet: add one; the default is the title + ' | Earthdar')",
+  "why": "rocket launch schedule; next rocket launch; rocket launches today; spacex launch schedule"
+ },
+ "sunrise-sunset-moon": {
+  "seoTitle": "Sunrise Sunset Map: Golden Hour and Moon Times | Earthdar",
+  "description": "Sunrise and sunset map: click anywhere on Earth for sunrise, sunset, golden hour, twilight, moonrise, moonset and the moon phase on any day.",
+  "keywords": "golden hour dawn dusk twilight moon phase full moon new moon daylight hours photography sunrise sunset map golden hour calculator sunrise sunset times moon tonight",
+  "where": "src/catalog.js:501 (no seoTitle field yet: add one)",
+  "why": "sunrise sunset map; golden hour calculator; sunrise sunset times; moonrise moonset"
+ },
+ "moon-phase": {
+  "seoTitle": "Moon Phase Today: Next Full Moon and Calendar | Earthdar",
+  "description": "Today's moon phase, illumination and age, the next full and new moon, a phase calendar for any month, and moonrise and moonset for your place.",
+  "keywords": "lunar phase full moon new moon calendar tonight illumination age waxing waning crescent gibbous quarter moonrise moonset moon phase today moon tonight moon phase calendar next full moon moon phases 2026 2027",
+  "where": "src/catalog.js:506 (title and description kept as they are; keywords extended)",
+  "why": "moon phase today; moon phase calendar; next full moon; moon tonight"
+ },
+ "solar-system": {
+  "seoTitle": "Solar System Live Map: Planet Positions Today | Earthdar",
+  "description": "Live solar system map: the Sun and the eight planets at their real positions today, with the Moon, any date, and what rises and sets for your place.",
+  "keywords": "orrery planets mercury venus earth mars jupiter saturn uranus neptune sun orbits positions where are the planets tonight alignment solar system live solar system map planet positions today where are the planets right now",
+  "where": "src/catalog.js:510 (page built by src/sky-pages.js)",
+  "why": "solar system live; solar system map; planet positions today; where are the planets right now"
+ },
+ "star-map": {
+  "seoTitle": "Star Map Live: Night Sky and Planets Tonight | Earthdar",
+  "description": "Live star map and sky map of the night sky above you: stars, constellations, planets and the Moon for your place, any date and time, with compass.",
+  "keywords": "sky chart planetarium constellations night sky tonight what is overhead visible planets orion big dipper milky way stargazing stars above me star map live sky map tonight planets visible tonight night sky tonight from my location constellation map tonight",
+  "where": "src/catalog.js:514 (page built by src/sky-pages.js)",
+  "why": "star map live; night sky tonight; planets visible tonight; sky map tonight; constellation map tonight"
+ },
+ "solar-eclipses": {
+  "seoTitle": "Solar Eclipse Map: Next Eclipse Paths of Totality | Earthdar",
+  "description": "Solar eclipse map: the path of totality of the next total and annular eclipses, with duration and width, and what you would see from any place you click.",
+  "keywords": "eclipse totality annular umbra 2027 2028 2030 2034 path of totality espenak nasa solar eclipse map next solar eclipse solar eclipse path eclipse map",
+  "where": "src/catalog.js:518 (no seoTitle field yet: add one)",
+  "why": "solar eclipse map; next solar eclipse; solar eclipse path; path of totality"
+ },
+ "meteor-showers": {
+  "seoTitle": "Meteor Shower Calendar: Next Peaks and Map | Earthdar",
+  "description": "Meteor shower calendar: the next showers with peak night, hourly rate and moon, and the latitudes where the radiant climbs high, from Perseids to Geminids.",
+  "keywords": "perseids geminids leonids lyrids orionids quadrantids shooting stars radiant zhr imo meteor shower calendar meteor shower tonight next meteor shower",
+  "where": "src/catalog.js:522 (no seoTitle field yet: add one)",
+  "why": "meteor shower calendar; next meteor shower; meteor shower tonight; shooting stars tonight"
+ },
+ "radio-propagation": {
+  "seoTitle": "HF Propagation Map Today: MUF and Band Conditions | Earthdar",
+  "description": "HF propagation map for ham radio: estimated MUF, electron content and D-layer absorption from NOAA SWPC, with solar flux, Kp and the day and night line.",
+  "keywords": "muf tec drap ionosphere shortwave ham amateur band conditions solar flux kp radio propagation map hf propagation map ham radio propagation map hf propagation today muf map ham band conditions hf conditions",
+  "where": "src/catalog.js:588",
+  "why": "hf propagation map; ham radio propagation map; muf map; band conditions; hf propagation today"
+ },
+ "ham-radio-spots": {
+  "seoTitle": "Ham Radio Map: Live FT8 and PSK Reporter Spots | Earthdar",
+  "description": "Ham radio map of live spots from PSK Reporter: FT8 and other signals heard in the last hour, by band, drawn as great-circle paths between stations.",
+  "keywords": "psk reporter ft8 ft4 amateur radio 20m 40m 10m dx map ham radio map ft8 map pskreporter map ft8 spots map live",
+  "where": "src/catalog.js:592",
+  "why": "ham radio map; psk reporter map; ft8 map; ft8 spots"
+ },
+ "tropo-ducting": {
+  "seoTitle": "Tropospheric Ducting Map: Tropo Forecast, VHF UHF | Earthdar",
+  "description": "Atmospheric ducting map and tropo forecast: where the lower atmosphere can carry VHF and UHF radio far beyond the horizon, from the NOAA GFS model.",
+  "keywords": "vhf uhf 2m 70cm dx refractivity inversion fm tropo forecast tropospheric ducting map atmospheric ducting map tropospheric ducting forecast tropo ducting map",
+  "where": "src/catalog.js:596 (Search Console: 'atmospheric ducting map' at 3.6; that phrase moves into the description and keywords, so the ranking is kept)",
+  "why": "tropospheric ducting map; atmospheric ducting map; tropo forecast; tropospheric ducting forecast"
+ },
+ "ground-stations": {
+  "seoTitle": "SatNOGS Map: Satellite Ground Stations Online | Earthdar",
+  "description": "SatNOGS map: the amateur satellite ground stations online now in the SatNOGS network, which receive signals from satellites and CubeSats around the world.",
+  "keywords": "satnogs receivers amateur satellites cubesat map satnogs network satnogs map ground station map",
+  "where": "src/catalog.js:600",
+  "why": "satnogs; satnogs network; satellite ground stations map"
+ },
+ "flights": {
+  "seoTitle": "Flight Tracker: Live Flight Map of Planes Now | Earthdar",
+  "description": "Live flight tracker map: planes in the air right now from community ADS-B receivers, with callsign, aircraft type, altitude and speed. Free, no sign-up.",
+  "keywords": "plane planes aircraft airplanes adsb flightradar airport callsign flight tracker live flight map flight radar live flight tracker plane tracker planes above me flight tracker live map",
+  "where": "src/catalog.js:606 (no seoTitle field yet: add one)",
+  "why": "flight tracker; live flight map; flight radar; plane tracker; planes above me"
+ },
+ "traffic-cameras": {
+  "seoTitle": "Live Traffic Cameras Map: Highway and Road Cams | Earthdar",
+  "description": "Live traffic cameras map: thousands of highway and road cams in California, London, Finland, Hong Kong, British Columbia, New Zealand, Austin and more.",
+  "keywords": "webcam webcams road highway freeway cctv caltrans jamcam tfl london california drivebc digitraffic traffic cameras live traffic cameras traffic cams near me highway cameras live traffic webcams",
+  "where": "src/catalog.js:610 (no seoTitle field yet: add one)",
+  "why": "live traffic cameras; traffic cameras near me; traffic cams; highway cameras"
+ },
+ "traffic": {
+  "seoTitle": "Live Traffic Map: Road Speeds and Incidents | Earthdar",
+  "description": "Live traffic map with road speeds and incidents where agencies publish them: Finland, the Netherlands, California and New South Wales.",
+  "keywords": "congestion accident crash roadworks jam speed road conditions finland netherlands california chp ndw sydney live traffic map traffic map traffic incidents map",
+  "where": "src/catalog.js:614 (no seoTitle field yet: add one)",
+  "why": "live traffic map; traffic incidents; road conditions"
+ },
+ "ships": {
+  "seoTitle": "Ship Tracker: Live Ships on the Baltic Sea (AIS) | Earthdar",
+  "description": "Live ship tracker for the Baltic Sea and around Finland: ferries, cargo ships and tankers from AIS, with name, type, speed and destination of each vessel.",
+  "keywords": "vessel boat ferry cargo tanker ais marine traffic baltic finland helsinki gulf of finland ship tracker live ship tracker vessel tracker ship tracker map",
+  "where": "src/catalog.js:618 (no seoTitle field yet: add one; the Baltic is named on purpose, the coverage is regional)",
+  "why": "ship tracker; live ship tracker; vessel tracker; baltic ship tracker"
+ },
+ "trains": {
+  "seoTitle": "Live Train Tracker: Finland and Norway Train Map | Earthdar",
+  "description": "Live train tracker map for Finland and Norway: where every passenger and freight train is right now, from open rail data.",
+  "keywords": "railway rail locomotive vr finland norway vy oslo helsinki train tracker live train map train tracker map",
+  "where": "src/catalog.js:622 (no seoTitle field yet: add one)",
+  "why": "train tracker; live train map"
+ },
+ "airport-weather": {
+  "seoTitle": "Airport Weather Map: Live METAR, VFR and IFR | Earthdar",
+  "description": "Airport weather map: every large and medium airport colored by its live flight category (VFR, MVFR, IFR, LIFR), with the decoded METAR and raw report.",
+  "keywords": "metar taf vfr ifr ceiling visibility pilot aviation weather airfield icao iata fog metar map aviation weather map airport weather airport weather delays",
+  "where": "src/catalog.js:631 (no seoTitle field yet: add one)",
+  "why": "metar map; aviation weather map; airport weather; vfr ifr map"
+ },
+ "speed-cameras": {
+  "seoTitle": "Speed Camera Map: Locations and Red-Light Cameras | Earthdar",
+  "description": "Speed camera map of the world: speed, average-speed and red-light camera locations from OpenStreetMap, with speed limit and direction where mapped.",
+  "keywords": "red light camera traffic camera photo enforcement speed trap radar gun average speed section control gatso speed limit fine ticket map speed camera map speed camera locations speed cameras near me red light camera map",
+  "where": "src/cameras.js:24",
+  "why": "speed camera map; speed camera locations; speed cameras near me; red light camera map"
+ },
+ "license-plate-cameras": {
+  "seoTitle": "Flock Camera Map: License Plate Readers (ALPR) | Earthdar",
+  "description": "Flock camera map: license plate readers (ALPR) from OpenStreetMap, with brand, operator and direction where mapped. Community-mapped and incomplete.",
+  "keywords": "alpr anpr flock safety flock camera license plate reader deflock plate recognition surveillance camera locations near me flock camera map license plate reader map license plate camera map flock cameras near me alpr map",
+  "where": "src/cameras.js:28",
+  "why": "flock camera map; license plate reader map; alpr map; flock cameras near me"
+ },
+ "true-color-earth": {
+  "seoTitle": "True Color Earth Map: Daily Satellite View | Earthdar",
+  "description": "True color Earth map: the planet as the VIIRS and MODIS satellites saw it yesterday in natural color, a daily satellite view with a day-by-day slider.",
+  "keywords": "viirs modis corrected reflectance satellite photo earth view live map of satellite view of earth earth map satellite live true color world map",
+  "where": "src/catalog.js:637",
+  "why": "satellite view of earth; true color earth map; earth map; satellite live"
+ },
+ "night-lights": {
+  "seoTitle": "Earth at Night Map: City Lights from Space | Earthdar",
+  "description": "Earth at night map: the city lights of the world from the VIIRS day/night band, a view from space that also shows where light pollution is strongest.",
+  "keywords": "viirs lights cities urban dark light pollution world map at night earth at night map city lights map light pollution map",
+  "where": "src/catalog.js:641 (title kept; description and keywords extended)",
+  "why": "earth at night map; city lights map; light pollution map"
+ },
+ "terrain": {
+  "seoTitle": "3D Terrain Map of the World with Hillshade | Earthdar",
+  "description": "3D terrain map: tilt and turn the world's mountains and valleys on a globe or flat map, with hillshade and adjustable height exaggeration.",
+  "keywords": "3d mountains relief dem alps himalaya peaks valleys exaggeration shaded relief 3d terrain map terrain map terrain map of the world",
+  "where": "src/catalog.js:645 (no seoTitle field yet: add one)",
+  "why": "3d terrain map; terrain map of the world; terrain map"
+ },
+ "topographic-map": {
+  "seoTitle": "Topographic Map Online: World Topo with Contours | Earthdar",
+  "description": "Free topographic map of the world online: contour lines labeled in meters or feet over shaded relief, with an interval that follows the zoom.",
+  "keywords": "topo contour lines hiking trail elevation gain meters feet mountains usgs quad topographic map online topo map online topo maps topographic map of the world contour map",
+  "where": "src/catalog.js:649 (no seoTitle field yet: add one)",
+  "why": "topographic map; topographic map online; topo map; contour map"
+ },
+ "elevation": {
+  "seoTitle": "Elevation Map of the World: Altitude of Any Point | Earthdar",
+  "description": "Elevation map of the world in color from sea level to the highest peaks: click any point for its elevation above sea level in meters and feet.",
+  "keywords": "altitude height above sea level hypsometric relief map how high everest highest point meters feet elevation map of the world elevation finder what is my elevation altitude map",
+  "where": "src/catalog.js:654 (no seoTitle field yet: add one)",
+  "why": "elevation map; elevation map of the world; elevation finder; what is my elevation"
+ },
+ "tectonic-plates": {
+  "seoTitle": "Tectonic Plates Map: World Plate Boundaries | Earthdar",
+  "description": "Tectonic plates map: the plates of the Earth and their boundaries, colored by how they move: spreading, colliding or sliding.",
+  "keywords": "plate boundaries subduction ring of fire fault rift transform pangea geology bird pb2002 tectonic plates map tectonic plates map of the world",
+  "where": "src/catalog.js:659 (no seoTitle field yet: add one)",
+  "why": "tectonic plates map; plate boundaries map"
+ },
+ "time-zones": {
+  "seoTitle": "World Time Zones Map: Live Time in Every Zone | Earthdar",
+  "description": "World time zone map with UTC offsets: click any zone for its live clock, date and daylight saving status, in the US, Europe and everywhere else.",
+  "keywords": "utc gmt clock local time daylight saving dst offset world clock world time zones map time zone map time zone map usa time zone map us",
+  "where": "src/catalog.js:663 (no seoTitle field yet: add one)",
+  "why": "world time zones map; time zone map; time zone map usa"
+ },
+ "growing-zones": {
+  "seoTitle": "Growing Zones Map: Find Your Plant Hardiness Zone | Earthdar",
+  "description": "Free growing zones map of the United States: what growing zone are you in? Plant hardiness zones 1a to 13b, calculated by Earthdar from NOAA winter lows.",
+  "keywords": "growing zone hardiness zone plant usda map what zone am i lowest winter temperature garden perennials planting 1a 13b growing zones map plant hardiness zone map hardiness zone map what growing zone am i in planting zone",
+  "where": "src/garden.js:19",
+  "why": "growing zones map; plant hardiness zone map; what growing zone am i in; hardiness zone map; planting zone"
+ },
+ "frost-dates": {
+  "seoTitle": "Frost Dates Map: Last and First Frost Date | Earthdar",
+  "description": "Free frost dates map of the US: the average last spring frost date, first fall frost date and growing season length, from NOAA 1991-2020 normals.",
+  "keywords": "last frost date first frost date average last spring frost fall freeze growing season length days when to plant garden 32 degrees frost dates map frost date map last frost date map frost dates by zip code freeze date map",
+  "where": "src/garden.js:23",
+  "why": "frost dates; last frost date; first frost date; frost date map"
+ },
+ "tap-water": {
+  "seoTitle": "Tap Water Quality Map: US Water System Violations | Earthdar",
+  "description": "Tap water quality map of the United States: every community water system with the health-based violations EPA lists for the last 5 years, with dates. Free.",
+  "keywords": "drinking water quality violations epa sdwis community water system utility lead copper coliform nitrate arsenic is my tap water safe consumer confidence report ccr city water tap water quality map drinking water quality map water quality by city water quality report",
+  "where": "src/water.js:24",
+  "why": "tap water quality map; drinking water quality map; tap water quality by city; water quality report"
+ },
+ "pfas-map": {
+  "seoTitle": "PFAS Map: PFAS in US Drinking Water by System | Earthdar",
+  "description": "PFAS map of the United States: EPA test results for 29 PFAS in tap and drinking water, with PFOA and PFOS at or above the 4.0 ppt EPA limit marked. Free.",
+  "keywords": "pfas forever chemicals pfoa pfos genx ppt ucmr 5 drinking water epa limit 4 ppt test results water system map pfas map pfas in drinking water map pfas in tap water map pfas by zip code",
+  "where": "src/water.js:28",
+  "why": "pfas map; pfas in drinking water map; pfas in tap water map"
+ },
+ "src/water-pages.js:cityHtml": {
+  "seoTitle": "{name} Tap Water Quality: Violations and PFAS | Earthdar",
+  "description": "{name} tap water quality: EPA records for {leadName}, with health-based violations and dates, PFAS test results, water source and the utility's report.",
+  "where": "src/water-pages.js:91 and 94-96 (first option of each list; keep the shorter fallbacks, and drop 'Is {name} tap water safe?' from all three description options: the word is not allowed)",
+  "why": "{city} tap water quality; {city} water quality report; {city} pfas"
+ },
+ "src/garden-pages.js:cityPage": {
+  "seoTitle": "{where} Growing Zone {zone} and Last Frost Date | Earthdar",
+  "description": "{name}, {state} is in growing zone {zone}, its plant hardiness zone. Average last spring frost {l50}, first fall frost {f50}, {gsl} growing days. NOAA data.",
+  "where": "src/garden-pages.js:91 (title kept: it already matches 'denver growing zone' and 'denver last frost date') and 94-99 (the lead: 'growing zone N' becomes 'growing zone N, its plant hardiness zone', so 'hardiness zone' and 'planting zone' searches match)",
+  "why": "{city} growing zone; {city} hardiness zone; {city} last frost date"
+ },
+ "src/cameras-pages.js:cityPage": {
+  "seoTitle": "Flock Cameras in {L}: License Plate Reader Map | Earthdar",
+  "description": "Map of {n} license plate cameras (ALPR) in {L} from OpenStreetMap, with brand, operator and direction where mapped. Community-mapped and incomplete.",
+  "where": "src/cameras-pages.js:78 and 81-83, ONLY for the plates kind and only when the city has Flock-tagged cameras (c.f > 0); otherwise 'License Plate Readers in {L}: Map and Count | Earthdar'. The speed kind keeps 'Speed cameras in {L}: Map and Count | Earthdar' (matches 'speed cameras in chicago')",
+  "why": "flock cameras in {city}; license plate readers in {city}; alpr {city}"
+ }
+}

@@ -21,8 +21,8 @@ SEVERE.LAYERS = {
 SEVERE.LAYER_FILES = { severe: ["spc"] };
 
 SEVERE.PAGES = [
-  { slug: "severe-weather-outlook", title: "Severe Weather Outlook", seoTitle: "Severe Weather Outlook: Tornado Risk Map | Earthdar", menu: "Severe Outlook", cat: "hazards", tag: "Live",
-    description: "Severe weather outlook map for the US: official SPC tornado, hail and wind risk for today, tomorrow and day 3, with watches and live NWS warnings.",
+  { slug: "severe-weather-outlook", title: "Severe Weather Outlook", seoTitle: "Tornado Risk Map: Severe Weather Outlook | Earthdar", menu: "Severe Outlook", cat: "hazards", tag: "Live",
+    description: "Tornado risk map and severe weather outlook for the US: official SPC tornado, hail and wind risk for today, tomorrow and day 3, with watches and warnings.",
     layers: ["spc", "storm-warn"], extras: ["radar"], view: { center: [-93, 37.5], zoom: 3.5 },
     keywords: "spc convective outlook tornado risk map today tomorrow day 1 day 2 day 3 enhanced moderate high risk slight marginal tornado watch severe thunderstorm watch mesoscale discussion hail damaging wind storm prediction center noaa" },
 ];

@@ -1,0 +1,302 @@
+{
+  "radar": {
+    "seoTitle": "World Weather Radar Live: Rain Radar Map | Earthdar",
+    "description": "Live world weather radar map on a 3D globe: rain and snow anywhere, the last 2 hours of radar plus a 30-minute forecast. Free, no sign-up.",
+    "keywords": "rain snow precipitation storm doppler world weather radar global full earth live map worldwide",
+    "why": "world weather radar live; world weather radar map; rain radar world"
+  },
+  "hd-radar": {
+    "seoTitle": "HD Weather Radar: Live High-Resolution Map | Earthdar",
+    "description": "HD weather radar at 1 km for the United States, Canada, Germany and Japan: a live high resolution doppler radar map, updated every few minutes.",
+    "keywords": "nexrad mrms usa canada germany japan doppler hd radar high resolution live map weather definition",
+    "why": "hd weather radar; high definition weather radar; hd doppler radar"
+  },
+  "rain-next-2-hours": {
+    "seoTitle": "Rain Radar Next 2 Hours: Will It Rain Today? | Earthdar",
+    "description": "Will it rain today? Rain radar for the next 2 hours, built from how the radar rain is moving, with a minute-by-minute timeline for any spot.",
+    "keywords": "nowcast rain starts ends will it minutes radar today next hour 3 hours tonight tomorrow",
+    "why": "rain radar next 2 hours; will it rain today; rain radar next hour"
+  },
+  "satellite": {
+    "seoTitle": "Live Satellite Weather Map: GOES and Himawari | Earthdar",
+    "description": "Live satellite weather map of the Earth from GOES and Himawari, refreshed every 10 minutes, with the last 2 hours as a loop of cloud imagery.",
+    "keywords": "goes himawari geocolor clouds weather satellite view map live world images",
+    "why": "live satellite weather map; satellite weather map live; live satellite images"
+  },
+  "infrared-satellite": {
+    "seoTitle": "Infrared Satellite Map: Live Imagery | Earthdar",
+    "description": "Live infrared satellite imagery: cloud-top temperature day and night from GOES and Himawari, shown on a weather map with a 2-hour loop.",
+    "keywords": "ir clouds cold tops goes himawari infrared satellite imagery weather map live images",
+    "why": "infrared satellite imagery; infrared satellite map; infrared satellite live"
+  },
+  "wind": {
+    "seoTitle": "Wind Map Live: Speed and Direction Forecast | Earthdar",
+    "description": "Live wind map of the world: wind speed and direction forecast as moving particles on a globe or flat map, from the NOAA GFS model. Free.",
+    "keywords": "windy gfs noaa speed direction gale wind map live world forecast today",
+    "why": "wind map live; wind map today; wind forecast"
+  },
+  "temperature": {
+    "seoTitle": "World Temperature Map Today: Live in °C and °F | Earthdar",
+    "description": "World temperature map for today: the air temperature forecast at 2 meters in degrees Celsius or Fahrenheit, from the NOAA GFS model.",
+    "keywords": "heat cold degrees celsius fahrenheit gfs noaa world temperature map today live",
+    "why": "world temperature map today; world temperature map live; temperature map"
+  },
+  "rain-forecast": {
+    "seoTitle": "World Rain Forecast Map: Hourly Rain and Snow | Earthdar",
+    "description": "World rain forecast map: hourly rain and snow, precipitation rate and 3-hour totals, rain, snow or mixed, from the NOAA GFS model. Free.",
+    "keywords": "precipitation rainfall snowfall mixed freezing rain total forecast map will it snow world worldwide live today",
+    "why": "world rain map; rain forecast map live; precipitation map world"
+  },
+  "snow": {
+    "seoTitle": "Snow Map: World Snow Cover Today | Earthdar",
+    "description": "Snow map of the world: daily snow cover from the MODIS satellite, plus the snow depth and snow level forecast. Free snow cover map.",
+    "keywords": "winter snowfall ice modis snow map cover world depth today current",
+    "why": "snow map; snow cover map; snow depth map world"
+  },
+  "clouds": {
+    "seoTitle": "Cloud Cover Map: Live Clouds and Forecast | Earthdar",
+    "description": "Cloud cover map: the live cloud cover forecast for the world next to the clouds satellites saw today, as a cloud map. Free, no sign-up.",
+    "keywords": "overcast sky cloudy clear cloud cover map live clouds forecast world satellite",
+    "why": "cloud cover map; cloud cover map live; cloud map live"
+  },
+  "pressure": {
+    "seoTitle": "Weather Pressure Map: Isobar Map, Highs, Lows | Earthdar",
+    "description": "Weather pressure map with isobars, highs and lows, in hPa or inHg, from the NOAA GFS model. A live isobar map of the world.",
+    "keywords": "isobars barometric high low front hpa inhg synoptic pressure map weather isobar current live",
+    "why": "weather pressure map; isobar map; pressure map"
+  },
+  "humidity": {
+    "seoTitle": "Humidity Map: Live World Humidity, Dew Point | Earthdar",
+    "description": "Humidity map of the world: relative humidity and dew point map forecast, with wet-bulb temperature, from the NOAA GFS model.",
+    "keywords": "muggy moisture wet bulb humidity map world dew point today live",
+    "why": "humidity map; dew point map; humidity map of the world"
+  },
+  "fog-visibility": {
+    "seoTitle": "Fog Map: Forecast, Visibility and Cloud Base | Earthdar",
+    "description": "Fog map for the world: a fog forecast with visibility, fog risk and cloud base height, from the NOAA GFS model. Free, no sign-up needed.",
+    "keywords": "mist haze low cloud ceiling fog map forecast visibility live today",
+    "why": "fog map; fog map live; fog map today"
+  },
+  "thunderstorm-risk": {
+    "seoTitle": "Thunderstorm Map: Storm Risk and CAPE Forecast | Earthdar",
+    "description": "Thunderstorm map: where storms can form, with convective energy (CAPE) and a thunderstorm risk score from the NOAA GFS model.",
+    "keywords": "cape lightning severe convective supercell tornado thunderstorm map storm forecast live world",
+    "why": "thunderstorm map; thunderstorm map world; thunderstorm map live"
+  },
+  "feels-like": {
+    "seoTitle": "Wind Chill and Heat Index Map: Feels Like | Earthdar",
+    "description": "Feels-like temperature map of the world: a wind chill map when it is cold and a heat index map when it is hot, on a free live world map.",
+    "keywords": "wind chill heat index apparent temperature feels like map",
+    "why": "wind chill map; heat index map; feels like temperature map"
+  },
+  "jet-stream": {
+    "seoTitle": "Jet Stream Map Live: Forecast and Jetstream Today | Earthdar",
+    "description": "Jet stream map and forecast: where the jetstream is today and the next days, animated winds at 250 hPa (about 10 km up) from the NOAA GFS model.",
+    "keywords": "250 hpa upper level winds aviation jet stream map today live jetstream forecast global",
+    "why": "jet stream forecast; jetstream today; jet stream map live"
+  },
+  "snow-level": {
+    "seoTitle": "Snow Level and Freezing Level Forecast Map | Earthdar",
+    "description": "Snow level forecast map: the height where falling snow turns to rain, shown as the freezing level from the NOAA GFS model.",
+    "keywords": "freezing level ski mountains elevation snow map forecast levels",
+    "why": "snow level; freezing level forecast; freezing level map"
+  },
+  "wind-gusts": {
+    "seoTitle": "Wind Gust Map: Forecast in mph, km/h, Knots | Earthdar",
+    "description": "Wind gust map: the forecast of surface wind gusts in km/h, mph, knots or m/s, from the NOAA GFS model. Free and worldwide.",
+    "keywords": "storm gale squall wind gust map live forecast gusts today",
+    "why": "wind gust map; wind gust map live; wind gust forecast"
+  },
+  "weather-forecast": {
+    "seoTitle": "World Weather Map: Click Any Place on Earth | Earthdar",
+    "description": "World weather map: click any place on Earth for the next 24 hours of temperature, wind, humidity, pressure, cloud and rain. A weather forecast map.",
+    "keywords": "hourly local point forecast city weather map by world live current",
+    "why": "world weather map; weather map live; weather forecast map"
+  },
+  "upper-air": {
+    "seoTitle": "500mb Map: 500 hPa Height and Thickness Charts | Earthdar",
+    "description": "500mb map and upper air charts: 500 hPa height and 1000-500 hPa thickness with the 540 dam rain-snow line, from the NOAA GFS model.",
+    "keywords": "500mb 540 dam geopotential height weather charts meteorology upper air maps map 500 mb today thickness",
+    "why": "500mb map; 500mb map today; 500mb height map"
+  },
+  "hong-kong-weather": {
+    "seoTitle": "Hong Kong Weather Radar: Live Rain Map | Earthdar",
+    "description": "Hong Kong weather radar and rain map: the Pearl River Delta rain forecast for the next 2 hours on a 1 km grid, from the Hong Kong Observatory.",
+    "keywords": "hk hong kong hko kowloon shenzhen guangzhou macau china typhoon radar weather live rain observatory rainfall",
+    "why": "hong kong weather radar; hong kong rain radar; hong kong observatory radar"
+  },
+  "singapore-weather": {
+    "seoTitle": "Singapore Weather Radar: Live Rain Map | Earthdar",
+    "description": "Singapore weather radar and rain map: rain gauges over the last 5 minutes and the 2-hour rain forecast by area, from the National Environment Agency.",
+    "keywords": "singapore nea rain gauges malaysia johor radar weather live map",
+    "why": "singapore weather radar; singapore weather radar live; singapore rain map"
+  },
+  "weather-stations": {
+    "seoTitle": "Live Weather Stations Map: Observations Now | Earthdar",
+    "description": "Live weather stations map: temperature, wind, pressure, humidity and visibility from thousands of airports, buoys and national networks worldwide.",
+    "keywords": "observations measured current station metar airport buoy synop network now real time weather stations map live",
+    "why": "weather stations map; weather observations map; metar map"
+  },
+  "temperature-now": {
+    "seoTitle": "Current Temperature Map: Live Temps Worldwide | Earthdar",
+    "description": "Current temperature map: air temperature measured at thousands of weather stations worldwide, in °C or °F, updated every 10 minutes.",
+    "keywords": "how hot cold right now degrees celsius fahrenheit measured actual current temp temperature map world live in the",
+    "why": "current temperature map; temperature now map; current temperature in the world"
+  },
+  "wind-now": {
+    "seoTitle": "Current Wind Map: Live Wind Speed Observations | Earthdar",
+    "description": "Current wind map: measured wind speed, direction and gusts at thousands of stations worldwide, drawn as wind barbs in km/h, mph, knots or m/s.",
+    "keywords": "wind barbs gale storm knots beaufort measured actual current gust anemometer map speed gusts observations",
+    "why": "current wind map; current wind speed; current wind gusts"
+  },
+  "white-christmas": {
+    "seoTitle": "White Christmas Odds 2026: Will It Snow Dec 25? | Earthdar",
+    "description": "White Christmas odds for hundreds of cities: the normal chance of snow on the ground on Dec 25 and the NOAA ensemble forecast, side by side on a map.",
+    "keywords": "white christmas chances odds probability snow on day will it forecast map december 25 depth normals 2026 by city",
+    "why": "white christmas odds; white christmas odds 2026; white christmas odds by city"
+  },
+  "snowfall-forecast": {
+    "seoTitle": "Snow Forecast Map: Snowfall for the Next 7 Days | Earthdar",
+    "description": "Snow forecast map of the world: how much snow falls in the next 24 hours, 3 days and 7 days, in inches or centimeters, from the NOAA GFS model.",
+    "keywords": "snow forecast accumulation how much inches centimeters storm total blizzard winter ski snowfall totals map 2026",
+    "why": "snow forecast map; snowfall forecast map; snowfall forecast"
+  },
+  "hottest-place-on-earth": {
+    "seoTitle": "Hottest Place on Earth Right Now: Live Top 10 | Earthdar",
+    "description": "The hottest place on Earth right now: a live top 10 from NOAA weather models and airport stations, on a map, updated every hour.",
+    "keywords": "hottest temperature today world highest degrees right now heat record desert place on earth currently live in the",
+    "why": "hottest place on earth right now; hottest place on earth today; hottest temperature in the world right now"
+  },
+  "coldest-place-on-earth": {
+    "seoTitle": "Coldest Place on Earth Right Now: Live Top 10 | Earthdar",
+    "description": "The coldest place on Earth right now: a live top 10 from NOAA weather models and airport stations, on a map, updated every hour.",
+    "keywords": "coldest temperature today world lowest degrees right now freezing siberia antarctica place on earth currently live in the",
+    "why": "coldest place on earth right now; coldest temperature in the world right now"
+  },
+  "windiest-place-on-earth": {
+    "seoTitle": "Windiest Place on Earth Right Now: Live Top 10 | Earthdar",
+    "description": "The windiest place on Earth right now: a live top 10 of wind speed on land and at sea, plus the windiest stations, on a map.",
+    "keywords": "windiest strongest wind speed today world gale storm hurricane gust record right now place on earth in the",
+    "why": "windiest place on earth; windiest place in the world; windiest place on earth right now"
+  },
+  "rainiest-place-on-earth": {
+    "seoTitle": "Rainiest Place on Earth Today: Top 10 for 24 h | Earthdar",
+    "description": "The rainiest place on Earth in the next 24 hours: a top 10 of forecast rainfall from the NOAA GFS model, on a map, updated every hour.",
+    "keywords": "rainiest wettest heaviest rain rainfall today world flood mm inches 24 hours place on earth places in the",
+    "why": "rainiest place on earth; rainiest places in the world"
+  },
+  "snowiest-place-on-earth": {
+    "seoTitle": "Snowiest Place on Earth Today: Top 10 for 24 h | Earthdar",
+    "description": "The snowiest place on Earth in the next 24 hours: a top 10 of forecast snowfall from the NOAA GFS model, on a map, updated every hour.",
+    "keywords": "snowiest heaviest snow snowfall today world blizzard inches centimeters 24 hours place on earth places in the",
+    "why": "snowiest place on earth; snowiest places in the world"
+  },
+  "us-weather-radar": {
+    "seoTitle": "US Weather Radar: Live Rain Radar Map | Earthdar",
+    "description": "Live US weather radar map on a 3D globe or flat map: rain and snow across the United States, the last 2 hours and a 30-minute forecast. Free.",
+    "keywords": "usa united states america noaa nws nexrad mrms doppler tornado weather radar rain live map us today 24 hours",
+    "why": "us weather radar; us weather radar map; us weather radar live"
+  },
+  "canada-weather-radar": {
+    "seoTitle": "Canada Weather Radar: Live Rain Radar Map | Earthdar",
+    "description": "Live Canada weather radar map on a 3D globe or flat map: rain and snow across Canada, the last 2 hours and a 30-minute forecast. Free.",
+    "keywords": "canada eccc ontario quebec alberta british columbia toronto vancouver weather radar rain live map satellite",
+    "why": "canada weather radar; canada weather radar live; canada weather radar map"
+  },
+  "mexico-weather-radar": {
+    "seoTitle": "Mexico Weather Radar: Radar de Lluvia Live Map | Earthdar",
+    "description": "Mexico rain radar map (radar de lluvia): a satellite rain estimate for Mexico, the last 2 hours and the next 30 minutes, with a forecast for any place.",
+    "keywords": "mexico cancun monterrey guadalajara hurricane radar meteorologico weather rain live map lluvia de clima tiempo real",
+    "why": "mexico radar; radar lluvia mexico; mexico radar weather"
+  },
+  "brazil-weather-radar": {
+    "seoTitle": "Brazil Weather Radar: Radar Chuva Live Map | Earthdar",
+    "description": "Brazil rain radar map (radar chuva): a satellite rain estimate for Brazil, the last 2 hours and the next 30 minutes, with a forecast for any place.",
+    "keywords": "brazil brasil sao paulo rio radar meteorologico chuva weather rain live map tempo real ao vivo",
+    "why": "radar meteorologico brasil; radar chuva tempo real; brazil rain radar"
+  },
+  "uk-weather-radar": {
+    "seoTitle": "UK Weather Radar Live: Rain Radar Map | Earthdar",
+    "description": "Live UK weather radar and rain radar map on a 3D globe or flat map: rain and snow across the United Kingdom, last 2 hours plus a 30-minute forecast.",
+    "keywords": "uk gb united kingdom britain england scotland wales northern ireland met office london rain radar weather live map rainfall snow",
+    "why": "uk weather radar; uk rain radar; uk rainfall radar live"
+  },
+  "ireland-weather-radar": {
+    "seoTitle": "Ireland Weather Radar Live: Rain Radar Map | Earthdar",
+    "description": "Live Ireland weather radar and Irish rain radar map on a 3D globe or flat map: rain and snow across Ireland, last 2 hours plus a 30-minute forecast.",
+    "keywords": "ireland dublin cork galway met eireann weather radar rain live map irish storm tracker",
+    "why": "ireland weather radar; irish rain radar; ireland rain radar live"
+  },
+  "europe-weather-radar": {
+    "seoTitle": "Europe Weather Radar Live: Rain Radar Map | Earthdar",
+    "description": "Live Europe weather radar map on a 3D globe or flat map: rain and snow across Europe, the last 2 hours and a 30-minute forecast. Free.",
+    "keywords": "europe european eu opera eumetnet rain radar france spain italy poland sweden norway finland weather live map",
+    "why": "europe weather radar; europe weather radar live; europe weather radar map"
+  },
+  "germany-weather-radar": {
+    "seoTitle": "Germany Weather Radar: Regenradar Live Map | Earthdar",
+    "description": "Germany weather radar and Regenradar map on a 3D globe or flat map: rain and snow across Germany, the last 2 hours and a 30-minute forecast.",
+    "keywords": "germany deutschland dwd berlin munich hamburg wetter radar regenradar weather rain live map wetterradar aktuell",
+    "why": "germany weather radar; wetterradar deutschland; regenradar"
+  },
+  "france-weather-radar": {
+    "seoTitle": "France Weather Radar: Radar Pluie Live Map | Earthdar",
+    "description": "France weather radar and radar pluie map on a 3D globe or flat map: rain and snow across France, the last 2 hours and a 30-minute forecast.",
+    "keywords": "france paris lyon marseille meteo radar pluie weather rain live map direct en",
+    "why": "radar pluie france; radar meteo france; france weather radar"
+  },
+  "italy-weather-radar": {
+    "seoTitle": "Italy Weather Radar: Radar Meteo Live Map | Earthdar",
+    "description": "Italy weather radar and radar meteo map on a 3D globe or flat map: rain and snow across Italy, the last 2 hours and a 30-minute forecast.",
+    "keywords": "italy italia rome milan naples meteo radar pioggia weather rain live map tempo reale",
+    "why": "radar meteo italia; italy weather radar; meteo radar italia"
+  },
+  "spain-weather-radar": {
+    "seoTitle": "Spain Weather Radar: Radar de Lluvia Live Map | Earthdar",
+    "description": "Spain weather radar and radar de lluvia map on a 3D globe or flat map: rain and snow across Spain, the last 2 hours and a 30-minute forecast.",
+    "keywords": "spain espana madrid barcelona aemet radar lluvia weather rain live map españa de tiempo real",
+    "why": "radar lluvia españa; radar lluvia tiempo real; spain weather radar"
+  },
+  "netherlands-weather-radar": {
+    "seoTitle": "Netherlands Rain Radar: Live Weather Radar Map | Earthdar",
+    "description": "Netherlands rain radar and weather radar map on a 3D globe or flat map: rain and snow across the Netherlands, last 2 hours plus a 30-minute forecast.",
+    "keywords": "netherlands holland amsterdam rotterdam knmi buienradar regenradar weather radar rain live map nederland regen",
+    "why": "buienradar; netherlands rain radar; netherlands weather radar"
+  },
+  "japan-weather-radar": {
+    "seoTitle": "Japan Weather Radar: Live Rain Radar Map | Earthdar",
+    "description": "Japan weather radar and rain cloud radar map on a 3D globe or flat map: rain and snow across Japan, the last 2 hours and a 30-minute forecast.",
+    "keywords": "japan tokyo osaka kyoto jma typhoon radar weather rain live map 雨雲レーダー amagumo",
+    "why": "japan weather radar; japan weather radar live; 雨雲レーダー"
+  },
+  "taiwan-weather-radar": {
+    "seoTitle": "Taiwan Weather Radar: Live Rain Radar Map | Earthdar",
+    "description": "Taiwan weather radar and rain radar map on a 3D globe or flat map: rain and snow across Taiwan, the last 2 hours and a 30-minute forecast.",
+    "keywords": "taiwan taipei kaohsiung cwa typhoon weather radar rain live map",
+    "why": "taiwan weather radar; taiwan weather radar live; taiwan rain radar"
+  },
+  "philippines-weather-radar": {
+    "seoTitle": "Philippines Weather Radar: Live Rain Radar Map | Earthdar",
+    "description": "Philippines weather radar and rain radar map on a 3D globe or flat map: rain and snow across the Philippines, the last 2 hours and a 30-minute forecast.",
+    "keywords": "philippines manila pagasa typhoon cebu davao weather radar rain live map",
+    "why": "philippines weather radar; philippines weather radar live; typhoon radar philippines"
+  },
+  "malaysia-weather-radar": {
+    "seoTitle": "Malaysia Weather Radar: Live Rain Radar Map | Earthdar",
+    "description": "Malaysia weather radar and rain radar map on a 3D globe or flat map: rain and snow across Malaysia, the last 2 hours and a 30-minute forecast.",
+    "keywords": "malaysia kuala lumpur johor penang met singapore weather radar rain live map",
+    "why": "malaysia weather radar; malaysia weather radar live; malaysia rain radar"
+  },
+  "australia-weather-radar": {
+    "seoTitle": "Australia Weather Radar: Sydney, Melbourne Rain | Earthdar",
+    "description": "Australia rain radar map: a satellite rain estimate for Australia, the last 2 hours and the next 30 minutes, with a forecast for any place.",
+    "keywords": "australia sydney melbourne brisbane perth adelaide bom nsw victoria queensland weather radar rain live map act canberra",
+    "why": "australia weather radar; sydney radar; act radar"
+  },
+  "india-weather-radar": {
+    "seoTitle": "India Weather Radar: Live Rain Radar Map | Earthdar",
+    "description": "India rain radar map: a satellite rain estimate for India, the last 2 hours and the next 30 minutes, with a forecast for any place.",
+    "keywords": "india imd delhi mumbai bangalore chennai kolkata monsoon cyclone doppler weather radar rain live map satellite",
+    "why": "india weather radar; india rain radar live; india rain map live"
+  }
+}

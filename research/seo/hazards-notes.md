@@ -1,0 +1,17 @@
+# Hazards, air and ocean: search findings (2026-12-04, Google autocomplete, US English)
+
+- "hurricane tracker live radar", "storm tracker radar/live/map" and "live storm tracker near me" are all top suggestions. "Storm tracker" (no hurricane) is a big generic head term; it is now in the hurricanes title. "typhoon tracker japan/philippines" and "cyclone tracker india/live satellite" are regional variants worth a short section or page each.
+- "current hurricanes" (pacific, atlantic, florida) and "hurricane season 2026 tracker" are suggested: idea for a "Current hurricanes right now" list page (active storms only).
+- "fire map near me" / "active fires near me" / "wildfire map near me" dominate wildfire queries, mostly California. No page targets a near-me or state view (idea: "California fire map", "Los Angeles fire map").
+- "NIFC fire map" / "fire perimeter map" / "canada wildfire map" / "europe wildfire map" are separate searches; fire-perimeters now carries all four. Idea: split "Canada wildfire map" into its own page (smoke + CWFIS).
+- "earthquakes today" + "near me" + "los angeles / san diego / california" is the bulk of quake demand. Idea: "California earthquakes today" and "Japan earthquake today / live map" pages. "earthquake map live" -> india, europe, japan, philippines, bangladesh, australia.
+- "tornado risk map today/tomorrow" and "tornado watch map near me" are strong; "SPC outlook day 1/2/3/4" is searched as a phrase. No "tornado watch map" page (live watches only) and no day 4-8 outlook.
+- "tide times/tide chart/tide table near me", "high tide today" and city names (Newport Beach, Laguna Beach, Long Beach...) lead ocean queries. Idea: per-city tide pages (e.g. "Newport Beach tide chart") built from NOAA stations; also UK "tide times" (not covered, UK tide data is licensed).
+- "surf report / surf forecast / wave forecast <California city>" are huge; "surf spots near me" too. Idea: per-spot surf pages for the top 30 US spots (Huntington Beach, Newport Beach, Malibu, Ventura).
+- "water temperature near me" / "ocean temperature today <beach>" / "sea temperature today <resort>" (Malta, Dubai, Antalya, Barcelona): idea for sea-temperature pages per beach or resort.
+- "AQI map" and "air quality map" with los angeles, usa, india, world, indonesia are top; "air quality near me" is the single biggest air phrase; "smoke map near me/today/usa/canada" is separate. Ideas: "India AQI map" (CPCB stations), "Canada air quality and smoke map".
+- "Saharan dust map" (florida, texas, today) and "haze map" (singapore, malaysia, indonesia) are real queries; consider a "Saharan dust forecast" page and a Southeast Asia haze page.
+- "river levels near me" and "river gauge map" are big; "river levels on the Rhine/Danube today" (cruise users) is a distinct group: idea for a "Rhine and Danube river levels" page (data already covers Germany and Poland).
+- "drought monitor by zip code", "drought map <state>" (California, Texas, Colorado, Florida): state views of the drought monitor.
+- "algae bloom map" (new mexico, south australia, lake erie) and "algal bloom map adelaide" are searched much more than "chlorophyll map"; the chlorophyll title now includes algae blooms. Lake algae blooms are a separate idea.
+- "PFAS map by zip code", "pfas in my water", "tap water quality by zip code / in my area" are the user phrasing; ZIP lookup would match this. UK/EU "pfas map uk" is also suggested (not covered).

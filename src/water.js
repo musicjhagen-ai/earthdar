@@ -22,13 +22,13 @@ WATER.LAYER_FILES = { water: ["tap-water", "pfas"] };
 
 WATER.PAGES = [
   { slug: "tap-water", title: "Tap Water Quality Map", seoTitle: "Tap Water Quality Map: US Water System Violations | Earthdar", menu: "Tap Water", cat: "hazards", tag: "US",
-    description: "Tap water map of the United States: every community water system with the health-based violations EPA lists for the last 5 years, with dates. Free.",
+    description: "Tap water quality map of the United States: every community water system with the health-based violations EPA lists for the last 5 years. Free.",
     layers: ["tap-water"], extras: ["pfas"], view: { center: [-96, 38.5], zoom: 3.6 },
-    keywords: "drinking water quality violations epa sdwis community water system utility lead copper coliform nitrate arsenic is my tap water safe consumer confidence report ccr city water" },
+    keywords: "drinking water quality violations epa sdwis community water system utility lead copper coliform nitrate arsenic is my tap water safe consumer confidence report ccr city water by zip code address map" },
   { slug: "pfas-map", title: "PFAS in Tap Water Map", seoTitle: "PFAS Map: PFAS in US Tap Water by Water System | Earthdar", menu: "PFAS Map", cat: "hazards", tag: "US",
     description: "PFAS map of the United States: EPA test results for 29 PFAS in tap water, with PFOA and PFOS at or above the 4.0 ppt EPA limit marked. Free.",
     layers: ["pfas"], extras: ["tap-water"], view: { center: [-96, 38.5], zoom: 3.6 },
-    keywords: "pfas forever chemicals pfoa pfos genx ppt ucmr 5 drinking water epa limit 4 ppt test results water system map" },
+    keywords: "pfas forever chemicals pfoa pfos genx ppt ucmr 5 drinking water epa limit 4 ppt test results water system map by zip code in my tap" },
 ];
 
 WATER.PRODUCTS = {

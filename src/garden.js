@@ -16,14 +16,14 @@ GARDEN.LAYERS = {
 GARDEN.LAYER_FILES = { garden: ["growzone", "frost"] };
 
 GARDEN.PAGES = [
-  { slug: "growing-zones", title: "Growing Zones Map", seoTitle: "Growing Zones Map: Plant Hardiness Zone 1a-13b | Earthdar", menu: "Growing Zones", cat: "earth", tag: "US",
-    description: "Free growing zones map of the United States: plant hardiness zones 1a to 13b from 30 years of NOAA winter lows. Click a station or pick a city.",
+  { slug: "growing-zones", title: "Growing Zones Map", seoTitle: "Growing Zones Map: Find Your Plant Hardiness Zone | Earthdar", menu: "Growing Zones", cat: "earth", tag: "US",
+    description: "Free growing zones map of the United States: what growing zone are you in? Plant hardiness zones 1a to 13b, calculated by Earthdar from NOAA winter lows.",
     layers: ["growzone"], extras: ["frost"], view: { center: [-96, 38.5], zoom: 3.4 },
-    keywords: "growing zone hardiness zone plant usda map what zone am i lowest winter temperature garden perennials planting 1a 13b" },
-  { slug: "frost-dates", title: "Frost Dates Map", seoTitle: "Frost Dates Map: Last Spring and First Fall Frost | Earthdar", menu: "Frost Dates", cat: "earth", tag: "US",
-    description: "Free frost dates map of the United States: the average last spring frost, first fall frost and growing season length, from NOAA 1991-2020 normals.",
+    keywords: "growing zone hardiness zone plant usda map what zone am i lowest winter temperature garden perennials planting 1a 13b growing zones map plant hardiness zone map hardiness zone map what growing zone am i in planting zone" },
+  { slug: "frost-dates", title: "Frost Dates Map", seoTitle: "Frost Dates Map: Last and First Frost Date | Earthdar", menu: "Frost Dates", cat: "earth", tag: "US",
+    description: "Free frost dates map of the US: the average last spring frost date, first fall frost date and growing season length, from NOAA 1991-2020 normals.",
     layers: ["frost"], extras: ["growzone"], view: { center: [-96, 38.5], zoom: 3.4 },
-    keywords: "last frost date first frost date average last spring frost fall freeze growing season length days when to plant garden 32 degrees" },
+    keywords: "last frost date first frost date average last spring frost fall freeze growing season length days when to plant garden 32 degrees frost dates map frost date map last frost date map frost dates by zip code freeze date map" },
 ];
 
 // one row each (a view of the other would put two tabs in the Earth menu for one map)

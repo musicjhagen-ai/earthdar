@@ -21,14 +21,14 @@ CAMERAS.LAYERS = {
 CAMERAS.LAYER_FILES = { cameras: ["speed-cams", "plate-cams"] };
 
 CAMERAS.PAGES = [
-  { slug: "speed-cameras", title: "Speed Camera Map", seoTitle: "Speed Camera Map: Speed and Red-Light Cameras | Earthdar", menu: "Speed Cameras", cat: "transport", tag: "Map",
-    description: "Speed camera map of the world: speed, average-speed and red-light cameras from OpenStreetMap, with the speed limit and direction where mapped.",
+  { slug: "speed-cameras", title: "Speed Camera Map", seoTitle: "Speed Camera Map: Locations and Red-Light Cameras | Earthdar", menu: "Speed Cameras", cat: "transport", tag: "Map",
+    description: "Speed camera map of the world: speed, average-speed and red-light camera locations from OpenStreetMap, with speed limit and direction where mapped.",
     layers: ["speed-cams"], extras: ["plate-cams", "traffic-cams"], view: { center: [-4, 50], zoom: 5.2 },
-    keywords: "red light camera traffic camera photo enforcement speed trap radar gun average speed section control gatso speed limit fine ticket map" },
-  { slug: "license-plate-cameras", title: "License Plate Camera Map", seoTitle: "License Plate Camera Map: Flock and Other ALPRs | Earthdar", menu: "Plate Cameras", cat: "transport", tag: "Map",
-    description: "License plate camera map: automated license plate readers (Flock and others) from OpenStreetMap, with brand, operator and direction where mapped.",
+    keywords: "red light camera traffic camera photo enforcement speed trap radar gun average speed section control gatso speed limit fine ticket map speed camera map speed camera locations speed cameras near me red light camera map" },
+  { slug: "license-plate-cameras", title: "License Plate Camera Map", seoTitle: "Flock Camera Map: License Plate Readers (ALPR) | Earthdar", menu: "Plate Cameras", cat: "transport", tag: "Map",
+    description: "Flock camera map: license plate readers (ALPR) from OpenStreetMap, with brand, operator and direction where mapped. Community-mapped and incomplete.",
     layers: ["plate-cams"], extras: ["speed-cams", "traffic-cams"], view: { center: [-96, 38], zoom: 4.2 },
-    keywords: "alpr anpr flock safety flock camera license plate reader deflock plate recognition surveillance camera locations near me" },
+    keywords: "alpr anpr flock safety flock camera license plate reader deflock plate recognition surveillance camera locations near me flock camera map license plate reader map license plate camera map flock cameras near me alpr map" },
 ];
 
 CAMERAS.PRODUCTS = {

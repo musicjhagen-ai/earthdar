@@ -1,0 +1,272 @@
+{
+  "earthquakes": {
+    "seoTitle": "Earthquake Map: Live Earthquakes Today | Earthdar",
+    "description": "Live earthquake map of the world from USGS and EMSC: recent earthquakes of the last hour, day, week or month, colored by depth and sized by magnitude.",
+    "keywords": "quake seismic tremor magnitude usgs emsc tsunami earthquake map live earthquakes today latest world now recent worldwide",
+    "why": "earthquake map; earthquakes today; recent earthquakes; earthquake map world / live"
+  },
+  "hurricanes": {
+    "seoTitle": "Hurricane Tracker: Live Storm and Typhoon Map | Earthdar",
+    "description": "Live hurricane tracker and storm tracker: active hurricanes, typhoons and cyclones in every ocean basin with their tracks, category and wind speed.",
+    "keywords": "typhoon cyclone tropical storm atlantic pacific nhc category hurricane tracker live map radar current hurricanes",
+    "why": "hurricane tracker; hurricane tracker live radar; storm tracker; typhoon tracker; cyclone tracker"
+  },
+  "wildfires": {
+    "seoTitle": "Wildfire Map: Live Fire Map and Active Fires | Earthdar",
+    "description": "Live wildfire map of active fires worldwide: satellite hotspots from the last 24 hours and a 10-minute view of the Americas, with perimeters and smoke.",
+    "keywords": "fire bushfire forest fire hotspots smoke viirs modis firms goes fire map near me active fires live satellite wildfire right now",
+    "why": "wildfire map; fire map live; active fires; fire map near me"
+  },
+  "volcanoes": {
+    "seoTitle": "Volcano Map: Active Volcanoes and Alert Levels | Earthdar",
+    "description": "Volcano map of eruptions from the last 100 years and the USGS alert level of every US volcano, with NASA events and New Zealand alert levels.",
+    "keywords": "eruption lava ash volcano alert level vei usgs ncei noaa kilauea etna active volcanoes today activity map live",
+    "why": "volcano map; volcano eruption today; active volcanoes today; volcano alert levels"
+  },
+  "natural-events": {
+    "seoTitle": "Natural Disasters Map: Live NASA Events | Earthdar",
+    "description": "Live natural disasters map: open NASA natural events, including wildfires, volcanoes, storms, floods, dust and ice, on one world map.",
+    "keywords": "eonet floods dust ice wildfires volcanoes storms nasa natural disasters map today live disaster world",
+    "why": "natural disasters map; natural disasters today; disaster map live; world disaster map"
+  },
+  "disaster-alerts": {
+    "seoTitle": "Global Disaster Alerts Map: Live GDACS | Earthdar",
+    "description": "Global disaster alerts map from GDACS, the UN and EU alert system: orange and red alerts for earthquakes, cyclones, floods, volcanoes, droughts and fires.",
+    "keywords": "gdacs un eu emergency drought flood cyclone alerts disaster map global alert and coordination system world",
+    "why": "global disaster alert; gdacs; world disaster alert map; disasters map live"
+  },
+  "weather-alerts": {
+    "seoTitle": "Weather Alerts Map: Live Severe Warnings | Earthdar",
+    "description": "Weather alerts map of official warnings for the US, Canada, UK, Ireland, New Zealand, India, Africa and the Pacific, with NWS tornado and flood warnings.",
+    "keywords": "us usa warnings watches tornado flood heat winter storm nws national weather service map alert near me warning today",
+    "why": "weather alerts map; weather warning map; weather warnings today; weather warnings near me"
+  },
+  "severe-weather-outlook": {
+    "seoTitle": "Tornado Risk Map: Severe Weather Outlook | Earthdar",
+    "description": "Tornado risk map and severe weather outlook for the US: official SPC tornado, hail and wind risk for today, tomorrow and day 3, with watches and warnings.",
+    "keywords": "spc convective outlook tornado risk map today tomorrow day 1 day 2 day 3 enhanced moderate high risk slight marginal tornado watch severe thunderstorm watch mesoscale discussion hail damaging wind storm prediction center noaa",
+    "why": "tornado risk map today / tomorrow; severe weather outlook; tornado watch map; spc outlook"
+  },
+  "floods": {
+    "seoTitle": "Flood Map: Live Satellite Flood Detection | Earthdar",
+    "description": "Live flood map: flood water seen by VIIRS and MODIS satellites over the last 3 days, with GloFAS river flood alerts and England flood warnings.",
+    "keywords": "flooding flooded river inundation viirs modis lance glofas copernicus flash flood map live warning satellite",
+    "why": "flood map live; flood warning map; flood map satellite"
+  },
+  "heat-stress": {
+    "seoTitle": "Heat Stress Map: WBGT Heat Wave Forecast | Earthdar",
+    "description": "Heat stress map and heat wave forecast: the WBGT (wet bulb globe temperature) in the sun for the world, from the NOAA GFS model.",
+    "keywords": "wbgt heat wave hot humid danger map wet bulb globe temperature index world",
+    "why": "heat stress map; wet bulb globe temperature map; heat wave map; heat index map"
+  },
+  "fire-weather": {
+    "seoTitle": "Fire Weather Map: Hot-Dry-Windy Fire Danger | Earthdar",
+    "description": "Fire weather map: where weather makes wildfires spread, with the Hot-Dry-Windy index forecast and today's satellite fire hotspots.",
+    "keywords": "hot dry windy hdw red flag wildfire danger fire weather map forecast warning index",
+    "why": "fire weather forecast; fire weather map; fire danger map; hot dry windy index"
+  },
+  "uk-weather-warnings": {
+    "seoTitle": "UK Weather Warnings Map: Met Office Alerts | Earthdar",
+    "description": "UK weather warnings map today: Met Office and Met Eireann warnings, England flood warnings and UK earthquakes on one map.",
+    "keywords": "uk gb united kingdom britain england scotland wales ireland met office flood eireann london weather warnings today alerts map",
+    "why": "uk weather warnings; uk weather warnings map; met office warnings map; weather warnings ireland"
+  },
+  "canada-weather-alerts": {
+    "seoTitle": "Canada Weather Alerts Map: Live Warnings | Earthdar",
+    "description": "Canada weather alerts map: current warnings, watches and statements from Environment and Climate Change Canada for every province.",
+    "keywords": "canada eccc ontario quebec alberta british columbia toronto weather warnings alerts today environment map",
+    "why": "canada weather alerts; canada weather alerts map; environment canada weather warnings map"
+  },
+  "australia-bushfires": {
+    "seoTitle": "Bushfire Map Australia: Live Fires and Warnings | Earthdar",
+    "description": "Bushfire map of Australia: fires and emergency warnings from New South Wales, Victoria, Queensland and Western Australia, plus earthquakes.",
+    "keywords": "australia nsw victoria queensland western fire emergency sydney melbourne map bushfire bushfires near me fires",
+    "why": "bushfire map; bushfires near me; nsw fires near me; bushfire map qld / vic"
+  },
+  "new-zealand-hazards": {
+    "seoTitle": "NZ Earthquakes Today and Volcano Alert Levels | Earthdar",
+    "description": "NZ earthquakes today and volcano alert levels from GeoNet, with MetService weather warnings, on one live New Zealand map showing recent quakes.",
+    "keywords": "nz new zealand geonet auckland wellington christchurch white island ruapehu metservice earthquakes today live map recent",
+    "why": "nz earthquakes today; nz earthquakes today map; geonet earthquakes; nz volcano alert levels"
+  },
+  "india-weather-alerts": {
+    "seoTitle": "India Weather Alerts Map: Cyclone Warnings | Earthdar",
+    "description": "India weather alerts map: weather and disaster alerts from the National Disaster Management Authority, with cyclone warnings and river flood alerts.",
+    "keywords": "india ndma imd cyclone monsoon delhi mumbai weather warnings alert today warning tracker",
+    "why": "india weather alert; imd weather warning; cyclone warning india; india weather alert map"
+  },
+  "fire-perimeters": {
+    "seoTitle": "Wildfire Perimeter Map: Current Fire Boundaries | Earthdar",
+    "description": "Wildfire perimeter map: current fire boundaries for US incidents from NIFC, Canadian fire polygons from CWFIS and burnt areas in Europe from EFFIS.",
+    "keywords": "fire boundary fire map nifc wfigs inciweb cwfis effis burnt area acres containment incident perimeter wildfire perimeters canada europe",
+    "why": "fire perimeter map; wildfire perimeter map; nifc fire map; canada wildfire map; europe wildfire map"
+  },
+  "river-levels": {
+    "seoTitle": "River Levels Near Me: Live River Gauge Map | Earthdar",
+    "description": "River levels map: live river gauges in the United States, Germany, Poland, Canada and England, colored by flood stage, with a 48-hour graph for each.",
+    "keywords": "river gauge stage flood level water height discharge streamflow usgs nws pegel flooding creek levels near me map flow",
+    "why": "river levels near me; river gauge map; river levels; flood gauge"
+  },
+  "us-drought-monitor": {
+    "seoTitle": "US Drought Map: Weekly Drought Monitor | Earthdar",
+    "description": "US drought map: the weekly US Drought Monitor, from abnormally dry to exceptional drought across the United States, from NDMC, USDA and NOAA.",
+    "keywords": "dry dryness water shortage usdm ndmc usda farm crops exceptional extreme severe moderate us drought map monitor current",
+    "why": "us drought map; drought monitor; drought map; drought monitor map"
+  },
+  "tsunami-alerts": {
+    "seoTitle": "Tsunami Warning Map: Live Alerts and Buoys | Earthdar",
+    "description": "Tsunami warning map: current bulletins from the Pacific and National Tsunami Warning Centers, DART buoys and every damaging tsunami of the last 30 years.",
+    "keywords": "tsunami warning watch advisory ptwc ntwc dart buoy wave earthquake ocean ncei noaa map live alert today",
+    "why": "tsunami warning; tsunami map live; tsunami alert today"
+  },
+  "weather-warnings": {
+    "seoTitle": "World Weather Warnings Map: Official Alerts | Earthdar",
+    "description": "World weather warnings map: official warnings from more than 100 national weather services, live, for storms, floods, heat, wind and snow, by severity.",
+    "keywords": "weather warnings alerts world global official national weather service severe storm flood heat wind snow cap meteoalarm wmo today worldwide map",
+    "why": "world weather warnings; world weather warnings map; worldwide weather warnings; world storm warnings"
+  },
+  "europe-weather-warnings": {
+    "seoTitle": "Europe Weather Warnings Map: MeteoAlarm | Earthdar",
+    "description": "Europe weather warnings map: live MeteoAlarm warnings for 39 European countries from the national weather services, in yellow, orange and red.",
+    "keywords": "europe meteoalarm yellow orange red warning germany france spain italy uk poland sweden norway greece wind storm snow heat eumetnet dwd weather warnings today map",
+    "why": "europe weather warnings; europe weather warnings map; europe storm warnings; meteoalarm"
+  },
+  "africa-weather-warnings": {
+    "seoTitle": "Africa Weather Warnings Map: Official Alerts | Earthdar",
+    "description": "Africa weather warnings map: official warnings and advisories from national weather services, including Kenya, Tanzania, Ghana, Nigeria and Morocco.",
+    "keywords": "africa kenya tanzania ghana nigeria algeria mozambique zambia madagascar heavy rain flood drought advisory cap south weather warnings alerts",
+    "why": "africa weather warnings; south africa weather warnings; africa weather alerts"
+  },
+  "asia-weather-warnings": {
+    "seoTitle": "Asia Weather Warnings Map: Typhoon and Alerts | Earthdar",
+    "description": "Asia weather warnings map: official warnings from weather services in India, Indonesia, South Korea, Thailand, Saudi Arabia, Kazakhstan and Russia.",
+    "keywords": "asia india indonesia korea thailand saudi arabia kazakhstan russia japan typhoon monsoon heat dust storm warnings weather warning map alerts",
+    "why": "asia weather warning map; asia weather alerts; typhoon warnings"
+  },
+  "latin-america-weather-warnings": {
+    "seoTitle": "Latin America Weather Warnings Map | Earthdar",
+    "description": "Latin America weather warnings map: official warnings for Argentina, Chile, Colombia, Ecuador, Paraguay, Uruguay, Central America and the Caribbean.",
+    "keywords": "latin america south america argentina chile colombia ecuador paraguay uruguay caribbean central america trinidad dominican alerta weather warnings alerts",
+    "why": "south america weather warnings; latin america weather alerts"
+  },
+  "oceania-weather-warnings": {
+    "seoTitle": "Oceania and Pacific Weather Warnings Map | Earthdar",
+    "description": "Pacific weather warnings map: warnings for New Zealand and the Pacific islands, with Australian bushfire warnings and tropical cyclone tracks.",
+    "keywords": "oceania pacific new zealand fiji vanuatu solomon islands samoa tonga cyclone metservice warnings weather tracker watch",
+    "why": "pacific weather warnings; oceania weather warnings; pacific cyclone tracker"
+  },
+  "north-america-weather-warnings": {
+    "seoTitle": "North America Weather Warnings: US and Canada | Earthdar",
+    "description": "North America weather warnings map: warnings from the National Weather Service and Environment Canada, with Mexico and the Caribbean.",
+    "keywords": "north america usa united states canada nws eccc tornado blizzard winter storm hurricane warnings watches advisories weather warning map alert",
+    "why": "weather alert map usa; north america weather warnings; weather warning map"
+  },
+  "sea-temperature": {
+    "seoTitle": "Sea Surface Temperature Map: Live Ocean Temp | Earthdar",
+    "description": "Sea surface temperature map: daily ocean temperature of every sea at 1 km, with an anomaly view of warm and cold water against normal.",
+    "keywords": "ocean water temperature el nino anomaly ghrsst mur marine heatwave sea surface map today live",
+    "why": "sea surface temperature map; ocean temperature map; sea temperature map; sea temperature today"
+  },
+  "waves": {
+    "seoTitle": "Wave Height Map: Live Ocean Wave Forecast | Earthdar",
+    "description": "Ocean wave height map: wave height, period and direction for every sea from the NOAA WaveWatch III model, with a 3-day wave forecast timeline.",
+    "keywords": "sea state significant wave height swell ocean noaa wavewatch gfs-wave surf marine forecast map",
+    "why": "wave height map; wave height forecast; ocean wave map live"
+  },
+  "swell": {
+    "seoTitle": "Swell Map: Swell Forecast Height and Period | Earthdar",
+    "description": "Swell forecast map: swell height, period and direction for the three main swell trains and the local wind waves, from the NOAA WaveWatch III model.",
+    "keywords": "ground swell primary secondary tertiary wind waves period direction surf forecast map height",
+    "why": "swell forecast; swell map; swell forecast map"
+  },
+  "surf": {
+    "seoTitle": "Surf Forecast Map: Surf Spots and Conditions | Earthdar",
+    "description": "Surf forecast map of surf spots from OpenStreetMap: click a spot for swell, wind and tide from the NOAA models, with a simple 1 to 5 score.",
+    "keywords": "surfing surf report waves beach break reef point swell tide wind offshore onshore surfer forecast map spots near me",
+    "why": "surf forecast; surf report; surf spots near me; surf map"
+  },
+  "tides": {
+    "seoTitle": "Tide Times and Tide Chart: Tide Station Map | Earthdar",
+    "description": "Tide times and tide charts: heights and a two-day tide curve for thousands of NOAA stations in the US and territories, with Canadian stations.",
+    "keywords": "high tide low tide tide table tide chart noaa co-ops chs canada coast harbor port times near me today map",
+    "why": "tide times; tide chart; tide table; high tide today; tide times near me"
+  },
+  "buoys": {
+    "seoTitle": "NOAA Buoy Map: Live Ocean Buoy Data | Earthdar",
+    "description": "NOAA buoy map: live wave height, wind and water temperature from NOAA ocean buoys and coastal stations around the world, plus tsunami buoys.",
+    "keywords": "ndbc dart tsunami buoy water temperature wave height wind observations marine weather noaa map live data ocean buoys",
+    "why": "noaa buoy map; buoy data; buoy map; ocean buoys"
+  },
+  "sea-ice": {
+    "seoTitle": "Sea Ice Map: Arctic and Antarctic Sea Ice Extent | Earthdar",
+    "description": "Sea ice map of the Arctic and Antarctic: daily sea ice concentration and extent from NASA satellites, with a day-by-day slider.",
+    "keywords": "arctic antarctic polar ice concentration extent glacier floe viirs modis ghrsst sea map today",
+    "why": "sea ice map; arctic sea ice extent; arctic sea ice today; antarctic sea ice"
+  },
+  "chlorophyll": {
+    "seoTitle": "Chlorophyll Map: Ocean Plankton and Algae Blooms | Earthdar",
+    "description": "Ocean chlorophyll map: daily chlorophyll from NASA satellites that shows where plankton and algae blooms, upwelling and productivity occur.",
+    "keywords": "plankton algae bloom phytoplankton ocean color productivity upwelling viirs pace chlorophyll map algal",
+    "why": "chlorophyll map; algae bloom map; phytoplankton bloom map; ocean color map"
+  },
+  "air-quality": {
+    "seoTitle": "Air Quality Map: Live AQI and PM2.5 Worldwide | Earthdar",
+    "description": "Live air quality map: AQI and PM2.5 from thousands of official stations in the US, Canada and the UK, plus wildfire smoke, satellite NO2 and sensors.",
+    "keywords": "aqi pm2.5 pm10 pollution smog ozone airnow us aqi uk-air defra aqhi canada haze air quality index near me map world",
+    "why": "air quality map; aqi map; world air quality map; air quality near me; air pollution map"
+  },
+  "smoke-and-dust": {
+    "seoTitle": "Smoke and Dust Map: Saharan Dust and Haze | Earthdar",
+    "description": "Smoke and dust map: wildfire smoke and desert dust plumes across the world from MODIS and OMI satellite aerosol data, with NOAA smoke polygons.",
+    "keywords": "saharan dust haze plume wildfire smoke omi map storm today",
+    "why": "smoke map; saharan dust map; dust storm map; haze map"
+  },
+  "singapore-air-quality": {
+    "seoTitle": "Singapore PSI Now: Air Quality Map and Haze | Earthdar",
+    "description": "Singapore PSI and air quality map by region: PSI and PM2.5 readings from the National Environment Agency, useful when haze is in the news.",
+    "keywords": "singapore psi pm2.5 haze nea now today air quality index",
+    "why": "singapore psi; singapore air quality; singapore haze today"
+  },
+  "air-quality-sensors": {
+    "seoTitle": "Air Quality Sensor Map: Citizen PM2.5 Sensors | Earthdar",
+    "description": "Air quality sensor map: live PM2.5 and PM10 from thousands of low-cost citizen air sensors, mostly in Europe, updated every few hours.",
+    "keywords": "sensor community luftdaten airrohr purpleair low cost pm2.5 pm10 particulate dust citizen science air quality sensors monitor map",
+    "why": "air quality sensors map; air quality monitor map; pm2.5 map; purpleair map"
+  },
+  "wildfire-smoke": {
+    "seoTitle": "Wildfire Smoke Map: Live Smoke Plumes Today | Earthdar",
+    "description": "Wildfire smoke map: where smoke is right now, from NOAA satellite smoke plumes in light, medium and heavy density, with air quality and fire hotspots.",
+    "keywords": "smoke forecast plume haze noaa hms canada wildfire smoke air quality today map near me usa",
+    "why": "wildfire smoke map; smoke map today; smoke map near me; smoke map canada"
+  },
+  "no2-map": {
+    "seoTitle": "NO2 Map: Nitrogen Dioxide Pollution from Space | Earthdar",
+    "description": "Nitrogen dioxide (NO2) map: daily worldwide pollution maps from TROPOMI and hourly maps over North America from NASA TEMPO.",
+    "keywords": "no2 nitrogen dioxide pollution traffic power plants industry tropomi tempo sentinel-5p emissions map world",
+    "why": "no2 map; nitrogen dioxide map; no2 pollution map; tropomi no2 map"
+  },
+  "highest-waves-right-now": {
+    "seoTitle": "Highest Waves Right Now: Biggest Waves Today | Earthdar",
+    "description": "The highest ocean waves on Earth right now: a live top 10 of the biggest waves today by significant wave height from the NOAA wave model, on a map.",
+    "keywords": "biggest waves ocean wave height today swell rogue storm sea state meters feet highest in the world big",
+    "why": "biggest waves today; highest waves; big waves today; highest waves on earth"
+  },
+  "biggest-earthquake-this-week": {
+    "seoTitle": "Biggest Earthquake This Week and Today: Top 10 | Earthdar",
+    "description": "Biggest earthquakes of the last 7 days: a live top 10 by magnitude from USGS, on a map, with depth, time and tsunami messages.",
+    "keywords": "biggest strongest largest earthquake today this week magnitude usgs latest big major",
+    "why": "biggest earthquake today; big earthquake today; strongest earthquake today; major earthquake today"
+  },
+  "tap-water": {
+    "seoTitle": "Tap Water Quality Map: US Water System Violations | Earthdar",
+    "description": "Tap water quality map of the United States: every community water system with the health-based violations EPA lists for the last 5 years. Free.",
+    "keywords": "drinking water quality violations epa sdwis community water system utility lead copper coliform nitrate arsenic is my tap water safe consumer confidence report ccr city water by zip code address map",
+    "why": "tap water quality map; tap water quality by zip code; water quality report by address; tap water quality in my area"
+  },
+  "pfas-map": {
+    "seoTitle": "PFAS Map: PFAS in US Tap Water by Water System | Earthdar",
+    "description": "PFAS map of the United States: EPA test results for 29 PFAS in tap water, with PFOA and PFOS at or above the 4.0 ppt EPA limit marked. Free.",
+    "keywords": "pfas forever chemicals pfoa pfos genx ppt ucmr 5 drinking water epa limit 4 ppt test results water system map by zip code in my tap",
+    "why": "pfas map; pfas map by zip code; pfas in drinking water map; pfas in my water"
+  }
+}
