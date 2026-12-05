@@ -12,8 +12,15 @@ const latest = JSON.parse(readFileSync(join(out, "latest.json"), "utf8"));
 const dir = join(out, latest.runId);
 const files = readdirSync(dir);
 const type = (f) => (f.endsWith(".png") ? "image/png" : "application/json");
-const wr = (key, file, t, cache) =>
+const put = (key, file, t, cache) =>
   run(process.execPath, [resolve("node_modules/wrangler/bin/wrangler.js"), "r2", "object", "put", `earthdar-gfs/${prefix}${key}`, "--file", file, "--content-type", t, "--cache-control", cache, "--remote"], { cwd: process.cwd() });
+// R2's API sometimes answers 502 for a moment: each file gets up to 5 tries before the job fails
+const wr = async (key, file, t, cache) => {
+  for (let i = 1; ; i++) {
+    try { return await put(key, file, t, cache); }
+    catch (e) { if (i >= 5) throw e; console.log(`retry ${i}: ${key}`); await new Promise((r) => setTimeout(r, 3000 * i)); }
+  }
+};
 
 let done = 0;
 const queue = files.slice();

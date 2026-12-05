@@ -91,7 +91,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   await Promise.all(Array.from({ length: Math.min(3, hours.length) }, async () => {
     while (queue.length) {
       const fh = queue.shift();
-      const f = await load(id, fh);
+      // NOAA posts the hours of a run out of order: an hour that is not there yet is left out of this build (the next run has it), not a failed job
+      let f;
+      try { f = await load(id, fh); } catch (e) { log(`f${String(fh).padStart(3, "0")}: skipped (${e.message})`); continue; }
       const g = ductGrid(f);
       const name = `duct_f${String(fh).padStart(3, "0")}.png`;
       await fs.writeFile(path.join(dir, name), await encodePng(g.px, g.nx, g.ny, 1, deflate));
@@ -99,6 +101,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       log(`f${String(fh).padStart(3, "0")}: strongest gradient ${Math.round(g.max)} N/km, ${g.trapped} cells trapping, ${g.super} super-refractive`);
     }
   }));
+  // keep only the hours that were built, in order
+  const ok = hours.map((h, i) => (files[i] ? i : -1)).filter((i) => i >= 0);
+  if (!ok.length) throw new Error("no forecast hour of run " + id + " could be read");
+  const okHours = ok.map((i) => hours[i]), okFiles = ok.map((i) => files[i]), okStats = ok.map((i) => stats[i]);
+  hours.splice(0, hours.length, ...okHours); files.splice(0, files.length, ...okFiles); stats.splice(0, stats.length, ...okStats);
   const t = runDate(id).getTime();
   const manifest = {
     model: "NOAA GFS 0.25 degree", source: "NOAA/NCEP Global Forecast System (public domain), via the NOAA Open Data Dissemination bucket",
