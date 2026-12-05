@@ -317,8 +317,8 @@ const PAGE_DEFS = [
     description: "Feels-like temperature map of the world: wind chill when it is cold and heat index when it is hot.",
     layers: ["feels"], extras: ["temp", "wind", "humidity"], view: { center: [10, 25], zoom: 1.9 },
     keywords: "wind chill heat index apparent temperature feels like map" },
-  { slug: "jet-stream", title: "Jet Stream Map", seoTitle: "Jet Stream Map: Live 250 hPa Winds | Earthdar", menu: "Jet Stream", cat: "weather", tag: "Forecast",
-    description: "Jet stream map: animated winds at 250 hPa, about 10 km up, from the NOAA GFS model.",
+  { slug: "jet-stream", title: "Jet Stream Map", seoTitle: "Jet Stream Forecast Map: Live Jetstream Winds | Earthdar", menu: "Jet Stream", cat: "weather", tag: "Forecast",
+    description: "Jet stream forecast map: where the jetstream is today and the next days, animated winds at 250 hPa (about 10 km up) from the NOAA GFS model.",
     layers: ["jet"], extras: ["wind", "pressure", "thickness"], view: { center: [-30, 45], zoom: 1.9 },
     keywords: "250 hpa upper level winds aviation jet stream map today live" },
   { slug: "snow-level", title: "Snow Level Forecast", seoTitle: "Snow Level Forecast: Freezing Level Map | Earthdar", menu: "Snow Level", cat: "weather", tag: "Forecast",
@@ -586,7 +586,7 @@ const PAGE_DEFS = [
 
   // ================= Radio
   { slug: "radio-propagation", title: "HF Radio Propagation Map", seoTitle: "HF Propagation Map: Live MUF and Band Conditions | Earthdar", menu: "Propagation", cat: "radio", tag: "Live",
-    description: "HF radio propagation map: maximum usable frequency, electron content and flare absorption, with day and night.",
+    description: "Live HF propagation map and ham radio band conditions: maximum usable frequency (MUF), electron content and flare absorption, with day and night.",
     layers: ["radio-iono"], extras: ["radio-spots", "radio-duct", "daynight"], view: { center: [0, 25], zoom: 1.9 },
     keywords: "muf tec drap ionosphere shortwave ham amateur band conditions solar flux kp radio propagation map" },
   { slug: "ham-radio-spots", title: "Ham Radio Spots Map", seoTitle: "Ham Radio Spots Map: Live PSK Reporter Signals | Earthdar", menu: "Radio Spots", cat: "radio", tag: "Live",
