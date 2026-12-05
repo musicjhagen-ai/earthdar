@@ -89,6 +89,12 @@ const tail = (ads) => '<script src="/js/stats.js" defer></script>' + (ads ? '\n<
 
 /** the image of a page for link previews and tiles (made by tools/og-images.mjs): /og/<slug>.png, 1200x630 */
 const ogImage = (slug) => (exists("og/" + slug + ".png") ? "/og/" + slug + ".png" : exists("og/default.png") ? "/og/default.png" : null);
+// an Event (meteor shower, eclipse): Google's event results also want a picture and the price; free to watch, so a free offer. No organizer or
+// performer: nobody organizes a meteor shower, and inventing one would be wrong.
+const eventLd = (x, u, og) => (x["@type"] !== "Event" ? x : Object.assign({}, x, {
+  image: x.image || (ogImage(og) ? [url(ogImage(og))] : undefined),
+  offers: x.offers || { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock", url: u, validFrom: "2026-01-01" },
+}));
 const thumbOf = (slug) => (exists("og/thumbs/" + slug + ".webp") ? "/og/thumbs/" + slug + ".webp" : null);
 
 function head({ title, description, path: p, type = "website", robots, jsonld, og, ogAlt, extra = [] }) {
@@ -267,7 +273,7 @@ function renderMap(s) {
     { "@type": "Map", "@id": u + "#map", name: s.title, description: s.description, url: u, isAccessibleForFree: true },
     crumbsLd(u, [["Earthdar", SITE.origin + "/"]].concat(s.crumbs.map(([n, p]) => [n, url(p)])).concat([[s.title, u]])),
     faqLd(u, faq),
-    ...(s.ld || []).map((x) => (typeof x === "string" ? x : Object.assign({ "@id": u + "#event" }, x))),
+    ...(s.ld || []).map((x) => (typeof x === "string" ? x : eventLd(Object.assign({ "@id": u + "#event" }, x), u, s.og))),
   ].filter(Boolean);
   const noscript = "<h2>" + esc(s.title) + "</h2><p>" + esc(s.description) + "</p><p>The interactive map needs JavaScript. Related maps: " +
     s.related.slice(0, 8).map((q) => '<a href="' + q.href + '">' + esc(q.name) + "</a>").join(", ") + ". Data: " + esc(s.layers.concat(s.extras).map((id) => LAYERS[id].title).join(", ")) + ".</p>";

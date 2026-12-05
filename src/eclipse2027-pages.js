@@ -204,7 +204,10 @@ export function cityPage(c, h) {
     { "@type": "WebPage", "@id": u + "#page", url: u, name: m.h1, description: m.description, isPartOf: { "@type": "WebSite", name: h.SITE.name, url: h.SITE.origin + "/" }, breadcrumb: { "@id": u + "#crumbs" },
       about: { "@type": "Place", name: c.name + ", " + c.country, geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon } } },
     { "@type": "Event", "@id": u + "#event", name: (c.total ? "Total solar eclipse" : "Partial solar eclipse") + " of August 2, 2027 in " + c.name, startDate: c.p1, endDate: c.p4, description: m.description, eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", isAccessibleForFree: true, location: { "@type": "Place", name: c.name + ", " + c.country, geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon } } },
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", isAccessibleForFree: true,
+      image: h.ogImage("solar-eclipses") ? [h.url(h.ogImage("solar-eclipses"))] : undefined,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock", url: u, validFrom: "2026-01-01" },
+      location: { "@type": "Place", name: c.name + ", " + c.country, address: { "@type": "PostalAddress", addressLocality: c.name, addressCountry: c.cc || c.country }, geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon } } },
     h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], ["Space", h.url("/space")], ["Solar Eclipses", h.url("/solar-eclipses")], ["Aug 2, 2027", h.url(EVENT)], [c.name, u]]),
     h.faqLd(u, faq),
   ];
