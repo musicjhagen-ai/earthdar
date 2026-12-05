@@ -1140,6 +1140,7 @@
     "ui.base_satellite": {"t":"Satellite","h":"d1ffec93"},
     "ui.base_streets": {"t":"Rues","h":"6710418d"},
     "ui.cloud": {"t":"Nuage","h":"b2efeaa1"},
+    "ui.data_opacity": {"t":"Opacité des données","h":"78aa4759"},
     "ui.extras": {"t":"Plus de couches","h":"3b7782ff"},
     "ui.extras_tip": {"t":"Couches qui ne font pas partie de l'ensemble standard, réunies en un seul endroit","h":"32e0642a"},
     "ui.flat_map": {"t":"Carte plate","h":"b40f3dfa"},

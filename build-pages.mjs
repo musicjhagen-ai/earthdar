@@ -227,7 +227,8 @@ function scriptsFor(page, pro) {
   tags.push('<script src="/js/core.js"></script>');
   for (const f of files) tags.push('<script src="/js/layers/' + f + '.js"></script>');
   tags.push('<script src="/js/basemaps.js"></script>');   // the base map tabs (Map | Light | Dark | Satellite): after core.js and the layer files
-  tags.push('<script src="/js/alerts.js" defer></script>');   // the Alerts bell (web push) under the base map button
+  tags.push('<script src="/js/alerts.js" defer></script>');
+  tags.push('<script src="/js/fader.js" defer></script>');   // the Data opacity slider in the map controls (every map page, default 75%)   // the Alerts bell (web push) under the base map button
   tags.push('<script src="/js/stars.js" defer></script>');   // the star background behind the map (drawn once; the data is /data/static/stars.json)
   return tags.join("\n");
 }

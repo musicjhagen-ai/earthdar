@@ -1140,6 +1140,7 @@
     "ui.base_satellite": {"t":"Satellit","h":"d1ffec93"},
     "ui.base_streets": {"t":"Straßen","h":"6710418d"},
     "ui.cloud": {"t":"Wolke","h":"b2efeaa1"},
+    "ui.data_opacity": {"t":"Deckkraft der Daten","h":"78aa4759"},
     "ui.extras": {"t":"Extras","h":"3b7782ff"},
     "ui.extras_tip": {"t":"Ebenen, die nicht zum Standardsatz gehören, an einem Ort","h":"32e0642a"},
     "ui.flat_map": {"t":"Flache Karte","h":"b40f3dfa"},

@@ -1140,6 +1140,7 @@
     "ui.base_satellite": {"t":"衛星","h":"d1ffec93"},
     "ui.base_streets": {"t":"道路地図","h":"6710418d"},
     "ui.cloud": {"t":"雲","h":"b2efeaa1"},
+    "ui.data_opacity": {"t":"データの不透明度","h":"78aa4759"},
     "ui.extras": {"t":"その他","h":"3b7782ff"},
     "ui.extras_tip": {"t":"標準セット以外のレイヤーを1か所にまとめました","h":"32e0642a"},
     "ui.flat_map": {"t":"平面地図","h":"b40f3dfa"},

@@ -1140,6 +1140,7 @@
     "ui.base_satellite": {"t":"卫星","h":"d1ffec93"},
     "ui.base_streets": {"t":"街道","h":"6710418d"},
     "ui.cloud": {"t":"云","h":"b2efeaa1"},
+    "ui.data_opacity": {"t":"数据不透明度","h":"78aa4759"},
     "ui.extras": {"t":"更多图层","h":"3b7782ff"},
     "ui.extras_tip": {"t":"非标准图层集中于此","h":"32e0642a"},
     "ui.flat_map": {"t":"平面地图","h":"b40f3dfa"},

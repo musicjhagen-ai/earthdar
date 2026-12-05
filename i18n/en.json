@@ -1142,6 +1142,7 @@
     "ui.base_satellite": {"en":"Satellite","ctx":"Base map style: satellite photos.","kind":"client"},
     "ui.base_streets": {"en":"Streets","ctx":"Tooltip of the standard street map base map.","kind":"client"},
     "ui.cloud": {"en":"Cloud","ctx":"Weather: cloud cover. Label in a table of the forecast.","kind":"client"},
+    "ui.data_opacity": {"en":"Data opacity","ctx":"interface text in public/js/fader.js","kind":"client"},
     "ui.extras": {"en":"Extras","ctx":"Heading of the row in the layer list that holds the less common layers. One short word.","kind":"client"},
     "ui.extras_tip": {"en":"Layers that are not part of the standard set, in one place","ctx":"Tooltip of the Extras row in the layer list.","kind":"client"},
     "ui.flat_map": {"en":"Flat map","ctx":"Map control: switch to the flat map. Tooltip and screen reader label of a small icon button.","kind":"client"},
