@@ -1,0 +1,40 @@
+{
+  "title": "OPERA European Radar Composite",
+  "seoTitle": "OPERA: The European Radar Composite | Earthdar",
+  "description": "OPERA, run by EUMETNET, merges national weather radars across Europe into shared composites of reflectivity and rain rate. Here is how it works.",
+  "summary": "OPERA joins the weather radars of many European countries into common maps of reflectivity and rain rate.",
+  "body": [
+    "Weather does not stop at borders, so Europe's weather services share their radar data. The programme that organizes this is OPERA, part of the observations work of EUMETNET, the network of European meteorological services.",
+    "Each country runs its own radars, and OPERA brings their data together on a common footing. Its data format, called ODIM, is documented in versions from 2.01 onward, with 2.42 the latest listed on the EUMETNET page. From the shared data OPERA builds composite products. CIRRUS is a 5-minute composite of maximum reflectivity on a 1 km grid, meant for current weather, severe weather alerts and aviation. NIMBUS provides instantaneous rain rate and 1-hour accumulation, plus quality-controlled volume data for weather models. CUMULUS and STRATUS form the real-time data hub that delivers incoming data to members.",
+    "The programme has gone through phases, from OPERA 3 (2007 to 2012) through OPERA 6 (2024 to 2028). Its data center, called ODYSSEY, was gradually upgraded between 2019 and 2023. According to EUMETNET, CUMULUS and STRATUS became operational in mid-2021, CIRRUS in early 2024 and NIMBUS in mid-2024.",
+    "On Earthdar, the European part of the radar map comes from the OPERA composite, passed along by the LibreWXR service, which lists EUMETNET OPERA among its radar sources."
+  ],
+  "operator": "EUMETNET",
+  "started": "2007 (OPERA 3 phase)",
+  "website": {
+    "name": "EUMETNET: OPERA",
+    "url": "https://www.eumetnet.eu/activities/observations-programme/current-activities/opera/"
+  },
+  "credits": [
+    "EUMETNET",
+    "National meteorological services of Europe"
+  ],
+  "layers": [
+    "radar"
+  ],
+  "pages": [
+    "radar"
+  ],
+  "sources": [
+    {
+      "title": "EUMETNET: OPERA",
+      "url": "https://www.eumetnet.eu/activities/observations-programme/current-activities/opera/"
+    },
+    {
+      "title": "LibreWXR",
+      "url": "https://librewxr.net"
+    }
+  ],
+  "slug": "eumetnet-opera-radar-composite",
+  "people": []
+}

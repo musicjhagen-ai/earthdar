@@ -1,0 +1,44 @@
+{
+  "slug": "tropospheric-ducting-forecast",
+  "title": "Tropospheric ducting: when VHF radio travels beyond the horizon",
+  "seoTitle": "Tropospheric Ducting Forecast Explained | Earthdar",
+  "description": "How a layer of warm air over cool air can bend VHF and UHF radio around the Earth, and how Earthdar estimates it from the GFS weather model.",
+  "summary": "Under the right weather, the lower atmosphere carries radio waves far past the horizon, and a weather model can show where that is likely.",
+  "body": [
+    "Normally, VHF and UHF radio signals that reach the horizon continue off into space. During a temperature inversion, a warm layer of air sits above cooler, denser air. The higher refractive index near the ground slows the wavefront there more than above, and the signal curves back down. This is called tropospheric ducting, and ducted signals typically reach about 1,300 kilometers.",
+    "Ducting is most favorable in settled, high-pressure weather with clear skies and little wind. Inversions often form around sunset and sunrise, and they are most common in coastal areas where cool, humid air moves onshore. Flat land and sea paths work best, and mountains block the signal.",
+    "The Tropo Ducting layer on Earthdar estimates where this is likely. Radio engineers describe the bending with radio refractivity, which can be calculated from temperature, pressure and humidity. The International Telecommunication Union publishes the method as Recommendation ITU-R P.453, managed by ITU-R Study Group 3. Earthdar applies that kind of calculation to forecasts from NOAA's Global Forecast System, the weather model run by the National Centers for Environmental Prediction four times a day out to 16 days, and maps where refractivity drops quickly with height.",
+    "There is a limit to what the model can show. Forecast levels are spaced about 200 to 250 meters apart, so thin ducts close to the sea surface are not resolved. Treat the map as a guide to where ducting is likely, not a promise that a specific path will open."
+  ],
+  "operator": "NOAA National Centers for Environmental Prediction (GFS weather model)",
+  "started": "",
+  "website": {
+    "name": "NOAA EMC: Global Forecast System",
+    "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
+  },
+  "credits": [
+    "NOAA National Centers for Environmental Prediction",
+    "International Telecommunication Union, ITU-R Study Group 3"
+  ],
+  "people": [],
+  "layers": [
+    "radio-duct"
+  ],
+  "pages": [
+    "tropo-ducting"
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Tropospheric propagation",
+      "url": "https://en.wikipedia.org/wiki/Tropospheric_propagation"
+    },
+    {
+      "title": "ITU-R P.453",
+      "url": "https://www.itu.int/rec/R-REC-P.453/en"
+    },
+    {
+      "title": "NOAA EMC: GFS",
+      "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
+    }
+  ]
+}

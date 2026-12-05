@@ -1,0 +1,46 @@
+{
+  "slug": "dart-tsunami-buoys",
+  "title": "DART Tsunami Buoys",
+  "seoTitle": "DART Tsunami Buoys: How They Work | Earthdar",
+  "description": "How DART buoys detect tsunamis in the open ocean using seafloor pressure sensors, and how NOAA turns that into warnings. Plain-English guide.",
+  "summary": "DART stations sit in deep water and sense a passing tsunami as a tiny change in pressure on the seafloor.",
+  "body": [
+    "A DART station (Deep-ocean Assessment and Reporting of Tsunamis) measures the pressure of the water above it. Because pressure follows the height of the water column, the readings can be converted to sea-surface height. NOAA says the system can detect tsunamis as small as 1 centimeter, which matters because a tsunami in deep water is a long, low swell that ships never notice.",
+    "Each station has two parts. A bottom pressure recorder sits on the seafloor and also records temperature. A moored surface buoy receives its readings through an acoustic link and sends them by satellite to ground stations, which pass them on to NOAA's Tsunami Warning Centers, the National Data Buoy Center, and the Pacific Marine Environmental Laboratory. In standard mode a station reports every 15 minutes. If its software suspects a tsunami, it switches to event mode and reports every 15 seconds for several minutes. The first generation could only talk one way; DART II added two-way communication, so forecasters can trigger event mode themselves.",
+    "The technology was developed at NOAA's Pacific Marine Environmental Laboratory (PMEL), which deployed a first prototype off Oregon in 1995. Operations moved to NOAA's National Data Buoy Center (NDBC) in the early 2000s, and the two groups shared a Department of Commerce Gold Medal for the system. After the 2004 Indian Ocean earthquake and tsunami, the network grew quickly. NOAA now lists 39 U.S.-owned DART buoys in the Pacific and Atlantic, and other countries run their own.",
+    "On Earthdar, the Tsunami map shows DART buoy locations next to current bulletins from the Pacific and National Tsunami Warning Centers. Tap a buoy to open its live readings at the National Data Buoy Center."
+  ],
+  "operator": "NOAA National Data Buoy Center (operations); NOAA Pacific Marine Environmental Laboratory (development)",
+  "started": "1995",
+  "website": {
+    "title": "NOAA National Data Buoy Center: DART",
+    "url": "https://www.ndbc.noaa.gov/dart.shtml"
+  },
+  "credits": [
+    "NOAA Pacific Marine Environmental Laboratory",
+    "NOAA National Data Buoy Center",
+    "NOAA National Centers for Environmental Information",
+    "NOAA Tsunami Warning Centers"
+  ],
+  "people": [],
+  "layers": [
+    "tsunami"
+  ],
+  "pages": [
+    "tsunami-alerts"
+  ],
+  "sources": [
+    {
+      "title": "DART ocean-bottom pressure (NOAA NCEI)",
+      "url": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/dart-ocean-bottom-pressure"
+    },
+    {
+      "title": "Deep-ocean Assessment and Reporting of Tsunamis (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Deep-ocean_Assessment_and_Reporting_of_Tsunamis"
+    },
+    {
+      "title": "Tsunami warning system (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tsunami_warning_system"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "gdacs-disaster-alerts",
+  "title": "GDACS Disaster Alerts",
+  "seoTitle": "GDACS Global Disaster Alerts Explained | Earthdar",
+  "description": "How GDACS, a UN and European Commission partnership, estimates the impact of earthquakes, cyclones and floods within hours. A plain-English guide.",
+  "summary": "GDACS combines hazard data with population data to flag which disasters probably need international attention.",
+  "body": [
+    "GDACS is a cooperation framework between the United Nations and the European Commission. It was set up to fill information and coordination gaps in the first phase after major sudden-onset disasters, when responders need to know quickly where help may be needed. Earthdar lists GDACS events on a map so you can see them side by side.",
+    "The system gathers near-real-time hazard data, such as an earthquake's magnitude, and combines it with demographic and socio-economic data. It then runs a mathematical analysis of the likely impact. The results are published on the GDACS website and sent to subscribers by email, fax, and SMS.",
+    "Several organizations share the work. The UN Office for the Coordination of Humanitarian Affairs (OCHA) acts as the secretariat. The European Commission's Joint Research Centre provides the automatic impact estimates and risk analysis behind the notifications and chairs the advisory board. OCHA also manages the Virtual OSOCC, a coordination platform, and UNITAR's UNOSAT facilitates satellite mapping.",
+    "According to Wikipedia, GDACS started in 2004. Earthdar's Disaster Alerts map lists GDACS events, and its hurricane tracker also reads GDACS cyclone data."
+  ],
+  "operator": "UN OCHA and the European Commission Joint Research Centre",
+  "started": "2004",
+  "website": {
+    "title": "GDACS",
+    "url": "https://www.gdacs.org/"
+  },
+  "credits": [
+    "United Nations Office for the Coordination of Humanitarian Affairs",
+    "European Commission Joint Research Centre",
+    "UNITAR UNOSAT"
+  ],
+  "people": [],
+  "layers": [
+    "gdacs"
+  ],
+  "pages": [
+    "disaster-alerts"
+  ],
+  "sources": [
+    {
+      "title": "GDACS overview",
+      "url": "https://www.gdacs.org/About/overview.aspx"
+    },
+    {
+      "title": "GDACS (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Global_Disaster_Alert_and_Coordination_System"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "air-quality-monitoring-networks",
+  "title": "Official Air Quality Monitoring Networks",
+  "seoTitle": "Air Quality Monitoring Networks | Earthdar",
+  "description": "Where the air quality stations on Earthdar come from: AirNow in the US, UK-AIR in Britain and Canada's Air Quality Health Index.",
+  "summary": "Government agencies run networks of monitoring stations and publish their readings as indexes that tell people how the air is today.",
+  "body": [
+    "Air quality maps start on the ground, at monitoring stations run by public agencies. Earthdar's air station layer shows official readings for the United States, Canada and the United Kingdom.",
+    "In the US the hub is AirNow. It is a partnership: the Environmental Protection Agency, NOAA, the National Park Service, NASA, the Centers for Disease Control, and tribal, state and local air quality agencies. Those agencies send monitoring data to AirNow, which presents it through the official U.S. Air Quality Index, a color-coded scale. AirNow also shows fire locations and smoke plumes, with fire and smoke data from the U.S. Forest Service and NOAA.",
+    "In the UK, UK-AIR is the Air Information Resource. The Environment Agency manages the national monitoring sites on behalf of Defra and the devolved governments, about 300 sites that are grouped into networks by purpose and method.",
+    "Canada uses the Air Quality Health Index, a scale from 1 to 10 and above that rates the health risk of local air. It is coordinated by Health Canada and Environment Canada, with provinces, municipalities and non-profits doing much of the local work. It began as a pilot in the British Columbia Interior in 2005. It combines three-hour averages of ground-level ozone, nitrogen dioxide and fine particles, and during wildfires it uses only fine particles.",
+    "Readings are shown as the agencies report them, so treat a value as a snapshot that may be revised later."
+  ],
+  "operator": "US EPA and partners (AirNow); Defra and the Environment Agency (UK-AIR); Health Canada and Environment Canada (AQHI)",
+  "started": "2005 (Canada AQHI pilot)",
+  "website": {
+    "name": "AirNow",
+    "url": "https://www.airnow.gov"
+  },
+  "credits": [
+    "US Environmental Protection Agency",
+    "NOAA",
+    "National Park Service",
+    "NASA",
+    "Centers for Disease Control and Prevention",
+    "U.S. Forest Service",
+    "tribal, state and local air agencies",
+    "Defra and the Environment Agency (UK)",
+    "Health Canada and Environment Canada"
+  ],
+  "people": [],
+  "layers": [
+    "aq-stations"
+  ],
+  "pages": [
+    "air-quality"
+  ],
+  "sources": [
+    {
+      "title": "About AirNow",
+      "url": "https://www.airnow.gov/about-airnow/"
+    },
+    {
+      "title": "UK-AIR monitoring networks",
+      "url": "https://uk-air.defra.gov.uk/networks/"
+    },
+    {
+      "title": "Air Quality Health Index, Canada (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Air_Quality_Health_Index_(Canada)"
+    }
+  ]
+}

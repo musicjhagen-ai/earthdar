@@ -1,0 +1,42 @@
+{
+  "slug": "us-drought-monitor",
+  "title": "The U.S. Drought Monitor",
+  "seoTitle": "The U.S. Drought Monitor Explained | Earthdar",
+  "description": "How the weekly U.S. Drought Monitor map is made by climate experts from rainfall, snowfall and reports from the field.",
+  "summary": "The Drought Monitor is a weekly map drawn by people, not a single model, and checked by about 250 experts.",
+  "body": [
+    "The U.S. Drought Monitor is a weekly map showing where the country is in drought and how severe it is. Unlike a rainfall chart, it is a judgment: a rotating group of authors revises the previous week's map using rainfall, snowfall, and reports on effects to crops and wildlife.",
+    "Roughly 250 climatologists, extension agents, and others contribute to a review group that checks the work. Authors finish the map on Wednesday afternoon, and it is released the following Thursday morning.",
+    "The Monitor is a partnership rather than an agency. It is produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, and NOAA, and NASA is also named as a partner. The effort began in 1999 as a federal, state, and academic partnership, growing out of a Western Governors Association initiative to give policymakers scientific information on water supply and drought.",
+    "Because it blends many indicators with local knowledge, the Monitor can reflect things a single data feed would miss, like a dry spell that is hurting ranchers before the soil sensors show it. Earthdar shows the latest weekly map on its U.S. Drought Monitor page."
+  ],
+  "operator": "National Drought Mitigation Center, USDA and NOAA",
+  "started": "1999",
+  "website": {
+    "title": "U.S. Drought Monitor",
+    "url": "https://droughtmonitor.unl.edu/"
+  },
+  "credits": [
+    "National Drought Mitigation Center, University of Nebraska-Lincoln",
+    "U.S. Department of Agriculture",
+    "NOAA",
+    "NASA"
+  ],
+  "people": [],
+  "layers": [
+    "drought"
+  ],
+  "pages": [
+    "us-drought-monitor"
+  ],
+  "sources": [
+    {
+      "title": "About the U.S. Drought Monitor",
+      "url": "https://droughtmonitor.unl.edu/About.aspx"
+    },
+    {
+      "title": "United States Drought Monitor (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/United_States_Drought_Monitor"
+    }
+  ]
+}

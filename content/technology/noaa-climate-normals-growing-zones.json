@@ -1,0 +1,59 @@
+{
+  "slug": "noaa-climate-normals-growing-zones",
+  "title": "Growing Zones and Frost Dates from NOAA Data",
+  "seoTitle": "Growing Zones and Frost Dates From NOAA | Earthdar",
+  "description": "How Earthdar calculates plant hardiness zones and frost dates from NOAA weather station records and 30-year US Climate Normals.",
+  "summary": "Earthdar calculates growing zones from NOAA station records and shows frost dates from NOAA's 1991-2020 climate normals.",
+  "body": [
+    "A hardiness zone describes a place by its average annual minimum temperature, which matters for whether a perennial plant will survive winter. The first attempts at such a system came from the Arnold Arboretum in Boston: Alfred Rehder published one in 1927 and Donald Wyman another in 1938. A national map for the United States was first issued in 1960 at the US National Arboretum. The 1960 map used uniform 10 degree Fahrenheit ranges, and the 1990 revision added 5 degree half zones, which is why zones are written as 7a or 7b.",
+    "Earthdar calculates its own growing zones from NOAA weather station records, using the Regional Climate Centers' ACIS data system. ACIS, the Applied Climate Information System, is developed and maintained by NOAA's Regional Climate Centers, which are supported by NOAA's National Centers for Environmental Information.",
+    "Frost dates come from the U.S. Climate Normals, produced by NCEI. A normal is the 30-year average of a variable, calculated for a uniform period. The current set covers 1991 to 2020 and was first released in May 2021, drawing on almost 15,000 US weather stations. NCEI produces new normals every 10 years. The normals include growing season length and counts of days below freezing.",
+    "Both maps show averages. A real spring can freeze late or arrive early, so treat a frost date as a planning guide and check your local forecast before planting tender seedlings."
+  ],
+  "operator": "NOAA National Centers for Environmental Information and the Regional Climate Centers",
+  "started": "1991-2020 normals released 2021",
+  "website": {
+    "name": "NOAA U.S. Climate Normals",
+    "url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"
+  },
+  "credits": [
+    "NOAA National Centers for Environmental Information",
+    "NOAA Regional Climate Centers",
+    "Arnold Arboretum",
+    "US National Arboretum"
+  ],
+  "people": [
+    {
+      "name": "Alfred Rehder",
+      "role": "Published the first hardiness zone system (1927) at the Arnold Arboretum",
+      "source": "https://en.wikipedia.org/wiki/Hardiness_zone"
+    },
+    {
+      "name": "Donald Wyman",
+      "role": "Published a second hardiness zone system (1938)",
+      "source": "https://en.wikipedia.org/wiki/Hardiness_zone"
+    }
+  ],
+  "layers": [
+    "growzone",
+    "frost"
+  ],
+  "pages": [
+    "growing-zones",
+    "frost-dates"
+  ],
+  "sources": [
+    {
+      "title": "U.S. Climate Normals (NOAA NCEI)",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"
+    },
+    {
+      "title": "Hardiness zone (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hardiness_zone"
+    },
+    {
+      "title": "Applied Climate Information System (Drought.gov)",
+      "url": "https://drought.gov/data-maps-tools/applied-climate-information-system-acis-temperature-and-precipitation"
+    }
+  ]
+}

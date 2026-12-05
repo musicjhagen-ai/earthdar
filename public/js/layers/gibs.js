@@ -93,6 +93,13 @@
   make({ id: "aerosol", cat: "air", label: "Smoke & Dust", title: "Smoke, Dust and Haze from Satellite", kind: "overlay", help: "Smoke, dust and haze from satellites, daily", lagDays: 1, count: 14, opacity: 0.85,
     sources: [{ name: "MODIS", layer: "MODIS_Terra_Aerosol_Optical_Depth_3km", cm: "MODIS_VIIRS_AOD", level: 6 }, { name: "OMI", layer: "OMI_Aerosol_Index", cm: "OMI_Aerosol_Index", level: 6 }] });
 
+  make({ id: "ozone", cat: "space", label: "Ozone Layer", title: "Ozone Layer: Total Ozone from Satellite", kind: "field", help: "Total ozone in the column of air above each place, daily (NASA Aura OMI)", lagDays: 6, count: 14, opacity: 0.85,
+    sources: [{ name: "OMI", layer: "OMI_Ozone_DOAS_Total_Column", cm: "OMI_Ozone_DOAS_Total_Column", level: 6 }] });
+  make({ id: "stratosphere", cat: "space", label: "Stratosphere", title: "Stratosphere: Temperature and Ozone at 46 hPa", kind: "field", help: "Stratosphere temperature and ozone at about 21 km, daily: the polar vortex (NASA Aura MLS)", lagDays: 1, count: 14, opacity: 0.85,
+    sources: [{ name: "Temperature", layer: "MLS_Temperature_46hPa_Day", cm: "MLS_Temperature_46hPa", level: 6 }, { name: "Ozone", layer: "MLS_O3_46hPa_Day", cm: "MLS_O3_46hPa", level: 6 }] });
+  make({ id: "so2", cat: "hazards", label: "Volcanic SO2", title: "Volcanic Sulfur Dioxide from Satellite", kind: "overlay", help: "Sulfur dioxide from volcanoes high in the air, daily (NASA OMPS)", lagDays: 1, count: 14, opacity: 0.9,
+    sources: [{ name: "OMPS", layer: "OMPS_NOAA20_SO2_Upper_Troposphere_and_Stratosphere", cm: "OMPS_SO2_Upper_Troposphere_and_Stratosphere", level: 6 }] });
+
   make({ id: "truecolor", cat: "earth", label: "True Color", title: "True Color Earth Imagery", kind: "field", help: "The Earth as the satellite saw it yesterday, in natural color", lagDays: 1, count: 14, opacity: 1,
     sources: [
       { name: "VIIRS", layer: "VIIRS_NOAA20_CorrectedReflectance_TrueColor", level: 9, ext: "jpg" },

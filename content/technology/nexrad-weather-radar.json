@@ -1,0 +1,40 @@
+{
+  "title": "NEXRAD Weather Radar",
+  "seoTitle": "NEXRAD Weather Radar: How It Works | Earthdar",
+  "description": "NEXRAD is the US network of WSR-88D Doppler radars. Learn how it sees rain, hail and wind inside storms, and how Earthdar's HD radar uses it.",
+  "summary": "NEXRAD is the US network of Doppler weather radars that sees rain, snow and the wind moving inside storms.",
+  "body": [
+    "NEXRAD, short for Next Generation Weather Radar, is a network of 158 radar units across the United States, Puerto Rico, Guam and South Korea. Each one is a WSR-88D, a Doppler radar that detects both precipitation and the motion of the air inside storms.",
+    "The radar is an S-band design, working at roughly 2,700 to 3,000 MHz, with a dish that spins through a full circle. It sends out pulses and listens for the echo that bounces back off raindrops, snowflakes and hail. How strong the echo is tells you how heavy the precipitation is. The tiny change in the echo's frequency, the Doppler effect, tells you whether the rain is moving toward or away from the radar. In its scan patterns, reflectivity reaches about 460 km and Doppler velocity about 230 km, later extended to 300 km by a technique called Super Resolution. Dual-polarization upgrades, deployed from 2010 to 2013, added a vertical signal alongside the horizontal one, which helps tell rain, hail and snow apart.",
+    "The National Weather Service, the Federal Aviation Administration and the U.S. Air Force operate the radars, and the Radar Operations Center in Norman, Oklahoma coordinates development, maintenance and training.",
+    "The story began in the 1970s, when the older WSR-57 and WSR-74 radars had no Doppler ability. In 1976 the Joint Doppler Operational Project formed at the National Severe Storms Laboratory to test Doppler radar on severe storms, and a joint program office for NEXRAD followed in 1979. An operational prototype was installed in Norman in 1990, the first operational installation went live in Sterling, Virginia on June 12, 1992, and the original program finished in 1997.",
+    "On Earthdar, the HD Radar layer draws on NOAA's U.S. radar data."
+  ],
+  "operator": "National Weather Service, Federal Aviation Administration and U.S. Air Force; coordinated by the NWS Radar Operations Center",
+  "started": "1992",
+  "website": {
+    "name": "NWS Radar Operations Center",
+    "url": "https://www.roc.noaa.gov/"
+  },
+  "credits": [
+    "National Weather Service",
+    "NOAA National Severe Storms Laboratory",
+    "Radar Operations Center, Norman, Oklahoma",
+    "Federal Aviation Administration",
+    "U.S. Air Force"
+  ],
+  "layers": [
+    "hdradar"
+  ],
+  "pages": [
+    "hd-radar"
+  ],
+  "sources": [
+    {
+      "title": "NEXRAD (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/NEXRAD"
+    }
+  ],
+  "slug": "nexrad-weather-radar",
+  "people": []
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "noaa-hazard-mapping-system-smoke",
+  "title": "NOAA's Smoke Plumes: The Hazard Mapping System",
+  "seoTitle": "NOAA Smoke Plumes Explained | Earthdar",
+  "description": "How NOAA's Hazard Mapping System outlines wildfire smoke from satellite images as light, medium or heavy, and how Earthdar shows it.",
+  "summary": "NOAA analysts outline wildfire smoke on satellite images and label each plume light, medium or heavy.",
+  "body": [
+    "When a large wildfire burns, smoke can drift for hundreds of miles. NOAA's Hazard Mapping System, known as HMS, is a US government product that outlines where that smoke is. It is run by NOAA's satellite service, NESDIS.",
+    "The outlines are drawn by people. Analysts look at satellite imagery, mostly from the GOES weather satellites, and trace the maximum visible extent of smoke in true-color images. Each polygon then gets a density label of light, medium or heavy. Density labels were added to the record in 2007. Earlier versions linked the labels to particle concentrations, but a 2022 update dropped that link in favor of plain text labels.",
+    "Researchers note the limits. The labels are qualitative, and smoke levels can still vary a lot inside one polygon. In comparisons with surface measurements, medium and heavy plumes matched ground readings best.",
+    "AirNow shows smoke plumes alongside its air quality data, with fire and smoke data from NOAA and the U.S. Forest Service. Earthdar's smoke layer uses the HMS polygons, and you can compare them with the air station and citizen sensor layers."
+  ],
+  "operator": "NOAA Satellite Services (NESDIS)",
+  "started": "",
+  "website": {
+    "name": "NOAA Hazard Mapping System",
+    "url": "https://www.ospo.noaa.gov/products/land/hms.html"
+  },
+  "credits": [
+    "NOAA",
+    "NOAA satellite analysts",
+    "U.S. Forest Service"
+  ],
+  "people": [],
+  "layers": [
+    "smoke"
+  ],
+  "pages": [
+    "wildfire-smoke"
+  ],
+  "sources": [
+    {
+      "title": "NOAA Hazard Mapping System (OSPO)",
+      "url": "https://www.ospo.noaa.gov/products/land/hms.html"
+    },
+    {
+      "title": "NOAA HMS fire and smoke program (Data.gov)",
+      "url": "https://catalog.data.gov/dataset/nesdis-hazard-mapping-system-fire-and-smoke-program1"
+    },
+    {
+      "title": "About AirNow",
+      "url": "https://www.airnow.gov/about-airnow/"
+    }
+  ]
+}

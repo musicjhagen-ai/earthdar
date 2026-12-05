@@ -1,0 +1,43 @@
+{
+  "slug": "modis-omi-aerosol-imagery",
+  "title": "Smoke and Dust from Orbit: MODIS and OMI",
+  "seoTitle": "MODIS and OMI Smoke and Dust Maps | Earthdar",
+  "description": "How NASA's MODIS and OMI instruments watch smoke, dust and haze from orbit, and how Earthdar shows the daily aerosol maps.",
+  "summary": "MODIS and OMI are NASA satellite instruments that help show where smoke, dust and haze are drifting around the planet.",
+  "body": [
+    "Aerosols are tiny particles or droplets floating in the air, such as smoke from fires, dust from deserts and haze from pollution. Satellites can watch them on a global scale.",
+    "MODIS, the Moderate Resolution Imaging Spectroradiometer, flies on two NASA satellites: Terra, launched in 1999, and Aqua, launched in 2002. It records 36 spectral bands from about 0.4 to 14.4 micrometers, with resolutions of 250 meters, 500 meters and 1 kilometer depending on the band. Together the two instruments image the entire Earth every one to two days.",
+    "OMI, the Ozone Monitoring Instrument, is a visible and ultraviolet spectrometer on NASA's Aura satellite. It has collected data since August 9, 2004. It was developed by the Netherlands Agency for Aerospace Programmes, the Finnish Meteorological Institute and NASA, with the instrument built by Dutch Space and KNMI managing the science. Besides ozone and nitrogen dioxide, it can distinguish aerosol types such as smoke, dust and sulfates. Aura flies about 705 km up and gives near-global coverage daily.",
+    "Earthdar's Smoke and Dust map shows daily aerosol data from these instruments, next to NOAA's smoke outlines. A gap in the picture can simply mean the satellite has not passed over that spot yet."
+  ],
+  "operator": "NASA",
+  "started": "1999 (MODIS on Terra); 2004 (OMI)",
+  "website": {
+    "name": "NASA Earthdata",
+    "url": "https://www.earthdata.nasa.gov"
+  },
+  "credits": [
+    "NASA",
+    "Netherlands Agency for Aerospace Programmes",
+    "Finnish Meteorological Institute",
+    "KNMI",
+    "Dutch Space"
+  ],
+  "people": [],
+  "layers": [
+    "aerosol"
+  ],
+  "pages": [
+    "smoke-and-dust"
+  ],
+  "sources": [
+    {
+      "title": "Moderate Resolution Imaging Spectroradiometer (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Moderate_Resolution_Imaging_Spectroradiometer"
+    },
+    {
+      "title": "Ozone Monitoring Instrument (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Ozone_Monitoring_Instrument"
+    }
+  ]
+}

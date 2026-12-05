@@ -1,0 +1,46 @@
+{
+  "slug": "stream-gauges",
+  "title": "River Gauges",
+  "seoTitle": "How River Gauges Work: USGS Streamgages | Earthdar",
+  "description": "How streamgages measure river height and flow, who runs the U.S. network, and how Earthdar shows live river levels. A plain-English guide.",
+  "summary": "A river gauge records water height continuously, and rating curves turn height into flow.",
+  "body": [
+    "A streamgage is a sensor station beside a river or creek that continuously measures the water level. In the U.S. Geological Survey network, the readings are transmitted to USGS computers, typically within an hour.",
+    "Height alone does not say how much water is moving, so streamflow is calculated from a rating curve built for each gage. Hydrographers visit and measure the flow directly, more than 80,000 times a year across the network, and those measurements calibrate the curve.",
+    "The USGS says it has been measuring streamflow since 1889, and John Wesley Powell proposed gaging western rivers to judge their irrigation potential. As of October 2024 continuous water levels were measured at 12,165 gages. Most gages are run in partnership with about 1,500 federal, state, local, and tribal agencies, and shared costs let far more gages operate than USGS funding alone would.",
+    "Earthdar's River Levels map brings together gauge data from several national services, including NOAA's water service for the U.S., Environment and Climate Change Canada, the UK Environment Agency, Germany's Pegelonline, and Poland's IMGW."
+  ],
+  "operator": "U.S. Geological Survey",
+  "started": "1889",
+  "website": {
+    "title": "USGS Streamgaging Network",
+    "url": "https://www.usgs.gov/mission-areas/water-resources/science/usgs-streamgaging-network"
+  },
+  "credits": [
+    "U.S. Geological Survey",
+    "NOAA National Weather Service",
+    "Environment and Climate Change Canada",
+    "UK Environment Agency",
+    "Pegelonline (Germany)",
+    "IMGW (Poland)"
+  ],
+  "people": [
+    {
+      "name": "John Wesley Powell",
+      "role": "Proposed gaging western rivers in the late 1800s to evaluate irrigation potential",
+      "source": "https://www.usgs.gov/mission-areas/water-resources/science/usgs-streamgaging-network"
+    }
+  ],
+  "layers": [
+    "rivers"
+  ],
+  "pages": [
+    "river-levels"
+  ],
+  "sources": [
+    {
+      "title": "USGS streamgaging network",
+      "url": "https://www.usgs.gov/mission-areas/water-resources/science/usgs-streamgaging-network"
+    }
+  ]
+}

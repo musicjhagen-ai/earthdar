@@ -1,0 +1,45 @@
+{
+  "slug": "satnogs-ground-stations",
+  "title": "SatNOGS: a volunteer network that listens to satellites",
+  "seoTitle": "SatNOGS Satellite Ground Stations Explained | Earthdar",
+  "description": "How the open source SatNOGS network of volunteer ground stations listens to small satellites, and what the Earthdar map shows.",
+  "summary": "SatNOGS is an open source, crowdsourced network of satellite ground stations built and run by volunteers around the world.",
+  "body": [
+    "SatNOGS describes itself as an open source, participatory network of satellite ground stations. Station operators make their stations available through a web page, so other people on the network can use them. The Ground Stations layer on Earthdar maps the stations that are online right now.",
+    "A station can be simple or elaborate. A basic one uses commercially available parts and a fixed antenna that listens in every direction. More advanced stations use movable antennas on rotators. The reference design is a Raspberry Pi computer, an RTL-SDR radio dongle and a VHF or UHF antenna, and some stations add filters to block strong local signals such as broadcast stations. The SatNOGS Ground Station hardware is open source, with many parts that can be 3D printed. The station software takes scheduled observations from the SatNOGS Network web application, records the satellite signals and sends the data back. A companion database, called DB, keeps a machine-readable list of satellites and their transmitters.",
+    "SatNOGS began in 2014 at a NASA Space Apps Challenge held at the Athens Hackerspace in Greece, and went on to win first place in the Hackaday Prize that year. It is now a project of the Libre Space Foundation. A 2019 blog post reported more than 300 operational ground stations, more than 12 million observations and more than 380 satellites monitored. Site content is shared under a Creative Commons Attribution-ShareAlike 4.0 license, and Earthdar credits SatNOGS for the station list."
+  ],
+  "operator": "Libre Space Foundation",
+  "started": "2014",
+  "website": {
+    "name": "SatNOGS",
+    "url": "https://satnogs.org/"
+  },
+  "credits": [
+    "Libre Space Foundation",
+    "Athens Hackerspace",
+    "The volunteer ground station operators of the SatNOGS community",
+    "Hackaday Prize (2014 winner)"
+  ],
+  "people": [],
+  "layers": [
+    "radio-receivers"
+  ],
+  "pages": [
+    "ground-stations"
+  ],
+  "sources": [
+    {
+      "title": "SatNOGS",
+      "url": "https://satnogs.org/"
+    },
+    {
+      "title": "SatNOGS Wiki",
+      "url": "https://wiki.satnogs.org/Main_Page"
+    },
+    {
+      "title": "Wikipedia: SatNOGS",
+      "url": "https://en.wikipedia.org/wiki/SatNOGS"
+    }
+  ]
+}

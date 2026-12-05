@@ -1,0 +1,51 @@
+{
+  "slug": "terrain-elevation-data",
+  "title": "Terrain and Elevation Data",
+  "seoTitle": "Terrain and Elevation Data: Copernicus DEM | Earthdar",
+  "description": "Where Earthdar's 3D terrain, contour lines and elevation maps come from: the Copernicus DEM, built from TanDEM-X radar.",
+  "summary": "Earthdar's terrain comes from a global height model measured by a pair of radar satellites flying in formation.",
+  "body": [
+    "A digital elevation model (DEM) is a grid of heights. Hillshade, contour lines, and 3D terrain are all drawn from one. Earthdar reads its heights from terrain tiles made by Mapterhorn, which builds them from open datasets, including the Copernicus DEM and national lidar surveys.",
+    "The Copernicus DEM GLO-30 covers the whole world at 30 meter resolution. It is a surface model, so it shows buildings and vegetation as well as bare ground, and water bodies are flattened. It is derived from WorldDEM, built from data collected by the TanDEM-X mission between 2011 and 2015.",
+    "TanDEM-X is a pair of identical radar satellites, TerraSAR-X and TanDEM-X, flying close together in formation, typically 250 to 500 meters apart. Using radar interferometry, the two satellites see the same ground from slightly different angles, and the difference reveals height. The mission launched on 21 June 2010 and was developed by the German Aerospace Center (DLR) and EADS Astrium, now Airbus Defence and Space, in a public-private partnership.",
+    "The Copernicus datasets were made available in 2019 under a free worldwide license, provided under Copernicus by the European Union and the European Space Agency."
+  ],
+  "operator": "Copernicus (EU and ESA); DLR and Airbus (data); Mapterhorn (tiles)",
+  "started": "2010",
+  "website": {
+    "title": "Mapterhorn",
+    "url": "https://mapterhorn.com/attribution"
+  },
+  "credits": [
+    "German Aerospace Center (DLR)",
+    "Airbus Defence and Space",
+    "European Union and European Space Agency (Copernicus)",
+    "Mapterhorn"
+  ],
+  "people": [],
+  "layers": [
+    "terrain3d",
+    "hillshade",
+    "contours",
+    "elevation"
+  ],
+  "pages": [
+    "terrain",
+    "topographic-map",
+    "elevation"
+  ],
+  "sources": [
+    {
+      "title": "Copernicus DEM collection description",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+    },
+    {
+      "title": "TanDEM-X (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/TanDEM-X"
+    },
+    {
+      "title": "Mapterhorn attribution",
+      "url": "https://mapterhorn.com/attribution"
+    }
+  ]
+}

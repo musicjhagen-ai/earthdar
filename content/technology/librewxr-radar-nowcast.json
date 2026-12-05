@@ -1,0 +1,51 @@
+{
+  "title": "LibreWXR Radar and Rain Nowcast",
+  "seoTitle": "LibreWXR Radar and Nowcast Data | Earthdar",
+  "description": "LibreWXR is a free open-source radar service that merges national radar feeds worldwide and adds a short rain forecast. See how Earthdar uses it.",
+  "summary": "LibreWXR is an open-source service that merges radar from many countries into one set of map tiles with a short-term rain forecast.",
+  "body": [
+    "Every country publishes radar differently. LibreWXR is a free, open-source weather radar API that gathers these feeds and serves them as one set of map tiles. It is made by Joshua Kimsey and is designed as a drop-in replacement for Rain Viewer's v2 API, with additions such as alerts and lightning strikes.",
+    "Its radar composites come from NCEP MRMS for the United States, ECCC for Canada, EUMETNET OPERA for Europe, DPC for Italy, and agencies in El Salvador, Taiwan, Japan, Malaysia and the Philippines. Where radar is missing, it fills gaps with NOAA's satellite-based Enterprise Rain Rate estimate and an ECMWF model layer served through Open-Meteo.",
+    "LibreWXR also offers an experimental 60-minute precipitation nowcast. It extrapolates recent radar frames with optical flow, a method that measures how the patterns of rain are moving, and can blend the result with a forecast model such as HRRR over the continental U.S., ICON-EU or DINI over Europe, or JMA MSM over Japan.",
+    "The software is licensed AGPL-3.0-or-later and the API data CC-BY-4.0, except tiles containing Italian DPC radar, which are CC-BY-SA 4.0 with credit to Radar-DPC.",
+    "Earthdar's Radar layer uses LibreWXR tiles. The Rain Soon layer reads the recent radar frames, measures how the rain is moving, and projects it forward for the next two hours."
+  ],
+  "operator": "Joshua Kimsey (open-source project)",
+  "started": "2026",
+  "website": {
+    "name": "LibreWXR",
+    "url": "https://librewxr.net"
+  },
+  "credits": [
+    "Joshua Kimsey",
+    "NOAA NCEP MRMS",
+    "Environment and Climate Change Canada",
+    "EUMETNET OPERA",
+    "Protezione Civile DPC (Radar-DPC)",
+    "Japan Meteorological Agency",
+    "Open-Meteo",
+    "ECMWF"
+  ],
+  "people": [
+    {
+      "name": "Joshua Kimsey",
+      "role": "Creator of LibreWXR",
+      "source": "https://librewxr.net"
+    }
+  ],
+  "layers": [
+    "radar",
+    "nowcast"
+  ],
+  "pages": [
+    "radar",
+    "rain-next-2-hours"
+  ],
+  "sources": [
+    {
+      "title": "LibreWXR",
+      "url": "https://librewxr.net"
+    }
+  ],
+  "slug": "librewxr-radar-nowcast"
+}

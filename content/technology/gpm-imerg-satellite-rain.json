@@ -1,0 +1,42 @@
+{
+  "title": "GPM IMERG Satellite Rain",
+  "seoTitle": "GPM IMERG: Satellite Rain Estimates | Earthdar",
+  "description": "NASA's IMERG combines many satellites to estimate rain and snow over most of Earth, even oceans with no radar. Learn how it works.",
+  "summary": "IMERG is NASA's combined satellite estimate of rain and snow, filling in places where no ground radar exists.",
+  "body": [
+    "Radar covers land well, but most of the planet is ocean or remote terrain. IMERG, NASA's Integrated Multi-satellitE Retrievals for GPM, estimates precipitation over most of Earth's surface by combining data from many satellites.",
+    "The core is passive microwave estimates from several satellites. Because each satellite passes over a spot only now and then, morphing and a Kalman filter interpolate between those snapshots. Geostationary infrared estimates fill the remaining gaps, although the goal is to limit their use because they are lower quality. Estimates come every half hour in millimeters per hour. In Version 07, all runs cover 90 degrees north to south, though infrared is used only within 60 degrees.",
+    "IMERG comes in three runs: Early, about 4 hours after observation; Late, nominally 14 hours; and Final, which is calibrated against monthly gauge data and arrives months later.",
+    "The anchor is the GPM Core Observatory, launched on February 27, 2014. NASA Goddard developed it, and the Japan Aerospace Exploration Agency was a mission partner. It carries a microwave imager and a Dual-frequency Precipitation Radar that measures rain and snow in three dimensions, and it serves as a calibration standard for the other satellites in the constellation. IMERG joins TRMM data from 1998 to 2015 with GPM data to form a record of more than two decades.",
+    "Earthdar's Satellite Rain layer is based on IMERG."
+  ],
+  "operator": "NASA Goddard Space Flight Center, with JAXA as GPM mission partner",
+  "started": "2014",
+  "website": {
+    "name": "NASA GPM: IMERG",
+    "url": "https://gpm.nasa.gov/data/imerg"
+  },
+  "credits": [
+    "NASA Goddard Space Flight Center",
+    "Japan Aerospace Exploration Agency (JAXA)",
+    "NASA Precipitation Processing System"
+  ],
+  "layers": [
+    "satrain"
+  ],
+  "pages": [
+    "radar"
+  ],
+  "sources": [
+    {
+      "title": "NASA GPM: IMERG",
+      "url": "https://gpm.nasa.gov/data/imerg"
+    },
+    {
+      "title": "NASA GPM Core Observatory",
+      "url": "https://gpm.nasa.gov/missions/GPM/core-observatory"
+    }
+  ],
+  "slug": "gpm-imerg-satellite-rain",
+  "people": []
+}

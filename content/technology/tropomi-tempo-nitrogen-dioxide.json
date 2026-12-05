@@ -1,0 +1,49 @@
+{
+  "slug": "tropomi-tempo-nitrogen-dioxide",
+  "title": "Seeing Nitrogen Dioxide from Space: TROPOMI and TEMPO",
+  "seoTitle": "TROPOMI and TEMPO: NO2 From Space | Earthdar",
+  "description": "How the Sentinel-5P TROPOMI instrument and NASA's TEMPO map nitrogen dioxide pollution from orbit, and how Earthdar displays the results.",
+  "summary": "Two satellite spectrometers, TROPOMI and TEMPO, measure nitrogen dioxide in the atmosphere from space.",
+  "body": [
+    "Nitrogen dioxide, or NO2, is a gas that satellites can see because it absorbs sunlight at particular wavelengths. A spectrometer splits sunlight into fine detail to read those fingerprints.",
+    "TROPOMI is the instrument on the European Sentinel-5 Precursor satellite, launched on October 13, 2017 as part of the Copernicus Programme, operated by the European Space Agency. It also measures ozone, methane, formaldehyde, aerosols, carbon monoxide and sulfur dioxide. Its ground cells are about 7 by 5.5 km, and it sees a swath roughly 2,600 km wide from a sun-synchronous orbit about 824 km up. TROPOMI was built by a joint venture of the Netherlands Space Office, KNMI, SRON, TNO and Airbus Defence and Space Netherlands.",
+    "TEMPO, short for Tropospheric Emissions: Monitoring of Pollution, takes a different approach. It rides on the commercial Intelsat 40e satellite in geostationary orbit at 91 degrees west, so it looks at North America continuously. It measures ozone, nitrogen dioxide and formaldehyde hourly, from the Pacific to the Atlantic. It launched on April 7, 2023 and is NASA's first Earth Venture-Instrument mission, a collaboration of NASA and the Smithsonian Astrophysical Observatory.",
+    "Earthdar's nitrogen dioxide map shows daily worldwide maps from TROPOMI and hourly maps over North America from TEMPO. TEMPO data are provisional, so they may change as the science team refines them."
+  ],
+  "operator": "European Space Agency / Copernicus (TROPOMI); NASA and the Smithsonian Astrophysical Observatory (TEMPO)",
+  "started": "2017 (TROPOMI), 2023 (TEMPO)",
+  "website": {
+    "name": "European Space Agency",
+    "url": "https://www.esa.int"
+  },
+  "credits": [
+    "European Space Agency",
+    "Copernicus Programme",
+    "Netherlands Space Office",
+    "KNMI",
+    "SRON",
+    "TNO",
+    "Airbus Defence and Space",
+    "NASA",
+    "Smithsonian Astrophysical Observatory",
+    "Intelsat",
+    "Ball Aerospace"
+  ],
+  "people": [],
+  "layers": [
+    "no2"
+  ],
+  "pages": [
+    "no2-map"
+  ],
+  "sources": [
+    {
+      "title": "Sentinel-5 Precursor (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Sentinel-5_Precursor"
+    },
+    {
+      "title": "Tropospheric Emissions: Monitoring of Pollution (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tropospheric_Emissions:_Monitoring_of_Pollution"
+    }
+  ]
+}

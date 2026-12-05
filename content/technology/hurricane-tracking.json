@@ -1,0 +1,57 @@
+{
+  "slug": "hurricane-tracking",
+  "title": "Hurricane and Typhoon Tracking",
+  "seoTitle": "Hurricane and Typhoon Tracking Explained | Earthdar",
+  "description": "Who tracks tropical cyclones: NOAA's National Hurricane Center, the Joint Typhoon Warning Center, and the IBTrACS best-track archive.",
+  "summary": "Tropical cyclones are tracked by regional forecast centers, then merged into one long-term global record.",
+  "body": [
+    "Different oceans have different forecasters. The National Hurricane Center (NHC), part of NOAA's National Weather Service and based in Miami, tracks and predicts tropical weather systems. It is also the World Meteorological Organization's designated regional center for the North Atlantic, eastern Pacific, and central Pacific, and it issues watches and warnings when tropical storm or hurricane conditions are expected within 48 hours.",
+    "In the western Pacific and Indian Ocean, the Joint Typhoon Warning Center in Pearl Harbor, Hawaii issues warnings. It is a joint U.S. Navy and Air Force command founded in 1959, and its warnings mainly protect U.S. military ships, aircraft, and installations. Other regional centers, such as Japan's JMA and India's IMD, cover their own waters.",
+    "After a storm, forecasters revise its track into a cleaned-up best track. NOAA's National Centers for Environmental Information maintains IBTrACS, the International Best Track Archive for Climate Stewardship, which NOAA calls the most complete global collection of tropical cyclones. It merges tracks from the world's forecast centers, and its records reach back to 1842.",
+    "Earthdar's Hurricane Tracker credits NHC, IBTrACS, and JTWC, and also reads GDACS cyclone data."
+  ],
+  "operator": "NOAA National Hurricane Center; U.S. Navy and Air Force (JTWC); NOAA NCEI (IBTrACS)",
+  "started": "1956",
+  "website": {
+    "title": "National Hurricane Center",
+    "url": "https://www.nhc.noaa.gov/"
+  },
+  "credits": [
+    "NOAA National Hurricane Center",
+    "Joint Typhoon Warning Center",
+    "NOAA National Centers for Environmental Information",
+    "WMO Regional Specialized Meteorological Centres"
+  ],
+  "people": [
+    {
+      "name": "Mike Brennan",
+      "role": "Director of the National Hurricane Center since 2023",
+      "source": "https://en.wikipedia.org/wiki/National_Hurricane_Center"
+    },
+    {
+      "name": "K. R. Knapp",
+      "role": "First author of the 2010 paper describing IBTrACS",
+      "source": "https://www.ncei.noaa.gov/products/international-best-track-archive"
+    }
+  ],
+  "layers": [
+    "storms"
+  ],
+  "pages": [
+    "hurricanes"
+  ],
+  "sources": [
+    {
+      "title": "National Hurricane Center (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/National_Hurricane_Center"
+    },
+    {
+      "title": "Joint Typhoon Warning Center (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Joint_Typhoon_Warning_Center"
+    },
+    {
+      "title": "IBTrACS (NOAA NCEI)",
+      "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
+    }
+  ]
+}

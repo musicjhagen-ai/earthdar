@@ -1,0 +1,46 @@
+{
+  "title": "MRMS: Multi-Radar/Multi-Sensor System",
+  "seoTitle": "MRMS Multi-Radar Multi-Sensor System | Earthdar",
+  "description": "MRMS blends many US radars with other observations into one detailed national picture of rain, hail and storms. Here is how it was built.",
+  "summary": "MRMS stitches data from many radars and other sensors into a single, quality-controlled national picture of precipitation and storms.",
+  "body": [
+    "A single radar sees only part of the sky, and neighboring radars often disagree where their views overlap. The Multi-Radar/Multi-Sensor System, or MRMS, solves this by combining data streams from many radars into one consistent picture.",
+    "NSSL describes MRMS as a fully automated system whose algorithms integrate multiple radars with surface and upper-air observations, lightning detection, satellite observations and forecast models. From that blend it produces products for hail, wind, tornadoes, quantitative precipitation estimates, convection, icing and turbulence. NSSL lists its current work as a 1 km grid with a 2-minute update cycle, plus 3D mosaics at 31 vertical levels.",
+    "MRMS was developed at the National Severe Storms Laboratory together with the Cooperative Institute for Severe and High-Impact Weather Research and Operations, formerly known as CIMMS. It grew out of two research systems, WDSS-II and NMQ. It went into operation at the National Centers for Environmental Prediction in 2014, with more than 100 products available to forecast offices, river forecast centers, aviation weather units and the public. The MRMS Team received a NOAA Silver Medal in 2015 for moving it from research into operations.",
+    "Federal users include FEMA, the Department of Defense, the FAA and USDA, and partners such as NCAR, UCAR and Lincoln Laboratory have contributed to work on quality control, icing and turbulence.",
+    "Earthdar's radar views use MRMS-based precipitation data for the United States, brought in through the LibreWXR service."
+  ],
+  "operator": "NOAA National Severe Storms Laboratory (development) and NCEP (operations)",
+  "started": "2014",
+  "website": {
+    "name": "NSSL: MRMS",
+    "url": "https://www.nssl.noaa.gov/projects/mrms/"
+  },
+  "credits": [
+    "NOAA National Severe Storms Laboratory",
+    "Cooperative Institute for Severe and High-Impact Weather Research and Operations (CIWRO)",
+    "NOAA National Centers for Environmental Prediction",
+    "National Weather Service",
+    "University of Oklahoma"
+  ],
+  "layers": [
+    "radar",
+    "hdradar"
+  ],
+  "pages": [
+    "radar",
+    "hd-radar"
+  ],
+  "sources": [
+    {
+      "title": "NSSL: Multi-Radar/Multi-Sensor System",
+      "url": "https://www.nssl.noaa.gov/projects/mrms/"
+    },
+    {
+      "title": "LibreWXR",
+      "url": "https://librewxr.net"
+    }
+  ],
+  "slug": "mrms-multi-radar-multi-sensor",
+  "people": []
+}

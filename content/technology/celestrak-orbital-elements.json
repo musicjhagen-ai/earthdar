@@ -1,0 +1,48 @@
+{
+  "slug": "celestrak-orbital-elements",
+  "title": "CelesTrak: how a satellite's orbit becomes a dot on the map",
+  "seoTitle": "CelesTrak Satellite Orbit Data Explained | Earthdar",
+  "description": "How CelesTrak shares orbital data from the US Space Surveillance Network, and how Earthdar turns it into live satellite positions.",
+  "summary": "CelesTrak publishes the orbital elements that let software predict where thousands of satellites are right now.",
+  "body": [
+    "Earthdar does not receive live positions from the ISS or from Starlink. Instead it receives each satellite's orbital elements, a short list of numbers that describes its orbit, and computes where the satellite is at any moment. This is the same approach used by satellite tracking programs worldwide.",
+    "The elements are called general perturbations, or GP, data. They are produced by fitting observations from the US Space Surveillance Network into averaged values known as Brouwer mean elements. A prediction method called SGP4 then uses them to calculate a position. For decades the elements were shared as Two-Line Element sets, or TLEs, a compact format from a time when storage and bandwidth were scarce. TLEs have a 5-digit catalog number limit, so CelesTrak recommends the newer Orbit Mean-Elements Message, or OMM, a CCSDS standard that supports 9-digit catalog numbers and comes in XML, JSON and CSV forms.",
+    "CelesTrak is the site that makes this data easy to use. It works closely with Space-Track, the distribution point for data from the 18th Space Control Squadron, and it publishes the elements in several formats along with software resources. It was started by Dr. T.S. Kelso in 1985. Kelso runs it as a non-profit, writes its documentation, and pays its operating costs personally. CelesTrak limits how often data can be downloaded to protect its resources, so Earthdar fetches the elements on a schedule, keeps a cached copy, and does the orbit math in your browser."
+  ],
+  "operator": "CelesTrak (Dr. T.S. Kelso)",
+  "started": "1985",
+  "website": {
+    "name": "CelesTrak",
+    "url": "https://celestrak.org/"
+  },
+  "credits": [
+    "Dr. T.S. Kelso (CelesTrak)",
+    "US Space Surveillance Network",
+    "18th Space Control Squadron",
+    "Space-Track",
+    "CCSDS (Orbit Data Messages standard)"
+  ],
+  "people": [
+    {
+      "name": "T.S. Kelso",
+      "role": "Started CelesTrak in 1985 and runs it",
+      "source": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
+    }
+  ],
+  "layers": [
+    "satellites"
+  ],
+  "pages": [
+    "satellites"
+  ],
+  "sources": [
+    {
+      "title": "CelesTrak: GP Data Formats",
+      "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
+    },
+    {
+      "title": "CelesTrak: Webmaster",
+      "url": "https://celestrak.org/webmaster.php"
+    }
+  ]
+}

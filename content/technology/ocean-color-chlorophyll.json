@@ -1,0 +1,54 @@
+{
+  "slug": "ocean-color-chlorophyll",
+  "title": "Ocean color: measuring plankton from space",
+  "seoTitle": "Ocean Chlorophyll From Space Explained | Earthdar",
+  "description": "How NASA satellites read the color of the sea to map chlorophyll and plankton, from the 1978 CZCS to the PACE mission today.",
+  "summary": "The green in the ocean comes from chlorophyll, and satellites can read it to map where phytoplankton are growing.",
+  "body": [
+    "The Chlorophyll layer on Earthdar shows where the surface of the sea is greenest. That color comes from phytoplankton, tiny algae that contain chlorophyll-a, so the map points to plankton and algae blooms, upwelling and productivity.",
+    "The principle is that the color of seawater in visible light, from 400 to 700 nanometers, changes with the amount of chlorophyll and other pigments in it. The difficult part is that only about 5 percent of the light a satellite sees comes from within the ocean, so a careful atmospheric correction is needed before chlorophyll-a can be calculated. A single instrument in orbit can view every cloud-free square kilometer of ocean about every 48 hours.",
+    "NASA began this record with the Coastal Zone Color Scanner, launched on the Nimbus-7 satellite on 24 October 1978. It was an experiment to test whether color could identify material in the water, and it acquired nearly 68,000 images before it was declared non-operational in December 1986. SeaWiFS followed as an operational record, running from roughly 1997 to 2010. Today Earthdar offers chlorophyll from VIIRS, from the Ocean Color Instrument on NASA's PACE mission, and from the OLCI sensor on Sentinel-3. PACE studies phytoplankton and how ocean ecosystems respond to a changing climate, and it also carries two polarimeters, SPEXone and HARP2.",
+    "Jeremy Werdell is listed as the NASA official on the PACE mission website."
+  ],
+  "operator": "NASA",
+  "started": "1978",
+  "website": {
+    "name": "NASA PACE mission",
+    "url": "https://pace.oceansciences.org/"
+  },
+  "credits": [
+    "NASA",
+    "NASA Goddard Space Flight Center"
+  ],
+  "people": [
+    {
+      "name": "Jeremy Werdell",
+      "role": "NASA Official listed on the PACE mission website",
+      "source": "https://pace.oceansciences.org/about.htm"
+    }
+  ],
+  "layers": [
+    "chlorophyll"
+  ],
+  "pages": [
+    "chlorophyll"
+  ],
+  "sources": [
+    {
+      "title": "NASA Earthdata: CZCS",
+      "url": "https://www.earthdata.nasa.gov/data/instruments/czcs"
+    },
+    {
+      "title": "NASA Earthdata: SeaWiFS",
+      "url": "https://www.earthdata.nasa.gov/data/projects/seawifs"
+    },
+    {
+      "title": "NASA PACE: About",
+      "url": "https://pace.oceansciences.org/about.htm"
+    },
+    {
+      "title": "NASA Earth Observatory: Thirteen Years of Greening from SeaWiFS",
+      "url": "https://earthobservatory.nasa.gov/images/49949/thirteen-years-of-greening-from-seawifs"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "ais-ship-tracking",
+  "title": "AIS: How Ships Announce Where They Are",
+  "seoTitle": "AIS Ship Tracking Explained | Earthdar",
+  "description": "How the Automatic Identification System lets ships broadcast their identity, position and speed by VHF radio, and how Earthdar shows it.",
+  "summary": "AIS is a ship-to-ship and ship-to-shore radio system in which vessels automatically broadcast who they are, where they are and where they are heading.",
+  "body": [
+    "The Automatic Identification System, or AIS, is a vessel tracking system built around a transponder on each ship. Ships automatically send their identity, position, speed and heading without anyone typing anything in. Vessel traffic services use it, and it supplements marine radar, which still does the main job of collision avoidance.",
+    "An AIS unit combines a VHF radio transceiver with a positioning receiver, usually GPS. It transmits on two VHF channels, 161.975 and 162.025 MHz. Time is split into one-minute frames with 2,250 slots on each channel, and the ships coordinate who talks when. A large ship's unit reports its position every few seconds while moving. Every six minutes it also sends details such as its name, ship type, size, destination and estimated arrival.",
+    "AIS was developed under the International Maritime Organization to help large vessels avoid collisions beyond the range of shore stations. Amendments to the SOLAS convention in 2002 required it on most ships over 300 gross tonnage on international voyages, and on all passenger ships. Simpler, cheaper Class B units appeared from 2006, and by 2021 more than 1.6 million ships carried AIS.",
+    "Coverage from shore stations is limited by line of sight, roughly 74 km. Satellites can also receive AIS, and TacSat-2, launched in December 2006, was the first to capture signals. Earthdar currently shows ships for the Baltic Sea and Finland, using open AIS data from Digitraffic."
+  ],
+  "operator": "International Maritime Organization (standard); national agencies such as Fintraffic publish the data",
+  "started": "2002 (SOLAS carriage requirement)",
+  "website": {
+    "name": "Digitraffic marine data",
+    "url": "https://www.digitraffic.fi/en/marine-traffic/"
+  },
+  "credits": [
+    "International Maritime Organization",
+    "Fintraffic and the Finnish Transport Infrastructure Agency (Digitraffic)"
+  ],
+  "people": [],
+  "layers": [
+    "ships"
+  ],
+  "pages": [
+    "ships"
+  ],
+  "sources": [
+    {
+      "title": "Automatic identification system (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Automatic_identification_system"
+    },
+    {
+      "title": "Digitraffic: marine traffic",
+      "url": "https://www.digitraffic.fi/en/marine-traffic/"
+    }
+  ]
+}

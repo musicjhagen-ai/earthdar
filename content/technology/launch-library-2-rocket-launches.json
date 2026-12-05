@@ -1,0 +1,36 @@
+{
+  "slug": "launch-library-2-rocket-launches",
+  "title": "Launch Library 2: Tracking Rocket Launches",
+  "seoTitle": "Launch Library 2: Rocket Launch Data | Earthdar",
+  "description": "Launch Library 2 from The Space Devs is a free database of rocket launches, pads and vehicles. See how it powers Earthdar's launch map.",
+  "summary": "Launch Library 2 is a free database of orbital launches, launch pads, rockets and spacecraft from The Space Devs.",
+  "body": [
+    "Launch Library 2, or LL2, is a space data API from The Space Devs. It calls itself the official successor of the popular Launch Library API, and its stated philosophy is that the entire database is accessible to everyone, for free.",
+    "It covers far more than a countdown clock. It lists all orbital launches and some popular suborbital launches, generally those aiming for space and livestreamed. It also tracks events such as landings, engine tests and spacewalks, and it describes agencies, launch service providers and rocket manufacturers. There are records for astronauts, space stations and expeditions, docking events, rocket configurations such as Falcon 9 Block 5, reusable first stages, spacecraft, and launch locations with their individual pads, such as Space Launch Complex 40 at Cape Canaveral.",
+    "Access is free for up to 15 unauthenticated requests per hour, with higher rates offered through Patreon. Calendar feeds are also available.",
+    "Earthdar's Rocket Launches map uses LL2 to show upcoming launches with a countdown, the pad, the rocket and the mission. Launch times move often, so a time shown early is a target, not a promise."
+  ],
+  "operator": "The Space Devs",
+  "started": "",
+  "website": {
+    "name": "The Space Devs: Launch Library 2",
+    "url": "https://thespacedevs.com/llapi"
+  },
+  "credits": [
+    "The Space Devs",
+    "Supporters of the project on Patreon"
+  ],
+  "people": [],
+  "layers": [
+    "launches"
+  ],
+  "pages": [
+    "rocket-launches"
+  ],
+  "sources": [
+    {
+      "title": "The Space Devs: Launch Library 2",
+      "url": "https://thespacedevs.com/llapi"
+    }
+  ]
+}

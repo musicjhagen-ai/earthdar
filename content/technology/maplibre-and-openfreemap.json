@@ -1,0 +1,48 @@
+{
+  "slug": "maplibre-and-openfreemap",
+  "title": "MapLibre and OpenFreeMap: The Map Under Earthdar",
+  "seoTitle": "MapLibre and OpenFreeMap: Earthdar's Map | Earthdar",
+  "description": "Earthdar's map is drawn by MapLibre, an open-source mapping library, using free OpenFreeMap tiles built from OpenStreetMap data.",
+  "summary": "The basemap you pan and zoom is drawn by the open-source MapLibre library from free OpenFreeMap tiles based on OpenStreetMap.",
+  "body": [
+    "Two free, open projects do the heavy lifting of the basemap. MapLibre is the software that draws the map in your browser. OpenFreeMap supplies the map tiles, the small pieces of map data it draws.",
+    "MapLibre GL JS began as a community fork of the last open-source release of Mapbox GL JS, version 1.13, in December 2020, after Mapbox moved to a non-open-source license. MapLibre is licensed under the 3-Clause BSD license. The MapLibre organization says it develops free and open-source libraries and tools for mapping, going from bits to pixels. In September 2023 it held its first Governing Board elections and adopted the MapLibre Charter as its guiding document.",
+    "OpenFreeMap is a free, open-source map tile service for websites and apps. Its public instance has no limits on map views and needs no registration or cookies. Its data comes from OpenStreetMap, using the unmodified OpenMapTiles schema, with heavily modified styles. It was built by Zsolt Ero, who had spent nine years running map tile infrastructure for MapHub. It runs on dedicated servers and is funded through donations and support plans. The software is MIT-licensed, and commercial use is allowed with attribution.",
+    "Weather, satellite and other data layers are drawn on top of this base. Credit goes to the OpenStreetMap contributors whose work the basemap shows, and to the MapLibre and OpenFreeMap maintainers."
+  ],
+  "operator": "MapLibre organization; OpenFreeMap (Zsolt Ero)",
+  "started": "2020 (MapLibre fork)",
+  "website": {
+    "name": "MapLibre",
+    "url": "https://maplibre.org"
+  },
+  "credits": [
+    "MapLibre contributors and Governing Board",
+    "OpenFreeMap",
+    "OpenStreetMap contributors",
+    "OpenMapTiles"
+  ],
+  "people": [
+    {
+      "name": "Zsolt Ero",
+      "role": "Creator of OpenFreeMap",
+      "source": "https://openfreemap.org/"
+    }
+  ],
+  "layers": [],
+  "pages": [],
+  "sources": [
+    {
+      "title": "MapLibre: About",
+      "url": "https://maplibre.org/about/"
+    },
+    {
+      "title": "MapLibre on the OpenStreetMap wiki",
+      "url": "https://wiki.openstreetmap.org/wiki/MapLibre"
+    },
+    {
+      "title": "OpenFreeMap",
+      "url": "https://openfreemap.org/"
+    }
+  ]
+}

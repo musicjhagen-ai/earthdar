@@ -1,0 +1,41 @@
+{
+  "slug": "sea-ice-monitoring",
+  "title": "Sea ice from space: watching the poles freeze and melt",
+  "seoTitle": "Sea Ice Map and Satellite Monitoring Explained | Earthdar",
+  "description": "What sea ice is, how its extent has been tracked from space since 1979, and what the Earthdar sea ice layer shows day by day.",
+  "summary": "Satellites have tracked the frozen surface of the polar oceans every year since 1979, and Earthdar shows the latest daily pictures.",
+  "body": [
+    "Sea ice is frozen seawater that floats on the ocean surface. It grows and shrinks with the polar seasons. Arctic sea ice covers about 15.5 million square kilometers in late winter, and Antarctic sea ice about 18.5 million square kilometers.",
+    "The Sea Ice layer on Earthdar shows two views for both poles. Concentration, from the same GHRSST MUR analysis used for sea temperature, shows how much of each area is covered by ice. Extent, from the VIIRS instrument on the NOAA-20 satellite, shows where the ice is. Both are daily pictures that you can step through with a slider.",
+    "Scientists at the National Snow and Ice Data Center, part of CIRES at the University of Colorado Boulder, summarize the long record. The satellite record began in 1979. Arctic summer minimums have been below 6.5 million square kilometers every year since 2002, and between 3.5 and 5 million since 2007. Arctic minimum extent has fallen about 13 percent per decade since the satellite record began, and summer ice has lost a great deal of thickness over the past 30 years. Antarctic sea ice showed little long-term trend until 2014, when it reached its highest extent in the satellite record. Starting in 2016 it had a series of below-average extents, including record lows.",
+    "For current conditions NSIDC points readers to its Sea Ice Today site and its Sea Ice Index data set."
+  ],
+  "operator": "NSIDC (long-term records); NASA and NOAA satellites (daily imagery)",
+  "started": "1979",
+  "website": {
+    "name": "National Snow and Ice Data Center: Sea Ice",
+    "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice"
+  },
+  "credits": [
+    "National Snow and Ice Data Center (NSIDC), CIRES, University of Colorado Boulder",
+    "NASA Jet Propulsion Laboratory (MUR analysis)",
+    "NOAA-20 VIIRS"
+  ],
+  "people": [],
+  "layers": [
+    "seaice"
+  ],
+  "pages": [
+    "sea-ice"
+  ],
+  "sources": [
+    {
+      "title": "NSIDC: Sea Ice",
+      "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice"
+    },
+    {
+      "title": "Data.gov catalog: MUR SST analysis",
+      "url": "https://catalog.data.gov/dataset/multi-scale-ultra-high-resolution-mur-sst-analysis-fv04-1-global-0-01-2002-present-daily"
+    }
+  ]
+}

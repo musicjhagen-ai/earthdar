@@ -1,0 +1,46 @@
+{
+  "slug": "earthquake-networks",
+  "title": "How Earthquakes Are Located",
+  "seoTitle": "How Earthquakes Are Located: USGS and EMSC | Earthdar",
+  "description": "Where Earthdar's earthquake data comes from: regional seismic networks, the USGS NEIC in Colorado, and Europe's EMSC. Learn how it works.",
+  "summary": "Earthquake maps rest on networks of seismometers run by universities and agencies, which share results through national and regional centers.",
+  "body": [
+    "A seismometer records ground motion. When an earthquake happens, many stations record the waves at slightly different times, and scientists work back from those timings to estimate where the quake started and how big it was. Early numbers can change, because waves take time to travel around the globe and more data keeps arriving.",
+    "In the United States, the Advanced National Seismic System (ANSS) is a collaboration of the U.S. Geological Survey with regional, state, and academic partners. As of 2023 it includes eleven regional networks, such as the Alaska Earthquake Center, the California Integrated Seismic Network, and the Pacific Northwest Seismic Network, plus a national backbone of dedicated stations. The regional networks are the authority on location and magnitude in their regions. Their results flow into the ANSS Comprehensive Catalog, and the USGS National Earthquake Information Center (NEIC) in Golden, Colorado covers the world, drawing on data from about 3,000 stations.",
+    "Europe has its own center. The European-Mediterranean Seismological Centre (EMSC) became operational on 1 January 1975 at the Institut de Physique du Globe de Strasbourg, at the request of the European Seismological Commission, and is now based in Bruyeres-le-Chatel, France. It receives data from more than 65 national agencies and also gathers felt reports from ordinary people.",
+    "Earthdar's Earthquakes map can show either the USGS feed or the EMSC feed, so you can compare them. Regional maps for the UK, Australia, and New Zealand use their national surveys."
+  ],
+  "operator": "USGS (ANSS and NEIC); EMSC",
+  "started": "1975 (EMSC)",
+  "website": {
+    "title": "USGS Earthquake Hazards Program",
+    "url": "https://earthquake.usgs.gov/"
+  },
+  "credits": [
+    "U.S. Geological Survey",
+    "USGS National Earthquake Information Center",
+    "Advanced National Seismic System partners",
+    "European-Mediterranean Seismological Centre"
+  ],
+  "people": [],
+  "layers": [
+    "quakes"
+  ],
+  "pages": [
+    "earthquakes"
+  ],
+  "sources": [
+    {
+      "title": "Advanced National Seismic System (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Advanced_National_Seismic_System"
+    },
+    {
+      "title": "National Earthquake Information Center (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/National_Earthquake_Information_Center"
+    },
+    {
+      "title": "European-Mediterranean Seismological Centre (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/European-Mediterranean_Seismological_Centre"
+    }
+  ]
+}

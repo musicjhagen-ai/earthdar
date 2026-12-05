@@ -1,0 +1,57 @@
+{
+  "slug": "public-weather-alerts",
+  "title": "Public Weather Alerts and the CAP Standard",
+  "seoTitle": "Weather Alerts and the CAP Standard | Earthdar",
+  "description": "How official weather warnings travel from agencies to maps using the Common Alerting Protocol, NWS alerts and MeteoAlarm.",
+  "summary": "A shared data format lets one official warning reach many apps, sirens, and maps at once.",
+  "body": [
+    "Official warnings come from national weather services, but they would be hard to show on one map if each agency used its own format. The Common Alerting Protocol (CAP) helps solve that. It is an XML-based format for exchanging public warnings between alerting systems, so one warning can be sent to many channels at once.",
+    "CAP began in 2001 when more than 120 emergency managers, convened online by California emergency telecommunications expert Art Botterell, started specifying and prototyping it. The standards body OASIS approved CAP 1.0 in April 2004, adopted version 1.1 in October 2005, and has offered 1.2 since July 2010. The ITU adopted CAP in 2007 as Recommendation X.1303, and FEMA adopted it in 2010 for its public alert system.",
+    "In the United States, the National Weather Service publishes current alerts through its public API, which Earthdar reads for the U.S. alerts and storm warning layers. In Europe, MeteoAlarm gathers and shows warnings from 38 National Meteorological and Hydrological Services, and it lists the Common Alerting Protocol among its feeds.",
+    "Earthdar shows these warnings as official agencies issue them. For decisions about your safety, follow your local agency's own alerts."
+  ],
+  "operator": "OASIS (standard); National Weather Service; MeteoAlarm",
+  "started": "2001",
+  "website": {
+    "title": "National Weather Service alerts",
+    "url": "https://www.weather.gov/alerts"
+  },
+  "credits": [
+    "OASIS",
+    "International Telecommunication Union",
+    "U.S. National Weather Service",
+    "FEMA",
+    "MeteoAlarm and its member weather services"
+  ],
+  "people": [
+    {
+      "name": "Art Botterell",
+      "role": "Convened the group that began specifying CAP in 2001",
+      "source": "https://en.wikipedia.org/wiki/Common_Alerting_Protocol"
+    }
+  ],
+  "layers": [
+    "alerts",
+    "storm-warn",
+    "warnings"
+  ],
+  "pages": [
+    "weather-alerts",
+    "weather-warnings",
+    "europe-weather-warnings"
+  ],
+  "sources": [
+    {
+      "title": "Common Alerting Protocol (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Common_Alerting_Protocol"
+    },
+    {
+      "title": "MeteoAlarm",
+      "url": "https://www.meteoalarm.org/en/live/page/about-us"
+    },
+    {
+      "title": "NWS alerts",
+      "url": "https://www.weather.gov/alerts"
+    }
+  ]
+}

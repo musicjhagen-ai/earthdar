@@ -1,0 +1,45 @@
+{
+  "title": "METAR Airport Weather Reports",
+  "seoTitle": "METAR Airport Weather Reports Explained | Earthdar",
+  "description": "METAR is the worldwide code for airport weather observations. Learn what a METAR says and how VFR and IFR flight categories are decided.",
+  "summary": "A METAR is a short, standardized report of current weather at an airport, issued around the world.",
+  "body": [
+    "A METAR is a standardized report of the weather right now at an airport or permanent weather station. ICAO calls it a Meteorological Aerodrome Report, and because the format is standardized, a pilot can read one from almost anywhere.",
+    "A report typically gives the station identifier, observation time, wind, visibility, weather such as rain or fog, cloud cover and height, temperature, dew point and air pressure. Cloud cover uses codes like FEW, SCT, BKN and OVC, and wind direction is relative to true north. Airports and stations usually issue a METAR hourly or half-hourly, with a special report when conditions change significantly at a staffed station.",
+    "In the United States, conditions are grouped into flight categories by visibility and cloud ceiling: VFR (visibility over 5 miles and ceiling above 3,000 feet), marginal VFR, IFR, and low IFR (visibility under 1 mile or ceiling under 500 feet).",
+    "The WMO and ICAO regulate the code. The METAR format was introduced internationally on January 1, 1968, and North America switched from an older format to a METAR variant on June 1, 1996.",
+    "In the United States the Aviation Weather Center, part of the National Weather Service, serves METAR data, along with TAF forecasts. Earthdar's Airports layer colors each airport by its live flight category, and its Stations layer shows observations from weather stations."
+  ],
+  "operator": "National meteorological services and airports; ICAO and WMO set the format",
+  "started": "1968",
+  "website": {
+    "name": "NOAA Aviation Weather Center",
+    "url": "https://aviationweather.gov/"
+  },
+  "credits": [
+    "NOAA Aviation Weather Center",
+    "National Weather Service",
+    "ICAO",
+    "World Meteorological Organization"
+  ],
+  "layers": [
+    "airports",
+    "stations"
+  ],
+  "pages": [
+    "airport-weather",
+    "weather-stations"
+  ],
+  "sources": [
+    {
+      "title": "METAR (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/METAR"
+    },
+    {
+      "title": "Aviation Weather Center: METAR data",
+      "url": "https://aviationweather.gov/data/metar/"
+    }
+  ],
+  "slug": "metar-airport-weather-reports",
+  "people": []
+}

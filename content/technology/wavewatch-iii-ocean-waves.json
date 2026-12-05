@@ -1,0 +1,57 @@
+{
+  "slug": "wavewatch-iii-ocean-waves",
+  "title": "WAVEWATCH III: forecasting the sea state",
+  "seoTitle": "WAVEWATCH III Wave Forecast Model Explained | Earthdar",
+  "description": "How NOAA's WAVEWATCH III model forecasts wave height, period and swell for every sea, and how Earthdar turns it into maps.",
+  "summary": "WAVEWATCH III is the wave model behind NOAA's global wave forecasts, driven by winds from the GFS weather model.",
+  "body": [
+    "The Waves, Swell and Surf layers on Earthdar show the height, period and direction of ocean waves for the coming days. They come from NOAA's GFS-Wave forecast, which is run with a model called WAVEWATCH III.",
+    "WAVEWATCH III is a third-generation wave model. Instead of following single waves, it solves an equation for the spectrum of the sea, meaning how much wave energy there is at each wavelength and direction. That lets it describe wind waves growing and decaying, waves bending around changes in depth and currents, and islands too small for the grid to resolve. Wind comes from the GFS weather model's data assimilation system, and the wave model is one-way coupled with the atmospheric forecast model. The spectral view is also how Earthdar can show several swell trains and local wind waves separately.",
+    "The model was developed at NOAA's National Centers for Environmental Prediction, in the spirit of an earlier model called WAM. It descends from the Delft WAVEWATCH model of the late 1980s and early 1990s and from WAVEWATCH II at NASA Goddard. Hendrik Tolman is the main author of its manuals, written in 1997, 1999 and 2009. In late 1999 it replaced the older NOAA version of WAM as NCEP's operational global wave model. Today it is a community effort, with developers from several organizations, including the US Naval Research Laboratory at Stennis, SHOM and the UK Met Office, and releases since version 6.07 in 2019 are on GitHub."
+  ],
+  "operator": "NOAA National Centers for Environmental Prediction",
+  "started": "1999",
+  "website": {
+    "name": "NOAA/NCEP: WAVEWATCH III",
+    "url": "https://polar.ncep.noaa.gov/waves/wavewatch/"
+  },
+  "credits": [
+    "NOAA National Centers for Environmental Prediction",
+    "NASA Goddard Space Flight Center (WAVEWATCH II)",
+    "Delft (original WAVEWATCH)",
+    "NRL Stennis",
+    "SHOM",
+    "UK Met Office"
+  ],
+  "people": [
+    {
+      "name": "Hendrik Tolman",
+      "role": "Main author of the WAVEWATCH III model manuals",
+      "source": "https://en.wikipedia.org/wiki/Wind_wave_model"
+    }
+  ],
+  "layers": [
+    "waves",
+    "swell",
+    "waveperiod"
+  ],
+  "pages": [
+    "waves",
+    "swell",
+    "surf"
+  ],
+  "sources": [
+    {
+      "title": "NOAA/NCEP: WAVEWATCH III",
+      "url": "https://polar.ncep.noaa.gov/waves/wavewatch/"
+    },
+    {
+      "title": "Wikipedia: Wind wave model",
+      "url": "https://en.wikipedia.org/wiki/Wind_wave_model"
+    },
+    {
+      "title": "Web search results on the NCEP WAVEWATCH III model description",
+      "url": "https://polar.ncep.noaa.gov/waves/Model_Description.pdf"
+    }
+  ]
+}

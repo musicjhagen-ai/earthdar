@@ -31,6 +31,7 @@ import { linksHtml } from "./src/events.js";
 import { yearsNow, meteorEvents, meteorPage, solarEvents, solarPage, lunarEvents, lunarPage, meteorHub, eclipseHub } from "./src/sky-events.js";
 import { feedLinks } from "./src/today.js";   // Today on Earth: the Atom feed links in the <head> of the pages that have a feed (the page shell is in shells() below)
 import { skyPage } from "./src/sky-pages.js";   // the Space tool pages that are not maps (a catalog page with `tool`): Solar System, Moon Phase
+import { techPages, techLinksFor, TECH_DIRS } from "./src/tech-pages.js";   // /technology and /technology/<slug>: About the technology articles
 import { waterPages, WATER_DIRS, WATER_LINKS } from "./src/water-pages.js";   // /tap-water/<city>-<st> and their hub
 import { auroraPages, AURORA_DIRS, AURORA_LINKS } from "./src/aurora-pages.js";   // /northern-lights/<city>, /southern-lights/<city> and their hubs
 import { gardenPages, GARDEN_DIRS, GARDEN_LINKS } from "./src/garden-pages.js";   // /growing-zone/<city> and its hub (the maps: src/garden.js)
@@ -59,7 +60,7 @@ for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_O
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
 const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "snow",
-  "ocean", "ocean-tides", "ocean-gibs", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
+  "ocean", "ocean-tides", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -83,7 +84,7 @@ function write(rel, content) {
 const BRAND = '<a class="brand" href="/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>';
 // the landing page's mark: the same icon, wrapped so that public/js/logo.js can put the animated radar globe in its place (the SVG stays for no-JS)
 const BRAND_LANDING = BRAND.replace(/<svg /, '<span class="rl" data-radar-logo><svg ').replace("</svg>", "</svg></span>");
-const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
+const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/technology">Technology</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
 // scripts at the end of every page: stats on all pages; the ad script only where the catalog says every data source allows ads
 const tail = (ads) => '<script src="/js/stats.js" defer></script>' + (ads ? '\n<script src="/js/ads.js" defer></script>' : "");
 
@@ -284,7 +285,7 @@ function renderMap(s) {
   const below = '<div class="below" id="below">' +   // topHtml: an event page's facts and links, or a catalog page's strip of event links
     (s.topHtml || "") + (s.forecastHtml || "") + (s.gear ? gearPart(s.gear, s.layers.concat(s.extras)) : "") +
     '<section class="about" id="about"><details><summary><h2>About this map</h2></summary><div class="about-in">' + s.about.map((t) => "<p>" + esc(t) + "</p>").join("") +
-      (cred.length ? '<p class="data">Data from ' + cred.join(", ") + ".</p>" : "") + faqHtml + "</div></details></section>" +
+      (cred.length ? '<p class="data">Data from ' + cred.join(", ") + ".</p>" : "") + faqHtml + "</div></details></section>" + techLinksFor(s.slug) +
     (s.lists || []).map((l) => sec(l.id, l.title, tiles(l.items))).join("") +
     sec("related", "Related maps", tiles(s.related.slice(0, 12))) +
     '<nav class="tabs back" aria-label="Back"><a href="#" data-top>Back to the map</a></nav></div>';
@@ -306,7 +307,7 @@ function renderMap(s) {
 
 /** a catalog map or a country radar page */
 function mapPage(p) {
-  if (p.tool) return skyPage(p, { head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, menu, SITE, CATEGORIES, ABOUT, FAQ, crumbsLd, faqLd, relatedTiles, linkTile, ogImage });   // not a map: src/sky-pages.js
+  if (p.tool) return skyPage(p, { head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, menu, SITE, CATEGORIES, ABOUT, FAQ, crumbsLd, faqLd, relatedTiles, linkTile, ogImage, techLinksFor });   // not a map: src/sky-pages.js
   const cat = CATEGORIES.find((c) => c.slug === p.cat), region = regionBySlug(p.slug);
   let about, faq = FAQ[p.slug], lists = [], related;
   if (region) {
@@ -535,6 +536,7 @@ function urlset(items) {
 }
 let WATER_SITEMAP = [];    // filled by the tap water pages below
 let AURORA_SITEMAP = [], CAMERA_SITEMAP = [];   // filled by the aurora pages below
+let TECH_SITEMAP = [];   // filled by the technology pages below
 let GARDEN_SITEMAP = [];   // filled by the growing zone pages below
 function sitemaps() {
   const item = (loc, rel, pri) => ({ loc, mod: dateOf(rel), pri });
@@ -552,6 +554,7 @@ function sitemaps() {
     .concat(WATER_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(CAMERA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(GARDEN_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
+    .concat(TECH_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(satSitemapItems(item));   // satellite passes; the aurora hubs and city pages (src/aurora-pages.js)
   const cities = CITIES.map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
   const out = {};
@@ -597,6 +600,7 @@ put("solar-eclipses/upcoming.html", hubPage("solar-eclipses/upcoming", eclipseHu
 // the speed camera and license plate camera city pages and hubs (src/cameras-pages.js)
 { const cp = cameraPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of cp.files) put(rel, html); CAMERA_SITEMAP = cp.sitemap; }
 { const gp = gardenPages({ renderMap, head, tpl, fill, catTabs, pageBySlugLocal, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of gp.files) put(rel, html); GARDEN_SITEMAP = gp.sitemap; }   // src/garden-pages.js
+{ const tp = techPages({ tpl, fill, catTabs, head, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of tp.files) put(rel, html); TECH_SITEMAP = tp.sitemap; }   // src/tech-pages.js
 // the visible-pass city pages (src/sat-pages.js), and the removal of one whose city left the list
 for (const [rel, html] of satCityPages({ head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, menu, SITE, CATEGORIES, crumbsLd, faqLd, linkTile })) put(rel, html);
 { const dir = path.join(OUT, "satellite-passes"); for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) { const rel = "satellite-passes/" + f; if (f.endsWith(".html") && !written.has(rel) && fs.readFileSync(path.join(OUT, rel), "utf8").includes(MARK)) { fs.unlinkSync(path.join(OUT, rel)); console.log("removed", rel); changed++; } } }
@@ -609,7 +613,7 @@ changed += I18N.finish(write);   // the browser dictionaries (public/i18n/<lang>
 fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + "\n");
 
 // remove generated pages that are no longer in the catalog (and sitemaps that are no longer needed)
-for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses", ...AURORA_DIRS, ...WATER_DIRS, ...CAMERA_DIRS, ...GARDEN_DIRS, ...I18N.dirs(OUT)]) {
+for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses", ...AURORA_DIRS, ...WATER_DIRS, ...CAMERA_DIRS, ...GARDEN_DIRS, ...TECH_DIRS, ...I18N.dirs(OUT)]) {
   if (!fs.existsSync(path.join(OUT, dir))) continue;
   for (const f of fs.readdirSync(path.join(OUT, dir))) {
     const rel = dir ? dir + "/" + f : f;

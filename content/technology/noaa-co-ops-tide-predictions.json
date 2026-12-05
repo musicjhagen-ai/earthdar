@@ -1,0 +1,40 @@
+{
+  "slug": "noaa-co-ops-tide-predictions",
+  "title": "Tide predictions: adding up the Moon, Sun and Earth",
+  "seoTitle": "NOAA Tide Predictions Explained | Earthdar",
+  "description": "How NOAA CO-OPS predicts tides by adding up 37 cosine waves from the motions of the Moon, Sun and Earth at each station.",
+  "summary": "Tide tables are a sum of repeating astronomical cycles, fitted to the measurements at each harbor.",
+  "body": [
+    "The Tides layer on Earthdar shows tide heights and a two-day tide curve for thousands of stations. The predictions come from NOAA's Center for Operational Oceanographic Products and Services, known as CO-OPS, and Earthdar also shows Canadian stations from the Canadian Hydrographic Service. They are predictions and are not meant for navigation.",
+    "Tides are created by the gravitational pull of the Moon and Sun on the oceans. As the Earth, Moon and Sun move relative to each other, that pull changes in repeating cycles. Astronomers can identify hundreds of these cycles, but about 37 of them, called harmonic constituents, have the greatest effect. The biggest are M2, from the Moon's direct pull, which produces two peaks every 24 hours and 50 minutes, and S2, from the Sun, with two peaks every 24 hours.",
+    "Each place on the coast responds differently, so every station has its own harmonic constants, numbers that give the size and timing of each cycle there. They are worked out from measured water levels. At least 30 days of data capture most of the lunar and solar cycles, and a full year is needed to observe all 37. A prediction is a calculation: each constituent is a cosine curve, and adding the 37 curves to the mean water level produces the predicted tide. Because the result comes from constants, a prediction can be made for any time interval.",
+    "Stations with their own harmonic constants are called harmonic stations. Subordinate stations get their high and low tides from a nearby reference harmonic station, with time and height adjustments. The method is described in NOAA Special Publication NOS CO-OPS 3, Tidal Analysis and Prediction, by Parker (2007)."
+  ],
+  "operator": "NOAA Center for Operational Oceanographic Products and Services (CO-OPS)",
+  "started": "",
+  "website": {
+    "name": "NOAA Tides and Currents",
+    "url": "https://tidesandcurrents.noaa.gov/"
+  },
+  "credits": [
+    "NOAA Center for Operational Oceanographic Products and Services",
+    "Canadian Hydrographic Service, Fisheries and Oceans Canada"
+  ],
+  "people": [],
+  "layers": [
+    "tides"
+  ],
+  "pages": [
+    "tides"
+  ],
+  "sources": [
+    {
+      "title": "NOAA: What are Harmonic Constituents?",
+      "url": "https://tidesandcurrents.noaa.gov/about_harmonic_constituents"
+    },
+    {
+      "title": "Web search results on NOAA CO-OPS tide predictions (Parker 2007, station types)",
+      "url": "https://tidesandcurrents.noaa.gov/products.html"
+    }
+  ]
+}

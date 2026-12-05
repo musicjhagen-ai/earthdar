@@ -1,0 +1,49 @@
+{
+  "slug": "nasa-firms-active-fires",
+  "title": "Satellite Fire Detection (NASA FIRMS)",
+  "seoTitle": "Satellite Fire Detection: NASA FIRMS | Earthdar",
+  "description": "How satellites spot wildfires as heat anomalies, what MODIS and VIIRS see, and how NASA FIRMS delivers the data. Plain-English guide for curious readers.",
+  "summary": "Orbiting sensors flag unusually hot pixels, and NASA's FIRMS passes them on within hours.",
+  "body": [
+    "Fire shows up from orbit as heat. Satellite sensors look in thermal infrared for what scientists call thermal anomalies: any sufficiently intense heat source inside a pixel. Most are vegetation fires, but some are volcanoes, gas flares, or industrial sites, and the near-real-time MODIS and VIIRS data do not tell these apart.",
+    "Two instruments do most of the work. MODIS, on NASA's Terra and Aqua satellites, sees in 1 km pixels. VIIRS, on Suomi NPP, NOAA-20, and NOAA-21, sees in 375 m pixels, so it can find smaller fires and place them more precisely. A dot on the map marks the center of a pixel that contains at least one hotspot, not the exact flames.",
+    "NASA's Fire Information for Resource Management System (FIRMS) distributes these detections through maps, downloads, web services, and email alerts. NASA says global data arrive within 3 hours of the satellite observation, and in real time for the U.S. and Canada. FIRMS was originally developed at the University of Maryland with funding from NASA's Applied Sciences Program and the UN Food and Agriculture Organization, and it moved to NASA's LANCE near-real-time system in 2012.",
+    "Earthdar's fire maps use FIRMS hotspots and NASA GIBS imagery, and the Fire Perimeters page adds official boundaries for large U.S. fires."
+  ],
+  "operator": "NASA (LANCE)",
+  "started": "2012 (at NASA LANCE)",
+  "website": {
+    "title": "NASA FIRMS",
+    "url": "https://firms.modaps.eosdis.nasa.gov/"
+  },
+  "credits": [
+    "NASA",
+    "NASA LANCE",
+    "University of Maryland",
+    "UN Food and Agriculture Organization",
+    "NOAA"
+  ],
+  "people": [],
+  "layers": [
+    "fires",
+    "fire-detections",
+    "af-fires"
+  ],
+  "pages": [
+    "wildfires"
+  ],
+  "sources": [
+    {
+      "title": "FIRMS (NASA)",
+      "url": "https://firms.modaps.eosdis.nasa.gov/"
+    },
+    {
+      "title": "Fire Information for Resource Management System (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Fire_Information_for_Resource_Management_System"
+    },
+    {
+      "title": "Visible Infrared Imaging Radiometer Suite (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Visible_Infrared_Imaging_Radiometer_Suite"
+    }
+  ]
+}

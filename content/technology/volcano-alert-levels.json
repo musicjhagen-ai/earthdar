@@ -1,0 +1,43 @@
+{
+  "slug": "volcano-alert-levels",
+  "title": "Volcano Alert Levels",
+  "seoTitle": "Volcano Alert Levels Explained | Earthdar",
+  "description": "What Normal, Advisory, Watch and Warning mean on USGS volcano alerts, and the Green to Red aviation color codes. Plain-English guide for curious readers.",
+  "summary": "U.S. volcanoes carry two labels at once: a ground alert level and an aviation color code for ash.",
+  "body": [
+    "A volcano alert level is a short, standard way to say how restless a volcano is. Since October 2006 the U.S. Geological Survey has used one nationwide system with four ground levels. Normal means typical background activity. Advisory means unrest above known background levels. Watch means escalating unrest with more potential for eruption, or a minor eruption with limited hazards. Warning means a highly hazardous eruption is underway or imminent.",
+    "Pilots need a different answer, so each volcano also gets an aviation color code. Green is the normal, dormant state. Yellow is strong unrest above background. Orange is heightened unrest with a greater chance of eruption, or an eruption with no or minor ash. Red means an eruption is imminent or underway with significant ash likely or occurring.",
+    "Five USGS observatories use the system: Alaska, California (including Nevada), the Cascades, Hawaii, and Yellowstone. Before 2006 there were three parallel schemes. Alaska's Green-Yellow-Orange-Red scheme was set up during the 1989-90 Redoubt eruption, and the Cascades used a scheme introduced after the Mount St. Helens eruption of May 18, 1980.",
+    "Earthdar's Volcanoes map shows USGS alert levels for monitored U.S. volcanoes and past eruptions from NOAA's National Centers for Environmental Information. A separate layer shows New Zealand volcano alert levels."
+  ],
+  "operator": "USGS Volcano Hazards Program",
+  "started": "2006",
+  "website": {
+    "title": "USGS Volcano Hazards Program",
+    "url": "https://www.usgs.gov/programs/VHP"
+  },
+  "credits": [
+    "U.S. Geological Survey Volcano Hazards Program",
+    "USGS volcano observatories",
+    "NOAA National Centers for Environmental Information"
+  ],
+  "people": [],
+  "layers": [
+    "volcanoes",
+    "nz-volcano"
+  ],
+  "pages": [
+    "volcanoes",
+    "new-zealand-hazards"
+  ],
+  "sources": [
+    {
+      "title": "Volcano warning schemes of the United States (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Volcano_warning_schemes_of_the_United_States"
+    },
+    {
+      "title": "Volcano Hazards Program (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Volcano_Hazards_Program"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "ads-b-flight-tracking",
+  "title": "ADS-B: How Aircraft Report Their Own Position",
+  "seoTitle": "ADS-B Flight Tracking Explained | Earthdar",
+  "description": "How ADS-B lets airplanes broadcast their GPS position, and how volunteer receivers turn those signals into the live flight map on Earthdar.",
+  "summary": "ADS-B is a broadcast in which an aircraft announces its own GPS position, altitude and speed, and anyone with a simple receiver can pick it up.",
+  "body": [
+    "Automatic Dependent Surveillance-Broadcast, or ADS-B, is a way for an aircraft to announce where it is. The plane works out its own position, usually from GPS or another satellite navigation system, and broadcasts it along with its altitude, speed and identification. It is called automatic because the pilot does not have to trigger anything. The International Civil Aviation Organization recognizes the technology, and it is being adopted in airspace around the world.",
+    "Most airliners send ADS-B on 1090 MHz, using a signal closely related to the one from a Mode S transponder. A second link on 978 MHz, called UAT, is meant for aircraft that fly below 18,000 feet. Position reports go out about once per second. Air traffic control stations pick up these broadcasts, and so do satellites and low-cost ground receivers.",
+    "The FAA published its final rule in 2010, requiring ADS-B Out in most controlled US airspace from January 1, 2020. In 2012 the European Aviation Safety Agency confirmed that Europe would use the 1090 MHz version, and equipment has been mandatory for some European aircraft since 2017.",
+    "Because the messages are not encrypted, hobbyists can listen with inexpensive hardware and free software. Many of them share what they hear with community networks. The Earthdar flight map uses adsb.lol, a service that describes itself as openly licensed, publicly available and unfiltered flight tracking. Only aircraft that carry and use an ADS-B transmitter appear, and what you see depends on receivers being in range."
+  ],
+  "operator": "Aviation authorities such as the FAA and EASA set the rules; community networks such as adsb.lol collect the signals",
+  "started": "2002 (FAA link decision); mandate effective 2020",
+  "website": {
+    "name": "adsb.lol",
+    "url": "https://adsb.lol"
+  },
+  "credits": [
+    "International Civil Aviation Organization",
+    "Federal Aviation Administration",
+    "European Union Aviation Safety Agency",
+    "adsb.lol and its volunteer feeders",
+    "tar1090 open-source project"
+  ],
+  "people": [],
+  "layers": [
+    "flights"
+  ],
+  "pages": [
+    "flights"
+  ],
+  "sources": [
+    {
+      "title": "Automatic Dependent Surveillance-Broadcast (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Automatic_Dependent_Surveillance–Broadcast"
+    },
+    {
+      "title": "adsb.lol on GitHub",
+      "url": "https://github.com/adsblol"
+    },
+    {
+      "title": "adsb.lol live map",
+      "url": "https://adsb.lol"
+    }
+  ]
+}

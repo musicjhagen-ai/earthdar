@@ -1,0 +1,44 @@
+{
+  "slug": "nasa-gibs",
+  "title": "NASA GIBS Satellite Imagery",
+  "seoTitle": "NASA GIBS Satellite Imagery Service | Earthdar",
+  "description": "What NASA's Global Imagery Browse Services is, how pre-made map tiles make satellite imagery fast, and how Earthdar uses it.",
+  "summary": "GIBS turns NASA satellite observations into ready-made map tiles that any web map can load quickly.",
+  "body": [
+    "GIBS, the Global Imagery Browse Services, is a NASA system that provides visualizations of NASA Earth science observations through standardized web services. Instead of handing out raw satellite files, it serves pictures: global, full-resolution imagery cut into small tiles.",
+    "The tiles are pre-generated and arranged in a pyramid, from a coarse whole-Earth view down to fine detail. That idea comes from the Open Geospatial Consortium's WMTS 1.0.0 specification, and it is what makes imagery fast to load, because the server only sends the few tiles your screen needs. GIBS is built on the open source OnEarth software and the Meta Raster Format.",
+    "GIBS is part of NASA's Earth Science Data and Information System (ESDIS) and works with NASA data centers and science teams to bring in new visualizations on a regular basis. NASA lists its purposes as visual discovery of scientific phenomena, timely decisions about natural hazards, science education, and public access to imagery of the planet. People can also browse the same imagery in NASA's Worldview application.",
+    "Earthdar draws on GIBS for several maps, including True Color Earth, Earth at Night, satellite fire layers, and satellite flood detection. Each one asks GIBS for a specific named layer and date."
+  ],
+  "operator": "NASA ESDIS",
+  "started": "",
+  "website": {
+    "title": "NASA GIBS API documentation",
+    "url": "https://nasa-gibs.github.io/gibs-api-docs/"
+  },
+  "credits": [
+    "NASA",
+    "NASA Earth Science Data and Information System (ESDIS)",
+    "NASA data centers and science teams",
+    "NASA Worldview"
+  ],
+  "people": [],
+  "layers": [
+    "truecolor",
+    "nightlights",
+    "fires",
+    "floodmap"
+  ],
+  "pages": [
+    "true-color-earth",
+    "night-lights",
+    "wildfires",
+    "floods"
+  ],
+  "sources": [
+    {
+      "title": "NASA GIBS API documentation",
+      "url": "https://nasa-gibs.github.io/gibs-api-docs/"
+    }
+  ]
+}

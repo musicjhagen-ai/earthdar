@@ -1,0 +1,43 @@
+{
+  "slug": "glotec-ionosphere-tec",
+  "title": "GloTEC: mapping the electrons in the ionosphere",
+  "seoTitle": "GloTEC Ionosphere TEC Map Explained | Earthdar",
+  "description": "How NOAA's GloTEC model combines GNSS receivers and satellite data to map the total electron content of the ionosphere overhead.",
+  "summary": "GloTEC is a NOAA model that maps the electrons overhead, which affect radio signals, using GNSS ground receivers and satellite occultations.",
+  "body": [
+    "The ionosphere is a region high above the ground that holds free electrons, and those electrons affect the radio signals that pass through it. That matters to anyone who relies on GNSS navigation or satellite communications. The Ionosphere layer on Earthdar uses GloTEC, short for Global Total Electron Content, to show how many electrons sit between a transmitter and a receiver.",
+    "The amount is reported in TEC units, where one unit is 10^16 electrons per square meter. GloTEC also shows how far the current value differs from a 30-day median, and how many observations went into each area.",
+    "GloTEC is a three-dimensional data-assimilation system. It uses a Gauss-Markov Kalman filter to estimate ionospheric electron density from two kinds of measurements. One is ground-based GNSS receivers, from networks that include IGS, UNAVCO, CDDIS, NRCan, AUSCORS, IBGE and RAMSAC. The other is radio occultation from the COSMIC-2 satellite constellation, with data provided by UCAR. Where no measurements exist, the answer relaxes toward a background climatology model, IRI-2016, driven by the real-time F10.7 solar flux. The default grid is 2.5 degrees of latitude by 5 degrees of longitude.",
+    "The product is run by NOAA's Space Weather Prediction Center, and its documentation cites Fuller-Rowell and colleagues (2022) for the underlying work. Output is available as NetCDF and JSON files. Because it is a model blended with observations, treat it as a good picture of the big patterns rather than an exact reading at any one point."
+  ],
+  "operator": "NOAA Space Weather Prediction Center",
+  "started": "",
+  "website": {
+    "name": "NOAA SWPC: GloTEC",
+    "url": "https://www.spaceweather.gov/products/glotec"
+  },
+  "credits": [
+    "NOAA Space Weather Prediction Center",
+    "International GNSS Service (IGS)",
+    "UNAVCO",
+    "NASA CDDIS",
+    "Natural Resources Canada",
+    "AUSCORS",
+    "IBGE",
+    "RAMSAC",
+    "UCAR (COSMIC-2 / FORMOSAT-7 data)"
+  ],
+  "people": [],
+  "layers": [
+    "radio-iono"
+  ],
+  "pages": [
+    "radio-propagation"
+  ],
+  "sources": [
+    {
+      "title": "NOAA SWPC: GloTEC",
+      "url": "https://www.spaceweather.gov/products/glotec"
+    }
+  ]
+}

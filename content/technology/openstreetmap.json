@@ -1,0 +1,44 @@
+{
+  "slug": "openstreetmap",
+  "title": "OpenStreetMap: The Map Anyone Can Edit",
+  "seoTitle": "OpenStreetMap: The Map Anyone Can Edit | Earthdar",
+  "description": "OpenStreetMap is a free map of the world built by volunteers. Learn how it works and how Earthdar uses it for speed cameras and license plate cameras.",
+  "summary": "OpenStreetMap is a free, collaboratively edited map of the world, built by volunteers and shared under an open license.",
+  "body": [
+    "OpenStreetMap, often shortened to OSM, is a map of the world that anyone can edit. Instead of one company drawing it, millions of volunteers add roads, buildings, trails, shops and many other features. The project launched on August 9, 2004, and Steve Coast founded it while he was a student at University College London. Wikipedia reports more than 11 million registered accounts.",
+    "Contributors work in several ways. They record GPS traces with a handheld unit or a phone and upload them. They trace over aerial imagery that providers have allowed the project to use. They also add what they know from surveys and personal knowledge, and some use government data. Editing happens in tools such as the web-based iD editor, JOSM, and phone apps such as StreetComplete.",
+    "Each feature is described with tags, which are simple key and value pairs, such as the kind of road or a speed limit. Because the tag system is open, anyone can add new ones, and a community wiki recommends common choices. That is how items like speed cameras and surveillance cameras end up mapped.",
+    "The OpenStreetMap Foundation, an international not-for-profit created on August 22, 2006, supports the project without controlling it. Since a license change announced in September 2012, the data is available under the Open Database License, which allows broad reuse with credit. Earthdar draws its speed camera and license plate camera layers from OpenStreetMap data and credits OpenStreetMap contributors."
+  ],
+  "operator": "OpenStreetMap Foundation and a worldwide volunteer community",
+  "started": "2004",
+  "website": {
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org"
+  },
+  "credits": [
+    "OpenStreetMap contributors",
+    "OpenStreetMap Foundation"
+  ],
+  "people": [
+    {
+      "name": "Steve Coast",
+      "role": "Founder of OpenStreetMap (2004)",
+      "source": "https://en.wikipedia.org/wiki/OpenStreetMap"
+    }
+  ],
+  "layers": [
+    "speed-cams",
+    "plate-cams"
+  ],
+  "pages": [
+    "speed-cameras",
+    "license-plate-cameras"
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/OpenStreetMap"
+    }
+  ]
+}

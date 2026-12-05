@@ -1,0 +1,44 @@
+{
+  "slug": "digitraffic-finland-open-traffic-data",
+  "title": "Digitraffic: Finland's Open Traffic Data",
+  "seoTitle": "Digitraffic: Finland's Open Traffic Data | Earthdar",
+  "description": "Digitraffic publishes live road, rail and marine traffic data from Finland for anyone to use. Here is how Earthdar draws ships, trains and roads from it.",
+  "summary": "Digitraffic is a Finnish service that publishes open data about road, railway and marine traffic for developers to build on.",
+  "body": [
+    "Digitraffic is an open data service from Finland. Its own description is information for application development from Finnish road, railway and marine traffic. Anyone can build maps, apps and research on it, and the pages carry Fintraffic branding, with most of the data coming from the data services of Fintraffic.",
+    "Road data covers current traffic and weather conditions. Railway data covers timetables, dispatch advice, train locations and train compositions. Marine data covers vessel locations and metadata, port calls and other marine traffic information, gathered from the Finnish Transport Infrastructure Agency's data sources. Some marine items refresh on a schedule: sea state estimates every 30 minutes, and faults in aids to navigation every 10 minutes.",
+    "For a small country this is a rich picture. On Earthdar, the Ships map shows vessels around Finland and the Baltic Sea, the Trains map shows trains in Finland, and the Traffic map shows road conditions where agencies publish them.",
+    "Open traffic data like this depends on public agencies choosing to share what they collect, and on the engineers who keep the interfaces running. Earthdar credits Digitraffic wherever its data appears."
+  ],
+  "operator": "Fintraffic",
+  "started": "",
+  "website": {
+    "name": "Digitraffic",
+    "url": "https://www.digitraffic.fi/en/"
+  },
+  "credits": [
+    "Fintraffic",
+    "Finnish Transport Infrastructure Agency"
+  ],
+  "people": [],
+  "layers": [
+    "ships",
+    "trains",
+    "traffic"
+  ],
+  "pages": [
+    "ships",
+    "trains",
+    "traffic"
+  ],
+  "sources": [
+    {
+      "title": "Digitraffic",
+      "url": "https://www.digitraffic.fi/en/"
+    },
+    {
+      "title": "Digitraffic: marine traffic",
+      "url": "https://www.digitraffic.fi/en/marine-traffic/"
+    }
+  ]
+}

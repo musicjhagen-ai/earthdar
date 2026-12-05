@@ -1,0 +1,48 @@
+{
+  "title": "GOES-R Weather Satellites",
+  "seoTitle": "GOES-R Weather Satellites: GOES-19 and 18 | Earthdar",
+  "description": "The GOES-R series gives the Americas a new weather picture every 10 minutes, plus lightning mapping. Learn how GOES-19 and GOES-18 work.",
+  "summary": "The GOES-R satellites hover over the Americas and photograph the weather every few minutes, with a lightning mapper on board.",
+  "body": [
+    "The GOES-R series are NOAA weather satellites in geostationary orbit, which means they stay fixed above one spot on the equator while watching the same part of Earth. GOES-19 sits at 75 degrees west as GOES-East, and GOES-18 at 137 degrees west as GOES-West.",
+    "The main camera is the Advanced Baseline Imager, with 16 bands: 2 visible, 4 near-infrared and 10 infrared. NESDIS says it captures a full-disk image every 10 minutes, the continental U.S. every 5 minutes, and smaller areas every 30 to 60 seconds. Infrared bands show cloud-top temperatures day and night. The Geostationary Lightning Mapper is a single-channel near-infrared detector at 777.4 nm with a 2 millisecond frame rate. It sees flashes from in-cloud, cloud-to-cloud and cloud-to-ground lightning, at about 8 km resolution at nadir.",
+    "NOAA operates the system through NESDIS, while NASA oversees procurement, design and manufacture. Lockheed Martin built the satellites. GOES-16, launched on November 19, 2016, was the first. GOES-19, the last of the series, launched on June 25, 2024 and became GOES-East on April 7, 2025, replacing GOES-16.",
+    "Earthdar's Satellite and Infrared layers use GOES imagery over the Americas, and its lightning data is decoded from GLM files that NOAA publishes openly."
+  ],
+  "operator": "NOAA (NESDIS), with NASA",
+  "started": "2016",
+  "website": {
+    "name": "NOAA NESDIS: GOES-East and GOES-West",
+    "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west"
+  },
+  "credits": [
+    "NOAA NESDIS",
+    "NASA",
+    "Lockheed Martin",
+    "L3Harris"
+  ],
+  "layers": [
+    "satellite",
+    "infrared"
+  ],
+  "pages": [
+    "satellite",
+    "infrared-satellite"
+  ],
+  "sources": [
+    {
+      "title": "Geostationary Operational Environmental Satellite (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Geostationary_Operational_Environmental_Satellite"
+    },
+    {
+      "title": "NESDIS: Advanced Baseline Imager",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/advanced-baseline-imager-abi"
+    },
+    {
+      "title": "NESDIS: Geostationary Lightning Mapper",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/geostationary-lightning-mapper-glm"
+    }
+  ],
+  "slug": "goes-r-satellites",
+  "people": []
+}

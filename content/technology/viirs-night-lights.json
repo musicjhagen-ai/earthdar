@@ -1,0 +1,42 @@
+{
+  "slug": "viirs-night-lights",
+  "title": "Earth at Night: The VIIRS Day/Night Band",
+  "seoTitle": "Earth at Night: VIIRS Day/Night Band | Earthdar",
+  "description": "How the VIIRS day/night band on polar-orbiting satellites sees city lights from space, and what Earthdar shows from it.",
+  "summary": "One band of a weather satellite instrument is sensitive enough to see city lights from orbit.",
+  "body": [
+    "VIIRS, the Visible Infrared Imaging Radiometer Suite, is a scanning radiometer that measures land, atmosphere, ice, and oceans in visible and infrared light. It has 22 spectral bands, and one of them is the day/night band, which covers wavelengths from 0.500 to 0.900 micrometers and is listed for uses such as light pollution studies.",
+    "The instrument flies on the polar-orbiting Suomi NPP, NOAA-20, and NOAA-21 satellites. Suomi NPP launched on October 28, 2011. From an average altitude of 829 km, VIIRS scans a swath 3,060 km wide, which gives complete coverage of Earth every day. Raytheon designed and built the instrument.",
+    "Because the satellites orbit from pole to pole and scan a strip at a time, a night-lights picture is assembled from passes over the dark side of the planet rather than taken as one photograph. Earthdar's Earth at Night map reads NASA's daily VIIRS day/night band radiance layer through the GIBS imagery service, with a delay of about two days.",
+    "Night lights are a handy view of where people live and how cities spread, and they are one of the most recognizable pictures of Earth from space."
+  ],
+  "operator": "NASA and NOAA",
+  "started": "2011",
+  "website": {
+    "title": "NASA Worldview",
+    "url": "https://worldview.earthdata.nasa.gov/"
+  },
+  "credits": [
+    "NASA",
+    "NOAA",
+    "Raytheon (instrument builder)",
+    "NASA GIBS"
+  ],
+  "people": [],
+  "layers": [
+    "nightlights"
+  ],
+  "pages": [
+    "night-lights"
+  ],
+  "sources": [
+    {
+      "title": "Visible Infrared Imaging Radiometer Suite (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Visible_Infrared_Imaging_Radiometer_Suite"
+    },
+    {
+      "title": "NASA GIBS API documentation",
+      "url": "https://nasa-gibs.github.io/gibs-api-docs/"
+    }
+  ]
+}

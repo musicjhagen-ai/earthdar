@@ -1,0 +1,52 @@
+{
+  "title": "NOAA GFS Weather Model",
+  "seoTitle": "NOAA GFS Weather Model Explained | Earthdar",
+  "description": "The Global Forecast System is NOAA's free global weather model. It drives Earthdar's wind, temperature, rain and pressure forecast maps.",
+  "summary": "The GFS is NOAA's global weather model, run four times a day with forecasts up to 16 days ahead.",
+  "body": [
+    "A weather model is a computer simulation of the atmosphere. The Global Forecast System, or GFS, is the main American one, run by NOAA's National Centers for Environmental Prediction, with the Environmental Modeling Center maintaining it.",
+    "It starts from a picture of today's atmosphere, built by the Global Data Assimilation System, which blends observations into a 4D hybrid ensemble-variational analysis. It then calculates how winds, temperature, moisture and pressure will change. NOAA says it runs four times a day with 127 vertical layers, forecasts up to 16 days, and gives hourly output for the first 120 hours and 3-hourly after that. NOAA's page gives a grid spacing of about 13 km.",
+    "On June 12, 2019, the model moved to the FV3 dynamical core from the Geophysical Fluid Dynamics Laboratory (GFS v15), and GFS v16 followed on March 22, 2021, coupled with a global wave model. The GFS also seeds other NCEP regional, ocean and wave systems.",
+    "Because GFS data is in the public domain, many companies and agencies around the world build forecasts from it. It is also the basis of the ensemble system GEFS, which runs many slightly different versions of the forecast to show uncertainty.",
+    "Earthdar's forecast layers, such as wind, temperature, pressure, cloud cover and rain, are drawn from GFS output."
+  ],
+  "operator": "NOAA National Centers for Environmental Prediction",
+  "started": "2019 (FV3 version)",
+  "website": {
+    "name": "NOAA EMC: GFS",
+    "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
+  },
+  "credits": [
+    "NOAA National Centers for Environmental Prediction",
+    "NOAA Environmental Modeling Center",
+    "NOAA Geophysical Fluid Dynamics Laboratory",
+    "National Weather Service"
+  ],
+  "layers": [
+    "wind",
+    "temp",
+    "pressure",
+    "cloudcover",
+    "rain"
+  ],
+  "pages": [
+    "wind",
+    "temperature",
+    "rain-forecast",
+    "pressure",
+    "clouds",
+    "wind-gusts"
+  ],
+  "sources": [
+    {
+      "title": "NOAA EMC: GFS",
+      "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
+    },
+    {
+      "title": "Global Forecast System (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Global_Forecast_System"
+    }
+  ],
+  "slug": "noaa-gfs-weather-model",
+  "people": []
+}

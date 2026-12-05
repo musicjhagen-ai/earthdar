@@ -1,0 +1,70 @@
+{
+  "slug": "psk-reporter-ft8",
+  "title": "PSK Reporter and FT8: a map made by listeners",
+  "seoTitle": "PSK Reporter and FT8 Ham Radio Map Explained | Earthdar",
+  "description": "How amateur radio software reports which stations it hears to PSK Reporter, and how FT8 became the most popular mode behind the map.",
+  "summary": "Thousands of ham radio stations automatically report what they hear, and PSK Reporter turns those reports into a live map of radio propagation.",
+  "body": [
+    "The Radio Spots layer on Earthdar draws lines between amateur radio stations that heard each other in the last hour. The data come from PSK Reporter, a website that collects reception reports from amateur radio software such as WSJT and FLDIGI. Each report says which station was heard, where it was heard, on what band and mode, and how strong the signal was. Because the reports come from many listeners, the map is a real-time picture of where radio is actually traveling.",
+    "Most of the traffic on the map is FT8, a digital mode released in June 2017 as part of the WSJT software. Its name stands for Franke-Taylor design, 8-FSK modulation. Messages are 77 bits long and are sent in 15-second periods, with about 12.64 seconds of transmission and the rest left for decoding. The software can decode signals down to about minus 20 dB signal-to-noise ratio in a 2500 Hz bandwidth, which means signals far too weak to hear by ear. Within two years FT8 became the most widely used digital mode reported by automatic spotting networks such as PSK Reporter.",
+    "FT8 was created by Joe Taylor, K1JT, and Steve Franke, K9AN. Taylor also wrote the original WSJT program, first released in 2001 and open source since 2005, which can send reports straight to PSK Reporter. PSK Reporter was created by Philip Gladstone, N1DQ. The site says it is sponsored by NCDXF and by its users, and its server hosting is provided by Fast Serv Networks."
+  ],
+  "operator": "Philip Gladstone (N1DQ)",
+  "started": "",
+  "website": {
+    "name": "PSK Reporter",
+    "url": "https://pskreporter.info/"
+  },
+  "credits": [
+    "Philip Gladstone, N1DQ (creator of PSK Reporter)",
+    "Joe Taylor, K1JT, and Steve Franke, K9AN (FT8 and WSJT)",
+    "NCDXF, sponsor",
+    "Fast Serv Networks (hosting)",
+    "The amateur radio operators who send reports"
+  ],
+  "people": [
+    {
+      "name": "Philip Gladstone",
+      "role": "Creator of PSK Reporter (callsign N1DQ)",
+      "source": "https://en.wikipedia.org/wiki/PSK_Reporter"
+    },
+    {
+      "name": "Joe Taylor",
+      "role": "Co-creator of FT8 and author of the original WSJT software (callsign K1JT)",
+      "source": "https://en.wikipedia.org/wiki/FT8"
+    },
+    {
+      "name": "Steve Franke",
+      "role": "Co-creator of FT8 (callsign K9AN)",
+      "source": "https://en.wikipedia.org/wiki/FT8"
+    }
+  ],
+  "layers": [
+    "radio-spots"
+  ],
+  "pages": [
+    "ham-radio-spots"
+  ],
+  "sources": [
+    {
+      "title": "PSK Reporter map page",
+      "url": "https://pskreporter.info/pskmap.html"
+    },
+    {
+      "title": "Wikipedia: PSK Reporter",
+      "url": "https://en.wikipedia.org/wiki/PSK_Reporter"
+    },
+    {
+      "title": "Wikipedia: FT8",
+      "url": "https://en.wikipedia.org/wiki/FT8"
+    },
+    {
+      "title": "Wikipedia: WSJT (amateur radio software)",
+      "url": "https://en.wikipedia.org/wiki/WSJT_(amateur_radio_software)"
+    },
+    {
+      "title": "Web search results on PSK Reporter's creator and hosting",
+      "url": "https://pskreporter.info/"
+    }
+  ]
+}

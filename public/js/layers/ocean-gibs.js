@@ -46,4 +46,6 @@
       { name: "PACE", layer: "OCI_PACE_Chlorophyll_a", cm: "MODIS_Chlorophyll", level: 7, lag: 1 },
       { name: "Sentinel-3", layer: "S3A_OLCI_Chlorophyll_a", cm: "VIIRS_Chlorophyll", level: 7, lag: 2 },
     ] });
+  make({ id: "salinity", label: "Salinity", title: "Sea Surface Salinity from Satellite", kind: "field", help: "Salt in the sea surface, 8-day running mean (NASA SMAP)", count: 14, opacity: 0.9,
+    sources: [{ name: "SMAP", layer: "SMAP_L3_Sea_Surface_Salinity_CAP_8Day_RunningMean", cm: "SMAP_Sea_Surface_Salinity", level: 6, lag: 5 }] });
 })();

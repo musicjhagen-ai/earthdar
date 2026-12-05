@@ -221,6 +221,20 @@ export const LAYERS = {
   buoys:      { cat: "ocean", label: "Ocean Buoys", title: "Ocean Buoys: Waves, Wind and Water Temperature", ads: true },
   seaice:     { cat: "ocean", label: "Sea Ice", title: "Sea Ice Concentration and Extent", ads: true },
   chlorophyll: { cat: "ocean", label: "Chlorophyll", title: "Ocean Chlorophyll from Satellite", ads: true },
+  salinity:   { cat: "ocean", label: "Salinity", title: "Sea Surface Salinity from Satellite", ads: true },   // NASA SMAP (CAP) through GIBS, open data
+
+  // ======== niche rasters (niche.js; ozone, stratosphere and so2 are in gibs.js, salinity in ocean-gibs.js)
+  ozone:      { cat: "space", label: "Ozone Layer", title: "Ozone Layer: Total Ozone from Satellite", ads: true },   // NASA Aura OMI through GIBS
+  stratosphere: { cat: "space", label: "Stratosphere", title: "Stratosphere: Temperature and Ozone at 46 hPa", ads: true },   // NASA Aura MLS through GIBS
+  so2:        { cat: "hazards", label: "Volcanic SO2", title: "Volcanic Sulfur Dioxide from Satellite", ads: true },   // NASA OMPS through GIBS
+  "landslide-risk": { cat: "hazards", label: "Landslide Risk", title: "Global Landslide Hazard Map", ads: true },   // NASA SEDAC NDH through GIBS
+  "faults-us": { cat: "hazards", label: "US Faults", title: "US Quaternary Faults (USGS)", ads: true },   // USGS public domain
+  coralheat:  { cat: "ocean", label: "Coral Heat Stress", title: "Coral Reef Heat Stress and Bleaching Alerts", ads: true },   // NOAA Coral Reef Watch: "available for use without restriction", credit requested
+  mheatwave:  { cat: "ocean", label: "Marine Heatwaves", title: "Marine Heatwave Category Map", ads: true },   // same NOAA CRW terms
+  seafloor:   { cat: "ocean", label: "Seafloor Depth", title: "Seafloor Depth Map (GEBCO Bathymetry)", ads: false },   // GEBCO: attribution required; commercial-use wording not confirmed
+  seasurvey:  { cat: "ocean", label: "Seafloor Surveys", title: "Seafloor Mapping Coverage (Multibeam Surveys)", ads: false },   // NOAA NCEI terms page not read
+  glaciers:   { cat: "earth", label: "Glaciers", title: "Glacier Outlines of the World (RGI 7)", ads: false },   // RGI 7 is CC BY 4.0 per its docs, not verified here
+  aquifers:   { cat: "earth", label: "Aquifers", title: "Transboundary Aquifers of the World", ads: false },   // IGRAC: the WMS says no constraints, the data license is unverified
 
   // ======== official weather warnings worldwide (public/js/layers/warnings.js)
   warnings: { cat: "hazards", label: "World Warnings", title: "Weather Warnings Worldwide", ads: false },
@@ -230,7 +244,7 @@ export const LAYERS = {
 // which script file (public/js/layers/<name>.js) registers which layer: a map page loads only the files its layers need
 export const LAYER_FILES = {
   radar: ["radar"], hdradar: ["hdradar"],
-  gibs: ["satellite", "infrared", "satrain", "snow", "clouds", "fires", "sst", "aerosol", "truecolor", "nightlights"],
+  gibs: ["satellite", "infrared", "satrain", "snow", "clouds", "fires", "sst", "aerosol", "ozone", "stratosphere", "so2", "truecolor", "nightlights"],
   forecast: ["forecast"], nowcast: ["nowcast"], hazards: ["events", "gdacs", "storms", "alerts", "storm-warn"],
   space: ["aurora", "daynight", "satellites"], quakes: ["quakes"], flights: ["flights"],
   wind: ["wind", "temp", "pressure", "humidity", "cloudcover", "gusts"],
@@ -250,7 +264,8 @@ export const LAYER_FILES = {
   reference: ["plates", "timezones", "landcover"],
   ocean: ["waves", "swell", "waveperiod", "surf"],
   "ocean-tides": ["tides", "ca-tides", "buoys"],
-  "ocean-gibs": ["seaice", "chlorophyll"],
+  "ocean-gibs": ["seaice", "chlorophyll", "salinity"],
+  niche: ["coralheat", "mheatwave", "seafloor", "glaciers", "aquifers", "faults-us", "seasurvey", "landslide-risk"],
   warnings: ["warnings"],
 };
 
@@ -561,6 +576,58 @@ const PAGE_DEFS = [
     description: "Ocean chlorophyll map: daily chlorophyll from NASA satellites that shows where plankton and algae blooms, upwelling and productivity occur.",
     layers: ["chlorophyll"], extras: ["sst", "waves"], view: { center: [-30, 20], zoom: 1.9 },
     keywords: "plankton algae bloom phytoplankton ocean color productivity upwelling viirs pace chlorophyll map algal" },
+
+  { slug: "salinity", title: "Sea Surface Salinity Map", seoTitle: "Salinity Map: Sea Surface Salinity from Satellite | Earthdar", menu: "Salinity", cat: "ocean", tag: "Daily",
+    description: "Ocean salinity map: sea surface salinity from the NASA SMAP satellite as an 8-day running mean, showing river plumes, rain and evaporation.",
+    layers: ["salinity"], extras: ["sst", "chlorophyll", "seaice"], view: { center: [-30, 10], zoom: 1.9 },
+    keywords: "salt salty fresh water sea surface salinity smap psu amazon plume monsoon evaporation ocean map" },
+  { slug: "coral-bleaching", title: "Coral Bleaching Map", seoTitle: "Coral Bleaching Map: Reef Heat Stress and Alerts | Earthdar", menu: "Coral Bleaching", cat: "ocean", tag: "Daily",
+    description: "Coral bleaching map: daily reef heat stress as degree heating weeks and bleaching alert level from NOAA Coral Reef Watch, with a 2-week slider.",
+    layers: ["coralheat"], extras: ["mheatwave", "sst", "waves"], view: { center: [-150, 0], zoom: 1.9 },
+    keywords: "coral reef bleaching degree heating weeks dhw great barrier reef alert level heat stress noaa coral reef watch map" },
+  { slug: "marine-heatwaves", title: "Marine Heatwave Map", seoTitle: "Marine Heatwave Map: Ocean Heatwave Categories | Earthdar", menu: "Marine Heatwaves", cat: "ocean", tag: "Daily",
+    description: "Marine heatwave map: where the ocean is unusually hot, by category from moderate to extreme, updated daily from NOAA Coral Reef Watch.",
+    layers: ["mheatwave"], extras: ["coralheat", "sst", "seaice"], view: { center: [-40, 10], zoom: 1.9 },
+    keywords: "ocean heatwave marine heat wave category moderate strong severe extreme blob el nino sst anomaly noaa map" },
+  { slug: "seafloor-depth", title: "Seafloor Depth Map", seoTitle: "Seafloor Depth Map: Ocean Floor and Bathymetry | Earthdar", menu: "Seafloor Depth", cat: "ocean", tag: "Static",
+    description: "Seafloor depth map of the whole ocean floor from the GEBCO grid: trenches, ridges and shelves in color, with land height on the same scale.",
+    layers: ["seafloor"], extras: ["seasurvey", "plates", "quakes"], view: { center: [-30, 20], zoom: 1.9 },
+    keywords: "bathymetry ocean floor sea floor depth gebco trench mariana ridge abyssal plain continental shelf deepest ocean map" },
+  { slug: "seafloor-surveys", title: "Seafloor Survey Map", seoTitle: "Seafloor Survey Map: Multibeam Coverage | Earthdar", menu: "Seafloor Surveys", cat: "ocean", tag: "Static",
+    description: "Seafloor mapping map: where ships have surveyed the ocean floor with multibeam sonar, from the NOAA National Centers for Environmental Information.",
+    layers: ["seasurvey"], extras: ["seafloor", "plates"], view: { center: [-90, 30], zoom: 2.4 },
+    keywords: "multibeam sonar bathymetry survey coverage ncei noaa ocean mapping seabed mapped unmapped ship tracks map" },
+
+  // ================= Hazards and Earth (niche rasters)
+  { slug: "volcanic-so2", title: "Volcanic SO2 Map", seoTitle: "Volcanic SO2 Map: Sulfur Dioxide Plumes in Air | Earthdar", menu: "Volcanic SO2", cat: "hazards", tag: "Daily",
+    description: "Volcanic sulfur dioxide map: daily SO2 plumes high in the air from the NASA OMPS satellite, to see eruptions and degassing volcanoes worldwide.",
+    layers: ["so2"], extras: ["volcanoes", "aerosol", "stratosphere"], view: { center: [0, 15], zoom: 1.9 },
+    keywords: "volcano eruption sulfur dioxide so2 plume ash cloud degassing omps satellite stratosphere aviation map today" },
+  { slug: "landslide-risk", title: "Landslide Risk Map", seoTitle: "Landslide Risk Map: Global Landslide Hazard Zones | Earthdar", menu: "Landslide Risk", cat: "hazards", tag: "Static",
+    description: "Landslide risk map of the world: where slopes, rainfall, soils and earthquakes make landslides most likely, in 10 hazard classes from NASA SEDAC.",
+    layers: ["landslide-risk"], extras: ["quakes", "floodmap", "elevation"], view: { center: [90, 30], zoom: 2.4 },
+    keywords: "landslide hazard susceptibility mudslide slope mountain rainfall earthquake nasa sedac risk zones world map" },
+  { slug: "us-faults", title: "US Fault Lines Map", seoTitle: "US Fault Lines Map: Active Faults and Earthquakes | Earthdar", menu: "US Faults", cat: "hazards", tag: "Static",
+    description: "US fault lines map: the USGS Quaternary fault database, showing faults that moved in the last 1.6 million years, with live earthquakes on top.",
+    layers: ["faults-us"], extras: ["quakes", "plates", "landslide-risk"], view: { center: [-112, 38], zoom: 3.6 },
+    keywords: "fault lines san andreas cascadia usgs qfaults quaternary seismic hazard california nevada utah earthquake map united states" },
+  { slug: "glaciers", title: "Glacier Map of the World", seoTitle: "Glacier Map: Outlines of the World's Glaciers | Earthdar", menu: "Glaciers", cat: "earth", tag: "Static",
+    description: "Glacier map of the world: outlines of more than 270,000 glaciers from the Randolph Glacier Inventory and GLIMS, from the Alps to the Himalaya.",
+    layers: ["glaciers"], extras: ["seaice", "snow", "hillshade"], view: { center: [0, 62], zoom: 1.9 },
+    keywords: "glacier ice cap himalaya alps greenland patagonia alaska rgi glims inventory outlines melting map" },
+  { slug: "aquifers", title: "Aquifer Map", seoTitle: "Aquifer Map: Transboundary Groundwater Aquifers | Earthdar", menu: "Aquifers", cat: "earth", tag: "Static",
+    description: "Aquifer map of the world: the groundwater aquifers that lie under more than one country, from the IGRAC Transboundary Aquifers of the World map.",
+    layers: ["aquifers"], extras: ["drought", "rivers", "landcover"], view: { center: [20, 15], zoom: 1.9 },
+    keywords: "groundwater aquifer transboundary water basin igrac nubian guarani ogallala shared water border well map" },
+  // ================= Space (upper atmosphere)
+  { slug: "ozone-layer", title: "Ozone Layer Map", seoTitle: "Ozone Layer Map: Daily Ozone Hole Tracker | Earthdar", menu: "Ozone Layer", cat: "space", tag: "Daily",
+    description: "Ozone layer map: daily total ozone from the NASA Aura OMI satellite, showing the Antarctic ozone hole and the ozone column over any place on Earth.",
+    layers: ["ozone"], extras: ["stratosphere", "aurora"], view: { center: [0, -75], zoom: 2 },
+    keywords: "ozone hole antarctic dobson units total column omi aura stratosphere uv depletion nasa map today" },
+  { slug: "stratosphere", title: "Stratosphere Map: Polar Vortex", seoTitle: "Stratosphere Map: Polar Vortex and Ozone | Earthdar", menu: "Stratosphere", cat: "space", tag: "Daily",
+    description: "Stratosphere map: daily temperature and ozone at about 21 km from the NASA Aura MLS satellite, showing the polar vortex and sudden warmings.",
+    layers: ["stratosphere"], extras: ["ozone", "so2", "aurora"], view: { center: [0, 80], zoom: 1.9 },
+    keywords: "polar vortex sudden stratospheric warming mls aura 46 hpa upper atmosphere temperature ozone cold nasa map today" },
 
   // ================= Air
   { slug: "air-quality", title: "Air Quality Map: Live AQI and PM2.5", seoTitle: "Air Quality Map: Live AQI and PM2.5 Worldwide | Earthdar", menu: "Air Quality", cat: "air", tag: "Live",

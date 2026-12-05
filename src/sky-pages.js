@@ -136,7 +136,7 @@ export function skyPage(p, h) {
   const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => h.linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
   const below = '<div class="below" id="below">' +
-    '<section class="about" id="about"><details><summary><h2>About this page</h2></summary><div class="about-in">' + about.map((t) => "<p>" + esc(t) + "</p>").join("") + '<p class="data">Data from ' + cred.join(", ") + ".</p>" + faqHtml + "</div></details></section>" +
+    '<section class="about" id="about"><details><summary><h2>About this page</h2></summary><div class="about-in">' + about.map((t) => "<p>" + esc(t) + "</p>").join("") + '<p class="data">Data from ' + cred.join(", ") + ".</p>" + faqHtml + "</div></details></section>" + (h.techLinksFor ? h.techLinksFor(p.slug) : "") +
     '<section class="part" id="related"><h2>Related maps</h2>' + tiles(related.slice(0, 12)) + "</section>" +
     '<nav class="tabs back" aria-label="Back"><a href="#" data-top>Back to the top</a></nav></div>';
   const cfg = { slug: p.slug, title: p.title, cat: p.cat, layers: [], extras: [], view: { center: [0, 0], zoom: 0 }, params: {}, ads: p.ads, tool: p.tool, defs: {} };

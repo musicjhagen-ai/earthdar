@@ -1,0 +1,15 @@
+/* About the technology (src/tech-pages.js): article pages and their hub. Same look as the rest: sky blue, black rules, square. */
+.tc { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
+.tc-facts { width: 100%; border-collapse: collapse; margin: 12px 0 18px; }
+.tc-facts th[scope="row"] { width: 34%; text-align: left; vertical-align: top; }
+.tc-facts td { overflow-wrap: anywhere; }
+.tc-body p { line-height: 1.65; margin: 0 0 14px; }
+.tc .part { margin-top: 26px; }
+.tc-list { margin: 8px 0 0; padding-left: 22px; line-height: 1.7; }
+.tc-list li { overflow-wrap: anywhere; }
+.tc-src { opacity: .75; }
+.tc-tiles .tile { height: auto; align-items: flex-start; }
+.tc-tiles .tile .name { margin-top: 0; font-size: 1.05rem; }
+.tc-sum { margin-top: 10px; font-size: .88rem; line-height: 1.4; text-transform: none; }
+@media (max-width: 640px) { .tc { padding: 0 12px 32px; } .tc-facts th[scope="row"] { width: 38%; } }
+@media (max-width: 640px) { .head .tabs[aria-label="Technology"] > a { padding: 0 10px; font-size: .85rem; } }

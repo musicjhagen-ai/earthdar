@@ -1,0 +1,36 @@
+{
+  "slug": "drap-hf-absorption",
+  "title": "D-RAP: how solar activity absorbs shortwave radio",
+  "seoTitle": "D-RAP HF Radio Absorption Map Explained | Earthdar",
+  "description": "How NOAA's D-RAP model uses GOES X-ray and proton measurements to estimate where solar activity absorbs shortwave (HF) radio signals.",
+  "summary": "D-RAP estimates how much solar flares and particle storms absorb shortwave radio in the lower ionosphere.",
+  "body": [
+    "Shortwave (HF) radio, from 3 to 30 MHz, normally travels by reflecting near the peak of the ionosphere's F2 layer, about 300 kilometers up. On the way, the signal passes through a lower region called the D-region, roughly 50 to 90 kilometers high, and loses some strength there. The Ionosphere layer on Earthdar includes D-RAP, the D-Region Absorption Predictions, to show where solar activity is driving that loss.",
+    "D-RAP produces a global map of the highest frequency affected by at least 1 dB of absorption, polar maps for 10 dB absorption that are mainly driven by solar energetic particle events, and frequency maps from 5 to 30 MHz. At low latitudes, X-ray photons from solar flares cause rapid changes. At high latitudes, energetic particles control the absorption. The model relies on empirical relationships between those space measurements and the absorption observed. Its inputs are one-minute GOES X-ray flux and five-minute GOES proton flux.",
+    "The product is run by NOAA's Space Weather Prediction Center in Boulder, Colorado. The first release covered only the effect of solar flare X-rays. Release 2, which added energetic protons, moved into operations in 2009, and the web presentation was significantly improved in May 2011. The page also offers an attenuation bar graph, status messages and an estimated recovery clock.",
+    "On the map, a higher frequency value means that stronger absorption is reaching up to higher parts of the shortwave range."
+  ],
+  "operator": "NOAA Space Weather Prediction Center",
+  "started": "2009",
+  "website": {
+    "name": "NOAA SWPC: D-Region Absorption Predictions",
+    "url": "https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap"
+  },
+  "credits": [
+    "NOAA Space Weather Prediction Center",
+    "NOAA GOES satellite program"
+  ],
+  "people": [],
+  "layers": [
+    "radio-iono"
+  ],
+  "pages": [
+    "radio-propagation"
+  ],
+  "sources": [
+    {
+      "title": "NOAA SWPC: D-Region Absorption Predictions (D-RAP)",
+      "url": "https://www.spaceweather.gov/products/d-region-absorption-predictions-d-rap"
+    }
+  ]
+}
