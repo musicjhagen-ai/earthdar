@@ -263,7 +263,7 @@
     };
     const view = () => {
       const s = spec(), btn = !!(unitKey && s.unit), tail = s.unit && !btn ? (s.unit === "%" ? "%" : " " + s.unit) : "";
-      return { lo: s.text(s.stops[0][0]), hi: s.text(s.stops[s.stops.length - 1][0]) + tail + (s.extra ? "  " + s.extra.label : ""), unit: btn ? s.unit : "", onUnit: btn ? () => cycleUnit(ctx, unitKey) : null,
+      return { lo: (s.extra ? "Rain " : "") + s.text(s.stops[0][0]), hi: s.text(s.stops[s.stops.length - 1][0]) + tail + (s.extra ? " · " + s.extra.label.charAt(0).toUpperCase() + s.extra.label.slice(1) : ""),   // rain and snow: "Rain 0 [rain bar][snow bar] 3.1 · Snow" unit: btn ? s.unit : "", onUnit: btn ? () => cycleUnit(ctx, unitKey) : null,
         draw: (c) => { const g = c.getContext("2d"); g.fillStyle = "#eaf6ff"; g.fillRect(0, 0, c.width, c.height); if (s.extra) { bar(c, s.stops, s.pow, 0, 100); bar(c, s.extra.stops, s.pow, 104, 46); } else bar(c, s.stops, s.pow, 0, c.width); } };
     };
     const h = ctx.legend(view());

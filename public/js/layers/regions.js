@@ -87,7 +87,7 @@
     on(ctx) {
       const map = ctx.map, s = ctx.state;
       R.ensure(map, "ca-alerts", [
-        { id: "ca-alerts-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.35 } },
+        { id: "ca-alerts-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.55 } },
         { id: "ca-alerts-line", type: "line", paint: { "line-color": "#000", "line-width": 1 } },
       ], null, CA);
       R.show(map, ["ca-alerts-fill", "ca-alerts-line"], true);

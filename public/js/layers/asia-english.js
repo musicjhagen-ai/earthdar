@@ -140,7 +140,7 @@
       const map = ctx.map, s = ctx.state;
       s.byId = {};
       R.ensure(map, "in-alerts", [
-        { id: "in-alerts-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.4 } },
+        { id: "in-alerts-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.55 } },
         { id: "in-alerts-line", type: "line", paint: { "line-color": "#000", "line-width": 1 } },
       ], null, "NDMA SACHET (IMD and state agencies)");
       R.show(map, ["in-alerts-fill", "in-alerts-line"], true);

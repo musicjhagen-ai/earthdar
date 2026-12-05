@@ -43,6 +43,17 @@ function bad(message, status = 400) {
   return json({ error: message }, status, 0);
 }
 
+// The storms active now, with their tracks [[lon, lat, kt, mb, time]], from what the events job keeps in R2 (pipeline/events/build-events.mjs: IBTrACS,
+// NHC and JTWC). NOAA's IBTrACS "ACTIVE" file the Storm Tracks layer used to read in the browser is gone (404 since late 2026).
+async function activeStorms(env) {
+  const get = async (k) => { const o = await env.GFS.get(k); return o ? o.json() : null; };
+  const idx = await get("events/storms/index.json");
+  const act = ((idx && idx.storms) || []).filter((s) => s.active);
+  const recs = await Promise.all(act.map((s) => get("events/storms/" + s.year + "/" + s.slug + ".json").catch(() => null)));
+  const storms = recs.filter((r) => r && r.track && r.track.length).map((r) => ({ id: r.key, name: r.name, basin: r.basin, track: r.track, page: "/hurricanes/" + r.year + "/" + r.slug }));
+  return json({ storms, generated: idx && idx.generated }, 200, 600);
+}
+
 // Cache API wrapper: the same URL within `ttl` seconds is answered from Cloudflare's cache and never reaches the source.
 async function cached(request, ctx, ttl, make) {
   const cache = caches.default;
@@ -228,7 +239,8 @@ const inner = {
         case "/api/radar/maps": return await cached(request, ctx, 120, () => radarMaps(url, env));
         case "/api/sats": return await cached(request, ctx, 7200, () => sats(url));
         case "/api/orbits": return await orbitsRoute(request, env, ctx);   // the visible-pass pages' orbit file (src/orbits.js)
-        case "/api/iss": return await issRoute(request, env, ctx);   // the ISS element set for the site background (public/js/earthbg.js)
+        case "/api/iss": return await issRoute(request, env, ctx);
+        case "/api/storms/active": return await cached(request, ctx, 600, () => activeStorms(env));   // the Storm Tracks layer (public/js/layers/hazards.js)   // the ISS element set for the site background (public/js/earthbg.js)
         case "/api/point": return await cached(request, ctx, 600, () => point(url));
       }
       if (url.pathname.startsWith("/api/radar/tile/")) return await cached(request, ctx, 300, () => radarTile(url, env));

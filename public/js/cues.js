@@ -25,6 +25,11 @@
     };
     const l = mk("l"), r = mk("r");
     const place = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      // nothing to scroll (or the row is hidden): the triangles leave the layout, so an unseen one can never widen the page
+      const need = max > 2 && !!row.offsetParent;
+      l.style.display = r.style.display = need ? "" : "none";
+      if (!need) return;
       const bg = bgOf(row);
       for (const b of [l, r]) {
         b.style.top = row.offsetTop + row.clientTop + "px"; b.style.height = row.clientHeight + "px"; b.style.setProperty("--cue-bg", bg);
@@ -32,7 +37,6 @@
       // inside the row's border, so a framed row keeps its frame
       l.style.left = row.offsetLeft + row.clientLeft + "px";
       r.style.left = row.offsetLeft + row.clientLeft + row.clientWidth - r.offsetWidth + "px";
-      const max = row.scrollWidth - row.clientWidth;
       l.classList.toggle("on", max > 2 && row.scrollLeft > 2);
       r.classList.toggle("on", max > 2 && row.scrollLeft < max - 2);
     };

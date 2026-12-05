@@ -7,6 +7,7 @@
 // LAYER   id (the registry id used by the layer file; never renamed), cat, label (2-3 words, strip tab), title (full name, region spelled out),
 //         region (only for regional layers: [west, south, east, north] or a list of such boxes; the layer is offered on a page only while the
 //         user is looking at or around that area), ads (true only when every data source of the layer allows ad-supported use; when unsure false).
+//         base (optional, "light": the page whose first layer this is opens on the Light base map, so colored weather stands out; the visitor's own choice wins)
 //         noCommercial (true when the data license FORBIDS commercial use outright, not merely unconfirmed: a page with such a layer gets no Gear links)
 // PAGE    slug (URL /<slug>), title (H1 and <title>), menu (2-3 words), description (one plain sentence, the meta description), cat,
 //         layers (switched on when the page opens), extras (related layers offered as tabs; regional ones only near their region),
@@ -54,32 +55,32 @@ const FI = [19.5, 59.5, 32, 70.2], NO = [4, 57.5, 31.5, 71.5], NL = [3.2, 50.7, 
 
 export const LAYERS = {
   // ---- weather
-  radar:      { cat: "weather", label: "Radar", title: "Live Weather Radar", ads: true },                  // LibreWXR API data: CC BY 4.0, "no ban on commercial use" (librewxr.net/terms, 2026-11-17); credit "Weather data via LibreWXR (librewxr.net)"; Italian (DPC) tiles CC BY-SA 4.0
-  hdradar:    { cat: "weather", label: "HD Radar", title: "High-Resolution Weather Radar", ads: true },   // NOAA public domain, ECCC OGL-Canada, DWD GeoNutzV, JMA open license
+  radar:      { base: "light", cat: "weather", label: "Radar", title: "Live Weather Radar", ads: true },                  // LibreWXR API data: CC BY 4.0, "no ban on commercial use" (librewxr.net/terms, 2026-11-17); credit "Weather data via LibreWXR (librewxr.net)"; Italian (DPC) tiles CC BY-SA 4.0
+  hdradar:    { base: "light", cat: "weather", label: "HD Radar", title: "High-Resolution Weather Radar", ads: true },   // NOAA public domain, ECCC OGL-Canada, DWD GeoNutzV, JMA open license
   satellite:  { cat: "weather", label: "Satellite", title: "Live Satellite Imagery", ads: true },
   infrared:   { cat: "weather", label: "Infrared", title: "Infrared Satellite Imagery", ads: true },
   satrain:    { cat: "weather", label: "Satellite Rain", title: "Satellite Rain Rate (IMERG)", ads: true },
-  snow:       { cat: "weather", label: "Snow Cover", title: "Snow Cover from Satellite", ads: true },
+  snow:       { base: "light", cat: "weather", label: "Snow Cover", title: "Snow Cover from Satellite", ads: true },
   clouds:     { cat: "weather", label: "Observed Clouds", title: "Observed Cloud Cover from Satellite", ads: true },
   forecast:   { cat: "weather", label: "Point Forecast", title: "Weather Forecast for Any Place", ads: true },    // MET Norway: CC BY 4.0 / NLOD
-  nowcast:    { cat: "weather", label: "Rain Soon", title: "Rain in the Next 2 Hours", ads: true },         // built from the LibreWXR radar (CC BY 4.0, commercial use allowed)
-  wind:       { cat: "weather", label: "Wind", title: "Wind Forecast Map", ads: true },
+  nowcast:    { base: "light", cat: "weather", label: "Rain Soon", title: "Rain in the Next 2 Hours", ads: true },         // built from the LibreWXR radar (CC BY 4.0, commercial use allowed)
+  wind:       { base: "light", cat: "weather", label: "Wind", title: "Wind Forecast Map", ads: true },
   temp:       { cat: "weather", label: "Temperature", title: "Air Temperature Forecast", ads: true },
   pressure:   { cat: "weather", label: "Pressure", title: "Sea-Level Pressure and Isobars", ads: true },
   humidity:   { cat: "weather", label: "Humidity", title: "Relative Humidity Forecast", ads: true },
   cloudcover: { cat: "weather", label: "Cloud Forecast", title: "Cloud Cover Forecast", ads: true },
-  gusts:      { cat: "weather", label: "Gusts", title: "Wind Gust Forecast", ads: true },
-  rain:       { cat: "weather", label: "Rain & Snow", title: "Rain and Snow Forecast", ads: true },
+  gusts:      { base: "light", cat: "weather", label: "Gusts", title: "Wind Gust Forecast", ads: true },
+  rain:       { base: "light", cat: "weather", label: "Rain & Snow", title: "Rain and Snow Forecast", ads: true },
   feels:      { cat: "weather", label: "Feels Like", title: "Feels-Like Temperature", ads: true },
   dewpoint:   { cat: "weather", label: "Dew Point", title: "Dew Point and Wet-Bulb Temperature", ads: true },
   snowlevel:  { cat: "weather", label: "Snow Level", title: "Snow Level and Freezing Level", ads: true },
   snowdepth:  { cat: "weather", label: "Snow Depth", title: "Snow Depth Forecast", ads: true },
-  visibility: { cat: "weather", label: "Visibility", title: "Visibility, Fog Risk and Cloud Base", ads: true },
-  cape:       { cat: "weather", label: "Storm Energy", title: "Thunderstorm Energy (CAPE)", ads: true },
-  jet:        { cat: "weather", label: "Jet Stream", title: "Jet Stream Wind Map", ads: true },
+  visibility: { base: "light", cat: "weather", label: "Visibility", title: "Visibility, Fog Risk and Cloud Base", ads: true },
+  cape:       { base: "light", cat: "weather", label: "Storm Energy", title: "Thunderstorm Energy (CAPE)", ads: true },
+  jet:        { base: "light", cat: "weather", label: "Jet Stream", title: "Jet Stream Wind Map", ads: true },
   thickness:  { cat: "weather", label: "Thickness", title: "Thickness and 500 hPa Height", ads: true },
-  "hk-rain":  { cat: "weather", label: "Hong Kong Rain", title: "Hong Kong Rain Forecast", region: [112.5, 21, 116, 24], ads: false, noCommercial: true },   // HKO: commercial use needs written permission
-  "sg-rain":  { cat: "weather", label: "Singapore Rain", title: "Singapore Rain Gauges and Forecast", region: [102.5, 0.5, 105.2, 2.3], ads: false },   // data.gov.sg wording to confirm
+  "hk-rain":  { base: "light", cat: "weather", label: "Hong Kong Rain", title: "Hong Kong Rain Forecast", region: [112.5, 21, 116, 24], ads: false, noCommercial: true },   // HKO: commercial use needs written permission
+  "sg-rain":  { base: "light", cat: "weather", label: "Singapore Rain", title: "Singapore Rain Gauges and Forecast", region: [102.5, 0.5, 105.2, 2.3], ads: false },   // data.gov.sg wording to confirm
 
   // ---- hazards
   quakes:     { cat: "hazards", label: "Earthquakes", title: "Live Earthquake Map", ads: true },
@@ -330,7 +331,7 @@ const PAGE_DEFS = [
     keywords: "storm gale squall wind gust map" },
   { slug: "weather-forecast", title: "World Weather Forecast Map", seoTitle: "Weather Forecast Map: Click Any Place on Earth | Earthdar", menu: "Forecast", cat: "weather", tag: "Click",
     description: "Weather forecast map of the world: click any place on Earth for the next 24 hours of temperature, wind, humidity, pressure, cloud and rain.",
-    layers: ["forecast"], extras: ["temp", "rain", "wind"], view: { center: [10, 30], zoom: 2.0 },
+    layers: ["forecast"], extras: ["temp", "rain", "wind"], on: ["temp"], view: { center: [10, 30], zoom: 2.0 },
     keywords: "hourly local point forecast city weather map by" },
   { slug: "upper-air", title: "500 hPa and Thickness Maps", seoTitle: "500 hPa Map and Thickness Chart: Upper Air Maps | Earthdar", menu: "Upper Air", cat: "weather", tag: "Forecast",
     description: "Upper air maps: 500 hPa height and 1000-500 hPa thickness charts with the 540 dam rain-snow line, from the NOAA GFS model.",
@@ -563,8 +564,8 @@ const PAGE_DEFS = [
     layers: ["aq-stations"], extras: ["aq-sensors", "smoke", "no2", "aerosol", "fire-detections", "sg-air"], view: { center: [-30, 42], zoom: 2.2 },
     keywords: "aqi pm2.5 pm10 pollution smog ozone airnow us aqi uk-air defra aqhi canada haze air quality index near me" },
   { slug: "smoke-and-dust", title: "Smoke and Dust Map", menu: "Smoke & Dust", cat: "air", tag: "Daily",
-    description: "Wildfire smoke and desert dust plumes across the world from the OMI aerosol index, with NOAA smoke polygons and fire hotspots.",
-    layers: ["aerosol"], extras: ["smoke", "fire-detections", "fires", "firewx", "aq-stations"], view: { center: [-20, 22], zoom: 1.9 }, params: { aerosol: { source: 1 } },
+    description: "Wildfire smoke and desert dust plumes across the world from MODIS and OMI satellite aerosol data, with NOAA smoke polygons and fire hotspots.",
+    layers: ["aerosol"], extras: ["smoke", "fire-detections", "fires", "firewx", "aq-stations"], view: { center: [-20, 22], zoom: 1.9 },
     keywords: "saharan dust haze plume wildfire smoke omi" },
   { slug: "singapore-air-quality", title: "Singapore Air Quality Map", seoTitle: "Singapore Air Quality Map: Live PSI and PM2.5 | Earthdar", menu: "Singapore Air", cat: "air", tag: "Live",
     description: "Singapore air quality map: PSI and PM2.5 by region from the National Environment Agency.",

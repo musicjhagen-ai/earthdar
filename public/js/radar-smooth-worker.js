@@ -23,7 +23,11 @@ function ramp(colors) {
   }
   return lut;
 }
-const RAIN_LUT = ramp(RAIN), SNOW_LUT = ramp(SNOW);
+// what the map shows (the stock colors above only tell snow from rain): light rain green, then yellow, orange, red and magenta, so the lightest rain
+// stands out on a blue sea and a pale land alike; snow light to deep blue-violet. The legend in layers/radar.js uses the same colors.
+const RAIN_SHOW = [0x8fd97a, 0x4cbb3f, 0x23992c, 0x127a22, 0xf5e23a, 0xffbf1f, 0xff8c00, 0xff5a00, 0xe01b12, 0xa8070b, 0xff74d4, 0xf23cc4, 0xd010b0, 0xa0009a, 0x6e0080];
+const SNOW_SHOW = [0xc9d6ff, 0xa8bdff, 0x89a4ff, 0x6c8bff, 0x5876f5, 0x4662e6, 0x3650d6, 0x2a40c4, 0x2032b0, 0x18269c, 0x121c88, 0x0d1474, 0x0a0f62, 0x070a50];
+const RAIN_LUT = ramp(RAIN_SHOW), SNOW_LUT = ramp(SNOW_SHOW);
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const ALPHA = new Uint8ClampedArray(192);
 for (let i = 0; i < 192; i++) { const d = i / 2; ALPHA[i] = 255 * (0.62 + 0.36 * smooth(10, 40, d)); }   // light drizzle is see-through, heavy rain nearly solid

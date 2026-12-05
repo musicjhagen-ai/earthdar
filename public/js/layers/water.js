@@ -51,7 +51,7 @@
         }
         show(map, [FILL, LINE, DOT], true);
         const cols = mode === "tap" ? TAP : PFC;
-        s.legend = ctx.legend({ key: S, lo: mode === "tap" ? "No violations" : "No result", hi: mode === "tap" ? "6 or more" : "Above 4 ppt", grad: bands(cols.map((c) => c[0])) });
+        s.legend = ctx.legend({ key: S, lo: mode === "tap" ? "No violations" : "No result", hi: mode === "tap" ? "6 or more" : "Above 4 ppt", grad: bands((mode === "tap" ? cols : [PFC[0], PFC[1], PFC[2], PFC[4], PFC[3]]).map((c) => c[0])) });   // PFAS: red (PFOA/PFOS at or above 4 ppt) ends the bar, next to its label
         s.mode = "all";
         s.bar = ctx.filters([mode === "tap"
           ? { key: "f", label: "Which water systems", value: "all", options: [["all", "All"], ["viol", "Violations", { color: TAP[2][0] }]], onChange: (v) => { s.mode = v; apply(); } }

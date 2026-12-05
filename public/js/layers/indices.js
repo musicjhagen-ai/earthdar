@@ -116,7 +116,7 @@
         legend: () => ({ stops: VIS, pow: 2, text: (v) => nf(v * factor("vis")), unit: unitLabel("vis") }) },
       { key: "fog", label: "Fog risk", prod: "fog", ramp: FOG, title: "Fog risk",
         popup: (v) => Math.round(v) + " of 100 · " + cat(v, [[15, "low"], [40, "moderate"], [70, "high"], [999, "very high"]]),
-        legend: () => ({ stops: FOG, text: plain, unit: "" }) },
+        legend: () => ({ stops: FOG, text: (v) => (v <= FOG[0][0] ? "Low" : "High"), unit: "" }) },
       { key: "base", label: "Cloud base", prod: "cloudbase", ramp: CLOUDBASE, pow: 2, unitKey: "alt", title: "Cloud base",
         popup: (v) => (v > 7000 ? "No low cloud: dry air" : fmtAlt(v, prefs.alt === "ft" ? 100 : 10) + " above the ground"),
         legend: () => ({ stops: CLOUDBASE, pow: 2, text: altText, unit: unitLabel("alt") }) },
@@ -132,7 +132,7 @@
         legend: () => ({ stops: CAPE, pow: 2, text: plain, unit: "J/kg" }) },
       { key: "risk", label: "Thunder risk", prod: "thunder", ramp: THUNDER, title: "Thunder risk",
         popup: (v) => cat(v, [[10, "None"], [25, "Low"], [50, "Moderate"], [75, "High"], [999, "Extreme"]]) + " (" + Math.round(v) + " of 100)",
-        legend: () => ({ stops: THUNDER, text: plain, unit: "" }) },
+        legend: () => ({ stops: THUNDER, text: (v) => (v <= THUNDER[0][0] ? "Low" : "High"), unit: "" }) },
     ],
   });
 
@@ -230,7 +230,7 @@
       const score = Math.round(clamp(q * (1 - 0.65 * M.illum * clamp(Math.sin(ma * RAD) / 0.34, 0, 1)), 0, 100));
       return score + " of 100 · " + cat(score, [[25, "poor"], [50, "fair"], [75, "good"], [999, "excellent"]]) + (sa > -18 ? "<br>Not fully dark yet" : "") + "<br>" + moon;
     },
-    legend: () => ({ stops: STAR, text: plain, unit: "" }),
+    legend: () => ({ stops: STAR, text: (v) => (v <= STAR[0][0] ? "Poor" : "Excellent"), unit: "" }),   // the score of the popup: poor, fair, good, excellent
     extra(ctx, api) {
       const f = ctx.filters([], { readout: true });
       let date = null;

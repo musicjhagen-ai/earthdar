@@ -218,7 +218,7 @@
       const map = ctx.map, s = ctx.state;
       s.byId = {};
       R.ensure(map, "nz-alerts", [
-        { id: "nz-alerts-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.35 } },
+        { id: "nz-alerts-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.55 } },
         { id: "nz-alerts-line", type: "line", paint: { "line-color": "#000", "line-width": 1 } },
       ], null, NZ_CREDIT);
       R.show(map, ["nz-alerts-fill", "nz-alerts-line"], true);

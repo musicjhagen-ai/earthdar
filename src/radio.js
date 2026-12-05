@@ -80,7 +80,7 @@ async function spotsFresh(url, env) {
   const [lo, hi] = BANDS[band];
   const q = `flowStartSeconds=-3600&rronly=1&noactive=1&rptlimit=6000&frange=${lo}-${hi}` + (env && env.RADIO_CONTACT ? `&appcontact=${encodeURIComponent(env.RADIO_CONTACT)}` : "");
   const res = await fetch(`https://retrieve.pskreporter.info/query?${q}`, { headers: { "user-agent": UA, "accept-encoding": "gzip" } });
-  if (!res.ok) return bad("spot source unavailable", 502);
+  if (!res.ok) return bad("spot source unavailable (" + res.status + ")", 502);
   const xml = await res.text();
   const pairs = new Map();   // one line per sender and receiver: the newest report
   let total = 0, newest = 0;

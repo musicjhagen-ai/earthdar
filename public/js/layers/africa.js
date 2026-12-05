@@ -72,7 +72,7 @@
       const map = ctx.map, s = ctx.state;
       s.byId = {};
       R.ensure(map, "af-alerts", [
-        { id: "af-alerts-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.4 } },
+        { id: "af-alerts-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": 0.55 } },
         { id: "af-alerts-line", type: "line", paint: { "line-color": "#000", "line-width": 1 } },
       ], null, "WMO Alert Hub, issuing national agency named on each alert");
       R.show(map, ["af-alerts-fill", "af-alerts-line"], true);

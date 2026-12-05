@@ -468,10 +468,14 @@
       const es = [...cm.getElementsByTagName("ColorMapEntry")].filter((e) => e.getAttribute("transparent") !== "true" && e.getAttribute("nodata") !== "true");
       if (es.length < 2) throw new Error("colormap");
       const nums = (e) => (e.getAttribute("value") || "").replace(/[\[\]()]/g, "").split(",").map(Number).filter(isFinite);
-      const f = nums(es[0]), l = nums(es[es.length - 1]), fmt = (v) => (Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100));
+      const f = nums(es[0]), fmt = (v) => (Math.abs(v) >= 100 ? Math.round(v).toLocaleString(LOCALE) : String(Math.round(v * 100) / 100));
+      // the last entry is often an open-ended cap (999999, 1e9 ...): then the bar ends at the last real step, shown with a "+"
+      let l = nums(es[es.length - 1]), plus = "";
+      const l2 = es.length > 2 ? nums(es[es.length - 2]) : [];
+      if (l.length && l2.length && Math.abs(l[l.length - 1]) > 20 * Math.max(1, Math.abs(l2[l2.length - 1]))) { l = [l2[l2.length - 1]]; plus = "+"; }
       const units = cm.getAttribute("units") || "", n = Math.min(es.length, 48), cols = [];
       for (let i = 0; i < n; i++) cols.push("rgb(" + es[Math.round(i * (es.length - 1) / (n - 1))].getAttribute("rgb") + ")");
-      return { lo: f.length ? fmt(f[0]) : tr("ui.low", "Low"), hi: (l.length ? fmt(l[l.length - 1]) : tr("ui.high", "High")) + (units ? " " + units : ""), grad: "linear-gradient(90deg," + cols.join(",") + ")" };
+      return { lo: f.length ? fmt(f[0]) : tr("ui.low", "Low"), hi: (l.length ? fmt(l[l.length - 1]) + plus : tr("ui.high", "High")) + (units ? " " + units : ""), grad: "linear-gradient(90deg," + cols.join(",") + ")" };
     }));
   }
   function legend(ctx, spec) {

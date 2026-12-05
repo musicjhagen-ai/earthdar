@@ -120,7 +120,8 @@
       show(map, ["volc-us", "volc-erupt"], true);
       const now = new Date().getUTCFullYear();
       s.erupt = []; s.us = []; s.byId = new Map(); s.years = ["10", "50", "100"].includes(ctx.store.get("volc.years", "10")) ? ctx.store.get("volc.years", "10") : "10";
-      s.legend = ctx.legend({ lo: "VEI 0", hi: "VEI 5+", grad: bands(VEI_COL.slice(0, 6)) });
+      s.legend = ctx.legend({ lo: "VEI ?", hi: "VEI 5+", grad: bands(["#868e96"].concat(VEI_COL.slice(1, 6))) });   // eruptions: gray when the size is not known
+      s.legend2 = ctx.legend({ key: "volc-alert", lo: "US alert", hi: "Red", grad: bands([ALERT.GREEN[0], ALERT.YELLOW[0], ALERT.ORANGE[0], ALERT.RED[0]]) });   // US volcanoes: the USGS alert color
       s.filters = ctx.filters([{ key: "years", label: "Eruptions of the last", value: s.years, options: [["10", "10 years"], ["50", "50 years"], ["100", "100 years"]], onChange: (v) => { s.years = v; ctx.store.set("volc.years", v); loadEruptions(v).catch(() => ctx.notice("Eruption data unavailable")); } }], { readout: true });
       s.filters.readout("--");
       const eItem = (f) => {
@@ -176,7 +177,7 @@
       const open = (e) => { const it = s.byId.get(e.features[0].properties.id); if (!it) return; if (it.listed) ctx.openItem(it.id); else ctx.detail(Object.assign({ lngLat: it.lngLat }, it.detail)); };
       s.un = [ctx.pointer("volc-erupt", open), ctx.pointer("volc-us", open)];
     },
-    off(ctx) { const s = ctx.state; (s.un || []).forEach((f) => f()); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["volc-us", "volc-erupt"], false); },
+    off(ctx) { const s = ctx.state; (s.un || []).forEach((f) => f()); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); if (s.legend2) s.legend2.remove(); show(ctx.map, ["volc-us", "volc-erupt"], false); },
   });
 
   /* ---------- tsunami alerts: PTWC and NTWC bulletins (NWS API), NCEI tsunami history, DART buoys ---------- */

@@ -2,6 +2,8 @@
    One layer for seven pages (src/seasonal.js): params.kind = hottest | coldest | windiest | rainiest | snowiest | waves | quakes.
    Data: /data/gfs/extremes/latest.json, written every hour by pipeline/extremes/build-extremes.mjs (schema and sources: the top of that file). The same list is also drawn
    as a table under the map (the box <div id="xt"> that build-pages.mjs puts there), so the page reads like a page without the map. Nothing is computed here but units. */
+// was there a view in the address when the page OPENED (a shared link)? core.js writes the view into the address as soon as the map loads, so this is read now
+var OPENED_WITH_VIEW = /view=/.test(location.hash);
 Earthdar.register({
   id: "extremes", cat: "weather", label: "Extremes", title: "Weather Extremes Right Now", kind: "points", help: "The top 10 of the hottest, coldest, windiest, rainiest and snowiest places, the highest waves and the biggest quakes",
   on(ctx) {
@@ -49,7 +51,7 @@ Earthdar.register({
     const lum = (h) => { const c = hex(h); return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; };
     const quakeColor = (d) => (d < 70 ? "#ffd000" : d < 300 ? "#ff7a00" : d < 700 ? "#d1001f" : "#6a0013");
 
-    s.data = null; s.items = []; s.hadView = /view=/.test(location.hash);   // a link that carries its own view is not moved the first time
+    s.data = null; s.items = []; s.hadView = OPENED_WITH_VIEW;   // a link that carries its own view is not moved the first time
     const SRC = "extremes", DOTS = "extremes-dots", NUM = "extremes-num", RING = "extremes-ring", VAL = "extremes-val";
     if (!map.getSource(SRC)) {
       map.addSource(SRC, { type: "geojson", data: { type: "FeatureCollection", features: [] } });

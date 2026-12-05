@@ -146,7 +146,7 @@
   const WIND = [["kt", 1, "kt"], ["mph", 1.15078, "mph"], ["km/h", 1.852, "km/h"]];
   const nice = (n) => (/^(UNNAMED|NOT[_ ]NAMED)$/i.test(n || "") || !n ? "Unnamed" : n.toLowerCase().replace(/(^|[ -])(\w)/g, (m, a, b) => a + b.toUpperCase()));
   Earthdar.register({
-    id: "storms", cat: "hazards", label: "Storm Tracks", title: "Hurricane, Typhoon and Cyclone Tracks", kind: "points", help: "Active hurricanes, typhoons and cyclones worldwide (NOAA IBTrACS)",
+    id: "storms", cat: "hazards", label: "Storm Tracks", title: "Hurricane, Typhoon and Cyclone Tracks", kind: "points", help: "Active hurricanes, typhoons and cyclones worldwide (NOAA IBTrACS, NHC and JTWC)",
     async on(ctx) {
       const map = ctx.map, s = ctx.state;
       s.unit = Math.max(0, WIND.findIndex((u) => u[0] === ctx.store.get("storms.unit", "kt"))); s.list = [];
@@ -175,23 +175,20 @@
       }
       async function load() {
         try {
-          const r = await fetch("https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ACTIVE.list.v04r01.csv");
-          if (!r.ok) throw new Error(r.status);
-          const txt = await r.text();
+          // the storms active now and their tracks, from the site's events job (NOAA IBTrACS, NHC and JTWC; src/worker.js /api/storms/active)
+          const d = await ctx.getJSON("/api/storms/active");
           if (!ctx.isOn()) return;
-          const rows = txt.trim().split("\n").slice(2).map((r) => r.split(","));
-          const by = {};
-          rows.forEach((c) => { (by[c[0]] = by[c[0]] || []).push(c); });
           const feats = [];
           s.list = [];
-          Object.values(by).forEach((pts) => {
-            pts.sort((a, b) => (a[6] < b[6] ? -1 : 1));
-            const last = pts[pts.length - 1], t = new Date(last[6].replace(" ", "T") + "Z");
-            if (Date.now() - t.getTime() > 10 * 864e5) return;   // finished storms
-            const kt = Number(last[23]) || Number(last[10]) || 0, c = ssOf(kt);
-            feats.push({ type: "Feature", geometry: { type: "LineString", coordinates: pts.map((c) => [Number(c[9]), Number(c[8])]).filter((c) => isFinite(c[0]) && isFinite(c[1])) }, properties: { now: 0 } });
-            feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [Number(last[9]), Number(last[8])] }, properties: { now: 1, id: last[0], name: (last[5] || "UNNAMED"), kt, cls: c[2], color: c[1], pres: last[24] || last[11] || "", time: t.toISOString() } });
-            s.list.push({ id: last[0], name: last[5], basin: last[3], lat: Number(last[8]), lon: Number(last[9]), kt, cls: c[2], color: c[1], pres: (last[24] || last[11] || "").trim(), time: t.toISOString() });
+          (d.storms || []).forEach((st) => {
+            const pts = st.track.filter((c) => isFinite(c[0]) && isFinite(c[1]));
+            if (!pts.length) return;
+            const last = pts[pts.length - 1], t = new Date(last[4]);
+            if (Date.now() - t.getTime() > 10 * 864e5) return;   // no position for 10 days: finished
+            const kt = Number(last[2]) || 0, c = ssOf(kt), pres = last[3] ? String(last[3]) : "";
+            feats.push({ type: "Feature", geometry: { type: "LineString", coordinates: pts.map((c) => [c[0], c[1]]) }, properties: { now: 0 } });
+            feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [last[0], last[1]] }, properties: { now: 1, id: st.id, name: st.name || "UNNAMED", kt, cls: c[2], color: c[1], pres, time: t.toISOString() } });
+            s.list.push({ id: st.id, name: st.name, basin: st.basin, lat: last[1], lon: last[0], kt, cls: c[2], color: c[1], pres, time: t.toISOString() });
           });
           map.getSource("storms").setData({ type: "FeatureCollection", features: feats });
           ctx.notice(""); publish();
@@ -394,7 +391,7 @@
       const map = ctx.map, s = ctx.state;
       s.sev = ctx.store.get("alerts.sev", "Extreme,Severe"); if (!["Extreme,Severe", "Extreme,Severe,Moderate"].includes(s.sev)) s.sev = "Extreme,Severe";
       ensure(map, "alerts", [
-        { id: "alerts-fill", type: "fill", paint: { "fill-color": ["match", ["get", "severity"], "Extreme", "#e03131", "Severe", "#f76707", "#f59f00"], "fill-opacity": 0.35 } },
+        { id: "alerts-fill", type: "fill", paint: { "fill-color": ["match", ["get", "severity"], "Extreme", "#e03131", "Severe", "#f76707", "#f59f00"], "fill-opacity": 0.5 } },
         { id: "alerts-line", type: "line", paint: { "line-color": "#000", "line-width": 1 } },
       ]);
       show(map, ["alerts-fill", "alerts-line"], true);

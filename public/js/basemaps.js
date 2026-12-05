@@ -153,7 +153,7 @@
       fetchStyle(byId("streets").url).then((j) => { if (cur === "streets") baseSrc = new Set(Object.keys(j.sources)); }).catch(() => {});
       watchSatellite();
       mount();
-      const saved = (window.Earthdar.store.get("base", "streets") || "streets");
+      const saved = window.Earthdar.store.get("base", "") || (window.Earthdar.page && window.Earthdar.page.base) || "streets";   // the visitor's choice, else the page's (the Light map under colored weather)
       const want = pending ? pending[0] : saved;
       if (byId(want) && want !== "streets") set(want, pending ? pending[1] : { remember: false });
     };

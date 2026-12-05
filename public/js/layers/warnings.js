@@ -76,7 +76,7 @@
         map.addSource("warn-pt", { type: "geojson", data: empty() });
         const col = ["match", ["get", "sv"], 4, COL[4], 3, COL[3], 2, COL[2], COL[1]];
         const R = ["+", 4.5, ["min", 8, ["*", 1.7, ["sqrt", ["get", "n"]]]]];
-        map.addLayer({ id: "warn-fill", type: "fill", source: "warn-poly", paint: { "fill-color": col, "fill-opacity": 0.4 } });
+        map.addLayer({ id: "warn-fill", type: "fill", source: "warn-poly", paint: { "fill-color": col, "fill-opacity": 0.5 } });
         map.addLayer({ id: "warn-line", type: "line", source: "warn-poly", paint: { "line-color": "#000", "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.8, 8, 1.6] } });
         map.addLayer({ id: "warn-dot", type: "circle", source: "warn-pt", filter: ["any", ["!=", ["get", "d"], 1], ["<", ["zoom"], 6]],
           paint: { "circle-color": col, "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, ["*", 0.8, R], 8, ["*", 1.3, R]], "circle-stroke-color": "#000", "circle-stroke-width": 1.5, "circle-opacity": 0.95 } });
