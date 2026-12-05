@@ -79,7 +79,9 @@ export function label(key, k) {
 
 /** a breakdown table: rows with estimates, share of `total` and the sort the owner picked (by "name" or "count", "asc" or "desc") */
 export function tableRows(rows, key, metric, mode, total, sortBy = "count", dir = "desc") {
-  const out = (rows || []).map((r) => { const e = est(r, mode), c = metric === "visits" ? e.v : e.n; return { k: r.k, name: label(key, r.k), c, share: total > 0 ? c / total : 0 }; });
+  const out = (rows || []).map((r) => { const e = est(r, mode), c = metric === "visits" ? e.v : e.n; return { k: r.k, name: label(key, r.k), c, share: total > 0 ? c / total : 0 }; })
+    // no empty rows, and the site itself is not a referrer (moving between Earthdar pages)
+    .filter((r) => r.c > 0 && !(key === "referrer" && /^(www\.)?earthdar\.com$/i.test(String(r.k || ""))));
   const sign = dir === "asc" ? 1 : -1;
   out.sort((a, b) => sign * (sortBy === "name" ? a.name.localeCompare(b.name, "en-US", { numeric: true, sensitivity: "base" }) || a.c - b.c : a.c - b.c || b.name.localeCompare(a.name)));
   return out;
