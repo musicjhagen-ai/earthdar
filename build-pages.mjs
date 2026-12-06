@@ -27,6 +27,7 @@ import { CITIES } from "./src/cities.js";
 import { REGIONS, radarOf, regionBySlug } from "./src/radar-regions.js";
 import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
 import { pageProducts, layersOf } from "./src/products.js";
+import { LAYER_INFO } from "./src/layer-info/index.js";   // what each layer shows, where its data is from and how it works: the cards under the map (public/js/layer-info.js shows the ones that are on)
 import { linksHtml } from "./src/events.js";
 import { yearsNow, meteorEvents, meteorPage, solarEvents, solarPage, lunarEvents, lunarPage, meteorHub, eclipseHub } from "./src/sky-events.js";
 import { feedLinks } from "./src/today.js";   // Today on Earth: the Atom feed links in the <head> of the pages that have a feed (the page shell is in shells() below)
@@ -279,11 +280,18 @@ function renderMap(s) {
   const noscript = "<h2>" + esc(s.title) + "</h2><p>" + esc(s.description) + "</p><p>The interactive map needs JavaScript. Related maps: " +
     s.related.slice(0, 8).map((q) => '<a href="' + q.href + '">' + esc(q.name) + "</a>").join(", ") + ". Data: " + esc(s.layers.concat(s.extras).map((id) => LAYERS[id].title).join(", ")) + ".</p>";
   const cred = credits(s.layers.concat(s.extras));
+  // "What you are looking at": one card per layer of this page (its rows, views and sources too); the cards of the layers that are on are shown, js/layer-info.js follows the buttons
+  const infoIds = [...new Set(s.layers.concat(s.extras, ...Object.values(pro.products).map(layersOf)))].filter((id) => LAYER_INFO[id] && LAYERS[id]);
+  const infoHtml = infoIds.length ? '<section class="part layerinfo" id="layerinfo"><h2>What you are looking at</h2><div class="li-list">' + infoIds.map((id) => {
+    const i = LAYER_INFO[id];
+    return '<article class="li" data-layer="' + id + '"' + (s.layers.includes(id) ? "" : " hidden") + "><h3>" + esc(LAYERS[id].title) + "</h3><dl>" +
+      '<div><dt>What it shows</dt><dd>' + esc(i.what) + "</dd></div><div><dt>Where it is from</dt><dd>" + esc(i.from) + "</dd></div><div><dt>How it works</dt><dd>" + esc(i.how) + "</dd></div></dl></article>";
+  }).join("") + "</div></section>" : "";
   const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
   const sec = (id, h, body) => '<section class="part" id="' + id + '"><h2>' + esc(h) + "</h2>" + body + "</section>";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => q.html || linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
   const below = '<div class="below" id="below">' +   // topHtml: an event page's facts and links, or a catalog page's strip of event links
-    (s.topHtml || "") + (s.forecastHtml || "") + (s.gear ? gearPart(s.gear, s.layers.concat(s.extras)) : "") +
+    (s.topHtml || "") + (s.forecastHtml || "") + (s.gear ? gearPart(s.gear, s.layers.concat(s.extras)) : "") + infoHtml +
     '<section class="about" id="about"><details><summary><h2>About this map</h2></summary><div class="about-in">' + s.about.map((t) => "<p>" + esc(t) + "</p>").join("") +
       (cred.length ? '<p class="data">Data from ' + cred.join(", ") + ".</p>" : "") + faqHtml + "</div></details></section>" + techLinksFor(s.slug) +
     (s.lists || []).map((l) => sec(l.id, l.title, tiles(l.items))).join("") +
@@ -295,7 +303,7 @@ function renderMap(s) {
     '<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>', '<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>',
     s.layers.includes("radar") ? '<link rel="preconnect" href="https://api.librewxr.net" crossorigin>' : "",
   ].filter(Boolean);
-  const scripts = scriptsFor(s, pro) + '\n<script src="/js/about.js" defer></script>' + (isCity ? '\n<script src="/js/city.js" defer></script>' : "");
+  const scripts = scriptsFor(s, pro) + '\n<script src="/js/about.js" defer></script>' + (infoIds.length ? '\n<script src="/js/layer-info.js" defer></script>' : "") + (isCity ? '\n<script src="/js/city.js" defer></script>' : "");
   return fill(tpl("map.html"), {
     MARK, HEAD: head({ title: s.seoTitle, description: s.description, path: "/" + s.slug, robots: s.hidden ? "noindex" : undefined, jsonld: { "@context": "https://schema.org", "@graph": graph }, og: s.og, ogAlt: s.ogAlt, extra: extraHead }),
     MLCSS: '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/' + MAPLIBRE.version + '/maplibre-gl.min.css" integrity="' + MAPLIBRE.css + '" crossorigin="anonymous">',

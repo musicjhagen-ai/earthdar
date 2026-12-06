@@ -589,12 +589,15 @@
     map.on("click", layerId, handler); map.on("mouseenter", layerId, hand); map.on("mouseleave", layerId, unhand);
     return () => { map.off("click", layerId, handler); map.off("mouseenter", layerId, hand); map.off("mouseleave", layerId, unhand); };
   }
+  // the layers that are on changed: js/layer-info.js shows the explanation of each one below the map
+  function announce() { try { window.dispatchEvent(new CustomEvent("earthdar:layers", { detail: { on: Array.from(on) } })); } catch (e) { /* old browser */ } }
   function register(def) { defs[def.id] = def; order.push(def.id); def.ctx = null; }
   function activate(id) {
     const d = defs[id]; if (!d || on.has(id)) return;
     // one field at a time: a field that belongs to another product switches that whole product off (its row goes gray)
     if (d.kind === "field") order.forEach((o) => { if (defs[o].kind !== "field" || !on.has(o)) return; const k = PRO && productOf(o); if (k && k !== applying) stopProduct(k); else deactivate(o); });
     on.add(id);
+    announce();
     d.ctx = makeCtx(id);
     const fail = (e) => { console.error(id, e); if (d.ctx) d.ctx.notice(tr("ui.layer_failed", "This layer failed to load")); };
     try { const r = d.on(d.ctx); if (r && r.catch) r.catch(fail); } catch (e) { fail(e); }
@@ -606,6 +609,7 @@
     if (P.owner === id && panelOpen()) closePanel();
     dropItems(id);
     d.ctx.notice(""); d.ctx.clearDock(); d.ctx = null; on.delete(id);
+    announce();
     saveState(); renderLayers(true);
   }
   function toggle(id) { on.has(id) ? deactivate(id) : activate(id); }
@@ -873,7 +877,7 @@
   // the public activate / deactivate take the old layer ids: on a page with products they switch the product of that layer (on its view or source)
   const apiActivate = (id) => { if (PRO && PRO.fwd[id] && PRO.products[PRO.fwd[id][0]]) forward(id); else activate(id); };
   const apiDeactivate = (id) => { const k = PRO && PRO.fwd[id] && PRO.fwd[id][0]; if (k && pst[k] && pst[k].on) stopProduct(k); else deactivate(id); };
-  window.Earthdar = { map, register, activate: apiActivate, deactivate: apiDeactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu };
+  window.Earthdar = { map, active: () => Array.from(on), register, activate: apiActivate, deactivate: apiDeactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu };
   window.addEventListener("DOMContentLoaded", boot);
   if (document.readyState !== "loading") setTimeout(boot, 0);
   let booted = false;

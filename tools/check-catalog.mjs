@@ -41,6 +41,12 @@ for (const f of fs.readdirSync(dir)) {
   const text = fs.readFileSync(path.join(dir, f), "utf8");
   for (const m of text.matchAll(/^\s*(?:Earthdar\.register\(\{|make\(\{|windLayer\(\{|field\(\{)\s*\n?\s*id: "([^"]+)"/gm)) if (!LAYERS[m[1]]) problems.push(f + ": " + m[1] + " is registered but not in the catalog");
 }
+{
+  // every layer a page uses explains itself under the map (src/layer-info)
+  const { LAYER_INFO } = await import("../src/layer-info/index.js");
+  const used = new Set(); for (const p of PAGES) for (const id of p.layers.concat(p.extras)) used.add(id);
+  for (const id of used) { const i = LAYER_INFO[id]; if (!i || !i.what || !i.from || !i.how) problems.push("src/layer-info: no what / from / how for the layer " + id); }
+}
 if (!problems.length) {
   const before = new Map(fs.readdirSync(path.join(root, "public")).filter((f) => /\.(html|xml|txt)$/.test(f)).map((f) => [f, fs.readFileSync(path.join(root, "public", f), "utf8")]));
   const out = execFileSync(process.execPath, [path.join(root, "build-pages.mjs")], { encoding: "utf8" });

@@ -1,6 +1,8 @@
 /* Earthdar Gear: fills the "Gear" strip below some maps (<section data-gear="kit" hidden>, written by build-pages.mjs) with Amazon search links.
    Nothing shows until the owner saves an Amazon Associates tag in /owner (published as aff.amazon in /data/site.json), so changing the tag needs no
    rebuild. The strip carries a "Paid links" label (Amazon Associates and FTC disclosure; the full sentence is in /terms).
+   Shown only to visitors in the United States (and its territories): the tag belongs to the Amazon.com program, so a link followed from another country earns
+   nothing and sends the visitor to the wrong store. The country comes from /api/geo (Cloudflare's own answer); when it is unknown the strip stays hidden.
    Not shown inside an installed app (PWA window or the Android app): Amazon allows Associate links in apps only with its written approval. */
 (function () {
   "use strict";
@@ -26,6 +28,8 @@
   site.then((c) => {
     const tag = c && c.aff && c.aff.amazon;
     if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,62}-\d{2}$/.test(tag || "")) return;
+    fetch("/api/geo", { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((g) => {
+    if (!g || !/^(US|PR|GU|VI|AS|MP)$/.test(g.cc || "")) return;   // outside the Amazon.com zone: no Amazon links
     boxes.forEach((box) => {
       const kit = KITS[box.getAttribute("data-gear")], tiles = box.querySelector(".tiles");
       if (!kit || !tiles) return;
@@ -40,6 +44,7 @@
         a.append(t, n); tiles.appendChild(a);
       });
       box.hidden = false;
+    });
     });
   });
 })();

@@ -187,8 +187,8 @@ async function sats(url) {
 // comes back within the session does not ask again.
 function geo(request) {
   const cf = request.cf || {}, lat = Math.round(parseFloat(cf.latitude)), lon = Math.round(parseFloat(cf.longitude));
-  const ok = Number.isFinite(lat) && Number.isFinite(lon);
-  return new Response(JSON.stringify(ok ? { lat, lon } : { lat: null, lon: null }), {
+  const ok = Number.isFinite(lat) && Number.isFinite(lon), cc = /^[A-Z]{2}$/.test(String(cf.country || "")) ? cf.country : "";   // cc: the country code only (the Amazon gear strip shows in the US)
+  return new Response(JSON.stringify(ok ? { lat, lon, cc } : { lat: null, lon: null, cc }), {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": ok ? "private, max-age=3600" : "private, no-store" },
   });
 }
