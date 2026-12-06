@@ -30,3 +30,9 @@
 
 /* tool pages (Moon Phase): the in-page slot spans the column like the sections around it */
 .sky-page .ad-slot[data-slot="category"] { width: 100%; max-width: none; margin: 28px 0; }
+
+/* map pages on a phone (ads.js, only when a "Map strip" ad unit is set): a 320x50 banner in its own strip right under the map and its bar; the map is shortened by the strip's height, so no control is covered */
+.ad-slot[data-slot="map-strip"] { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; max-width: none; height: 56px; margin: 0; padding: 0; border-width: 1px 0 0; }
+.ad-slot[data-slot="map-strip"] .ad-tag { position: absolute; left: 6px; top: 3px; font: 500 .6rem/1 var(--font-mono, ui-monospace, Consolas, monospace); letter-spacing: .12em; text-transform: uppercase; }
+.ad-slot[data-slot="map-strip"] ins.adsbygoogle { max-width: 100%; }
+html.has-adstrip .stage { height: calc(100% - var(--bar) - 56px); }

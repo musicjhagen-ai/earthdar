@@ -152,7 +152,7 @@ export async function allowSend(store, now = Date.now()) {
 /* ---------- site settings and the ads rule ----------
    pages: [{ slug, ads, unsafe: [layer ids whose data does not allow ads] }] built from the catalog (src/catalog.js; `ads` is true only when every data
    source of the page allows ad-supported use). A page whose `ads` is false can never be switched on: not when saving, not when serving. */
-export const PLACEMENTS = ["landing-top", "landing-bottom", "category", "map-corner"];
+export const PLACEMENTS = ["landing-top", "landing-bottom", "category", "map-corner", "map-strip"];
 const PUB = /^ca-pub-\d{10,20}$/, SLOT = /^\d{6,20}$/, TOKEN = /^[A-Za-z0-9]{16,64}$/;
 // an Amazon Associates tracking ID (store ID), like earthdar-20; empty = no affiliate links anywhere (public/js/gear.js)
 export const AMAZON_TAG = /^[A-Za-z0-9][A-Za-z0-9-]{0,62}-\d{2}$/;

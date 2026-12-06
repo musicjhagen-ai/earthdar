@@ -199,7 +199,7 @@ import { createSearch } from "./search.js";
     let all = 0, ad = 0;
     for (const r of rows) {
       const n = S.est(r, m).n, p = strip(r.k); all += n;
-      if ((p === "/" && (has("landing-top") || has("landing-bottom"))) || (cats.has(p.slice(1)) && has("category")) || (ok.has(p) && (has("map-corner") || has("category")))) ad += n;
+      if ((p === "/" && (has("landing-top") || has("landing-bottom"))) || (cats.has(p.slice(1)) && has("category")) || (ok.has(p) && (has("map-corner") || has("map-strip") || has("category")))) ad += n;
     }
     return all ? { share: ad / all, all } : null;
   }
@@ -473,7 +473,7 @@ import { createSearch } from "./search.js";
 
   /* ---------- Ads and settings ---------- */
   let site = null, pages = [], placements = [], on = new Set(), adsOn = false, fallback = false;
-  const SLOT_NAMES = { "landing-top": "Landing top", "landing-bottom": "Landing bottom", category: "Category", "map-corner": "Map corner" };
+  const SLOT_NAMES = { "landing-top": "Landing top", "landing-bottom": "Landing bottom", category: "Category", "map-corner": "Map corner", "map-strip": "Map strip (phone)" };
   const dirty = (yes) => { $("ads-note").textContent = yes ? "Unsaved" : ""; $("conn-note").textContent = yes ? "Unsaved" : ""; };
   function paintOn() { $("ads-on").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.on === "true") === adsOn))); }
   function paintPages() {

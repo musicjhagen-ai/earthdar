@@ -4,7 +4,7 @@
 .tk-live { display: flex; align-items: center; gap: 8px; flex: none; padding: 0 14px; border-right: 1px solid var(--ink, #000); background: var(--sky-2, #b4dbf5); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: inherit; text-decoration: none; }
 .tk-live::before { content: ""; width: 7px; height: 7px; background: var(--green, #2fb457); border: 1px solid var(--ink, #000); }
 .tk-live:hover { background: var(--paper, #eaf6ff); }
-.tk-view { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; align-items: center; }
+.tk-view { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; align-items: center; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }   /* items slide in and out softly, never cut mid-letter against a rule */
 .tk-track { display: flex; flex: none; width: max-content; white-space: nowrap; animation: tk-move var(--tk-s, 60s) linear infinite; }
 .tk-track:hover, .tk-track:focus-within { animation-play-state: paused; }
 .tk-copy { display: flex; }
@@ -13,7 +13,7 @@
 .tk-i a { color: inherit; text-decoration: none; }
 .tk-i a:hover, .tk-i a:focus-visible { text-decoration: underline; }
 .tk-t { opacity: .6; font-size: .74rem; }
-.tk-upd { display: flex; align-items: center; flex: none; padding: 0 14px; border-left: 1px solid var(--ink, #000); font-size: .74rem; opacity: .85; white-space: nowrap; }
+.tk-upd { display: flex; align-items: center; flex: none; padding: 0 14px; line-height: 1; border-left: 1px solid var(--ink, #000); font-size: .74rem; opacity: .85; white-space: nowrap; }
 @keyframes tk-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .tk-track { animation: none; }
@@ -23,4 +23,5 @@
 @media (max-width: 640px) {
   .tk-live { padding: 0 10px; }
   .tk-upd { padding: 0 10px; font-size: .7rem; }
+  .tk-upd .tk-w { display: none; }   /* "Latest" goes; the age ("2 d ago") stays, so the news gets the room */
 }

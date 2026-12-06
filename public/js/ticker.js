@@ -7,6 +7,8 @@
   const box = document.getElementById("ticker");
   if (!box || window.__edTicker) return; window.__edTicker = 1;
   const track = document.getElementById("tk-track"), upd = document.getElementById("tk-upd");
+  // "Latest" is its own span, so a phone can drop the word and keep the age
+  const setUpd = (t) => { upd.replaceChildren(); const w = document.createElement("span"); w.className = "tk-w"; w.textContent = "Latest "; upd.append(w, document.createTextNode(ago(t))); };
   const ago = (ms) => {
     const s = Math.max(0, (Date.now() - ms) / 1000);
     return s < 90 ? "just now" : s < 5400 ? Math.round(s / 60) + " min ago" : s < 129600 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " d ago";
@@ -39,11 +41,11 @@
     const copy = document.createElement("span"); copy.className = "tk-copy"; copy.setAttribute("aria-hidden", "true");
     copy.appendChild(frag()); copy.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
     track.appendChild(copy);   // a second copy so the loop has no gap
-    upd.textContent = "Latest " + ago(top[0].t);
+    setUpd(top[0].t);
     upd.title = "Newest event page: " + new Date(top[0].t).toLocaleString();
     box.hidden = false;
     // a speed that does not depend on how many headlines there are: about 40 pixels a second
     requestAnimationFrame(() => { const w = track.scrollWidth / 2; if (w > 0) track.style.setProperty("--tk-s", Math.max(30, Math.round(w / 40)) + "s"); });
-    setInterval(() => { upd.textContent = "Latest " + ago(top[0].t); }, 60000);
+    setInterval(() => setUpd(top[0].t), 60000);
   }).catch(() => { /* no feed: the strip stays hidden */ });
 })();
