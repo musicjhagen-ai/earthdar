@@ -29,6 +29,7 @@ export const LANGUAGES = [
   { code: "id", name: "Bahasa Indonesia", english: "Indonesian", hreflang: "id", locale: "id_ID", dir: "ltr", m2m: "indonesian" },
   { code: "th", name: "ไทย", english: "Thai", hreflang: "th", locale: "th_TH", dir: "ltr", m2m: "thai" },
   { code: "ru", name: "Русский", english: "Russian", hreflang: "ru", locale: "ru_RU", dir: "ltr", m2m: "russian" },
+  { code: "hi", name: "हिन्दी", english: "Hindi", hreflang: "hi", locale: "hi_IN", dir: "ltr", m2m: "hindi" },
   { code: "it", name: "Italiano", english: "Italian", hreflang: "it", locale: "it_IT", dir: "ltr", m2m: "italian" },
 ];
 
@@ -43,7 +44,7 @@ export const LANGUAGES = [
  * the aurora and satellite-pass city pages ("northern-lights/*", "southern-lights/*", "satellite-passes/*"). The Worker-made hurricane, earthquake and
  * Today pages are not made by this build, so they need their own step.
  */
-export const SCOPE = ["@home", "@categories", "@catalog"];
+export const SCOPE = ["@home", "@categories", "@catalog", "radar/*"];
 
 /** patterns (same syntax) taken out of SCOPE again */
 export const SCOPE_EXCLUDE = [];

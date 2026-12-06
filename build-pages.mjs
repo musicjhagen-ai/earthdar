@@ -329,6 +329,7 @@ function mapPage(p) {
     related = REGIONS.filter((r) => r.slug !== p.slug).map((r) => pageBySlugLocal(r.slug)).concat([pageBySlugLocal("radar")]).filter(Boolean);
     related = [pageBySlugLocal("radar")].concat(related.filter((q) => q.slug !== "radar")).filter(Boolean);
     if (region.slug === "us-weather-radar") related.splice(1, 0, pageBySlugLocal("severe-weather-outlook"));   // the US radar page links to the severe weather outlook first
+    if (region.slug === "japan-weather-radar") related.splice(1, 0, pageBySlugLocal("typhoon-tracker"), pageBySlugLocal("japan-earthquakes"));   // Japan: its typhoon and earthquake pages next
   } else {
     about = [ABOUT[p.slug] || p.description];
     related = withBacklinks(p.slug, relatedTiles(p));
@@ -393,7 +394,7 @@ function cityText(c, r) {
 }
 function cityPage(c) {
   const r = radarOf(c.cc), region = r.region;
-  let seoTitle = c.name + " Weather Radar: Live Rain Radar Map | Earthdar";
+  let seoTitle = c.name + " Radar: Live Weather Radar & Rain Map | Earthdar";
   if (seoTitle.length > 60) seoTitle = c.name + " Weather Radar: Live Rain Map | Earthdar";
   if (seoTitle.length > 60) seoTitle = c.name + " Weather Radar | Earthdar";
   let description = c.name + " weather radar: live rain and snow map for " + c.name + ", " + (c.region ? c.region + ", " : "") + c.country + ", with a 30-minute forecast and the next 24 hours.";

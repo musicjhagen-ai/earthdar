@@ -638,3 +638,7 @@ html:not([lang="en"]) .head h1 { overflow-wrap: anywhere; hyphens: auto; }
 .layerinfo dl > div + div { margin-top: 10px; }
 .layerinfo dt { margin: 0 0 3px; font: 500 .7rem/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
 .layerinfo dd { margin: 0; font: 400 .95rem/1.5 var(--font); overflow-wrap: anywhere; }
+
+/* Devanagari, Thai and Arabic stack marks above and below the line: the narrow title needs more line height (Hindi added 2026-12-06) */
+html[lang="hi"] .page-title, html[lang="th"] .page-title, html[lang="ar"] .page-title { line-height: 1.3; }
+html[lang="hi"] .page-title span, html[lang="th"] .page-title span, html[lang="ar"] .page-title span { line-height: 1.3; }

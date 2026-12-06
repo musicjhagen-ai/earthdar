@@ -20,11 +20,11 @@ SEASONAL.LAYER_FILES = { xmas: ["xmas"], snow: ["snowfall"], extremes: ["extreme
 // the ranking pages, in the order of the hub: slug, kind (what public/js/layers/extremes.js shows), words for the tile and the menu
 SEASONAL.RANKS = [
   { slug: "hottest-place-on-earth", kind: "hottest", cat: "weather", menu: "Hottest Place", tag: "Live", title: "Hottest Place on Earth Right Now",
-    seoTitle: "Hottest Place on Earth Right Now: Live Top 10 | Earthdar",
+    seoTitle: "Hottest Place on Earth Right Now & Today: Top 10 | Earthdar",
     description: "The hottest place on Earth right now: a live top 10 from NOAA weather models and airport stations, on a map, updated every hour.",
     extras: ["temp", "stations", "heat"], view: { center: [135, -26], zoom: 2.6 }, keywords: "hottest temperature today world highest degrees right now heat record desert place on earth currently live in the" },
   { slug: "coldest-place-on-earth", kind: "coldest", cat: "weather", menu: "Coldest Place", tag: "Live", title: "Coldest Place on Earth Right Now",
-    seoTitle: "Coldest Place on Earth Right Now: Live Top 10 | Earthdar",
+    seoTitle: "Coldest Place on Earth Right Now & Today: Top 10 | Earthdar",
     description: "The coldest place on Earth right now: a live top 10 from NOAA weather models and airport stations, on a map, updated every hour.",
     extras: ["temp", "feels", "stations"], view: { center: [120, 66], zoom: 2.4 }, keywords: "coldest temperature today world lowest degrees right now freezing siberia antarctica place on earth currently live in the" },
   { slug: "windiest-place-on-earth", kind: "windiest", cat: "weather", menu: "Windiest Place", tag: "Live", title: "Windiest Place on Earth Right Now",
