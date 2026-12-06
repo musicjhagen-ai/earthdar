@@ -3,6 +3,7 @@
 // so a changed English text is then "stale" (retranslate it) and not "new". The key of a string never needs to be written by hand.
 
 import { normalize } from "./core.mjs";
+import { LAYER_INFO } from "../src/layer-info/index.js";   // the cards under a map: what a layer shows, where it is from, how it works
 
 /** the page chrome (templates/*.html, build-pages.mjs, src/*-pages.js): key -> [English, note for the translator] */
 export const CHROME = {
@@ -20,6 +21,10 @@ export const CHROME = {
   "chrome.no_maps_match": ["No maps match", "Shown when the map filter finds nothing."],
   "chrome.back_to_map": ["Back to the map", "Link under a map page that scrolls up to the map."],
   "chrome.about_map": ["About this map", "Heading of the closed text section under a map. The text itself stays English."],
+  "chrome.layerinfo": ["What you are looking at", "Heading of the section under a map with one card for each data layer that is switched on."],
+  "chrome.li_what": ["What it shows", "Small label over the first line of a layer card: what the layer shows. Short."],
+  "chrome.li_from": ["Where it is from", "Small label over the second line of a layer card: the source of the data. Short."],
+  "chrome.li_how": ["How it works", "Small label over the third line of a layer card: how the layer works on the map. Short."],
   "chrome.related": ["Related maps", "Heading of the list of similar maps under a map."],
   "chrome.terms": ["Terms", "Footer link: terms of use."],
   "chrome.privacy": ["Privacy", "Footer link: privacy policy."],
@@ -58,5 +63,7 @@ export function namedStrings({ SITE, CATEGORIES, PAGES, LAYERS }) {
     add("layer." + id + ".label", L.label, "Short name of a data layer in the layer list (2-3 words).");
     add("layer." + id + ".title", L.title, "Full name of a data layer.");
   }
+  const NOTE = { what: "what the layer shows and how to read its colors or symbols", from: "where the data comes from and how often it updates", how: "how the layer works on the map" };
+  for (const [id, i] of Object.entries(LAYER_INFO)) for (const f of ["what", "from", "how"]) add("info." + id + "." + f, i[f], "Card text under a map for the data layer " + id + ": " + NOTE[f] + ". Plain, friendly, short. Keep provider names (NOAA, NASA, GFS ...) as they are.");
   return map;
 }
