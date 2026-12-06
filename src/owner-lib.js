@@ -274,8 +274,8 @@ export function statsQuery(panel, filters, { clean = true, si = true, conf = fal
   const m = "count sum { visits }" + (si ? " avg { sampleInterval }" : "");
   let body;
   if (panel === "total") body = "rows: rumPageloadEventsAdaptiveGroups(limit: 1, " + where + ") { " + m + (conf ? " confidence(level: 0.95) { count { estimate sampleSize } sum { visits { estimate } } }" : "") + " }";
-  // one row per hour (30 days = 720): the page sums them into the owner's local hours or days, so days end at local midnight, not UTC
-  else if (panel === "hours" || panel === "prev") body = "rows: rumPageloadEventsAdaptiveGroups(limit: 1000, orderBy: [datetimeHour_ASC], " + where + ") { " + m + " dimensions { datetimeHour } }";
+  // one row per hour with traffic (a year = 8760 at most): the page sums them into the bars of its rolling window
+  else if (panel === "hours" || panel === "prev") body = "rows: rumPageloadEventsAdaptiveGroups(limit: 10000, orderBy: [datetimeHour_ASC], " + where + ") { " + m + " dimensions { datetimeHour } }";
   else if (panel === "load" || panel === "loadPrev") body = "rows: rumPerformanceEventsAdaptiveGroups(limit: 1, " + where + ") { count quantiles { pageLoadTimeP50 } }";
   else if (panel.startsWith("t_") && STAT_DIMS[panel.slice(2)]) body = "rows: rumPageloadEventsAdaptiveGroups(limit: 100, orderBy: [count_DESC], " + where + ") { " + m + " dimensions { " + STAT_DIMS[panel.slice(2)] + " } }";
   else throw new Error("unknown panel " + panel);

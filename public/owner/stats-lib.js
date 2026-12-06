@@ -22,27 +22,24 @@ export function est(r, mode) {
   return { n: Math.round((r.n || 0) * f), v: Math.round((r.v || 0) * f) };
 }
 
-/** the start of a range in local time: 24 h = the last 24 hours, 7 d / 30 d = today and the days before from local midnight */
-export const RANGE_DAYS = { "24h": 0, "7d": 7, "30d": 30 };
-export const RANGE_MS = { "24h": 24 * 3600e3, "7d": 7 * 86400e3, "30d": 30 * 86400e3 };
+/** The ranges are exact rolling windows of whole hours: Day = the last 24 hours, Week = 24 x 7 hours, Month = 24 x 30, Year = 24 x 365. A window ends at the last full hour
+    and the previous one is the same number of hours right before it, so a comparison is always like for like (no calendar days: the site is worldwide). */
+export const RANGE_HOURS = { "24h": 24, "7d": 168, "30d": 720, "365d": 8760 };
+export const RANGE_MS = { "24h": 24 * 3600e3, "7d": 168 * 3600e3, "30d": 720 * 3600e3, "365d": 8760 * 3600e3 };
+/** the first hour of a window (it ends at the start of the current hour, so every hour in it is complete) */
 export function rangeStart(range, now = new Date()) {
-  const days = RANGE_DAYS[range], s = new Date(now.getTime());
-  if (days) { s.setHours(0, 0, 0, 0); s.setDate(s.getDate() - (days - 1)); } else s.setTime(s.getTime() - 24 * 3600e3);
-  return s;
+  return new Date(Math.floor(now.getTime() / 3600e3) * 3600e3 - RANGE_MS[range]);
 }
-/** the bars: one per local hour (24 h) or local day (7 d, 30 d), empty ones included. `shift` moves rows forward (ms; the previous period by one range). */
+/** the bars of a window: one per hour (Day) or per 24 hours (Week, Month, Year) counted from the window start, empty ones included.
+    `shift` moves rows forward (ms; the previous window by one window) so they line up with the bars of this one. */
 export function buckets(rows, range, start, now, mode, shift = 0) {
-  const days = RANGE_DAYS[range], step = 3600e3, bars = [];
-  if (days) for (let i = 0; i < days; i++) { const d = new Date(start.getTime()); d.setDate(d.getDate() + i); bars.push({ at: d, n: 0, v: 0 }); }
-  else { const h0 = Math.ceil(start.getTime() / step) * step; for (let t = h0 - step; t <= now.getTime(); t += step) bars.push({ at: new Date(t), n: 0, v: 0 }); }
-  const idx = new Map(bars.map((b, i) => [b.at.getTime(), i]));
+  const hourly = range === "24h", step = hourly ? 3600e3 : 86400e3, count = RANGE_MS[range] / step, bars = [];
+  const t0 = start.getTime();
+  for (let i = 0; i < count; i++) bars.push({ at: new Date(t0 + i * step), n: 0, v: 0 });
   for (const r of rows || []) {
-    let t = Date.parse(r.t); if (!(t >= 0)) continue;
-    t += shift;
-    let key;
-    if (days) { const d = new Date(t); d.setHours(0, 0, 0, 0); key = d.getTime(); } else key = Math.floor(t / step) * step;
-    const i = idx.get(key);
-    if (i == null) continue;
+    const t = Date.parse(r.t); if (!(t >= 0)) continue;
+    const i = Math.floor((t + shift - t0) / step);
+    if (i < 0 || i >= count) continue;
     const e = est(r, mode); bars[i].n += e.n; bars[i].v += e.v;
   }
   return bars;
@@ -51,7 +48,7 @@ export const sum = (rows, mode) => (rows || []).reduce((a, r) => { const e = est
 /** the change against the previous period as text: "+12%", "-8%", "New" (nothing before), "" (nothing either time) */
 export function change(cur, prev) {
   if (cur == null || prev == null) return "";
-  if (!prev) return cur ? "New" : "";
+  if (!prev) return cur ? "No earlier data" : "";
   const p = Math.round((cur - prev) / prev * 100);
   return (p > 0 ? "+" : p < 0 ? "−" : "±") + Math.abs(p) + "%";
 }
@@ -150,20 +147,16 @@ export function forecast(days, horizon = 365) {
   return { med, lo, hi, params: { alpha: a, beta: bt, phi: ph, sigma } };
 }
 
-/* "N more / N less than ..." tiles: the last full hour against the hour before, today so far against yesterday by the same time, the last 7 days against the 7 before,
-   the last 30 days against the 30 before. `hours` and `prev` are the 30 d answer's hourly rows (this period and the one before); `key` is "v" (visits) or "n" (page views).
-   Each tile: { label, cur, prev, text ("5 more", "3 less", "Same", "New"), than } */
-export function deltas(hours, prev, now, mode, key) {
-  const H = 3600e3, hs = Math.floor(now.getTime() / H) * H, mid = new Date(now.getTime()); mid.setHours(0, 0, 0, 0);
-  const rows = (hours || []).map((r) => [Date.parse(r.t), est(r, mode)[key]]).filter((x) => x[0] >= 0);
-  const add = (from, to) => rows.reduce((a, x) => (x[0] >= from && x[0] < to ? a + x[1] : a), 0);
-  const tot = (rs) => (rs || []).reduce((a, r) => a + est(r, mode)[key], 0);
-  const say = (c, p) => (c === p ? "Same" : !p ? "New" : Math.abs(c - p).toLocaleString("en-US") + (c > p ? " more" : " less"));
-  const tile = (label, c, p, than) => ({ label, cur: c, prev: p, text: say(c, p), than });
-  return [
-    tile("Last hour", add(hs - H, hs), add(hs - 2 * H, hs - H), "than the hour before"),
-    tile("Today", add(mid.getTime(), hs + H), add(mid.getTime() - 24 * H, hs + H - 24 * H), "than yesterday by now"),
-    tile("Last 7 days", add(hs + H - 168 * H, hs + H), add(hs + H - 336 * H, hs + H - 168 * H), "than the 7 days before"),
-    tile("Last 30 days", tot(hours), tot(prev), "than the 30 days before"),
-  ];
+/* "N more / N less than ..." tiles: each rolling window (Day, Week, Month, Year: 24, 168, 720, 8760 whole hours) against the window of the same length right before it.
+   `windows` is the worker's /stats-compare answer: [{ hours, cur: {n, v, s}, prev: {n, v, s} }] (a total per window, so no hourly rows are needed); `key` is "v" (visits) or "n" (page views).
+   Each tile: { label, hours, cur, prev, text ("5 more", "3 less", "Same"), than } or { label, off: reason } when Cloudflare refused that window. */
+const WINDOW_LABEL = { 24: "Last 24 hours", 168: "Last 7 days", 720: "Last 30 days", 8760: "Last 365 days" };
+const WINDOW_NAME = { 24: "24 hours", 168: "7 days", 720: "30 days", 8760: "365 days" };
+export function compareTiles(windows, mode, key) {
+  return (windows || []).map((w) => {
+    const label = WINDOW_LABEL[w.hours] || "Last " + w.hours + " hours";
+    if (!w.cur || !w.prev) return { label, hours: w.hours, off: w.error || "Not available" };
+    const c = est(w.cur, mode)[key], p = est(w.prev, mode)[key], d = Math.abs(c - p).toLocaleString("en-US");
+    return { label, hours: w.hours, cur: c, prev: p, text: c === p ? "Same" : d + (c > p ? " more" : " less"), than: "than the " + (WINDOW_NAME[w.hours] ? "previous " + WINDOW_NAME[w.hours] : "window before") + " (" + p.toLocaleString("en-US") + ")" };
+  });
 }

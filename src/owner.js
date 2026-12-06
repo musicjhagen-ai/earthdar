@@ -147,7 +147,10 @@ async function gql(env, query, variables) {
 // Every panel is its own GraphQL query (Promise.allSettled): a field Cloudflare refuses empties only that panel, with the reason in its tooltip.
 // The total runs first and finds what this account accepts (clean filter, avg sampleInterval, confidence); the other panels then use that, with one
 // plain retry each. The Worker only builds queries and passes rows on; the page scales, sums and formats (10 ms CPU on the free plan).
-const RANGES = { "24h": 24 * 3600e3, "7d": 7 * 86400e3, "30d": 30 * 86400e3 };
+// Exact rolling windows of whole hours (Day 24, Week 24 x 7, Month 24 x 30, Year 24 x 365), ending at the last full hour; the previous window is the same length right before it.
+const H = 3600e3;
+const RANGES = { "24h": 24 * H, "7d": 168 * H, "30d": 720 * H, "365d": 8760 * H };
+const COMPARE_HOURS = [24, 168, 720, 8760];
 const STATS_TTL = 300;   // seconds: one stats answer is reused for 5 minutes (Refresh skips it)
 const short = (m) => String(m || "error").replace(/\s+/g, " ").slice(0, 160);
 const rowsOf = (a) => (a && a.rows) || [];
@@ -164,7 +167,7 @@ async function siteTag(env, site) {
     return hit ? hit.site_tag : "";
   } catch (e) { return ""; }
 }
-async function statsData(env, range, from, to, filters) {
+async function statsData(env, range, from, to, filters) {   // from..to = the window (whole hours); the previous one is the same length right before
   const site = await loadSite(env), need = [];
   if (!env.CF_ANALYTICS_TOKEN) need.push("CF_ANALYTICS_TOKEN");
   if (!env.CF_ACCOUNT_ID) need.push("CF_ACCOUNT_ID");
@@ -173,7 +176,7 @@ async function statsData(env, range, from, to, filters) {
   const tag = await siteTag(env, site);
   if (!tag) return { connected: false, need: ["site tag"] };
   const P = RANGES[range], cur = { acc: env.CF_ACCOUNT_ID, from: from.toISOString(), to: to.toISOString(), tag };
-  const prev = { ...cur, from: new Date(from.getTime() - P).toISOString(), to: new Date(to.getTime() - P).toISOString() };
+  const prev = { ...cur, from: new Date(from.getTime() - P).toISOString(), to: new Date(from.getTime() - 1000).toISOString() };
   const run = (panel, opts, vars) => { const q = statsQuery(panel, filters, opts); return gql(env, q.query, { ...vars, ...q.vars }); };
   const errors = {};
   // 1. the total, trying the richest form first
@@ -217,10 +220,8 @@ async function stats(request, env, ctx, url) {
   const range = RANGES[url.searchParams.get("range")] ? url.searchParams.get("range") : "7d";
   const f = parseStatsFilters(url.searchParams);
   if (!f.ok) return fail(f.error, 400);
-  const to = new Date();
-  // the page sends the start of its range (local midnight N-1 days ago for 7 d / 30 d), so the totals match the bars; anything odd falls back to a rolling range
-  let from = new Date(Date.parse(url.searchParams.get("from") || "") || to.getTime() - RANGES[range]);
-  if (!(to - from > 0 && to - from <= RANGES[range] + 86400e3)) from = new Date(to.getTime() - RANGES[range]);
+  // the window ends at the last full hour, so this one and the previous one hold the same number of whole hours
+  const to = new Date(Math.floor(Date.now() / H) * H - 1000), from = new Date(to.getTime() + 1000 - RANGES[range]);
   const hasCache = typeof caches !== "undefined" && caches.default;
   const key = hasCache && new Request(url.origin + "/api/owner/cache/" + statsCacheKey(range, from.getTime(), f.filters, env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id), { method: "GET" });
   if (hasCache && url.searchParams.get("fresh") !== "1") {
@@ -231,6 +232,41 @@ async function stats(request, env, ctx, url) {
   if (hasCache && body.connected) {
     ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + STATS_TTL } })).catch((e) => console.error("owner stats cache: " + e.message)));
   }
+  return json(body);
+}
+/* Totals of each rolling window and of the window right before it (Day, Week, Month, Year), for the "N more than before" tiles. One small total query per window, so
+   nothing depends on hourly rows coming back; a window Cloudflare refuses (a year may be a longer range than this dataset allows) comes back with its error. */
+async function statsCompare(env, ctx, url) {
+  const site = await loadSite(env), need = [];
+  if (!env.CF_ANALYTICS_TOKEN) need.push("CF_ANALYTICS_TOKEN");
+  if (!env.CF_ACCOUNT_ID) need.push("CF_ACCOUNT_ID");
+  if (!site.stats.token && !site.stats.tag) need.push("site tag");
+  if (need.length) return json({ connected: false, need });
+  const tag = await siteTag(env, site);
+  if (!tag) return json({ connected: false, need: ["site tag"] });
+  const hasCache = typeof caches !== "undefined" && caches.default, end = Math.floor(Date.now() / H) * H;
+  const key = hasCache && new Request(url.origin + "/api/owner/cache/compare?end=" + end + "&v=" + ((env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "0"), { method: "GET" });
+  if (hasCache && url.searchParams.get("fresh") !== "1") { const hit = await caches.default.match(key); if (hit) { const body = await hit.json(); body.cached = true; return json(body); } }
+  const one = async (fromMs, toMs, opts) => {
+    const q = statsQuery("total", [], opts), acc = await gql(env, q.query, { acc: env.CF_ACCOUNT_ID, tag, from: new Date(fromMs).toISOString(), to: new Date(toMs).toISOString(), ...q.vars });
+    const t = rowsOf(acc)[0]; return t ? pick(t) : { n: 0, v: 0, s: null };
+  };
+  const windows = COMPARE_HOURS.map((hours) => ({ hours, cur: null, prev: null, error: null }));
+  let opts = null, first = null;
+  for (const o of [{ clean: true, si: true }, { clean: true, si: false }, { clean: false, si: false }]) {
+    try { first = await one(end - COMPARE_HOURS[0] * H, end - 1000, o); opts = o; break; } catch (e) { console.error("owner compare " + JSON.stringify(o) + " refused: " + short(e.message)); if (!first) windows[0].error = short(e.message); }
+  }
+  if (!opts) return json({ connected: false, need: [], error: windows[0].error });
+  windows[0].error = null; windows[0].cur = first;
+  await Promise.all(windows.map(async (w) => {
+    const P = w.hours * H;
+    try {
+      if (!w.cur) w.cur = await one(end - P, end - 1000, opts);
+      w.prev = await one(end - 2 * P, end - P - 1000, opts);
+    } catch (e) { w.cur = null; w.prev = null; w.error = short(e.message); console.error("owner compare " + w.hours + " h refused: " + w.error); }
+  }));
+  const body = { connected: true, clean: opts.clean, sampled: opts.si, to: new Date(end - 1000).toISOString(), at: new Date().toISOString(), windows };
+  if (hasCache && windows.some((w) => w.cur)) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + STATS_TTL } })).catch((e) => console.error("owner compare cache: " + e.message)));
   return json(body);
 }
 async function usage(env) {
@@ -343,6 +379,7 @@ async function api(request, env, ctx, url) {
       return json({ ok: true, site: r.site });
     }
     if (route === "stats" && request.method === "GET") return stats(request, env, ctx, url);
+    if (route === "stats-compare" && request.method === "GET") return statsCompare(env, ctx, url);
     if (route === "search" && request.method === "GET") return json(await gscRoute(env, ctx, url));
     if (route === "usage" && request.method === "GET") return json(await usage(env));
     if (route === "jobs" && request.method === "GET") return json(await jobs(env));

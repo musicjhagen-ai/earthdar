@@ -383,7 +383,7 @@ test("stats queries: filters become GraphQL variables, never query text; every p
   }
   assert.match(L.statsQuery("total", [], { conf: true }).query, /avg \{ sampleInterval \} confidence\(level: 0.95\)/);
   assert.match(L.statsQuery("t_country", []).query, /orderBy: \[count_DESC\].*dimensions \{ countryName \}/);
-  assert.match(L.statsQuery("hours", []).query, /limit: 1000, orderBy: \[datetimeHour_ASC\]/);
+  assert.match(L.statsQuery("hours", []).query, /limit: 10000, orderBy: \[datetimeHour_ASC\]/);
   assert.match(L.statsQuery("load", []).query, /rumPerformanceEventsAdaptiveGroups\(limit: 1, .*quantiles \{ pageLoadTimeP50 \}/);
   const plain = L.statsQuery("t_os", [["os", "Linux"]], { clean: false, si: false }).query;
   assert.ok(!/requestHost_in|Headless|sampleInterval/.test(plain), "the fallback has no clean filter and no sample interval");
@@ -420,16 +420,20 @@ test("sampling: a 30 d answer with heavier sampling scales above a 7 d one (each
   assert.deepEqual(SL.est({ n: 37, v: 15, s: null }, "none"), { n: 37, v: 15 });
 });
 
-test("stats page math: local buckets, previous period shift, change text, sorting, names, map classes", () => {
-  const now = new Date(2026, 11, 3, 15, 30), start = SL.rangeStart("7d", now);
-  assert.equal(start.getHours(), 0); assert.equal(start.getDate(), 27);
-  const rows = [{ t: new Date(2026, 11, 3, 9).toISOString(), n: 5, v: 2, s: 1 }, { t: new Date(2026, 10, 27, 1).toISOString(), n: 3, v: 1, s: 1 }, { t: new Date(2026, 10, 1).toISOString(), n: 99, v: 9, s: 1 }];
+test("stats page math: rolling windows of whole hours, previous window shift, change text, sorting, names, map classes", () => {
+  const now = new Date(2026, 11, 3, 15, 30), H = 3600e3, start = SL.rangeStart("7d", now);
+  assert.equal(start.getTime(), new Date(2026, 11, 3, 15).getTime() - 168 * H, "ends at the start of the current hour, 24 x 7 hours long");
+  assert.equal(SL.rangeStart("365d", now).getTime(), new Date(2026, 11, 3, 15).getTime() - 8760 * H);
+  const at = (i) => new Date(start.getTime() + i * 24 * H).toISOString();
+  const rows = [{ t: new Date(start.getTime() + 30 * H).toISOString(), n: 5, v: 2, s: 1 }, { t: at(0), n: 3, v: 1, s: 1 }, { t: new Date(start.getTime() - H).toISOString(), n: 99, v: 9, s: 1 }, { t: new Date(start.getTime() + 168 * H).toISOString(), n: 77, v: 7, s: 1 }];
   const b = SL.buckets(rows, "7d", start, now, "scaled");
-  assert.equal(b.length, 7); assert.equal(b[0].n, 3); assert.equal(b[6].n, 5); assert.equal(b.reduce((a, x) => a + x.n, 0), 8, "rows outside the range are left out");
-  const prevRow = [{ t: new Date(now.getTime() - SL.RANGE_MS["7d"]).toISOString(), n: 4, v: 4, s: 2 }];
-  assert.equal(SL.buckets(prevRow, "7d", start, now, "raw", SL.RANGE_MS["7d"])[6].n, 8, "the previous period lines up one range later");
-  assert.equal(SL.buckets([], "24h", SL.rangeStart("24h", now), now, "raw").length, 25);
-  assert.equal(SL.change(112, 100), "+12%"); assert.equal(SL.change(92, 100), "\u22128%"); assert.equal(SL.change(5, 0), "New"); assert.equal(SL.change(0, 0), "");
+  assert.equal(b.length, 7); assert.equal(b[0].n, 3); assert.equal(b[1].n, 5); assert.equal(b.reduce((a, x) => a + x.n, 0), 8, "rows outside the window are left out, both sides");
+  const prevRow = [{ t: new Date(start.getTime() - 168 * H + 6 * 24 * H).toISOString(), n: 4, v: 4, s: 2 }];
+  assert.equal(SL.buckets(prevRow, "7d", start, now, "raw", SL.RANGE_MS["7d"])[6].n, 8, "the previous window lines up one window later");
+  assert.equal(SL.buckets([], "24h", SL.rangeStart("24h", now), now, "raw").length, 24);
+  assert.equal(SL.buckets([], "30d", SL.rangeStart("30d", now), now, "raw").length, 30);
+  assert.equal(SL.buckets([], "365d", SL.rangeStart("365d", now), now, "raw").length, 365);
+  assert.equal(SL.change(112, 100), "+12%"); assert.equal(SL.change(92, 100), "\u22128%"); assert.equal(SL.change(5, 0), "No earlier data"); assert.equal(SL.change(0, 0), "");
   const t = [{ k: "US", n: 50, v: 20, s: 1 }, { k: "DE", n: 10, v: 8, s: 1 }, { k: "", n: 30, v: 1, s: 1 }, { k: "BR", n: 30, v: 12, s: 1 }];
   assert.deepEqual(SL.tableRows(t, "country", "views", "scaled", 120).map((r) => r.name), ["United States", "Brazil", "Unknown", "Germany"]);
   assert.deepEqual(SL.tableRows(t, "country", "visits", "scaled", 41, "count", "asc").map((r) => r.k), ["", "DE", "BR", "US"]);
@@ -508,18 +512,13 @@ test("daily series: full local days from the first visit, today left out, gaps a
   assert.deepEqual(SL.dailySeries([], "none", now).values, []);
 });
 
-test("comparison tiles: last hour, today, 7 days and 30 days, more / less / same / new", () => {
-  const now = new Date(2026, 11, 6, 15, 30), H = 3600e3, hs = new Date(2026, 11, 6, 15).getTime();
-  const row = (t, v) => ({ t: new Date(t).toISOString(), n: v * 2, v, s: 1 });
-  const hours = [row(hs - 2 * H, 4), row(hs - H, 9), row(hs, 5), row(hs - 24 * H, 6), row(hs - 48 * H, 1)];
-  const d = SL.deltas(hours, [row(hs - 40 * 24 * H, 3)], now, "none", "v");
-  assert.equal(d[0].text, "5 more", "9 last hour vs 4 before");
-  assert.equal(d[1].label, "Today");
-  assert.equal(d[3].text, "22 more", "25 now vs 3 before");
-  assert.equal(d[3].cur, 25);
-  assert.equal(SL.deltas(hours, [row(hs - 40 * 24 * H, 25)], now, "none", "v")[3].text, "Same");
-  assert.equal(SL.deltas(hours, [row(hs - 40 * 24 * H, 30)], now, "none", "v")[3].text, "5 less");
-  assert.equal(SL.deltas(hours, [], now, "none", "v")[3].text, "New");
-  assert.equal(SL.deltas(hours, [], now, "none", "n")[0].text, "10 more", "page views use n");
-  assert.equal(SL.deltas([], [], now, "none", "v")[0].text, "Same");
+test("comparison tiles: Day, Week, Month and Year totals against the window right before, more / less / same", () => {
+  const w = (hours, c, p) => ({ hours, cur: c == null ? null : { n: c * 2, v: c, s: 1 }, prev: p == null ? null : { n: p * 2, v: p, s: 1 } });
+  const t = SL.compareTiles([w(24, 9, 4), w(168, 20, 30), w(720, 25, 25), w(8760, 40, 0)], "none", "v");
+  assert.equal(t[0].text, "5 more"); assert.equal(t[0].label, "Last 24 hours"); assert.equal(t[0].than, "than the previous 24 hours (4)");
+  assert.equal(t[1].text, "10 less"); assert.equal(t[2].text, "Same");
+  assert.equal(t[3].text, "40 more", "an empty window before is still a comparison, never \"New\""); assert.equal(t[3].prev, 0);
+  assert.equal(SL.compareTiles([w(24, 9, 4)], "none", "n")[0].text, "10 more", "page views use n");
+  assert.ok(SL.compareTiles([{ hours: 8760, cur: null, prev: null, error: "too long" }], "none", "v")[0].off, "a window Cloudflare refused is marked, not shown as New");
+  assert.equal(SL.compareTiles([w(24, 0, 0)], "none", "v")[0].text, "Same");
 });

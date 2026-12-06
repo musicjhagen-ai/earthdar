@@ -84,7 +84,7 @@ import { createSearch } from "./search.js";
   let projecting = false;
   const DIM_NAMES = { path: "Page", country: "Country", referrer: "Referrer", device: "Device", browser: "Browser", os: "OS" };
   const METRIC_NAMES = { visits: "Visits", views: "Page views" };
-  const SPAN = { "24h": "24 hours", "7d": "7 days", "30d": "30 days" };
+  const SPAN = { "24h": "24 hours", "7d": "7 days (168 hours)", "30d": "30 days (720 hours)", "365d": "365 days (8,760 hours)" };
   const need = (d) => (d && d.need && d.need.length ? "Needs: " + d.need.join(", ") : d && d.error ? d.error : "");
   const errObj = (e) => ({ error: e.message, connected: false });
   const panelErr = (p) => (data && data.errors && data.errors[p]) || "";
@@ -143,8 +143,8 @@ import { createSearch } from "./search.js";
     const cur = S.buckets(s.hours, range, start, now, mode), key = metric === "visits" ? "v" : "n";
     const prev = compare && s.prev ? S.buckets(s.prev, range, start, now, mode, S.RANGE_MS[range]) : null;
     const max = Math.max(1, ...cur.map((b) => b[key]), ...(prev ? prev.map((b) => b[key]) : []));
-    const label = (d) => (range === "24h" ? d.toLocaleString("en-US", { weekday: "short", hour: "numeric" }) : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }));
-    const bars = el("div", { class: "cbars" });
+    const label = (d) => (range === "24h" ? d.toLocaleString("en-US", { weekday: "short", hour: "numeric" }) : d.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", ...(range === "365d" ? { year: "numeric" } : {}) }));
+    const bars = el("div", { class: "cbars" + (cur.length > 120 ? " vdense" : "") });
     cur.forEach((b) => { const i = el("i"); if (b[key]) { i.style.height = Math.max(1.5, b[key] / max * 100) + "%"; i.append(el("b", { text: fmt(b[key]) })); } else i.className = "zero"; bars.append(i); });
     const plot = el("div", { class: "plot" }, bars);
     if (prev) {
@@ -168,7 +168,7 @@ import { createSearch } from "./search.js";
     let pinned = -1;
     const avg = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
     const summary = () => [["Total", fmt(total) + (prevTotal != null ? " (previous " + fmt(prevTotal) + ")" : "")], ["Avg per " + unit, avg(total / cur.length)],
-      ...(range === "30d" ? [["Avg per week", avg(total / cur.length * 7)]] : []), ["Peak", peak[key] ? fmt(peak[key]) + " · " + label(peak.at) : "–"]];
+      ...(range === "30d" || range === "365d" ? [["Avg per week", avg(total / cur.length * 7)]] : []), ["Peak", peak[key] ? fmt(peak[key]) + " · " + label(peak.at) : "–"]];
     const paintPin = () => {
       const rows = pinned < 0 ? summary() : [[label(cur[pinned].at), METRIC_NAMES[metric] + " " + fmt(cur[pinned][key])], ...(prev ? [["Previous", fmt(prev[pinned][key])]] : []), ["Share", total ? (cur[pinned][key] / total * 100).toFixed(1) + "%" : "–"]];
       pinLine.replaceChildren(...rows.map((r) => el("span", {}, el("em", { text: r[0] }), el("b", { text: r[1] }))));
@@ -396,7 +396,7 @@ import { createSearch } from "./search.js";
     const my = ++seq;
     $("ranges").querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === range)));
     const btn = $("refresh"); btn.disabled = true; btn.setAttribute("aria-pressed", "true"); $("v-stats").classList.add("loading");
-    const q = new URLSearchParams({ range, from: S.rangeStart(range).toISOString() });
+    const q = new URLSearchParams({ range });   // the Worker sets the exact window: whole hours, ending at the last full hour
     for (const [k, v] of filters) q.set(k, v);
     if (fresh) q.set("fresh", "1");
     const calls = [api("stats?" + q.toString()).catch(errObj)];
@@ -412,6 +412,14 @@ import { createSearch } from "./search.js";
     paintAll();
     paintJobs();
     loadAvgs(fresh, range === "30d" && !filters.length && !fresh ? s : null);
+    loadCompare(fresh);
+  }
+  /* "N more than the window before": Day, Week, Month and Year (24, 168, 720, 8,760 whole hours) against the same number of hours right before; whole site, whatever range is shown */
+  let cmpData = null, cmpSeq = 0;
+  async function loadCompare(fresh) {
+    const my = ++cmpSeq;
+    if (fresh || !cmpData || cmpData.connected !== true) { const c = await api("stats-compare" + (fresh ? "?fresh=1" : "")).catch(errObj); if (my !== cmpSeq) return; cmpData = c; }
+    paintDeltas();
   }
   /* the averages row at the top: visits per hour, day, week, month and year from the last 30 days of the whole site (no filters, whatever range is shown).
      The span starts at the first hour with a visit when the site is younger than the range, so a new site is not averaged over empty days. */
@@ -419,7 +427,7 @@ import { createSearch } from "./search.js";
   async function loadAvgs(fresh, reuse) {
     const my = ++avgSeq;
     if (reuse) avgData = reuse;
-    else if (fresh || !avgData) { const a = await api("stats?" + new URLSearchParams({ range: "30d", from: S.rangeStart("30d").toISOString() }).toString() + (fresh ? "&fresh=1" : "")).catch(errObj); if (my !== avgSeq) return; avgData = a; }
+    else if (fresh || !avgData) { const a = await api("stats?" + new URLSearchParams({ range: "30d" }).toString() + (fresh ? "&fresh=1" : "")).catch(errObj); if (my !== avgSeq) return; avgData = a; }
     paintAvgs(); paintDeltas(); paintProj();
   }
   function paintAvgs() {
@@ -438,13 +446,15 @@ import { createSearch } from "./search.js";
     const perHourViews = views / hours;
     for (const [k, f] of UNITS) box.append(kpi(k, show(perHour * f), show(perHourViews * f) + " page views", { tip: "Visits " + k.toLowerCase().replace("avg ", "") + ", from the last " + (days < 30 ? days + " days (since the first visit)" : "30 days") + (f > 720 ? "; a projection" : "") }));
   }
-  /* "5 more than the hour before": last hour, today, 7 days, 30 days; follows the Visits / Page views switch */
+  /* "5 more than the 7 days before": one tile per rolling window; follows the Visits / Page views switch */
   function paintDeltas() {
-    const box = $("deltas"), a = avgData || {}; box.replaceChildren();
-    if (a.connected !== true || !a.hours) { for (const k of ["Last hour", "Today", "Last 7 days", "Last 30 days"]) box.append(kpi(k, "-", null, { off: true, tip: need(a) || "Not available" })); return; }
+    const box = $("deltas"), c = cmpData || {}; box.replaceChildren();
+    if (c.connected !== true || !c.windows) { for (const k of ["Last 24 hours", "Last 7 days", "Last 30 days", "Last 365 days"]) box.append(kpi(k, "-", null, { off: true, tip: need(c) || (cmpData ? "Not available" : "Loading") })); return; }
     const key = metric === "visits" ? "v" : "n", noun = metric === "visits" ? "visits" : "page views";
-    for (const d of S.deltas(a.hours, a.prev, new Date(Date.parse(a.to) || Date.now()), S.scaleMode(a), key)) {
-      const t = kpi(d.label, d.text, d.than, { tip: fmt(d.cur) + " " + noun + " now, " + fmt(d.prev) + " before" });
+    const m = S.scaleMode(avgData && avgData.connected === true ? avgData : data || {});
+    for (const d of S.compareTiles(c.windows, m, key)) {
+      if (d.off) { box.append(kpi(d.label, "-", null, { off: true, tip: "Not available: " + d.off })); continue; }
+      const t = kpi(d.label, d.text, d.than, { tip: fmt(d.cur) + " " + noun + " in the last " + fmt(d.hours) + " hours, " + fmt(d.prev) + " in the " + fmt(d.hours) + " hours before them (windows end at the last full hour)" });
       const v = t.querySelector(".v"); if (v && /more$/.test(d.text)) v.classList.add("up"); else if (v && /less$/.test(d.text)) v.classList.add("down");
       box.append(t);
     }

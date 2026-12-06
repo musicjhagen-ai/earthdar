@@ -56,9 +56,10 @@
     <div class="kpis avgs" id="avgs" aria-label="Average visits, last 30 days"></div><div class="kpis deltas" id="deltas" aria-label="Compared with before"></div>
     <div class="toolbar">
       <nav class="tabs" id="ranges" aria-label="Range">
-        <button type="button" data-range="24h" aria-pressed="false" title="Last 24 hours">24 h</button>
-        <button type="button" data-range="7d" aria-pressed="true" title="Last 7 days">7 d</button>
-        <button type="button" data-range="30d" aria-pressed="false" title="Last 30 days">30 d</button>
+        <button type="button" data-range="24h" aria-pressed="false" title="Day: the last 24 hours, compared with the 24 hours before">Day</button>
+        <button type="button" data-range="7d" aria-pressed="true" title="Week: the last 24 &times; 7 = 168 hours, compared with the 168 hours before">Week</button>
+        <button type="button" data-range="30d" aria-pressed="false" title="Month: the last 24 &times; 30 = 720 hours, compared with the 720 hours before">Month</button>
+        <button type="button" data-range="365d" aria-pressed="false" title="Year: the last 24 &times; 365 = 8,760 hours, compared with the 8,760 hours before">Year</button>
       </nav>
       <nav class="tabs" aria-label="Compare">
         <button type="button" id="compare" aria-pressed="true" title="Compare with the period before">Previous period</button><button type="button" id="project" aria-pressed="false" title="Projection of the next 12 months, fitted to your own daily numbers (damped trend), with the ad revenue at $1 to $5 per 1,000 page views. Your real numbers above do not change.">Projection</button>

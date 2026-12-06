@@ -225,3 +225,6 @@ table.stats td.name { min-width: 10em; }
 .projsvg .pj-band { fill: var(--green); opacity: .25; stroke: none; }
 .projsvg .pj-med { stroke: var(--green); stroke-width: 2; stroke-dasharray: 5 4; }
 .projsvg .pj-hist { stroke: var(--ink); stroke-width: 2.5; }
+
+/* a year of daily bars: no gaps or borders (they would be wider than a phone), a thin paper line between bars instead */
+.cbars.vdense { gap: 0; } .cbars.vdense > i { min-width: 0; border: 0; box-shadow: inset -1px 0 0 var(--paper); } .cbars.vdense > i.zero { box-shadow: none; }
