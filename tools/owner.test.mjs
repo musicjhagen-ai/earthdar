@@ -483,15 +483,29 @@ test("flow: /api/owner/stats runs one query per panel with the filters as variab
   } finally { globalThis.fetch = realFetch; globalThis.caches = realCaches; console.error = realErr; t.restore(); }
 });
 
-test("growth projection: 12 months, low < likely < high, starts near today's rate and levels off", () => {
-  const p = SL.projection(100);
-  for (const k of ["low", "likely", "high"]) assert.equal(p[k].length, 12);
-  for (let i = 0; i < 12; i++) assert.ok(p.low[i] < p.likely[i] && p.likely[i] < p.high[i]);
-  assert.ok(Math.abs(p.likely[0] / (100 * 30.44) - 1) < 0.4, "the first month is near the current rate");
-  assert.ok(p.likely[11] > p.likely[0] && p.likely[11] < 100 * 30.44 * SL.PROJECTION.K.likely, "grows, never past its ceiling");
-  assert.ok(p.likely[11] - p.likely[10] < p.likely[1] - p.likely[0], "the growth slows down");
-  assert.deepEqual(SL.projection(0).likely, new Array(12).fill(0));
-  assert.deepEqual(SL.projection(NaN).high, new Array(12).fill(0));
+test("forecast: damped trend on the log of the daily visits; wide with little data, flat for flat data, never below zero", () => {
+  assert.equal(SL.forecast([5, 6, 7, 8]), null, "fewer than 5 days: no forecast");
+  const flat = SL.forecast(new Array(14).fill(100), 365);
+  assert.ok(Math.abs(flat.med[0] - 100) < 5 && Math.abs(flat.med[364] - 100) < 10, "flat in, flat out");
+  const grow = SL.forecast(Array.from({ length: 21 }, (_, i) => Math.round(20 * Math.pow(1.05, i))), 365);
+  assert.ok(grow.med[0] > 20 * Math.pow(1.05, 20) * 0.9, "continues from the last day");
+  assert.ok(grow.med[364] > grow.med[0], "growth continues");
+  assert.ok(grow.med[364] - grow.med[300] < (grow.med[100] - grow.med[36]), "but the growth is damped, it slows down");
+  for (let h = 1; h < 365; h++) { assert.ok(grow.lo[h] <= grow.med[h] && grow.med[h] <= grow.hi[h]); assert.ok(grow.lo[h] >= 0); }
+  assert.ok(grow.hi[364] - grow.lo[364] > grow.hi[0] - grow.lo[0], "the band widens with the horizon");
+  const noisy = SL.forecast([10, 40, 5, 60, 8, 30, 12, 50], 365);
+  assert.ok((noisy.hi[100] + 1) / (noisy.lo[100] + 1) > (grow.hi[100] + 1) / (grow.lo[100] + 1), "noisy days give a wider band");
+  assert.deepEqual(SL.forecast(new Array(7).fill(0), 3).med, [0, 0, 0]);
+});
+
+test("daily series: full local days from the first visit, today left out, gaps are zeros", () => {
+  const now = new Date(2026, 11, 10, 14), day = (d, h) => new Date(2026, 11, d, h).toISOString();
+  const rows = [{ t: day(5, 3), n: 4, v: 2, s: 1 }, { t: day(5, 9), n: 2, v: 1, s: 1 }, { t: day(7, 12), n: 6, v: 3, s: 1 }, { t: day(10, 9), n: 50, v: 20, s: 1 }, { t: day(3, 1), n: 0, v: 0, s: 1 }];
+  const s = SL.dailySeries(rows, "none", now, "v");
+  assert.deepEqual(s.values, [3, 0, 3, 0, 0], "Dec 5 .. Dec 9; today (Dec 10) and the empty Dec 3 are out");
+  assert.equal(s.start.getDate(), 5);
+  assert.deepEqual(SL.dailySeries(rows, "none", now, "n").values, [6, 0, 6, 0, 0]);
+  assert.deepEqual(SL.dailySeries([], "none", now).values, []);
 });
 
 test("comparison tiles: last hour, today, 7 days and 30 days, more / less / same / new", () => {

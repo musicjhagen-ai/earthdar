@@ -136,7 +136,6 @@ import { createSearch } from "./search.js";
   function paintChart() {
     const box = $("chart"), s = data || {};
     box.replaceChildren();
-    if (projecting) { paintProjection(box); return; }
     $("series-h").textContent = METRIC_NAMES[metric] + (range === "24h" ? " per hour" : " per day");
     if (s.connected !== true) { box.append(el("p", { class: "none-line", text: need(s) || "Not connected" })); return; }
     if (!s.hours) { box.append(el("p", { class: "none-line", text: "Not available", title: panelErr("hours") })); return; }
@@ -184,49 +183,74 @@ import { createSearch } from "./search.js";
     fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(bars);
   }
 
-  /* Projection: the next 12 months from today's average (S.projection): bars = likely case, dashed lines = low and high. Needs the averages row's data. */
-  function avgRates() {
-    const a = avgData || {};
-    if (a.connected !== true || !a.hours) return null;
-    const m = S.scaleMode(a), now = Date.parse(a.to) || Date.now();
-    let start = Date.parse(a.from), v = 0, n = 0;
-    const seen = a.hours.filter((r) => S.est(r, m).v > 0).map((r) => Date.parse(r.t)).filter((t) => t >= 0);
-    if (seen.length) start = Math.max(start, Math.min(...seen));
-    for (const r of a.hours) { const e = S.est(r, m); v += e.v; n += e.n; }
-    const hours = Math.max(1, (now - start) / 3600e3);
-    return { v: v / hours, n: n / hours };
-  }
-  function paintProjection(box) {
-    $("series-h").textContent = METRIC_NAMES[metric] + " per month, next 12 months";
-    const r = avgRates();
-    if (!r) { box.append(el("p", { class: "none-line", text: need(avgData) || "Not available" })); return; }
-    const p = S.projection((metric === "visits" ? r.v : r.n) * 24), max = Math.max(1, ...p.high);
-    const t0 = new Date(), months = p.likely.map((_, i) => new Date(t0.getFullYear(), t0.getMonth() + 1 + i, 1));
-    const label = (d) => d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
-    const round = (x) => fmt(Math.round(x));
-    const bars = el("div", { class: "cbars" });
-    p.likely.forEach((x) => { const i = el("i"); if (x) { i.style.height = Math.max(1.5, x / max * 100) + "%"; i.append(el("b", { text: round(x) })); } else i.className = "zero"; bars.append(i); });
-    const plot = el("div", { class: "plot" }, bars);
-    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("viewBox", "0 0 12 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "prevline"); svg.setAttribute("aria-hidden", "true");
-    for (const k of ["low", "high"]) {
-      const path = document.createElementNS(NS, "path");
-      path.setAttribute("d", p[k].map((x, i) => (i ? "L" : "M") + (i + 0.5) + " " + (100 - x / max * 100).toFixed(2)).join(""));
-      path.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(path);
+  /* Projection panel: under the real chart, never in place of it. Needs the averages row's 30 d data (avgData) and the ads settings (pages, on, adsOn).
+     Forecast: S.forecast (damped trend fitted to the site's own daily numbers); ad revenue: $1-$5 per 1,000 page views on the pages that carry ads. */
+  const RPM = [1, 5];
+  const money = (x) => "$" + (x < 100 ? x.toFixed(2).replace(/\.00$/, "") : fmt(Math.round(x)));
+  const short = (x) => (x >= 1e6 ? (x / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : x >= 1e4 ? Math.round(x / 1e3) + "k" : fmt(Math.round(x)));
+  /* the share of page views that land on a page with ads: the landing page (landing slots), category pages (category slot) and the map pages that are On (map-corner or
+     category slot); with ads switched off it is the pages that COULD carry ads. Counted from the 30 d table of pages (the top 100 pages). */
+  function adShare(a, m) {
+    const rows = a.tables && a.tables.path;
+    if (!rows || !pages.length) return null;
+    const strip = (p) => { p = String(p || "/").split("?")[0].replace(/^\/(es|pt|de|ja|fr|zh|ar|ko|id|th|ru|it)(?=\/|$)/, "") || "/"; return p.length > 1 ? p.replace(/\/+$/, "") : p; };
+    const slots = (site && site.ads && site.ads.slots) || {}, has = (k) => !adsOn || /^\d{6,20}$/.test(slots[k] || "");
+    const cats = new Set(pages.map((p) => p.cat)), ok = new Map(pages.filter((p) => p.ads && (!adsOn || on.has(p.slug))).map((p) => ["/" + p.slug, true]));
+    let all = 0, ad = 0;
+    for (const r of rows) {
+      const n = S.est(r, m).n, p = strip(r.k); all += n;
+      if ((p === "/" && (has("landing-top") || has("landing-bottom"))) || (cats.has(p.slice(1)) && has("category")) || (ok.has(p) && (has("map-corner") || has("category")))) ad += n;
     }
-    plot.append(svg);
-    const pick = (ev) => { const b = bars.getBoundingClientRect(); return Math.max(0, Math.min(11, Math.floor((ev.clientX - b.left) / b.width * 12))); };
-    let lit = null;
-    plot.addEventListener("pointermove", (ev) => { const i = pick(ev); if (lit) lit.classList.remove("hi"); lit = bars.children[i]; lit.classList.add("hi"); showTip(ev, label(months[i]) + "\nLow " + round(p.low[i]) + "\nLikely " + round(p.likely[i]) + "\nHigh " + round(p.high[i])); });
-    plot.addEventListener("pointerleave", () => { if (lit) lit.classList.remove("hi"); lit = null; hideTip(); });
-    const sum = (a) => a.reduce((x, y) => x + y, 0), span = (k, v) => el("span", {}, el("em", { text: k }), el("b", { text: v }));
-    const pin = el("div", { class: "cpin" }, span("Next 12 months", ""), span("Low", round(sum(p.low))), span("Likely", round(sum(p.likely))), span("High", round(sum(p.high))));
-    const axis = el("div", { class: "xaxis" }, el("span", { text: label(months[0]) }), el("span", { text: label(months[5]) }), el("span", { text: label(months[11]) }));
-    box.append(el("div", { class: "ymax", text: round(max) }), plot, axis, pin);
-    const width = Math.max(...p.likely.map((x) => round(x).length)) * 7 + 8, fit = () => bars.classList.toggle("tight", bars.clientWidth / 12 < width);
-    fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(bars);
+    return all ? { share: ad / all, all } : null;
   }
-  $("project").addEventListener("click", () => { projecting = !projecting; $("project").setAttribute("aria-pressed", String(projecting)); if (projecting && !avgData) loadAvgs(); paintChart(); });
+  function paintProj() {
+    const panel = $("proj"); panel.hidden = !projecting;
+    if (!projecting) return;
+    const kp = $("proj-kpis"), box = $("proj-chart"), a = avgData || {}; kp.replaceChildren(); box.replaceChildren();
+    $("proj-h").textContent = "Projection: " + METRIC_NAMES[metric].toLowerCase() + " per day, next 12 months";
+    if (a.connected !== true || !a.hours) { box.append(el("p", { class: "none-line", text: need(a) || "Not available" })); return; }
+    const m = S.scaleMode(a), now = new Date(Date.parse(a.to) || Date.now());
+    const vs = S.dailySeries(a.hours, m, now, "v"), ns = S.dailySeries(a.hours, m, now, "n"), f = S.forecast(vs.values, 365);
+    if (!f) { box.append(el("p", { class: "none-line", text: "Needs " + S.FORECAST_MIN_DAYS + " full days of visits (" + vs.values.length + " so far)" })); return; }
+    const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values) ? sum(ns.values) / sum(vs.values) : 1;
+    const k = metric === "visits" ? 1 : ratio, hist = (metric === "visits" ? vs : ns).values, H = hist.length, N = H + 365;
+    // tiles: now (real, average of the days we have) against the projection
+    const perMonth = (arr, i, kk) => arr[i] * 30.44 * kk, now30 = (v) => sum(v) / v.length * 30.44;
+    const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 350, 1), pEnd = vEnd * ratio;
+    const range = (arr, kk) => short(perMonth(arr, 350, kk));
+    const tip = "Damped-trend forecast (Gardner and McKenzie 1985; the Damped method of the M3 and M4 forecasting competitions) fitted to this site's own " + H + " full days. The band is the 80% interval; it is wide while there are few days.";
+    kp.append(kpi("Visits per month, in a year", fmt(Math.round(vEnd)), "now " + fmt(Math.round(vNow)) + " · " + range(f.lo, 1) + "–" + range(f.hi, 1), { tip }),
+      kpi("Page views per month, in a year", fmt(Math.round(pEnd)), "now " + fmt(Math.round(pNow)) + " · " + range(f.lo, ratio) + "–" + range(f.hi, ratio), { tip }));
+    const yearV = sum(f.med), yearP = yearV * ratio;
+    kp.append(kpi("Next 12 months", fmt(Math.round(yearV)) + " visits", fmt(Math.round(yearP)) + " page views · " + short(sum(f.lo)) + "–" + short(sum(f.hi)) + " visits", { tip }));
+    const as = adShare(a, m);
+    if (!as) kp.append(kpi("Ad revenue, next 12 months", "-", null, { off: true, tip: "Needs the page list from the Ads tab" }));
+    else {
+      const pvYear = yearP * as.share, pvEnd = pEnd * as.share, pct = Math.round(as.share * 100) + "% of page views have ads";
+      kp.append(kpi("Ad revenue, next 12 months" + (adsOn ? "" : " (ads off)"), money(pvYear / 1000 * RPM[0]) + "–" + money(pvYear / 1000 * RPM[1]),
+        money(pvEnd / 1000 * RPM[0]) + "–" + money(pvEnd / 1000 * RPM[1]) + " a month at the end · " + pct,
+        { tip: "$1 to $5 per 1,000 page views, on the pages that show ads (" + (adsOn ? "the pages switched On in the Ads tab, the landing page and the category pages" : "ads are off: every page that could carry ads") + "). Share counted from the last 30 days of the top 100 pages." }));
+    }
+    // chart: real days (solid line), then the projection (dashed) with the 80% band
+    const max = Math.max(1, ...hist, ...f.hi.map((x) => x * k)), X = (i) => (i + 0.5) / N * 1000, Y = (v) => (100 - Math.max(0, Math.min(1, v / max)) * 100).toFixed(2);
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), mkp = (cls, d) => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", cls); p.setAttribute("d", d); p.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(p); };
+    svg.setAttribute("viewBox", "0 0 1000 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "projsvg"); svg.setAttribute("aria-hidden", "true");
+    const fx = (d) => X(H + d);
+    mkp("pj-band", "M" + f.hi.map((v, d) => fx(d).toFixed(1) + " " + Y(v * k)).join("L") + "L" + f.lo.map((v, d) => [fx(d).toFixed(1), Y(v * k)]).reverse().map((p) => p.join(" ")).join("L") + "Z");
+    mkp("pj-med", "M" + f.med.map((v, d) => fx(d).toFixed(1) + " " + Y(v * k)).join("L"));
+    mkp("pj-hist", "M" + hist.map((v, i) => X(i).toFixed(1) + " " + Y(v)).join("L"));
+    const plot = el("div", { class: "plot proj" }); plot.append(svg);
+    const day = (i) => { const d = new Date(vs.start); d.setDate(d.getDate() + i); return d; }, fmtD = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    plot.addEventListener("pointermove", (ev) => {
+      const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(N - 1, Math.floor((ev.clientX - r.left) / r.width * N)));
+      showTip(ev, i < H ? fmtD(day(i)) + "\nActual " + fmt(Math.round(hist[i])) : fmtD(day(i)) + "\nProjected " + fmt(Math.round(f.med[i - H] * k)) + "\n80% range " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k)));
+    });
+    plot.addEventListener("pointerleave", hideTip);
+    const axis = el("div", { class: "xaxis" }, el("span", { text: fmtD(day(0)) }), el("span", { text: fmtD(day(H + 182)) }), el("span", { text: fmtD(day(N - 1)) }));
+    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "80% range" })));
+    box.append(el("div", { class: "ymax", text: fmt(Math.round(max)) + " per day" }), plot, axis, key);
+  }
+  $("project").addEventListener("click", () => { projecting = !projecting; $("project").setAttribute("aria-pressed", String(projecting)); if (projecting && !avgData) loadAvgs(); paintProj(); });
 
   /* the breakdown table */
   const totalFor = () => { const s = data || {}; const t = s.hours ? S.sum(s.hours, mode) : S.est(s.total || {}, mode); return metric === "visits" ? t.v : t.n; };
@@ -361,7 +385,7 @@ import { createSearch } from "./search.js";
       (s.clean ? "Automated (headless) browsers and other host names are left out; " : "") + "devices signed in to /owner are not counted (Count Me). Ad and tracker blockers also hide some real visitors.";
   }
   function setMetric(m) {
-    metric = m; paintDeltas();
+    metric = m; paintDeltas(); paintProj();
     $("metric").querySelectorAll("[data-metric]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.metric === m)));
     paintAll();
   }
@@ -396,7 +420,7 @@ import { createSearch } from "./search.js";
     const my = ++avgSeq;
     if (reuse) avgData = reuse;
     else if (fresh || !avgData) { const a = await api("stats?" + new URLSearchParams({ range: "30d", from: S.rangeStart("30d").toISOString() }).toString() + (fresh ? "&fresh=1" : "")).catch(errObj); if (my !== avgSeq) return; avgData = a; }
-    paintAvgs(); paintDeltas(); if (projecting) paintChart();
+    paintAvgs(); paintDeltas(); paintProj();
   }
   function paintAvgs() {
     const box = $("avgs"), a = avgData || {}; box.replaceChildren();
@@ -472,7 +496,7 @@ import { createSearch } from "./search.js";
   async function loadSite() {
     const d = await api("site");
     site = d.site; pages = d.pages; placements = d.placements; fallback = d.fallback;
-    paintSite();
+    paintSite(); paintProj();
   }
   async function save(noteId) {
     const slots = {}; for (const p of placements) slots[p] = $("slot-" + p).value.trim();

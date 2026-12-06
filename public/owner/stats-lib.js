@@ -92,19 +92,62 @@ export function mapClass(c, max) {
   return Math.min(5, 1 + Math.floor(Math.sqrt(c / max) * 5 - 1e-9));
 }
 
-/* Growth projection: 12 months of visits from today's daily average.
-   A young search-driven site usually grows on a delayed S-curve and levels off, so each case is  base * (1 + (K - 1) * (1 - e^(-m / TAU))),
-   m = months from now. K is where the monthly traffic ends up compared with today's average:
-   low = the launch spike fades and little ranks, likely = pages keep getting indexed and some rank, high = a good share of the new pages rank.
-   These are rules of thumb for small content and map sites, not measurements of particular sites. */
-export const PROJECTION = { TAU: 4, K: { low: 0.8, likely: 2.5, high: 6 } };
-export function projection(perDay, months = 12) {
-  const base = Math.max(0, Number(perDay) || 0) * 30.44, out = { low: [], likely: [], high: [] };
-  for (let m = 1; m <= months; m++) {
-    const f = 1 - Math.exp(-m / PROJECTION.TAU);
-    for (const k of Object.keys(out)) out[k].push(base * (1 + (PROJECTION.K[k] - 1) * f));
+/* Growth projection. The method is Gardner and McKenzie's damped-trend exponential smoothing (1985) on the daily visits, the
+   "Damped" method of the M3 and M4 forecasting competitions (Makridakis and Hibon 2000; Makridakis, Spiliotis and Assimakopoulos 2020), which beat most
+   far more complicated methods on thousands of real series. Its prediction intervals are the ETS formulas of Hyndman, Koehler, Ord and Snyder (2008).
+   Nothing is assumed about "typical" sites: the level, the trend and the damping are fitted to this site's own days (a grid search for the smallest squared error).
+   Few days of history make the band wide, which is the honest answer. The trend is added, not multiplied, so a launch ramp is not carried on as if it were compound growth; nothing goes below zero. */
+export const FORECAST_MIN_DAYS = 5;
+/** the full local days of a metric ("v" visits, "n" page views) from the first day with any: { start: Date, values: [per day] } (today, still running, is left out) */
+export function dailySeries(rows, mode, now, key = "v") {
+  const byDay = new Map();
+  for (const r of rows || []) {
+    const t = Date.parse(r.t); if (!(t >= 0)) continue;
+    const d = new Date(t); d.setHours(0, 0, 0, 0);
+    byDay.set(d.getTime(), (byDay.get(d.getTime()) || 0) + est(r, mode)[key]);
   }
-  return out;
+  const today = new Date(now.getTime()); today.setHours(0, 0, 0, 0);
+  const keys = [...byDay.keys()].filter((k) => k < today.getTime() && byDay.get(k) > 0).sort((a, b) => a - b);
+  if (!keys.length) return { start: null, values: [] };
+  const start = new Date(keys[0]), values = [];
+  for (let i = 0; ; i++) { const d = new Date(start); d.setDate(d.getDate() + i); if (d >= today) break; values.push(byDay.get(d.getTime()) || 0); }
+  return { start, values };
+}
+/** days = visits (or page views) per day, oldest first; returns { med, lo, hi } (per day, `horizon` days ahead; lo..hi is the 80% interval) or null with fewer than FORECAST_MIN_DAYS days */
+export function forecast(days, horizon = 365) {
+  const n = days.length;
+  if (n < FORECAST_MIN_DAYS) return null;
+  if (!days.some((v) => v > 0)) return { med: new Array(horizon).fill(0), lo: new Array(horizon).fill(0), hi: new Array(horizon).fill(0), params: null };
+  const y = days.map((v) => Math.max(0, v));
+  // start values: a straight line through the first week
+  const k = Math.min(n, 7), mx = (k - 1) / 2, my = y.slice(0, k).reduce((a, b) => a + b, 0) / k;
+  let sxy = 0, sxx = 0; for (let i = 0; i < k; i++) { sxy += (i - mx) * (y[i] - my); sxx += (i - mx) * (i - mx); }
+  const b0 = sxx ? sxy / sxx : 0, l0 = my - b0 * mx;
+  const run = (a, bt, ph) => {
+    let l = l0, b = b0, sse = 0;
+    for (let t = 0; t < n; t++) {
+      const f = l + ph * b, e = y[t] - f; sse += e * e;
+      const ln = f + a * e; b = ph * b + bt * a * e; l = ln;
+    }
+    return { sse, l, b };
+  };
+  let best = null;
+  // the trend smoothing stays small (it is the ETS beta = bt * alpha) and the damping at most 0.94 a day, so the trend fades within weeks and the band cannot explode
+  for (const a of [0.1, 0.2, 0.3, 0.45, 0.6, 0.8]) for (const bt of [0.01, 0.05, 0.1]) for (const ph of [0.8, 0.85, 0.9, 0.94]) {
+    const r = run(a, bt, ph); if (!best || r.sse < best.sse) best = { ...r, a, bt, ph };
+  }
+  const { a, bt, ph } = best, sigma = Math.sqrt(best.sse / Math.max(1, n - 3)), beta = bt * a, z = 1.2816;
+  const med = [], lo = [], hi = [];
+  let phiSum = 0, phiPow = 1, acc = 0;
+  for (let h = 1; h <= horizon; h++) {
+    phiPow *= ph; phiSum += phiPow;
+    const m = best.l + phiSum * best.b;
+    if (h > 1) { const j = h - 1; let ps = 0, pp = 1; for (let i = 1; i <= j; i++) { pp *= ph; ps += pp; } const c = a + beta * ps; acc += c * c; }
+    const sd = sigma * Math.sqrt(1 + acc);
+    const back = (v) => Math.max(0, v);
+    med.push(back(m)); lo.push(back(m - z * sd)); hi.push(back(m + z * sd));
+  }
+  return { med, lo, hi, params: { alpha: a, beta: bt, phi: ph, sigma } };
 }
 
 /* "N more / N less than ..." tiles: the last full hour against the hour before, today so far against yesterday by the same time, the last 7 days against the 7 before,

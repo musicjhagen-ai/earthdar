@@ -216,3 +216,12 @@ table.stats td.name { min-width: 10em; }
 .deltas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .deltas .v.up { color: #0a6b2d; } .deltas .v.down { color: #a3261c; }
 @media (max-width: 760px) { .deltas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .avgs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .avgs > :last-child { grid-column: 1 / -1; } }
+
+#proj-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
+@media (max-width: 760px) { #proj-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.plot.proj { cursor: crosshair; }
+.projsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.projsvg path { fill: none; vector-effect: non-scaling-stroke; }
+.projsvg .pj-band { fill: var(--green); opacity: .25; stroke: none; }
+.projsvg .pj-med { stroke: var(--green); stroke-width: 2; stroke-dasharray: 5 4; }
+.projsvg .pj-hist { stroke: var(--ink); stroke-width: 2.5; }
