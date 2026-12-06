@@ -91,3 +91,36 @@ export function mapClass(c, max) {
   if (!(c > 0) || !(max > 0)) return 0;
   return Math.min(5, 1 + Math.floor(Math.sqrt(c / max) * 5 - 1e-9));
 }
+
+/* Growth projection: 12 months of visits from today's daily average.
+   A young search-driven site usually grows on a delayed S-curve and levels off, so each case is  base * (1 + (K - 1) * (1 - e^(-m / TAU))),
+   m = months from now. K is where the monthly traffic ends up compared with today's average:
+   low = the launch spike fades and little ranks, likely = pages keep getting indexed and some rank, high = a good share of the new pages rank.
+   These are rules of thumb for small content and map sites, not measurements of particular sites. */
+export const PROJECTION = { TAU: 4, K: { low: 0.8, likely: 2.5, high: 6 } };
+export function projection(perDay, months = 12) {
+  const base = Math.max(0, Number(perDay) || 0) * 30.44, out = { low: [], likely: [], high: [] };
+  for (let m = 1; m <= months; m++) {
+    const f = 1 - Math.exp(-m / PROJECTION.TAU);
+    for (const k of Object.keys(out)) out[k].push(base * (1 + (PROJECTION.K[k] - 1) * f));
+  }
+  return out;
+}
+
+/* "N more / N less than ..." tiles: the last full hour against the hour before, today so far against yesterday by the same time, the last 7 days against the 7 before,
+   the last 30 days against the 30 before. `hours` and `prev` are the 30 d answer's hourly rows (this period and the one before); `key` is "v" (visits) or "n" (page views).
+   Each tile: { label, cur, prev, text ("5 more", "3 less", "Same", "New"), than } */
+export function deltas(hours, prev, now, mode, key) {
+  const H = 3600e3, hs = Math.floor(now.getTime() / H) * H, mid = new Date(now.getTime()); mid.setHours(0, 0, 0, 0);
+  const rows = (hours || []).map((r) => [Date.parse(r.t), est(r, mode)[key]]).filter((x) => x[0] >= 0);
+  const add = (from, to) => rows.reduce((a, x) => (x[0] >= from && x[0] < to ? a + x[1] : a), 0);
+  const tot = (rs) => (rs || []).reduce((a, r) => a + est(r, mode)[key], 0);
+  const say = (c, p) => (c === p ? "Same" : !p ? "New" : Math.abs(c - p).toLocaleString("en-US") + (c > p ? " more" : " less"));
+  const tile = (label, c, p, than) => ({ label, cur: c, prev: p, text: say(c, p), than });
+  return [
+    tile("Last hour", add(hs - H, hs), add(hs - 2 * H, hs - H), "than the hour before"),
+    tile("Today", add(mid.getTime(), hs + H), add(mid.getTime() - 24 * H, hs + H - 24 * H), "than yesterday by now"),
+    tile("Last 7 days", add(hs + H - 168 * H, hs + H), add(hs + H - 336 * H, hs + H - 168 * H), "than the 7 days before"),
+    tile("Last 30 days", tot(hours), tot(prev), "than the 30 days before"),
+  ];
+}

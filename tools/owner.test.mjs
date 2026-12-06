@@ -482,3 +482,30 @@ test("flow: /api/owner/stats runs one query per panel with the filters as variab
     assert.equal((await t.call("GET", "/api/owner/stats?range=7d&fresh=1")).status, 401, "no session, no stats, cached or not");
   } finally { globalThis.fetch = realFetch; globalThis.caches = realCaches; console.error = realErr; t.restore(); }
 });
+
+test("growth projection: 12 months, low < likely < high, starts near today's rate and levels off", () => {
+  const p = SL.projection(100);
+  for (const k of ["low", "likely", "high"]) assert.equal(p[k].length, 12);
+  for (let i = 0; i < 12; i++) assert.ok(p.low[i] < p.likely[i] && p.likely[i] < p.high[i]);
+  assert.ok(Math.abs(p.likely[0] / (100 * 30.44) - 1) < 0.4, "the first month is near the current rate");
+  assert.ok(p.likely[11] > p.likely[0] && p.likely[11] < 100 * 30.44 * SL.PROJECTION.K.likely, "grows, never past its ceiling");
+  assert.ok(p.likely[11] - p.likely[10] < p.likely[1] - p.likely[0], "the growth slows down");
+  assert.deepEqual(SL.projection(0).likely, new Array(12).fill(0));
+  assert.deepEqual(SL.projection(NaN).high, new Array(12).fill(0));
+});
+
+test("comparison tiles: last hour, today, 7 days and 30 days, more / less / same / new", () => {
+  const now = new Date(2026, 11, 6, 15, 30), H = 3600e3, hs = new Date(2026, 11, 6, 15).getTime();
+  const row = (t, v) => ({ t: new Date(t).toISOString(), n: v * 2, v, s: 1 });
+  const hours = [row(hs - 2 * H, 4), row(hs - H, 9), row(hs, 5), row(hs - 24 * H, 6), row(hs - 48 * H, 1)];
+  const d = SL.deltas(hours, [row(hs - 40 * 24 * H, 3)], now, "none", "v");
+  assert.equal(d[0].text, "5 more", "9 last hour vs 4 before");
+  assert.equal(d[1].label, "Today");
+  assert.equal(d[3].text, "22 more", "25 now vs 3 before");
+  assert.equal(d[3].cur, 25);
+  assert.equal(SL.deltas(hours, [row(hs - 40 * 24 * H, 25)], now, "none", "v")[3].text, "Same");
+  assert.equal(SL.deltas(hours, [row(hs - 40 * 24 * H, 30)], now, "none", "v")[3].text, "5 less");
+  assert.equal(SL.deltas(hours, [], now, "none", "v")[3].text, "New");
+  assert.equal(SL.deltas(hours, [], now, "none", "n")[0].text, "10 more", "page views use n");
+  assert.equal(SL.deltas([], [], now, "none", "v")[0].text, "Same");
+});
