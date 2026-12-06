@@ -625,3 +625,6 @@ html:not([lang="en"]) .head h1 { overflow-wrap: anywhere; hyphens: auto; }
 
 /* the moving Earth background of the site pages (public/js/earthbg.js): a 4% texture behind everything */
 .earth-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .04; pointer-events: none; }
+
+/* the "How it works" links can be long (MRMS: Multi-Radar/Multi-Sensor System): they wrap instead of pushing the page sideways on a phone */
+#how .tabs a { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }

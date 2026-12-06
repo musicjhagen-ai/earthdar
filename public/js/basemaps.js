@@ -17,10 +17,22 @@
   const SAT_ATTR = 'Imagery: Copernicus Sentinel-2, NASA, national orthophotos (<a href="https://versatiles.org/sources/" target="_blank" rel="noopener">VersaTiles</a>)';
   const SAT_ID = "ed-satellite";
 
+  /* Light: OpenFreeMap's "positron" has gray land beside gray water. The land becomes warm paper and the water a clear soft blue, so the coast reads at a glance
+     (the first value of each pair is the layer id, the second its paint property). Only colors change. */
+  const LIGHT_TINT = [["background", "background-color", "rgb(245,242,233)"], ["water", "fill-color", "rgb(160,196,222)"], ["park", "fill-color", "rgb(222,233,214)"],
+    ["landcover_wood", "fill-color", "rgb(214,226,206)"], ["landuse_residential", "fill-color", "rgb(237,233,224)"],
+    // quieter borders (countries a little firmer than states) and deeper blue sea names, so the names read on the blue water
+    ["boundary_2", "line-color", "rgb(178,170,160)"], ["boundary_disputed", "line-color", "rgb(178,170,160)"], ["boundary_3", "line-color", "rgb(208,202,194)"],
+    ["water_name_point_label", "text-color", "rgb(52,92,134)"], ["water_name_line_label", "text-color", "rgb(52,92,134)"]];
+  // a soft pale glow along every coast and a thin bright edge on it, right above the water
+  const COAST = [
+    { id: "ed-coast-glow", type: "line", source: "openmaptiles", "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "rgb(214,232,245)", "line-opacity": 0.55, "line-blur": 3, "line-width": ["interpolate", ["linear"], ["zoom"], 0, 2, 8, 6] } },
+    { id: "ed-coast", type: "line", source: "openmaptiles", "source-layer": "water", layout: { "line-join": "round" }, paint: { "line-color": "rgb(238,246,251)", "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 0, 0.5, 8, 1.4] } },
+  ];
   // id, label (the tab), title (the tooltip), url (an OpenFreeMap style) or build (makes a style from another)
   const list = [
     { id: "streets", label: tr("ui.base_map", "Map"), title: tr("ui.base_streets", "Streets"), url: OFM + "liberty" },
-    { id: "light", label: tr("ui.base_light", "Light"), title: tr("ui.base_light", "Light"), url: OFM + "positron" },
+    { id: "light", label: tr("ui.base_light", "Light"), title: tr("ui.base_light", "Light"), url: OFM + "positron", tint: LIGHT_TINT },
     { id: "bright", label: tr("ui.base_bright", "Bright"), title: tr("ui.base_bright", "Bright"), url: OFM + "bright" },
     { id: "dark", label: tr("ui.base_dark", "Dark"), title: tr("ui.base_dark", "Dark"), url: OFM + "dark" },
     { id: "satellite", label: tr("ui.base_satellite", "Satellite"), title: tr("ui.base_satellite", "Satellite"), url: OFM + "liberty", build: satellite },
@@ -50,10 +62,18 @@
     };
   }
 
+  function tint(style, rules) {
+    for (const [id, prop, color] of rules) { const l = style.layers.find((x) => x.id === id); if (l && l.paint && l.paint[prop] !== undefined) l.paint[prop] = color; }
+    const i = style.layers.findIndex((x) => x.id === "water");
+    if (i >= 0 && rules === LIGHT_TINT) style.layers.splice(i + 1, 0, ...JSON.parse(JSON.stringify(COAST)));
+    return style;
+  }
+
   async function styleOf(b) {
     const j = await fetchStyle(b.url);
     const s = b.build ? b.build(j) : j;
-    return JSON.parse(JSON.stringify(s));
+    const copy = JSON.parse(JSON.stringify(s));
+    return b.tint ? tint(copy, b.tint) : copy;
   }
 
   /* ---------- state ---------- */
