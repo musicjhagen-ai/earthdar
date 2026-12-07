@@ -190,9 +190,40 @@ async function statsData(env, range, from, to, filters) {   // from..to = the wi
   const opts = { clean: mode.clean, si: mode.si };
   // 2. everything else at once
   const panels = STAT_PANELS.filter((p) => p !== "total");
+  // Cloudflare picks a sampling rate for every query on its own, and now and then a table comes back as one row worth thousands, or empty.
+  // A table or the hourly series that does not add up to the window's total is asked again in two halves of the time (each sampled less),
+  // twice at most, and the halves are merged.
+  const t0 = rowsOf(total)[0], ref = t0 ? { n: t0.count || 0, v: (t0.sum && t0.sum.visits) || 0 } : null;
+  const sums = (rows) => rows.reduce((a, r) => ({ n: a.n + (r.count || 0), v: a.v + ((r.sum && r.sum.visits) || 0) }), { n: 0, v: 0 });
+  const off = (p, rows, R) => {
+    if (!R || R.n < 40) return false;
+    const x = sums(rows), far = (a, b, k) => Math.abs(a - b) > k * b;
+    if (x.n > 1.2 * R.n) return true;
+    if (p === "hours" || rows.length < 100) return far(x.n, R.n, 0.15) || (R.v >= 30 && far(x.v, R.v, 0.2));
+    return false;   // a full table of 100 rows leaves out the smallest ones, so it may add up to less
+  };
+  const merge = (p, parts) => {
+    if (p === "hours") return { rows: parts.flatMap((x) => rowsOf(x)).sort((a, b) => String(a.dimensions.datetimeHour).localeCompare(String(b.dimensions.datetimeHour))) };
+    const m = new Map();
+    for (const r of parts.flatMap((x) => rowsOf(x))) {
+      const k = JSON.stringify(r.dimensions), o = m.get(k) || { count: 0, sum: { visits: 0 }, avg: { sampleInterval: 0 }, dimensions: r.dimensions, w: 0 };
+      o.count += r.count || 0; o.sum.visits += (r.sum && r.sum.visits) || 0; o.w += ((r.avg && r.avg.sampleInterval) || 1) * (r.count || 0); m.set(k, o);
+    }
+    return { rows: [...m.values()].map((o) => ({ count: o.count, sum: o.sum, avg: { sampleInterval: o.count ? o.w / o.count : 1 }, dimensions: o.dimensions })).sort((a, b) => b.count - a.count).slice(0, 100) };
+  };
+  const checked = async (p, o, vars, R, depth = 0) => {
+    const res = await run(p, o, vars);
+    if (depth >= 2 || !off(p, rowsOf(res), R)) return res;
+    const a = Date.parse(vars.from), b = Date.parse(vars.to) + 1000, mid = Math.floor((a + b) / 2 / H) * H;
+    if (!(mid > a && mid < b)) return res;
+    const halves = [{ ...vars, from: new Date(a).toISOString(), to: new Date(mid - 1000).toISOString() }, { ...vars, from: new Date(mid).toISOString(), to: new Date(b - 1000).toISOString() }];
+    const refs = await Promise.all(halves.map(async (hv) => { const r = rowsOf(await run("total", o, hv))[0]; return r ? { n: r.count || 0, v: (r.sum && r.sum.visits) || 0 } : { n: 0, v: 0 }; }));
+    const parts = await Promise.all(halves.map((hv, i) => (refs[i].n ? checked(p, o, hv, refs[i], depth + 1) : null)));
+    return merge(p, parts.filter(Boolean));
+  };
   const got = await Promise.allSettled(panels.map(async (p) => {
     const vars = p === "prev" || p === "loadPrev" ? prev : cur;
-    try { return await run(p, opts, vars); }
+    try { return p === "prev" || p.startsWith("load") ? await run(p, opts, vars) : await checked(p, opts, vars, ref); }
     catch (e) {
       console.error("owner stats " + p + " refused: " + short(e.message));
       if (!opts.si && !opts.clean) throw e;

@@ -294,7 +294,8 @@ export function pagePortfolio(gsc, paths) {
     every page grows to at least a typical page of its kind (low: the median, middle: the mean, high: the 90th percentile of the pages of that kind
     Google shows now), pages not shown yet join as Google finds them, and ranks improve (see above) */
 export function clickMultiplier(pf, scenario = "med", horizon = 366) {
-  const S = { lo: { goal: null, hl: 120, typ: "med", lam: 0.5 }, med: { goal: 10, hl: 120, typ: "mean", lam: 1 }, hi: { goal: 3, hl: 60, typ: "p90", lam: 1 } }[scenario];
+  // pages are days old when this is first used, so "a page of its kind" today is a young page: the middle lets every page grow to what the best tenth already get
+  const S = { lo: { goal: 10, hl: 120, typ: "mean", lam: 0.5 }, med: { goal: 10, hl: 120, typ: "p90", lam: 1 }, hi: { goal: 3, hl: 60, typ: "p90", lam: 1 } }[scenario];
   const rankAt = (pos, t) => (S.goal == null || pos <= S.goal ? pos : S.goal + (pos - S.goal) * Math.pow(0.5, t / S.hl));
   const G = Object.fromEntries(pf.groups.map((g) => [g.g, g]));
   // [impressions a day when grown, rank now, share present at day t]
@@ -322,7 +323,20 @@ export function demandForecast(days, today, opts = {}) {
     const y7 = flat.slice(-7).map((v) => Math.log(v + 1)), k7 = y7.length, mx7 = (k7 - 1) / 2, my7 = y7.reduce((p, q) => p + q, 0) / k7;
     let sxy = 0, sxx = 0; y7.forEach((v, i) => { sxy += (i - mx7) * (v - my7); sxx += (i - mx7) * (i - mx7); });
     const r7 = Math.max(0, Math.min(Math.LN2 / 2, sxx ? sxy / sxx : 0));
-    const path = (K, r) => { let x = 1; return Array.from({ length: horizon }, (_, d) => { const k = Math.max(1e-6, K[Math.min(d, K.length - 1)]); x = x + r * x * (1 - x / k); return Math.max(0, v0 * x * Math.exp(gL * (d + 1)) * S(dayAt(d))); }); };
+    // the curve keeps today's slope and eases off: the growth rate fades from r toward the internet's, at the pace that lands on the ceiling in a year
+    // (log growth by day t = gL t + (r - gL) tau (1 - e^(-t/tau)); tau found by halving). A ceiling below today: an S-curve down to it.
+    const path = (K, r) => {
+      const end = Math.min(364, K.length - 1), want = Math.log(Math.max(1e-6, K[end])) - gL * (end + 1), grow = (tau, t) => (r - gL) * tau * (1 - Math.exp(-t / tau));
+      let tau = null;
+      if (want > 0 && r > gL) { let a = 0.5, b = 3000; if (grow(b, end + 1) <= want) tau = b; else { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (grow(m, end + 1) < want) a = m; else b = m; } tau = (a + b) / 2; } }
+      let x = 1;
+      return Array.from({ length: horizon }, (_, d) => {
+        const t = d + 1;
+        if (tau) x = Math.exp(grow(tau, t));
+        else { const k = Math.max(1e-6, K[Math.min(d, K.length - 1)]); x = x + Math.max(r, 0.05) * x * (1 - x / k); }
+        return Math.max(0, v0 * x * Math.exp(gL * t) * S(dayAt(d)));
+      });
+    };
     const med = path(M.med, r7), a = path(M.lo || M.med, r7 / 2), b = path(M.hi || M.med, r7);
     return {
       med, lo: med.map((v, d) => Math.min(v, a[d], b[d])), hi: med.map((v, d) => Math.max(v, a[d], b[d])),
