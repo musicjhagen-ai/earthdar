@@ -58,7 +58,7 @@ async function siteUrl(env, token) {
 const day = (d) => d.toISOString().slice(0, 10);
 
 /** the whole Search tab for one range: totals, the previous period's totals, a daily series and the breakdown tables */
-export async function gscData(env, range) {
+export async function gscData(env, range, allPages = false) {
   const key = readKey(env);
   if (!key) return { connected: false, need: ["GSC_KEY"] };
   const token = await accessToken(key);
@@ -77,6 +77,8 @@ export async function gscData(env, range) {
     q({ dimensions: ["page"], rowLimit: 250 }),
     q({ dimensions: ["country"], rowLimit: 250 }),
     q({ dimensions: ["device"], rowLimit: 10 }),
+    // the owner projection asks for every page (each page has its own ceiling)
+    ...(allPages ? [q({ dimensions: ["page"], rowLimit: 25000 })] : []),
   ]);
   const errors = {};
   const rows = (i, name) => { const p = parts[i]; if (p.status === "rejected") { errors[name] = p.reason.message; return null; } return p.value.rows || []; };
@@ -88,22 +90,22 @@ export async function gscData(env, range) {
     connected: true, site, range, from: base.startDate, to: base.endDate, at: new Date().toISOString(),
     total: tot(rows(0, "total")), prev: tot(rows(1, "prev")),
     days: (rows(2, "days") || []).map((x) => ({ d: x.keys[0], c: x.clicks, i: x.impressions, ctr: x.ctr, pos: x.position })),
-    tables: { query: table(rows(3, "query")), page: table(rows(4, "page")), country: table(rows(5, "country")), device: table(rows(6, "device")) },
+    tables: { query: table(rows(3, "query")), page: table(rows(4, "page")), country: table(rows(5, "country")), device: table(rows(6, "device")), ...(allPages ? { allPages: table(rows(7, "allPages")) } : {}) },
     errors,
   };
 }
 
 /** /api/owner/search?range=7d|28d|3m[&fresh=1], cached 1 h per range */
 export async function gscRoute(env, ctx, url) {
-  const range = GSC_RANGES[url.searchParams.get("range")] ? url.searchParams.get("range") : "28d";
+  const range = GSC_RANGES[url.searchParams.get("range")] ? url.searchParams.get("range") : "28d", allPages = url.searchParams.get("pages") === "all";
   const hasCache = typeof caches !== "undefined" && caches.default;
-  const ck = hasCache && new Request(url.origin + "/api/owner/cache/gsc/" + range + "?v=" + ((env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "0"), { method: "GET" });
+  const ck = hasCache && new Request(url.origin + "/api/owner/cache/gsc/" + range + (allPages ? "-all" : "") + "?v=" + ((env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "0"), { method: "GET" });
   if (hasCache && url.searchParams.get("fresh") !== "1") {
     const hit = await caches.default.match(ck);
     if (hit) { const body = await hit.json(); body.cached = true; return body; }
   }
   let body;
-  try { body = await gscData(env, range); } catch (e) { console.error("owner search: " + e.message); return { connected: false, error: e.message }; }
+  try { body = await gscData(env, range, allPages); } catch (e) { console.error("owner search: " + e.message); return { connected: false, error: e.message }; }
   if (hasCache && body.connected) ctx.waitUntil(caches.default.put(ck, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + TTL } })).catch(() => {}));
   return body;
 }
