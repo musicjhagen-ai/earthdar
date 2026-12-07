@@ -105,7 +105,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"Seafloor Survey Map","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":false,"defs":{"seasurvey":{"label":"Seafloor Surveys","title":"Seafloor Mapping Coverage (Multibeam Surveys)"},"seafloor":{"label":"Seafloor Depth","title":"Seafloor Depth Map (GEBCO Bathymetry)"},"plates":{"label":"Tectonic Plates","title":"Tectonic Plates and Plate Boundaries"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"Seafloor Survey Map","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":true,"defs":{"seasurvey":{"label":"Seafloor Surveys","title":"Seafloor Mapping Coverage (Multibeam Surveys)"},"seafloor":{"label":"Seafloor Depth","title":"Seafloor Depth Map (GEBCO Bathymetry)"},"plates":{"label":"Tectonic Plates","title":"Tectonic Plates and Plate Boundaries"}}}</script>
 <script type="application/json" id="earthdar-products">{"start":["seasurvey"],"soft":[],"std":["seasurvey"],"extras":["seafloor","plates"],"products":{"seasurvey":{"label":"Seafloor Surveys","tip":"Where ships have mapped the seafloor with multibeam sonar","layers":["seasurvey"]},"seafloor":{"label":"Seafloor Depth","tip":"Depth of the ocean floor (GEBCO)","layers":["seafloor"]},"plates":{"label":"Plates","tip":"Tectonic plates and how their edges move","layers":["plates"]}},"open":{},"fwd":{"seasurvey":["seasurvey","self",null],"seafloor":["seafloor","self",null],"plates":["plates","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
@@ -121,6 +121,7 @@
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <script src="/js/lang.js" defer></script>
 </body>
 </html>

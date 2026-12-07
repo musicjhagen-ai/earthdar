@@ -106,7 +106,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"glaciers","title":"世界冰川地图","cat":"earth","layers":["glaciers"],"extras":["seaice","snow","hillshade"],"view":{"center":[0,62],"zoom":1.9},"params":{},"ads":false,"defs":{"glaciers":{"label":"冰川","title":"世界冰川轮廓（RGI 7）"},"seaice":{"label":"海冰","title":"海冰密集度与范围"},"snow":{"label":"积雪","title":"卫星监测积雪"},"hillshade":{"label":"山体阴影","title":"山体阴影图"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"glaciers","title":"世界冰川地图","cat":"earth","layers":["glaciers"],"extras":["seaice","snow","hillshade"],"view":{"center":[0,62],"zoom":1.9},"params":{},"ads":true,"defs":{"glaciers":{"label":"冰川","title":"世界冰川轮廓（RGI 7）"},"seaice":{"label":"海冰","title":"海冰密集度与范围"},"snow":{"label":"积雪","title":"卫星监测积雪"},"hillshade":{"label":"山体阴影","title":"山体阴影图"}}}</script>
 <script type="application/json" id="earthdar-products">{"start":["glaciers"],"soft":[],"std":["glaciers","seasurface","relief"],"extras":["snowcover"],"products":{"glaciers":{"label":"冰川","tip":"世界冰川的轮廓","layers":["glaciers"]},"seasurface":{"label":"海表","tip":"从太空看海洋：温度、浮游生物与冰情","views":[{"key":"temp","label":"气温","tip":"1 公里分辨率的每日海表温度","layers":["sst"],"params":{"sst":{"source":0,"noTabs":true}}},{"key":"anomaly","label":"距平","tip":"相对常态的冷暖水：厄尔尼诺、海洋热浪","layers":["sst"],"params":{"sst":{"source":1,"noTabs":true}}},{"key":"chlorophyll","label":"浮游生物","tip":"叶绿素：浮游生物大量繁殖、海洋生产力高的区域","layers":["chlorophyll"]},{"key":"ice","label":"海冰","tip":"两极海冰密集度与范围","layers":["seaice"]}]},"relief":{"label":"地形","tip":"地形起伏：3D、阴影、等高线、高度配色","multi":true,"views":[{"key":"3d","label":"3D","tip":"倾斜地图，查看立体山脉","layers":["terrain3d"]},{"key":"shade","label":"阴影","tip":"显示山脊与山谷的晕渲地形","layers":["hillshade"]},{"key":"contours","label":"等高线","tip":"带标注的等高线","layers":["contours"]},{"key":"height","label":"高度","tip":"彩色显示海拔高度；点击查看数值","layers":["elevation"]}]},"snowcover":{"label":"积雪","tip":"卫星每日监测的地面积雪区域","layers":["snow"]}},"open":{},"fwd":{"glaciers":["glaciers","self",null],"sst":["seasurface","view","temp"],"chlorophyll":["seasurface","view","chlorophyll"],"seaice":["seasurface","view","ice"],"terrain3d":["relief","view","3d"],"hillshade":["relief","view","shade"],"contours":["relief","view","contours"],"elevation":["relief","view","height"],"snow":["snowcover","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
@@ -124,6 +124,7 @@
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <script src="/js/lang.js" defer></script>
 </body>
 </html>

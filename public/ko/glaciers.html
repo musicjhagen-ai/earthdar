@@ -106,7 +106,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"glaciers","title":"세계 빙하 지도","cat":"earth","layers":["glaciers"],"extras":["seaice","snow","hillshade"],"view":{"center":[0,62],"zoom":1.9},"params":{},"ads":false,"defs":{"glaciers":{"label":"빙하","title":"세계 빙하 윤곽 (RGI 7)"},"seaice":{"label":"해빙","title":"해빙 농도와 범위"},"snow":{"label":"적설 범위","title":"위성으로 본 적설 범위"},"hillshade":{"label":"음영기복","title":"음영기복 지도"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"glaciers","title":"세계 빙하 지도","cat":"earth","layers":["glaciers"],"extras":["seaice","snow","hillshade"],"view":{"center":[0,62],"zoom":1.9},"params":{},"ads":true,"defs":{"glaciers":{"label":"빙하","title":"세계 빙하 윤곽 (RGI 7)"},"seaice":{"label":"해빙","title":"해빙 농도와 범위"},"snow":{"label":"적설 범위","title":"위성으로 본 적설 범위"},"hillshade":{"label":"음영기복","title":"음영기복 지도"}}}</script>
 <script type="application/json" id="earthdar-products">{"start":["glaciers"],"soft":[],"std":["glaciers","seasurface","relief"],"extras":["snowcover"],"products":{"glaciers":{"label":"빙하","tip":"전 세계 빙하의 윤곽","layers":["glaciers"]},"seasurface":{"label":"해수면","tip":"우주에서 본 바다: 온도, 플랑크톤, 얼음","views":[{"key":"temp","label":"기온","tip":"1 km 해상도 해수면 온도, 매일","layers":["sst"],"params":{"sst":{"source":0,"noTabs":true}}},{"key":"anomaly","label":"편차","tip":"평년 대비 따뜻한 물과 찬 물: 엘니뇨, 해양 열파","layers":["sst"],"params":{"sst":{"source":1,"noTabs":true}}},{"key":"chlorophyll","label":"플랑크톤","tip":"엽록소: 플랑크톤이 번성해 바다가 생산적인 곳","layers":["chlorophyll"]},{"key":"ice","label":"해빙","tip":"양극의 해빙 농도와 범위","layers":["seaice"]}]},"relief":{"label":"기복","tip":"땅의 모양: 3D, 음영, 등고선, 고도 색","multi":true,"views":[{"key":"3d","label":"3D","tip":"지도를 기울여 산의 입체 모습 보기","layers":["terrain3d"]},{"key":"shade","label":"음영","tip":"능선과 계곡을 보여주는 음영 기복","layers":["hillshade"]},{"key":"contours","label":"등고선","tip":"표시가 있는 등고선","layers":["contours"]},{"key":"height","label":"높이","tip":"해발 고도를 색으로 표시; 눌러서 숫자 확인","layers":["elevation"]}]},"snowcover":{"label":"적설 범위","tip":"위성이 매일 보는 지표의 쌓인 눈","layers":["snow"]}},"open":{},"fwd":{"glaciers":["glaciers","self",null],"sst":["seasurface","view","temp"],"chlorophyll":["seasurface","view","chlorophyll"],"seaice":["seasurface","view","ice"],"terrain3d":["relief","view","3d"],"hillshade":["relief","view","shade"],"contours":["relief","view","contours"],"elevation":["relief","view","height"],"snow":["snowcover","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
@@ -124,6 +124,7 @@
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <script src="/js/lang.js" defer></script>
 </body>
 </html>

@@ -80,14 +80,14 @@ export const LAYERS = {
   jet:        { base: "light", cat: "weather", label: "Jet Stream", title: "Jet Stream Wind Map", ads: true },
   thickness:  { cat: "weather", label: "Thickness", title: "Thickness and 500 hPa Height", ads: true },
   "hk-rain":  { base: "light", cat: "weather", label: "Hong Kong Rain", title: "Hong Kong Rain Forecast", region: [112.5, 21, 116, 24], ads: false, noCommercial: true },   // HKO: commercial use needs written permission
-  "sg-rain":  { base: "light", cat: "weather", label: "Singapore Rain", title: "Singapore Rain Gauges and Forecast", region: [102.5, 0.5, 105.2, 2.3], ads: false },   // data.gov.sg wording to confirm
+  "sg-rain":  { base: "light", cat: "weather", label: "Singapore Rain", title: "Singapore Rain Gauges and Forecast", region: [102.5, 0.5, 105.2, 2.3], ads: true },   // data.gov.sg wording to confirm   // cleared 2026-12-07 (research/paid-data-plan.md)
 
   // ---- hazards
   quakes:     { cat: "hazards", label: "Earthquakes", title: "Live Earthquake Map", ads: true },
   storms:     { cat: "hazards", label: "Storm Tracks", title: "Hurricane, Typhoon and Cyclone Tracks", ads: true },
   fires:      { cat: "hazards", label: "Fires Worldwide", title: "Active Fires Worldwide (Satellite)", ads: true },
   events:     { cat: "hazards", label: "Natural Events", title: "NASA Natural Events", ads: true },
-  gdacs:      { cat: "hazards", label: "Disaster Alerts", title: "UN and EU Disaster Alerts (GDACS)", ads: false },    // reuse terms not captured
+  gdacs:      { cat: "hazards", label: "Disaster Alerts", title: "UN and EU Disaster Alerts (GDACS)", ads: true },    // reuse terms not captured   // cleared 2026-12-07 (research/paid-data-plan.md)
   alerts:     { cat: "hazards", label: "US Alerts", title: "US Severe Weather Alerts", region: US, ads: true },
   "storm-warn": { cat: "hazards", label: "Storm Warnings", title: "Tornado and Severe Thunderstorm Warnings (NWS)", ads: true },   // NWS storm-based warning polygons read by the browser from api.weather.gov: US government work, public domain; drawn only where the view is on US territory
   firewx:     { cat: "hazards", label: "Fire Weather", title: "Fire Weather Index (Hot-Dry-Windy)", ads: true },
@@ -97,7 +97,7 @@ export const LAYERS = {
   "af-alerts": { cat: "hazards", label: "Official Alerts", title: "Official Weather Alerts for Africa, South Asia and the Pacific", region: [AFRICA, SOUTH_ASIA, OCEANIA, [-180, -50, -130, 30]], ads: false },
   "ca-alerts": { cat: "hazards", label: "Canada Alerts", title: "Canada Weather Alerts", region: [-142, 41, -52, 84], ads: true },
   "uk-floods": { cat: "hazards", label: "UK Floods", title: "UK Flood Warnings (England)", region: [-6.5, 49.8, 2, 55.9], ads: true },
-  "uk-quakes": { cat: "hazards", label: "UK Quakes", title: "UK Earthquakes", region: [-11, 49.5, 2.5, 61], ads: false },       // BGS: licence to confirm
+  "uk-quakes": { cat: "hazards", label: "UK Quakes", title: "UK Earthquakes", region: [-11, 49.5, 2.5, 61], ads: true },       // BGS: licence to confirm   // cleared 2026-12-07 (research/paid-data-plan.md)
   "uk-warnings": { cat: "hazards", label: "UK Warnings", title: "UK Weather Warnings", region: [-11, 49.5, 2.5, 61], ads: false },   // Met Office: copyright wording to confirm
   "ie-warnings": { cat: "hazards", label: "Ireland Warnings", title: "Ireland Weather Warnings", region: [-11, 51, -5, 55.7], ads: true },   // CC BY 4.0, shown unaltered
   "au-fires": { cat: "hazards", label: "Australia Fires", title: "Australia Bushfires and Warnings", region: [112, -44, 155, -9], ads: false },   // Victoria feed to confirm
@@ -118,7 +118,7 @@ export const LAYERS = {
 
   // ---- air
   aerosol:    { cat: "air", label: "Smoke & Dust", title: "Smoke, Dust and Haze from Satellite", ads: true },
-  "sg-air":   { cat: "air", label: "Singapore Air", title: "Singapore Air Quality", region: [102.5, 0.5, 105.2, 2.3], ads: false },
+  "sg-air":   { cat: "air", label: "Singapore Air", title: "Singapore Air Quality", region: [102.5, 0.5, 105.2, 2.3], ads: true },   // cleared 2026-12-07 (research/paid-data-plan.md)
 
   // ---- radio
   "radio-spots": { cat: "radio", label: "Radio Spots", title: "Live Ham Radio Spots (HF)", ads: false },        // PSK Reporter: ask before ads
@@ -229,13 +229,13 @@ export const LAYERS = {
   ozone:      { cat: "space", label: "Ozone Layer", title: "Ozone Layer: Total Ozone from Satellite", ads: true },   // NASA Aura OMI through GIBS
   stratosphere: { cat: "space", label: "Stratosphere", title: "Stratosphere: Temperature and Ozone at 46 hPa", ads: true },   // NASA Aura MLS through GIBS
   so2:        { cat: "hazards", label: "Volcanic SO2", title: "Volcanic Sulfur Dioxide from Satellite", ads: true },   // NASA OMPS through GIBS
-  "landslide-risk": { cat: "hazards", label: "Landslide Risk", title: "Global Landslide Hazard Map", ads: true },   // NASA SEDAC NDH through GIBS
+  "landslide-risk": { cat: "hazards", label: "Landslide Risk", title: "Global Landslide Hazard Map", ads: true },   // NASA SEDAC NDH through GIBS (Joe 2026-12-07: NASA data is fine to show; the landslide page itself carries no ads, see noAds on the page)
   "faults-us": { cat: "hazards", label: "US Faults", title: "US Quaternary Faults (USGS)", ads: true },   // USGS public domain
   coralheat:  { cat: "ocean", label: "Coral Heat Stress", title: "Coral Reef Heat Stress and Bleaching Alerts", ads: true },   // NOAA Coral Reef Watch: "available for use without restriction", credit requested
   mheatwave:  { cat: "ocean", label: "Marine Heatwaves", title: "Marine Heatwave Category Map", ads: true },   // same NOAA CRW terms
-  seafloor:   { cat: "ocean", label: "Seafloor Depth", title: "Seafloor Depth Map (GEBCO Bathymetry)", ads: false },   // GEBCO: attribution required; commercial-use wording not confirmed
-  seasurvey:  { cat: "ocean", label: "Seafloor Surveys", title: "Seafloor Mapping Coverage (Multibeam Surveys)", ads: false },   // NOAA NCEI terms page not read
-  glaciers:   { cat: "earth", label: "Glaciers", title: "Glacier Outlines of the World (RGI 7)", ads: false },   // RGI 7 is CC BY 4.0 per its docs, not verified here
+  seafloor:   { cat: "ocean", label: "Seafloor Depth", title: "Seafloor Depth Map (GEBCO Bathymetry)", ads: true },   // GEBCO: attribution required; commercial-use wording not confirmed   // cleared 2026-12-07 (research/paid-data-plan.md)
+  seasurvey:  { cat: "ocean", label: "Seafloor Surveys", title: "Seafloor Mapping Coverage (Multibeam Surveys)", ads: true },   // NOAA NCEI terms page not read   // cleared 2026-12-07 (research/paid-data-plan.md)
+  glaciers:   { cat: "earth", label: "Glaciers", title: "Glacier Outlines of the World (RGI 7)", ads: true },   // RGI 7 is CC BY 4.0 per its docs, not verified here   // cleared 2026-12-07 (research/paid-data-plan.md)
   aquifers:   { cat: "earth", label: "Aquifers", title: "Transboundary Aquifers of the World", ads: false },   // IGRAC: the WMS says no constraints, the data license is unverified
 
   // ======== official weather warnings worldwide (public/js/layers/warnings.js)
@@ -614,7 +614,7 @@ const PAGE_DEFS = [
     description: "Volcanic sulfur dioxide map: daily SO2 plumes high in the air from the NASA OMPS satellite, to see eruptions and degassing volcanoes worldwide.",
     layers: ["so2"], extras: ["volcanoes", "aerosol", "stratosphere"], view: { center: [0, 15], zoom: 1.9 },
     keywords: "volcano eruption sulfur dioxide so2 plume ash cloud degassing omps satellite stratosphere aviation map today" },
-  { slug: "landslide-risk", title: "Landslide Risk Map", seoTitle: "Landslide Risk Map: Global Landslide Hazard Zones | Earthdar", menu: "Landslide Risk", cat: "hazards", tag: "Static",
+  { slug: "landslide-risk", noAds: true, title: "Landslide Risk Map", seoTitle: "Landslide Risk Map: Global Landslide Hazard Zones | Earthdar", menu: "Landslide Risk", cat: "hazards", tag: "Static",
     description: "Landslide risk map of the world: where slopes, rainfall, soils and earthquakes make landslides most likely, in 10 hazard classes from NASA SEDAC.",
     layers: ["landslide-risk"], extras: ["quakes", "floodmap", "elevation"], view: { center: [90, 30], zoom: 2.4 },
     keywords: "landslide hazard susceptibility mudslide slope mountain rainfall earthquake nasa sedac risk zones world map" },
@@ -805,7 +805,7 @@ const regional = (id) => !!(LAYERS[id] && LAYERS[id].region);
 
 export const PAGES = PAGE_DEFS.map((p) => {
   const ids = p.layers.concat(p.extras.filter((id) => !regional(id)));
-  return Object.assign({ params: {}, keywords: "" }, p, { ads: ids.every((id) => LAYERS[id] && LAYERS[id].ads) });
+  return Object.assign({ params: {}, keywords: "" }, p, { ads: !p.noAds && ids.every((id) => LAYERS[id] && LAYERS[id].ads) });   // noAds: the owner keeps this page ad-free whatever the layers allow
 });
 
 // ---------------------------------------------------------------- helpers (also used by build-pages.mjs and tools/check-catalog.mjs)

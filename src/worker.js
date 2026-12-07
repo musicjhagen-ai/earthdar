@@ -10,6 +10,7 @@ import { eventsRoute } from "./events-route.js";
 import { pushRoute } from "./push.js";
 import { todayRoute } from "./today-route.js";   // /today, /today/<date>, /today/archive, /feeds/*.xml, /sitemap-today.xml (R2 today/*)
 import { orbitsRoute, issRoute } from "./orbits.js";
+import { countUpstream, ADSB } from "./quota.js";   // counts our real requests to adsb.lol per day; one email to the owner at 400
 
 // Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
 //   /api/status                          what is on, and where each layer's data comes from
@@ -103,12 +104,13 @@ async function quakes(url) {
 }
 
 // ---------- flights ----------
-async function flights(url) {
+async function flights(url, env, ctx) {
   const lat = Number(url.searchParams.get("lat"));
   const lon = Number(url.searchParams.get("lon"));
   const dist = Math.min(250, Math.max(1, Number(url.searchParams.get("dist")) || 100));
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return bad("lat and lon are required");
   const res = await upstream(`https://api.adsb.lol/v2/point/${lat.toFixed(2)}/${lon.toFixed(2)}/${Math.round(dist)}`);
+  if (res.headers.get("cf-cache-status") !== "HIT") ctx.waitUntil(countUpstream(env, ADSB));   // only requests that reached adsb.lol
   if (!res.ok) return bad("flight source unavailable", 502);
   const data = await res.json();
   const aircraft = (data.ac || [])
@@ -235,7 +237,7 @@ const inner = {
         case "/api/status": return status();
         case "/api/geo": return geo(request);
         case "/api/quakes": return await cached(request, ctx, 60, () => quakes(url));
-        case "/api/flights": return await cached(request, ctx, 10, () => flights(url));
+        case "/api/flights": return await cached(request, ctx, 10, () => flights(url, env, ctx));
         case "/api/radar/maps": return await cached(request, ctx, 120, () => radarMaps(url, env));
         case "/api/sats": return await cached(request, ctx, 7200, () => sats(url));
         case "/api/orbits": return await orbitsRoute(request, env, ctx);   // the visible-pass pages' orbit file (src/orbits.js)

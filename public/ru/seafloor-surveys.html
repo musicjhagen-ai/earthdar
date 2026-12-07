@@ -106,7 +106,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"Карта съемок морского дна","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":false,"defs":{"seasurvey":{"label":"Съемки морского дна","title":"Покрытие картирования морского дна (многолучевые съемки)"},"seafloor":{"label":"Глубина морского дна","title":"Карта глубин морского дна (батиметрия GEBCO)"},"plates":{"label":"Тектонические плиты","title":"Тектонические плиты и границы плит"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"Карта съемок морского дна","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":true,"defs":{"seasurvey":{"label":"Съемки морского дна","title":"Покрытие картирования морского дна (многолучевые съемки)"},"seafloor":{"label":"Глубина морского дна","title":"Карта глубин морского дна (батиметрия GEBCO)"},"plates":{"label":"Тектонические плиты","title":"Тектонические плиты и границы плит"}}}</script>
 <script type="application/json" id="earthdar-products">{"start":["seasurvey"],"soft":[],"std":["seasurvey"],"extras":["seafloor","plates"],"products":{"seasurvey":{"label":"Съемки морского дна","tip":"Где суда картировали морское дно многолучевым гидролокатором","layers":["seasurvey"]},"seafloor":{"label":"Глубина морского дна","tip":"Глубина океанского дна (GEBCO)","layers":["seafloor"]},"plates":{"label":"Плиты","tip":"Тектонические плиты и как движутся их границы","layers":["plates"]}},"open":{},"fwd":{"seasurvey":["seasurvey","self",null],"seafloor":["seafloor","self",null],"plates":["plates","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
@@ -122,6 +122,7 @@
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <script src="/js/lang.js" defer></script>
 </body>
 </html>

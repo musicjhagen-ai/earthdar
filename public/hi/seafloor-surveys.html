@@ -106,7 +106,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"समुद्र तल सर्वेक्षण मानचित्र","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":false,"defs":{"seasurvey":{"label":"समुद्र तल सर्वे","title":"समुद्र तल मानचित्रण कवरेज (मल्टीबीम सर्वे)"},"seafloor":{"label":"समुद्र तल गहराई","title":"समुद्र तल की गहराई का नक्शा (GEBCO)"},"plates":{"label":"विवर्तनिक प्लेटें","title":"विवर्तनिक प्लेटें और प्लेट सीमाएँ"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"समुद्र तल सर्वेक्षण मानचित्र","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":true,"defs":{"seasurvey":{"label":"समुद्र तल सर्वे","title":"समुद्र तल मानचित्रण कवरेज (मल्टीबीम सर्वे)"},"seafloor":{"label":"समुद्र तल गहराई","title":"समुद्र तल की गहराई का नक्शा (GEBCO)"},"plates":{"label":"विवर्तनिक प्लेटें","title":"विवर्तनिक प्लेटें और प्लेट सीमाएँ"}}}</script>
 <script type="application/json" id="earthdar-products">{"start":["seasurvey"],"soft":[],"std":["seasurvey"],"extras":["seafloor","plates"],"products":{"seasurvey":{"label":"समुद्र तल सर्वे","tip":"जहाँ जहाज़ों ने मल्टीबीम सोनार से समुद्र तल का नक्शा बनाया है","layers":["seasurvey"]},"seafloor":{"label":"समुद्र तल गहराई","tip":"समुद्र तल की गहराई (GEBCO)","layers":["seafloor"]},"plates":{"label":"प्लेटें","tip":"विवर्तनिक प्लेटें और उनके किनारे कैसे खिसकते हैं","layers":["plates"]}},"open":{},"fwd":{"seasurvey":["seasurvey","self",null],"seafloor":["seafloor","self",null],"plates":["plates","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
@@ -122,6 +122,7 @@
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <script src="/js/lang.js" defer></script>
 </body>
 </html>

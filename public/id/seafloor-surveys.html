@@ -106,7 +106,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"Peta Survei Dasar Laut","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":false,"defs":{"seasurvey":{"label":"Survei Dasar Laut","title":"Cakupan Pemetaan Dasar Laut (Survei Multibeam)"},"seafloor":{"label":"Kedalaman Dasar Laut","title":"Peta Kedalaman Dasar Laut (Batimetri GEBCO)"},"plates":{"label":"Lempeng Tektonik","title":"Lempeng Tektonik dan Batas Lempeng"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"Peta Survei Dasar Laut","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":true,"defs":{"seasurvey":{"label":"Survei Dasar Laut","title":"Cakupan Pemetaan Dasar Laut (Survei Multibeam)"},"seafloor":{"label":"Kedalaman Dasar Laut","title":"Peta Kedalaman Dasar Laut (Batimetri GEBCO)"},"plates":{"label":"Lempeng Tektonik","title":"Lempeng Tektonik dan Batas Lempeng"}}}</script>
 <script type="application/json" id="earthdar-products">{"start":["seasurvey"],"soft":[],"std":["seasurvey"],"extras":["seafloor","plates"],"products":{"seasurvey":{"label":"Survei Dasar Laut","tip":"Tempat kapal telah memetakan dasar laut dengan sonar multibeam","layers":["seasurvey"]},"seafloor":{"label":"Kedalaman Dasar Laut","tip":"Kedalaman dasar laut (GEBCO)","layers":["seafloor"]},"plates":{"label":"Lempeng","tip":"Lempeng tektonik dan cara tepinya bergerak","layers":["plates"]}},"open":{},"fwd":{"seasurvey":["seasurvey","self",null],"seafloor":["seafloor","self",null],"plates":["plates","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
@@ -122,6 +122,7 @@
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <script src="/js/lang.js" defer></script>
 </body>
 </html>

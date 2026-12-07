@@ -106,7 +106,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"Carte des levés du fond marin","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":false,"defs":{"seasurvey":{"label":"Levés du fond marin","title":"Couverture de la cartographie du fond marin (levés multifaisceaux)"},"seafloor":{"label":"Profondeur du fond marin","title":"Carte de la profondeur du fond marin (bathymétrie GEBCO)"},"plates":{"label":"Plaques tectoniques","title":"Plaques tectoniques et limites de plaques"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"seafloor-surveys","title":"Carte des levés du fond marin","cat":"ocean","layers":["seasurvey"],"extras":["seafloor","plates"],"view":{"center":[-90,30],"zoom":2.4},"params":{},"ads":true,"defs":{"seasurvey":{"label":"Levés du fond marin","title":"Couverture de la cartographie du fond marin (levés multifaisceaux)"},"seafloor":{"label":"Profondeur du fond marin","title":"Carte de la profondeur du fond marin (bathymétrie GEBCO)"},"plates":{"label":"Plaques tectoniques","title":"Plaques tectoniques et limites de plaques"}}}</script>
 <script type="application/json" id="earthdar-products">{"start":["seasurvey"],"soft":[],"std":["seasurvey"],"extras":["seafloor","plates"],"products":{"seasurvey":{"label":"Levés du fond marin","tip":"Où des navires ont cartographié le fond marin au sonar multifaisceaux","layers":["seasurvey"]},"seafloor":{"label":"Profondeur du fond marin","tip":"Profondeur du fond de l'océan (GEBCO)","layers":["seafloor"]},"plates":{"label":"Plaques","tip":"Plaques tectoniques et mouvement de leurs bordures","layers":["plates"]}},"open":{},"fwd":{"seasurvey":["seasurvey","self",null],"seafloor":["seafloor","self",null],"plates":["plates","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
@@ -122,6 +122,7 @@
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <script src="/js/lang.js" defer></script>
 </body>
 </html>

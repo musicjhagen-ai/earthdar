@@ -106,7 +106,7 @@
   </div>
 </div>
 
-<script type="application/json" id="earthdar-page">{"slug":"glaciers","title":"世界の氷河マップ","cat":"earth","layers":["glaciers"],"extras":["seaice","snow","hillshade"],"view":{"center":[0,62],"zoom":1.9},"params":{},"ads":false,"defs":{"glaciers":{"label":"氷河","title":"世界の氷河の輪郭 (RGI 7)"},"seaice":{"label":"海氷","title":"海氷の密接度と範囲"},"snow":{"label":"積雪","title":"衛星による積雪"},"hillshade":{"label":"陰影起伏","title":"陰影起伏マップ"}}}</script>
+<script type="application/json" id="earthdar-page">{"slug":"glaciers","title":"世界の氷河マップ","cat":"earth","layers":["glaciers"],"extras":["seaice","snow","hillshade"],"view":{"center":[0,62],"zoom":1.9},"params":{},"ads":true,"defs":{"glaciers":{"label":"氷河","title":"世界の氷河の輪郭 (RGI 7)"},"seaice":{"label":"海氷","title":"海氷の密接度と範囲"},"snow":{"label":"積雪","title":"衛星による積雪"},"hillshade":{"label":"陰影起伏","title":"陰影起伏マップ"}}}</script>
 <script type="application/json" id="earthdar-products">{"start":["glaciers"],"soft":[],"std":["glaciers","seasurface","relief"],"extras":["snowcover"],"products":{"glaciers":{"label":"氷河","tip":"世界の氷河の輪郭","layers":["glaciers"]},"seasurface":{"label":"海面","tip":"宇宙から見た海: 温度、プランクトン、氷","views":[{"key":"temp","label":"気温","tip":"海面水温、1 km解像度、毎日","layers":["sst"],"params":{"sst":{"source":0,"noTabs":true}}},{"key":"anomaly","label":"平年差","tip":"平年と比べた暖水と寒水: エルニーニョ、海洋熱波","layers":["sst"],"params":{"sst":{"source":1,"noTabs":true}}},{"key":"chlorophyll","label":"プランクトン","tip":"クロロフィル: プランクトンが増殖し海が豊かな場所","layers":["chlorophyll"]},{"key":"ice","label":"海氷","tip":"両極の海氷密接度と範囲","layers":["seaice"]}]},"relief":{"label":"起伏","tip":"土地の形: 3D、陰影、等高線、高度の色","multi":true,"views":[{"key":"3d","label":"3D","tip":"マップを傾けて山の起伏を見る","layers":["terrain3d"]},{"key":"shade","label":"陰影","tip":"尾根と谷を示す陰影起伏","layers":["hillshade"]},{"key":"contours","label":"等高線","tip":"ラベル付きの等高線","layers":["contours"]},{"key":"height","label":"高さ","tip":"海抜の高さを色で表示。クリックで数値","layers":["elevation"]}]},"snowcover":{"label":"積雪","tip":"衛星が捉えた地表の積雪の場所、毎日","layers":["snow"]}},"open":{},"fwd":{"glaciers":["glaciers","self",null],"sst":["seasurface","view","temp"],"chlorophyll":["seasurface","view","chlorophyll"],"seaice":["seasurface","view","ice"],"terrain3d":["relief","view","3d"],"hillshade":["relief","view","shade"],"contours":["relief","view","contours"],"elevation":["relief","view","height"],"snow":["snowcover","self",null]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.1/maplibre-gl.min.js" integrity="sha384-I6Q87++ws3qiBLyL8YFRsoR3jNzxtn/yHxvP4sszVuUr+z7k0zCAsxIDV7omolzw" crossorigin="anonymous"></script>
 <script src="/js/core.js"></script>
@@ -124,6 +124,7 @@
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <script src="/js/lang.js" defer></script>
 </body>
 </html>
