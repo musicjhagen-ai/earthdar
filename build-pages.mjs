@@ -60,7 +60,7 @@ const FILE_OF = {};
 for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_OF[id] = f;
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
-const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "snow",
+const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "airfc", "snow",
   "ocean", "ocean-tides", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
@@ -225,7 +225,7 @@ function notFound() {
 function scriptsFor(page, pro) {
   // the page's own layers and every layer its products can switch on (a view, a source, what Auto picks)
   const ids = [...new Set(page.layers.concat(page.extras, ...Object.values(pro.products).map(layersOf)))], need = new Set(ids.map((id) => FILE_OF[id]));
-  if (need.has("indices") || need.has("ocean") || need.has("snow")) need.add("wind");   // indices.js, ocean.js and snow.js use window.EarthdarGfs (wind.js)
+  if (need.has("indices") || need.has("ocean") || need.has("snow") || need.has("airfc")) need.add("wind");   // indices.js, ocean.js and snow.js use window.EarthdarGfs (wind.js)
   if (need.has("severe")) need.add("hazards");   // severe.js uses the helpers hazards.js exports (window.EarthdarHaz)
   if ([...need].some((f) => REGIONAL_FILES.has(f))) need.add("regions");
   const files = ORDER.filter((f) => need.has(f));

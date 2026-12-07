@@ -23,7 +23,7 @@ import { orbitsRoute, issRoute } from "./orbits.js";
 // Today on Earth, filled from R2: /today, /today/<date>, /today/archive[/<year>], /feeds/today.xml, /feeds/events.xml, /sitemap-today.xml (src/today-route.js).
 // Everything else is served from ./public.
 
-const R2_DATA = new Set(["gfs", "radio", "cams", "traffic", "ev", "air", "waves", "aurora", "water"]);   // /data/<prefix>/... files kept in R2 (wrangler.toml run_worker_first must list the same prefixes)
+const R2_DATA = new Set(["gfs", "radio", "cams", "traffic", "ev", "air", "airfc", "waves", "aurora", "water"]);   // /data/<prefix>/... files kept in R2 (wrangler.toml run_worker_first must list the same prefixes)
 const RADAR_ORIGIN_DEFAULT = "https://api.librewxr.net";
 const UA = "Earthdar/1.0 (+https://earthdar.com)";
 

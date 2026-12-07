@@ -1,0 +1,37 @@
+name: Air quality and pollen forecasts
+# Copernicus CAMS: worldwide air-quality forecast (PM2.5, PM10, ozone, NO2, dust) and the European pollen forecast, 00 UTC runs, every 3 h out to 4 days.
+# The 00 UTC runs are complete by about 10 UTC; a first try at 10:40 and a second at 14:40 (a run already published costs about 30 s).
+# Needs the repo secret CAMS_API_KEY (Atmosphere Data Store; licences of both datasets accepted 2026-12-07). Output: R2 earthdar-gfs airfc/aq/ and airfc/pollen/.
+on:
+  schedule:
+    - cron: "40 10,14 * * *"
+  workflow_dispatch: {}
+concurrency: { group: airfc, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { kind: [aq, pollen] }
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+      CAMS_API_KEY: ${{ secrets.CAMS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: pipeline/airfc/requirements.txt }
+      - run: pip install -r pipeline/airfc/requirements.txt
+      - run: npm ci
+      - name: Which run is published?
+        run: |
+          npx wrangler r2 object get earthdar-gfs/airfc/${{ matrix.kind }}/latest.json --remote --pipe > published.json 2>/dev/null || echo '{}' > published.json
+          echo "published: $(node -p "require('./published.json').runId || 'none'")"
+      - name: Build
+        run: python pipeline/airfc/build_airfc.py ${{ matrix.kind }} --out airfc-out/${{ matrix.kind }} --skip-if-run "$(node -p "require('./published.json').runId || ''")"
+      - name: Upload to R2 (manifest last)
+        if: hashFiles(format('airfc-out/{0}/SKIP', matrix.kind)) == ''
+        run: node pipeline/upload-r2.mjs airfc-out/${{ matrix.kind }} airfc/${{ matrix.kind }}

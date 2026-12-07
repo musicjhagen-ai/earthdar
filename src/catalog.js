@@ -155,6 +155,8 @@ export const LAYERS = {
   "aq-sensors": { cat: "air", label: "Citizen Sensors", title: "Citizen Air Quality Sensors", ads: true },
   //   Sensor.Community: footer link "DB Contents License" = Open Data Commons DbCL 1.0 (opendatacommons.org/licenses/dbcl/1-0/), commercial use allowed; credit "Sensor.Community contributors".
   smoke: { cat: "air", label: "Wildfire Smoke", title: "Wildfire Smoke Plumes", ads: true },                       // NOAA HMS: US government, public domain
+  "aq-forecast": { cat: "air", label: "AQI Forecast", title: "Air Quality Forecast", ads: true },   // Copernicus CAMS global forecasts: CC BY 4.0 (licence accepted on the ADS account 2026-12-07); credit "Generated using Copernicus Atmosphere Monitoring Service information <year>"
+  pollen: { cat: "air", label: "Pollen", title: "Pollen Forecast", ads: true },                         // Copernicus CAMS European air quality forecasts (ensemble): CC BY 4.0, same credit
   no2: { cat: "air", label: "Nitrogen Dioxide", title: "Nitrogen Dioxide from Satellite", ads: true },            // NASA GIBS, TROPOMI (Copernicus Sentinel-5P, free and open) and TEMPO (NASA, provisional): NASA open data
 
   // ---- hazards
@@ -255,6 +257,7 @@ export const LAYER_FILES = {
   terrain: ["terrain3d", "hillshade", "contours", "elevation"],
   transport: ["traffic-cams", "traffic", "ships", "trains", "ev-chargers"],
   air: ["aq-stations", "aq-sensors", "smoke", "no2"],
+  airfc: ["aq-forecast", "pollen"],
   fire: ["fire-detections", "fire-perimeters"],
   stations: ["stations"],
   rivers: ["rivers"],
@@ -640,7 +643,7 @@ const PAGE_DEFS = [
   // ================= Air
   { slug: "air-quality", title: "Air Quality Map: Live AQI and PM2.5", seoTitle: "Air Quality Map: Live AQI and PM2.5 Worldwide | Earthdar", menu: "Air Quality", cat: "air", tag: "Live",
     description: "Live air quality map: AQI and PM2.5 from thousands of official stations in the US, Canada and the UK, plus wildfire smoke, satellite NO2 and sensors.",
-    layers: ["aq-stations"], extras: ["aq-sensors", "smoke", "no2", "aerosol", "fire-detections", "sg-air"], view: { center: [-30, 42], zoom: 2.2 },
+    layers: ["aq-stations"], extras: ["aq-sensors", "aq-forecast", "smoke", "no2", "aerosol", "fire-detections", "sg-air", "pollen"], view: { center: [-30, 42], zoom: 2.2 },
     keywords: "aqi pm2.5 pm10 pollution smog ozone airnow us aqi uk-air defra aqhi canada haze air quality index near me map world" },
   { slug: "smoke-and-dust", title: "Smoke and Dust Map", seoTitle: "Smoke and Dust Map: Saharan Dust and Haze | Earthdar", menu: "Smoke & Dust", cat: "air", tag: "Daily",
     description: "Smoke and dust map: wildfire smoke and desert dust plumes across the world from MODIS and OMI satellite aerosol data, with NOAA smoke polygons.",
@@ -662,6 +665,14 @@ const PAGE_DEFS = [
     description: "Nitrogen dioxide (NO2) map: daily worldwide pollution maps from TROPOMI and hourly maps over North America from NASA TEMPO.",
     layers: ["no2"], extras: ["aq-stations", "aerosol"], view: { center: [15, 38], zoom: 1.9 },
     keywords: "no2 nitrogen dioxide pollution traffic power plants industry tropomi tempo sentinel-5p emissions map world" },
+  { slug: "air-quality-forecast", title: "Air Quality Forecast Map: AQI for the Next 4 Days", seoTitle: "Air Quality Forecast Map: AQI and PM2.5 Worldwide | Earthdar", menu: "AQI Forecast", cat: "air", tag: "Forecast",
+    description: "Air quality forecast map for the whole world: AQI, PM2.5, PM10, ozone, NO2 and desert dust every 3 hours for the next 4 days, from Copernicus CAMS.",
+    layers: ["aq-forecast"], extras: ["aq-stations", "aq-sensors", "smoke", "pollen"], view: { center: [40, 25], zoom: 1.9 },
+    keywords: "air quality forecast aqi tomorrow pm2.5 pm10 ozone smog no2 dust pollution forecast world india china europe usa map" },
+  { slug: "pollen-map", title: "Pollen Forecast Map: Allergy Levels in Europe", seoTitle: "Pollen Map: Pollen Forecast and Allergy Levels | Earthdar", menu: "Pollen", cat: "air", tag: "Forecast",
+    description: "Pollen forecast map for Europe: birch, grass, ragweed, alder, olive and mugwort pollen levels every 3 hours for the next 4 days, from Copernicus CAMS.",
+    layers: ["pollen"], extras: ["aq-forecast", "aq-stations"], view: { center: [12, 50], zoom: 3.4 },
+    keywords: "pollen count pollen forecast allergy hay fever birch grass ragweed alder olive mugwort today tomorrow europe uk germany france map" },
 
   // ================= Radio
   { slug: "radio-propagation", title: "HF Radio Propagation Map", seoTitle: "HF Propagation Map Today: MUF and Band Conditions | Earthdar", menu: "Propagation", cat: "radio", tag: "Live",

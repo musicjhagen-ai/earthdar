@@ -47,13 +47,16 @@
   const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 
   /* ---------- manifest and frames ---------- */
-  let manP = null, manAt = 0;
-  function manifest() {
-    if (!manP || Date.now() - manAt > 30 * 60000) {
-      manAt = Date.now();
-      manP = fetch(MANIFEST, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("manifest " + r.status); return r.json(); }).catch((e) => { manP = null; throw e; });
+  // one manifest per data set: NOAA GFS by default; other forecast sets in the same format (CAMS air quality and pollen, /data/airfc/...) pass their own url
+  const mans = new Map();
+  function manifest(url) {
+    url = url || MANIFEST;
+    let e = mans.get(url);
+    if (!e || Date.now() - e.at > 30 * 60000) {
+      e = { at: Date.now(), p: null }; mans.set(url, e);
+      e.p = fetch(url, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("manifest " + r.status); return r.json(); }).catch((err) => { mans.delete(url); throw err; });
     }
-    return manP;
+    return e.p;
   }
   /** Frame of product `prod` to show at clock index `ci`: products with their own hours list (3 h totals, snow depth every 12 h, the static terrain)
       use the newest frame at or before the clock time (the first one when the clock is earlier). Returns an index into that product's files. */
@@ -195,6 +198,13 @@
     return best;
   }
   const fmtValid = (i) => new Date(clock.man.times[i]).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
+  /** a member whose data set is not the one driving the clock: its own frame at the clock's time (the newest at or before it, else the first) */
+  function localIdx(man, i) {
+    const cm = clock.man; if (!cm || cm === man || cm.runId === man.runId && cm.base === man.base) return i;
+    const t = Date.parse(cm.times[i]); let k = 0;
+    man.times.forEach((x, j) => { if (Date.parse(x) <= t) k = j; });
+    return k;
+  }
   async function go(i) {
     const n = clock.man.hours.length; clock.idx = Math.max(0, Math.min(n - 1, i)); const tok = ++clock.token;
     clock.members.forEach((m) => m.sync());
@@ -242,8 +252,8 @@
   }
 
   // the attribution line comes from a source; wind particles and image rasters are not map sources, so each layer adds an empty one that carries the credit
-  function addAttr(map, id) {
-    map.addSource(id, { type: "geojson", data: { type: "FeatureCollection", features: [] }, attribution: ATTR });
+  function addAttr(map, id, attr) {
+    map.addSource(id, { type: "geojson", data: { type: "FeatureCollection", features: [] }, attribution: attr || ATTR });
     map.addLayer({ id, type: "line", source: id });
   }
   function dropAttr(map, id) { if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id); }
@@ -395,6 +405,7 @@
 
         const member = {
           async show(i, tok) {
+            i = localIdx(man, i);
             const fi = frameFor(man, def.prod, i), g = await getFrame(man, def.prod, fi); if (tok !== clock.token) return;
             grid = g; if (REDUCED) later();
             if (i + 1 < man.hours.length) getFrame(man, def.prod, frameFor(man, def.prod, i + 1)).catch(() => {});
@@ -537,7 +548,7 @@
       id: def.id, cat: def.cat || "weather", label: def.label, kind: "field", help: def.help,
       async on(ctx) {
         loadPrefs(ctx.store);
-        let man; try { man = await manifest(); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
+        let man; try { man = await manifest(def.manifest); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
         if (!ctx.isOn() || ctx.state.dead) return;
         const avail = modes.filter((m) => man.products[m.prod]);
         if (!avail.length) { ctx.notice("This layer needs the newer forecast data"); return; }
@@ -548,7 +559,7 @@
         const cv = document.createElement("canvas"); cv.width = cv.height = SZ;
         const COORDS = [[-180, MAXLAT], [180, MAXLAT], [180, -MAXLAT], [-180, -MAXLAT]];
         map.addSource(srcId, { type: "image", url: BLANK, coordinates: COORDS });
-        addAttr(map, "gfs-attr-" + def.id);
+        addAttr(map, "gfs-attr-" + def.id, def.attr);
         map.addLayer({ id: srcId, type: "raster", source: srcId, paint: { "raster-opacity": def.opacity, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
         s.srcId = srcId;
         let grid = null, validDate = null, extra = null;
@@ -583,6 +594,7 @@
         const member = {
           async show(i, tok) {
             const m = avail[mi];
+            i = localIdx(man, i);
             validDate = new Date(man.times[i]);
             const g = await getFrame(man, m.prod, frameFor(man, m.prod, i)); if (tok !== clock.token) return;
             grid = g; await redraw(); drawLines();
@@ -592,7 +604,7 @@
           async popup(ll) {
             if (!grid) return "";
             const m = avail[mi], vals = sample(grid, ll.lng, ll.lat, new Float32Array(grid.c));
-            const ex = m.elev ? await elevInfo(man, ll, clock.idx) : null;
+            const ex = m.elev ? await elevInfo(man, ll, localIdx(man, clock.idx)) : null;
             return "<b style=\"padding-right:18px\">" + (m.title || def.label) + "</b><span class=\"m\">" + m.popup(vals[0], ex, vals, ll, validDate) + "</span>";
           },
         };
