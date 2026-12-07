@@ -266,16 +266,22 @@ async function statsCompare(env, ctx, url) {
   // piece i covers [cuts[i], cuts[i+1]) hours back from the end
   const pieces = await Promise.all(cuts.slice(0, -1).map(async (a, i) => {
     if (i === 0) return { r: first };
-    try { return { r: await one(end - cuts[i + 1] * H, end - a * H - 1000, opts) }; } catch (e) { console.error("owner compare piece " + a + "-" + cuts[i + 1] + " h refused: " + short(e.message)); return { error: short(e.message) }; }
+    try { return { r: await one(end - cuts[i + 1] * H, end - a * H - 1000, opts) }; } catch (e) {
+      // older than Cloudflare keeps (26 weeks): nothing can be counted there, so it adds nothing and the window is marked
+      if (/older than/i.test(e.message)) return { old: true, r: { n: 0, v: 0, s: null } };
+      console.error("owner compare piece " + a + "-" + cuts[i + 1] + " h refused: " + short(e.message)); return { error: short(e.message) };
+    }
   }));
   const add = (from, to) => {   // the sum of the pieces between two cuts; s = the page-view-weighted sampling interval
-    let n = 0, v = 0, sw = 0;
+    let n = 0, v = 0, sw = 0, old = 0, all = 0;
     for (let i = 0; i < pieces.length; i++) {
       if (cuts[i] < from || cuts[i + 1] > to) continue;
       const p = pieces[i]; if (p.error) throw new Error(p.error);
+      all++; if (p.old) old++;
       n += p.r.n || 0; v += p.r.v || 0; sw += (p.r.s || 1) * (p.r.n || 0);
     }
-    return { n, v, s: n ? sw / n : null };
+    if (all && old === all) return null;   // all of it is older than Cloudflare keeps
+    return { n, v, s: n ? sw / n : null, ...(old ? { kept: "26 weeks" } : {}) };
   };
   for (const w of windows) {
     try { w.cur = add(0, w.hours); w.prev = add(w.hours, 2 * w.hours); }
