@@ -232,14 +232,14 @@ import { createSearch } from "./search.js";
     $("proj-h").textContent = "Projection: " + METRIC_NAMES[metric].toLowerCase() + " per day, next 12 months";
     if (a.connected !== true || !a.hours) { box.append(el("p", { class: "none-line", text: need(a) || "Not available" })); return; }
     const m = S.scaleMode(a), now = new Date(Date.parse(a.to) || Date.now());
-    let vs = S.dailySeries(a.hours, m, now, "v"), ns = S.dailySeries(a.hours, m, now, "n"), f = S.forecast(vs.values, 365);
-    // today so far: when the running day already has more than the projection gave it, that value is known and is carried as today's actual; the forecast is fitted again on it,
-    // so the rest of the chart rises with it (the data ends at the last full hour and is fetched again every 5 minutes)
-    const tv = S.todaySoFar(a.hours, m, now, "v"), tn = S.todaySoFar(a.hours, m, now, "n"), carried = !!(f && vs.values.length && tv > f.med[0]);
-    if (carried) { vs = { start: vs.start, values: [...vs.values, tv] }; ns = { start: ns.start, values: [...ns.values, tn] }; f = S.forecast(vs.values, 365); }
+    const vs = S.dailySeries(a.hours, m, now, "v"), ns = S.dailySeries(a.hours, m, now, "n"), F = S.forecast(vs.values, 366);
+    // today so far: when the running day already has more than the projection gave it, that value is known. It becomes today's actual, and the
+    // projection moves by the same gap, fading at the model's damping rate (the data ends at the last full hour and is fetched every 5 minutes)
+    const tv = S.todaySoFar(a.hours, m, now, "v"), tn = S.todaySoFar(a.hours, m, now, "n"), carried = !!(F && vs.values.length && tv > F.med[0]);
+    const f = F && (carried ? S.anchorForecast(F, tv - F.med[0]) : F);
     if (!f) { box.append(el("p", { class: "none-line", text: "Needs " + S.FORECAST_MIN_DAYS + " full days of visits (" + vs.values.length + " so far)" })); return; }
     const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values) ? sum(ns.values) / sum(vs.values) : 1;
-    const k = metric === "visits" ? 1 : ratio, hist = (metric === "visits" ? vs : ns).values, H = hist.length, N = H + 365;
+    const k = metric === "visits" ? 1 : ratio, hist = carried ? (metric === "visits" ? [...vs.values, tv] : [...ns.values, tn]) : (metric === "visits" ? vs : ns).values, H = hist.length, N = H + f.med.length;
     // tiles: now (real, average of the days we have) against the projection
     const perMonth = (arr, i, kk) => arr[i] * 30.44 * kk, now30 = (v) => sum(v) / v.length * 30.44;
     const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 350, 1), pEnd = vEnd * ratio;

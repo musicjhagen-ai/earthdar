@@ -153,6 +153,13 @@ export function forecast(days, horizon = 365) {
   }
   return { med, lo, hi, params: { alpha: a, beta: bt, phi: ph, sigma } };
 }
+/** moves a forecast so that its first day starts `gap` higher (or lower): the gap fades by the model's own damping, so the far end is the trend again.
+    `fc` is forecast() with one extra day in front: its first value is the day already running. Returns the next `fc.med.length - 1` days. */
+export function anchorForecast(fc, gap) {
+  const phi = fc.params && fc.params.phi > 0 ? fc.params.phi : 0.9;
+  const shift = (arr) => arr.slice(1).map((v, d) => Math.max(0, v + gap * Math.pow(phi, d + 1)));
+  return { med: shift(fc.med), lo: shift(fc.lo), hi: shift(fc.hi), params: fc.params };
+}
 
 /* "N more / N less than ..." tiles: each rolling window (Day, Week, Month, Year: 24, 168, 720, 8760 whole hours) against the window of the same length right before it.
    `windows` is the worker's /stats-compare answer: [{ hours, cur: {n, v, s}, prev: {n, v, s} }] (a total per window, so no hourly rows are needed); `key` is "v" (visits) or "n" (page views).
