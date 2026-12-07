@@ -279,24 +279,101 @@ import { createSearch } from "./search.js";
         money(pvEnd / 1000 * RPM[0]) + "–" + money(pvEnd / 1000 * RPM[1]) + " a month at the end · " + pct,
         { tip: "$1 to $5 per 1,000 page views, on the pages that show ads (" + (adsOn ? "the pages switched On in the Ads tab, the landing page and the category pages" : "ads are off: every page that could carry ads") + "). Share counted from the last 30 days of the top 100 pages." }));
     }
-    // chart: real days (solid line), then the projection (dashed) with its range
-    const max = Math.max(1, ...hist, ...f.hi.map((x) => x * k)), X = (i) => (i + 0.5) / N * 1000, Y = (v) => (100 - Math.max(0, Math.min(1, v / max)) * 100).toFixed(2);
-    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), mkp = (cls, d) => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", cls); p.setAttribute("d", d); p.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(p); };
+    // chart: real days (solid line), then the projection (dashed) with its range. Zoom across time: mouse wheel, or drag over a span (mouse);
+    // pinch (touch). One finger or shift + wheel moves along; double-click or Reset shows it all. The height always fits the days in view.
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 1000 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "projsvg"); svg.setAttribute("aria-hidden", "true");
-    const fx = (d) => X(H + d);
-    mkp("pj-band", "M" + f.hi.map((v, d) => fx(d).toFixed(1) + " " + Y(v * k)).join("L") + "L" + f.lo.map((v, d) => [fx(d).toFixed(1), Y(v * k)]).reverse().map((p) => p.join(" ")).join("L") + "Z");
-    mkp("pj-med", "M" + f.med.map((v, d) => fx(d).toFixed(1) + " " + Y(v * k)).join("L"));
-    mkp("pj-hist", "M" + hist.map((v, i) => X(i).toFixed(1) + " " + Y(v)).join("L"));
-    const plot = el("div", { class: "plot proj" }); plot.append(svg);
+    const plot = el("div", { class: "plot proj" }), selBox = el("div", { class: "pj-sel", hidden: true }); plot.append(svg, selBox);
     const day = (i) => { const d = new Date(vs.start); d.setDate(d.getDate() + i); return d; }, fmtD = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    plot.addEventListener("pointermove", (ev) => {
-      const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(N - 1, Math.floor((ev.clientX - r.left) / r.width * N)));
-      showTip(ev, i < H ? fmtD(day(i)) + "\nActual " + fmt(Math.round(hist[i])) : fmtD(day(i)) + "\nProjected " + fmt(Math.round(f.med[i - H] * k)) + "\nRange " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k)));
+    const valAt = (i) => (i < H ? hist[i] : f.hi[i - H] * k);
+    const ymax = el("div", { class: "ymax" }), axis = el("div", { class: "xaxis" }), MINW = 7;
+    let a0 = 0, a1 = N;
+    if (projView) { const w = Math.max(MINW, Math.min(N, projView[1] - projView[0])), s = Math.max(0, Math.min(N - w, projView[0])); a0 = s; a1 = s + w; }
+    const reset = projResetBtn();
+    function draw() {
+      const w = a1 - a0, i0 = Math.max(0, Math.floor(a0)), i1 = Math.min(N, Math.ceil(a1));
+      let max = 1; for (let i = i0; i < i1; i++) max = Math.max(max, valAt(i));
+      max *= 1.04;
+      const X = (i) => ((i + 0.5 - a0) / w * 1000).toFixed(1), Y = (v) => (100 - Math.max(0, Math.min(1, v / max)) * 100).toFixed(2);
+      const mkp = (cls, d) => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", cls); p.setAttribute("d", d); p.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(p); };
+      svg.replaceChildren();
+      const p0 = Math.max(0, i0 - 1 - H), p1 = Math.min(f.med.length, i1 + 1 - H);   // projected days in view (one more each side so the lines reach the edges)
+      if (p1 > p0) {
+        const ds = []; for (let d = p0; d < p1; d++) ds.push(d);
+        mkp("pj-band", "M" + ds.map((d) => X(H + d) + " " + Y(f.hi[d] * k)).join("L") + "L" + ds.slice().reverse().map((d) => X(H + d) + " " + Y(f.lo[d] * k)).join("L") + "Z");
+        mkp("pj-med", "M" + ds.map((d) => X(H + d) + " " + Y(f.med[d] * k)).join("L"));
+      }
+      const h0 = Math.max(0, i0 - 1), h1 = Math.min(H, i1 + 1);
+      if (h1 > h0) mkp("pj-hist", "M" + hist.slice(h0, h1).map((v, j) => X(h0 + j) + " " + Y(v)).join("L"));
+      ymax.textContent = fmt(Math.round(max)) + " per day";
+      const last = Math.max(i0, i1 - 1);
+      axis.replaceChildren(el("span", { text: fmtD(day(i0)) }), el("span", { text: fmtD(day(Math.round((i0 + last) / 2))) }), el("span", { text: fmtD(day(last)) }));
+      const zoomed = w < N - 0.5; reset.hidden = !zoomed; projView = zoomed ? [a0, a1] : null;
+    }
+    const setView = (s, e) => { const w = Math.max(MINW, Math.min(N, e - s)); s = Math.max(0, Math.min(N - w, s)); a0 = s; a1 = s + w; hideTip(); draw(); };
+    reset.onclick = () => setView(0, N);
+    const frac = (x) => { const r = plot.getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / r.width)); };
+    const idx = (x) => Math.max(0, Math.min(N - 1, Math.floor(a0 + frac(x) * (a1 - a0))));
+    const tipAt = (ev) => { const i = idx(ev.clientX);
+      showTip(ev, i < H ? fmtD(day(i)) + "\nActual " + fmt(Math.round(hist[i])) : fmtD(day(i)) + "\nProjected " + fmt(Math.round(f.med[i - H] * k)) + "\nRange " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k))); };
+    plot.addEventListener("wheel", (ev) => {
+      const w = a1 - a0, r = plot.getBoundingClientRect();
+      if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {   // move along
+        if (w >= N - 0.5) return;
+        ev.preventDefault(); const dx = ev.deltaX || ev.deltaY; setView(a0 + dx / r.width * w, a1 + dx / r.width * w); return;
+      }
+      if (ev.deltaY > 0 && w >= N - 0.5) return;   // all in view already: let the page scroll
+      if (ev.deltaY < 0 && w <= MINW) return;
+      ev.preventDefault();
+      const fx = frac(ev.clientX), c = a0 + fx * w, nw = Math.max(MINW, Math.min(N, w * Math.exp(ev.deltaY * (ev.deltaMode ? 0.05 : 0.0015))));
+      setView(c - fx * nw, c - fx * nw + nw);
+    }, { passive: false });
+    // pointers: mouse drag = select a span; touch: one finger moves along, two fingers pinch
+    const pts = new Map(), cap = (ev) => { try { plot.setPointerCapture(ev.pointerId); } catch (e) { /* pointer already gone */ } }; let drag = null;
+    plot.addEventListener("pointerdown", (ev) => {
+      pts.set(ev.pointerId, ev.clientX);
+      if (ev.pointerType === "mouse") { if (ev.button !== 0) return; drag = { kind: "sel", x: ev.clientX }; cap(ev); return; }
+      cap(ev);
+      if (pts.size === 2) { const [x1, x2] = [...pts.values()]; drag = { kind: "pinch", d: Math.max(20, Math.abs(x2 - x1)), m: frac((x1 + x2) / 2), s: a0, w: a1 - a0 }; }
+      else drag = { kind: "pan", x: ev.clientX, s: a0, w: a1 - a0 };
     });
-    plot.addEventListener("pointerleave", hideTip);
-    const axis = el("div", { class: "xaxis" }, el("span", { text: fmtD(day(0)) }), el("span", { text: fmtD(day(H + 182)) }), el("span", { text: fmtD(day(N - 1)) }));
+    plot.addEventListener("pointermove", (ev) => {
+      if (pts.has(ev.pointerId)) pts.set(ev.pointerId, ev.clientX);
+      if (!drag) { tipAt(ev); return; }
+      const r = plot.getBoundingClientRect();
+      if (drag.kind === "sel") {
+        if (Math.abs(ev.clientX - drag.x) < 6) { selBox.hidden = true; tipAt(ev); return; }
+        hideTip(); const x0 = Math.min(drag.x, ev.clientX) - r.left, x1 = Math.max(drag.x, ev.clientX) - r.left;
+        selBox.hidden = false; selBox.style.left = Math.max(0, x0) + "px"; selBox.style.width = (Math.min(r.width, x1) - Math.max(0, x0)) + "px";
+      } else if (drag.kind === "pan") {
+        const s = drag.s - (ev.clientX - drag.x) / r.width * drag.w; setView(s, s + drag.w);
+      } else if (pts.size >= 2) {
+        const [x1, x2] = [...pts.values()], nw = drag.w * drag.d / Math.max(20, Math.abs(x2 - x1)), c = drag.s + drag.m * drag.w, m = frac((x1 + x2) / 2);
+        setView(c - m * Math.min(N, Math.max(MINW, nw)), c - m * Math.min(N, Math.max(MINW, nw)) + Math.min(N, Math.max(MINW, nw)));
+      }
+    });
+    const end = (ev) => {
+      pts.delete(ev.pointerId);
+      if (drag && drag.kind === "sel") {
+        selBox.hidden = true;
+        if (ev.type === "pointerup" && Math.abs(ev.clientX - drag.x) >= 6) { const s = a0 + frac(Math.min(drag.x, ev.clientX)) * (a1 - a0), e = a0 + frac(Math.max(drag.x, ev.clientX)) * (a1 - a0); setView(s, e); }
+        drag = null; return;
+      }
+      if (drag && drag.kind === "pinch" && pts.size === 1) { const [x] = pts.values(); drag = { kind: "pan", x, s: a0, w: a1 - a0 }; return; }
+      if (!pts.size) drag = null;
+    };
+    plot.addEventListener("pointerup", end); plot.addEventListener("pointercancel", end);
+    plot.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse" && !drag) hideTip(); });
+    plot.addEventListener("dblclick", () => setView(0, N));
+    draw();
     const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + ", above the projection" }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "range" })));
-    box.append(el("div", { class: "ymax", text: fmt(Math.round(max)) + " per day" }), plot, axis, key);
+    box.append(ymax, plot, axis, key);
+  }
+  // the projection's zoom (day span in view) is kept across the 5-minute refreshes; Reset sits in the panel's heading row
+  let projView = null, projReset = null;
+  function projResetBtn() {
+    if (!projReset) { projReset = el("nav", { class: "tabs", "aria-label": "Zoom" }, el("button", { type: "button", text: "Reset zoom", title: "Show all 12 months (or double-click the chart)" })); projReset.hidden = true; $("proj-h").parentElement.append(projReset); }   // the click lands on the nav (reset.onclick)
+    return projReset;
   }
   $("project").addEventListener("click", () => { projecting = !projecting; $("project").setAttribute("aria-pressed", String(projecting)); if (projecting) loadAvgs(); paintProj(); });
   // the averages and an open projection keep following the real numbers: every 5 minutes (tab visible) the data is fetched again

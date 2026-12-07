@@ -244,8 +244,9 @@ table.stats tbody tr.on td.sel { background: var(--green); }
 
 #proj-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
 @media (max-width: 760px) { #proj-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.plot.proj { cursor: crosshair; }
-.projsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot.proj { cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.pj-sel { position: absolute; top: 0; bottom: 0; background: var(--green); opacity: .18; pointer-events: none; }
+.projsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 .projsvg path { fill: none; vector-effect: non-scaling-stroke; }
 .projsvg .pj-band { fill: var(--green); opacity: .25; stroke: none; }
 .projsvg .pj-med { stroke: var(--green); stroke-width: 2; stroke-dasharray: 5 4; }
