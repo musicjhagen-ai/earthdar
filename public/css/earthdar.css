@@ -172,6 +172,8 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--ink); }
 .hero-in { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 84px 24px 68px; }
 .hero h1 { margin: 0; font: 700 clamp(3.6rem, 12vw, 8.6rem)/.86 var(--font-head); letter-spacing: .05em; text-transform: uppercase; }
+/* the crosshair mark (the favicon) beside the title: phones only, where the radar globe is hidden */
+.hero h1 .h1-mark { display: none; }
 .lede { margin: 18px 0 0; max-width: 32rem; font: 400 1.05rem/1.5 var(--font); }
 .globe { position: absolute; z-index: 0; right: max(-20px, calc(50% - 680px)); top: 50%; height: 88%; aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
 .finder { display: flex; margin-top: 30px; max-width: 520px; border: 1px solid var(--ink); background: var(--paper); }
@@ -203,6 +205,8 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
   .search.open .search-toggle { order: 2; }
   .hero-in { padding: 40px 16px 36px; }
   .globe { display: none; }
+  .hero h1 { display: flex; align-items: center; gap: .14em; }
+  .hero h1 .h1-mark { display: block; flex: none; width: .82em; height: .82em; }
   .head-in { padding: 30px 16px 26px; }
   .maps-list { padding: 0 16px 8px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -623,8 +627,6 @@ html:not([lang="en"]) .head h1 { overflow-wrap: anywhere; hyphens: auto; }
 .cue-r::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .cue:hover::before { opacity: 1; }
 
-/* the moving Earth background of the site pages (public/js/earthbg.js): a 4% texture behind everything */
-.earth-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .04; pointer-events: none; }
 
 /* the "How it works" links can be long (MRMS: Multi-Radar/Multi-Sensor System): they wrap instead of pushing the page sideways on a phone */
 #how .tabs a { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
