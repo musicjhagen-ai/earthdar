@@ -257,18 +257,19 @@ import { createSearch } from "./search.js";
     const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 350, 1), pEnd = vEnd * ratio;
     const range = (arr, kk) => short(perMonth(arr, 350, kk));
     const pc = (x) => (x >= 0 ? "+" : "") + Math.round(x * 1000) / 10 + "%", gp = f.params || {}, x1 = (v) => "×" + (Math.round(v * 10) / 10);
-    const pf = demand.pf, mEnd = demand.mult ? demand.mult.med[349] : null;
+    const pf = demand.pf, mEnd = demand.mult ? (demand.mult.exp || demand.mult.med)[349] : null;
     const tip = pf ? "Page by page: " + fmt(pf.found) + " of " + fmt(pf.total) + " pages shown in Google so far (" + fmt(Math.round(pf.perDay)) + " impressions a day). " +
       "Starts at yesterday (" + fmt(Math.round(gp.level || 0)) + " visits) on the last 7 days' slope (" + pc(gp.weekNow || 0) + " a week). Two phases: discovery (Google finding your pages, a few weeks), then a long climb as pages gain rank, " +
-      "to a plateau of " + fmt(Math.round((gp.plateau && gp.plateau.med) || 0)) + " visits a day (low " + fmt(Math.round((gp.plateau && gp.plateau.lo) || 0)) + ", high " + fmt(Math.round((gp.plateau && gp.plateau.hi) || 0)) + "), 90% there in about " + Math.round((gp.t90 || 0) / 30.44) + " months. " +
-      "Plateau: 20x the first weeks (low 8x, high 60x), from Ahrefs' time-to-rank studies (2017, 2025), a programmatic-SEO case (x123 impressions in 3 months) and competitors (Semrush 2025: niche weather maps 1.5-3.5M visits a month, zoom.earth 13-19M, all years old). " +
-      "Never below the page-by-page ceiling (" + x1(mEnd) + " today's search clicks in a year). Plus internet growth (+19% a year, Cloudflare Radar 2025)" + (season ? " and seasons (Wikipedia page views of your topics)" : "") + ". Page views = visits x " + (Math.round(ratio * 10) / 10) + " (last 7 days)."
+      "to a plateau of " + fmt(Math.round((gp.plateau && gp.plateau.med) || 0)) + " visits a day for the EXPECTED line (poor " + fmt(Math.round((gp.plateau && gp.plateau.poor) || 0)) + ", low " + fmt(Math.round((gp.plateau && gp.plateau.lo) || 0)) + ", good " + fmt(Math.round((gp.plateau && gp.plateau.hi) || 0)) + ", great " + fmt(Math.round((gp.plateau && gp.plateau.great) || 0)) + "), 90% there in about " + Math.round((gp.t90 || 0) / 30.44) + " months. " +
+      "Five scenarios, read as the 10th, 25th, 50th, 75th and 90th percentile: plateau 2.5x, 5x, 10x, 20x and 60x the first weeks. Good and great follow the competitors that made it (Semrush 2025: niche weather maps 1.5-3.5M visits a month, zoom.earth 13-19M, all years old); " +
+      "expected is half of good because those are the survivors (Ahrefs 2023: only 1.7% of new pages reach the top 10 in a year; Semrush: 4.2% of new domains keep a top-10 keyword for 13 months), while Earthdar starts above a typical new site. A judgment from those figures, not measured percentiles. " +
+      "The expected line never goes below the page-by-page ceiling for a typical page (" + x1(mEnd) + " today's search clicks in a year). Plus internet growth (+19% a year, Cloudflare Radar 2025)" + (season ? " and seasons (Wikipedia page views of your topics)" : "") + ". Page views = visits x " + (Math.round(ratio * 10) / 10) + " (last 7 days)."
       : (lift ? "Search demand: your Search Console queries (28 days) at rank 3 would bring " + x1(lift.med) + " today's search clicks (rank 10 to 1: " + x1(lift.lo) + " to " + x1(lift.hi) + "). " :
       "Search Console not answering: no demand ceiling. ") +
       "Search is " + Math.round((gp.share ?? 0.5) * 100) + "% of visits; that part rises on an S-curve at today's growth (" + pc(gp.weekNow || 0) + " a week, at most 10%), the rest and the ceiling grow with the internet (+19% a year, Cloudflare Radar 2025)." +
       (season ? " Seasons: Wikipedia page views of your topics, " + season.months.map((v) => Math.round(v * 100)).join(" ") + " (Jan to Dec)." : "") + " Now = the last 7 days.";
-    kp.append(kpi("Visits per month, in a year", fmt(Math.round(vEnd)), "now " + fmt(Math.round(vNow)) + " · " + range(f.lo, 1) + "–" + range(f.hi, 1), { tip }),
-      kpi("Page views per month, in a year", fmt(Math.round(pEnd)), "now " + fmt(Math.round(pNow)) + " · " + range(f.lo, ratio) + "–" + range(f.hi, ratio), { tip }));
+    kp.append(kpi("Visits per month, in a year", fmt(Math.round(vEnd)), "now " + fmt(Math.round(vNow)) + " · low–good " + range(f.lo, 1) + "–" + range(f.hi, 1), { tip }),
+      kpi("Page views per month, in a year", fmt(Math.round(pEnd)), "now " + fmt(Math.round(pNow)) + " · low–good " + range(f.lo, ratio) + "–" + range(f.hi, ratio), { tip }));
     const yearV = sum(f.med), yearP = yearV * ratio;
     kp.append(kpi("Next 12 months", fmt(Math.round(yearV)) + " visits", fmt(Math.round(yearP)) + " page views · " + short(sum(f.lo)) + "–" + short(sum(f.hi)) + " visits", { tip }));
     const as = adShare(a, m);
@@ -286,27 +287,25 @@ import { createSearch } from "./search.js";
     const plot = el("div", { class: "plot proj" }), selBox = el("div", { class: "pj-sel", hidden: true }), pinMark = el("div", { class: "pj-pin", hidden: true }); plot.append(svg, selBox, pinMark);
     let pinned = -1;
     const day = (i) => { const d = new Date(vs.start); d.setDate(d.getDate() + i); return d; }, fmtD = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    const valAt = (i) => (i < H ? hist[i] : f.hi[i - H] * k);
+    const hiTop = f.great || f.hi, valAt = (i) => (i < H ? hist[i] : hiTop[i - H] * k);
     const ymax = el("div", { class: "ymax" }), axis = el("div", { class: "xaxis" }), MINW = 7;
     let a0 = 0, a1 = N;
     if (projView) { const w = Math.max(MINW, Math.min(N, projView[1] - projView[0])), s = Math.max(0, Math.min(N - w, projView[0])); a0 = s; a1 = s + w; }
     const reset = projResetBtn();
     // tap or click a day to pin its numbers. "Chance" treats the low and high lines as the ends of an 80% range (10th and 90th percentile) of a lognormal spread
-    // around the prediction: a rough reading, because the three lines are three growth scenarios, not a measured error band.
-    const phi = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
-    const chanceAbove = (lo, md, hi, x) => { if (!(md > 0) || !(lo > 0) || !(hi > lo)) return x <= md ? 1 : 0; const sg = (Math.log(hi) - Math.log(lo)) / (2 * 1.2816); return 1 - phi((Math.log(Math.max(x, 1e-9)) - Math.log(md)) / sg); };
+    // around the expected line: a rough reading, because the five lines are growth scenarios, not a measured error band.
     const nowLevel = sum(hist.slice(-7)) / Math.min(7, hist.length), pct = (p) => (p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : Math.round(p * 100) + "%");
     const pinLine = el("div", { class: "cpin", "aria-live": "polite" });
     const paintPin = () => {
       pinMark.hidden = pinned < 0;
-      if (pinned < 0) { pinLine.replaceChildren(el("span", {}, el("em", { text: "Tap a day" }), el("b", { text: "for its range and chance" }))); draw(); return; }
+      if (pinned < 0) { pinLine.replaceChildren(el("span", {}, el("em", { text: "Tap a day" }), el("b", { text: "for its five levels and chance" }))); draw(); return; }
       const i = pinned, rows = [[fmtD(day(i)), i < H ? "actual" : "day " + (i - H + 1) + " ahead"]];
       if (i < H) rows.push(["Actual", fmt(Math.round(hist[i]))]);
-      else { const d = i - H, lo = f.lo[d] * k, md = f.med[d] * k, hi = f.hi[d] * k;
-        rows.push(["Min (low)", fmt(Math.round(lo))], ["Prediction", fmt(Math.round(md))], ["Max (high)", fmt(Math.round(hi))],
-          ["Chance above today's level (" + fmt(Math.round(nowLevel)) + ")", pct(chanceAbove(lo, md, hi, nowLevel))], ["Chance above 10x today", pct(chanceAbove(lo, md, hi, nowLevel * 10))]); }
+      else { const d = i - H, v = { poor: (f.poor || f.lo)[d] * k, lo: f.lo[d] * k, med: f.med[d] * k, hi: f.hi[d] * k, great: (f.great || f.hi)[d] * k };
+        rows.push(["Poor", fmt(Math.round(v.poor))], ["Low", fmt(Math.round(v.lo))], ["Expected", fmt(Math.round(v.med))], ["Good", fmt(Math.round(v.hi))], ["Great", fmt(Math.round(v.great))],
+          ["Chance above today's level (" + fmt(Math.round(nowLevel)) + ")", pct(S.chanceAbove(v, nowLevel))], ["Chance above 10x today", pct(S.chanceAbove(v, nowLevel * 10))]); }
       pinLine.replaceChildren(...rows.map((r) => el("span", {}, el("em", { text: r[0] }), el("b", { text: r[1] }))));
-      pinLine.title = "Per day. Min and Max are the low and high growth scenarios, read as the 10th and 90th percentile; the chance is a rough estimate from that spread, not a guarantee.";
+      pinLine.title = "Per day. Poor, low, expected, good and great are read as the 10th, 25th, 50th, 75th and 90th percentile; the chance is a rough estimate from that spread, not a guarantee.";
       draw();
     };
     function draw() {
@@ -319,6 +318,7 @@ import { createSearch } from "./search.js";
       const p0 = Math.max(0, i0 - 1 - H), p1 = Math.min(f.med.length, i1 + 1 - H);   // projected days in view (one more each side so the lines reach the edges)
       if (p1 > p0) {
         const ds = []; for (let d = p0; d < p1; d++) ds.push(d);
+        if (f.poor) mkp("pj-band pj-out", "M" + ds.map((d) => X(H + d) + " " + Y(f.great[d] * k)).join("L") + "L" + ds.slice().reverse().map((d) => X(H + d) + " " + Y(f.poor[d] * k)).join("L") + "Z");
         mkp("pj-band", "M" + ds.map((d) => X(H + d) + " " + Y(f.hi[d] * k)).join("L") + "L" + ds.slice().reverse().map((d) => X(H + d) + " " + Y(f.lo[d] * k)).join("L") + "Z");
         mkp("pj-med", "M" + ds.map((d) => X(H + d) + " " + Y(f.med[d] * k)).join("L"));
       }
@@ -335,7 +335,7 @@ import { createSearch } from "./search.js";
     const frac = (x) => { const r = plot.getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / r.width)); };
     const idx = (x) => Math.max(0, Math.min(N - 1, Math.floor(a0 + frac(x) * (a1 - a0))));
     const tipAt = (ev) => { const i = idx(ev.clientX);
-      showTip(ev, i < H ? fmtD(day(i)) + "\nActual " + fmt(Math.round(hist[i])) : fmtD(day(i)) + "\nProjected " + fmt(Math.round(f.med[i - H] * k)) + "\nRange " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k))); };
+      showTip(ev, i < H ? fmtD(day(i)) + "\nActual " + fmt(Math.round(hist[i])) : fmtD(day(i)) + "\nExpected " + fmt(Math.round(f.med[i - H] * k)) + "\nLow–good " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k))); };
     plot.addEventListener("wheel", (ev) => {
       const w = a1 - a0, r = plot.getBoundingClientRect();
       if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {   // move along
@@ -388,7 +388,7 @@ import { createSearch } from "./search.js";
     plot.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse" && !drag) hideTip(); });
     plot.addEventListener("dblclick", () => { pinned = -1; setView(0, N); paintPin(); });
     draw();
-    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + ", above the projection" }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "range" })));
+    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + ", above the projection" }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "expected" })), el("span", {}, el("em", { text: "Dark band" }), el("b", { text: "low to good" })), el("span", {}, el("em", { text: "Light band" }), el("b", { text: "poor to great" })));
     box.append(ymax, plot, axis, pinLine, key);
     paintPin();
   }
@@ -588,7 +588,7 @@ import { createSearch } from "./search.js";
     demand.gsc = g; demand.seasons = se; demand.paths = paths;
     // page by page: worked out once per load (about 1,000 pages x 366 days x 3)
     demand.pf = g && g.connected ? S.pagePortfolio(g, paths) : null;
-    demand.mult = demand.pf ? { lo: S.clickMultiplier(demand.pf, "lo"), med: S.clickMultiplier(demand.pf, "med"), hi: S.clickMultiplier(demand.pf, "hi") } : null;
+    demand.mult = demand.pf ? { poor: S.clickMultiplier(demand.pf, "poor"), lo: S.clickMultiplier(demand.pf, "lo"), exp: S.clickMultiplier(demand.pf, "exp"), med: S.clickMultiplier(demand.pf, "med"), hi: S.clickMultiplier(demand.pf, "hi") } : null;
     paintProj();
   }
   const AVG_MAX_AGE = 300000;   // same as the Worker cache (STATS_TTL): data older than 5 minutes is fetched again, so the projection follows the new actual days

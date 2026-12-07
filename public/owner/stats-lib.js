@@ -295,7 +295,7 @@ export function pagePortfolio(gsc, paths) {
     Google shows now), pages not shown yet join as Google finds them, and ranks improve (see above) */
 export function clickMultiplier(pf, scenario = "med", horizon = 366) {
   // pages are days old when this is first used, so "a page of its kind" today is a young page: the middle lets every page grow to what the best tenth already get
-  const S = { lo: { goal: 10, hl: 120, typ: "mean", lam: 0.5 }, med: { goal: 10, hl: 120, typ: "p90", lam: 1 }, hi: { goal: 3, hl: 60, typ: "p90", lam: 1 } }[scenario];
+  const S = { poor: { goal: null, hl: 240, typ: "med", lam: 0.3 }, lo: { goal: 10, hl: 120, typ: "mean", lam: 0.5 }, exp: { goal: 10, hl: 120, typ: "mean", lam: 1 }, med: { goal: 10, hl: 120, typ: "p90", lam: 1 }, hi: { goal: 3, hl: 60, typ: "p90", lam: 1 } }[scenario];
   const rankAt = (pos, t) => (S.goal == null || pos <= S.goal ? pos : S.goal + (pos - S.goal) * Math.pow(0.5, t / S.hl));
   const G = Object.fromEntries(pf.groups.map((g) => [g.g, g]));
   // [impressions a day when grown, rank now, share present at day t]
@@ -313,8 +313,22 @@ export function clickMultiplier(pf, scenario = "med", horizon = 366) {
     the average #1 page is 5 years old; Hackernoon programmatic-SEO case: impressions x123 in 3 months; first-weeks to plateau 3x-15x in impressions, and
     clicks x3 more as rank moves from about 20 to about 9 (CTR curve above). Competitors (Semrush estimates, 2025): niche weather maps 1.5-3.5M visits a month
     (tropicaltidbits, spaceweatherlive, nullschool), zoom.earth 13-19M, ventusky 11-18M, windy 40-60M, all years old; search-only part: nullschool 184K, zoom.earth 985K.
-    So a 1-year range of 50K-500K visits a month for a site of 5,900 pages: low 8x, middle 20x, high 60x the first weeks. */
-export const PLATEAU = { lo: { M: 8, T90: 540 }, med: { M: 20, T90: 450 }, hi: { M: 60, T90: 365 } };
+    So a well-run site of this kind (5,900 pages) reaches 50K-500K visits a month in a year: GOOD is 20x the first weeks, GREAT 60x (zoom.earth-like).
+    Those competitors are the survivors, so the EXPECTED line is lower: Ahrefs (2023, 1M random pages): only 1.7% of new pages reach the top 10 within a year (6.1% when
+    empty pages are left out); Semrush: 4.2% of new domains keep a top-10 keyword for all 13 months. Earthdar starts well above a typical new site, so the expected line
+    is half of GOOD, not a tenth. These multiples are judgment anchored to those figures, not measured percentiles; no public dataset gives a month-by-month curve for new sites.
+    Keys: poor (about the 10th percentile), lo = LOW (25th), med = EXPECTED (50th), hi = GOOD (75th), great (90th). */
+export const PLATEAU = { poor: { M: 2.5, T90: 720 }, lo: { M: 5, T90: 540 }, med: { M: 10, T90: 450 }, hi: { M: 20, T90: 400 }, great: { M: 60, T90: 365 } };
+const PCT_Z = [-1.2816, -0.6745, 0, 0.6745, 1.2816], PHI = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+/** the chance that the day's value ends above x, reading poor, low, expected, good and great as the 10th, 25th, 50th, 75th and 90th percentile (a rough reading: they are scenarios) */
+export function chanceAbove(v, x) {
+  const ys = [v.poor, v.lo, v.med, v.hi, v.great].map(Number);
+  if (!(ys[2] > 0) || ys.some((y) => !(y > 0))) return x <= ys[2] ? 1 : 0;
+  const ln = ys.map((y, i) => Math.log(y) + i * 1e-9), lx = Math.log(Math.max(x, 1e-9));
+  let i = 0; while (i < 3 && lx > ln[i + 1]) i++;
+  const z = PCT_Z[i] + (lx - ln[i]) / (ln[i + 1] - ln[i]) * (PCT_Z[i + 1] - PCT_Z[i]);
+  return 1 - PHI(z);
+}
 export function demandForecast(days, today, opts = {}) {
   const horizon = opts.horizon || 365, n = days.length;
   if (n < FORECAST_MIN_DAYS) return null;
@@ -346,12 +360,15 @@ export function demandForecast(days, today, opts = {}) {
         return Math.max(0, v0 * x * Math.exp(gL * t) * S(dayAt(d)));
       }), K: v0 * Math.exp(left), t90: Math.round(Math.log(B2 / 0.10536 > 1 ? B2 / 0.10536 : 1) / c2) };
     };
-    const pm = path(PLATEAU.med, M.med, r7), pa = path(PLATEAU.lo, M.lo || M.med, r7 / 2), pb = path(PLATEAU.hi, M.hi || M.med, r7);
-    const med = pm.arr, a = pa.arr, b = pb.arr;
+    // five scenarios: poor, low, expected, good, great (the page-by-page ceilings: poor and low the slow ones, expected the typical page, good and great the best tenth)
+    const pPoor = path(PLATEAU.poor, M.poor || M.lo || M.med, r7 / 3), pLo = path(PLATEAU.lo, M.lo || M.med, r7 / 2), pm = path(PLATEAU.med, M.exp || M.med, r7),
+      pHi = path(PLATEAU.hi, M.med, r7), pGr = path(PLATEAU.great, M.hi || M.med, r7);
+    const med = pm.arr, lo = pLo.arr.map((v, d) => Math.min(v, med[d])), hi = pHi.arr.map((v, d) => Math.max(v, med[d]));
+    const poor = pPoor.arr.map((v, d) => Math.min(v, lo[d])), great = pGr.arr.map((v, d) => Math.max(v, hi[d]));
     return {
-      med, lo: med.map((v, d) => Math.min(v, a[d], b[d])), hi: med.map((v, d) => Math.max(v, a[d], b[d])),
-      params: { weekNow: Math.exp(r7 * 7) - 1, weekMeasured: base.params.weekMeasured, days: 7, level: v0, pages: true, ceiling: M.med[M.med.length - 1],
-        plateau: { lo: pa.K, med: pm.K, hi: pb.K }, t90: pm.t90 },
+      med, lo, hi, poor, great,
+      params: { weekNow: Math.exp(r7 * 7) - 1, weekMeasured: base.params.weekMeasured, days: 7, level: v0, pages: true, ceiling: (M.exp || M.med)[(M.exp || M.med).length - 1],
+        plateau: { poor: pPoor.K, lo: pLo.K, med: pm.K, hi: pHi.K, great: pGr.K }, t90: pm.t90 },
     };
   }
   // today's level: the mean of the last 7 days (out of season), moved on by 3.5 days of the growth rate (a line's end overshoots once the curve bends)
@@ -382,7 +399,7 @@ export function demandForecast(days, today, opts = {}) {
 export function anchorForecast(fc, gap) {
   const phi = fc.params && fc.params.phi > 0 ? fc.params.phi : 0.9;
   const shift = (arr) => arr.slice(1).map((v, d) => Math.max(0, v + gap * Math.pow(phi, d + 1)));
-  return { med: shift(fc.med), lo: shift(fc.lo), hi: shift(fc.hi), params: fc.params };
+  return { med: shift(fc.med), lo: shift(fc.lo), hi: shift(fc.hi), ...(fc.poor ? { poor: shift(fc.poor), great: shift(fc.great) } : {}), params: fc.params };
 }
 
 /* "N more / N less than ..." tiles: each rolling window (Day, Week, Month, Year: 24, 168, 720, 8760 whole hours) against the window of the same length right before it.

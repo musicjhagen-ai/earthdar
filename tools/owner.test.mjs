@@ -569,6 +569,17 @@ test("two-phase projection: keeps the current slope, then climbs for a year towa
   const F = SL.demandForecast(days, new Date("2026-12-07"), { horizon: 366, mult: { lo: K, med: K, hi: K }, age: 5 });
   assert.ok(F.med[6] > 140 * 2, "the first week keeps rising fast");
   assert.ok(F.med[180] > F.med[30] * 2 && F.med[350] > F.med[180], "still rising after month 1 and month 6");
-  assert.ok(F.med[350] > 140 * 12 && F.med[350] < 140 * 30, "about 20x at a year");
+  assert.ok(F.med[350] > 140 * 6 && F.med[350] < 140 * 14, "about 10x at a year (the expected line)");
   assert.ok(F.lo[350] < F.med[350] && F.med[350] < F.hi[350], "band the right way round");
+});
+
+test("five scenarios: ordered, with a chance that follows them", () => {
+  const days = Array.from({ length: 14 }, (_, i) => 100 + i * 8), K = Array.from({ length: 366 }, (_, d) => 1 + d / 100);
+  const F = SL.demandForecast(days, new Date("2026-12-07"), { horizon: 366, mult: { poor: K, lo: K, exp: K, med: K, hi: K }, age: 14 });
+  for (const d of [30, 180, 350]) assert.ok(F.poor[d] <= F.lo[d] && F.lo[d] <= F.med[d] && F.med[d] <= F.hi[d] && F.hi[d] <= F.great[d], "poor ≤ low ≤ expected ≤ good ≤ great on day " + d);
+  assert.ok(F.great[350] > F.poor[350] * 3, "the extremes are well apart");
+  const v = { poor: F.poor[350], lo: F.lo[350], med: F.med[350], hi: F.hi[350], great: F.great[350] };
+  assert.ok(Math.abs(SL.chanceAbove(v, v.med) - 0.5) < 0.01, "50% at the expected line");
+  assert.ok(Math.abs(SL.chanceAbove(v, v.hi) - 0.25) < 0.02 && Math.abs(SL.chanceAbove(v, v.poor) - 0.9) < 0.02, "25% above good, 90% above poor");
+  assert.ok(SL.chanceAbove(v, v.lo / 100) > 0.99 && SL.chanceAbove(v, v.great * 100) < 0.01, "far outside: nearly certain / nearly none");
 });
