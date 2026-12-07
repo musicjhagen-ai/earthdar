@@ -356,10 +356,12 @@ export function demandForecast(days, today, opts = {}) {
   if (opts.mult && opts.mult.med) {
     // page by page: start where the site is (the last full day, out of season), rise on an S-curve at the growth of the last 7 days
     // (at most doubling every 2 days) toward the page-by-page ceiling, which itself moves as pages are found and ranks improve
-    const v0 = flat[flat.length - 1] > 0 ? flat[flat.length - 1] : flat.reduce((p, q) => p + q, 0) / flat.length, M = opts.mult;
+    const M = opts.mult;
     const y7 = flat.slice(-7).map((v) => Math.log(v + 1)), k7 = y7.length, mx7 = (k7 - 1) / 2, my7 = y7.reduce((p, q) => p + q, 0) / k7;
     let sxy = 0, sxx = 0; y7.forEach((v, i) => { sxy += (i - mx7) * (v - my7); sxx += (i - mx7) * (i - mx7); });
     const r7 = Math.max(0, Math.min(Math.LN2 / 2, sxx ? sxy / sxx : 0));
+    // the starting level: where the line through the last 7 days ends (log scale), not the last day alone, so one unusual day does not lift or sink the whole year
+    const fit = Math.exp(my7 + (sxx ? sxy / sxx : 0) * mx7) - 1, v0 = fit > 0 ? fit : flat.reduce((p, q) => p + q, 0) / flat.length || 1;
     // two phases, both Gompertz curves in log (fast early rise, long tail), from yesterday's level on yesterday's slope:
     // 1. discovery: Google finding and first ranking the pages (the page-by-page data says how far: half its 60-day ceiling, kept between 30% and 60% of the climb);
     // 2. maturing: pages gain rank and links toward the plateau (PLATEAU, from competitors and SEO studies), 90% of the way there at T90.

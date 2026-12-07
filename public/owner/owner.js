@@ -270,7 +270,9 @@ import { createSearch } from "./search.js";
     let f = F0;
     if (live) {
       const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
-      const F1 = S.demandForecast([...vs.values, paceV.est], tomorrow, { horizon: 365, ...fopts, age: age0 != null ? age0 + 1 : undefined });
+      // the model gets the pace only as far as the day has gone: a third of the day done = a third of the way from the prediction to the pace (an early burst is often not the whole day)
+      const todayIn = Math.max(tv, F0.med[0] + (paceV.est - F0.med[0]) * Math.min(1, paceV.share));
+      const F1 = S.demandForecast([...vs.values, todayIn], tomorrow, { horizon: 365, ...fopts, age: age0 != null ? age0 + 1 : undefined });
       if (F1) { f = { params: F1.params }; for (const kk of KEYS) f[kk] = front(F1[kk], paceV.est); }
     } else if (vs.values.length && tv > F0.med[0]) {
       const Pa = S.anchorForecast(F0, tv - F0.med[0]); f = { params: F0.params }; for (const kk of KEYS) f[kk] = front(Pa[kk], tv);

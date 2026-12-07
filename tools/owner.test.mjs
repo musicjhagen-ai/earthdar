@@ -567,7 +567,7 @@ test("demand projection: click rates, search lift, search share, seasons and the
 test("two-phase projection: keeps the current slope, then climbs for a year toward the research plateau", () => {
   const days = [...Array(53).fill(0), 10, 10, 20, 20, 50, 60, 140], K = Array.from({ length: 366 }, () => 2);
   const F = SL.demandForecast(days, new Date("2026-12-07"), { horizon: 366, mult: { lo: K, med: K, hi: K }, age: 5 });
-  assert.ok(F.med[6] > 140 * 2, "the first week keeps rising fast");
+  assert.ok(F.med[6] > 140 * 1.5, "the first week keeps rising fast (from the 7-day trend line)");
   assert.ok(F.med[180] > F.med[30] * 2 && F.med[350] > F.med[180], "still rising after month 1 and month 6");
   assert.ok(F.med[350] > 140 * 6 && F.med[350] < 140 * 14, "about 10x at a year (the expected line)");
   assert.ok(F.lo[350] < F.med[350] && F.med[350] < F.hi[350], "band the right way round");
@@ -590,4 +590,11 @@ test("dayPace: today so far against the same hours of the last full days", () =>
   const P = SL.dayPace(rows, "none", new Date(2026, 11, 7, 12), "n");
   assert.equal(P.so, 60); assert.equal(P.hours, 12); assert.ok(Math.abs(P.share - 0.5) < 1e-9, "half a day's hours"); assert.ok(Math.abs(P.est - 120) < 1e-6, "the whole day at that pace");
   assert.equal(SL.dayPace(rows, "none", new Date(2026, 11, 7, 1), "n").est, null, "too early in the day to say");
+});
+
+test("one unusual last day moves the start level only part of the way", () => {
+  const K = Array.from({ length: 366 }, () => 2), o = { horizon: 366, mult: { lo: K, med: K, hi: K }, age: 8 }, t = new Date("2026-12-08");
+  const flat = SL.demandForecast([140, 150, 160, 150, 170, 160, 180], t, o), spike = SL.demandForecast([140, 150, 160, 150, 170, 160, 592], t, o);
+  assert.ok(spike.params.level < 592 * 0.6, "the level is not the spike");
+  assert.ok(spike.params.level > flat.params.level, "but it does move up");
 });
