@@ -252,19 +252,35 @@ async function statsCompare(env, ctx, url) {
     const t = rowsOf(acc)[0]; return t ? pick(t) : { n: 0, v: 0, s: null };
   };
   const windows = COMPARE_HOURS.map((hours) => ({ hours, cur: null, prev: null, error: null }));
+  // Each window and the one before it are sums of the same non-overlapping pieces of time, ending at the last full hour:
+  //  - a longer window can never show less than a shorter one inside it (one query per window was sampled differently each time);
+  //  - the recent pieces are short, so Cloudflare samples them least;
+  //  - no piece is longer than 90 days (Cloudflare refuses a range wider than 13 weeks and 2 days), so the year windows work.
+  const cuts = [0]; for (const h of COMPARE_HOURS.flatMap((w) => [w, 2 * w])) { while (h - cuts[cuts.length - 1] > 2160) cuts.push(cuts[cuts.length - 1] + 2160); if (h > cuts[cuts.length - 1]) cuts.push(h); }
   let opts = null, first = null;
   for (const o of [{ clean: true, si: true }, { clean: true, si: false }, { clean: false, si: false }]) {
-    try { first = await one(end - COMPARE_HOURS[0] * H, end - 1000, o); opts = o; break; } catch (e) { console.error("owner compare " + JSON.stringify(o) + " refused: " + short(e.message)); if (!first) windows[0].error = short(e.message); }
+    try { first = await one(end - cuts[1] * H, end - 1000, o); opts = o; break; } catch (e) { console.error("owner compare " + JSON.stringify(o) + " refused: " + short(e.message)); if (!first) windows[0].error = short(e.message); }
   }
   if (!opts) return json({ connected: false, need: [], error: windows[0].error });
-  windows[0].error = null; windows[0].cur = first;
-  await Promise.all(windows.map(async (w) => {
-    const P = w.hours * H;
-    try {
-      if (!w.cur) w.cur = await one(end - P, end - 1000, opts);
-      w.prev = await one(end - 2 * P, end - P - 1000, opts);
-    } catch (e) { w.cur = null; w.prev = null; w.error = short(e.message); console.error("owner compare " + w.hours + " h refused: " + w.error); }
+  windows[0].error = null;
+  // piece i covers [cuts[i], cuts[i+1]) hours back from the end
+  const pieces = await Promise.all(cuts.slice(0, -1).map(async (a, i) => {
+    if (i === 0) return { r: first };
+    try { return { r: await one(end - cuts[i + 1] * H, end - a * H - 1000, opts) }; } catch (e) { console.error("owner compare piece " + a + "-" + cuts[i + 1] + " h refused: " + short(e.message)); return { error: short(e.message) }; }
   }));
+  const add = (from, to) => {   // the sum of the pieces between two cuts; s = the page-view-weighted sampling interval
+    let n = 0, v = 0, sw = 0;
+    for (let i = 0; i < pieces.length; i++) {
+      if (cuts[i] < from || cuts[i + 1] > to) continue;
+      const p = pieces[i]; if (p.error) throw new Error(p.error);
+      n += p.r.n || 0; v += p.r.v || 0; sw += (p.r.s || 1) * (p.r.n || 0);
+    }
+    return { n, v, s: n ? sw / n : null };
+  };
+  for (const w of windows) {
+    try { w.cur = add(0, w.hours); w.prev = add(w.hours, 2 * w.hours); }
+    catch (e) { w.error = e.message; w.cur = null; w.prev = null; }
+  }
   const body = { connected: true, clean: opts.clean, sampled: opts.si, to: new Date(end - 1000).toISOString(), at: new Date().toISOString(), windows };
   if (hasCache && windows.some((w) => w.cur)) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + STATS_TTL } })).catch((e) => console.error("owner compare cache: " + e.message)));
   return json(body);

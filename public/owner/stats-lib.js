@@ -241,7 +241,69 @@ export function siteSeason(seasons, pathRows, mode) {
   };
   return { months, at };
 }
-/** days = full days, oldest first, the last one is yesterday of `today` (Date); opts: { horizon, season (siteSeason or null), share (search share), lift: {lo, med, hi} or null }.
+/* Page by page (the main projection once Search Console lists every page): the site is many pages, each with its own searches.
+   - Every page Google shows: its impressions per day now (its 28-day impressions scaled to the latest day's total) x the click rate of its rank.
+   - Every page Google has not shown yet (sitemap pages minus shown pages, per kind of page): the impressions of a typical shown page of the same kind,
+     added as Google finds them, at the rate it has found them so far (share found = 1 - e^(-rate x days since the first impression)).
+   - Ranks improve over months (Ahrefs, 2017: most pages that reach the top 10 take months to a year): low = ranks stay, middle = halfway to rank 10
+     every 120 days, high = halfway to rank 3 every 60 days. Unseen pages: low = median page, middle = between median and mean, high = mean page,
+     and the low end finds them at half the rate.
+   The projection multiplies today's visits by (search clicks on day t) / (search clicks today), so the visits that follow search (returning
+   visitors, shares) grow with it. */
+export const PAGE_LANGS = /^(ja|zh|ko|es|pt|de|fr|it|id|ru|th|hi|ar)$/;
+/** the kind of page a path is, for "a typical page like it": en/intl x map, city radar, deep (a page under a map, like /tap-water/paris), home */
+export function pageKind(path) {
+  const p = String(path || "/").split("?")[0].split("/").filter(Boolean);
+  const lang = p[0] && PAGE_LANGS.test(p[0]) ? (p.shift(), "intl") : "en";
+  const k = !p.length ? "home" : p[0] === "radar" && p[1] ? "city" : p.length > 1 ? "deep" : "map";
+  return lang + "/" + k;
+}
+/** gsc: /search?pages=all answer; paths: every page in the sitemaps. Returns { pages, groups, lambda, found, total, perDay } or null */
+export function pagePortfolio(gsc, paths) {
+  const rows = gsc && gsc.tables && gsc.tables.allPages, days = (gsc && gsc.days) || [];
+  if (!rows || !rows.length || !paths || !paths.length) return null;
+  const byPath = new Map();
+  for (const r of rows) {
+    let p; try { p = new URL(r.k).pathname; } catch (e) { p = String(r.k); }
+    const o = byPath.get(p) || { i: 0, c: 0, pw: 0 }; o.i += r.i; o.c += r.c; o.pw += (r.pos || 50) * r.i; byPath.set(p, o);
+  }
+  const shown = [...byPath.entries()].filter(([, o]) => o.i > 0).map(([p, o]) => ({ path: p, g: pageKind(p), i: o.i, pos: o.pw / o.i }));
+  const sumI = shown.reduce((a, x) => a + x.i, 0), withI = days.filter((d) => d.i > 0);
+  if (!shown.length || !sumI || !withI.length) return null;
+  const perDay = withI[withI.length - 1].i, scale = perDay / sumI;   // 28-day impressions -> impressions a day now
+  const pages = shown.map((x) => ({ g: x.g, i: x.i * scale, pos: x.pos }));
+  const all = new Set(paths.map((p) => p.replace(/\/+$/, "") || "/")), seen = new Set(shown.map((x) => x.path.replace(/\/+$/, "") || "/"));
+  const N = {}; for (const p of all) { const g = pageKind(p); N[g] = (N[g] || 0) + 1; }
+  const groups = {};
+  for (const x of pages) { const o = groups[x.g] || (groups[x.g] = { g: x.g, list: [], pw: 0 }); o.list.push(x.i); o.pw += x.pos * x.i; }
+  const allI = pages.map((x) => x.i).sort((a, b) => a - b), allMean = sumI * scale / pages.length, allMed = allI[allI.length >> 1];
+  let unseenTotal = 0;
+  const out = Object.keys({ ...N, ...groups }).map((g) => {
+    const o = groups[g], n = N[g] || 0, f = o ? o.list.length : 0;
+    const list = o ? [...o.list].sort((a, b) => a - b) : [], mean = f ? list.reduce((a, b) => a + b, 0) / f : allMean, med = f ? list[f >> 1] : allMed;
+    const unseen = Math.max(0, n - [...seen].filter((p) => pageKind(p) === g && all.has(p)).length);
+    unseenTotal += unseen;
+    return { g, total: n, shown: f, unseen, mean: f >= 3 ? mean : allMean, med: f >= 3 ? med : allMed, pos: o && o.pw ? o.pw / list.reduce((a, b) => a + b, 0) : 25 };
+  });
+  const first = new Date(withI[0].d), last = new Date(withI[withI.length - 1].d), age = Math.max(1, Math.round((last - first) / 864e5) + 1);
+  const found = Math.min(0.95, shown.length / Math.max(shown.length, shown.length + unseenTotal));
+  return { pages, groups: out, lambda: -Math.log(1 - found) / age, found: shown.length, total: shown.length + unseenTotal, perDay, age };
+}
+/** search clicks on day t (1..horizon) divided by clicks today, for one scenario of pagePortfolio */
+export function clickMultiplier(pf, scenario = "med", horizon = 366) {
+  const S = { lo: { goal: null, hl: 120, typ: "med", lam: 0.5 }, med: { goal: 10, hl: 120, typ: "mid", lam: 1 }, hi: { goal: 3, hl: 60, typ: "mean", lam: 1 } }[scenario];
+  const rankAt = (pos, t) => (S.goal == null || pos <= S.goal ? pos : S.goal + (pos - S.goal) * Math.pow(0.5, t / S.hl));
+  // pages shown now and kinds of unseen pages: [impressions a day, rank now, share of them present at day t]
+  const items = pf.pages.map((x) => [x.i, x.pos, () => 1]);
+  for (const g of pf.groups) if (g.unseen > 0) {
+    const typ = S.typ === "mean" ? g.mean : S.typ === "med" ? g.med : Math.sqrt(g.mean * g.med), lam = pf.lambda * S.lam;
+    items.push([g.unseen * typ, g.pos, (t) => 1 - Math.exp(-lam * t)]);
+  }
+  const clicks = (t) => items.reduce((a, [i, pos, share]) => a + i * share(t) * CTR_AT(rankAt(pos, t)), 0), c0 = clicks(0);
+  return Array.from({ length: horizon }, (_, d) => (c0 > 0 ? clicks(d + 1) / c0 : 1));
+}
+/** days = full days, oldest first, the last one is yesterday of `today` (Date); opts: { horizon, season (siteSeason or null), share (search share), lift: {lo, med, hi} or null,
+    mult: {lo, med, hi} (clickMultiplier arrays; when given they drive the projection) }.
     Returns { med, lo, hi, params } from today on, or null with too few days. Without lift the search part follows growthForecast's fading rate instead of an S-curve. */
 export function demandForecast(days, today, opts = {}) {
   const horizon = opts.horizon || 365, n = days.length;
@@ -251,6 +313,18 @@ export function demandForecast(days, today, opts = {}) {
   const base = growthForecast(flat, 1);
   if (!base || !base.params) return { med: new Array(horizon).fill(0), lo: new Array(horizon).fill(0), hi: new Array(horizon).fill(0), params: null };
   const { rate, rateLo, rateHi, sigma } = base.params, z = 1.2816, gL = Math.log(1 + GROWTH.internetYear) / 365;
+  if (opts.mult && opts.mult.med) {
+    // page by page: today's level is where the site is now (the last days weigh most: half the weight every day back), times the clicks multiplier
+    const last = flat.slice(-7); let wsum = 0, vsum = 0;
+    last.forEach((v, i) => { const w = Math.pow(2, i - (last.length - 1)); wsum += w; vsum += w * v; });
+    const v0 = vsum / wsum, M = opts.mult;
+    const path = (arr) => Array.from({ length: horizon }, (_, d) => Math.max(0, v0 * arr[Math.min(d, arr.length - 1)] * Math.exp(gL * (d + 1)) * S(dayAt(d))));
+    const med = path(M.med), a = path(M.lo || M.med), b = path(M.hi || M.med);
+    return {
+      med, lo: med.map((v, d) => Math.min(v, a[d], b[d])), hi: med.map((v, d) => Math.max(v, a[d], b[d])),
+      params: { weekNow: base.params.weekNow, weekMeasured: base.params.weekMeasured, days: base.params.days, level: v0, pages: true },
+    };
+  }
   // today's level: the mean of the last 7 days (out of season), moved on by 3.5 days of the growth rate (a line's end overshoots once the curve bends)
   const last = flat.slice(-7), v0 = last.reduce((p, q) => p + q, 0) / last.length * Math.exp(rate * (last.length / 2)), share = opts.share == null ? 0.5 : Math.min(1, Math.max(0, opts.share));
   const s0 = v0 * share, o0 = v0 - s0;

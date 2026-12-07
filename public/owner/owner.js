@@ -125,7 +125,8 @@ import { createSearch } from "./search.js";
     const show = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
     const cell = (r, text, o) => el("td", { class: "num" + (r === range ? " sel" : "") + (o && o.cls ? " " + o.cls : ""), title: (o && o.tip) || null, text });
     const row = (label, fn) => body.append(el("tr", {}, el("th", { class: "name", scope: "row", text: label }), ...RANGES.map((r) => fn(r, W[S.RANGE_HOURS[r]], S.RANGE_HOURS[r]))));
-    const UNITS = [["Avg per hour", 1], ["Avg per day", 24], ["Avg per week", 168], ["Avg per month", 730.5]];
+    // rolling averages, one per window: per hour = last 24 hours / 24, per day = last 7 days / 7, per week = last 30 days / (30 / 7), per month = last 365 days / 12
+    const AVG = { "24h": [24, "per hour", "24"], "7d": [7, "per day", "7"], "30d": [30 / 7, "per week", "30 ÷ 7 = 4.29"], "365d": [12, "per month", "12"] };
     for (const [mk, name, key] of [["visits", "Visits", "v"], ["views", "Page views", "n"]]) {
       body.append(el("tr", { class: "grp" + (metric === mk ? " on" : "") }, el("th", { colspan: "5", scope: "colgroup" },
         el("button", { type: "button", class: "sort", "aria-pressed": String(metric === mk), title: "Show " + name.toLowerCase() + " in the chart, map and breakdown", text: name, on: { click: () => setMetric(mk) } }))));
@@ -135,7 +136,11 @@ import { createSearch } from "./search.js";
         const cu = S.est(w.cur, m)[key], pv = S.est(w.prev, m)[key];
         return cell(r, pv ? S.change(cu, pv) : cu ? "New" : "–", { cls: cu > pv ? "up" : cu < pv ? "down" : "", tip: "The " + fmt(S.RANGE_HOURS[r]) + " hours before: " + fmt(pv) });
       });
-      for (const [label, uh] of UNITS) row(label, (r, w, H) => (!w || !w.cur || uh >= H ? cell(r, "–") : cell(r, show(S.est(w.cur, m)[key] / (H / uh)))));
+      row("Average", (r, w) => {
+        if (!w || !w.cur || !AVG[r]) return cell(r, "–");
+        const td = cell(r, show(S.est(w.cur, m)[key] / AVG[r][0]), { tip: RANGE_LABEL[r] + " ÷ " + AVG[r][2] });
+        td.append(el("span", { class: "unit", text: AVG[r][1] })); return td;
+      });
     }
     body.append(el("tr", { class: "grp" }, el("th", { colspan: "5", scope: "colgroup" }, el("span", { text: "Engagement" }))));
     row("Views per visit", (r, w) => { if (!w || !w.cur) return cell(r, "–"); const e = S.est(w.cur, m); return cell(r, e.v ? (e.n / e.v).toFixed(2) : "–"); });
@@ -239,20 +244,24 @@ import { createSearch } from "./search.js";
     const g = demand.gsc && demand.gsc.connected ? demand.gsc : null, liftMed = S.searchLift(g, 3);
     const lift = liftMed ? { lo: S.searchLift(g, 10), med: liftMed, hi: S.searchLift(g, 1) } : null;
     const season = S.siteSeason(demand.seasons, a.tables && a.tables.path, m), share = S.searchShare(a.tables && a.tables.referrer, m);
-    const F = S.demandForecast(vs.values, today, { horizon: 366, season, share, lift });
+    const F = S.demandForecast(vs.values, today, { horizon: 366, season, share, lift, mult: demand.mult });
     // today so far: when the running day already has more than the projection gave it, that value is known. It becomes today's actual, and the
     // projection moves by the same gap, fading within about a week (the data ends at the last full hour and is fetched every 5 minutes)
     const tv = S.todaySoFar(a.hours, m, now, "v"), tn = S.todaySoFar(a.hours, m, now, "n"), carried = !!(F && vs.values.length && tv > F.med[0]);
     const f = F && (carried ? S.anchorForecast(F, tv - F.med[0]) : F);
     if (!f) { box.append(el("p", { class: "none-line", text: "Needs " + S.FORECAST_MIN_DAYS + " full days of visits (" + vs.values.length + " so far)" })); return; }
-    const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values) ? sum(ns.values) / sum(vs.values) : 1;
+    const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values.slice(-7)) ? sum(ns.values.slice(-7)) / sum(vs.values.slice(-7)) : 1;   // page views per visit, last 7 days
     const k = metric === "visits" ? 1 : ratio, hist = carried ? (metric === "visits" ? [...vs.values, tv] : [...ns.values, tn]) : (metric === "visits" ? vs : ns).values, H = hist.length, N = H + f.med.length;
     // tiles: now (real, average of the days we have) against the projection
     const perMonth = (arr, i, kk) => arr[i] * 30.44 * kk, now30 = (v) => sum(v.slice(-7)) / Math.min(7, v.length) * 30.44;   // now = the last 7 full days
     const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 350, 1), pEnd = vEnd * ratio;
     const range = (arr, kk) => short(perMonth(arr, 350, kk));
     const pc = (x) => (x >= 0 ? "+" : "") + Math.round(x * 1000) / 10 + "%", gp = f.params || {}, x1 = (v) => "×" + (Math.round(v * 10) / 10);
-    const tip = (lift ? "Search demand: your Search Console queries (28 days) at rank 3 would bring " + x1(lift.med) + " today's search clicks (rank 10 to 1: " + x1(lift.lo) + " to " + x1(lift.hi) + "). " :
+    const pf = demand.pf, mEnd = demand.mult ? demand.mult.med[349] : null;
+    const tip = pf ? "Page by page: " + fmt(pf.found) + " of " + fmt(pf.total) + " pages shown in Google so far (" + fmt(Math.round(pf.perDay)) + " impressions a day). Each page's searches x the click rate of its rank; " +
+      "pages not shown yet count as a typical page of their kind, added at the rate Google has found them. Ranks: low stay, middle halfway to 10 every 120 days, high halfway to 3 every 60 days. " +
+      "Search clicks in a year: " + x1(mEnd) + " today's. Plus internet growth (+19% a year, Cloudflare Radar 2025)" + (season ? " and seasons (Wikipedia page views of your topics)" : "") + ". Now = the last 7 days; page views = visits x " + (Math.round(ratio * 10) / 10) + " (last 7 days)."
+      : (lift ? "Search demand: your Search Console queries (28 days) at rank 3 would bring " + x1(lift.med) + " today's search clicks (rank 10 to 1: " + x1(lift.lo) + " to " + x1(lift.hi) + "). " :
       "Search Console not answering: no demand ceiling. ") +
       "Search is " + Math.round((gp.share ?? 0.5) * 100) + "% of visits; that part rises on an S-curve at today's growth (" + pc(gp.weekNow || 0) + " a week, at most 10%), the rest and the ceiling grow with the internet (+19% a year, Cloudflare Radar 2025)." +
       (season ? " Seasons: Wikipedia page views of your topics, " + season.months.map((v) => Math.round(v * 100)).join(" ") + " (Jan to Dec)." : "") + " Now = the last 7 days.";
@@ -460,12 +469,24 @@ import { createSearch } from "./search.js";
   }
   let avgData = null, avgSeq = 0, avgAt = 0;
   // what the projection adds to the stats: Search Console's queries (cached 1 h by the Worker) and the topic seasons (a static file)
-  const demand = { gsc: null, seasons: null, at: 0 };
+  const demand = { gsc: null, seasons: null, paths: null, mult: null, pf: null, at: 0 };
+  // every page of the site: the sitemaps (an index of sitemap files)
+  async function sitePaths() {
+    const locs = (x) => [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const idx = await fetch("/sitemap.xml").then((r) => r.text());
+    const files = locs(idx).filter((u) => /sitemap[^/]*\.xml$/.test(u));
+    const lists = await Promise.all((files.length ? files : []).map((u) => fetch(new URL(u).pathname).then((r) => r.text()).then(locs).catch(() => [])));
+    const out = (files.length ? lists.flat() : locs(idx)).map((u) => { try { return new URL(u).pathname; } catch (e) { return u; } });
+    return out.length ? out : null;
+  }
   async function loadDemand() {
     if (Date.now() - demand.at < 3600e3) return;
     demand.at = Date.now();
-    const [g, se] = await Promise.all([api("search?range=28d").catch(errObj), fetch("/owner/seasons.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
-    demand.gsc = g; demand.seasons = se;
+    const [g, se, paths] = await Promise.all([api("search?range=28d&pages=all").catch(errObj), fetch("/owner/seasons.json").then((r) => (r.ok ? r.json() : null)).catch(() => null), sitePaths().catch(() => null)]);
+    demand.gsc = g; demand.seasons = se; demand.paths = paths;
+    // page by page: worked out once per load (about 1,000 pages x 366 days x 3)
+    demand.pf = g && g.connected ? S.pagePortfolio(g, paths) : null;
+    demand.mult = demand.pf ? { lo: S.clickMultiplier(demand.pf, "lo"), med: S.clickMultiplier(demand.pf, "med"), hi: S.clickMultiplier(demand.pf, "hi") } : null;
     paintProj();
   }
   const AVG_MAX_AGE = 300000;   // same as the Worker cache (STATS_TTL): data older than 5 minutes is fetched again, so the projection follows the new actual days
