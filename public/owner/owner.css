@@ -245,7 +245,7 @@ table.stats tbody tr.on td.sel { background: var(--green); }
 #proj-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
 @media (max-width: 760px) { #proj-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .plot.proj { cursor: crosshair; user-select: none; -webkit-user-select: none; }
-.pj-pin { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--ink); pointer-events: none; }
+.pj-pin { position: absolute; top: 0; bottom: 0; width: 0; margin-left: -1px; border-left: 2px solid var(--ink); pointer-events: none; }
 .pj-sel { position: absolute; top: 0; bottom: 0; background: var(--green); opacity: .18; pointer-events: none; }
 .projsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 .projsvg path { fill: none; vector-effect: non-scaling-stroke; }
@@ -270,7 +270,18 @@ table.stats tbody tr.on td.sel { background: var(--green); }
 .pj-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ink); pointer-events: none; }
 .projsvg .pj-prev { stroke: var(--green); stroke-width: 2; stroke-dasharray: 1 4; stroke-linecap: round; }
 .projsvg .pj-link { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 4; }
-.pj-dot.est { background: #fff; border: 2.5px solid var(--ink); width: 11px; height: 11px; margin: -7px 0 0 -7px; z-index: 2; }
+.pj-dot.est { background: #fff; border: 2.5px solid var(--ink); width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; z-index: 2; }   /* the box includes its border: the center sits on the point, like the black dot */
 .pj-chip { position: absolute; top: -17px; left: 0; transform: translateX(-50%); padding: 3px 7px; background: var(--ink); color: #fff; font: 500 .72rem/1.2 var(--font-mono); white-space: nowrap; }
 .pgrp .pj-sub { margin: 0 0 6px; font: 400 .85rem/1.3 var(--font-mono); }
 .kpi .v.long { font-size: 1.6rem; }
+
+/* Search tab: the predicted next 7 days (striped bars) */
+.cbars > i.fc { background: repeating-linear-gradient(45deg, var(--green) 0 4px, var(--paper) 4px 8px); border-style: dashed; }
+.cbars > i.fc.first { margin-left: 6px; }
+.cbars > i.fc.hi { background: var(--ink); }
+.chart > .pj-sub { margin: 8px 0 0; font: 400 .8rem/1.3 var(--font-mono); opacity: .75; }
+.remember { display: flex; align-items: center; gap: 10px; margin-top: 12px; font: 400 .9rem/1.2 var(--font-mono); cursor: pointer; }
+.remember input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+.remember input { appearance: none; -webkit-appearance: none; flex: none; background: var(--paper); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
+.remember input:checked { background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.5' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.remember input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

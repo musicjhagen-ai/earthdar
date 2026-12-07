@@ -18,8 +18,8 @@ export function scaleMode(d) {
 }
 /** a row as estimated page views and visits */
 export function est(r, mode) {
-  const f = mode === "raw" && r.s > 0 ? r.s : 1;
-  return { n: Math.round((r.n || 0) * f), v: Math.round((r.v || 0) * f) };
+  const f = mode === "raw" && r.s > 0 ? r.s : 1, fv = mode === "raw" && r.sv > 0 ? r.sv : f;   // a window made of several pieces has its own interval for visits (sv)
+  return { n: Math.round((r.n || 0) * f), v: Math.round((r.v || 0) * fv) };
 }
 
 /** The ranges are exact rolling windows of whole hours: Day = the last 24 hours, Week = 24 x 7 hours, Month = 24 x 30, Year = 24 x 365. A window ends at the last full hour

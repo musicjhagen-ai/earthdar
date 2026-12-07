@@ -1,4 +1,4 @@
-/* Earthdar nowcast math ("Rain soon"): everything that is not DOM or map code. Plain JS, no libraries.
+/* Earthdar nowcast math (the Next 2 hours view of Radar): everything that is not DOM or map code. Plain JS, no libraries.
    Used by nowcast-worker.js (Web Worker), by layers/nowcast.js (point queries, main-thread fallback) and by Node for the hindcast tests.
 
    WHAT THE RADAR PIXELS MEAN (verified against api.librewxr.net tiles, 2026-11-30; source: LibreWXR src/librewxr/colors/color_table.csv + tiles/renderer.py)
@@ -81,15 +81,18 @@
     }
   }
 
-  /* display color for a quantized byte (the Universal Blue table, 1 dBZ rows, from LibreWXR) */
+  /* display color for a quantized byte: the ramp of the Radar layer (js/radar-smooth-worker.js RAIN_SHOW and its opacity curve), so the forecast picture
+     reads exactly like the radar picture it continues: green is light rain, red is heavy. It used the stock blue table until 2026-12-07 (blue is snow in the legend). */
   function displayLUT() {
     const lut = new Uint32Array(256); // ABGR little endian
-    const rows = [[-10, 0x636159, 0x11], [-5, 0x797460, 0x44], [0, 0x928871, 0x88], [5, 0xcec087, 0xcc], [10, 0x88ddee, 255], [15, 0x0099cc, 255], [20, 0x0077aa, 255], [25, 0x005588, 255], [30, 0xffee00, 255], [35, 0xffaa00, 255], [40, 0xff7700, 255], [45, 0xff4400, 255], [50, 0xee0000, 255], [55, 0x990000, 255], [60, 0xffaaff, 255], [65, 0xff77ff, 255], [70, 0xff44ff, 255], [75, 0xff00ff, 255], [80, 0xaa00aa, 255]];
+    const SHOW = [0x8fd97a, 0x4cbb3f, 0x23992c, 0x127a22, 0xf5e23a, 0xffbf1f, 0xff8c00, 0xff5a00, 0xe01b12, 0xa8070b, 0xff74d4, 0xf23cc4, 0xd010b0, 0xa0009a, 0x6e0080];
+    const smooth = (x0, x1, x) => { const t = Math.max(0, Math.min(1, (x - x0) / (x1 - x0))); return t * t * (3 - 2 * t); };
     for (let v = 1; v < 256; v++) {
       const dbz = v / 2 - 32; if (dbz < 10) { lut[v] = 0; continue; } // only what the Radar layer shows
-      let row = rows[4]; for (const r of rows) if (dbz >= r[0]) row = r;
-      const c = row[1], al = Math.round(row[2] * 0.9);
-      lut[v] = (al << 24) | ((c & 255) << 16) | (((c >> 8) & 255) << 8) | (c >> 16);
+      const pos = (dbz - 12) / 5, k = Math.max(0, Math.min(SHOW.length - 1, Math.floor(pos))), k2 = Math.min(SHOW.length - 1, k + 1), t = Math.max(0, Math.min(1, pos - k));
+      const ch = (sh) => Math.round(((SHOW[k] >> sh) & 255) * (1 - t) + ((SHOW[k2] >> sh) & 255) * t);
+      const al = Math.round(255 * (0.62 + 0.36 * smooth(10, 40, dbz)));
+      lut[v] = ((al << 24) | (ch(0) << 16) | (ch(8) << 8) | ch(16)) >>> 0;
     }
     return lut;
   }

@@ -113,8 +113,10 @@
           if (st === "filled") { aside.classList.remove("pending"); aside.classList.add("on"); }
           else if (st === "unfilled") { aside.hidden = true; }
         }).observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
-        loadScript();
-        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { aside.hidden = true; }
+        // Google refuses a unit whose box has no width yet ("No slot size for availableWidth=0"): ask when the box has one
+        const go = () => { loadScript(); try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { aside.hidden = true; } };
+        if (box.clientWidth > 0 || !window.ResizeObserver) go();
+        else { const ro = new ResizeObserver(() => { if (box.clientWidth > 0) { ro.disconnect(); go(); } }); ro.observe(box); }
       }
 
       if (corner) {

@@ -63,7 +63,7 @@ export const LAYERS = {
   snow:       { base: "light", cat: "weather", label: "Snow Cover", title: "Snow Cover from Satellite", ads: true },
   clouds:     { cat: "weather", label: "Observed Clouds", title: "Observed Cloud Cover from Satellite", ads: true },
   forecast:   { cat: "weather", label: "Point Forecast", title: "Weather Forecast for Any Place", ads: true },    // MET Norway: CC BY 4.0 / NLOD
-  nowcast:    { base: "light", cat: "weather", label: "Rain Soon", title: "Rain in the Next 2 Hours", ads: true },         // built from the LibreWXR radar (CC BY 4.0, commercial use allowed)
+  nowcast:    { base: "light", cat: "weather", label: "Next 2 Hours", title: "Rain in the Next 2 Hours", ads: true },         // built from the LibreWXR radar (CC BY 4.0, commercial use allowed)
   wind:       { base: "light", cat: "weather", label: "Wind", title: "Wind Forecast Map", ads: true },
   temp:       { cat: "weather", label: "Temperature", title: "Air Temperature Forecast", ads: true },
   pressure:   { cat: "weather", label: "Pressure", title: "Sea-Level Pressure and Isobars", ads: true },
@@ -283,7 +283,7 @@ const PAGE_DEFS = [
     description: "HD weather radar at 1 km for the United States, Canada, Germany and Japan: a live high resolution doppler radar map, updated every few minutes.",
     layers: ["hdradar"], extras: ["storm-warn", "spc", "radar", "nowcast", "forecast"], on: ["storm-warn"], view: { center: [-96, 38], zoom: 3.6 },
     keywords: "nexrad mrms usa canada germany japan doppler hd radar high resolution live map weather definition" },
-  { slug: "rain-next-2-hours", title: "Rain Radar: Next 2 Hours", seoTitle: "Rain Radar Next 2 Hours: Will It Rain Today? | Earthdar", menu: "Rain Soon", cat: "weather", tag: "Nowcast",
+  { slug: "rain-next-2-hours", title: "Rain Radar: Next 2 Hours", seoTitle: "Rain Radar Next 2 Hours: Will It Rain Today? | Earthdar", menu: "Rain: Next 2 Hours", cat: "weather", tag: "Forecast",
     description: "Will it rain today? Rain radar for the next 2 hours, built from how the radar rain is moving, with a minute-by-minute timeline for any spot.",
     layers: ["nowcast"], extras: ["radar", "hdradar"], view: { center: [-96, 38], zoom: 4.6 },
     keywords: "nowcast rain starts ends will it minutes radar today next hour 3 hours tonight tomorrow" },
@@ -355,7 +355,7 @@ const PAGE_DEFS = [
     description: "500mb map and upper air charts: 500 hPa height and 1000-500 hPa thickness with the 540 dam rain-snow line, from the NOAA GFS model.",
     layers: ["thickness"], extras: ["jet", "pressure"], view: { center: [-40, 48], zoom: 1.9 },
     keywords: "500mb 540 dam geopotential height weather charts meteorology upper air maps map 500 mb today thickness" },
-  { slug: "hong-kong-weather", title: "Hong Kong Rain Map", seoTitle: "Hong Kong Weather Radar: Live Rain Map | Earthdar", menu: "Hong Kong", cat: "weather", tag: "Nowcast",
+  { slug: "hong-kong-weather", title: "Hong Kong Rain Map", seoTitle: "Hong Kong Weather Radar: Live Rain Map | Earthdar", menu: "Hong Kong", cat: "weather", tag: "Forecast",
     description: "Hong Kong weather radar and rain map: the Pearl River Delta rain forecast for the next 2 hours on a 1 km grid, from the Hong Kong Observatory.",
     layers: ["hk-rain"], extras: ["radar"], view: { center: [113.9, 22.4], zoom: 7.6 },
     keywords: "hk hong kong hko kowloon shenzhen guangzhou macau china typhoon radar weather live rain observatory rainfall" },

@@ -55,7 +55,7 @@ import { createSearch } from "./search.js";
     ev.preventDefault();
     const btn = ev.target.querySelector(".go"); btn.disabled = true; say("m-login", "");
     try {
-      await api("login", { password: $("password").value }, { quiet: true });
+      await api("login", { password: $("password").value, remember: $("remember").checked }, { quiet: true });
       $("password").value = ""; say("m-code", ""); show("code");
     } catch (e) { say("m-login", e.message + retry(e) + (e.data && e.data.left != null ? " (" + e.data.left + " left)" : ""), true); }
     btn.disabled = false;
@@ -273,7 +273,12 @@ import { createSearch } from "./search.js";
       // the model gets the pace only as far as the day has gone: a third of the day done = a third of the way from the prediction to the pace (an early burst is often not the whole day)
       const todayIn = Math.max(tv, F0.med[0] + (paceV.est - F0.med[0]) * Math.min(1, paceV.share));
       const F1 = S.demandForecast([...vs.values, todayIn], tomorrow, { horizon: 365, ...fopts, age: age0 != null ? age0 + 1 : undefined });
-      if (F1) { f = { params: F1.params }; for (const kk of KEYS) f[kk] = front(F1[kk], paceV.est); }
+      if (F1) {
+        // the line ahead starts from today's pace and eases into the model over about ten days (the gap fades by 0.9 a day), so it follows the actual instead of dropping away from the white dot;
+        // the weight is how far into the day we are (half a day or more = fully)
+        const gap = (paceV.est - F1.med[0]) * Math.min(1, paceV.share * 2);
+        f = { params: F1.params }; for (const kk of KEYS) f[kk] = front(F1[kk].map((v, d) => Math.max(0, v + gap * Math.pow(0.9, d + 1))), paceV.est);
+      }
     } else if (vs.values.length && tv > F0.med[0]) {
       const Pa = S.anchorForecast(F0, tv - F0.med[0]); f = { params: F0.params }; for (const kk of KEYS) f[kk] = front(Pa[kk], tv);
     }
@@ -292,8 +297,8 @@ import { createSearch } from "./search.js";
     const hourText = (h) => (h % 12 || 12) + (h < 12 ? " AM" : " PM");
     // tiles: now (real, average of the days we have) against the projection
     const perMonth = (arr, i, kk) => arr[i] * 30.44 * kk, now30 = (v) => sum(v.slice(-7)) / Math.min(7, v.length) * 30.44;   // now = the last 7 full days
-    const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 350, 1), pEnd = vEnd * ratio;
-    const range = (arr, kk) => short(perMonth(arr, 350, kk));
+    const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 364, 1), pEnd = vEnd * ratio;
+    const range = (arr, kk) => short(perMonth(arr, 364, kk));
     const pc = (x) => (x >= 0 ? "+" : "") + Math.round(x * 1000) / 10 + "%", gp = f.params || {}, x1 = (v) => "×" + (Math.round(v * 10) / 10);
     const pf = demand.pf, mEnd = demand.mult ? (demand.mult.exp || demand.mult.med)[349] : null;
     const tip = pf ? "Page by page: " + fmt(pf.found) + " of " + fmt(pf.total) + " pages shown in Google so far (" + fmt(Math.round(pf.perDay)) + " impressions a day). " +
@@ -308,13 +313,13 @@ import { createSearch } from "./search.js";
       (season ? " Seasons: Wikipedia page views of your topics, " + season.months.map((v) => Math.round(v * 100)).join(" ") + " (Jan to Dec)." : "") + " Now = the last 7 days.";
     kp.append(kpi("Visits per month, in a year", fmt(Math.round(vEnd)), "now " + fmt(Math.round(vNow)) + " · low to high " + range(f.lo, 1) + "–" + range(f.hi, 1), { tip }),
       kpi("Page views per month, in a year", fmt(Math.round(pEnd)), "now " + fmt(Math.round(pNow)) + " · low to high " + range(f.lo, ratio) + "–" + range(f.hi, ratio), { tip }));
-    const yearV = sum(f.med), yearP = yearV * ratio;
-    kp.append(kpi("Next 12 months", fmt(Math.round(yearV)) + " visits", fmt(Math.round(yearP)) + " page views · " + short(sum(f.lo)) + "–" + short(sum(f.hi)) + " visits", { tip }));
+    const yr365 = (arr) => sum(arr.slice(0, 365)), yearV = yr365(f.med), yearP = yearV * ratio;
+    kp.append(kpi("Next 12 months", fmt(Math.round(yearV)) + " visits", fmt(Math.round(yearP)) + " page views · " + short(yr365(f.lo)) + "–" + short(yr365(f.hi)) + " visits", { tip }));
     const as = adShare(a, m), pay = payRate(a, m);
     if (!as || !pay) kp.append(kpi("Ad revenue, next 12 months", "-", null, { off: true, tip: "Needs the page list from the Ads tab and the country table" }));
     else {
-      const yr = (arr) => sum(arr) * ratio * as.share / 1000, pctAds = Math.round(as.share * 100) + "% of page views have ads";
-      const lines = REV_ROWS.map(([key, name]) => [name + " range", money(yr(f[key] || f.lo) * pay.lo) + " to " + money(yr(f[key] || f.lo) * pay.hi)]);
+      const yr = (arr) => yr365(arr) * ratio * as.share / 1000, pctAds = Math.round(as.share * 100) + "% of page views have ads";
+      const lines = REV_ROWS.map(([key, name]) => [name + " range", money(yr(key === "great" ? f.great || f.hi : f[key] || f.lo) * pay.lo) + " to " + money(yr(key === "great" ? f.great || f.hi : f[key] || f.lo) * pay.hi)]);
       kp.append(el("div", { class: "kpi wide", title: "Ad revenue in the next 12 months for each traffic line, at " + money(pay.lo) + " to " + money(pay.hi) + " per 1,000 page views. The rate follows where your visitors are (last 30 days): " +
           "the US pays most (about " + money(US_RPM[0]) + " to " + money(US_RPM[1]) + " here), Japan about half of that, Brazil about a sixth, and the rest in between, so your mix pays " + Math.round(pay.f * 100) + "% of the US rate. " +
           "Only the pages that show ads count (" + pctAds + "; " + (adsOn ? "the pages switched On in the Ads tab, the landing page and the category pages" : "ads are off: every page that could carry ads") + "). A guess, not a measurement: your AdSense report by country gives the real rate once ads run." },

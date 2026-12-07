@@ -598,3 +598,29 @@ test("one unusual last day moves the start level only part of the way", () => {
   assert.ok(spike.params.level < 592 * 0.6, "the level is not the spike");
   assert.ok(spike.params.level > flat.params.level, "but it does move up");
 });
+
+/* ---------------------------------------------------------------- stats-lib: visits of a window made of pieces */
+test("est: raw visits use the visit-weighted interval (sv), page views the page-view one (s)", async () => {
+  const S = await import("../public/owner/stats-lib.js");
+  // an old piece (n 100, v 50, s 10) and a recent one (n 900, v 300, s 1): page views 100x10+900 = 1900, visits 50x10+300 = 800
+  const row = { n: 1000, v: 350, s: (100 * 10 + 900 * 1) / 1000, sv: (50 * 10 + 300 * 1) / 350 };
+  assert.deepEqual(S.est(row, "raw"), { n: 1900, v: 800 });
+  assert.deepEqual(S.est({ n: 1000, v: 350, s: 1.9 }, "raw"), { n: 1900, v: 665 }, "a row without sv keeps the old reading");
+  assert.deepEqual(S.est(row, "scaled"), { n: 1000, v: 350 });
+});
+
+test("remember me: the session lasts 12 hours by default and 30 days when asked at the password step", async () => {
+  const t = await boot();
+  try {
+    const age = (r) => { const c = r.headers.getSetCookie().find((x) => /^ed_owner=/.test(x)); return c && Number(/Max-Age=(\d+)/.exec(c)[1]); };
+    for (const [remember, want] of [[undefined, 12 * 3600], [false, 12 * 3600], [true, 30 * 86400]]) {
+      t.cookies = {};
+      const ip = "198.51.100." + (remember === undefined ? 20 : remember ? 22 : 21);
+      assert.equal((await t.call("POST", "/api/owner/login", { body: { password: t.password, ...(remember === undefined ? {} : { remember }) }, ip })).status, 200);
+      const r = await t.call("POST", "/api/owner/code", { body: { code: t.codeFromLog() }, ip });
+      assert.equal(r.status, 200);
+      assert.equal(age(r), want);
+      assert.equal((await t.call("GET", "/api/owner/session")).json.state, "in");
+    }
+  } finally { t.restore(); }
+});

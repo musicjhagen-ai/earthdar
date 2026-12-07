@@ -37,6 +37,7 @@
       <label class="fld"><span>Password</span>
         <span class="join"><input id="password" name="password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none"><button type="submit" class="go">Sign in</button></span>
       </label>
+      <label class="remember"><input id="remember" type="checkbox"><span>Remember me for 30 days</span></label>
       <p class="msg" id="m-login" role="alert"></p>
     </form>
   </section>
@@ -61,7 +62,7 @@
         <button type="button" data-range="365d" aria-pressed="false" title="Year: the last 24 &times; 365 = 8,760 hours, compared with the 8,760 hours before">Year</button>
       </nav>
       <nav class="tabs" aria-label="Compare">
-        <button type="button" id="compare" aria-pressed="true" title="Compare with the period before">Previous period</button><button type="button" id="project" aria-pressed="false" title="Projection of the next 12 months, fitted to your own daily numbers (damped trend), with the ad revenue at $1 to $5 per 1,000 page views. Your real numbers above do not change.">Projection</button>
+        <button type="button" id="compare" aria-pressed="true" title="Compare with the period before">Previous period</button><button type="button" id="project" aria-pressed="false" title="Projection of the next 12 months, fitted to your own daily numbers (damped trend), with the ad revenue at about $2 to $8 per 1,000 page views for US visitors (less for other countries). Your real numbers above do not change.">Projection</button>
       </nav>
       <span class="refresh">
         <nav class="tabs" aria-label="Reload"><button type="button" id="refresh" aria-pressed="false" title="Load the numbers again from Cloudflare">Refresh</button></nav>

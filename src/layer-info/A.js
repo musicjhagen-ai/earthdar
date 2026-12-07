@@ -40,9 +40,9 @@ export default {
     how: "Step or play through the next days with the time bar. Click a spot for the speed, and use the unit button for km/h, mph, knots or m/s."
   },
   "hdradar": {
-    what: "Sharp 1 km radar for rain and snow, from light (green) to heavy (red, pink and purple).",
+    what: "The newest 1 km radar picture of each country, from light rain (green) to heavy (red, pink and purple): the same colors as the world radar.",
     from: "NOAA and the National Weather Service for the United States, Environment Canada, Germany's DWD and Japan's JMA.",
-    how: "It lays over the world radar only where a national radar exists: the United States, Canada, Germany and Japan. It shows the latest picture only, with no loop."
+    how: "It covers the United States, Canada, Germany and Japan, and shows the latest picture only, with no loop. Choose it in Layers, under Source; Auto is the world radar with the loop."
   },
   "hk-rain": {
     what: "Rain expected over Hong Kong and the Pearl River Delta, in 1 km squares. Colors go from gray-blue for a little rain to deep purple for 25 mm or more.",
@@ -67,7 +67,7 @@ export default {
   "nowcast": {
     what: "Will it rain in the next 2 hours? The map shows where the radar rain is heading, in 10 minute steps.",
     from: "Built here from the live radar of LibreWXR. It follows how the rain moved over the last 30 minutes and checks for a new radar picture every 5 minutes.",
-    how: "Slide or play from Now to +120 minutes. Click a spot for its timeline, such as when rain starts or ends. Trust it most for the first 30 minutes."
+    how: "Choose Next 2 hours beside the color bar, then slide or play from Now to +120 minutes. Click a spot for its timeline, such as when rain starts or ends. Trust it most for the first 30 minutes."
   },
   "pressure": {
     what: "Air pressure at sea level in hPa. Lines called isobars join places with equal pressure. Close lines mean strong wind, and lows often bring clouds and rain.",

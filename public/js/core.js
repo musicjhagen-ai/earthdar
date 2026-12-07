@@ -145,8 +145,10 @@
     if (map.isMoving()) { map.once("moveend", pad); return; }   // setting the padding would stop a move in progress
     lastPad = k; map.setPadding(p);
   };
+  let groupLegend = null;   // set by the stack section: with two or more layers in the legend row, each layer's parts sit together under its name
   const sync = () => {
     const has = (el) => [...el.children].some((c) => !c.hidden);
+    if (groupLegend) groupLegend();
     legendEl.hidden = !has(legendEl);
     barEl.hidden = !(has(slot.time) || has(slot.ctl) || (!slot.chip.hidden && phone()));
     rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px");
@@ -393,7 +395,20 @@
   const ctrls = [];                         // the controllers the keys can drive (the newest wins)
   let current = null;
   // only the newest timeline is shown (Rain Soon over Radar, a second wind field over the first); the older ones come back when it goes
-  function showNewest() { ctrls.forEach((k, i) => { k.root.hidden = i < ctrls.length - 1; }); sync(); }
+  function showNewest() { ctrls.forEach((k, i) => { k.root.hidden = i < ctrls.length - 1; }); sync(); stackChanged(); }
+  /** with several layers on, the time bar can follow another one of them (the Layers panel): its timeline becomes the newest */
+  function focusTimeline(ids) {
+    let at = -1; ctrls.forEach((k, i) => { if (ids.includes(k.root.dataset.layer)) at = i; });
+    if (at < 0 || at === ctrls.length - 1) return;
+    const k = ctrls.splice(at, 1)[0]; ctrls.push(k); current = k; showNewest();
+  }
+  // layers on the same time steps (two forecast fields combined) move together: the others follow the one the bar shows
+  let following = false;
+  function follow(from) {
+    if (following || from !== current || ctrls.length < 2) return;
+    following = true;
+    try { ctrls.forEach((k) => { if (k !== from && k.count === from.count && k.nowIdx === from.nowIdx && k.at !== from.at) k.scrub(from.at); }); } finally { following = false; }
+  }
   function transport(ctx, o) {
     const root = ctx.dock("tl");
     root.innerHTML =
@@ -403,7 +418,7 @@
     const range = root.querySelector("input"), label = root.querySelector(".readout"), playBtn = root.querySelector('[data-a="play"]'), nowBtn = root.querySelector('[data-a="now"]'), mk = root.querySelector(".now-mark");
     const nowIdx = o.nowIndex != null ? o.nowIndex : o.count - 1;
     mk.style.setProperty("--f", o.count > 1 ? nowIdx / (o.count - 1) : 1);
-    const ctl = { toggle: () => o.onToggle(), step: (d) => o.onStep(d), now: () => o.onNow() };
+    const ctl = { toggle: () => o.onToggle(), step: (d) => o.onStep(d), now: () => o.onNow(), scrub: (i) => o.onScrub(i), count: o.count, nowIdx, at: -1 };
     root.querySelector('[data-a="prev"]').onclick = () => ctl.step(-1);
     root.querySelector('[data-a="next"]').onclick = () => ctl.step(1);
     nowBtn.onclick = ctl.now; playBtn.onclick = ctl.toggle;
@@ -412,7 +427,7 @@
     return {
       el: root,
       update(s) {
-        if (s.index != null) { range.value = s.index; nowBtn.setAttribute("aria-pressed", String(s.index === nowIdx)); }
+        if (s.index != null) { range.value = s.index; nowBtn.setAttribute("aria-pressed", String(s.index === nowIdx)); ctl.at = s.index; follow(ctl); }
         if (s.playing != null) { playBtn.innerHTML = s.playing ? I.pause : I.play; playBtn.setAttribute("aria-label", s.playing ? tr("ui.pause", "Pause") : tr("ui.play", "Play")); }
         if (s.text != null) label.innerHTML = "<b>" + esc(s.text) + "</b>" + (s.sub ? '<span class="sub">' + esc(s.sub) + "</span>" : "");
       },
@@ -430,7 +445,9 @@
       if (i < 0 || i >= frames.length || made.has(i)) return;
       made.add(i);
       map.addSource(lid(i), { type: "raster", tiles: frames[i].tiles, tileSize: opts.tileSize || 256, maxzoom: opts.maxzoom || 7, attribution: opts.attribution || "" });
+      ownerOf.set(lid(i), ctx.id);
       map.addLayer({ id: lid(i), type: "raster", source: lid(i), paint: { "raster-opacity": 0, "raster-fade-duration": 0, "raster-resampling": opts.resampling || "linear" } }, opts.before === undefined ? firstSymbol() : opts.before);
+      queueStack();   // a frame added while the loop plays must not land on top of the warnings drawn over the radar
     }
     function rel(t) { const m = Math.round((t - Date.now() / 1000) / 60), k = Math.abs(m); if (k < 3) return ""; return (m < 0 ? "−" : "+") + (k < 100 ? k + " min" : k < 2880 ? Math.round(k / 60) + " h" : Math.round(k / 1440) + " d"); }
     const tr = transport(ctx, {
@@ -452,7 +469,7 @@
       timer = setInterval(() => show(idx >= frames.length - 1 ? 0 : idx + 1), 700);
     }
     show(nowIdx);
-    return { stop, show, destroy() { stop(); tr.destroy(); made.forEach((k) => { if (map.getLayer(lid(k))) map.removeLayer(lid(k)); if (map.getSource(lid(k))) map.removeSource(lid(k)); }); made.clear(); } };
+    return { stop, show, destroy() { stop(); tr.destroy(); made.forEach((k) => { ownerOf.delete(lid(k)); if (map.getLayer(lid(k))) map.removeLayer(lid(k)); if (map.getSource(lid(k))) map.removeSource(lid(k)); }); made.clear(); } };
   }
   function firstSymbol() { const l = map.getStyle().layers.find((x) => x.type === "symbol"); return l && l.id; }
   function defaultFmt(t) { return new Date(t * 1000).toLocaleString(LOCALE, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
@@ -544,7 +561,7 @@
   function makeCtx(id) {
     const parts = [];
     const c = {
-      id, map, esc, store, getJSON, isOn: () => on.has(id), isGlobe,
+      id, map: ownedMap(id), esc, store, getJSON, isOn: () => on.has(id), isGlobe,
       params: (CFG.params && CFG.params[id]) || {},
       notice: (t) => notice(id, t),
       popup, pointer, firstSymbol,
@@ -591,11 +608,12 @@
   }
   // the layers that are on changed: js/layer-info.js shows the explanation of each one below the map
   function announce() { try { window.dispatchEvent(new CustomEvent("earthdar:layers", { detail: { on: Array.from(on) } })); } catch (e) { /* old browser */ } }
+  // (stackChanged, below, tells the Layers panel; it is called from here too once the stack exists)
   function register(def) { defs[def.id] = def; order.push(def.id); def.ctx = null; }
   function activate(id) {
     const d = defs[id]; if (!d || on.has(id)) return;
     // one field at a time: a field that belongs to another product switches that whole product off (its row goes gray)
-    if (d.kind === "field") order.forEach((o) => { if (defs[o].kind !== "field" || !on.has(o)) return; const k = PRO && productOf(o); if (k && k !== applying) stopProduct(k); else deactivate(o); });
+    if (d.kind === "field" && !multi) order.forEach((o) => { if (defs[o].kind !== "field" || !on.has(o)) return; const k = PRO && productOf(o); if (k && k !== applying) stopProduct(k); else deactivate(o); });
     on.add(id);
     announce();
     d.ctx = makeCtx(id);
@@ -742,27 +760,16 @@
       applyProduct(key);
     };
   }
-  // the Source cell in the legend row: one button, a menu of the sources; with two products on it names its product instead of "Source"
-  function paintSources() {
-    const keys = Object.keys(pst).filter((k) => pst[k].on && sourcesOf(PRO.products[k], pst[k]).length > 1);
-    Object.keys(pst).forEach((k) => {
-      const st = pst[k], P = PRO.products[k], list = sourcesOf(P, st);
-      if (!st.on) return;
-      if (list.length < 2) { if (st.srcEl) { st.srcEl.remove(); st.srcEl = null; sync(); } return; }
-      if (!st.srcEl) { st.srcEl = st.pctx.dock("legend"); st.srcEl.dataset.name = "source"; }
-      const cur = list.find((x) => x.key === st.source) || list[0], who = keys.length > 1 ? P.label : tr("ui.source", "Source");
-      st.srcEl.innerHTML = '<button type="button" class="cycle src" aria-haspopup="menu" title="' + esc(who + ": " + (cur.key === "auto" ? tr("ui.auto_now", "Auto, now {name}", { name: st.resolved }) : cur.label) + ". " + (cur.tip || "")) + '"><span class="k">' + esc(who) + "</span><b>" + esc(cur.key === "auto" ? tr("ui.auto", "Auto") : cur.label) + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4z"/></svg></button>';
-      st.srcEl.querySelector("button").onclick = (e) => {
-        e.stopPropagation();
-        openMenu(e.currentTarget, list.map((x, i) => ({ id: x.key, label: x.label, title: x.tip, on: x.key === cur.key, sep: i === 1, dim: !!(x.box && !nearRegion(x.box)), note: x.key === "auto" && cur.key === "auto" ? st.resolved : "" })), (id) => {
-          const s = list.find((x) => x.key === id); st.source = id; store.set("p." + CFG.slug + "." + k + ".source", id);
-          // a regional source: fly there when the view is somewhere else
-          if (s && s.box && s.box.length === 1 && !boxHit(map.getCenter(), s.box)) { const b = s.box[0]; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 40, duration: 900, maxZoom: 8 }); }
-          applyProduct(k);
-        }, undefined, legendEl);
-      };
-    });
-    sync();
+  // The sources of a product are chosen in the Layers panel (js/fader.js, through Earthdar.stack), with the opacity and the order of each layer: the legend row
+  // carries the colors, the units and the views only. (Until 2026-12-07 a "Source" cell sat in the legend row of every map.)
+  function paintSources() { Object.keys(pst).forEach((k) => { const st = pst[k]; if (st.srcEl) { st.srcEl.remove(); st.srcEl = null; } }); sync(); stackChanged(); }
+  function pickSource(k, id) {
+    const st = pst[k]; if (!st || !st.on) return;
+    const s = sourcesOf(PRO.products[k], st).find((x) => x.key === id); if (!s) return;
+    st.source = id; store.set("p." + CFG.slug + "." + k + ".source", id);
+    // a regional source: fly there when the view is somewhere else
+    if (s.box && s.box.length === 1 && !boxHit(map.getCenter(), s.box)) { const bx = s.box[0]; map.fitBounds([[bx[0], bx[1]], [bx[2], bx[3]]], { padding: 40, duration: 900, maxZoom: 8 }); }
+    applyProduct(k);
   }
   // a gated source (national 1 km radar has no loop): its map layers show only while the timeline is at Now
   if (PRO) new MutationObserver(() => setGate()).observe(slot.time, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
@@ -784,7 +791,7 @@
   function softMark(k, off) { const a = softOff().filter((x) => x !== k); if (off) a.push(k); store.set("off." + CFG.slug, a.join(",")); }
   function renderProducts() {
     const nav = $("layers");
-    const sig = PRO.std.concat(PRO.extras).map((k) => k + (pst[k] && pst[k].on ? 1 : 0)).join(",") + extrasOpen + extrasTouched;   // moves and idles call this often: redraw only on a change (a tooltip over a row must survive)
+    const sig = PRO.std.concat(PRO.extras).map((k) => k + (pst[k] && pst[k].on ? 1 : 0)).join(",") + extrasOpen + extrasTouched + multi;   // moves and idles call this often: redraw only on a change (a tooltip over a row must survive)
     if (sig === proSig && nav.children.length) return;
     proSig = sig; nav.innerHTML = "";
     const rows = PRO.std.length + (PRO.extras.length ? 1 : 0);
@@ -796,7 +803,7 @@
       b.onclick = () => { const was = !!(pst[key] && pst[key].on); was ? stopProduct(key) : startProduct(key, null, true); if (isSoft(key)) softMark(key, was); if (phone()) nav.classList.remove("open"); };
       return b;
     };
-    PRO.std.forEach((k) => nav.appendChild(row(k, false)));
+    PRO.std.forEach((k) => nav.appendChild(row(k, multi)));   // combined layers: every row is a check box (it adds to the map instead of replacing it)
     if (PRO.extras.length) {
       const anyOn = PRO.extras.some((k) => pst[k] && pst[k].on && !isSoft(k)), open = extrasOpen || (anyOn && !extrasTouched);   // opens by itself while an extra is on (not one the page itself switched on), until you close it
       const h = document.createElement("button");
@@ -824,11 +831,12 @@
   }
   let sig = "";
   function renderLayers(force) {
+    if (force) stackChanged();
     if (PRO) return renderProducts(force);
     const nav = $("layers");
     const ids = CFG.layers.concat(CFG.extras).filter((id) => id !== "forecast" && defs[id] && (on.has(id) || !info(id).region || nearRegion(info(id).region)));
     on.forEach((id) => { if (!ids.includes(id) && id !== "forecast") ids.push(id); });
-    const s = ids.map((id) => id + (on.has(id) ? "1" : "0")).join(",");
+    const s = ids.map((id) => id + (on.has(id) ? "1" : "0")).join(",") + multi;
     if (s === sig && !force) return;
     sig = s; nav.innerHTML = "";
     nav.hidden = ids.length < 2; slot.chip.hidden = ids.length < 2;
@@ -841,7 +849,7 @@
       b.onclick = () => { toggle(id); if (phone()) nav.classList.remove("open"); };
       return b;
     };
-    first.forEach((id) => nav.appendChild(mk(id, false)));
+    first.forEach((id) => nav.appendChild(mk(id, multi)));
     if (rest.length && first.length) nav.appendChild(document.createElement("hr"));
     rest.forEach((id) => nav.appendChild(mk(id, true)));
     // the phone chip names what is on
@@ -852,6 +860,125 @@
   }
   document.addEventListener("click", (e) => { const nav = $("layers"); if (nav.classList.contains("open") && !nav.contains(e.target) && !slot.chip.contains(e.target)) nav.classList.remove("open"); });
 
+
+  /* ---------- the stack: every layer that is on, with its place in the pile and its own opacity ----------
+     Earthdar.stack is what the Layers panel (js/fader.js) shows and changes. One item per product that is on (per layer on a page without products).
+       items()                 top first: { key, label, opacity (0..1), layers: [layer ids], sources?: [{ id, label, title, far }], source?, resolved?, tl (has a time bar), tlOn (its time bar is the one shown) }
+       move(key, +1 | -1)      one place up or down the pile        setOpacity(key, 0..1, done)       setSource(key, id)       focus(key) the time bar follows this item
+       multi() / setMulti(b)   combine layers: a map (a "field") adds to the others instead of replacing them       reset() the order and the opacities as designed
+       factorOf(mapLayerId), factorOfLayer(layerId)   the opacity factor of the item a map layer belongs to (fader.js multiplies it in)
+     Who owns a map layer: every layer file adds its layers through ctx.map, which is the map behind a thin Proxy that notes the owner (ownedMap); the frames of a
+     timeline are noted in timeline(). The order of the pile, bottom to top, when the visitor has not arranged it: pictures of the ground and the clouds, forecast
+     fields, rain pictures, lines and areas, points. So the radar lies over the satellite picture and the warnings lie over the radar, whatever was switched on first.
+     restack() moves the map layers into that order, each within its band (under the base map's labels, or over them: where its layer file put it). */
+  const ownerOf = new Map();          // map layer id -> registry layer id
+  let multi = store.get("multi", "0") === "1";
+  const readJ = (k) => { try { const o = JSON.parse(store.get(k, "{}")); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
+  const opac = readJ("op"), savedRank = readJ("rank");
+  function ownedMap(id) {
+    if (typeof Proxy === "undefined" || /^product:/.test(id)) return map;
+    const bound = new Map();
+    const add = (layer, before) => { if (layer && layer.id) ownerOf.set(layer.id, id); const r = map.addLayer(layer, before); queueStack(); return r; };
+    const remove = (lid) => { ownerOf.delete(lid); return map.removeLayer(lid); };
+    return new Proxy(map, { get(t, k) {
+      if (k === "addLayer") return add;
+      if (k === "removeLayer") return remove;
+      const v = t[k];
+      if (typeof v !== "function") return v;
+      let f = bound.get(k); if (!f || f.src !== v) { f = v.bind(t); f.src = v; bound.set(k, f); }   // fader.js and basemaps.js replace methods of the map: follow them
+      return f;
+    } });
+  }
+  const BASE_PIC = /^(satellite|infrared|truecolor|nightlights|seafloor|landcover|hillshade|elevation|terrain3d|contours|snow|clouds|sst|chlorophyll|salinity)$/, RAIN_PIC = /^(radar|hdradar|nowcast|satrain|hk-rain|sg-rain)$/;
+  const rankOfLayer = (id) => (BASE_PIC.test(id) ? 10 : RAIN_PIC.test(id) ? 30 : (defs[id] || {}).kind === "field" ? 20 : (defs[id] || {}).kind === "points" ? 50 : 40);
+  const keyOfLayer = (id) => (PRO && productOf(id)) || id;
+  function stackItems() {
+    const items = [];
+    if (PRO) Object.keys(pst).forEach((k) => {
+      const st = pst[k]; if (!st.on || !st.active.length) return;
+      const it = { key: k, label: PRO.products[k].label, layers: st.active.slice() }, list = PRO.products[k].multi ? [] : sourcesOf(PRO.products[k], st);
+      if (list.length > 1) { it.sources = list.map((x) => ({ id: x.key, label: x.key === "auto" ? tr("ui.auto", "Auto") : x.label, title: x.tip || "", far: !!(x.box && !nearRegion(x.box)) })); it.source = (list.find((x) => x.key === st.source) || list[0]).key; it.resolved = st.resolved || ""; }
+      items.push(it);
+    });
+    const used = new Set(); items.forEach((it) => it.layers.forEach((l) => used.add(l)));
+    on.forEach((id) => { if (!used.has(id) && defs[id]) items.push({ key: id, label: info(id).label, layers: [id] }); });
+    const shown = ctrls.length ? ctrls[ctrls.length - 1].root.dataset.layer : null, timed = new Set(ctrls.map((k) => k.root.dataset.layer));
+    items.forEach((it, i) => {
+      it.rank = savedRank[it.key] != null ? Number(savedRank[it.key]) : Math.max.apply(null, it.layers.map(rankOfLayer)); it.at = i;
+      it.opacity = opac[it.key] != null ? Math.max(0, Math.min(1, Number(opac[it.key]))) : 1;
+      it.tl = it.layers.some((l) => timed.has(l)); it.tlOn = it.layers.includes(shown);
+    });
+    return items.sort((x, y) => y.rank - x.rank || y.at - x.at);
+  }
+  let stackQ = 0, stackT = 0;
+  groupLegend = () => {
+    const kids = [...legendEl.children];
+    kids.forEach((c) => { c.style.order = ""; c.removeAttribute("data-group"); });
+    const vis = kids.filter((c) => !c.hidden && c.dataset.layer), keyOf = (c) => (/^product:/.test(c.dataset.layer) ? c.dataset.layer.slice(8) : keyOfLayer(c.dataset.layer));
+    const items = stackItems(), order = items.map((it) => it.key), at = (k) => (order.indexOf(k) < 0 ? 99 : order.indexOf(k)), keys = [];
+    vis.forEach((c) => { const k = keyOf(c); if (!keys.includes(k)) keys.push(k); });
+    legendEl.classList.toggle("groups", keys.length > 1);
+    if (keys.length < 2) return;
+    const base = (c) => ({ units: 2, views: 4, source: 5 })[c.dataset.name] || 0;
+    keys.sort((a, b) => at(a) - at(b)).forEach((k, gi) => {
+      const mine = vis.filter((c) => keyOf(c) === k).sort((a, b) => base(a) - base(b)), it = items[at(k)];
+      mine.forEach((c) => { c.style.order = String(gi * 10 + base(c)); });
+      mine[0].dataset.group = (it && it.label) || (defs[k] || {}).label || k;
+    });
+  };
+  function queueStack() { if (stackQ) return; stackQ = requestAnimationFrame(() => { stackQ = 0; restack(); }); }
+  function stackChanged() { if (stackT) return; stackT = setTimeout(() => { stackT = 0; queueStack(); groupLegend(); try { window.dispatchEvent(new CustomEvent("earthdar:stack")); } catch (e) { /* old browser */ } }, 0); }
+  // Two bands: under the base map's labels (pictures: the radar, a forecast field) and over them (areas, lines and points drawn on top: warnings, quakes). A layer
+  // stays in the band its layer file put it in (home), with one exception: an item placed BELOW an item that has layers under the labels goes under the labels too,
+  // or it could not be below it (the warnings moved under the radar). Within an item the layers keep the order their file gave them.
+  const home = new Map();   // map layer id -> 0 (under the labels) | 1 (over them), as first seen
+  function restack() {
+    if (!ownerOf.size) return;
+    let ids; try { ids = map.getLayersOrder ? map.getLayersOrder() : map.getStyle().layers.map((l) => l.id); } catch (e) { return; }
+    const cut = ids.findIndex((id) => { if (ownerOf.has(id)) return false; const l = map.getLayer(id); return !!l && l.type === "symbol"; });   // the base map's first label layer
+    ids.forEach((id, i) => { if (ownerOf.has(id) && !home.has(id)) home.set(id, cut < 0 || i > cut ? 1 : 0); });
+    if (home.size > ownerOf.size + 40) home.forEach((v, id) => { if (!ownerOf.has(id)) home.delete(id); });
+    const under = [], over = []; let ceil = 1;
+    stackItems().forEach((it) => {   // top first
+      const mine = ids.filter((id) => it.layers.includes(ownerOf.get(id))), u = [], o = [];
+      mine.forEach((id) => { (cut >= 0 && Math.min(home.get(id), ceil) === 0 ? u : o).push(id); });
+      under.unshift.apply(under, u); over.unshift.apply(over, o);
+      if (u.length) ceil = 0;
+    });
+    const placed = new Set(under.concat(over)), same = (x, y) => x.length === y.length && x.every((id, i) => id === y[i]);
+    const curU = cut < 0 ? [] : ids.slice(0, cut).filter((id) => placed.has(id)), curO = (cut < 0 ? ids : ids.slice(cut + 1)).filter((id) => placed.has(id));
+    try {
+      if (!same(under, curU)) under.forEach((id) => map.moveLayer(id, ids[cut]));
+      if (!same(over, curO)) over.forEach((id) => map.moveLayer(id));
+    } catch (e) { console.error("restack", e); }
+  }
+  const saveStack = () => { store.set("op", JSON.stringify(opac)); store.set("rank", JSON.stringify(savedRank)); };
+  const opacityChanged = () => { try { window.dispatchEvent(new CustomEvent("earthdar:opacity")); } catch (e) { /* old browser */ } };
+  const stack = {
+    items: stackItems,
+    move(key, dir) {
+      const list = stackItems().reverse(), i = list.findIndex((x) => x.key === key), j = i + dir;   // bottom to top
+      if (i < 0 || j < 0 || j >= list.length) return;
+      const x = list[i]; list[i] = list[j]; list[j] = x;
+      list.forEach((it, n) => { savedRank[it.key] = (n + 1) * 10; });
+      saveStack(); restack(); stackChanged();
+    },
+    setOpacity(key, v, done) { v = Math.max(0, Math.min(1, Number(v))); if (v === 1) delete opac[key]; else opac[key] = v; if (done) saveStack(); opacityChanged(); },
+    setSource(key, id) { if (PRO) pickSource(key, id); },
+    focus(key) { const it = stackItems().find((x) => x.key === key); if (it) focusTimeline(it.layers); },
+    multi: () => multi,
+    setMulti(v) {
+      multi = !!v; store.set("multi", multi ? "1" : "0");
+      if (!multi) {   // back to one map at a time: the newest one stays
+        const f = [...on].filter((o) => defs[o] && defs[o].kind === "field"), keep = f[f.length - 1], kk = keep && PRO && productOf(keep);
+        f.slice(0, -1).forEach((o) => { if (!on.has(o)) return; const k = PRO && productOf(o); if (k && k === kk) return; if (k) stopProduct(k); else deactivate(o); });
+      }
+      proSig = ""; renderLayers(true); stackChanged();
+    },
+    reset() { Object.keys(opac).forEach((k) => delete opac[k]); Object.keys(savedRank).forEach((k) => delete savedRank[k]); saveStack(); restack(); opacityChanged(); stackChanged(); },
+    factorOfLayer: (id) => { const v = opac[keyOfLayer(id)]; return v != null ? Math.max(0, Math.min(1, Number(v))) : 1; },
+    factorOf: (mapLayerId) => { const o = ownerOf.get(mapLayerId); return o ? stack.factorOfLayer(o) : 1; },
+  };
 
   /* ---------- tooltips: the one-line title of a row, tab, source or menu item, drawn in our own square box; on touch there is no hover ---------- */
   (function () {
@@ -877,7 +1004,7 @@
   // the public activate / deactivate take the old layer ids: on a page with products they switch the product of that layer (on its view or source)
   const apiActivate = (id) => { if (PRO && PRO.fwd[id] && PRO.products[PRO.fwd[id][0]]) forward(id); else activate(id); };
   const apiDeactivate = (id) => { const k = PRO && PRO.fwd[id] && PRO.fwd[id][0]; if (k && pst[k] && pst[k].on) stopProduct(k); else deactivate(id); };
-  window.Earthdar = { map, active: () => Array.from(on), register, activate: apiActivate, deactivate: apiDeactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu };
+  window.Earthdar = { map, active: () => Array.from(on), register, activate: apiActivate, deactivate: apiDeactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu, stack };
   window.addEventListener("DOMContentLoaded", boot);
   if (document.readyState !== "loading") setTimeout(boot, 0);
   let booted = false;

@@ -1,4 +1,4 @@
-/* Rain soon: Earthdar's own short-term rain forecast. It follows how the rain on the radar has been moving over the last 30 minutes and carries it forward, 2 hours ahead in 10 minute steps.
+/* Next 2 hours (the layer was called "Rain Soon" until 2026-12-07; it is the second view of the Radar row): Earthdar's own short-term rain forecast. It follows how the rain on the radar has been moving over the last 30 minutes and carries it forward, 2 hours ahead in 10 minute steps.
    Click anywhere for the minute-by-minute timeline at that spot: "Rain starts in 14 min", "Rain ends in 25 min" or "Dry for 2 h+".
    The math lives in js/nowcast-math.js, the heavy lifting runs in js/nowcast-worker.js (Web Worker). Radar tiles are the very ones the Radar layer uses (cached in the browser). */
 (function () {
@@ -18,7 +18,7 @@
   const COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
 
   Earthdar.register({
-    id: "nowcast", cat: "weather", label: "Rain Soon", title: "Rain in the Next 2 Hours", kind: "overlay", help: "Rain forecast for the next 2 hours from the radar; click a spot for its timeline",
+    id: "nowcast", cat: "weather", label: "Next 2 Hours", title: "Rain in the Next 2 Hours", kind: "field", help: "Rain forecast for the next 2 hours from the radar; click a spot for its timeline",
     async on(ctx) {
       const map = ctx.map, s = ctx.state, E = ctx.esc;
       await loadMath();
@@ -30,6 +30,7 @@
       /* ----- the timeline bar: slider across Now .. +120 min ----- */
       const tr = ctx.transport({ count: STEPS + 1, nowIndex: 0, onScrub: (i) => { stop(); show(i); }, onToggle: () => play(), onStep: (d) => { stop(); show(s.idx + d); }, onNow: () => { stop(); show(0); } });
       s.tr = tr;
+      s.legend = ctx.legend({ key: "rain", lo: "Light", hi: "Heavy", grad: "linear-gradient(90deg,#8fd97a,#4cbb3f 10%,#127a22 26%,#f5e23a 36%,#ff8c00 50%,#e01b12 64%,#a8070b 74%,#f23cc4 86%,#6e0080)" });   // the colors of the Radar layer
       const clock = (t) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
       /* ----- the picture: one image source whose picture is swapped per step; each step is encoded once (PNG blob) when first needed ----- */
@@ -38,6 +39,8 @@
       function removeImage() {
         if (map.getLayer("nowcast-img")) map.removeLayer("nowcast-img");
         if (map.getSource("nowcast-img")) map.removeSource("nowcast-img");
+        if (map.getLayer("nowcast-credit")) map.removeLayer("nowcast-credit");
+        if (map.getSource("nowcast-credit")) map.removeSource("nowcast-credit");
         Object.keys(made).forEach((k) => { if (made[k].url) URL.revokeObjectURL(made[k].url); });
         made = {}; gen++;
       }
@@ -67,8 +70,12 @@
         const src = map.getSource("nowcast-img");
         if (src) src.updateImage({ url, coordinates: m.coords });
         else {
-          map.addSource("nowcast-img", { type: "image", url, coordinates: m.coords, attribution: 'Forecast from weather data via <a href="https://librewxr.net" target="_blank" rel="noopener">LibreWXR (librewxr.net)</a>' });
-          map.addLayer({ id: "nowcast-img", type: "raster", source: "nowcast-img", paint: { "raster-opacity": 0.85, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
+          map.addSource("nowcast-img", { type: "image", url, coordinates: m.coords });   // an image source takes no "attribution" (MapLibre refuses the whole source): the credit rides on the empty source below
+          map.addLayer({ id: "nowcast-img", type: "raster", source: "nowcast-img", paint: { "raster-opacity": 0.9, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
+          if (!map.getSource("nowcast-credit")) {
+            map.addSource("nowcast-credit", { type: "geojson", data: { type: "FeatureCollection", features: [] }, attribution: 'Forecast from weather data via <a href="https://librewxr.net" target="_blank" rel="noopener">LibreWXR (librewxr.net)</a>' });
+            map.addLayer({ id: "nowcast-credit", type: "line", source: "nowcast-credit" });
+          }
         }
       }
       function stop() { clearInterval(s.timer); s.timer = null; tr.update({ playing: false }); }
@@ -108,14 +115,14 @@
         return M.planDomain({ west: Math.max(-180, b.getWest()), east: Math.min(180, b.getEast()), north: Math.min(85, b.getNorth()), south: Math.max(-85, b.getSouth()) }, map.getZoom());
       }
       async function rebuild(why) {
-        const id = ++s.buildId; ctx.notice("Rain soon: loading radar");
+        const id = ++s.buildId; ctx.notice("Forecast: loading radar");
         try {
           const list = await frameList(); if (!ctx.isOn() || id !== s.buildId) return;
           const dom = domainFor(); let past = list.past.slice(), model = null;
           for (let attempt = 0; attempt < 3 && past.length >= 3; attempt++) {
             const use = past.slice(-M.CFG.flowFrames);
             const params = { dom, nowSec: Date.now() / 1000, scheme: M.CFG.scheme, ds: M.CFG.ds, frames: use.map((f) => ({ time: f.time, tpl: list.host + f.path + "/512/{z}/{x}/{y}/" + M.CFG.scheme + "/1_1.png" })) };
-            model = await runBuild(params, (p, t) => { if (id === s.buildId) ctx.notice("Rain soon: " + t.toLowerCase()); });
+            model = await runBuild(params, (p, t) => { if (id === s.buildId) ctx.notice("Forecast: " + t.toLowerCase()); });
             if (!ctx.isOn() || id !== s.buildId) return;
             if (model.missing < model.tileCount * 0.5) break; // newest frame not rendered yet upstream: use the one before
             past = past.slice(0, -1);
@@ -124,9 +131,9 @@
           model.builtAt = Date.now(); s.model = model; s.popupCache = null;
           addImage(model); show(Math.min(s.idx, STEPS));
           (async () => { for (let i = 0; i <= STEPS && s.model === model; i++) { await ensure(i); await new Promise((r) => setTimeout(r, 0)); } })(); // the rest of the steps are encoded in the background so playing is smooth
-          ctx.notice(model.missing ? "Rain soon: some radar tiles missing" : "");
+          ctx.notice(model.missing ? "Forecast: some radar tiles missing" : "");
           if (model.missing) setTimeout(() => { if (ctx.isOn()) ctx.notice(""); }, 5000);
-        } catch (e) { console.error("nowcast", e); if (id === s.buildId) ctx.notice("Rain soon unavailable right now"); }
+        } catch (e) { console.error("nowcast", e); if (id === s.buildId) ctx.notice("The 2-hour forecast is not available right now"); }
       }
 
       /* ----- keep it current: rebuild when the view leaves the area we computed, or a newer radar frame appears ----- */
@@ -147,7 +154,7 @@
         const m = s.model, w = M.lngLatToWorld(lngLat.lng, lngLat.lat, m.dom.z);
         const x = (w.x - m.dom.x0 * 512) / m.ds, y = (w.y - m.dom.y0 * 512) / m.ds;
         const head = "<div class='m'>" + lngLat.lat.toFixed(2) + ", " + lngLat.lng.toFixed(2) + "</div>";
-        if (x < 0 || y < 0 || x > m.W - 1 || y > m.H - 1) return "<b>Rain soon</b>Outside the area computed. Pan the map and click again." + head;
+        if (x < 0 || y < 0 || x > m.W - 1 || y > m.H - 1) return "<b>Next 2 hours</b>Outside the area computed. Pan the map and click again." + head;
         const live = Object.assign({}, m, { lag: m.lag + (Date.now() - m.builtAt) / 60000 }), series = M.pointSeries(live, x, y), sum = M.summarize(series);
         const N = M.CFG.horizonMin, BAR = 5, nb = N / BAR, bars = [];
         for (let b = 0; b < nb; b++) {
@@ -198,6 +205,7 @@
       if (s.popup) s.popup.remove();
       if (s.removeImage) s.removeImage();
       if (s.tr) s.tr.destroy();
+      if (s.legend) s.legend.remove();
       if (s.style) s.style.remove();
       map.getCanvas().style.cursor = "";
       delete Earthdar.nowcast;

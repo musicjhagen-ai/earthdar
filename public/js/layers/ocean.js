@@ -84,7 +84,7 @@
   /* ---------- moving crest lines: the direction the waves travel ---------- */
   function flow(ctx, shared) {
     const map = ctx.map, cv = document.createElement("canvas");
-    cv.setAttribute("aria-hidden", "true");
+    cv.setAttribute("aria-hidden", "true"); cv.dataset.layer = ctx.id;   // data-layer: the Layers panel fades this canvas with its layer (js/fader.js)
     cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
     map.getCanvasContainer().insertBefore(cv, map.getCanvas().nextSibling);
     const g2 = cv.getContext("2d");

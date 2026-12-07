@@ -9,7 +9,7 @@
    Dev only: DEV_LOG_CODE=1 in .dev.vars prints the code to the console (and only on localhost). */
 import { gscRoute } from "./gsc.js";
 import {
-  PLACEMENTS, SESSION_TTL, CODE_TTL, emptySite, normalizeSite, publicSite, adsTxt, jsonStore, verifyPassword, signToken, readToken, secretOk, ipKey,
+  PLACEMENTS, SESSION_TTL, REMEMBER_TTL, CODE_TTL, emptySite, normalizeSite, publicSite, adsTxt, jsonStore, verifyPassword, signToken, readToken, secretOk, ipKey,
   lockStatus, recordFailure, clearFailures, allowSend, createChallenge, checkCode, randomBytes, hex, parseStatsFilters, statsQuery, statsCacheKey, STAT_PANELS,
 } from "./owner-lib.js";
 
@@ -303,16 +303,16 @@ async function statsCompare(env, ctx, url) {
       console.error("owner compare piece " + a + "-" + cuts[i + 1] + " h refused: " + short(e.message)); return { error: short(e.message) };
     }
   }));
-  const add = (from, to) => {   // the sum of the pieces between two cuts; s = the page-view-weighted sampling interval
-    let n = 0, v = 0, sw = 0, old = 0, all = 0;
+  const add = (from, to) => {   // the sum of the pieces between two cuts; s = the page-view-weighted sampling interval (s) and the visit-weighted one (sv)
+    let n = 0, v = 0, sw = 0, vsw = 0, old = 0, all = 0;
     for (let i = 0; i < pieces.length; i++) {
       if (cuts[i] < from || cuts[i + 1] > to) continue;
       const p = pieces[i]; if (p.error) throw new Error(p.error);
       all++; if (p.old) old++;
-      n += p.r.n || 0; v += p.r.v || 0; sw += (p.r.s || 1) * (p.r.n || 0);
+      n += p.r.n || 0; v += p.r.v || 0; sw += (p.r.s || 1) * (p.r.n || 0); vsw += (p.r.s || 1) * (p.r.v || 0);
     }
     if (all && old === all) return null;   // all of it is older than Cloudflare keeps
-    return { n, v, s: n ? sw / n : null, ...(old ? { kept: "26 weeks" } : {}) };
+    return { n, v, s: n ? sw / n : null, sv: v ? vsw / v : null, ...(old ? { kept: "26 weeks" } : {}) };
   };
   for (const w of windows) {
     try { w.cur = add(0, w.hours); w.prev = add(w.hours, 2 * w.hours); }
@@ -389,7 +389,7 @@ async function api(request, env, ctx, url) {
     if (!(await allowSend(store, now))) return fail("Too many codes sent. Try again later", 429);
     const { id, code } = await createChallenge(store, env.SESSION_SECRET, now);
     try { await sendCode(env, request, code); } catch (e) { await store.del("code/" + id); console.error("owner mail failed: " + e.message); return fail("Could not send the code", 502); }
-    const pend = await signToken(env.SESSION_SECRET, { k: "p", id, exp: now + CODE_TTL });
+    const pend = await signToken(env.SESSION_SECRET, { k: "p", id, exp: now + CODE_TTL, ...(body.remember === true ? { r: 1 } : {}) });   // "Remember me for 30 days" is decided at the password step and signed into the pending cookie
     return json({ ok: true, step: "code" }, 200, { "set-cookie": setCookie(names.p, pend, CODE_TTL / 1000, https) });
   }
   if (route === "code" && post) {
@@ -407,8 +407,8 @@ async function api(request, env, ctx, url) {
       return json({ error: "Code expired", restart: true }, 401, { "set-cookie": setCookie(names.p, "", 0, https) });
     }
     await clearFailures(store, key);
-    const sid = hex(randomBytes(16)), token = await signToken(env.SESSION_SECRET, { k: "s", id: sid, exp: now + SESSION_TTL });
-    return json({ ok: true }, 200, { "set-cookie": [setCookie(names.s, token, SESSION_TTL / 1000, https), setCookie(names.p, "", 0, https)] });
+    const ttl = pend.r === 1 ? REMEMBER_TTL : SESSION_TTL, sid = hex(randomBytes(16)), token = await signToken(env.SESSION_SECRET, { k: "s", id: sid, exp: now + ttl });
+    return json({ ok: true }, 200, { "set-cookie": [setCookie(names.s, token, ttl / 1000, https), setCookie(names.p, "", 0, https)] });
   }
 
   const session = await readSession(request, env, https);

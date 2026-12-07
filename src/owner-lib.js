@@ -92,6 +92,7 @@ export const ipKey = async (secret, ip) => hex(await hmac(secret, "ip:" + (ip ||
 export const CODE_TTL = 10 * 60 * 1000;   // 10 minutes
 export const CODE_TRIES = 5;
 export const SESSION_TTL = 12 * 60 * 60 * 1000;   // 12 hours
+export const REMEMBER_TTL = 30 * 24 * 60 * 60 * 1000;   // "Remember me": 30 days
 export const LOCK_FAILS = 5;
 export const LOCK_MS = 15 * 60 * 1000;
 export const SEND_MAX = 6, SEND_WINDOW = 60 * 60 * 1000;   // at most 6 emailed codes an hour, all visitors together

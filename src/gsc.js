@@ -64,8 +64,9 @@ export async function gscData(env, range, allPages = false) {
   const token = await accessToken(key);
   const site = await siteUrl(env, token);
   const n = GSC_RANGES[range];
-  // Search Console data runs about 2 days behind; "all" includes the fresh, not yet final days
-  const end = new Date(Date.now() - 86400e3), start = new Date(end.getTime() - (n - 1) * 86400e3);
+  // Search Console days are Pacific days, and the newest one or two are still being counted (partial numbers would pull every total, average and change down):
+  // the window ends two days back, so every day in it is complete
+  const end = new Date(Date.now() - 2 * 86400e3), start = new Date(end.getTime() - (n - 1) * 86400e3);
   const pEnd = new Date(start.getTime() - 86400e3), pStart = new Date(pEnd.getTime() - (n - 1) * 86400e3);
   const base = { startDate: day(start), endDate: day(end), dataState: "all" };
   const q = (extra) => g(token, API + encodeURIComponent(site) + "/searchAnalytics/query", Object.assign({}, base, extra));

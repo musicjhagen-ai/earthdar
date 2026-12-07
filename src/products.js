@@ -21,16 +21,22 @@ const AFRICA = [-20, -36, 52, 38], SOUTH_ASIA = [60, 5, 100, 38], OCEANIA = [110
 
 export const PRODUCTS = {
   // ================================================================ WEATHER, live
+  // ONE radar picture (Joe, 2026-12-07: "I don't understand why I would have two options for radar sources at once"): Auto is the world composite alone.
+  // It used to lay the national 1 km pictures over the world loop: two pictures in two color schemes on one map, and the top one vanished when the loop played.
+  // The 2-hour rain forecast ("Rain Soon" until 2026-12-07) is the second view of Radar, so the two rain pictures are never on the map together.
   radar: { label: "Radar", section: "Live", std: true, tip: "Rain and snow now, with the last 2 hours and the next 30 minutes",
-    auto: "National 1 km radar laid over the world loop where it exists (United States, Canada, Germany, Japan; shown at Now, the loop stays on the world picture); everywhere else the world composite: the national radars of Europe, Japan, Taiwan, the Philippines and Malaysia, and satellite-derived rain where no radar exists (60 S to 70 N). Satellite rain (IMERG) is never picked: it is 10 km and 6 hours late.",
-    sources: [
-      { key: "auto", label: "Auto", tip: "The sharpest radar there is for the place you are looking at" },
-      { key: "world", label: "World", layers: ["radar"], tip: "One picture for the whole world, with a 2-hour loop and a 30-minute forecast" },
-      { key: "national", label: "National 1 km", layers: ["hdradar"], tip: "Sharpest radar of the United States, Canada, Germany and Japan; latest picture only", box: [[-125, 24, -66, 50], [-141, 41, -52, 70], [5.5, 47, 15.5, 55.5], [122, 20, 150, 47]] },
+    auto: "The world composite: the national radars of the United States, Europe, Japan, Taiwan, the Philippines and Malaysia in one picture, and satellite-derived rain where no radar exists (60 S to 70 N), with the loop. National 1 km (United States, Canada, Germany, Japan; latest picture only) is a source to choose by hand, redrawn in the same colors. Satellite rain (IMERG) is never picked: it is 10 km and 6 hours late.",
+    views: [
+      { key: "live", label: "Live", layers: ["radar"], tip: "Rain and snow now: the last 2 hours and the next 30 minutes" },
+      { key: "next", label: "Next 2 hours", layers: ["nowcast"], tip: "Where the rain is heading in the next 2 hours. Click a place for its minute-by-minute timeline" },
+    ],
+    sources: [   // of the Live view
+      { key: "auto", label: "Auto", tip: "One radar picture for the whole world, with the loop" },
+      { key: "national", label: "National 1 km", layers: ["hdradar"], tip: "The newest 1 km picture of the United States, Canada, Germany and Japan; no loop", box: [[-125, 24, -66, 50], [-141, 41, -52, 70], [5.5, 47, 15.5, 55.5], [122, 20, 150, 47]] },
       { key: "hk", label: "Hong Kong", layers: ["hk-rain"], tip: "Hong Kong Observatory rain forecast for the next 2 hours on a 1 km grid", box: [[112.5, 21, 116, 24]], ads: false },
       { key: "sg", label: "Singapore", layers: ["sg-rain"], tip: "Singapore rain gauges and the 2-hour forecast by area", box: [[102.5, 0.5, 105.2, 2.3]], ads: false },
     ],
-    absorbs: { radar: "auto", hdradar: "national", "hk-rain": "hk", "sg-rain": "sg" } },
+    absorbs: { radar: "auto", hdradar: "national", nowcast: "view next", "hk-rain": "hk", "sg-rain": "sg" } },
   satellite: { label: "Satellite", section: "Live", std: true, tip: "Live pictures of the clouds from space",
     auto: "Picks the satellite whose view of the Earth is centered nearest to the middle of the map: GOES-East (75 W) for the Americas and the Atlantic, GOES-West (137 W) for the Pacific coast, Himawari (140 E) for Asia, Australia and the western Pacific. Europe and Africa are on the edge of GOES-East and Himawari (a Meteosat source would fix this; EUMETSAT needs a key). True color: VIIRS (the sharpest).",
     views: [
@@ -107,7 +113,6 @@ export const PRODUCTS = {
     ],
     absorbs: { pressure: "view sea", thickness: "view upper" } },
   // ---- weather extras (non-standard)
-  nowcast: { label: "Rain Soon", std: false, tip: "Will it rain in the next 2 hours? Click a spot for minute-by-minute", absorbs: { nowcast: "self" } },
   satrain: { label: "Satellite Rain", std: false, tip: "Satellite rain rate over the whole world, where there is no radar (10 km, 6 hours late)", absorbs: { satrain: "self" } },
   snowcover: { label: "Snow Cover", std: false, tip: "Where snow lies on the ground, seen by satellite, daily", absorbs: { snow: "self" } },
   cloudobs: { label: "Observed Clouds", std: false, tip: "Cloud the satellites measured, not forecast", absorbs: { clouds: "self" } },
@@ -323,7 +328,6 @@ const FATE = fateOf();
 //            pick?: { type: "box", rules: [{ box: [[w,s,e,n]...], minZoom?, name, layers?, params? }], fallback: { name, layers?, params? } }
 //                 | { type: "lon", rules: [{ lon, name, params }] } (the satellite whose sub-satellite longitude is nearest the middle of the map) }
 // view   = { key, label, tip, layers, params?, sources?, ads?, box? }
-const HD = { us: [-125, 24, -66, 50], ca: [-141, 41, -52, 70], de: [5.5, 47, 15.5, 55.5], jp: [122, 20, 150, 47] };
 const NZ = [[165, -48, 179, -34]], AU = [[112, -44, 155, -9]], EURO_MED = [[-25, 30, 45, 72]], NORTH_AMERICA = [[-170, 14, -50, 75]];
 const OFFICIAL_AQ = [[-170, 17, -64, 72], [-142, 41, -52, 84], [-11, 49.5, 2.5, 61]];   // AirNow (United States), Environment Canada, UK-AIR
 
@@ -337,8 +341,8 @@ export function productFor(key, pageAds) {
   const S = (k) => P.sources.find((s) => s.key === k);
   const rest = (extras) => P.sources.slice(1).map((s) => src(s, extras && extras[s.key]));
   if (key === "radar") {
-    out.sources = [src(P.sources[0], { layers: ["radar", "hdradar"], gate: ["hd-us", "hd-ca", "hd-de", "hd-jp"],   // the 1 km pictures have no loop: shown at Now only
-      pick: { type: "box", rules: [{ box: [HD.us], name: "NOAA 1 km" }, { box: [HD.ca], name: "Canada 1 km" }, { box: [HD.de], name: "DWD 1 km" }, { box: [HD.jp], name: "JMA 1 km" }], fallback: { name: "World composite" } } })].concat(rest());
+    const live = [src(P.sources[0], { layers: ["radar"], name: "World" })].concat(rest());
+    out.views = P.views.map((v) => ({ key: v.key, label: v.label, tip: v.tip, layers: v.layers, sources: v.key === "live" ? live : [] }));   // the forecast view has one source: no choice to show
   } else if (key === "satellite") {
     const gibsSrc = (layer) => [
       src(P.sources[0], { pick: { type: "lon", rules: [

@@ -273,7 +273,8 @@
     };
     const view = () => {
       const s = spec(), btn = !!(unitKey && s.unit), tail = s.unit && !btn ? (s.unit === "%" ? "%" : " " + s.unit) : "";
-      return { lo: (s.extra ? "Rain " : "") + s.text(s.stops[0][0]), hi: s.text(s.stops[s.stops.length - 1][0]) + tail + (s.extra ? " · " + s.extra.label.charAt(0).toUpperCase() + s.extra.label.slice(1) : ""),   // rain and snow: "Rain 0 [rain bar][snow bar] 3.1 · Snow" unit: btn ? s.unit : "", onUnit: btn ? () => cycleUnit(ctx, unitKey) : null,
+      return { lo: (s.extra ? "Rain " : "") + s.text(s.stops[0][0]), hi: s.text(s.stops[s.stops.length - 1][0]) + tail + (s.extra ? " · " + s.extra.label.charAt(0).toUpperCase() + s.extra.label.slice(1) : ""),   // rain and snow: "Rain 0 [rain bar][snow bar] 3.1 · Snow"
+        unit: btn ? s.unit : "", onUnit: btn ? () => cycleUnit(ctx, unitKey) : null,   // (these two sat inside the comment above: no legend had its unit button)
         draw: (c) => { const g = c.getContext("2d"); g.fillStyle = "#eaf6ff"; g.fillRect(0, 0, c.width, c.height); if (s.extra) { bar(c, s.stops, s.pow, 0, 100); bar(c, s.extra.stops, s.pow, 104, 46); } else bar(c, s.stops, s.pow, 0, c.width); } };
     };
     const h = ctx.legend(view());
@@ -299,7 +300,7 @@
 
         // overlay canvas, just above the map's own canvas
         const cv = document.createElement("canvas");
-        cv.setAttribute("aria-hidden", "true");
+        cv.setAttribute("aria-hidden", "true"); cv.dataset.layer = ctx.id;   // data-layer: the Layers panel fades this canvas with its layer (js/fader.js)
         cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none";
         map.getCanvasContainer().insertBefore(cv, map.getCanvas().nextSibling);
         const g2 = cv.getContext("2d");
@@ -552,7 +553,7 @@
         if (!ctx.isOn() || ctx.state.dead) return;
         const avail = modes.filter((m) => man.products[m.prod]);
         if (!avail.length) { ctx.notice("This layer needs the newer forecast data"); return; }
-        const map = ctx.map, s = ctx.state, srcId = "gfs-" + def.id;
+        const map = ctx.map, s = ctx.state, srcId = "gfs-" + def.id, linesId = "gfs-lines-" + def.id, labelsId = linesId + "-labels";   // own ids per field: two fields with contour lines can be on at once (Combine layers)
         let mi = Math.max(0, avail.findIndex((m) => m.key === ctx.store.get("gfs.mode." + def.id, avail[0].key)));
         const luts = new Map();
         const lutOf = (m) => { if (!luts.has(m)) luts.set(m, lutFrom(m.ramp, 512, m.pow)); return luts.get(m); };
@@ -565,15 +566,15 @@
         let grid = null, validDate = null, extra = null;
         const hasLines = avail.some((m) => m.contour);
         if (hasLines) {
-          map.addSource("gfs-lines", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-          map.addLayer({ id: "gfs-lines", type: "line", source: "gfs-lines", layout: { "line-cap": "round" }, paint: { "line-color": "#000", "line-opacity": 0.55, "line-width": ["case", ["==", ["get", "major"], 1], 1.6, 0.8] } }, ctx.firstSymbol());
-          map.addLayer({ id: "gfs-lines-labels", type: "symbol", source: "gfs-lines", filter: ["==", ["get", "lab"], 1], layout: { "symbol-placement": "line", "symbol-spacing": 420, "text-field": ["get", "l"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-keep-upright": true }, paint: { "text-color": "#000", "text-halo-color": "rgba(255,255,255,0.85)", "text-halo-width": 1.5 } });
+          map.addSource(linesId, { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+          map.addLayer({ id: linesId, type: "line", source: linesId, layout: { "line-cap": "round" }, paint: { "line-color": "#000", "line-opacity": 0.55, "line-width": ["case", ["==", ["get", "major"], 1], 1.6, 0.8] } }, ctx.firstSymbol());
+          map.addLayer({ id: labelsId, type: "symbol", source: linesId, filter: ["==", ["get", "lab"], 1], layout: { "symbol-placement": "line", "symbol-spacing": 420, "text-field": ["get", "l"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-keep-upright": true }, paint: { "text-color": "#000", "text-halo-color": "rgba(255,255,255,0.85)", "text-halo-width": 1.5 } });
         }
         let linesOn = true;
         const drawLines = () => {
-          const m = avail[mi], src = map.getSource("gfs-lines");
+          const m = avail[mi], src = map.getSource(linesId);
           if (!hasLines || !src) return;
-          for (const id of ["gfs-lines", "gfs-lines-labels"]) map.setLayoutProperty(id, "visibility", m.contour && linesOn ? "visible" : "none");
+          for (const id of [linesId, labelsId]) map.setLayoutProperty(id, "visibility", m.contour && linesOn ? "visible" : "none");
           src.setData(m.contour && linesOn && grid && grid.c === 1 ? contours(grid, m.contour.step(), m.contour.bold, m.contour.label, m.contour.labeled) : { type: "FeatureCollection", features: [] });
         };
         if (hasLines) bus.add(drawLines);
@@ -638,7 +639,7 @@
         if (s.free) s.free();
         if (s.member) leave(s.member);
         dropAttr(map, "gfs-attr-" + def.id);
-        for (const id of [s.srcId, "gfs-lines-labels", "gfs-lines"]) { if (id && map.getLayer(id)) map.removeLayer(id); if (id && map.getSource(id)) map.removeSource(id); }
+        for (const id of [s.srcId, s.srcId && s.srcId.replace(/^gfs-/, "gfs-lines-") + "-labels", s.srcId && s.srcId.replace(/^gfs-/, "gfs-lines-")]) { if (id && map.getLayer(id)) map.removeLayer(id); if (id && map.getSource(id)) map.removeSource(id); }
       },
     });
   }
