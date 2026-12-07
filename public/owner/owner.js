@@ -250,7 +250,9 @@ import { createSearch } from "./search.js";
     const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "80% range" })));
     box.append(el("div", { class: "ymax", text: fmt(Math.round(max)) + " per day" }), plot, axis, key);
   }
-  $("project").addEventListener("click", () => { projecting = !projecting; $("project").setAttribute("aria-pressed", String(projecting)); if (projecting && !avgData) loadAvgs(); paintProj(); });
+  $("project").addEventListener("click", () => { projecting = !projecting; $("project").setAttribute("aria-pressed", String(projecting)); if (projecting) loadAvgs(); paintProj(); });
+  // an open projection keeps following the real numbers: every 5 minutes (tab visible) the 30 d data is fetched again
+  setInterval(() => { if (projecting && !document.hidden) loadAvgs(); }, 300000);
 
   /* the breakdown table */
   const totalFor = () => { const s = data || {}; const t = s.hours ? S.sum(s.hours, mode) : S.est(s.total || {}, mode); return metric === "visits" ? t.v : t.n; };
@@ -423,11 +425,12 @@ import { createSearch } from "./search.js";
   }
   /* the averages row at the top: visits per hour, day, week, month and year from the last 30 days of the whole site (no filters, whatever range is shown).
      The span starts at the first hour with a visit when the site is younger than the range, so a new site is not averaged over empty days. */
-  let avgData = null, avgSeq = 0;
+  let avgData = null, avgSeq = 0, avgAt = 0;
+  const AVG_MAX_AGE = 300000;   // same as the Worker cache (STATS_TTL): data older than 5 minutes is fetched again, so the projection follows the new actual days
   async function loadAvgs(fresh, reuse) {
     const my = ++avgSeq;
-    if (reuse) avgData = reuse;
-    else if (fresh || !avgData) { const a = await api("stats?" + new URLSearchParams({ range: "30d" }).toString() + (fresh ? "&fresh=1" : "")).catch(errObj); if (my !== avgSeq) return; avgData = a; }
+    if (reuse) { avgData = reuse; avgAt = Date.now(); }
+    else if (fresh || !avgData || Date.now() - avgAt > AVG_MAX_AGE) { const a = await api("stats?" + new URLSearchParams({ range: "30d" }).toString() + (fresh ? "&fresh=1" : "")).catch(errObj); if (my !== avgSeq) return; avgData = a; avgAt = Date.now(); }
     paintAvgs(); paintDeltas(); paintProj();
   }
   function paintAvgs() {
