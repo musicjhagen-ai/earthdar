@@ -134,7 +134,8 @@ import { createSearch } from "./search.js";
       if (compare) row("Change", (r, w) => {
         if (!w || !w.cur || !w.prev) return cell(r, "–");
         const cu = S.est(w.cur, m)[key], pv = S.est(w.prev, m)[key];
-        return cell(r, pv ? S.change(cu, pv) : cu ? "New" : "–", { cls: cu > pv ? "up" : cu < pv ? "down" : "", tip: "The " + fmt(S.RANGE_HOURS[r]) + " hours before: " + fmt(pv) });
+        const td = cell(r, pv ? S.change(cu, pv) : cu ? "New" : "–", { cls: cu > pv ? "up" : cu < pv ? "down" : "", tip: "The " + fmt(S.RANGE_HOURS[r]) + " hours before: " + fmt(pv) });
+        td.append(el("span", { class: "unit", text: "was " + fmt(pv) })); return td;
       });
       row("Average", (r, w) => {
         if (!w || !w.cur || !AVG[r]) return cell(r, "–");
@@ -212,7 +213,18 @@ import { createSearch } from "./search.js";
 
   /* Projection panel: under the real chart, never in place of it. Needs the averages row's 30 d data (avgData) and the ads settings (pages, on, adsOn).
      Forecast: S.forecast (damped trend fitted to the site's own daily numbers); ad revenue: $1-$5 per 1,000 page views on the pages that carry ads. */
-  const RPM = [1, 5];
+  /* what a thousand page views pay, by where the visitor is. US_RPM is for this kind of site (a map with one or two ads, 1.6 page views a visit), my judgment:
+     blogs quote $12-$35 for the US, which is for content pages with several ad units. The other countries pay a share of the US rate; shares from the third-party
+     AdSense guides' ranges (US $12-$35, UK $9-$28, Japan $6-$20, Singapore $6-$18, Brazil $2-$6; no official country table exists, Google reports your own). */
+  const US_RPM = [2, 8], OTHER_SHARE = 0.3;
+  const PAY_SHARE = { US: 1, GB: 0.8, CA: 0.85, AU: 0.85, NZ: 0.7, IE: 0.8, DE: 0.7, NL: 0.7, CH: 0.8, NO: 0.8, SE: 0.7, DK: 0.7, AT: 0.7, FR: 0.6, IT: 0.45, ES: 0.45, JP: 0.55, KR: 0.5, SG: 0.5, HK: 0.5, TW: 0.4, AE: 0.4, IL: 0.5,
+    BR: 0.17, MX: 0.2, AR: 0.15, CL: 0.2, CO: 0.15, TR: 0.15, PL: 0.3, RU: 0.12, TH: 0.12, MY: 0.2, ID: 0.1, PH: 0.1, VN: 0.1, IN: 0.08, PK: 0.06, BD: 0.05, NG: 0.05, EG: 0.08, ZA: 0.2 };
+  /** the pay for 1,000 page views as [low, high], weighted by the 30-day page views of each country (the top rows of the country table); null when there is no table */
+  function payRate(a, m) {
+    const rows = a.tables && a.tables.country; if (!rows || !rows.length) return null;
+    let tot = 0, w = 0; for (const r of rows) { const n = S.est(r, m).n; tot += n; w += n * (PAY_SHARE[String(r.k).toUpperCase()] ?? OTHER_SHARE); }
+    if (!(tot > 0)) return null; const f = w / tot; return { lo: US_RPM[0] * f, hi: US_RPM[1] * f, f };
+  }
   const money = (x) => "$" + (x < 100 ? x.toFixed(2).replace(/\.00$/, "") : fmt(Math.round(x)));
   const short = (x) => (x >= 1e6 ? (x / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : x >= 1e4 ? Math.round(x / 1e3) + "k" : fmt(Math.round(x)));
   /* the share of page views that land on a page with ads: the landing page (landing slots), category pages (category slot) and the map pages that are On (map-corner or
@@ -272,13 +284,17 @@ import { createSearch } from "./search.js";
       kpi("Page views per month, in a year", fmt(Math.round(pEnd)), "now " + fmt(Math.round(pNow)) + " · low–good " + range(f.lo, ratio) + "–" + range(f.hi, ratio), { tip }));
     const yearV = sum(f.med), yearP = yearV * ratio;
     kp.append(kpi("Next 12 months", fmt(Math.round(yearV)) + " visits", fmt(Math.round(yearP)) + " page views · " + short(sum(f.lo)) + "–" + short(sum(f.hi)) + " visits", { tip }));
-    const as = adShare(a, m);
-    if (!as) kp.append(kpi("Ad revenue, next 12 months", "-", null, { off: true, tip: "Needs the page list from the Ads tab" }));
+    const as = adShare(a, m), pay = payRate(a, m);
+    if (!as || !pay) kp.append(kpi("Ad revenue, next 12 months", "-", null, { off: true, tip: "Needs the page list from the Ads tab and the country table" }));
     else {
-      const pvYear = yearP * as.share, pvEnd = pEnd * as.share, pct = Math.round(as.share * 100) + "% of page views have ads";
-      kp.append(kpi("Ad revenue, next 12 months" + (adsOn ? "" : " (ads off)"), money(pvYear / 1000 * RPM[0]) + "–" + money(pvYear / 1000 * RPM[1]),
-        money(pvEnd / 1000 * RPM[0]) + "–" + money(pvEnd / 1000 * RPM[1]) + " a month at the end · " + pct,
-        { tip: "$1 to $5 per 1,000 page views, on the pages that show ads (" + (adsOn ? "the pages switched On in the Ads tab, the landing page and the category pages" : "ads are off: every page that could carry ads") + "). Share counted from the last 30 days of the top 100 pages." }));
+      // the rate is a range (low to high); poor and good use its middle (geometric mean)
+      const mid = Math.sqrt(pay.lo * pay.hi), yr = (arr) => sum(arr) * ratio * as.share / 1000, pvEnd = pEnd * as.share / 1000;
+      const pctAds = Math.round(as.share * 100) + "% of page views have ads";
+      kp.append(kpi("Ad revenue, next 12 months" + (adsOn ? "" : " (ads off)"), money(yr(f.med) * pay.lo) + "–" + money(yr(f.med) * pay.hi),
+        "poor " + money(yr(f.poor || f.lo) * mid) + " · good " + money(yr(f.hi) * mid) + " · " + money(pvEnd * pay.lo) + "–" + money(pvEnd * pay.hi) + " a month at the end",
+        { tip: "Big number: the expected traffic line at " + money(pay.lo) + " to " + money(pay.hi) + " per 1,000 page views. Poor and good: those traffic lines at the middle rate (" + money(mid) + "). The rate follows where your visitors are (last 30 days): " +
+          "the US pays most (about " + money(US_RPM[0]) + " to " + money(US_RPM[1]) + " here), Japan about half of that, Brazil about a sixth, and the rest in between, so your mix pays " + Math.round(pay.f * 100) + "% of the US rate. " +
+          "On the pages that show ads (" + pctAds + "; " + (adsOn ? "the pages switched On in the Ads tab, the landing page and the category pages" : "ads are off: every page that could carry ads") + "). A guess, not a measurement: your AdSense report by country gives the real rate once ads run." }));
     }
     // chart: real days (solid line), then the projection (dashed) with its range. Zoom across time: mouse wheel, or drag over a span (mouse);
     // pinch (touch). One finger or shift + wheel moves along; double-click or Reset shows it all. The height always fits the days in view.
