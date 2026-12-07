@@ -81,7 +81,8 @@ import { createSearch } from "./search.js";
   // state: range, metric, comparison, filters ([key, value], one per key, AND), the breakdown tab and its sort; the last answer is kept to repaint
   let range = "7d", metric = "visits", compare = true, filters = [];
   let data = null, mode = "none", seq = 0, shapes = null;
-  let projecting = false;
+  let projecting = false, projToday = "pace";   // projToday: "pace" | "actual", where the projection line starts today (kept on this device)
+  try { if (localStorage.getItem("ed-proj-today") === "actual") projToday = "actual"; } catch (e) {}
   const DIM_NAMES = { path: "Page", country: "Country", referrer: "Referrer", device: "Device", browser: "Browser", os: "OS" };
   const METRIC_NAMES = { visits: "Visits", views: "Page views" };
   const SPAN = { "24h": "24 hours", "7d": "7 days (168 hours)", "30d": "30 days (720 hours)", "365d": "365 days (8,760 hours)" };
@@ -242,6 +243,7 @@ import { createSearch } from "./search.js";
     }
     return all ? { share: ad / all, all } : null;
   }
+  function paintProjToday() { for (const b of $("proj-today").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.today === projToday)); }
   function paintProj() {
     const panel = $("proj"); panel.hidden = !projecting;
     if (!projecting) return;
@@ -265,7 +267,9 @@ import { createSearch } from "./search.js";
     // data as its latest day and the model is fitted again, so the projection follows the live numbers (they are fetched every 5 minutes). Before that, today's actual so far
     // moves the projection only when it is already above it.
     const paceV = S.dayPace(a.hours, m, now, "v"), paceN = S.dayPace(a.hours, m, now, "n"), tv = paceV.so, tn = paceN.so;
-    const live = !!(paceV.est && paceV.share >= 0.25);
+    // Today's pace / Today's actual (the toggle in the panel's heading): "pace" starts the line ahead from the whole day at the pace of its hours so far (the white dot),
+    // "actual" from what today really has so far (the black dot), which moves the projection only once it is above the prediction
+    const canPace = !!(paceV.est && paceV.share >= 0.25), live = canPace && projToday === "pace";
     const KEYS = F0.poor ? ["med", "lo", "hi", "poor", "great"] : ["med", "lo", "hi"], front = (arr, v) => [v, ...arr];
     let f = F0;
     if (live) {
@@ -286,7 +290,7 @@ import { createSearch } from "./search.js";
     const k = metric === "visits" ? 1 : ratio, hist = (metric === "visits" ? vs : ns).values, H = hist.length, N = H + f.med.length;
     // today's own marks: the black dot is what it has so far, the white dot the whole day at the usual pace of those hours; the dotted green line is what the model
     // predicted the day before for each past day (the model run again on the days before it) and for today (made from yesterday and before)
-    const todayNow = metric === "visits" ? tv : tn, todayEst = live ? f.med[0] * k : null, predToday = F0.med[0] * k;
+    const todayNow = metric === "visits" ? tv : tn, todayEst = live ? f.med[0] * k : null, paceDay = canPace ? paceV.est * k : null, predToday = F0.med[0] * k;
     const back = new Array(H).fill(null);
     for (let i = Math.max(S.FORECAST_MIN_DAYS, H - 45); i < H; i++) {
       const di = new Date(vs.start); di.setDate(di.getDate() + i);
@@ -354,7 +358,7 @@ import { createSearch } from "./search.js";
         groups.push(list(longD, "Past day", [["Actual", fmt(Math.round(hist[i]))], pb != null ? ["Predicted the day before", fmt(Math.round(pb))] : ["Predicted the day before", "too early to predict"], pb != null ? ["Actual against predicted", vs0(hist[i], pb)] : null]));
       } else if (i === H) {
         groups.push(list(longD, "Today, so far (to " + hourText(paceV.hours) + ")", [["Actual so far", fmt(Math.round(todayNow))], ["Predicted for today", fmt(Math.round(predToday))],
-          live ? ["Whole day at this pace", fmt(Math.round(todayEst))] : ["Whole day at this pace", "needs more of today"], live ? ["Pace against predicted", vs0(todayEst, predToday)] : null]));
+          canPace ? ["Whole day at this pace", fmt(Math.round(paceDay))] : ["Whole day at this pace", "needs more of today"], canPace ? ["Pace against predicted", vs0(paceDay, predToday)] : null]));
       } else {
         const d = i - H, src = { poor: f.poor || f.lo, lo: f.lo, med: f.med, hi: f.hi, great: f.great || f.hi }, v = {};
         for (const [kk] of REV_ROWS) v[kk] = src[kk][d] * k;
@@ -456,13 +460,19 @@ import { createSearch } from "./search.js";
     plot.addEventListener("dblclick", () => { pinned = -1; setView(0, N); paintPin(); });
     draw();
     const kitem = (a1_, b1_) => el("span", {}, el("em", { text: a1_ }), el("b", { text: b1_ }));
-    const key = el("div", { class: "cpin" }, kitem("Black line", "actual, " + H + " full days"), kitem("Black dot", "today so far, " + fmt(Math.round(todayNow))), ...(live ? [kitem("White dot", "today at this pace, " + fmt(Math.round(todayEst)))] : [kitem("White dot", "appears once a quarter of a usual day has passed")]),
-      ...(back.some((x) => x != null) ? [kitem("Dotted green", "predicted the day before")] : []), kitem("Dashed green", "predicted ahead, " + (live ? "starting from today's pace" : "from yesterday")), kitem("Dark band", "low to high"), kitem("Light band", "poor to highest"));
+    const key = el("div", { class: "cpin" }, kitem("Black line", "actual, " + H + " full days"), kitem("Black dot", "today so far, " + fmt(Math.round(todayNow))), ...(live ? [kitem("White dot", "today at this pace, " + fmt(Math.round(todayEst)))] : canPace ? [] : [kitem("White dot", "appears once a quarter of a usual day has passed")]),
+      ...(back.some((x) => x != null) ? [kitem("Dotted green", "predicted the day before")] : []), kitem("Dashed green", "predicted ahead, " + (live ? "starting from today's pace" : projToday === "actual" ? "from today's actual" : "from yesterday")), kitem("Dark band", "low to high"), kitem("Light band", "poor to highest"));
     box.append(ymax, plot, axis, pinLine, key);
     paintPin();
   }
   // the projection's zoom (day span in view) is kept across the 5-minute refreshes; Reset sits in the panel's heading row
   let projView = null, projReset = null;
+  $("proj-today").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-today]"); if (!b) return;
+    projToday = b.dataset.today; try { localStorage.setItem("ed-proj-today", projToday); } catch (e) {}
+    paintProjToday(); paintProj();
+  });
+  paintProjToday();
   function projResetBtn() {
     if (!projReset) { projReset = el("nav", { class: "tabs", "aria-label": "Zoom" }, el("button", { type: "button", text: "Reset zoom", title: "Show all 12 months (or double-click the chart)" })); projReset.hidden = true; $("proj-h").parentElement.append(projReset); }   // the click lands on the nav (reset.onclick)
     return projReset;
