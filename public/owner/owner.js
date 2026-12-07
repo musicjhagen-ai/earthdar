@@ -251,8 +251,8 @@ import { createSearch } from "./search.js";
     box.append(el("div", { class: "ymax", text: fmt(Math.round(max)) + " per day" }), plot, axis, key);
   }
   $("project").addEventListener("click", () => { projecting = !projecting; $("project").setAttribute("aria-pressed", String(projecting)); if (projecting) loadAvgs(); paintProj(); });
-  // an open projection keeps following the real numbers: every 5 minutes (tab visible) the 30 d data is fetched again
-  setInterval(() => { if (projecting && !document.hidden) loadAvgs(); }, 300000);
+  // the averages and an open projection keep following the real numbers: every 5 minutes (tab visible) the data is fetched again
+  setInterval(() => { if (document.hidden) return; loadCompare(); if (projecting) loadAvgs(); }, 300000);
 
   /* the breakdown table */
   const totalFor = () => { const s = data || {}; const t = s.hours ? S.sum(s.hours, mode) : S.est(s.total || {}, mode); return metric === "visits" ? t.v : t.n; };
@@ -417,14 +417,15 @@ import { createSearch } from "./search.js";
     loadCompare(fresh);
   }
   /* "N more than the window before": Day, Week, Month and Year (24, 168, 720, 8,760 whole hours) against the same number of hours right before; whole site, whatever range is shown */
-  let cmpData = null, cmpSeq = 0;
+  let cmpData = null, cmpSeq = 0, cmpAt = 0;
   async function loadCompare(fresh) {
     const my = ++cmpSeq;
-    if (fresh || !cmpData || cmpData.connected !== true) { const c = await api("stats-compare" + (fresh ? "?fresh=1" : "")).catch(errObj); if (my !== cmpSeq) return; cmpData = c; }
-    paintDeltas();
+    if (fresh || !cmpData || cmpData.connected !== true || Date.now() - cmpAt > AVG_MAX_AGE) { const c = await api("stats-compare" + (fresh ? "?fresh=1" : "")).catch(errObj); if (my !== cmpSeq) return; cmpData = c; cmpAt = Date.now(); }
+    paintDeltas(); paintAvgs();
   }
-  /* the averages row at the top: visits per hour, day, week, month and year from the last 30 days of the whole site (no filters, whatever range is shown).
-     The span starts at the first hour with a visit when the site is younger than the range, so a new site is not averaged over empty days. */
+  /* the averages row at the top: rolling windows of the whole site (no filters, whatever range is shown), ending at the last full hour, from the same totals as the
+     "more than the window before" tiles: per hour = the last 24 hours / 24, per day = the last 7 days / 7, per week = the last 30 days / (30 / 7), per month = the last 365 days / 12,
+     per year = the last 365 days. They move every hour. Until the site is a year old the month and year windows include days before the first visit. */
   let avgData = null, avgSeq = 0, avgAt = 0;
   const AVG_MAX_AGE = 300000;   // same as the Worker cache (STATS_TTL): data older than 5 minutes is fetched again, so the projection follows the new actual days
   async function loadAvgs(fresh, reuse) {
@@ -434,20 +435,17 @@ import { createSearch } from "./search.js";
     paintAvgs(); paintDeltas(); paintProj();
   }
   function paintAvgs() {
-    const box = $("avgs"), a = avgData || {}; box.replaceChildren();
-    const UNITS = [["Avg per hour", 1], ["Avg per day", 24], ["Avg per week", 168], ["Avg per month", 730.5], ["Avg per year", 8766]];
-    if (a.connected !== true || !a.hours) { for (const [k] of UNITS) box.append(kpi(k, "-", null, { off: true, tip: need(a) || "Not available" })); return; }
-    const m = S.scaleMode(a), now = Date.parse(a.to) || Date.now();
-    let start = Date.parse(a.from), total = 0;
-    const seen = a.hours.filter((r) => S.est(r, m).v > 0).map((r) => Date.parse(r.t)).filter((t) => t >= 0);
-    if (seen.length) start = Math.max(start, Math.min(...seen));
-    let views = 0;
-    for (const r of a.hours) { const e = S.est(r, m); total += e.v; views += e.n; }
-    const hours = Math.max(1, (now - start) / 3600e3), perHour = total / hours;
-    const days = Math.round(hours / 24);
+    const box = $("avgs"), c = cmpData || {}; box.replaceChildren();
+    const UNITS = [["Avg per hour", 24, 24, "last 24 hours"], ["Avg per day", 168, 7, "last 7 days"], ["Avg per week", 720, 720 / 168, "last 30 days"], ["Avg per month", 8760, 12, "last 365 days"], ["Avg per year", 8760, 1, "last 365 days"]];
+    if (c.connected !== true || !c.windows) { for (const [k] of UNITS) box.append(kpi(k, "-", null, { off: true, tip: need(c) || (cmpData ? "Not available" : "Loading") })); return; }
+    const m = S.scaleMode(avgData && avgData.connected === true ? avgData : data || {});
     const show = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
-    const perHourViews = views / hours;
-    for (const [k, f] of UNITS) box.append(kpi(k, show(perHour * f), show(perHourViews * f) + " page views", { tip: "Visits " + k.toLowerCase().replace("avg ", "") + ", from the last " + (days < 30 ? days + " days (since the first visit)" : "30 days") + (f > 720 ? "; a projection" : "") }));
+    for (const [k, hrs, div, win] of UNITS) {
+      const w = c.windows.find((x) => x.hours === hrs);
+      if (!w || !w.cur) { box.append(kpi(k, "-", null, { off: true, tip: "Not available: " + ((w && w.error) || "no data") })); continue; }
+      const e = S.est(w.cur, m);
+      box.append(kpi(k, show(e.v / div), show(e.n / div) + " page views", { tip: "Visits: the " + win + " divided by " + (div === 720 / 168 ? "4.3 weeks" : div) + "; a rolling window that ends at the last full hour" + (hrs === 8760 ? ", so it counts days before the first visit until the site is a year old" : "") }));
+    }
   }
   /* "5 more than the 7 days before": one tile per rolling window; follows the Visits / Page views switch */
   function paintDeltas() {
