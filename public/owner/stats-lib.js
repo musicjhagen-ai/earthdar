@@ -283,23 +283,25 @@ export function pagePortfolio(gsc, paths) {
     const list = o ? [...o.list].sort((a, b) => a - b) : [], mean = f ? list.reduce((a, b) => a + b, 0) / f : allMean, med = f ? list[f >> 1] : allMed;
     const unseen = Math.max(0, n - [...seen].filter((p) => pageKind(p) === g && all.has(p)).length);
     unseenTotal += unseen;
-    return { g, total: n, shown: f, unseen, mean: f >= 3 ? mean : allMean, med: f >= 3 ? med : allMed, pos: o && o.pw ? o.pw / list.reduce((a, b) => a + b, 0) : 25 };
+    const p90 = f >= 3 ? list[Math.min(f - 1, Math.floor(f * 0.9))] : allI[Math.min(allI.length - 1, Math.floor(allI.length * 0.9))];
+    return { g, total: n, shown: f, unseen, mean: f >= 3 ? mean : allMean, med: f >= 3 ? med : allMed, p90, pos: o && o.pw ? o.pw / list.reduce((a, b) => a + b, 0) : 25 };
   });
   const first = new Date(withI[0].d), last = new Date(withI[withI.length - 1].d), age = Math.max(1, Math.round((last - first) / 864e5) + 1);
   const found = Math.min(0.95, shown.length / Math.max(shown.length, shown.length + unseenTotal));
   return { pages, groups: out, lambda: -Math.log(1 - found) / age, found: shown.length, total: shown.length + unseenTotal, perDay, age };
 }
-/** search clicks on day t (1..horizon) divided by clicks today, for one scenario of pagePortfolio */
+/** the ceiling of search clicks on day t (1..horizon), as a multiple of the clicks today, for one scenario of pagePortfolio:
+    every page grows to at least a typical page of its kind (low: the median, middle: the mean, high: the 90th percentile of the pages of that kind
+    Google shows now), pages not shown yet join as Google finds them, and ranks improve (see above) */
 export function clickMultiplier(pf, scenario = "med", horizon = 366) {
-  const S = { lo: { goal: null, hl: 120, typ: "med", lam: 0.5 }, med: { goal: 10, hl: 120, typ: "mid", lam: 1 }, hi: { goal: 3, hl: 60, typ: "mean", lam: 1 } }[scenario];
+  const S = { lo: { goal: null, hl: 120, typ: "med", lam: 0.5 }, med: { goal: 10, hl: 120, typ: "mean", lam: 1 }, hi: { goal: 3, hl: 60, typ: "p90", lam: 1 } }[scenario];
   const rankAt = (pos, t) => (S.goal == null || pos <= S.goal ? pos : S.goal + (pos - S.goal) * Math.pow(0.5, t / S.hl));
-  // pages shown now and kinds of unseen pages: [impressions a day, rank now, share of them present at day t]
-  const items = pf.pages.map((x) => [x.i, x.pos, () => 1]);
-  for (const g of pf.groups) if (g.unseen > 0) {
-    const typ = S.typ === "mean" ? g.mean : S.typ === "med" ? g.med : Math.sqrt(g.mean * g.med), lam = pf.lambda * S.lam;
-    items.push([g.unseen * typ, g.pos, (t) => 1 - Math.exp(-lam * t)]);
-  }
-  const clicks = (t) => items.reduce((a, [i, pos, share]) => a + i * share(t) * CTR_AT(rankAt(pos, t)), 0), c0 = clicks(0);
+  const G = Object.fromEntries(pf.groups.map((g) => [g.g, g]));
+  // [impressions a day when grown, rank now, share present at day t]
+  const items = pf.pages.map((x) => [Math.max(x.i, (G[x.g] && G[x.g][S.typ]) || 0), x.pos, () => 1]);
+  for (const g of pf.groups) if (g.unseen > 0) { const lam = pf.lambda * S.lam; items.push([g.unseen * g[S.typ], g.pos, (t) => 1 - Math.exp(-lam * t)]); }
+  const c0 = pf.pages.reduce((a, x) => a + x.i * CTR_AT(x.pos), 0);
+  const clicks = (t) => items.reduce((a, [i, pos, share]) => a + i * share(t) * CTR_AT(rankAt(pos, t)), 0);
   return Array.from({ length: horizon }, (_, d) => (c0 > 0 ? clicks(d + 1) / c0 : 1));
 }
 /** days = full days, oldest first, the last one is yesterday of `today` (Date); opts: { horizon, season (siteSeason or null), share (search share), lift: {lo, med, hi} or null,
@@ -314,15 +316,17 @@ export function demandForecast(days, today, opts = {}) {
   if (!base || !base.params) return { med: new Array(horizon).fill(0), lo: new Array(horizon).fill(0), hi: new Array(horizon).fill(0), params: null };
   const { rate, rateLo, rateHi, sigma } = base.params, z = 1.2816, gL = Math.log(1 + GROWTH.internetYear) / 365;
   if (opts.mult && opts.mult.med) {
-    // page by page: today's level is where the site is now (the last days weigh most: half the weight every day back), times the clicks multiplier
-    const last = flat.slice(-7); let wsum = 0, vsum = 0;
-    last.forEach((v, i) => { const w = Math.pow(2, i - (last.length - 1)); wsum += w; vsum += w * v; });
-    const v0 = vsum / wsum, M = opts.mult;
-    const path = (arr) => Array.from({ length: horizon }, (_, d) => Math.max(0, v0 * arr[Math.min(d, arr.length - 1)] * Math.exp(gL * (d + 1)) * S(dayAt(d))));
-    const med = path(M.med), a = path(M.lo || M.med), b = path(M.hi || M.med);
+    // page by page: start where the site is (the last full day, out of season), rise on an S-curve at the growth of the last 7 days
+    // (at most doubling every 2 days) toward the page-by-page ceiling, which itself moves as pages are found and ranks improve
+    const v0 = flat[flat.length - 1] > 0 ? flat[flat.length - 1] : flat.reduce((p, q) => p + q, 0) / flat.length, M = opts.mult;
+    const y7 = flat.slice(-7).map((v) => Math.log(v + 1)), k7 = y7.length, mx7 = (k7 - 1) / 2, my7 = y7.reduce((p, q) => p + q, 0) / k7;
+    let sxy = 0, sxx = 0; y7.forEach((v, i) => { sxy += (i - mx7) * (v - my7); sxx += (i - mx7) * (i - mx7); });
+    const r7 = Math.max(0, Math.min(Math.LN2 / 2, sxx ? sxy / sxx : 0));
+    const path = (K, r) => { let x = 1; return Array.from({ length: horizon }, (_, d) => { const k = Math.max(1e-6, K[Math.min(d, K.length - 1)]); x = x + r * x * (1 - x / k); return Math.max(0, v0 * x * Math.exp(gL * (d + 1)) * S(dayAt(d))); }); };
+    const med = path(M.med, r7), a = path(M.lo || M.med, r7 / 2), b = path(M.hi || M.med, r7);
     return {
       med, lo: med.map((v, d) => Math.min(v, a[d], b[d])), hi: med.map((v, d) => Math.max(v, a[d], b[d])),
-      params: { weekNow: base.params.weekNow, weekMeasured: base.params.weekMeasured, days: base.params.days, level: v0, pages: true },
+      params: { weekNow: Math.exp(r7 * 7) - 1, weekMeasured: base.params.weekMeasured, days: 7, level: v0, pages: true, ceiling: M.med[M.med.length - 1] },
     };
   }
   // today's level: the mean of the last 7 days (out of season), moved on by 3.5 days of the growth rate (a line's end overshoots once the curve bends)

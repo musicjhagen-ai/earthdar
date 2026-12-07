@@ -258,9 +258,10 @@ import { createSearch } from "./search.js";
     const range = (arr, kk) => short(perMonth(arr, 350, kk));
     const pc = (x) => (x >= 0 ? "+" : "") + Math.round(x * 1000) / 10 + "%", gp = f.params || {}, x1 = (v) => "×" + (Math.round(v * 10) / 10);
     const pf = demand.pf, mEnd = demand.mult ? demand.mult.med[349] : null;
-    const tip = pf ? "Page by page: " + fmt(pf.found) + " of " + fmt(pf.total) + " pages shown in Google so far (" + fmt(Math.round(pf.perDay)) + " impressions a day). Each page's searches x the click rate of its rank; " +
-      "pages not shown yet count as a typical page of their kind, added at the rate Google has found them. Ranks: low stay, middle halfway to 10 every 120 days, high halfway to 3 every 60 days. " +
-      "Search clicks in a year: " + x1(mEnd) + " today's. Plus internet growth (+19% a year, Cloudflare Radar 2025)" + (season ? " and seasons (Wikipedia page views of your topics)" : "") + ". Now = the last 7 days; page views = visits x " + (Math.round(ratio * 10) / 10) + " (last 7 days)."
+    const tip = pf ? "Page by page: " + fmt(pf.found) + " of " + fmt(pf.total) + " pages shown in Google so far (" + fmt(Math.round(pf.perDay)) + " impressions a day). " +
+      "Starts at yesterday (" + fmt(Math.round(gp.level || 0)) + " visits), rises at the last 7 days' growth (" + pc(gp.weekNow || 0) + " a week, at most doubling every 2 days) toward a ceiling: " +
+      "every page grows to a typical page of its kind, pages not shown yet join as Google finds them, ranks improve over months (low stay, middle halfway to 10 every 120 days, high halfway to 3 every 60 days). " +
+      "Ceiling in a year: " + x1(mEnd) + " today's search clicks. Plus internet growth (+19% a year, Cloudflare Radar 2025)" + (season ? " and seasons (Wikipedia page views of your topics)" : "") + ". Page views = visits x " + (Math.round(ratio * 10) / 10) + " (last 7 days)."
       : (lift ? "Search demand: your Search Console queries (28 days) at rank 3 would bring " + x1(lift.med) + " today's search clicks (rank 10 to 1: " + x1(lift.lo) + " to " + x1(lift.hi) + "). " :
       "Search Console not answering: no demand ceiling. ") +
       "Search is " + Math.round((gp.share ?? 0.5) * 100) + "% of visits; that part rises on an S-curve at today's growth (" + pc(gp.weekNow || 0) + " a week, at most 10%), the rest and the ceiling grow with the internet (+19% a year, Cloudflare Radar 2025)." +
