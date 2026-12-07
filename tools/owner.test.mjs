@@ -530,3 +530,15 @@ test("comparison tiles: Day, Week, Month and Year totals against the window righ
   assert.ok(SL.compareTiles([{ hours: 8760, cur: null, prev: null, error: "too long" }], "none", "v")[0].off, "a window Cloudflare refused is marked, not shown as New");
   assert.equal(SL.compareTiles([w(24, 0, 0)], "none", "v")[0].text, "Same");
 });
+
+test("growth projection: own growth capped at 10% a week, fading to the internet's 19% a year; range the right way round", () => {
+  const ok = (f) => f.med.every((v, i) => f.lo[i] <= v + 1e-9 && v <= f.hi[i] + 1e-9);
+  assert.equal(SL.growthForecast([1, 2, 3, 4], 30), null, "fewer than 5 days: no projection");
+  const flat = SL.growthForecast(new Array(28).fill(50), 365);
+  assert.ok(flat.med[364] / 50 > 1.05 && flat.med[364] / 50 < 1.19, "a flat site drifts up toward the internet's growth: " + flat.med[364]);
+  const ramp = SL.growthForecast(Array.from({ length: 28 }, (_, i) => 3 * Math.pow(2, i / 7)), 365);
+  assert.ok(Math.abs(ramp.params.weekNow - 0.10) < 1e-9 && ramp.params.weekMeasured > 0.5, "doubling a week is held to 10% a week");
+  assert.ok(ramp.med[364] > ramp.med[0] * 3, "a fast-growing site keeps growing for months");
+  const fall = SL.growthForecast(Array.from({ length: 28 }, (_, i) => 60 - i), 365);
+  assert.ok(fall.med[364] < fall.med[0] * 1.2 && ok(fall) && ok(ramp) && ok(flat), "falling site: no invented growth, range ordered");
+});

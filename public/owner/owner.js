@@ -232,19 +232,20 @@ import { createSearch } from "./search.js";
     $("proj-h").textContent = "Projection: " + METRIC_NAMES[metric].toLowerCase() + " per day, next 12 months";
     if (a.connected !== true || !a.hours) { box.append(el("p", { class: "none-line", text: need(a) || "Not available" })); return; }
     const m = S.scaleMode(a), now = new Date(Date.parse(a.to) || Date.now());
-    const vs = S.dailySeries(a.hours, m, now, "v"), ns = S.dailySeries(a.hours, m, now, "n"), F = S.forecast(vs.values, 366);
+    const vs = S.dailySeries(a.hours, m, now, "v"), ns = S.dailySeries(a.hours, m, now, "n"), F = S.growthForecast(vs.values, 366);
     // today so far: when the running day already has more than the projection gave it, that value is known. It becomes today's actual, and the
-    // projection moves by the same gap, fading at the model's damping rate (the data ends at the last full hour and is fetched every 5 minutes)
+    // projection moves by the same gap, fading within about a week (the data ends at the last full hour and is fetched every 5 minutes)
     const tv = S.todaySoFar(a.hours, m, now, "v"), tn = S.todaySoFar(a.hours, m, now, "n"), carried = !!(F && vs.values.length && tv > F.med[0]);
     const f = F && (carried ? S.anchorForecast(F, tv - F.med[0]) : F);
     if (!f) { box.append(el("p", { class: "none-line", text: "Needs " + S.FORECAST_MIN_DAYS + " full days of visits (" + vs.values.length + " so far)" })); return; }
     const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values) ? sum(ns.values) / sum(vs.values) : 1;
     const k = metric === "visits" ? 1 : ratio, hist = carried ? (metric === "visits" ? [...vs.values, tv] : [...ns.values, tn]) : (metric === "visits" ? vs : ns).values, H = hist.length, N = H + f.med.length;
     // tiles: now (real, average of the days we have) against the projection
-    const perMonth = (arr, i, kk) => arr[i] * 30.44 * kk, now30 = (v) => sum(v) / v.length * 30.44;
+    const perMonth = (arr, i, kk) => arr[i] * 30.44 * kk, now30 = (v) => sum(v.slice(-7)) / Math.min(7, v.length) * 30.44;   // now = the last 7 full days
     const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 350, 1), pEnd = vEnd * ratio;
     const range = (arr, kk) => short(perMonth(arr, 350, kk));
-    const tip = "Damped-trend forecast (Gardner and McKenzie 1985; the Damped method of the M3 and M4 forecasting competitions) fitted to this site's own " + H + " full days. The band is the 80% interval; it is wide while there are few days.";
+    const pc = (x) => (x >= 0 ? "+" : "") + Math.round(x * 1000) / 10 + "%", gp = f.params || {};
+    const tip = "Growth now " + pc(gp.weekNow || 0) + " a week (the last " + (gp.days || 0) + " days" + (gp.weekMeasured != null && Math.abs(gp.weekMeasured - gp.weekNow) > 0.001 ? "; measured " + pc(gp.weekMeasured) + ", held to ±10% a week, the top startup rate in Paul Graham's Startup = Growth" : "") + "), fading to the internet's +19% a year (Cloudflare Radar 2025) with a 90-day half-life. Now = the last 7 days.";
     kp.append(kpi("Visits per month, in a year", fmt(Math.round(vEnd)), "now " + fmt(Math.round(vNow)) + " · " + range(f.lo, 1) + "–" + range(f.hi, 1), { tip }),
       kpi("Page views per month, in a year", fmt(Math.round(pEnd)), "now " + fmt(Math.round(pNow)) + " · " + range(f.lo, ratio) + "–" + range(f.hi, ratio), { tip }));
     const yearV = sum(f.med), yearP = yearV * ratio;
@@ -257,7 +258,7 @@ import { createSearch } from "./search.js";
         money(pvEnd / 1000 * RPM[0]) + "–" + money(pvEnd / 1000 * RPM[1]) + " a month at the end · " + pct,
         { tip: "$1 to $5 per 1,000 page views, on the pages that show ads (" + (adsOn ? "the pages switched On in the Ads tab, the landing page and the category pages" : "ads are off: every page that could carry ads") + "). Share counted from the last 30 days of the top 100 pages." }));
     }
-    // chart: real days (solid line), then the projection (dashed) with the 80% band
+    // chart: real days (solid line), then the projection (dashed) with its range
     const max = Math.max(1, ...hist, ...f.hi.map((x) => x * k)), X = (i) => (i + 0.5) / N * 1000, Y = (v) => (100 - Math.max(0, Math.min(1, v / max)) * 100).toFixed(2);
     const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), mkp = (cls, d) => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", cls); p.setAttribute("d", d); p.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(p); };
     svg.setAttribute("viewBox", "0 0 1000 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "projsvg"); svg.setAttribute("aria-hidden", "true");
@@ -269,11 +270,11 @@ import { createSearch } from "./search.js";
     const day = (i) => { const d = new Date(vs.start); d.setDate(d.getDate() + i); return d; }, fmtD = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     plot.addEventListener("pointermove", (ev) => {
       const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(N - 1, Math.floor((ev.clientX - r.left) / r.width * N)));
-      showTip(ev, i < H ? fmtD(day(i)) + "\nActual " + fmt(Math.round(hist[i])) : fmtD(day(i)) + "\nProjected " + fmt(Math.round(f.med[i - H] * k)) + "\n80% range " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k)));
+      showTip(ev, i < H ? fmtD(day(i)) + "\nActual " + fmt(Math.round(hist[i])) : fmtD(day(i)) + "\nProjected " + fmt(Math.round(f.med[i - H] * k)) + "\nRange " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k)));
     });
     plot.addEventListener("pointerleave", hideTip);
     const axis = el("div", { class: "xaxis" }, el("span", { text: fmtD(day(0)) }), el("span", { text: fmtD(day(H + 182)) }), el("span", { text: fmtD(day(N - 1)) }));
-    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + ", above the projection" }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "80% range" })));
+    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + ", above the projection" }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "range" })));
     box.append(el("div", { class: "ymax", text: fmt(Math.round(max)) + " per day" }), plot, axis, key);
   }
   $("project").addEventListener("click", () => { projecting = !projecting; $("project").setAttribute("aria-pressed", String(projecting)); if (projecting) loadAvgs(); paintProj(); });

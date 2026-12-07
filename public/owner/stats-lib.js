@@ -153,6 +153,43 @@ export function forecast(days, horizon = 365) {
   }
   return { med, lo, hi, params: { alpha: a, beta: bt, phi: ph, sigma } };
 }
+/* Growth projection (the one the owner page shows). The damped trend above lets growth die out within weeks, so for a young site it says "flat from here",
+   whatever the site does. This one keeps growing, at a rate that starts at the site's own and fades to the internet's:
+   - the site's own growth now: a straight line through ln(visits + 1) of the last 28 full days (all days when fewer), so one odd day moves it little;
+     it is held between -10% and +10% a week (Paul Graham, "Startup = Growth", 2012: 5-7% a week is good growth for a startup, 10% exceptional);
+   - the long-run rate: global internet traffic, +19% in 2025 (Cloudflare Radar 2025 Year in Review);
+   - the own rate fades to the long-run one with a half-life of 90 days (an assumption: new-site growth slows as it grows);
+   - the range: the slope's 80% interval (+/- 1.28 standard errors) fading fast (45 days) at the low end and slowly (180 days) at the high end,
+     widened by the day-to-day scatter. */
+export const GROWTH = { weekCap: 0.10, internetYear: 0.19, halfLife: 90, halfLo: 45, halfHi: 180, window: 28 };
+export function growthForecast(days, horizon = 365) {
+  const n = days.length;
+  if (n < FORECAST_MIN_DAYS) return null;
+  const w = Math.min(n, GROWTH.window), y = days.slice(n - w).map((v) => Math.log(Math.max(0, v) + 1));
+  if (!days.some((v) => v > 0)) return { med: new Array(horizon).fill(0), lo: new Array(horizon).fill(0), hi: new Array(horizon).fill(0), params: null };
+  const mx = (w - 1) / 2, my = y.reduce((a, b) => a + b, 0) / w;
+  let sxy = 0, sxx = 0; for (let i = 0; i < w; i++) { sxy += (i - mx) * (y[i] - my); sxx += (i - mx) * (i - mx); }
+  const b = sxx ? sxy / sxx : 0, a = my - b * mx;
+  let sse = 0; for (let i = 0; i < w; i++) { const e = y[i] - (a + b * i); sse += e * e; }
+  const sigma = Math.sqrt(sse / Math.max(1, w - 2)), se = sxx ? sigma / Math.sqrt(sxx) : 0, z = 1.2816;
+  const cap = Math.log(1 + GROWTH.weekCap) / 7, clamp = (r) => Math.max(-cap, Math.min(cap, r)), gL = Math.log(1 + GROWTH.internetYear) / 365;
+  const level = a + b * (w - 1);   // ln(visits + 1) on the last full day, from the line
+  // log growth from the last full day to t days later, the rate fading from r to gL with half-life hl
+  const G = (r, hl, t) => { const tau = hl / Math.LN2; return gL * t + (r - gL) * tau * (1 - Math.exp(-t / tau)); };
+  const path = (r, hl, shift) => Array.from({ length: horizon }, (_, d) => Math.max(0, Math.exp(level + G(r, hl, d + 1) + shift) - 1));
+  // a slope that is mostly noise is pulled toward the long-run rate: weight t²/(t²+1), t = (slope - long-run) / its standard error
+  const tt = se > 0 ? (b - gL) / se : 99, wgt = (tt * tt) / (tt * tt + 1);
+  const r = clamp(gL + (b - gL) * wgt), med = path(r, GROWTH.halfLife, 0);
+  // each end takes the lower (higher) of a fast and a slow fade, so a falling site's range is the right way round too
+  const rl = clamp(b - z * se), rh = clamp(b + z * se);
+  const loA = path(rl, GROWTH.halfLo, -z * sigma), loB = path(rl, GROWTH.halfHi, -z * sigma), hiA = path(rh, GROWTH.halfLo, z * sigma), hiB = path(rh, GROWTH.halfHi, z * sigma);
+  return {
+    med,
+    lo: med.map((v, d) => Math.min(v, loA[d], loB[d])),
+    hi: med.map((v, d) => Math.max(v, hiA[d], hiB[d])),
+    params: { weekNow: Math.exp(r * 7) - 1, weekMeasured: Math.exp(b * 7) - 1, days: w },
+  };
+}
 /** moves a forecast so that its first day starts `gap` higher (or lower): the gap fades by the model's own damping, so the far end is the trend again.
     `fc` is forecast() with one extra day in front: its first value is the day already running. Returns the next `fc.med.length - 1` days. */
 export function anchorForecast(fc, gap) {
