@@ -283,13 +283,32 @@ import { createSearch } from "./search.js";
     // pinch (touch). One finger or shift + wheel moves along; double-click or Reset shows it all. The height always fits the days in view.
     const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 1000 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "projsvg"); svg.setAttribute("aria-hidden", "true");
-    const plot = el("div", { class: "plot proj" }), selBox = el("div", { class: "pj-sel", hidden: true }); plot.append(svg, selBox);
+    const plot = el("div", { class: "plot proj" }), selBox = el("div", { class: "pj-sel", hidden: true }), pinMark = el("div", { class: "pj-pin", hidden: true }); plot.append(svg, selBox, pinMark);
+    let pinned = -1;
     const day = (i) => { const d = new Date(vs.start); d.setDate(d.getDate() + i); return d; }, fmtD = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     const valAt = (i) => (i < H ? hist[i] : f.hi[i - H] * k);
     const ymax = el("div", { class: "ymax" }), axis = el("div", { class: "xaxis" }), MINW = 7;
     let a0 = 0, a1 = N;
     if (projView) { const w = Math.max(MINW, Math.min(N, projView[1] - projView[0])), s = Math.max(0, Math.min(N - w, projView[0])); a0 = s; a1 = s + w; }
     const reset = projResetBtn();
+    // tap or click a day to pin its numbers. "Chance" treats the low and high lines as the ends of an 80% range (10th and 90th percentile) of a lognormal spread
+    // around the prediction: a rough reading, because the three lines are three growth scenarios, not a measured error band.
+    const phi = (z) => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+    const chanceAbove = (lo, md, hi, x) => { if (!(md > 0) || !(lo > 0) || !(hi > lo)) return x <= md ? 1 : 0; const sg = (Math.log(hi) - Math.log(lo)) / (2 * 1.2816); return 1 - phi((Math.log(Math.max(x, 1e-9)) - Math.log(md)) / sg); };
+    const nowLevel = sum(hist.slice(-7)) / Math.min(7, hist.length), pct = (p) => (p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : Math.round(p * 100) + "%");
+    const pinLine = el("div", { class: "cpin", "aria-live": "polite" });
+    const paintPin = () => {
+      pinMark.hidden = pinned < 0;
+      if (pinned < 0) { pinLine.replaceChildren(el("span", {}, el("em", { text: "Tap a day" }), el("b", { text: "for its range and chance" }))); draw(); return; }
+      const i = pinned, rows = [[fmtD(day(i)), i < H ? "actual" : "day " + (i - H + 1) + " ahead"]];
+      if (i < H) rows.push(["Actual", fmt(Math.round(hist[i]))]);
+      else { const d = i - H, lo = f.lo[d] * k, md = f.med[d] * k, hi = f.hi[d] * k;
+        rows.push(["Min (low)", fmt(Math.round(lo))], ["Prediction", fmt(Math.round(md))], ["Max (high)", fmt(Math.round(hi))],
+          ["Chance above today's level (" + fmt(Math.round(nowLevel)) + ")", pct(chanceAbove(lo, md, hi, nowLevel))], ["Chance above 10x today", pct(chanceAbove(lo, md, hi, nowLevel * 10))]); }
+      pinLine.replaceChildren(...rows.map((r) => el("span", {}, el("em", { text: r[0] }), el("b", { text: r[1] }))));
+      pinLine.title = "Per day. Min and Max are the low and high growth scenarios, read as the 10th and 90th percentile; the chance is a rough estimate from that spread, not a guarantee.";
+      draw();
+    };
     function draw() {
       const w = a1 - a0, i0 = Math.max(0, Math.floor(a0)), i1 = Math.min(N, Math.ceil(a1));
       let max = 1; for (let i = i0; i < i1; i++) max = Math.max(max, valAt(i));
@@ -309,6 +328,7 @@ import { createSearch } from "./search.js";
       const last = Math.max(i0, i1 - 1);
       axis.replaceChildren(el("span", { text: fmtD(day(i0)) }), el("span", { text: fmtD(day(Math.round((i0 + last) / 2))) }), el("span", { text: fmtD(day(last)) }));
       const zoomed = w < N - 0.5; reset.hidden = !zoomed; projView = zoomed ? [a0, a1] : null;
+      const pp = pinned >= 0 ? (pinned + 0.5 - a0) / w : -1; pinMark.hidden = pp < 0 || pp > 1; pinMark.style.left = (pp * 100) + "%";
     }
     const setView = (s, e) => { const w = Math.max(MINW, Math.min(N, e - s)); s = Math.max(0, Math.min(N - w, s)); a0 = s; a1 = s + w; hideTip(); draw(); };
     reset.onclick = () => setView(0, N);
@@ -356,18 +376,21 @@ import { createSearch } from "./search.js";
       pts.delete(ev.pointerId);
       if (drag && drag.kind === "sel") {
         selBox.hidden = true;
+        if (ev.type === "pointerup" && Math.abs(ev.clientX - drag.x) < 6) { const i = idx(ev.clientX); pinned = pinned === i ? -1 : i; paintPin(); }
         if (ev.type === "pointerup" && Math.abs(ev.clientX - drag.x) >= 6) { const s = a0 + frac(Math.min(drag.x, ev.clientX)) * (a1 - a0), e = a0 + frac(Math.max(drag.x, ev.clientX)) * (a1 - a0); setView(s, e); }
         drag = null; return;
       }
-      if (drag && drag.kind === "pinch" && pts.size === 1) { const [x] = pts.values(); drag = { kind: "pan", x, s: a0, w: a1 - a0 }; return; }
+      if (drag && drag.kind === "pan" && !drag.multi && ev.type === "pointerup" && Math.abs(ev.clientX - drag.x) < 6) { const i = idx(ev.clientX); pinned = pinned === i ? -1 : i; paintPin(); }
+      if (drag && drag.kind === "pinch" && pts.size === 1) { const [x] = pts.values(); drag = { kind: "pan", x, s: a0, w: a1 - a0, multi: true }; return; }
       if (!pts.size) drag = null;
     };
     plot.addEventListener("pointerup", end); plot.addEventListener("pointercancel", end);
     plot.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse" && !drag) hideTip(); });
-    plot.addEventListener("dblclick", () => setView(0, N));
+    plot.addEventListener("dblclick", () => { pinned = -1; setView(0, N); paintPin(); });
     draw();
     const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + ", above the projection" }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "range" })));
-    box.append(ymax, plot, axis, key);
+    box.append(ymax, plot, axis, pinLine, key);
+    paintPin();
   }
   // the projection's zoom (day span in view) is kept across the 5-minute refreshes; Reset sits in the panel's heading row
   let projView = null, projReset = null;
