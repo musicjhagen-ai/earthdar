@@ -53,7 +53,6 @@
   </section>
 
   <section class="app" id="v-stats" hidden>
-    <div class="kpis avgs" id="avgs" aria-label="Average visits, last 30 days"></div><div class="kpis deltas" id="deltas" aria-label="Compared with before"></div>
     <div class="toolbar">
       <nav class="tabs" id="ranges" aria-label="Range">
         <button type="button" data-range="24h" aria-pressed="false" title="Day: the last 24 hours, compared with the 24 hours before">Day</button>
@@ -74,7 +73,11 @@
       <span class="note" id="stats-note"></span>
     </div>
     <div class="fchips" id="chips" aria-label="Filters" hidden></div>
-    <div class="kpis" id="kpis"></div>
+    <div class="panel" id="p-matrix">
+      <div class="phead"><h2>Performance</h2></div>
+      <div class="tablewrap"><table class="stats matrix" id="matrix"></table></div>
+      <p class="note foot" id="matrix-note"></p>
+    </div>
     <div class="panel" id="p-series">
       <div class="phead">
         <h2 id="series-h">Visits</h2>
@@ -96,28 +99,22 @@
         <div class="worldmap" id="s-map"></div>
       </div>
       <div class="panel" id="p-table">
-        <div class="tabscroll"><nav class="tabs" id="dims" aria-label="Breakdown">
-          <button type="button" data-dim="path" aria-pressed="true" title="Pages">Pages</button>
-          <button type="button" data-dim="country" aria-pressed="false" title="Countries">Countries</button>
-          <button type="button" data-dim="referrer" aria-pressed="false" title="Referrers: the site a visit came from">Referrers</button>
-          <button type="button" data-dim="device" aria-pressed="false" title="Devices">Devices</button>
-          <button type="button" data-dim="browser" aria-pressed="false" title="Browsers">Browsers</button>
-          <button type="button" data-dim="os" aria-pressed="false" title="Operating systems">OS</button>
-        </nav></div>
-        <div class="tablewrap"><table class="stats" id="table"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
-        <div class="tablefoot"><nav class="tabs" id="more-wrap" hidden><button type="button" id="more" aria-pressed="false">Show all</button></nav><span class="note" id="table-note"></span></div>
+        <div class="phead"><h2 id="table-h">Breakdown</h2></div>
+        <div class="tablewrap"><table class="stats breakdown" id="table"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
       </div>
     </div>
     <div class="stip" id="s-tip" role="tooltip" hidden></div>
-    <div class="panel"><h2>Data jobs</h2><div class="rows" id="jobs"></div></div>
-    <div class="panel" id="p-connect">
-      <h2>Connection</h2>
+    <details class="panel" id="p-system">
+      <summary><h2>System</h2></summary>
+      <div class="kpis sys" id="sys-kpis"></div>
+      <h3>Data jobs</h3><div class="rows" id="jobs"></div>
+      <h3>Connection</h3>
       <div class="grid2">
         <label class="fld" title="The token in the Web Analytics snippet: data-cf-beacon='{&quot;token&quot;: ...}'. Public; the pages load the beacon with it."><span>Beacon token</span><input id="a-token" autocomplete="off" spellcheck="false"></label>
         <label class="fld" title="The Web Analytics site tag. Optional: when empty, the Worker looks it up from the beacon token."><span>Site tag</span><input id="a-tag" autocomplete="off" spellcheck="false"></label>
       </div>
       <div class="savebar"><button type="button" class="go" id="save-conn">Save</button><span class="note" id="conn-note"></span></div>
-    </div>
+    </details>
   </section>
 
   <section class="app" id="v-search" hidden>

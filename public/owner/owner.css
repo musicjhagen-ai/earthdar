@@ -211,11 +211,36 @@ table.stats td.name { min-width: 10em; }
 @media (max-width: 760px) { .g-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cbars.dense { gap: 0; } .cbars.dense > i { min-width: 0; border-width: 0 0 0 1px; } .cbars.dense > i.zero { border: 0; }
 
-/* the averages row at the top of Stats: five tiles, visits per hour to per year */
-.avgs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.deltas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.deltas .v.up { color: #0a6b2d; } .deltas .v.down { color: #a3261c; }
-@media (max-width: 760px) { .deltas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .avgs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .avgs > :last-child { grid-column: 1 / -1; } }
+/* Stats: the Performance matrix and the Breakdown are tables with one block per category. The selected range (column) and metric (group, column) are the green ones. */
+.owner main .panel .note.foot { margin: 10px 0 0; }
+table.matrix tbody tr, table.breakdown tbody tr.grp { cursor: default; }
+table.matrix tbody tr:hover td { background: transparent; }
+table.matrix { table-layout: fixed; }
+table.matrix th.name { width: 11em; }
+table.stats tbody th.name { background: var(--paper); font-weight: 400; text-align: left; }
+table.stats thead th.num { text-align: right; }
+table.stats thead th.num .sort { text-align: right; white-space: normal; }
+table.stats tr.grp th { padding: 0; background: var(--sky-2); text-align: left; font: 700 .86rem/1.1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+table.stats tr.grp th > span { display: inline-block; padding: 12px 10px; }
+table.stats tr.grp th .sort { min-height: 40px; }
+table.stats tr.grp.on th { background: var(--green); }
+table.stats tr.grp th .more { float: right; min-height: 40px; padding: 0 12px; border: 0; border-left: 1px solid var(--ink); border-radius: 0; background: transparent; color: var(--ink); font: 600 .8rem/1 var(--font-mono); letter-spacing: 0; text-transform: none; cursor: pointer; }
+table.stats tr.grp th .more:hover { background: #a6d4f2; }
+table.stats th.sel, table.stats td.sel { background: rgba(60, 200, 110, .22); }
+table.stats thead th.sel .sort { background: var(--green); }
+table.stats td.up { color: #0a6b2d; } table.stats td.down { color: #a3261c; }
+table.stats tbody tr.on td.sel { background: var(--green); }
+#p-system > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
+#p-system > summary::-webkit-details-marker { display: none; }
+#p-system > summary::before { content: "▸"; font-size: 1.1rem; }
+#p-system[open] > summary::before { content: "▾"; }
+#p-system > summary h2 { margin: 0; }
+#p-system[open] > summary { padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 16px; }
+#p-system h3 { margin: 18px 0 10px; font: 700 .9rem/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; }
+.kpis.sys { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+#p-map { position: sticky; top: 12px; }
+@media (max-width: 1180px) { #p-map { position: static; } }
+@media (max-width: 640px) { table.matrix th.name { width: 6.6em; } table.matrix tbody th.name, table.matrix td.num { padding-left: 4px; padding-right: 10px; } table.matrix thead .sort { font-size: .72rem; padding: 0 4px; } }
 
 #proj-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
 @media (max-width: 760px) { #proj-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

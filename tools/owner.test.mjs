@@ -512,6 +512,14 @@ test("daily series: full local days from the first visit, today left out, gaps a
   assert.deepEqual(SL.dailySeries([], "none", now).values, []);
 });
 
+test("today so far: the whole hours of the running local day up to now", () => {
+  const now = new Date(2026, 11, 10, 14), day = (d, h) => new Date(2026, 11, d, h).toISOString();
+  const rows = [{ t: day(9, 23), n: 9, v: 9, s: 1 }, { t: day(10, 0), n: 4, v: 2, s: 1 }, { t: day(10, 9), n: 50, v: 20, s: 1 }, { t: day(10, 14), n: 7, v: 3, s: 1 }, { t: day(10, 15), n: 99, v: 99, s: 1 }];
+  assert.equal(SL.todaySoFar(rows, "none", now, "v"), 25);
+  assert.equal(SL.todaySoFar(rows, "none", now, "n"), 61);
+  assert.equal(SL.todaySoFar([], "none", now), 0);
+});
+
 test("comparison tiles: Day, Week, Month and Year totals against the window right before, more / less / same", () => {
   const w = (hours, c, p) => ({ hours, cur: c == null ? null : { n: c * 2, v: c, s: 1 }, prev: p == null ? null : { n: p * 2, v: p, s: 1 } });
   const t = SL.compareTiles([w(24, 9, 4), w(168, 20, 30), w(720, 25, 25), w(8760, 40, 0)], "none", "v");

@@ -110,6 +110,13 @@ export function dailySeries(rows, mode, now, key = "v") {
   for (let i = 0; ; i++) { const d = new Date(start); d.setDate(d.getDate() + i); if (d >= today) break; values.push(byDay.get(d.getTime()) || 0); }
   return { start, values };
 }
+/** what the running local day (the one `now` is in) has so far: the sum of its whole hours, "v" visits or "n" page views */
+export function todaySoFar(rows, mode, now, key = "v") {
+  const t0 = new Date(now.getTime()); t0.setHours(0, 0, 0, 0);
+  let sum = 0;
+  for (const r of rows || []) { const t = Date.parse(r.t); if (t >= t0.getTime() && t <= now.getTime()) sum += est(r, mode)[key]; }
+  return sum;
+}
 /** days = visits (or page views) per day, oldest first; returns { med, lo, hi } (per day, `horizon` days ahead; lo..hi is the 80% interval) or null with fewer than FORECAST_MIN_DAYS days */
 export function forecast(days, horizon = 365) {
   const n = days.length;

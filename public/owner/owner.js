@@ -79,7 +79,7 @@ import { createSearch } from "./search.js";
 
   /* ---------- Stats ---------- */
   // state: range, metric, comparison, filters ([key, value], one per key, AND), the breakdown tab and its sort; the last answer is kept to repaint
-  let range = "7d", metric = "visits", compare = true, filters = [], dim = "path", sortBy = "count", sortDir = "desc", showAll = false;
+  let range = "7d", metric = "visits", compare = true, filters = [];
   let data = null, mode = "none", seq = 0, shapes = null;
   let projecting = false;
   const DIM_NAMES = { path: "Page", country: "Country", referrer: "Referrer", device: "Device", browser: "Browser", os: "OS" };
@@ -98,28 +98,50 @@ import { createSearch } from "./search.js";
     return t;
   }
   let usageData = {}, jobsData = {};
-  function paintKpis() {
-    const kp = $("kpis"), s = data || {}, u = usageData;
+  const RANGES = ["24h", "7d", "30d", "365d"];
+  const RANGE_LABEL = { "24h": "Last 24 hours", "7d": "Last 7 days", "30d": "Last 30 days", "365d": "Last 365 days" };
+  function paintSystem() {
+    const kp = $("sys-kpis"), u = usageData;
     kp.replaceChildren();
-    const sOff = s.connected !== true;
-    const cur = sOff ? null : s.hours ? S.sum(s.hours, mode) : S.est(s.total || {}, mode);
-    const prev = sOff || !s.prev ? null : S.sum(s.prev, mode);
-    const vs = "vs the previous " + SPAN[range];
-    const ch = (c, p, fmtP) => (compare && p != null ? { sub: S.change(c, p) || "\u2013", subTip: vs + ": " + fmtP(p) } : {});
-    const tip = (base) => base + (sOff ? " " + need(s) : "");
-    const mk = (label, key, c, p, t) => { const x = ch(c, p, fmt); return kpi(label, sOff ? "Not connected" : fmt(c), x.sub, { off: sOff, tip: tip(t), subTip: x.subTip, active: metric === key, click: sOff ? null : () => setMetric(key) }); };
-    kp.append(mk("Visits", "visits", cur && cur.v, prev && prev.v, "Visits: page views that came from another site or were typed in. Cloudflare counts visits, not people."),
-      mk("Page views", "views", cur && cur.n, prev && prev.n, "Every page load"));
-    const vpv = (x) => (x && x.v ? x.n / x.v : null);
-    const r = vpv(cur), rp = vpv(prev);
-    kp.append(kpi("Views per visit", sOff || r == null ? "-" : r.toFixed(2), compare && rp != null && r != null ? S.change(r, rp) || "\u2013" : null, { off: sOff, tip: "Page views divided by visits", subTip: rp != null ? vs + ": " + rp.toFixed(2) : null }));
-    const lm = sOff || !s.load ? null : S.loadMs(s.load.p50), lp = sOff || !s.loadPrev ? null : S.loadMs(s.loadPrev.p50);
-    kp.append(kpi("Load time", S.msText(lm), compare && lm != null && lp != null ? S.change(lm, lp) || "\u2013" : null,
-      { off: sOff, tip: panelErr("load") ? "Not available: " + panelErr("load") : "Median page load time (Cloudflare Web Analytics)", subTip: lp != null ? vs + ": " + S.msText(lp) : null }));
     if (u.connected === true && u.requests != null) kp.append(kpi("Requests today", fmt(u.requests), "of " + fmt(u.limit) + " free" + (u.errors ? " · " + fmt(u.errors) + " errors" : ""), { meter: u.requests / u.limit, tip: "Worker requests since 00:00 UTC; the free plan allows " + fmt(u.limit) + " a day" }));
     else kp.append(kpi("Requests today", "Not connected", null, { off: true, tip: need(u) || u.requestsError || "" }));
     if (u.connected === true && u.r2 != null) kp.append(kpi("R2 storage", bytes(u.r2Own != null ? u.r2Own : u.r2), "account " + bytes(u.r2) + " of " + bytes(u.r2Limit) + " free", { meter: u.r2 / u.r2Limit, tip: "Big number: Earthdar's own buckets. The free " + bytes(u.r2Limit) + " is shared by every site on the account. " + u.buckets.map((b) => b.name + " " + bytes(b.bytes)).join(", ") }));
     else kp.append(kpi("R2 storage", "Not connected", null, { off: true, tip: need(u) || u.r2Error || "" }));
+  }
+
+  /* the Performance matrix: one table. Columns = the four rolling windows (24 h, 7 d, 30 d, 365 d; each ends at the last full hour), rows = Visits and Page views
+     with the total, the change against the same length before, and the averages per hour, day, week and month (a unit as long as the window or longer is left out),
+     then views per visit. The selected range is the highlighted column and the selected metric the highlighted group: the chart, the map and the breakdown follow them. */
+  function paintMatrix() {
+    const t = $("matrix"), c = cmpData || {}, note = $("matrix-note");
+    t.replaceChildren();
+    const head = el("tr", {}, el("th", { class: "name", scope: "col", text: "" }), ...RANGES.map((r) => el("th", { class: "num" + (r === range ? " sel" : ""), scope: "col" },
+      el("button", { type: "button", class: "sort", "aria-pressed": String(r === range), title: "Show " + RANGE_LABEL[r].toLowerCase() + " in the chart, map and breakdown", text: RANGE_LABEL[r], on: { click: () => { range = r; loadStats(); } } }))));
+    t.append(el("thead", {}, head));
+    const body = el("tbody"); t.append(body);
+    if (c.connected !== true || !c.windows) { body.append(el("tr", {}, el("td", { colspan: "5", class: "none", text: need(c) || (cmpData ? "Not available" : "Loading") }))); note.textContent = ""; return; }
+    const m = S.scaleMode(avgData && avgData.connected === true ? avgData : data || {});
+    const W = {}; for (const w of c.windows) W[w.hours] = w;
+    const show = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
+    const cell = (r, text, o) => el("td", { class: "num" + (r === range ? " sel" : "") + (o && o.cls ? " " + o.cls : ""), title: (o && o.tip) || null, text });
+    const row = (label, fn) => body.append(el("tr", {}, el("th", { class: "name", scope: "row", text: label }), ...RANGES.map((r) => fn(r, W[S.RANGE_HOURS[r]], S.RANGE_HOURS[r]))));
+    const UNITS = [["Avg per hour", 1], ["Avg per day", 24], ["Avg per week", 168], ["Avg per month", 730.5]];
+    for (const [mk, name, key] of [["visits", "Visits", "v"], ["views", "Page views", "n"]]) {
+      body.append(el("tr", { class: "grp" + (metric === mk ? " on" : "") }, el("th", { colspan: "5", scope: "colgroup" },
+        el("button", { type: "button", class: "sort", "aria-pressed": String(metric === mk), title: "Show " + name.toLowerCase() + " in the chart, map and breakdown", text: name, on: { click: () => setMetric(mk) } }))));
+      row("Total", (r, w) => cell(r, w && w.cur ? fmt(S.est(w.cur, m)[key]) : "–"));
+      if (compare) row("Change", (r, w) => {
+        if (!w || !w.cur || !w.prev) return cell(r, "–");
+        const cu = S.est(w.cur, m)[key], pv = S.est(w.prev, m)[key];
+        return cell(r, pv ? S.change(cu, pv) : cu ? "New" : "–", { cls: cu > pv ? "up" : cu < pv ? "down" : "", tip: "The " + fmt(S.RANGE_HOURS[r]) + " hours before: " + fmt(pv) });
+      });
+      for (const [label, uh] of UNITS) row(label, (r, w, H) => (!w || !w.cur || uh >= H ? cell(r, "–") : cell(r, show(S.est(w.cur, m)[key] / (H / uh)))));
+    }
+    body.append(el("tr", { class: "grp" }, el("th", { colspan: "5", scope: "colgroup" }, el("span", { text: "Engagement" }))));
+    row("Views per visit", (r, w) => { if (!w || !w.cur) return cell(r, "–"); const e = S.est(w.cur, m); return cell(r, e.v ? (e.n / e.v).toFixed(2) : "–"); });
+    const sd = data || {};
+    note.textContent = "Windows end at the last full hour; change is against the same length before. " + (mode === "none" ? "Sampled estimates" : "Estimates") + (sd.clean ? ", bots and your devices left out." : ".");
+    note.title = "Cloudflare Web Analytics samples page loads, so the numbers are estimates. Visits are page views that came from another site or were typed in; Cloudflare counts visits, not people. Devices signed in to /owner are not counted (Count Me). Ad and tracker blockers also hide some real visitors.";
   }
 
   /* the chart: one bar per local hour or day, the previous period as a faint step line */
@@ -136,7 +158,7 @@ import { createSearch } from "./search.js";
   function paintChart() {
     const box = $("chart"), s = data || {};
     box.replaceChildren();
-    $("series-h").textContent = METRIC_NAMES[metric] + (range === "24h" ? " per hour" : " per day");
+    $("series-h").textContent = METRIC_NAMES[metric] + (range === "24h" ? " per hour" : " per day") + " \u00b7 " + RANGE_LABEL[range];
     if (s.connected !== true) { box.append(el("p", { class: "none-line", text: need(s) || "Not connected" })); return; }
     if (!s.hours) { box.append(el("p", { class: "none-line", text: "Not available", title: panelErr("hours") })); return; }
     const now = new Date(Date.parse(s.to) || Date.now()), start = new Date(Date.parse(s.from));
@@ -168,7 +190,7 @@ import { createSearch } from "./search.js";
     let pinned = -1;
     const avg = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
     const summary = () => [["Total", fmt(total) + (prevTotal != null ? " (previous " + fmt(prevTotal) + ")" : "")], ["Avg per " + unit, avg(total / cur.length)],
-      ...(range === "30d" || range === "365d" ? [["Avg per week", avg(total / cur.length * 7)]] : []), ["Peak", peak[key] ? fmt(peak[key]) + " · " + label(peak.at) : "–"]];
+      ...(range === "30d" || range === "365d" ? [["Avg per week", avg(total / cur.length * 7)]] : []), ["Peak", peak[key] ? fmt(peak[key]) + " · " + label(peak.at) : "–"], ...(s.load && S.loadMs(s.load.p50) != null ? [["Median load time", S.msText(S.loadMs(s.load.p50))]] : [])];
     const paintPin = () => {
       const rows = pinned < 0 ? summary() : [[label(cur[pinned].at), METRIC_NAMES[metric] + " " + fmt(cur[pinned][key])], ...(prev ? [["Previous", fmt(prev[pinned][key])]] : []), ["Share", total ? (cur[pinned][key] / total * 100).toFixed(1) + "%" : "–"]];
       pinLine.replaceChildren(...rows.map((r) => el("span", {}, el("em", { text: r[0] }), el("b", { text: r[1] }))));
@@ -210,7 +232,11 @@ import { createSearch } from "./search.js";
     $("proj-h").textContent = "Projection: " + METRIC_NAMES[metric].toLowerCase() + " per day, next 12 months";
     if (a.connected !== true || !a.hours) { box.append(el("p", { class: "none-line", text: need(a) || "Not available" })); return; }
     const m = S.scaleMode(a), now = new Date(Date.parse(a.to) || Date.now());
-    const vs = S.dailySeries(a.hours, m, now, "v"), ns = S.dailySeries(a.hours, m, now, "n"), f = S.forecast(vs.values, 365);
+    let vs = S.dailySeries(a.hours, m, now, "v"), ns = S.dailySeries(a.hours, m, now, "n"), f = S.forecast(vs.values, 365);
+    // today so far: when the running day already has more than the projection gave it, that value is known and is carried as today's actual; the forecast is fitted again on it,
+    // so the rest of the chart rises with it (the data ends at the last full hour and is fetched again every 5 minutes)
+    const tv = S.todaySoFar(a.hours, m, now, "v"), tn = S.todaySoFar(a.hours, m, now, "n"), carried = !!(f && vs.values.length && tv > f.med[0]);
+    if (carried) { vs = { start: vs.start, values: [...vs.values, tv] }; ns = { start: ns.start, values: [...ns.values, tn] }; f = S.forecast(vs.values, 365); }
     if (!f) { box.append(el("p", { class: "none-line", text: "Needs " + S.FORECAST_MIN_DAYS + " full days of visits (" + vs.values.length + " so far)" })); return; }
     const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values) ? sum(ns.values) / sum(vs.values) : 1;
     const k = metric === "visits" ? 1 : ratio, hist = (metric === "visits" ? vs : ns).values, H = hist.length, N = H + 365;
@@ -247,7 +273,7 @@ import { createSearch } from "./search.js";
     });
     plot.addEventListener("pointerleave", hideTip);
     const axis = el("div", { class: "xaxis" }, el("span", { text: fmtD(day(0)) }), el("span", { text: fmtD(day(H + 182)) }), el("span", { text: fmtD(day(N - 1)) }));
-    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "80% range" })));
+    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + ", above the projection" }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "projected" })), el("span", {}, el("em", { text: "Band" }), el("b", { text: "80% range" })));
     box.append(el("div", { class: "ymax", text: fmt(Math.round(max)) + " per day" }), plot, axis, key);
   }
   $("project").addEventListener("click", () => { projecting = !projecting; $("project").setAttribute("aria-pressed", String(projecting)); if (projecting) loadAvgs(); paintProj(); });
@@ -257,35 +283,36 @@ import { createSearch } from "./search.js";
   /* the breakdown table */
   const totalFor = () => { const s = data || {}; const t = s.hours ? S.sum(s.hours, mode) : S.est(s.total || {}, mode); return metric === "visits" ? t.v : t.n; };
   const filterOf = (k) => { const f = filters.find((x) => x[0] === k); return f ? f[1] : undefined; };
+  const GROUPS = [["path", "Pages"], ["country", "Countries"], ["referrer", "Referrers"], ["device", "Devices"], ["browser", "Browsers"], ["os", "Operating systems"]];
+  const TOP = 5;
+  const expanded = new Set();
   function paintTable() {
-    $("dims").querySelectorAll("[data-dim]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dim === dim)));
     const head = $("thead"), body = $("tbody"), s = data || {};
-    const arrow = (k) => (sortBy === k ? (sortDir === "asc" ? " \u25b2" : " \u25bc") : "");
-    const th = (k, text, cls, tip) => el("th", { class: cls || null, "aria-sort": sortBy === k ? (sortDir === "asc" ? "ascending" : "descending") : null },
-      el("button", { type: "button", class: "sort", title: tip, text: text + arrow(k), on: { click: () => { if (sortBy === k) sortDir = sortDir === "asc" ? "desc" : "asc"; else { sortBy = k; sortDir = k === "name" ? "asc" : "desc"; } paintTable(); } } }));
-    head.replaceChildren(th("name", DIM_NAMES[dim], "name", "Sort by name"), th("count", METRIC_NAMES[metric], "num", "Sort by count"), el("th", { class: "num share", text: "Share" }));
+    $("table-h").textContent = "Breakdown \u00b7 " + RANGE_LABEL[range];
+    const colBtn = (mk, text) => el("th", { class: "num" + (metric === mk ? " sel" : ""), scope: "col" }, el("button", { type: "button", class: "sort", "aria-pressed": String(metric === mk), title: "Rank by " + text.toLowerCase(), text, on: { click: () => setMetric(mk) } }));
+    head.replaceChildren(el("th", { class: "name", scope: "col", text: "" }), colBtn("visits", "Visits"), colBtn("views", "Page views"), el("th", { class: "num share", scope: "col", text: "% of " + (metric === "visits" ? "visits" : "page views") }));
     body.replaceChildren();
-    const rows = s.tables && s.tables[dim], err = panelErr("t_" + dim);
-    $("more-wrap").hidden = true; $("table-note").textContent = "";
-    if (s.connected !== true || !rows) {
-      body.append(el("tr", {}, el("td", { colspan: "3", class: "none", text: s.connected !== true ? (need(s) || "Not connected") : "Not available", title: err || null })));
-      return;
+    if (s.connected !== true) { body.append(el("tr", {}, el("td", { colspan: "4", class: "none", text: need(s) || "Not connected" }))); return; }
+    const total = totalFor(), other = metric === "visits" ? "views" : "visits";
+    for (const [dk, name] of GROUPS) {
+      const rows = s.tables && s.tables[dk], err = panelErr("t_" + dk);
+      const all = rows ? S.tableRows(rows, dk, metric, mode, total) : [];
+      const oth = new Map(rows ? S.tableRows(rows, dk, other, mode, total).map((r) => [r.k, r.c]) : []);
+      const open = expanded.has(dk), shown = open ? all : all.slice(0, TOP), active = filterOf(dk);
+      const more = all.length > TOP ? el("button", { type: "button", class: "more", "aria-pressed": String(open), title: open ? "Show the top " + TOP : "Show all " + all.length, text: open ? "Top " + TOP : "All " + all.length, on: { click: () => { if (open) expanded.delete(dk); else expanded.add(dk); paintTable(); } } }) : null;
+      body.append(el("tr", { class: "grp" }, el("th", { colspan: "4", scope: "colgroup" }, el("span", { text: name }), more)));
+      if (!rows) { body.append(el("tr", {}, el("td", { colspan: "4", class: "none", text: "Not available", title: err || null }))); continue; }
+      if (!all.length) body.append(el("tr", {}, el("td", { colspan: "4", class: "none", text: "No data" })));
+      for (const r of shown) {
+        const on = active !== undefined && active === r.k, vis = metric === "visits" ? r.c : oth.get(r.k) || 0, pv = metric === "visits" ? oth.get(r.k) || 0 : r.c;
+        const bar = el("i", { class: "sharebar" }); bar.style.width = (Math.min(1, r.share) * 100).toFixed(1) + "%";
+        body.append(el("tr", { tabindex: "0", class: on ? "on" : null, title: on ? "Remove this filter" : "Filter everything by " + r.name,
+          on: { click: () => toggleFilter(dk, r.k), keydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFilter(dk, r.k); } } } },
+          el("td", { class: "name" }, el("span", { text: r.name })), el("td", { class: "num" + (metric === "visits" ? " sel" : ""), text: fmt(vis) }), el("td", { class: "num" + (metric === "views" ? " sel" : ""), text: fmt(pv) }),
+          el("td", { class: "num share" }, bar, el("span", { text: (r.share * 100).toFixed(r.share < 0.1 ? 1 : 0) + "%" }))));
+      }
     }
-    const all = S.tableRows(rows, dim, metric, mode, totalFor(), sortBy, sortDir), shown = showAll ? all : all.slice(0, 15), active = filterOf(dim);
-    for (const r of shown) {
-      const on = active !== undefined && active === r.k;
-      const bar = el("i", { class: "sharebar" }); bar.style.width = (Math.min(1, r.share) * 100).toFixed(1) + "%";
-      const tr = el("tr", { tabindex: "0", class: on ? "on" : null, title: on ? "Remove this filter" : "Filter by " + DIM_NAMES[dim].toLowerCase() + ": " + r.name,
-        on: { click: () => toggleFilter(dim, r.k), keydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFilter(dim, r.k); } } } },
-        el("td", { class: "name" }, el("span", { text: r.name })), el("td", { class: "num", text: fmt(r.c) }), el("td", { class: "num share" }, bar, el("span", { text: (r.share * 100).toFixed(r.share < 0.1 ? 1 : 0) + "%" })));
-      body.append(tr);
-    }
-    if (!all.length) body.append(el("tr", {}, el("td", { colspan: "3", class: "none", text: "No data" })));
-    if (all.length > 15) { $("more-wrap").hidden = false; $("more").textContent = showAll ? "Top 15" : "Show all"; $("more").setAttribute("aria-pressed", String(showAll)); }
-    $("table-note").textContent = all.length > 15 ? (showAll ? all.length : 15) + " of " + all.length : "";
   }
-  $("dims").addEventListener("click", (e) => { const b = e.target.closest("[data-dim]"); if (!b) return; dim = b.dataset.dim; showAll = false; paintTable(); });
-  $("more").addEventListener("click", () => { showAll = !showAll; paintTable(); });
 
   /* the map: visits by country (Equal Earth projection; shapes: Natural Earth 110m, /owner/countries-110m.json) */
   const MAP_W = 560, MAP_TOP = 84, MAP_BOTTOM = -56;
@@ -335,6 +362,7 @@ import { createSearch } from "./search.js";
   async function paintMap() {
     const box = $("s-map"), legend = $("s-legend"), s = data || {}, rows = s.tables && s.tables.country;
     legend.replaceChildren();
+    $("p-map").querySelector("h2").textContent = METRIC_NAMES[metric] + " by country \u00b7 " + RANGE_LABEL[range];
     if (s.connected !== true || !rows) {
       box.replaceChildren(el("p", { class: "none-line", text: s.connected !== true ? (need(s) || "Not connected") : "Not available", title: panelErr("t_country") || null }));
       return;
@@ -364,7 +392,6 @@ import { createSearch } from "./search.js";
     if (i >= 0 && filters[i][1] === value) filters.splice(i, 1);
     else if (i >= 0) filters[i] = [key, value];
     else filters.push([key, value]);
-    showAll = false;
     loadStats();
   }
   function paintChips() {
@@ -379,15 +406,12 @@ import { createSearch } from "./search.js";
   }
 
   function paintAll() {
-    paintKpis(); paintChart(); paintTable(); paintMap(); paintChips();
+    paintSystem(); paintMatrix(); paintChart(); paintTable(); paintMap(); paintChips();
     const s = data || {};
-    const note = s.connected !== true ? "" : (mode === "none" ? "Estimates (sampled)" : "Estimates") + (s.clean ? " · bots and your devices left out" : "");
-    $("stats-note").textContent = note;
-    $("stats-note").title = "Cloudflare Web Analytics samples page loads, so the numbers are estimates" + (mode === "raw" ? " (each sampled count is scaled by its sample interval)" : mode === "none" ? " (the sample interval was not available, so these are sampled counts)" : "") + ". " +
-      (s.clean ? "Automated (headless) browsers and other host names are left out; " : "") + "devices signed in to /owner are not counted (Count Me). Ad and tracker blockers also hide some real visitors.";
+    $("stats-note").textContent = "";
   }
   function setMetric(m) {
-    metric = m; paintDeltas(); paintProj();
+    metric = m; paintProj();
     $("metric").querySelectorAll("[data-metric]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.metric === m)));
     paintAll();
   }
@@ -421,44 +445,15 @@ import { createSearch } from "./search.js";
   async function loadCompare(fresh) {
     const my = ++cmpSeq;
     if (fresh || !cmpData || cmpData.connected !== true || Date.now() - cmpAt > AVG_MAX_AGE) { const c = await api("stats-compare" + (fresh ? "?fresh=1" : "")).catch(errObj); if (my !== cmpSeq) return; cmpData = c; cmpAt = Date.now(); }
-    paintDeltas(); paintAvgs();
+    paintMatrix();
   }
-  /* the averages row at the top: rolling windows of the whole site (no filters, whatever range is shown), ending at the last full hour, from the same totals as the
-     "more than the window before" tiles: per hour = the last 24 hours / 24, per day = the last 7 days / 7, per week = the last 30 days / (30 / 7), per month = the last 365 days / 12,
-     per year = the last 365 days. They move every hour. Until the site is a year old the month and year windows include days before the first visit. */
   let avgData = null, avgSeq = 0, avgAt = 0;
   const AVG_MAX_AGE = 300000;   // same as the Worker cache (STATS_TTL): data older than 5 minutes is fetched again, so the projection follows the new actual days
   async function loadAvgs(fresh, reuse) {
     const my = ++avgSeq;
     if (reuse) { avgData = reuse; avgAt = Date.now(); }
     else if (fresh || !avgData || Date.now() - avgAt > AVG_MAX_AGE) { const a = await api("stats?" + new URLSearchParams({ range: "30d" }).toString() + (fresh ? "&fresh=1" : "")).catch(errObj); if (my !== avgSeq) return; avgData = a; avgAt = Date.now(); }
-    paintAvgs(); paintDeltas(); paintProj();
-  }
-  function paintAvgs() {
-    const box = $("avgs"), c = cmpData || {}; box.replaceChildren();
-    const UNITS = [["Avg per hour", 24, 24, "last 24 hours"], ["Avg per day", 168, 7, "last 7 days"], ["Avg per week", 720, 720 / 168, "last 30 days"], ["Avg per month", 8760, 12, "last 365 days"], ["Avg per year", 8760, 1, "last 365 days"]];
-    if (c.connected !== true || !c.windows) { for (const [k] of UNITS) box.append(kpi(k, "-", null, { off: true, tip: need(c) || (cmpData ? "Not available" : "Loading") })); return; }
-    const m = S.scaleMode(avgData && avgData.connected === true ? avgData : data || {});
-    const show = (x) => (x < 10 ? x.toFixed(1) : fmt(Math.round(x)));
-    for (const [k, hrs, div, win] of UNITS) {
-      const w = c.windows.find((x) => x.hours === hrs);
-      if (!w || !w.cur) { box.append(kpi(k, "-", null, { off: true, tip: "Not available: " + ((w && w.error) || "no data") })); continue; }
-      const e = S.est(w.cur, m);
-      box.append(kpi(k, show(e.v / div), show(e.n / div) + " page views", { tip: "Visits: the " + win + " divided by " + (div === 720 / 168 ? "4.3 weeks" : div) + "; a rolling window that ends at the last full hour" + (hrs === 8760 ? ", so it counts days before the first visit until the site is a year old" : "") }));
-    }
-  }
-  /* "5 more than the 7 days before": one tile per rolling window; follows the Visits / Page views switch */
-  function paintDeltas() {
-    const box = $("deltas"), c = cmpData || {}; box.replaceChildren();
-    if (c.connected !== true || !c.windows) { for (const k of ["Last 24 hours", "Last 7 days", "Last 30 days", "Last 365 days"]) box.append(kpi(k, "-", null, { off: true, tip: need(c) || (cmpData ? "Not available" : "Loading") })); return; }
-    const key = metric === "visits" ? "v" : "n", noun = metric === "visits" ? "visits" : "page views";
-    const m = S.scaleMode(avgData && avgData.connected === true ? avgData : data || {});
-    for (const d of S.compareTiles(c.windows, m, key)) {
-      if (d.off) { box.append(kpi(d.label, "-", null, { off: true, tip: "Not available: " + d.off })); continue; }
-      const t = kpi(d.label, d.text, d.than, { tip: fmt(d.cur) + " " + noun + " in the last " + fmt(d.hours) + " hours, " + fmt(d.prev) + " in the " + fmt(d.hours) + " hours before them (windows end at the last full hour)" });
-      const v = t.querySelector(".v"); if (v && /more$/.test(d.text)) v.classList.add("up"); else if (v && /less$/.test(d.text)) v.classList.add("down");
-      box.append(t);
-    }
+    paintMatrix(); paintProj();
   }
   function paintJobs() {
     const jobs = $("jobs"), j = jobsData;
