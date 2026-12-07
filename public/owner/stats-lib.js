@@ -117,6 +117,22 @@ export function todaySoFar(rows, mode, now, key = "v") {
   for (const r of rows || []) { const t = Date.parse(r.t); if (t >= t0.getTime() && t <= now.getTime()) sum += est(r, mode)[key]; }
   return sum;
 }
+/** the running local day against the same hours of the last full days: { so (what it has so far), hours (whole hours elapsed), share (the part of a day those hours usually hold, from up to 7 full days), est (the whole day at that pace, or null) } */
+export function dayPace(rows, mode, now, key = "v") {
+  const t0 = new Date(now.getTime()); t0.setHours(0, 0, 0, 0);
+  const hours = Math.round((now.getTime() - t0.getTime()) / 36e5), so = todaySoFar(rows, mode, now, key);
+  if (hours < 2 || hours > 23) return { so, hours, share: null, est: null };
+  const days = new Map();   // day start -> [the same hours, the whole day]
+  for (const r of rows || []) {
+    const t = Date.parse(r.t); if (!(t >= 0) || t >= t0.getTime()) continue;
+    const d = new Date(t); d.setHours(0, 0, 0, 0); const v = est(r, mode)[key], e = days.get(d.getTime()) || [0, 0];
+    e[1] += v; if (t < d.getTime() + hours * 36e5) e[0] += v; days.set(d.getTime(), e);
+  }
+  const last = [...days.keys()].sort((x, y) => y - x).filter((k) => days.get(k)[1] > 0).slice(0, 7);
+  let p = 0, w = 0; for (const k of last) { p += days.get(k)[0]; w += days.get(k)[1]; }
+  const share = w > 0 && p > 0 ? p / w : null;
+  return { so, hours, share, est: share && share >= 0.1 ? so / share : null };
+}
 /** days = visits (or page views) per day, oldest first; returns { med, lo, hi } (per day, `horizon` days ahead; lo..hi is the 80% interval) or null with fewer than FORECAST_MIN_DAYS days */
 export function forecast(days, horizon = 365) {
   const n = days.length;

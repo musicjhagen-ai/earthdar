@@ -583,3 +583,11 @@ test("five scenarios: ordered, with a chance that follows them", () => {
   assert.ok(Math.abs(SL.chanceAbove(v, v.hi) - 0.25) < 0.02 && Math.abs(SL.chanceAbove(v, v.poor) - 0.9) < 0.02, "25% above good, 90% above poor");
   assert.ok(SL.chanceAbove(v, v.lo / 100) > 0.99 && SL.chanceAbove(v, v.great * 100) < 0.01, "far outside: nearly certain / nearly none");
 });
+
+test("dayPace: today so far against the same hours of the last full days", () => {
+  const rows = []; for (let d = 1; d <= 3; d++) for (let h = 0; h < 24; h++) rows.push({ t: new Date(2026, 11, 7 - d, h).toISOString(), v: 10, n: 10 });   // 240 a day, flat
+  for (let h = 0; h < 12; h++) rows.push({ t: new Date(2026, 11, 7, h).toISOString(), v: 5, n: 5 });                                                      // today, 12 hours at half pace
+  const P = SL.dayPace(rows, "none", new Date(2026, 11, 7, 12), "n");
+  assert.equal(P.so, 60); assert.equal(P.hours, 12); assert.ok(Math.abs(P.share - 0.5) < 1e-9, "half a day's hours"); assert.ok(Math.abs(P.est - 120) < 1e-6, "the whole day at that pace");
+  assert.equal(SL.dayPace(rows, "none", new Date(2026, 11, 7, 1), "n").est, null, "too early in the day to say");
+});

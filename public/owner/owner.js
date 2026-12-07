@@ -264,6 +264,8 @@ import { createSearch } from "./search.js";
     if (!f) { box.append(el("p", { class: "none-line", text: "Needs " + S.FORECAST_MIN_DAYS + " full days of visits (" + vs.values.length + " so far)" })); return; }
     const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values.slice(-7)) ? sum(ns.values.slice(-7)) / sum(vs.values.slice(-7)) : 1;   // page views per visit, last 7 days
     const k = metric === "visits" ? 1 : ratio, hist = carried ? (metric === "visits" ? [...vs.values, tv] : [...ns.values, tn]) : (metric === "visits" ? vs : ns).values, H = hist.length, N = H + f.med.length;
+    // today is a part of a day (to the last full hour): drawn as a dot, not as a full day on the line; the hollow dot is the whole day at the usual pace of those hours
+    const HL = carried ? H - 1 : H, pace = carried ? S.dayPace(a.hours, m, now, metric === "visits" ? "v" : "n") : null, paceEst = pace && pace.est ? pace.est : null;
     // tiles: now (real, average of the days we have) against the projection
     const perMonth = (arr, i, kk) => arr[i] * 30.44 * kk, now30 = (v) => sum(v.slice(-7)) / Math.min(7, v.length) * 30.44;   // now = the last 7 full days
     const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 350, 1), pEnd = vEnd * ratio;
@@ -299,10 +301,10 @@ import { createSearch } from "./search.js";
     // pinch (touch). One finger or shift + wheel moves along; double-click or Reset shows it all. The height always fits the days in view.
     const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 1000 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("class", "projsvg"); svg.setAttribute("aria-hidden", "true");
-    const plot = el("div", { class: "plot proj" }), selBox = el("div", { class: "pj-sel", hidden: true }), pinMark = el("div", { class: "pj-pin", hidden: true }); plot.append(svg, selBox, pinMark);
+    const plot = el("div", { class: "plot proj" }), selBox = el("div", { class: "pj-sel", hidden: true }), pinMark = el("div", { class: "pj-pin", hidden: true }), todayDot = el("div", { class: "pj-dot", hidden: true }), todayEst = el("div", { class: "pj-dot est", hidden: true }); plot.append(svg, selBox, pinMark, todayDot, todayEst);
     let pinned = -1;
     const day = (i) => { const d = new Date(vs.start); d.setDate(d.getDate() + i); return d; }, fmtD = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    const hiTop = f.great || f.hi, valAt = (i) => (i < H ? hist[i] : hiTop[i - H] * k);
+    const hiTop = f.great || f.hi, valAt = (i) => (i < H ? (carried && i === H - 1 && paceEst ? Math.max(hist[i], paceEst) : hist[i]) : hiTop[i - H] * k);
     const ymax = el("div", { class: "ymax" }), axis = el("div", { class: "xaxis" }), MINW = 7;
     let a0 = 0, a1 = N;
     if (projView) { const w = Math.max(MINW, Math.min(N, projView[1] - projView[0])), s = Math.max(0, Math.min(N - w, projView[0])); a0 = s; a1 = s + w; }
@@ -316,7 +318,8 @@ import { createSearch } from "./search.js";
       if (pinned < 0) { pinLine.replaceChildren(el("span", {}, el("em", { text: "Tap a day" }), el("b", { text: "for its levels, ad revenue and chance" }))); draw(); return; }
       const i = pinned, head = fmtD(day(i)) + (i < H ? ", actual" : ", day " + (i - H + 1) + " ahead"), groups = [];
       const list = (title, rows) => el("div", { class: "pgrp" }, el("h3", { text: title }), ...rows.map((r) => el("div", { class: "rl" }, el("em", { text: r[0] }), el("b", { text: r[1] }))));
-      if (i < H) groups.push(list(head, [["Actual", fmt(Math.round(hist[i]))]]));
+      if (carried && i === H - 1) groups.push(list(fmtD(day(i)) + ", today so far (to " + (pace.hours % 12 || 12) + (pace.hours < 12 ? " AM" : " PM") + ")", [["So far", fmt(Math.round(hist[i]))], ...(paceEst ? [["Whole day at this pace", fmt(Math.round(paceEst))]] : [])]));
+      else if (i < H) groups.push(list(head, [["Actual", fmt(Math.round(hist[i]))]]));
       else {
         const d = i - H, src = { poor: f.poor || f.lo, lo: f.lo, med: f.med, hi: f.hi, great: f.great || f.hi }, v = {};
         for (const [kk] of REV_ROWS) v[kk] = src[kk][d] * k;
@@ -345,8 +348,10 @@ import { createSearch } from "./search.js";
         mkp("pj-band", "M" + ds.map((d) => X(H + d) + " " + Y(f.hi[d] * k)).join("L") + "L" + ds.slice().reverse().map((d) => X(H + d) + " " + Y(f.lo[d] * k)).join("L") + "Z");
         mkp("pj-med", "M" + ds.map((d) => X(H + d) + " " + Y(f.med[d] * k)).join("L"));
       }
-      const h0 = Math.max(0, i0 - 1), h1 = Math.min(H, i1 + 1);
+      const h0 = Math.max(0, i0 - 1), h1 = Math.min(HL, i1 + 1);
       if (h1 > h0) mkp("pj-hist", "M" + hist.slice(h0, h1).map((v, j) => X(h0 + j) + " " + Y(v)).join("L"));
+      const dotAt = (el0, v) => { const u = (H - 1 + 0.5 - a0) / w; el0.hidden = !carried || u < 0 || u > 1; el0.style.left = (u * 100) + "%"; el0.style.top = Y(v) + "%"; };
+      if (carried) { dotAt(todayDot, hist[H - 1]); if (paceEst) dotAt(todayEst, paceEst); else todayEst.hidden = true; }
       ymax.textContent = fmt(Math.round(max)) + " per day";
       const last = Math.max(i0, i1 - 1);
       axis.replaceChildren(el("span", { text: fmtD(day(i0)) }), el("span", { text: fmtD(day(Math.round((i0 + last) / 2))) }), el("span", { text: fmtD(day(last)) }));
@@ -358,7 +363,7 @@ import { createSearch } from "./search.js";
     const frac = (x) => { const r = plot.getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / r.width)); };
     const idx = (x) => Math.max(0, Math.min(N - 1, Math.floor(a0 + frac(x) * (a1 - a0))));
     const tipAt = (ev) => { const i = idx(ev.clientX);
-      showTip(ev, i < H ? fmtD(day(i)) + "\nActual " + fmt(Math.round(hist[i])) : fmtD(day(i)) + "\nPredicted " + fmt(Math.round(f.med[i - H] * k)) + "\nLow to high " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k))); };
+      showTip(ev, i < H ? fmtD(day(i)) + (carried && i === H - 1 ? "\nToday so far " : "\nActual ") + fmt(Math.round(hist[i])) + (carried && i === H - 1 && paceEst ? "\nWhole day at this pace " + fmt(Math.round(paceEst)) : "") : fmtD(day(i)) + "\nPredicted " + fmt(Math.round(f.med[i - H] * k)) + "\nLow to high " + fmt(Math.round(f.lo[i - H] * k)) + "–" + fmt(Math.round(f.hi[i - H] * k))); };
     plot.addEventListener("wheel", (ev) => {
       const w = a1 - a0, r = plot.getBoundingClientRect();
       if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {   // move along
@@ -411,7 +416,7 @@ import { createSearch } from "./search.js";
     plot.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse" && !drag) hideTip(); });
     plot.addEventListener("dblclick", () => { pinned = -1; setView(0, N); paintPin(); });
     draw();
-    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + H + " days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + ", above the projection" }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "predicted" })), el("span", {}, el("em", { text: "Dark band" }), el("b", { text: "low to high" })), el("span", {}, el("em", { text: "Light band" }), el("b", { text: "poor to highest" })));
+    const key = el("div", { class: "cpin" }, el("span", {}, el("em", { text: "Solid" }), el("b", { text: "actual, " + HL + " full days" })), ...(carried ? [el("span", {}, el("em", { text: "Today so far" }), el("b", { text: fmt(Math.round(hist[H - 1])) + (paceEst ? ", about " + fmt(Math.round(paceEst)) + " by the end of the day" : "") }))] : []), el("span", {}, el("em", { text: "Dashed" }), el("b", { text: "predicted" })), el("span", {}, el("em", { text: "Dark band" }), el("b", { text: "low to high" })), el("span", {}, el("em", { text: "Light band" }), el("b", { text: "poor to highest" })));
     box.append(ymax, plot, axis, pinLine, key);
     paintPin();
   }
