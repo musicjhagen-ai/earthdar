@@ -187,7 +187,91 @@ export function growthForecast(days, horizon = 365) {
     med,
     lo: med.map((v, d) => Math.min(v, loA[d], loB[d])),
     hi: med.map((v, d) => Math.max(v, hiA[d], hiB[d])),
-    params: { weekNow: Math.exp(r * 7) - 1, weekMeasured: Math.exp(b * 7) - 1, days: w },
+    params: { weekNow: Math.exp(r * 7) - 1, weekMeasured: Math.exp(b * 7) - 1, days: w, level, rate: r, rateLo: rl, rateHi: rh, sigma },
+  };
+}
+/* Demand projection (the one the owner page shows when Search Console answers): a new site is found, grows fast, then levels off at what people
+   search for, and from there grows with the internet.
+   - Ceiling: the site's own Search Console queries (last 28 days). For each query the clicks it would get at a better rank: impressions x the click
+     rate of that rank (never less than today's clicks). Low / middle / high = every query at rank 10 / 3 / 1 (or its rank now, if better).
+     Click rates: Sistrix's curve (80 million keywords: #1 28.5%, #2 15%, #3 11%, #10 2.5%) scaled to SE Ranking's 2026 median for #1 on non-brand
+     searches (9.0%, after AI answers). Impressions at a poor rank undercount a query, so the ceiling is on the low side.
+   - Only the search part of the visits rises to the ceiling; the rest (direct, links) grows with the internet.
+   - The rise is a logistic S-curve with the site's own growth rate now (from growthModel's line: shrunk, capped at 10% a week).
+   - Seasons: each month's interest in the site's topics, weighted by the site's own page mix (seasons.json); history is taken out of season
+     before the fit and the projection is put back in season. */
+export const CTR_AT = (pos) => {
+  const p = Math.max(1, pos), sis = p <= 1 ? 28.5 : p <= 2 ? 28.5 + (15 - 28.5) * (p - 1) : p <= 3 ? 15 + (11 - 15) * (p - 2) : p <= 10 ? 11 * Math.pow(2.5 / 11, (p - 3) / 7) : 2.5 * Math.pow(10 / p, 2);
+  return 0.09 * sis / 28.5;
+};
+/** how many times today's search clicks the queries could bring at rank `goal` (or better where the site already ranks better); null without enough data */
+export function searchLift(gsc, goal) {
+  const rows = gsc && gsc.tables && gsc.tables.query, tot = gsc && gsc.total;
+  if (!rows || !tot || !(tot.c >= 5)) return null;
+  let listed = 0, potential = 0;
+  for (const r of rows) { listed += r.c; potential += Math.max(r.c, r.i * CTR_AT(Math.min(r.pos || goal, goal))); }
+  return Math.min(500, Math.max(1, (tot.c - listed + potential) / tot.c));
+}
+const SEARCH_HOSTS = /(^|\.)(google|bing|yahoo|duckduckgo|yandex|baidu|naver|ecosia|qwant|brave|startpage|seznam|daum|so|sogou)\.[a-z.]+$/i;
+/** the share of visits that came from a search engine (referrer table of /stats); null without a referrer table */
+export function searchShare(refRows, mode) {
+  if (!refRows || !refRows.length) return null;
+  let all = 0, search = 0;
+  for (const r of refRows) { const v = est(r, mode).v; all += v; if (SEARCH_HOSTS.test(String(r.k || "").trim())) search += v; }
+  return all > 0 ? search / all : null;
+}
+/** the site's season: monthly factors of its categories (seasons.json) weighted by its page views per category; returns { months, at(date) } or null */
+export function siteSeason(seasons, pathRows, mode) {
+  if (!seasons || !seasons.months) return null;
+  const w = {}; let all = 0;
+  for (const r of pathRows || []) {
+    const parts = String(r.k || "/").split("/").filter(Boolean), seg = parts[0] && /^[a-z]{2}$/.test(parts[0]) && parts.length > 1 ? parts[1] : parts[0];
+    const cat = (seg && seasons.pages && seasons.pages[seg]) || "weather", n = est(r, mode).n;
+    if (!seasons.months[cat] || !(n > 0)) continue;
+    w[cat] = (w[cat] || 0) + n; all += n;
+  }
+  if (!all) { w.weather = 1; all = 1; }
+  const raw = Array.from({ length: 12 }, (_, m) => Object.entries(w).reduce((a, [c, x]) => a + x / all * seasons.months[c][m], 0));
+  const mean = raw.reduce((a, b) => a + b, 0) / 12, months = raw.map((v) => v / mean);
+  // a day's factor: straight lines between the middles of the months
+  const at = (date) => {
+    const d = new Date(date), y = d.getFullYear(), m = d.getMonth(), dim = new Date(y, m + 1, 0).getDate(), pos = (d.getDate() - 0.5) / dim - 0.5;
+    const other = pos >= 0 ? (m + 1) % 12 : (m + 11) % 12;
+    return months[m] + (months[other] - months[m]) * Math.abs(pos);
+  };
+  return { months, at };
+}
+/** days = full days, oldest first, the last one is yesterday of `today` (Date); opts: { horizon, season (siteSeason or null), share (search share), lift: {lo, med, hi} or null }.
+    Returns { med, lo, hi, params } from today on, or null with too few days. Without lift the search part follows growthForecast's fading rate instead of an S-curve. */
+export function demandForecast(days, today, opts = {}) {
+  const horizon = opts.horizon || 365, n = days.length;
+  if (n < FORECAST_MIN_DAYS) return null;
+  const S = opts.season ? opts.season.at : () => 1, dayAt = (i) => { const d = new Date(today); d.setDate(d.getDate() + i); return d; };
+  const flat = days.map((v, i) => Math.max(0, v) / S(dayAt(i - n)));   // out of season
+  const base = growthForecast(flat, 1);
+  if (!base || !base.params) return { med: new Array(horizon).fill(0), lo: new Array(horizon).fill(0), hi: new Array(horizon).fill(0), params: null };
+  const { rate, rateLo, rateHi, sigma } = base.params, z = 1.2816, gL = Math.log(1 + GROWTH.internetYear) / 365;
+  // today's level: the mean of the last 7 days (out of season), moved on by 3.5 days of the growth rate (a line's end overshoots once the curve bends)
+  const last = flat.slice(-7), v0 = last.reduce((p, q) => p + q, 0) / last.length * Math.exp(rate * (last.length / 2)), share = opts.share == null ? 0.5 : Math.min(1, Math.max(0, opts.share));
+  const s0 = v0 * share, o0 = v0 - s0;
+  const fade = (r, hl, t) => { const tau = hl / Math.LN2; return gL * t + (r - gL) * tau * (1 - Math.exp(-t / tau)); };
+  const searchAt = (r, lift, hl, t) => {
+    if (!(s0 > 0)) return 0;
+    if (lift == null || r <= gL || lift <= 1.0001) return s0 * Math.exp(lift != null && lift <= 1.0001 ? gL * t : fade(r, hl, t));   // no ceiling known, falling, or already there
+    const K = s0 * lift;
+    return Math.exp(gL * t) * K / (1 + (K / s0 - 1) * Math.exp(-r * t));
+  };
+  const L = opts.lift || null;
+  const path = (r, lift, hl, shift) => Array.from({ length: horizon }, (_, d) => {
+    const t = d + 1;   // days after the last full day
+    return Math.max(0, (searchAt(r, lift, hl, t) + o0 * Math.exp(gL * t)) * Math.exp(shift) * S(dayAt(d)));
+  });
+  const med = path(rate, L && L.med, GROWTH.halfLife, 0);
+  const loA = path(rateLo, L && L.lo, GROWTH.halfLo, -z * sigma), loB = path(rateLo, L && L.lo, GROWTH.halfHi, -z * sigma);
+  const hiA = path(rateHi, L && L.hi, GROWTH.halfLo, z * sigma), hiB = path(rateHi, L && L.hi, GROWTH.halfHi, z * sigma);
+  return {
+    med, lo: med.map((v, d) => Math.min(v, loA[d], loB[d])), hi: med.map((v, d) => Math.max(v, hiA[d], hiB[d])),
+    params: { weekNow: base.params.weekNow, weekMeasured: base.params.weekMeasured, days: base.params.days, share, lift: L, level: v0 },
   };
 }
 /** moves a forecast so that its first day starts `gap` higher (or lower): the gap fades by the model's own damping, so the far end is the trend again.

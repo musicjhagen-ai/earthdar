@@ -232,7 +232,14 @@ import { createSearch } from "./search.js";
     $("proj-h").textContent = "Projection: " + METRIC_NAMES[metric].toLowerCase() + " per day, next 12 months";
     if (a.connected !== true || !a.hours) { box.append(el("p", { class: "none-line", text: need(a) || "Not available" })); return; }
     const m = S.scaleMode(a), now = new Date(Date.parse(a.to) || Date.now());
-    const vs = S.dailySeries(a.hours, m, now, "v"), ns = S.dailySeries(a.hours, m, now, "n"), F = S.growthForecast(vs.values, 366);
+    // history: this 30-day window and the 30 days before it (the whole life of a young site)
+    const rows = [...(a.prev || []), ...a.hours], vs = S.dailySeries(rows, m, now, "v"), ns = S.dailySeries(rows, m, now, "n");
+    const today = new Date(now.getTime()); today.setHours(0, 0, 0, 0);
+    // search demand (Search Console queries at rank 10 / 3 / 1), the share of visits from search, and the seasons of the site's topics
+    const g = demand.gsc && demand.gsc.connected ? demand.gsc : null, liftMed = S.searchLift(g, 3);
+    const lift = liftMed ? { lo: S.searchLift(g, 10), med: liftMed, hi: S.searchLift(g, 1) } : null;
+    const season = S.siteSeason(demand.seasons, a.tables && a.tables.path, m), share = S.searchShare(a.tables && a.tables.referrer, m);
+    const F = S.demandForecast(vs.values, today, { horizon: 366, season, share, lift });
     // today so far: when the running day already has more than the projection gave it, that value is known. It becomes today's actual, and the
     // projection moves by the same gap, fading within about a week (the data ends at the last full hour and is fetched every 5 minutes)
     const tv = S.todaySoFar(a.hours, m, now, "v"), tn = S.todaySoFar(a.hours, m, now, "n"), carried = !!(F && vs.values.length && tv > F.med[0]);
@@ -244,8 +251,11 @@ import { createSearch } from "./search.js";
     const perMonth = (arr, i, kk) => arr[i] * 30.44 * kk, now30 = (v) => sum(v.slice(-7)) / Math.min(7, v.length) * 30.44;   // now = the last 7 full days
     const vNow = now30(vs.values), pNow = now30(ns.values), vEnd = perMonth(f.med, 350, 1), pEnd = vEnd * ratio;
     const range = (arr, kk) => short(perMonth(arr, 350, kk));
-    const pc = (x) => (x >= 0 ? "+" : "") + Math.round(x * 1000) / 10 + "%", gp = f.params || {};
-    const tip = "Growth now " + pc(gp.weekNow || 0) + " a week (the last " + (gp.days || 0) + " days" + (gp.weekMeasured != null && Math.abs(gp.weekMeasured - gp.weekNow) > 0.001 ? "; measured " + pc(gp.weekMeasured) + ", held to ±10% a week, the top startup rate in Paul Graham's Startup = Growth" : "") + "), fading to the internet's +19% a year (Cloudflare Radar 2025) with a 90-day half-life. Now = the last 7 days.";
+    const pc = (x) => (x >= 0 ? "+" : "") + Math.round(x * 1000) / 10 + "%", gp = f.params || {}, x1 = (v) => "×" + (Math.round(v * 10) / 10);
+    const tip = (lift ? "Search demand: your Search Console queries (28 days) at rank 3 would bring " + x1(lift.med) + " today's search clicks (rank 10 to 1: " + x1(lift.lo) + " to " + x1(lift.hi) + "). " :
+      "Search Console not answering: no demand ceiling. ") +
+      "Search is " + Math.round((gp.share ?? 0.5) * 100) + "% of visits; that part rises on an S-curve at today's growth (" + pc(gp.weekNow || 0) + " a week, at most 10%), the rest and the ceiling grow with the internet (+19% a year, Cloudflare Radar 2025)." +
+      (season ? " Seasons: Wikipedia page views of your topics, " + season.months.map((v) => Math.round(v * 100)).join(" ") + " (Jan to Dec)." : "") + " Now = the last 7 days.";
     kp.append(kpi("Visits per month, in a year", fmt(Math.round(vEnd)), "now " + fmt(Math.round(vNow)) + " · " + range(f.lo, 1) + "–" + range(f.hi, 1), { tip }),
       kpi("Page views per month, in a year", fmt(Math.round(pEnd)), "now " + fmt(Math.round(pNow)) + " · " + range(f.lo, ratio) + "–" + range(f.hi, ratio), { tip }));
     const yearV = sum(f.med), yearP = yearV * ratio;
@@ -449,12 +459,22 @@ import { createSearch } from "./search.js";
     paintMatrix();
   }
   let avgData = null, avgSeq = 0, avgAt = 0;
+  // what the projection adds to the stats: Search Console's queries (cached 1 h by the Worker) and the topic seasons (a static file)
+  const demand = { gsc: null, seasons: null, at: 0 };
+  async function loadDemand() {
+    if (Date.now() - demand.at < 3600e3) return;
+    demand.at = Date.now();
+    const [g, se] = await Promise.all([api("search?range=28d").catch(errObj), fetch("/owner/seasons.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
+    demand.gsc = g; demand.seasons = se;
+    paintProj();
+  }
   const AVG_MAX_AGE = 300000;   // same as the Worker cache (STATS_TTL): data older than 5 minutes is fetched again, so the projection follows the new actual days
   async function loadAvgs(fresh, reuse) {
     const my = ++avgSeq;
     if (reuse) { avgData = reuse; avgAt = Date.now(); }
     else if (fresh || !avgData || Date.now() - avgAt > AVG_MAX_AGE) { const a = await api("stats?" + new URLSearchParams({ range: "30d" }).toString() + (fresh ? "&fresh=1" : "")).catch(errObj); if (my !== avgSeq) return; avgData = a; avgAt = Date.now(); }
     paintMatrix(); paintProj();
+    if (projecting) loadDemand();
   }
   function paintJobs() {
     const jobs = $("jobs"), j = jobsData;

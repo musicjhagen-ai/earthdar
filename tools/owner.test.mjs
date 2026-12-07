@@ -542,3 +542,24 @@ test("growth projection: own growth capped at 10% a week, fading to the internet
   const fall = SL.growthForecast(Array.from({ length: 28 }, (_, i) => 60 - i), 365);
   assert.ok(fall.med[364] < fall.med[0] * 1.2 && ok(fall) && ok(ramp) && ok(flat), "falling site: no invented growth, range ordered");
 });
+
+test("demand projection: click rates, search lift, search share, seasons and the S-curve", async () => {
+  assert.ok(Math.abs(SL.CTR_AT(1) - 0.09) < 1e-9 && SL.CTR_AT(3) < SL.CTR_AT(2) && SL.CTR_AT(10) < SL.CTR_AT(3) && SL.CTR_AT(30) < SL.CTR_AT(10), "click rate falls with rank");
+  const gsc = { total: { c: 100, i: 20000 }, tables: { query: [{ c: 50, i: 10000, pos: 20 }, { c: 40, i: 400, pos: 1 }] } };
+  const lo = SL.searchLift(gsc, 10), med = SL.searchLift(gsc, 3), hi = SL.searchLift(gsc, 1);
+  assert.ok(lo >= 1 && lo <= med && med <= hi, "rank 10 <= rank 3 <= rank 1: " + [lo, med, hi]);
+  assert.equal(SL.searchLift({ total: { c: 2, i: 50 }, tables: { query: [] } }, 3), null, "too few clicks: no ceiling");
+  assert.equal(SL.searchLift(null, 3), null);
+  const share = SL.searchShare([{ k: "www.google.com", v: 60 }, { k: "search.yahoo.co.jp", v: 20 }, { k: "", v: 20 }], "none");
+  assert.ok(Math.abs(share - 0.8) < 1e-9, "google and yahoo are search, direct is not");
+  const seasons = { months: { weather: new Array(12).fill(1), hazards: [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1] }, pages: { "typhoon-tracker": "hazards", radar: "weather" } };
+  const se = SL.siteSeason(seasons, [{ k: "/typhoon-tracker", n: 50 }, { k: "/ja/radar/tokyo", n: 50 }], "none");
+  assert.ok(Math.abs(se.months.reduce((a, b) => a + b, 0) / 12 - 1) < 1e-9 && se.months[9] > se.months[0], "weighted by page mix, mean 1, hurricane months higher");
+  const today = new Date(2026, 11, 6), days = Array.from({ length: 35 }, (_, i) => 10 * Math.pow(1.08, i));
+  const withC = SL.demandForecast(days, today, { share: 1, lift: { lo: 1.5, med: 2, hi: 4 } }), noC = SL.demandForecast(days, today, { share: 1, lift: null });
+  const last = withC.med[364], start = withC.med[0];
+  assert.ok(last > start * 1.8 && last < start * 2 * 1.25, "levels off near the ceiling (x2), then internet growth: " + start + " -> " + last);
+  assert.ok(noC.med[364] > last, "without a ceiling it keeps the fading growth");
+  assert.ok(withC.med.every((v, i) => withC.lo[i] <= v && v <= withC.hi[i]), "range ordered");
+  assert.equal(SL.demandForecast([1, 2], today, {}), null);
+});
