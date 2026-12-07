@@ -81,9 +81,15 @@ def api_key():
     raw = os.environ.get("CAMS_API_KEY", "")
     m = re.search(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", raw)
     if m:
-        return m.group(0)
-    m = re.search(r"key:\s*(\S+)", raw)
-    return (m.group(1) if m else raw).strip()
+        key = m.group(0)
+    else:
+        m = re.search(r"key:\s*(\S+)", raw)
+        key = (m.group(1) if m else raw).strip()
+    # never the key itself: only its shape, so a wrongly pasted secret can be told apart from a bad key
+    print("CAMS_API_KEY shape: %d chars stored, %d lines, %d colons, has url %s, has 'key' %s; using %d chars with %d colons, uuid-like %s" % (
+        len(raw), raw.count("\n") + 1, raw.count(":"), "http" in raw, "key" in raw.lower(), len(key), key.count(":"),
+        bool(re.fullmatch(r"[0-9a-fA-F-]{36}", key))))
+    return key
 
 
 def retrieve(dataset, req, work):
