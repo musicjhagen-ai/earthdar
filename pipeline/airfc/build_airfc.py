@@ -17,7 +17,7 @@ A request may cost at most 5,000 "units" (fields); every request here is far bel
 Frames: one PNG per product and lead time, every 3 hours from 0 to 96 h, on a whole-world grid (rows from 90N to 90S, columns from 0E eastward)
 so the GFS field code can read them unchanged; "ch8" encoding: value = lo + (hi - lo) * (q / 255) ** pow, one 8-bit channel per value.
 Outside the Europe domain the pollen frames are 0 (no pollen shown)."""
-import argparse, datetime as dt, glob, json, os, shutil, sys, tempfile, zipfile
+import argparse, datetime as dt, glob, json, os, re, shutil, sys, tempfile, zipfile
 import numpy as np
 import xarray as xr
 from PIL import Image
@@ -76,9 +76,19 @@ KINDS = {
 }
 
 
+def api_key():
+    """the personal access token (a UUID) out of whatever was stored: the bare token, or the whole "url: ... key: ..." block from the ADS page"""
+    raw = os.environ.get("CAMS_API_KEY", "")
+    m = re.search(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", raw)
+    if m:
+        return m.group(0)
+    m = re.search(r"key:\s*(\S+)", raw)
+    return (m.group(1) if m else raw).strip()
+
+
 def retrieve(dataset, req, work):
     import cdsapi
-    c = cdsapi.Client(url=URL, key=os.environ["CAMS_API_KEY"], quiet=True, progress=False)
+    c = cdsapi.Client(url=URL, key=api_key(), quiet=True, progress=False)
     path = tempfile.mktemp(suffix=".download", dir=work)
     c.retrieve(dataset, req, path)
     if zipfile.is_zipfile(path):

@@ -9,6 +9,7 @@ Set-Location (Join-Path $PSScriptRoot "..")
 
 $secure = Read-Host "Paste the CAMS API key (hidden), then press Enter" -AsSecureString
 $key = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)).Trim()
+if ($key -match "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}") { $key = $Matches[0] }   # the whole "url: ... key: ..." block pasted: keep only the token
 if (-not $key) { Write-Host "No key entered; nothing changed."; exit 1 }
 
 Write-Host "`nCloudflare Worker..."
