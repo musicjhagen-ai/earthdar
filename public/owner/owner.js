@@ -244,7 +244,7 @@ import { createSearch } from "./search.js";
     const g = demand.gsc && demand.gsc.connected ? demand.gsc : null, liftMed = S.searchLift(g, 3);
     const lift = liftMed ? { lo: S.searchLift(g, 10), med: liftMed, hi: S.searchLift(g, 1) } : null;
     const season = S.siteSeason(demand.seasons, a.tables && a.tables.path, m), share = S.searchShare(a.tables && a.tables.referrer, m);
-    const F = S.demandForecast(vs.values, today, { horizon: 366, season, share, lift, mult: demand.mult });
+    const F = S.demandForecast(vs.values, today, { horizon: 366, season, share, lift, mult: demand.mult, age: demand.pf && demand.pf.age });
     // today so far: when the running day already has more than the projection gave it, that value is known. It becomes today's actual, and the
     // projection moves by the same gap, fading within about a week (the data ends at the last full hour and is fetched every 5 minutes)
     const tv = S.todaySoFar(a.hours, m, now, "v"), tn = S.todaySoFar(a.hours, m, now, "n"), carried = !!(F && vs.values.length && tv > F.med[0]);
@@ -259,9 +259,10 @@ import { createSearch } from "./search.js";
     const pc = (x) => (x >= 0 ? "+" : "") + Math.round(x * 1000) / 10 + "%", gp = f.params || {}, x1 = (v) => "×" + (Math.round(v * 10) / 10);
     const pf = demand.pf, mEnd = demand.mult ? demand.mult.med[349] : null;
     const tip = pf ? "Page by page: " + fmt(pf.found) + " of " + fmt(pf.total) + " pages shown in Google so far (" + fmt(Math.round(pf.perDay)) + " impressions a day). " +
-      "Starts at yesterday (" + fmt(Math.round(gp.level || 0)) + " visits) on the last 7 days' slope (" + pc(gp.weekNow || 0) + " a week, at most doubling every 2 days) and eases off to land on the page-by-page ceiling in a year: " +
-      "every page grows to what the best tenth of its kind get now (low: the average page), pages not shown yet join as Google finds them, ranks move halfway to 10 every 120 days (high: to 3 every 60 days). " +
-      "Ceiling in a year: " + x1(mEnd) + " today's search clicks. Plus internet growth (+19% a year, Cloudflare Radar 2025)" + (season ? " and seasons (Wikipedia page views of your topics)" : "") + ". Page views = visits x " + (Math.round(ratio * 10) / 10) + " (last 7 days)."
+      "Starts at yesterday (" + fmt(Math.round(gp.level || 0)) + " visits) on the last 7 days' slope (" + pc(gp.weekNow || 0) + " a week). Two phases: discovery (Google finding your pages, a few weeks), then a long climb as pages gain rank, " +
+      "to a plateau of " + fmt(Math.round((gp.plateau && gp.plateau.med) || 0)) + " visits a day (low " + fmt(Math.round((gp.plateau && gp.plateau.lo) || 0)) + ", high " + fmt(Math.round((gp.plateau && gp.plateau.hi) || 0)) + "), 90% there in about " + Math.round((gp.t90 || 0) / 30.44) + " months. " +
+      "Plateau: 20x the first weeks (low 8x, high 60x), from Ahrefs' time-to-rank studies (2017, 2025), a programmatic-SEO case (x123 impressions in 3 months) and competitors (Semrush 2025: niche weather maps 1.5-3.5M visits a month, zoom.earth 13-19M, all years old). " +
+      "Never below the page-by-page ceiling (" + x1(mEnd) + " today's search clicks in a year). Plus internet growth (+19% a year, Cloudflare Radar 2025)" + (season ? " and seasons (Wikipedia page views of your topics)" : "") + ". Page views = visits x " + (Math.round(ratio * 10) / 10) + " (last 7 days)."
       : (lift ? "Search demand: your Search Console queries (28 days) at rank 3 would bring " + x1(lift.med) + " today's search clicks (rank 10 to 1: " + x1(lift.lo) + " to " + x1(lift.hi) + "). " :
       "Search Console not answering: no demand ceiling. ") +
       "Search is " + Math.round((gp.share ?? 0.5) * 100) + "% of visits; that part rises on an S-curve at today's growth (" + pc(gp.weekNow || 0) + " a week, at most 10%), the rest and the ceiling grow with the internet (+19% a year, Cloudflare Radar 2025)." +

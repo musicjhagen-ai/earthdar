@@ -308,6 +308,13 @@ export function clickMultiplier(pf, scenario = "med", horizon = 366) {
 /** days = full days, oldest first, the last one is yesterday of `today` (Date); opts: { horizon, season (siteSeason or null), share (search share), lift: {lo, med, hi} or null,
     mult: {lo, med, hi} (clickMultiplier arrays; when given they drive the projection) }.
     Returns { med, lo, hi, params } from today on, or null with too few days. Without lift the search part follows growthForecast's fading rate instead of an S-curve. */
+/** where a new site's search traffic levels off, as a multiple of its first weeks (M), and the days to 90% of it (T90).
+    Sources (Dec 2026): Ahrefs "How long does it take to rank" (2017, 2025): 41% of the pages that reach the top 10 in a year do it in month 1, few after month 6,
+    the average #1 page is 5 years old; Hackernoon programmatic-SEO case: impressions x123 in 3 months; first-weeks to plateau 3x-15x in impressions, and
+    clicks x3 more as rank moves from about 20 to about 9 (CTR curve above). Competitors (Semrush estimates, 2025): niche weather maps 1.5-3.5M visits a month
+    (tropicaltidbits, spaceweatherlive, nullschool), zoom.earth 13-19M, ventusky 11-18M, windy 40-60M, all years old; search-only part: nullschool 184K, zoom.earth 985K.
+    So a 1-year range of 50K-500K visits a month for a site of 5,900 pages: low 8x, middle 20x, high 60x the first weeks. */
+export const PLATEAU = { lo: { M: 8, T90: 540 }, med: { M: 20, T90: 450 }, hi: { M: 60, T90: 365 } };
 export function demandForecast(days, today, opts = {}) {
   const horizon = opts.horizon || 365, n = days.length;
   if (n < FORECAST_MIN_DAYS) return null;
@@ -323,24 +330,28 @@ export function demandForecast(days, today, opts = {}) {
     const y7 = flat.slice(-7).map((v) => Math.log(v + 1)), k7 = y7.length, mx7 = (k7 - 1) / 2, my7 = y7.reduce((p, q) => p + q, 0) / k7;
     let sxy = 0, sxx = 0; y7.forEach((v, i) => { sxy += (i - mx7) * (v - my7); sxx += (i - mx7) * (i - mx7); });
     const r7 = Math.max(0, Math.min(Math.LN2 / 2, sxx ? sxy / sxx : 0));
-    // the curve keeps today's slope and eases off: the growth rate fades from r toward the internet's, at the pace that lands on the ceiling in a year
-    // (log growth by day t = gL t + (r - gL) tau (1 - e^(-t/tau)); tau found by halving). A ceiling below today: an S-curve down to it.
-    const path = (K, r) => {
-      const end = Math.min(364, K.length - 1), want = Math.log(Math.max(1e-6, K[end])) - gL * (end + 1), grow = (tau, t) => (r - gL) * tau * (1 - Math.exp(-t / tau));
-      let tau = null;
-      if (want > 0 && r > gL) { let a = 0.5, b = 3000; if (grow(b, end + 1) <= want) tau = b; else { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (grow(m, end + 1) < want) a = m; else b = m; } tau = (a + b) / 2; } }
-      let x = 1;
-      return Array.from({ length: horizon }, (_, d) => {
-        const t = d + 1;
-        if (tau) x = Math.exp(grow(tau, t));
-        else { const k = Math.max(1e-6, K[Math.min(d, K.length - 1)]); x = x + Math.max(r, 0.05) * x * (1 - x / k); }
+    // two phases, both Gompertz curves in log (fast early rise, long tail), from yesterday's level on yesterday's slope:
+    // 1. discovery: Google finding and first ranking the pages (the page-by-page data says how far: half its 60-day ceiling, kept between 30% and 60% of the climb);
+    // 2. maturing: pages gain rank and links toward the plateau (PLATEAU, from competitors and SEO studies), 90% of the way there at T90.
+    // The plateau is a multiple of the first weeks; the site's own clock (age) uses up that climb, so it does not grow again with each new level.
+    const age = Math.max(0, (opts.age || 7) - 7);
+    const path = (P, Kp, r) => {
+      const B = Math.log(P.M), cAll = Math.log(B / 0.10536) / P.T90;
+      const left = Math.max(Math.log(Math.max(1.05, Kp[Math.min(364, Kp.length - 1)])), B * Math.exp(-cAll * age));
+      const B1 = Math.min(0.6 * left, Math.max(0.3 * left, 0.5 * Math.log(Math.max(1, Kp[Math.min(59, Kp.length - 1)])))), B2 = left - B1;
+      const T2 = Math.max(90, P.T90 - age), c2 = B2 > 0.10536 ? Math.log(B2 / 0.10536) / T2 : 1 / 90;
+      const c1 = Math.max(Math.LN10 / 120, (r - B2 * c2) / B1);
+      return { arr: Array.from({ length: horizon }, (_, d) => {
+        const t = d + 1, x = Math.exp(B1 * (1 - Math.exp(-c1 * t)) + B2 * (1 - Math.exp(-c2 * t)));
         return Math.max(0, v0 * x * Math.exp(gL * t) * S(dayAt(d)));
-      });
+      }), K: v0 * Math.exp(left), t90: Math.round(Math.log(B2 / 0.10536 > 1 ? B2 / 0.10536 : 1) / c2) };
     };
-    const med = path(M.med, r7), a = path(M.lo || M.med, r7 / 2), b = path(M.hi || M.med, r7);
+    const pm = path(PLATEAU.med, M.med, r7), pa = path(PLATEAU.lo, M.lo || M.med, r7 / 2), pb = path(PLATEAU.hi, M.hi || M.med, r7);
+    const med = pm.arr, a = pa.arr, b = pb.arr;
     return {
       med, lo: med.map((v, d) => Math.min(v, a[d], b[d])), hi: med.map((v, d) => Math.max(v, a[d], b[d])),
-      params: { weekNow: Math.exp(r7 * 7) - 1, weekMeasured: base.params.weekMeasured, days: 7, level: v0, pages: true, ceiling: M.med[M.med.length - 1] },
+      params: { weekNow: Math.exp(r7 * 7) - 1, weekMeasured: base.params.weekMeasured, days: 7, level: v0, pages: true, ceiling: M.med[M.med.length - 1],
+        plateau: { lo: pa.K, med: pm.K, hi: pb.K }, t90: pm.t90 },
     };
   }
   // today's level: the mean of the last 7 days (out of season), moved on by 3.5 days of the growth rate (a line's end overshoots once the curve bends)

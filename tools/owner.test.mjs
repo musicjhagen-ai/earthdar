@@ -563,3 +563,12 @@ test("demand projection: click rates, search lift, search share, seasons and the
   assert.ok(withC.med.every((v, i) => withC.lo[i] <= v && v <= withC.hi[i]), "range ordered");
   assert.equal(SL.demandForecast([1, 2], today, {}), null);
 });
+
+test("two-phase projection: keeps the current slope, then climbs for a year toward the research plateau", () => {
+  const days = [...Array(53).fill(0), 10, 10, 20, 20, 50, 60, 140], K = Array.from({ length: 366 }, () => 2);
+  const F = SL.demandForecast(days, new Date("2026-12-07"), { horizon: 366, mult: { lo: K, med: K, hi: K }, age: 5 });
+  assert.ok(F.med[6] > 140 * 2, "the first week keeps rising fast");
+  assert.ok(F.med[180] > F.med[30] * 2 && F.med[350] > F.med[180], "still rising after month 1 and month 6");
+  assert.ok(F.med[350] > 140 * 12 && F.med[350] < 140 * 30, "about 20x at a year");
+  assert.ok(F.lo[350] < F.med[350] && F.med[350] < F.hi[350], "band the right way round");
+});
