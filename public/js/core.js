@@ -85,7 +85,7 @@
   let proj = store.get("proj", "globe") === "flat" ? "mercator" : "globe";
   const box = $("map"), W = box.clientWidth || window.innerWidth, H = box.clientHeight || window.innerHeight;
   // a whole-Earth view is scaled to the free part of the screen (the bottom bar takes about 70 px)
-  const startZoom = CFG.view.zoom < 3 ? CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.7, Math.min(W, H - 70) / 740))) : CFG.view.zoom;
+  const startZoom = CFG.view.zoom < 3 ? CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.7, Math.min(W, H - 70) / 740))) : CFG.view.zoom < 5 ? CFG.view.zoom + Math.log2(Math.max(0.3, Math.min(1, W / 1000))) : CFG.view.zoom;   // a country or region view (3 to 5) is also scaled down on a narrow screen
   const minZ = () => (proj === "globe" ? 0.4 : 1);
   const map = new maplibregl.Map({
     container: "map", style: "https://tiles.openfreemap.org/styles/liberty",

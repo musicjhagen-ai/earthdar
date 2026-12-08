@@ -219,6 +219,8 @@ export const LAYERS = {
   distance:   { cat: "earth", label: "City Distance", title: "Distance Between Cities", ads: true },
   antipodes:  { cat: "earth", label: "Antipodes", title: "Antipodes Map: The Opposite Side of the Earth", ads: true },
   truesize:   { cat: "earth", label: "True Size", title: "True Size of Countries", ads: true },
+  // ads: MIT Election Data and Science Lab data is CC0 and the shapes are Natural Earth (public domain); electoral votes are public facts
+  "us-elections": { cat: "earth", label: "US Elections", title: "US Presidential Election Results Map", ads: true },
   // ads: ESA WorldCover 2021 CC BY 4.0 + OpenStreetMap ODbL via VersaTiles, credits shown in the map credits
   landcover:  { cat: "earth", label: "Land Cover", title: "Land Cover: Forest, Crops, Grass and Cities", ads: true },
 
@@ -277,6 +279,7 @@ export const LAYER_FILES = {
   reference: ["plates", "timezones", "landcover"],
   atlas: ["countries", "continents", "us-states", "india-states"],
   geotools: ["latlng", "distance", "antipodes", "truesize"],
+  elections: ["us-elections"],
   ocean: ["waves", "swell", "waveperiod", "surf"],
   "ocean-tides": ["tides", "ca-tides", "buoys"],
   "tides-world": ["world-tides"],
@@ -644,6 +647,10 @@ const PAGE_DEFS = [
     description: "Drag any country across the map to see its true size next to other places. Mercator makes Greenland and Russia look huge; this shows the real shapes.",
     layers: ["truesize"], extras: [], view: { center: [10, 25], zoom: 1.5 },
     keywords: "true size of countries real size map mercator projection distortion country size comparison how big is greenland compared to africa thetruesize" },
+  { slug: "us-presidential-election-results-map", title: "US Presidential Election Results Map", seoTitle: "US Presidential Election Results Map by State 2008-2024", menu: "US Elections", cat: "earth", tag: "Static",
+    description: "Map of US presidential election results by state for 2008, 2012, 2016, 2020 and 2024: winner, margin, votes and electoral votes. Click a state for details.",
+    layers: ["us-elections"], extras: [], view: { center: [-96, 38], zoom: 3.4 },
+    keywords: "us presidential election results map election results by state electoral college map 2024 election map 2020 election map red states blue states electoral votes by state" },
   { slug: "canada-tides", noAds: true, title: "Canada Tide Times and Tide Stations", seoTitle: "Canada Tide Times: Tide Tables for Canadian Ports | Earthdar", menu: "Canada Tides", cat: "ocean", tag: "Click",
     description: "Canada tide times and tide charts: high and low water and a two-day tide curve for tide stations in British Columbia, Quebec and Atlantic Canada.",
     layers: ["world-tides"], extras: ["ca-tides", "tides", "waves", "buoys"], view: { center: [-96, 56], zoom: 2.6 } },   // noAds: the Canadian gauges are Fisheries and Oceans Canada records (Joe, 2026-12-07)

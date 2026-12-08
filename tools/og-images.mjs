@@ -42,7 +42,14 @@ for (const p of list) {
   if (live) await page.route(/\/(data|api)\//, async (route) => { const u = new URL(route.request().url()); if (u.hostname !== "localhost") return route.continue(); try { await route.fulfill({ response: await route.fetch({ url: "https://earthdar.com" + u.pathname + u.search }) }); } catch (e) { await route.abort(); } });
   try {
     await page.goto(base + "/" + p.slug + "?og=1", { waitUntil: "load", timeout: 45000 });
-    await page.waitForFunction(() => window.Earthdar && Earthdar.map, null, { timeout: 30000 });
+    const hasMap = await page.waitForFunction(() => window.Earthdar && Earthdar.map, null, { timeout: 12000 }).then(() => true, () => false);
+    if (!hasMap) {   // a page without the shared map (the satellite pass pages): the picture is the page itself
+      await page.waitForTimeout(4000);
+      const shot = await page.screenshot({ type: "png" });
+      await sharp(shot).png({ palette: true, quality: 82, compressionLevel: 9 }).toFile(path.join(og, p.slug + ".png"));
+      await sharp(shot).resize(360, 189).webp({ quality: 72 }).toFile(path.join(og, "thumbs", p.slug + ".webp"));
+      console.log("ok (page)", p.slug); await page.close(); continue;
+    }
     await page.evaluate(() => new Promise((res) => { const m = Earthdar.map, stop = setTimeout(res, 30000); (function chk() { if (m.loaded() && !m.isMoving()) { clearTimeout(stop); res(); } else setTimeout(chk, 300); })(); }));
     // close the side panel (list pages open it on load) so the map is centered in the picture
     await page.keyboard.press("Escape"); await page.keyboard.press("Escape"); await page.waitForTimeout(600);

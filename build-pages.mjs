@@ -61,7 +61,7 @@ for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_O
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
 const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "airfc", "snow",
-  "atlas", "geotools", "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
+  "atlas", "geotools", "elections", "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

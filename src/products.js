@@ -303,6 +303,7 @@ export const PRODUCTS = {
   distance: { label: "City Distance", std: false, tip: "Distance and flight time between two places", absorbs: { distance: "self" } },
   antipodes: { label: "Antipodes", std: false, tip: "The point on the opposite side of the Earth", absorbs: { antipodes: "self" } },
   truesize: { label: "True Size", std: false, tip: "Drag a country to compare its true size", absorbs: { truesize: "self" } },
+  "us-elections": { label: "US Elections", std: false, tip: "US presidential results by state, 2008 to 2024", absorbs: { "us-elections": "self" } },
 };
 
 SEASONAL.extendProducts(PRODUCTS);   // the White Christmas, Extremes and Snowfall rows (src/seasonal.js)
