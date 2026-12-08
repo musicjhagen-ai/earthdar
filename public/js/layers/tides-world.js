@@ -100,7 +100,7 @@
   /* ---------- the layer ---------- */
   const CAP = 80;   // the list holds the stations nearest to the center of the view
   E.register({
-    id: ID, cat: "ocean", label: "World Tides", title: "World Tide Stations (computed tide times)", kind: "points", help: "Tide stations around the world: click one for today's and tomorrow's tides",
+    id: "world-tides", cat: "ocean", label: "World Tides", title: "World Tide Stations (computed tide times)", kind: "points", help: "Tide stations around the world: click one for today's and tomorrow's tides",
     async on(ctx) {
       const map = ctx.map, s = ctx.state;
       pref.unit = ctx.store.get("ocean.tide.unit", pref.unit);
