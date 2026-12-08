@@ -268,7 +268,7 @@ import { createSearch } from "./search.js";
     // moves the projection only when it is already above it.
     const paceV = S.dayPace(a.hours, m, now, "v"), paceN = S.dayPace(a.hours, m, now, "n"), tv = paceV.so, tn = paceN.so;
     // Today's pace / Today's actual (the toggle in the panel's heading): "pace" starts the line ahead from the whole day at the pace of its hours so far (the white dot),
-    // "actual" from what today really has so far (the black dot), which moves the projection only once it is above the prediction
+    // "actual" from what today really has so far (the black dot), also when that is below the prediction (in "pace" mode before a quarter of the day it moves the line only once above)
     const canPace = !!(paceV.est && paceV.share >= 0.25), live = canPace && projToday === "pace";
     const KEYS = F0.poor ? ["med", "lo", "hi", "poor", "great"] : ["med", "lo", "hi"], front = (arr, v) => [v, ...arr];
     let f = F0;
@@ -283,7 +283,7 @@ import { createSearch } from "./search.js";
         const gap = (paceV.est - F1.med[0]) * Math.min(1, paceV.share * 2);
         f = { params: F1.params }; for (const kk of KEYS) f[kk] = front(F1[kk].map((v, d) => Math.max(0, v + gap * Math.pow(0.9, d + 1))), paceV.est);
       }
-    } else if (vs.values.length && tv > F0.med[0]) {
+    } else if (vs.values.length && (projToday === "actual" || tv > F0.med[0])) {   // Today's actual: the line starts at what today has so far, above or below the prediction
       const Pa = S.anchorForecast(F0, tv - F0.med[0]); f = { params: F0.params }; for (const kk of KEYS) f[kk] = front(Pa[kk], tv);
     }
     const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values.slice(-7)) ? sum(ns.values.slice(-7)) / sum(vs.values.slice(-7)) : 1;   // page views per visit, last 7 days
