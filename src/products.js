@@ -36,7 +36,7 @@ export const PRODUCTS = {
       { key: "sg", label: "Singapore", layers: ["sg-rain"], tip: "Singapore rain gauges and the 2-hour forecast by area", box: [[102.5, 0.5, 105.2, 2.3]] },
     ],
     absorbs: { radar: "auto", hdradar: "national", "hk-rain": "hk", "sg-rain": "sg" } },
-  satellite: { label: "Satellite", section: "Live", std: true, tip: "Live pictures of the clouds from space",
+  satellite: { label: "Satellite", section: "Live", std: true, noTabs: true, tip: "Live pictures of the clouds from space",
     auto: "Picks the satellite whose view of the Earth is centered nearest to the middle of the map: GOES-East (75 W) for the Americas and the Atlantic, GOES-West (137 W) for the Pacific coast, Himawari (140 E) for Asia, Australia and the western Pacific. Europe and Africa are on the edge of GOES-East and Himawari (a Meteosat source would fix this; EUMETSAT needs a key). True color: VIIRS (the sharpest).",
     views: [
       { key: "visible", label: "Visible", layers: ["satellite"], tip: "Clouds as the eye sees them, live, with a 2-hour loop" },
@@ -70,7 +70,7 @@ export const PRODUCTS = {
     auto: "Single source: every network merged (airport METARs, buoys, JMA, SMHI, GeoSphere, MeteoSwiss, IMGW, Buienradar, ECCC); the page opens on Temperature or Wind through its own Temp | Wind | Gusts | Pressure tabs.",
     absorbs: { stations: "self" } },
   // ================================================================ WEATHER, forecast (NOAA GFS)
-  wind: { label: "Wind", section: "Forecast", std: true, tip: "Wind forecast as moving particles, next days",
+  wind: { label: "Wind", noTabs: true, section: "Forecast", std: true, tip: "Wind forecast as moving particles, next days",
     auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Views are the same model at different heights and strengths.",
     views: [
       { key: "surface", label: "Surface", layers: ["wind"], tip: "Wind speed and direction near the ground" },
@@ -78,7 +78,7 @@ export const PRODUCTS = {
       { key: "jet", label: "Jet stream", layers: ["jet"], tip: "Winds 10 km up (250 hPa), where planes fly" },
     ],
     absorbs: { wind: "view surface", gusts: "view gusts", jet: "view jet" } },
-  temperature: { label: "Temperature", section: "Forecast", std: true, tip: "Temperature forecast, next days",
+  temperature: { label: "Temperature", noTabs: true, section: "Forecast", std: true, tip: "Temperature forecast, next days",
     auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Views are different ways to read the same air.",
     views: [
       { key: "air", label: "Air", layers: ["temp"], tip: "Air temperature 2 m above the ground" },
@@ -88,7 +88,7 @@ export const PRODUCTS = {
       { key: "heat", label: "Heat stress", layers: ["heat"], tip: "WBGT in the sun: when heat becomes dangerous to work or play in" },
     ],
     absorbs: { temp: "view air", feels: "view feels", dewpoint: "view dew", humidity: "view humidity", heat: "view heat" } },
-  precip: { label: "Rain & Snow", section: "Forecast", std: true, tip: "Rain and snow forecast, next days (not the radar)",
+  precip: { label: "Rain & Snow", noTabs: true, section: "Forecast", std: true, tip: "Rain and snow forecast, next days (not the radar)",
     auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Radar shows rain now; this shows rain days ahead.",
     views: [
       { key: "rain", label: "Rain", layers: ["rain"], tip: "Rain, snow or mixed: hourly rate and 3-hour totals" },
@@ -97,14 +97,14 @@ export const PRODUCTS = {
       { key: "storms", label: "Thunderstorms", layers: ["cape"], tip: "Where storms can build: convective energy (CAPE) and thunder risk" },
     ],
     absorbs: { rain: "view rain", snowdepth: "view snowdepth", snowlevel: "view snowlevel", cape: "view storms" } },
-  cloudfc: { label: "Clouds", section: "Forecast", std: true, tip: "Cloud forecast, next days",
+  cloudfc: { label: "Clouds", noTabs: true, section: "Forecast", std: true, tip: "Cloud forecast, next days",
     auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Observed clouds from satellites stay in Extras.",
     views: [
       { key: "cover", label: "Cloud cover", layers: ["cloudcover"], tip: "How much of the sky is covered" },
       { key: "fog", label: "Fog", layers: ["visibility"], tip: "Visibility, fog risk and cloud base height" },
     ],
     absorbs: { cloudcover: "view cover", visibility: "view fog" } },
-  pressure: { label: "Pressure", section: "Forecast", std: true, tip: "Highs, lows and isobars, next days",
+  pressure: { label: "Pressure", noTabs: true, section: "Forecast", std: true, tip: "Highs, lows and isobars, next days",
     auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand.",
     views: [
       { key: "sea", label: "Sea level", layers: ["pressure"], tip: "Isobars, highs and lows at sea level" },
@@ -174,7 +174,7 @@ export const PRODUCTS = {
 
   // ================================================================ SPACE
   aurora: { label: "Aurora", section: "Forecast", std: true, tip: "Where the northern and southern lights can be seen in the next hour", absorbs: { aurora: "self" } },
-  sunmoon: { label: "Sun & Moon", section: "Live", std: true, tip: "Sunrise, sunset and moon times for any place; where it is day right now",
+  sunmoon: { label: "Sun & Moon", noTabs: true, section: "Live", std: true, tip: "Sunrise, sunset and moon times for any place; where it is day right now",
     auto: "Single source (computed in the browser).",
     views: [
       { key: "times", label: "Times", layers: ["sunmoon"], tip: "Click a place for sunrise, sunset, golden hour and the moon" },
@@ -185,7 +185,7 @@ export const PRODUCTS = {
   ozone: { label: "Ozone Layer", std: false, tip: "Total ozone over each place, daily: the ozone hole", absorbs: { ozone: "self" } },
   stratosphere: { label: "Stratosphere", std: false, tip: "Stratosphere temperature and ozone at 21 km: the polar vortex", absorbs: { stratosphere: "self" } },
   stargaze: { label: "Stargazing", std: false, tip: "Where the sky is clearest tonight: cloud, moisture, Moon", absorbs: { stargaze: "self" } },
-  skyevents: { label: "Sky Events", std: false, tip: "Rocket launches, solar eclipses and meteor showers",
+  skyevents: { label: "Sky Events", noTabs: true, std: false, tip: "Rocket launches, solar eclipses and meteor showers",
     auto: "Views, one source each (Launch Library 2 is ads:false: not offered on ad pages).",
     views: [
       { key: "launches", label: "Launches", layers: ["launches"], tip: "Upcoming rocket launches with a live countdown", ads: false },
@@ -255,7 +255,7 @@ export const PRODUCTS = {
     auto: "TEMPO (hourly) over North America, TROPOMI (daily) elsewhere; both are sources inside the layer.", absorbs: { no2: "self" } },
 
   // ================================================================ RADIO
-  propagation: { label: "Propagation", section: "Forecast", std: true, tip: "Where radio signals can travel today",
+  propagation: { label: "Propagation", noTabs: true, section: "Forecast", std: true, tip: "Where radio signals can travel today",
     auto: "Single source per view (NOAA SWPC for HF, NOAA GFS for ducting).",
     views: [
       { key: "hf", label: "HF", layers: ["radio-iono"], tip: "Shortwave: maximum usable frequency, electron content, flare absorption" },
@@ -267,7 +267,7 @@ export const PRODUCTS = {
 
   // ================================================================ TRANSPORT
   flights: { label: "Flights", section: "Live", std: true, tip: "Aircraft in the air right now", absorbs: { flights: "self" } },
-  roads: { label: "Roads", section: "Live", std: true, tip: "Live road cameras and traffic",
+  roads: { label: "Roads", noTabs: true, section: "Live", std: true, tip: "Live road cameras and traffic",
     auto: "Cameras (the most places). Traffic is regional (Finland, the Netherlands, California, New South Wales). Both ads:false: the whole product is not offered on ad pages.",
     views: [
       { key: "cams", label: "Cameras", layers: ["traffic-cams"], tip: "Live pictures from road-agency cameras", ads: false },
@@ -394,7 +394,7 @@ export function productFor(key, pageAds) {
   const own = Object.entries(P.absorbs).filter(([, h]) => h === "self" || h === "auto").map(([id]) => id);
   const out = { label: P.label, tip: P.tip };
   if (P.box) out.box = P.box;
-  if (P.multi) out.multi = true;
+  if (P.multi) out.multi = true; if (P.noTabs) out.noTabs = true;
   const src = (s, extra) => { const o = { key: s.key, label: s.label, tip: s.tip }; if (s.layers) o.layers = s.layers; if (s.box) o.box = s.box; if (s.ads === false) o.ads = false; return Object.assign(o, extra || {}); };
   const S = (k) => P.sources.find((s) => s.key === k);
   const rest = (extras) => P.sources.slice(1).map((s) => src(s, extras && extras[s.key]));

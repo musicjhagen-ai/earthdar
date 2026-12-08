@@ -747,7 +747,7 @@
   function paintViews(key) {
     const P = PRO.products[key], st = pst[key], vs = viewsOf(P);
     if (st.viewsEl) { st.viewsEl.remove(); st.viewsEl = null; }
-    if (vs.length < 2) return;
+    if (P.noTabs || vs.length < 2) return;   // noTabs: each page of the product is one view; the others have their own pages (Joe, 2026-12-08)
     const el = st.viewsEl = st.pctx.dock("legend"); el.dataset.name = "views";
     const pressed = (v) => (P.multi ? st.views.includes(v.key) : v.key === st.view);
     el.innerHTML = '<div class="tabs" role="group" aria-label="' + esc(tr("ui.view_of", "{name} view", { name: P.label })) + '">' + vs.map((v) => '<button type="button" data-v="' + esc(v.key) + '" aria-pressed="' + pressed(v) + '" title="' + esc(v.tip) + '"><span>' + esc(v.label) + "</span></button>").join("") + "</div>";
