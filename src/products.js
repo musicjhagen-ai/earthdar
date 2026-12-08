@@ -304,6 +304,16 @@ export const PRODUCTS = {
   antipodes: { label: "Antipodes", std: false, tip: "The point on the opposite side of the Earth", absorbs: { antipodes: "self" } },
   truesize: { label: "True Size", std: false, tip: "Drag a country to compare its true size", absorbs: { truesize: "self" } },
   "us-elections": { label: "US Elections", std: false, tip: "US presidential results by state, 2008 to 2024", absorbs: { "us-elections": "self" } },
+  "gas-prices-state": { label: "Gas Prices", std: false, tip: "Gas price by state, weekly (EIA)", absorbs: { "gas-prices-state": "self" } },
+  "min-wage-state": { label: "Minimum Wage", std: false, tip: "Minimum wage by state against the federal rate", absorbs: { "min-wage-state": "self" } },
+  "cost-of-living-state": { label: "Cost of Living", std: false, tip: "Cost of living by state, US = 100 (BEA)", absorbs: { "cost-of-living-state": "self" } },
+  "property-tax-state": { label: "Property Tax", std: false, tip: "Effective property tax rate by state", absorbs: { "property-tax-state": "self" } },
+  "rent-state": { label: "Rent", std: false, tip: "Median gross rent by state", absorbs: { "rent-state": "self" } },
+  "national-parks": { label: "National Parks", std: false, tip: "The 63 US national parks, or every park service unit", absorbs: { "national-parks": "self" } },
+  "parks-checklist": { label: "Parks Checklist", std: false, tip: "Mark the national parks you have visited", absorbs: { "parks-checklist": "self" } },
+  "airports-world": { label: "World Airports", std: false, tip: "Airports with scheduled service: search by code or name", absorbs: { "airports-world": "self" } },
+  "flight-path": { label: "Flight Path", std: false, tip: "Great-circle route between airports with distance and time", absorbs: { "flight-path": "self" } },
+  "flight-duration": { label: "Flight Duration", std: false, tip: "Flight-time rings around an airport and the airports in each band", absorbs: { "flight-duration": "self" } },
 };
 
 SEASONAL.extendProducts(PRODUCTS);   // the White Christmas, Extremes and Snowfall rows (src/seasonal.js)

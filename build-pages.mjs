@@ -43,6 +43,7 @@ import { belowHtml, backlinks, extremesHub, HUB } from "./src/seasonal-pages.js"
 import { satCityPages, satSitemapItems, satLinks } from "./src/sat-pages.js";   // the visible-pass pages: /satellite-passes/<city> (the hub and /starlink-train are catalog pages)
 import { CAMERAS } from "./src/cameras.js";   // speed camera and license plate camera pages: the layers, the BACKLINKS
 import { cameraPages, cameraLinks, CAMERA_DIRS } from "./src/cameras-pages.js";   // /speed-cameras/<city>, /license-plate-cameras/<city> and their hubs
+import { timezonePages, timezoneLinks, TIME_DIRS } from "./src/timezone-pages.js";   // /time/<city> and the hub /time/cities
 import { createI18n } from "./i18n/build.mjs";   // translated copies of the pages in the scope of i18n/config.mjs (public/<lang>/...), hreflang links, language menu
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -61,7 +62,7 @@ for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_O
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
 const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "airfc", "snow",
-  "atlas", "geotools", "elections", "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
+  "atlas", "geotools", "flighttools", "places", "statestats", "elections", "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -233,7 +234,7 @@ function scriptsFor(page, pro) {
   if (ids.includes("satellites")) tags.push('<script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js" integrity="' + SATJS + '" crossorigin="anonymous"></script>');
   if (need.has("radar")) tags.push('<script src="/js/radar-smooth.js"></script>');
   tags.push('<script src="/js/core.js"></script>');
-  for (const f of files) { if (f === "geotools") tags.push('<script src="/js/geomath.js"></script>'); tags.push('<script src="/js/layers/' + f + '.js"></script>'); }
+  let gm = false; for (const f of files) { if ((f === "geotools" || f === "flighttools") && !gm) { gm = true; tags.push('<script src="/js/geomath.js"></script>'); } if (f === "flighttools") tags.push('<script src="/js/geomath2.js"></script>'); tags.push('<script src="/js/layers/' + f + '.js"></script>'); }
   tags.push('<script src="/js/basemaps.js"></script>');   // the base map tabs (Map | Light | Dark | Satellite): after core.js and the layer files
   tags.push('<script src="/js/alerts.js" defer></script>');
   tags.push('<script src="/js/fader.js" defer></script>');   // the Data opacity slider in the map controls (every map page, default 75%)   // the Alerts bell (web push) under the base map button
@@ -337,7 +338,7 @@ function mapPage(p) {
   return renderMap({
     slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, on: p.on, view: p.view, params: p.params, ads: p.ads, hidden: p.hidden,
     og: p.slug, ogAlt: p.title + " on Earthdar", crumbs: [[cat.name, "/" + cat.slug]], about, faq, lists, related: related.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
-    topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + satLinks(p.slug, linksHtml) + cameraLinks(p.slug, linksHtml) + belowHtml(p.slug, { root, esc }) + SEVERE.belowHtml(p.slug, esc), gear: GEAR[p.slug],
+    topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + satLinks(p.slug, linksHtml) + cameraLinks(p.slug, linksHtml) + timezoneLinks(p.slug, linksHtml) + belowHtml(p.slug, { root, esc }) + SEVERE.belowHtml(p.slug, esc), gear: GEAR[p.slug],
     extraHead: SEASONAL_SLUGS.has(p.slug) ? ['<link rel="stylesheet" href="/css/seasonal.css">'] : p.slug === "severe-weather-outlook" ? ['<link rel="stylesheet" href="/css/severe.css">'] : [],
   });
 }
@@ -544,7 +545,7 @@ function urlset(items) {
     items.map((i) => "  <url><loc>" + url(i.loc) + "</loc>" + alt(i) + "<lastmod>" + i.mod + "</lastmod><priority>" + i.pri + "</priority></url>").join("\n") + "\n</urlset>\n";
 }
 let WATER_SITEMAP = [];    // filled by the tap water pages below
-let AURORA_SITEMAP = [], CAMERA_SITEMAP = [];   // filled by the aurora pages below
+let AURORA_SITEMAP = [], CAMERA_SITEMAP = [], TIME_SITEMAP = [];   // filled by the aurora pages below
 let TECH_SITEMAP = [];   // filled by the technology pages below
 let GARDEN_SITEMAP = [];   // filled by the growing zone pages below
 function sitemaps() {
@@ -562,6 +563,7 @@ function sitemaps() {
     .concat(AURORA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(WATER_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(CAMERA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
+    .concat(TIME_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(GARDEN_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(TECH_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(satSitemapItems(item));   // satellite passes; the aurora hubs and city pages (src/aurora-pages.js)
@@ -608,6 +610,8 @@ put("solar-eclipses/upcoming.html", hubPage("solar-eclipses/upcoming", eclipseHu
 { const wt = waterPages({ tpl, fill, catTabs, head, BRAND, FOOT, tail, MARK, crumbsLd, faqLd, url, SITE }); for (const [rel, html] of wt.files) put(rel, html); WATER_SITEMAP = wt.sitemap; }   // src/water-pages.js
 // the speed camera and license plate camera city pages and hubs (src/cameras-pages.js)
 { const cp = cameraPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of cp.files) put(rel, html); CAMERA_SITEMAP = cp.sitemap; }
+// the current time city pages and their hub (src/timezone-pages.js)
+{ const tp = timezonePages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of tp.files) put(rel, html); TIME_SITEMAP = tp.sitemap; }
 { const gp = gardenPages({ renderMap, head, tpl, fill, catTabs, pageBySlugLocal, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of gp.files) put(rel, html); GARDEN_SITEMAP = gp.sitemap; }   // src/garden-pages.js
 { const tp = techPages({ tpl, fill, catTabs, head, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of tp.files) put(rel, html); TECH_SITEMAP = tp.sitemap; }   // src/tech-pages.js
 // the visible-pass city pages (src/sat-pages.js), and the removal of one whose city left the list
@@ -622,7 +626,7 @@ changed += I18N.finish(write);   // the browser dictionaries (public/i18n/<lang>
 fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + "\n");
 
 // remove generated pages that are no longer in the catalog (and sitemaps that are no longer needed)
-for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses", ...AURORA_DIRS, ...WATER_DIRS, ...CAMERA_DIRS, ...GARDEN_DIRS, ...TECH_DIRS, ...I18N.dirs(OUT)]) {
+for (const dir of ["", "radar", "meteor-showers", "solar-eclipses", "solar-eclipses/2027-08-02", "lunar-eclipses", ...AURORA_DIRS, ...WATER_DIRS, ...CAMERA_DIRS, ...TIME_DIRS, ...GARDEN_DIRS, ...TECH_DIRS, ...I18N.dirs(OUT)]) {
   if (!fs.existsSync(path.join(OUT, dir))) continue;
   for (const f of fs.readdirSync(path.join(OUT, dir))) {
     const rel = dir ? dir + "/" + f : f;
