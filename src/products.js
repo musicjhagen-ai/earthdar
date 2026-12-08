@@ -72,7 +72,7 @@ export const PRODUCTS = {
     absorbs: { stations: "self" } },
   // ================================================================ WEATHER, forecast (NOAA GFS)
   wind: { label: "Wind", section: "Forecast", std: true, tip: "Wind forecast as moving particles, next days",
-    auto: "Single source (NOAA GFS). Views are the same model at different heights and strengths.",
+    auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Views are the same model at different heights and strengths.",
     views: [
       { key: "surface", label: "Surface", layers: ["wind"], tip: "Wind speed and direction near the ground" },
       { key: "gusts", label: "Gusts", layers: ["gusts"], tip: "The strongest puffs: what a gale feels like" },
@@ -80,7 +80,7 @@ export const PRODUCTS = {
     ],
     absorbs: { wind: "view surface", gusts: "view gusts", jet: "view jet" } },
   temperature: { label: "Temperature", section: "Forecast", std: true, tip: "Temperature forecast, next days",
-    auto: "Single source (NOAA GFS). Views are different ways to read the same air.",
+    auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Views are different ways to read the same air.",
     views: [
       { key: "air", label: "Air", layers: ["temp"], tip: "Air temperature 2 m above the ground" },
       { key: "feels", label: "Feels like", layers: ["feels"], tip: "Wind chill when cold, heat index when hot" },
@@ -90,7 +90,7 @@ export const PRODUCTS = {
     ],
     absorbs: { temp: "view air", feels: "view feels", dewpoint: "view dew", humidity: "view humidity", heat: "view heat" } },
   precip: { label: "Rain & Snow", section: "Forecast", std: true, tip: "Rain and snow forecast, next days (not the radar)",
-    auto: "Single source (NOAA GFS). Radar shows rain now; this shows rain days ahead.",
+    auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Radar shows rain now; this shows rain days ahead.",
     views: [
       { key: "rain", label: "Rain", layers: ["rain"], tip: "Rain, snow or mixed: hourly rate and 3-hour totals" },
       { key: "snowdepth", label: "Snow depth", layers: ["snowdepth"], tip: "How deep the snow will lie" },
@@ -99,14 +99,14 @@ export const PRODUCTS = {
     ],
     absorbs: { rain: "view rain", snowdepth: "view snowdepth", snowlevel: "view snowlevel", cape: "view storms" } },
   cloudfc: { label: "Clouds", section: "Forecast", std: true, tip: "Cloud forecast, next days",
-    auto: "Single source (NOAA GFS). Observed clouds from satellites stay in Extras.",
+    auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Observed clouds from satellites stay in Extras.",
     views: [
       { key: "cover", label: "Cloud cover", layers: ["cloudcover"], tip: "How much of the sky is covered" },
       { key: "fog", label: "Fog", layers: ["visibility"], tip: "Visibility, fog risk and cloud base height" },
     ],
     absorbs: { cloudcover: "view cover", visibility: "view fog" } },
   pressure: { label: "Pressure", section: "Forecast", std: true, tip: "Highs, lows and isobars, next days",
-    auto: "Single source (NOAA GFS).",
+    auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand.",
     views: [
       { key: "sea", label: "Sea level", layers: ["pressure"], tip: "Isobars, highs and lows at sea level" },
       { key: "upper", label: "500 hPa", layers: ["thickness"], tip: "Upper-air height and 1000-500 hPa thickness: where rain turns to snow" },
@@ -224,8 +224,9 @@ export const PRODUCTS = {
     sources: [
       { key: "auto", label: "Auto", tip: "Tide stations of the United States and its territories" },
       { key: "chs", label: "Canada", layers: ["ca-tides"], tip: "Canadian Hydrographic Service tide stations", box: [[-142, 41, -52, 84]], ads: false },
+      { key: "world", label: "World", layers: ["world-tides"], tip: "Tide times computed for tide gauges in 106 countries" },
     ],
-    absorbs: { tides: "auto", "ca-tides": "chs" } },
+    absorbs: { tides: "auto", "ca-tides": "chs", "world-tides": "world" } },
   buoys: { label: "Buoys", std: false, tip: "Live waves, wind and water temperature from ocean buoys", absorbs: { buoys: "self" } },
 
   // ================================================================ AIR
@@ -331,6 +332,23 @@ const FATE = fateOf();
 const NZ = [[165, -48, 179, -34]], AU = [[112, -44, 155, -9]], EURO_MED = [[-25, 30, 45, 72]], NORTH_AMERICA = [[-170, 14, -50, 75]];
 const OFFICIAL_AQ = [[-170, 17, -64, 72], [-142, 41, -52, 84], [-11, 49.5, 2.5, 61]];   // AirNow (United States), Environment Canada, UK-AIR
 
+// The forecast products with a model choice (pipeline/build-model.mjs makes the ECMWF and ICON files; public/js/layers/wind.js reads params.model of the layer).
+// view key -> the models besides GFS that have everything the layer needs (ICON has surface fields only: no jet stream, 500 hPa or thickness, stargazing).
+// A view that is not listed has no Source (snow level needs the freezing level, which neither model's open data holds).
+const BOTH = ["ecmwf", "icon"], ECMWF = ["ecmwf"];
+const MODEL_VIEWS = {
+  wind: { surface: BOTH, gusts: BOTH, jet: ECMWF },
+  temperature: { air: BOTH, feels: BOTH, dew: BOTH, humidity: BOTH, heat: BOTH },
+  precip: { rain: BOTH, snowdepth: BOTH, storms: BOTH },
+  pressure: { sea: BOTH, upper: ECMWF },
+  cloudfc: { cover: BOTH, fog: BOTH },
+};
+const MODEL_FLAT = { fireweather: BOTH, stargaze: ECMWF };   // products with one layer: the source cell sits on the product
+const MODEL_LABEL = { gfs: "GFS (NOAA)", ecmwf: "ECMWF", icon: "ICON (DWD)" };
+const MODEL_TIP = { gfs: "NOAA GFS, 25 km, new run every 6 hours", ecmwf: "ECMWF IFS, 25 km, new run every 6 hours", icon: "DWD ICON, 13 km, new run every 6 hours" };
+/** [GFS, ...models] as sources that set params.model on every layer in `layers` (GFS says so too: params are merged, so a model chosen earlier must be overwritten) */
+const modelSources = (layers, models) => ["gfs", ...models].map((m) => ({ key: m, label: MODEL_LABEL[m], tip: MODEL_TIP[m], params: Object.fromEntries(layers.map((id) => [id, { model: m }])) }));
+
 export function productFor(key, pageAds) {
   const P = PRODUCTS[key];
   const own = Object.entries(P.absorbs).filter(([, h]) => h === "self" || h === "auto").map(([id]) => id);
@@ -385,6 +403,10 @@ export function productFor(key, pageAds) {
   } else if (P.sources) throw new Error("product with sources and no Auto rule: " + key);
   else out.layers = own;
   void S;
+  if (MODEL_VIEWS[key] && out.views) {
+    out.views.forEach((v) => { const m = MODEL_VIEWS[key][v.key]; if (m) v.sources = modelSources(v.layers, m); });
+    out.keepSource = true;   // the model stays chosen when the view changes
+  } else if (MODEL_FLAT[key] && out.layers) { out.sources = modelSources(out.layers, MODEL_FLAT[key]); out.keepSource = true; }
   return JSON.parse(JSON.stringify(out));
 }
 

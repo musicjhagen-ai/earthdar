@@ -659,6 +659,7 @@
   const viewsOf = (P) => (P.views || []).filter(okAds);
   const viewOf = (P, st) => { const v = viewsOf(P); return v.find((x) => x.key === st.view) || v[0] || null; };
   const sourcesOf = (P, st) => { const v = P.multi ? null : viewOf(P, st); return ((v && v.sources) || P.sources || []).filter(okAds); };
+  const dflt = (P, st) => (sourcesOf(P, st)[0] || { key: "auto" }).key;   // the source a product opens on: its first (Auto, or GFS on the forecast models)
   const productOf = (id) => Object.keys(pst).find((k) => pst[k].on && pst[k].active.includes(id));
   /** the layer id that stands for a product in earthdar.on.<slug> (its own layer, else its first) */
   function tokenOf(key) {
@@ -692,7 +693,7 @@
     const st = pst[key] = { on: true, view: store.get(k + ".view", open.view || (viewsOf(P)[0] || {}).key), source: store.get(k + ".source", open.source || "auto"), active: [], psig: {}, resolved: "" };
     if (open.view) st.view = open.view; if (open.source) st.source = open.source;   // the page's own topic (or the link) wins over what was remembered
     if (!viewsOf(P).some((x) => x.key === st.view)) st.view = (viewsOf(P)[0] || {}).key;
-    if (!sourcesOf(P, st).some((x) => x.key === st.source)) st.source = "auto";
+    if (!sourcesOf(P, st).some((x) => x.key === st.source)) st.source = dflt(P, st);
     if (P.multi) {
       const saved = store.get(k + ".views", ""), keys = viewsOf(P).map((v) => v.key);
       st.views = (open.views || (saved ? saved.split(",") : [keys[0]])).filter((x) => keys.includes(x));
@@ -733,7 +734,7 @@
     const st = pst[key];
     if (!st || !st.on) return startProduct(key, over);
     if (P.multi) { if (!st.views.includes(f[2]) && over.views) st.views.push(f[2]); }
-    else { if (over.view) st.view = over.view; if (over.source) st.source = over.source; if (!sourcesOf(P, st).some((x) => x.key === st.source)) st.source = "auto"; }
+    else { if (over.view) st.view = over.view; if (over.source) st.source = over.source; if (!sourcesOf(P, st).some((x) => x.key === st.source)) st.source = dflt(P, st); }
     paintViews(key); applyProduct(key);
   }
 
@@ -754,7 +755,8 @@
         store.set(k + ".views", st.views.join(","));
       } else {
         if (b.dataset.v === st.view) return;
-        st.view = b.dataset.v; st.source = "auto"; store.set(k + ".view", st.view); store.set(k + ".source", "auto");
+        st.view = b.dataset.v; if (!(P.keepSource && sourcesOf(P, st).some((x) => x.key === st.source))) st.source = dflt(P, st);   // the forecast models (keepSource) stay chosen from view to view
+        store.set(k + ".view", st.view); store.set(k + ".source", st.source);
       }
       el.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(P.multi ? st.views.includes(x.dataset.v) : x === b)));
       applyProduct(key);

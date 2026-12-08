@@ -1,0 +1,24 @@
+name: ICON layers
+# Builds the newest DWD ICON global run (CC BY 4.0; wind, temperature, pressure, humidity, cloud, gusts, rain, ...) and uploads it to the R2 bucket earthdar-gfs under icon/.
+# ICON runs at 00, 06, 12 and 18 UTC; the files up to +72 h are on opendata.dwd.de about 3 h later. The build takes the newest run whose +72 h files all exist.
+# About 40 MB are read per forecast hour (one 3 MB file per variable), 1 GB for the 25 frames, in a few minutes.
+on:
+  schedule:
+    - cron: "50 3,9,15,21 * * *"
+  workflow_dispatch: {}
+concurrency: { group: icon, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: node pipeline/build-model.mjs icon --out icon-out --keep 1
+      - name: Upload to R2 (manifest last)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/upload-r2.mjs icon-out icon

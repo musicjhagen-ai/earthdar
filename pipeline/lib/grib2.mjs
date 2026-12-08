@@ -1,7 +1,9 @@
-/* Minimal pure-JS GRIB2 reader for NOAA GFS (no dependencies, runs in Node and in Cloudflare Workers).
-   Supports what GFS 0.25 degree pgrb2 files use: grid template 3.0 (lat/lon), data representation 5.0 (simple packing) and
+/* Minimal pure-JS GRIB2 reader for NOAA GFS, ECMWF open data and DWD ICON (no dependencies, runs in Node and in Cloudflare Workers).
+   Also reads 5.42 (CCSDS / AEC packing, ECMWF; lib/aec.mjs). Supports what GFS 0.25 degree pgrb2 files use: grid template 3.0 (lat/lon), data representation 5.0 (simple packing) and
    5.2 / 5.3 (complex packing, with and without spatial differencing, orders 1 and 2), no bitmap.
    Written from the WMO GRIB2 specification (Manual on Codes, FM 92). Public-domain-style: do what you like with it. */
+
+import { aecDecode } from "./aec.mjs";
 
 /** Split a buffer (one or several concatenated GRIB2 messages) into decoded fields. */
 export function readGrib2(buf) {
@@ -19,8 +21,9 @@ export function readGrib2(buf) {
     while (q < end) {
       const len = dv.getUint32(q), sec = u8[q + 4];
       if (sec === 3) {
-        f.ni = dv.getUint32(q + 30); f.nj = dv.getUint32(q + 34);
         f.gridTemplate = dv.getUint16(q + 12);
+        if (f.gridTemplate !== 0) { f.ngrid = dv.getUint32(q + 6); q += len; continue; }   // other grids (ICON's unstructured 3.101: points only, positions come from its CLAT / CLON files)
+        f.ni = dv.getUint32(q + 30); f.nj = dv.getUint32(q + 34);
         f.lat1 = sgn32(dv, q + 46) / 1e6; f.lon1 = dv.getUint32(q + 50) / 1e6;
         f.lat2 = sgn32(dv, q + 55) / 1e6; f.lon2 = dv.getUint32(q + 59) / 1e6;
         f.di = dv.getUint32(q + 63) / 1e6; f.dj = dv.getUint32(q + 67) / 1e6;
@@ -46,7 +49,7 @@ export function readGrib2(buf) {
       if (bitmap === 255) return decodeData(u8, dv, drs, dataStart, dataEnd, f.npts);
       // bitmap present (section 6, indicator 0): one bit per grid point, 1 = has a value. Points without one come back as NaN.
       if (bitmap !== 0) throw new Error("GRIB2 bitmap indicator " + bitmap + " not supported");
-      const vals = decodeData(u8, dv, drs, dataStart, dataEnd, f.npts), n = f.ni * f.nj, full = new Float32Array(n);
+      const vals = decodeData(u8, dv, drs, dataStart, dataEnd, f.npts), n = f.ni * f.nj || f.ngrid, full = new Float32Array(n);
       let k = 0;
       for (let i = 0; i < n; i++) full[i] = (u8[bmStart + (i >> 3)] >> (7 - (i & 7))) & 1 ? vals[k++] : NaN;
       return full;
@@ -92,6 +95,13 @@ function decodeData(u8, dv, q, d0, d1, npts) {
   if (tmpl === 0) {
     const br = bitReader(u8, d0);
     for (let i = 0; i < npts; i++) out[i] = (R + br.read(nbits) * scaleE) * scaleD;
+    return out;
+  }
+  if (tmpl === 42) {   // nbits 0 = a constant field (e.g. total precipitation at step 0)
+    if (nbits === 0) { out.fill(R * scaleD); return out; }
+    // CCSDS: octet 22 = flags, 23 = block size J, 24-25 = reference sample interval (in blocks)
+    const X = aecDecode(u8, d0, d1, npts, nbits, u8[q + 21], u8[q + 22], dv.getUint16(q + 23));
+    for (let i = 0; i < npts; i++) out[i] = (R + X[i] * scaleE) * scaleD;
     return out;
   }
   if (tmpl !== 2 && tmpl !== 3) throw new Error("GRIB2 packing template 5." + tmpl + " not supported");

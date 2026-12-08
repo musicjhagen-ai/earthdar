@@ -234,3 +234,21 @@ Sources (public domain): NOAA NCEI IBTrACS (ACTIVE every run, last3years when it
 and `CurrentStorms.json`, the JTWC RSS and warning texts (active West Pacific, Indian Ocean and Southern Hemisphere storms and their latest position), and USGS FDSN
 (`minmagnitude=6` and `minsig=600`, since 2024). A storm record is replaced only by a source that reaches further in time (NHC wins a tie); a storm or quake, once listed, is never removed.
 
+
+## ECMWF and ICON (the other model sources)
+
+`node pipeline/build-model.mjs ecmwf|icon [--out dir] [--run 2026120712] [--hours 0-72/3] [--keep 2]` writes the same `{run}/{product}_fNNN.png` + `latest.json` as `build-wind.mjs`
+(same products, encodings, 0.5 degree working grid, longitude 0..360, north first). `.github/workflows/ecmwf.yml` and `icon.yml` upload them to R2 under `ecmwf/` and `icon/`
+(`node pipeline/upload-r2.mjs <out> <prefix>`), the Worker serves `/data/ecmwf/*` and `/data/icon/*`, and the Source cell of the forecast products (`src/products.js`, `MODEL_VIEWS`) lets the visitor choose.
+A product a model cannot make is not in its manifest and its view has no such source.
+
+- **ECMWF IFS open data** (CC BY 4.0), 0.25 degree, `ecmwf-forecasts.s3.eu-central-1.amazonaws.com/{date}/{hh}z/ifs/0p25/oper/{date}{hh}0000-{step}h-oper-fc.grib2` + `.index` (JSON lines with `_offset`, `_length`):
+  single fields by Range request, about 5 MB per hour. On the server 6.5 to 7 h after the run (+72 h file; the 144 h of the 00 and 12 runs about 7.5 h). Fields: 10u 10v 10fg 2t 2d msl tcc lcc mcc hcc tprate tp ptype sd rsn mucape tcwv,
+  and u v 250 hPa, gh 500 and 1000 hPa. Grid 1440 x 721 starting at 180 W (rolled to 0..360 in `ecmwf-core.mjs`). Made: wind, temp, pressure, humidity (from 2t and 2d), cloud, gust (not at +0: the field is empty), rain (tprate), rain3 (tp(h) - tp(h-3)),
+  snowdepth (sd * 1000 / rsn), cape (most unstable CAPE, not surface based), jet, z500, thick, feels, dewpoint, wetbulb, cloudbase, fog, hdw, wbgt, stargaze. Snow fraction comes from the precipitation type code. Not made: thunder (no CIN), snowlevel, visibility, orog.
+- **CCSDS / AEC** (GRIB2 template 5.42): `lib/aec.mjs`, a pure-JS decoder written from CCSDS 121.0-B-3 (split options, zero blocks, second extension, uncompressed, reference samples, unsigned MSB, block 32, RSI 128). Checked bit for bit against ecCodes 2.50 (Python wheel in a scratch venv):
+  70 messages each at +6 h and +72 h (all of 2t, tp, tcc, 10u, 10v, sd, mucape, msl, tprate, ptype, the pressure levels ...) decode to identical float32 values; only the four ocean fields with a bitmap differ, where ecCodes writes 9999 and the reader writes NaN. About 50 ms per 1M-point field.
+- **DWD ICON global** (CC BY 4.0), 13 km icosahedral grid (2,949,120 cells, grid template 3.101, also CCSDS), `opendata.dwd.de/weather/nwp/v1/m/icon/p/<VAR>/r/<YYYY-MM-DDTHH:00>/s/PT<hhh>H00M.grib2`, one 3 MB file per variable and hour, on the server about 3 h after the run.
+  Cell centres from `CLAT` / `CLON` (`PT000H00M`); `icon-core.mjs` maps them to the 0.5 degree grid by nearest cell (bins of 0.5 degree, 1 s). Variables: U_10M V_10M VMAX_10M (not at +0) T_2M TD_2M RELHUM_2M PMSL CLCT CAPE_ML TOT_PREC H_SNOW (every 12 h).
+  Rain rate = TOT_PREC(h) - TOT_PREC(h-1), 3 h total = TOT_PREC(h) - TOT_PREC(h-3); the snow fraction uses the 2 m part of the GFS rule (no freezing level in the surface files). No jet, z500, thick, thunder, snowlevel, stargaze, visibility, orog.
+- R2 keeps every run uploaded (the upload script never deletes), as for GFS.

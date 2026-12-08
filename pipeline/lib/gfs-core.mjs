@@ -214,8 +214,12 @@ export async function encodeProduct(name, fields, deflate) {
 }
 
 /** Build a whole run. put(path, Uint8Array|string, contentType) stores one file under the run's folder. Returns the manifest. */
-export async function buildRun({ fetch: fetchFn, deflate, put, id, hours, products = Object.keys(PRODUCTS), parallel = 3, log = () => {} }) {
-  const phours = Object.fromEntries(products.map((p) => [p, PRODUCTS[p].static ? [hours[0]] : hours.filter((h) => hasFrame(p, h))]));
+export async function buildRun({ fetch: fetchFn, deflate, put, id, hours, products = Object.keys(PRODUCTS), parallel = 3, log = () => {}, source = null }) {
+  // source: another forecast model with the same output (lib/ecmwf-core.mjs, lib/icon-core.mjs): { loadHour(fetch, id, fh, orog), loadOrog(fetch, id, hour) | null,
+  //   has(name, fh), model, text, base, products? (the ones it can make) }. Without it this is the GFS build, unchanged.
+  const has = source && source.has ? source.has : hasFrame;
+  if (source && source.products) products = products.filter((p) => source.products.includes(p));
+  const phours = Object.fromEntries(products.map((p) => [p, PRODUCTS[p].static ? [hours[0]] : hours.filter((h) => has(p, h))]));
   const files = Object.fromEntries(products.map((p) => [p, []]));
   const bytes = Object.fromEntries(products.map((p) => [p, 0]));
   const seen = Object.fromEntries(products.map((p) => [p, [Infinity, -Infinity]]));
@@ -229,27 +233,27 @@ export async function buildRun({ fetch: fetchFn, deflate, put, id, hours, produc
     grids[name] = { nx: e.nx, ny: e.ny, lon0: 0, lat0: 90, dlon: 360 / e.nx, dlat: 180 / (e.ny - 1) };
     seen[name][0] = Math.min(seen[name][0], e.min); seen[name][1] = Math.max(seen[name][1], e.max);
   };
-  const orog = await loadOrog(fetchFn, id, hours[0]);
+  const orog = source ? (source.loadOrog ? await source.loadOrog(fetchFn, id, hours[0]) : null) : await loadOrog(fetchFn, id, hours[0]);
   for (const name of products) if (PRODUCTS[name].static) await store(name, hours[0], { orog });
   let done = 0;
   const queue = hours.slice();
   async function worker() {
     while (queue.length) {
       const fh = queue.shift();
-      const f = await loadHour(fetchFn, id, fh, orog);
-      for (const name of products) if (hasFrame(name, fh)) await store(name, fh, f);
+      const f = await (source ? source.loadHour : loadHour)(fetchFn, id, fh, orog);
+      for (const name of products) if (has(name, fh)) await store(name, fh, f);
       log(`f${String(fh).padStart(3, "0")} done (${++done}/${hours.length})`);
     }
   }
   await Promise.all(Array.from({ length: Math.min(parallel, hours.length) }, worker));
   const t0 = runDate(id).getTime();
   const manifest = {
-    model: "NOAA GFS 0.25 degree", source: "NOAA/NCEP Global Forecast System (public domain), via the NOAA Open Data Dissemination bucket",
+    model: source ? source.model : "NOAA GFS 0.25 degree", source: source ? source.text : "NOAA/NCEP Global Forecast System (public domain), via the NOAA Open Data Dissemination bucket",
     run: runDate(id).toISOString(), runId: id, generated: new Date().toISOString(),
     hours, times: hours.map((h) => new Date(t0 + h * 3600000).toISOString()),
     gridNote: "every product has its own grid: rows run north to south from lat0, columns west to east from lon0 (0..360, wrap around). A product with its own hours list has fewer frames: use the newest one at or before the clock time (the first one if none).",
-    base: `/data/gfs/${id}/`,
-    products: Object.fromEntries(products.map((p) => [p, {
+    base: source ? source.base + id + "/" : `/data/gfs/${id}/`,
+    products: Object.fromEntries(products.filter((p) => files[p].some(Boolean)).map((p) => [p, {
       enc: PRODUCTS[p].enc, unit: PRODUCTS[p].unit, grid: grids[p], range: PRODUCTS[p].range, quantum: PRODUCTS[p].quantum, comps: PRODUCTS[p].comps,
       hours: phours[p].length === hours.length ? undefined : phours[p], static: PRODUCTS[p].static || undefined,
       seen: seen[p].map((x) => +x.toFixed(2)), files: files[p], bytes: bytes[p], label: PRODUCTS[p].label,

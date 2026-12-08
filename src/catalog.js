@@ -220,6 +220,7 @@ export const LAYERS = {
   surf:       { cat: "ocean", label: "Surf Spots", title: "Surf Spots and Surf Forecast", ads: true },
   tides:      { cat: "ocean", label: "Tide Stations", title: "Tide Times and Tide Stations (NOAA)", ads: true },
   "ca-tides": { cat: "ocean", label: "Canada Tides", title: "Canada Tide Stations (Canadian Hydrographic Service)", region: [-142, 41, -52, 84], ads: false, noCommercial: true },   // CHS licence forbids commercial use
+  "world-tides": { cat: "ocean", label: "World Tides", title: "World Tide Stations (computed tide times)", ads: true },   // TICON-4 constants (DGFI-TUM, CC BY 4.0, doi 10.17882/109129); tide times computed in the browser (public/js/tide-predict.js); CMEMS, UZ, CV and Canadian MEDS records left out (pipeline/tides/build-tides.mjs)
   buoys:      { cat: "ocean", label: "Ocean Buoys", title: "Ocean Buoys: Waves, Wind and Water Temperature", ads: true },
   seaice:     { cat: "ocean", label: "Sea Ice", title: "Sea Ice Concentration and Extent", ads: true },
   chlorophyll: { cat: "ocean", label: "Chlorophyll", title: "Ocean Chlorophyll from Satellite", ads: true },
@@ -267,6 +268,7 @@ export const LAYER_FILES = {
   reference: ["plates", "timezones", "landcover"],
   ocean: ["waves", "swell", "waveperiod", "surf"],
   "ocean-tides": ["tides", "ca-tides", "buoys"],
+  "tides-world": ["world-tides"],
   "ocean-gibs": ["seaice", "chlorophyll", "salinity"],
   niche: ["coralheat", "mheatwave", "seafloor", "glaciers", "aquifers", "faults-us", "seasurvey", "landslide-risk"],
   warnings: ["warnings"],
@@ -573,8 +575,15 @@ const PAGE_DEFS = [
     keywords: "surfing surf report waves beach break reef point swell tide wind offshore onshore surfer forecast map spots near me" },
   { slug: "tides", title: "Tide Times and Tide Stations", seoTitle: "Tide Times and Tide Chart: Tide Station Map | Earthdar", menu: "Tides", cat: "ocean", tag: "Click",
     description: "Tide times and tide charts: heights and a two-day tide curve for thousands of NOAA stations in the US and territories, with Canadian stations.",
-    layers: ["tides"], extras: ["ca-tides", "waves", "surf", "buoys"], view: { center: [-96, 38], zoom: 3.4 },
+    layers: ["tides"], extras: ["ca-tides", "world-tides", "waves", "surf", "buoys"], view: { center: [-96, 38], zoom: 3.4 },
     keywords: "high tide low tide tide table tide chart noaa co-ops chs canada coast harbor port times near me today map" },
+  { slug: "canada-tides", noAds: true, title: "Canada Tide Times and Tide Stations", seoTitle: "Canada Tide Times: Tide Tables for Canadian Ports | Earthdar", menu: "Canada Tides", cat: "ocean", tag: "Click",
+    description: "Canada tide times and tide charts: high and low water and a two-day tide curve for tide stations in British Columbia, Quebec and Atlantic Canada.",
+    layers: ["world-tides"], extras: ["ca-tides", "tides", "waves", "buoys"], view: { center: [-96, 56], zoom: 2.6 } },   // noAds: the Canadian gauges are Fisheries and Oceans Canada records (Joe, 2026-12-07)
+  { slug: "world-tides", title: "World Tide Times and Tide Stations", seoTitle: "World Tide Times: Tide Tables for Ports Worldwide | Earthdar", menu: "World Tides", cat: "ocean", tag: "Click",
+    description: "World tide times and tide charts: high and low water and a two-day tide curve for tide stations in Europe, Asia, Australia, Africa and the Americas.",
+    layers: ["world-tides"], extras: ["tides", "waves", "surf", "buoys"], view: { center: [10, 30], zoom: 1.8 },
+    keywords: "world tide times tide tables high tide low tide ports harbors europe japan australia uk france germany tide chart map" },
   { slug: "buoys", title: "Live Ocean Buoys Map", seoTitle: "NOAA Buoy Map: Live Ocean Buoy Data | Earthdar", menu: "Buoys", cat: "ocean", tag: "Live",
     description: "NOAA buoy map: live wave height, wind and water temperature from NOAA ocean buoys and coastal stations around the world, plus tsunami buoys.",
     layers: ["buoys"], extras: ["waves", "sst", "tides", "storms"], view: { center: [-100, 30], zoom: 2.6 },

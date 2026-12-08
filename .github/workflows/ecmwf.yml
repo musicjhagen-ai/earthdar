@@ -1,0 +1,24 @@
+name: ECMWF layers
+# Builds the newest ECMWF IFS open-data run (CC BY 4.0; wind, temperature, pressure, humidity, cloud, gusts, rain, ...) and uploads it to the R2 bucket earthdar-gfs under ecmwf/.
+# IFS runs at 00, 06, 12 and 18 UTC; the files up to +72 h are on data.ecmwf.int and its AWS mirror about 6.5 to 7 h later (the full 144 h of the 00/12 runs about 7.5 h).
+# The build takes the newest run whose +72 h file exists, so a run that is late is simply picked up by the next schedule.
+on:
+  schedule:
+    - cron: "50 6,12,18,0 * * *"
+  workflow_dispatch: {}
+concurrency: { group: ecmwf, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: node pipeline/build-model.mjs ecmwf --out ecmwf-out --keep 1
+      - name: Upload to R2 (manifest last)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: node pipeline/upload-r2.mjs ecmwf-out ecmwf

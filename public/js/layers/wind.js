@@ -12,6 +12,11 @@
   const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const US = /^en-US/i.test(navigator.language || "");
   const ATTR = 'Model: <a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/" target="_blank" rel="noopener">NOAA GFS</a>';
+  // the other forecast models of the Source cell (src/products.js), built by pipeline/build-model.mjs into the same format; a layer's ctx.params.model names one
+  const MODELS = {
+    ecmwf: { url: "/data/ecmwf/latest.json", attr: '© <a href="https://www.ecmwf.int/" target="_blank" rel="noopener">ECMWF</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>' },
+    icon: { url: "/data/icon/latest.json", attr: 'Data: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst (DWD)</a>' },
+  };
 
   /* ---------- units ---------- */
   const UNITS = {
@@ -69,10 +74,17 @@
     for (let i = 0; i < P.hours.length; i++) if (P.hours[i] <= t) k = i;
     return k;
   }
+  /** The manifest a layer draws from: the model chosen in its product's Source cell (ctx.params.model) when its data is there and holds what the layer needs
+      (need(man) -> bool); otherwise NOAA GFS (or the layer's own def.manifest), without a word. Returns { man, attr } (attr: the credit of the data in use). */
+  async function pickManifest(ctx, def, need) {
+    const m = MODELS[ctx.params && ctx.params.model];
+    if (m && !def.manifest) { try { const man = await manifest(m.url); if (need(man)) return { man, attr: m.attr }; } catch (e) { /* no such data (yet): GFS */ } }
+    return { man: await manifest(def.manifest), attr: def.attr };
+  }
   const frameCache = new Map();
   let cacheBytes = 0;
   function getFrame(man, prod, idx) {
-    const key = man.runId + "/" + prod + "/" + idx;
+    const key = man.base + prod + "/" + idx;   // the base holds the model and the run: GFS and ECMWF runs can have the same id
     if (frameCache.has(key)) { const v = frameCache.get(key); frameCache.delete(key); frameCache.set(key, v); return v.p; }
     const e = { p: null, bytes: 0 };
     e.p = decodeFrame(man, prod, idx).then((g) => { e.bytes = g.d.byteLength; cacheBytes += e.bytes; return g; });
@@ -148,8 +160,9 @@
   const LAPSE = 0.0065;   // K per m
   /** Real ground height of a point against the height of the model grid there. Returns { h (m), hg (m, model terrain), dT (K to add to a model temperature, 6.5 K/km), tK (model 2 m temperature, K) } or null. */
   async function elevInfo(man, ll, ci) {
-    if (!man.products.orog) return null;
-    const [h, og] = await Promise.all([demHeight(ll.lng, ll.lat), getFrame(man, "orog", 0)]);
+    let om = man;
+    if (!man.products.orog) { try { om = await manifest(); } catch (e) { return null; } if (!om.products.orog) return null; }   // a model without terrain height: the GFS one is close enough for the 6.5 K/km correction
+    const [h, og] = await Promise.all([demHeight(ll.lng, ll.lat), getFrame(om, "orog", 0)]);
     if (h == null) return null;
     const hg = sample(og, ll.lng, ll.lat, [0])[0];
     let tK = null;
@@ -289,7 +302,7 @@
       id: def.id, cat: def.cat || "weather", label: def.label, kind: "overlay", help: def.help,
       async on(ctx) {
         loadPrefs(ctx.store);
-        let man; try { man = await manifest(); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
+        let man, attr; try { ({ man, attr } = await pickManifest(ctx, def, (m) => !!m.products[def.prod])); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
         if (!ctx.isOn() || ctx.state.dead) return;
         if (!man.products[def.prod]) { ctx.notice("This layer needs the newer forecast data"); return; }
         const map = ctx.map, s = ctx.state, vmax = def.vmax;
@@ -402,7 +415,7 @@
         if (!REDUCED) raf = requestAnimationFrame(frame);
 
         // attribution (the particles are not a map source)
-        addAttr(map, "gfs-attr-" + def.id);
+        addAttr(map, "gfs-attr-" + def.id, attr);
 
         const member = {
           async show(i, tok) {
@@ -549,7 +562,7 @@
       id: def.id, cat: def.cat || "weather", label: def.label, kind: "field", help: def.help,
       async on(ctx) {
         loadPrefs(ctx.store);
-        let man; try { man = await manifest(def.manifest); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
+        let man, attr; try { ({ man, attr } = await pickManifest(ctx, def, (m) => modes.some((x) => m.products[x.prod]))); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
         if (!ctx.isOn() || ctx.state.dead) return;
         const avail = modes.filter((m) => man.products[m.prod]);
         if (!avail.length) { ctx.notice("This layer needs the newer forecast data"); return; }
@@ -560,7 +573,7 @@
         const cv = document.createElement("canvas"); cv.width = cv.height = SZ;
         const COORDS = [[-180, MAXLAT], [180, MAXLAT], [180, -MAXLAT], [-180, -MAXLAT]];
         map.addSource(srcId, { type: "image", url: BLANK, coordinates: COORDS });
-        addAttr(map, "gfs-attr-" + def.id, def.attr);
+        addAttr(map, "gfs-attr-" + def.id, attr);
         map.addLayer({ id: srcId, type: "raster", source: srcId, paint: { "raster-opacity": def.opacity, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
         s.srcId = srcId;
         let grid = null, validDate = null, extra = null;
