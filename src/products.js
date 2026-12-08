@@ -295,6 +295,14 @@ export const PRODUCTS = {
   plates: { label: "Plates", std: false, tip: "Tectonic plates and how their edges move", absorbs: { plates: "self" } },
   timezones: { label: "Time Zones", std: false, tip: "Time zones with a live clock for each", absorbs: { timezones: "self" } },
   landcover: { label: "Land Cover", std: false, tip: "Forest, crops, grass, cities at 10 m", absorbs: { landcover: "self" } },
+  countries: { label: "Countries", std: false, tip: "Every country: click for capital, population and area", absorbs: { countries: "self" } },
+  continents: { label: "Continents", std: false, tip: "The continents and the five oceans", absorbs: { continents: "self" } },
+  "us-states": { label: "US States", std: false, tip: "The 50 states and their capitals", absorbs: { "us-states": "self" } },
+  "india-states": { label: "India States", std: false, tip: "India's states, union territories and capitals", absorbs: { "india-states": "self" } },
+  latlng: { label: "Lat Lng Finder", std: false, tip: "Click the map for latitude and longitude", absorbs: { latlng: "self" } },
+  distance: { label: "City Distance", std: false, tip: "Distance and flight time between two places", absorbs: { distance: "self" } },
+  antipodes: { label: "Antipodes", std: false, tip: "The point on the opposite side of the Earth", absorbs: { antipodes: "self" } },
+  truesize: { label: "True Size", std: false, tip: "Drag a country to compare its true size", absorbs: { truesize: "self" } },
 };
 
 SEASONAL.extendProducts(PRODUCTS);   // the White Christmas, Extremes and Snowfall rows (src/seasonal.js)

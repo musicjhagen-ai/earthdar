@@ -61,7 +61,7 @@ for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_O
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
 const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "airfc", "snow",
-  "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
+  "atlas", "geotools", "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -233,7 +233,7 @@ function scriptsFor(page, pro) {
   if (ids.includes("satellites")) tags.push('<script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js" integrity="' + SATJS + '" crossorigin="anonymous"></script>');
   if (need.has("radar")) tags.push('<script src="/js/radar-smooth.js"></script>');
   tags.push('<script src="/js/core.js"></script>');
-  for (const f of files) tags.push('<script src="/js/layers/' + f + '.js"></script>');
+  for (const f of files) { if (f === "geotools") tags.push('<script src="/js/geomath.js"></script>'); tags.push('<script src="/js/layers/' + f + '.js"></script>'); }
   tags.push('<script src="/js/basemaps.js"></script>');   // the base map tabs (Map | Light | Dark | Satellite): after core.js and the layer files
   tags.push('<script src="/js/alerts.js" defer></script>');
   tags.push('<script src="/js/fader.js" defer></script>');   // the Data opacity slider in the map controls (every map page, default 75%)   // the Alerts bell (web push) under the base map button
