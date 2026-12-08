@@ -103,3 +103,26 @@ Research (three agents, pages read 2026-12-07):
   one: MeteoAlarm, GDACS, EFFIS, WMO Severe Weather Information Centre, KNMI, FIRMS, CAMS. Credited by none found: Hong Kong Observatory,
   Canadian tides, road-agency cameras, PSK Reporter, Launch Library 2, adsb.lol. Ideas from them: DWD ICON and ECMWF open data as a
   second forecast model; national radars taken directly (what RainViewer, Windy and Ventusky do); xTide-style computed tides for Canada.
+
+## Round 3, 2026-12-07 (evening)
+
+Done: MeteoAlarm (34 feeds) and AEMET flagged ad-safe, World Warnings carries ads; the warning detail shows the national service, "Issued",
+the MeteoAlarm source and time-delay notice and the meteoalarm.org link. Open: MeteoAlarm asks for under 5 minutes behind on average and
+never over 10; our cron reaches a feed every 8 to 20 minutes (8 feeds a minute on the free Workers plan). Workers Paid ($5 a month) lifts
+that limit. Flights: hidden tabs stop asking, and the radius goes in steps of 25 nm so viewers share cached answers.
+Search tab: the 7-day prediction is replaced by one next-day guess (newest day plus the average daily change of the last 7 days).
+
+Flights, other free sources: OpenSky, adsb.fi and airplanes.live forbid ad-supported use on their free tiers (earlier audit). The big sites
+run their own receiver networks. adsb.lol gives a feeder key (7,200 requests a day, free) to anyone who runs a receiver: a USB radio
+dongle and antenna on a Raspberry Pi or an always-on PC.
+
+Forecast models (licenses read 2026-12-07): ECMWF open data is CC BY 4.0, "may be redistributed and used commercially"; 0.25 degrees,
+four runs a day, single variables by byte range from the .index file; packed with CCSDS, which our own GRIB reader (pipeline/lib/grib2.mjs)
+does not read, so the Action needs ecCodes to repack. DWD ICON: CC BY 4.0 only; new path layout /weather/nwp/v1/m/<model>/p/<VAR>/r/<run>/s/PT###H00M.grib2;
+global grid is icosahedral (needs remapping, CLAT/CLON files given), ICON-EU has a regular grid at 6.5 km. Build order: ECMWF first
+(same grid as GFS), ICON-EU second, ICON global last. Not started.
+
+Tides: XTide adds up harmonic constituents per station; its US data is public domain, its other stations non-commercial. Open routes for
+computed tides anywhere: EOT20 (CC BY 4.0, 1/8 degree, 17 constituents), FES2014/FES2022 (AVISO: "for all purposes (scientific, commercial)"),
+TICON-4 tide-gauge constants (mostly CC BY 4.0, a few NC). TPXO needs a commercial license. CHS licence condition 4 does bar commercial
+derivative products. Not started.
