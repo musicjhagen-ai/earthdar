@@ -391,7 +391,7 @@ function cityText(c, r) {
   const radar = r.kind === "ground"
     ? "Rain over " + c.name + " on this map comes from " + r.source + ", shown as the last 2 hours of observed radar and the next 30 minutes of forecast."
     : The(c.country) + " has no open national radar feed here, so rain over " + c.name + " is a satellite-based estimate from NOAA: coarser and later than ground radar, but it covers the whole country.";
-  return [lead + " " + radar, "The map opens on " + c.name + " (time zone " + c.tz.replace(/_/g, " ") + "). " + "Click anywhere on the map for the forecast at that spot, or switch Radar to Next 2 hours to see where the rain is heading."];
+  return [lead + " " + radar, "The map opens on " + c.name + " (time zone " + c.tz.replace(/_/g, " ") + "). " + "Click anywhere on the map for the forecast at that spot, or play the loop to see where the rain is heading."];
 }
 function cityPage(c) {
   const r = radarOf(c.cc), region = r.region;
