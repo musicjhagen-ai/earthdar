@@ -23,12 +23,11 @@ export const PRODUCTS = {
   // ================================================================ WEATHER, live
   // ONE radar picture (Joe, 2026-12-07: "I don't understand why I would have two options for radar sources at once"): Auto is the world composite alone.
   // It used to lay the national 1 km pictures over the world loop: two pictures in two color schemes on one map, and the top one vanished when the loop played.
-  // The 2-hour rain forecast ("Rain Soon" until 2026-12-07) is the second view of Radar, so the two rain pictures are never on the map together.
+  // The 2-hour rain forecast ("Rain Soon", then "Next 2 hours") was taken off Radar on 2026-12-08 (Joe: lower resolution than the radar, so it looked cheap and redundant); its layer file stays, unused.
   radar: { label: "Radar", section: "Live", std: true, tip: "Rain and snow now, with the last 2 hours and the next 30 minutes",
     auto: "The world composite: the national radars of the United States, Europe, Japan, Taiwan, the Philippines and Malaysia in one picture, and satellite-derived rain where no radar exists (60 S to 70 N), with the loop. National 1 km (United States, Canada, Germany, Japan; latest picture only) is a source to choose by hand, redrawn in the same colors. Satellite rain (IMERG) is never picked: it is 10 km and 6 hours late.",
     views: [
       { key: "live", label: "Live", layers: ["radar"], tip: "Rain and snow now: the last 2 hours and the next 30 minutes" },
-      { key: "next", label: "Next 2 hours", layers: ["nowcast"], tip: "Where the rain is heading in the next 2 hours. Click a place for its minute-by-minute timeline" },
     ],
     sources: [   // of the Live view
       { key: "auto", label: "Auto", tip: "One radar picture for the whole world, with the loop" },
@@ -36,7 +35,7 @@ export const PRODUCTS = {
       { key: "hk", label: "Hong Kong", layers: ["hk-rain"], tip: "Hong Kong Observatory rain forecast for the next 2 hours on a 1 km grid", box: [[112.5, 21, 116, 24]], ads: false },
       { key: "sg", label: "Singapore", layers: ["sg-rain"], tip: "Singapore rain gauges and the 2-hour forecast by area", box: [[102.5, 0.5, 105.2, 2.3]] },
     ],
-    absorbs: { radar: "auto", hdradar: "national", nowcast: "view next", "hk-rain": "hk", "sg-rain": "sg" } },
+    absorbs: { radar: "auto", hdradar: "national", "hk-rain": "hk", "sg-rain": "sg" } },
   satellite: { label: "Satellite", section: "Live", std: true, tip: "Live pictures of the clouds from space",
     auto: "Picks the satellite whose view of the Earth is centered nearest to the middle of the map: GOES-East (75 W) for the Americas and the Atlantic, GOES-West (137 W) for the Pacific coast, Himawari (140 E) for Asia, Australia and the western Pacific. Europe and Africa are on the edge of GOES-East and Himawari (a Meteosat source would fix this; EUMETSAT needs a key). True color: VIIRS (the sharpest).",
     views: [

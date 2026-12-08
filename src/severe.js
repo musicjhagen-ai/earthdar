@@ -58,7 +58,7 @@ SEVERE.GEAR = { "severe-weather-outlook": "storm" };   // public/js/gear.js: NOA
 // links from existing maps to the new one: page slug -> slugs put first in its "Related maps"
 SEVERE.BACKLINKS = {
   radar: ["severe-weather-outlook"], "hd-radar": ["severe-weather-outlook"], "us-weather-radar": ["severe-weather-outlook"], "weather-alerts": ["severe-weather-outlook"],
-  "thunderstorm-risk": ["severe-weather-outlook"], "rain-next-2-hours": ["severe-weather-outlook"], "weather-warnings": ["severe-weather-outlook"], "north-america-weather-warnings": ["severe-weather-outlook"],
+  "thunderstorm-risk": ["severe-weather-outlook"], "weather-warnings": ["severe-weather-outlook"], "north-america-weather-warnings": ["severe-weather-outlook"],
   hurricanes: ["severe-weather-outlook"], "wind-gusts": ["severe-weather-outlook"], "canada-weather-alerts": ["severe-weather-outlook"],
   "severe-weather-outlook": ["weather-alerts", "radar", "hd-radar", "thunderstorm-risk"],
 };

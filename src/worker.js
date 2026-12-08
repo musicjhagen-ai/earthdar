@@ -264,6 +264,9 @@ const OK_ORIGIN = /^https?:\/\/(?:(?:www\.)?earthdar\.com|localhost(?::\d+)?|127
 export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
+    // pages taken down (Joe, 2026-12-08): their address goes to the page that does the job better
+    const gone = /^((?:\/[a-z]{2})?)\/rain-next-2-hours\/?$/.exec(path);
+    if (gone) return Response.redirect(new URL(gone[1] + "/radar", request.url).toString(), 301);
     const guarded = path.startsWith("/api/") || path.startsWith("/data/");
     if (guarded && request.headers.get("sec-fetch-site") === "cross-site") return new Response("Forbidden", { status: 403 });
     const res = await inner.fetch(request, env, ctx);

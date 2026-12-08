@@ -61,7 +61,7 @@ const FILE_OF = {};
 for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_OF[id] = f;
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
-const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "nowcast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "airfc", "snow",
+const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "airfc", "snow",
   "atlas", "geotools", "flighttools", "places", "statestats", "waterclimate", "health", "hazardhistory", "outdoors", "energy", "civic", "elections", "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
 
@@ -401,8 +401,8 @@ function cityPage(c) {
   let description = c.name + " weather radar: live rain and snow map for " + c.name + ", " + (c.region ? c.region + ", " : "") + c.country + ", with a 30-minute forecast and the next 24 hours.";
   if (description.length > 155) description = c.name + " weather radar: live rain and snow map for " + c.name + ", " + c.country + ", with a 30-minute forecast and the next 24 hours.";
   if (description.length > 155) description = c.name + " weather radar: live rain and snow map with a 30-minute forecast and the next 24 hours.";
-  const extras = [].concat(r.hd ? ["hdradar"] : [], region ? region.extras.filter((id) => id !== "hdradar" && LAYERS[id] && !["storms", "satellite", "satrain"].includes(id)) : ["nowcast", "forecast"]);
-  if (!extras.includes("nowcast")) extras.push("nowcast"); if (!extras.includes("forecast")) extras.push("forecast");
+  const extras = [].concat(r.hd ? ["hdradar"] : [], region ? region.extras.filter((id) => id !== "hdradar" && LAYERS[id] && !["storms", "satellite", "satrain"].includes(id)) : ["forecast"]);
+  if (!extras.includes("forecast")) extras.push("forecast");
   const parent = pageBySlugLocal(r.page), about = cityText(c, r);
   const faq = [
     ["Is there a live weather radar for " + c.name + "?", r.kind === "ground" ? "Yes. This map shows live rain and snow radar over " + c.name + " from " + r.source + "." : "This map shows a satellite-based rain estimate over " + c.name + ", because " + the(c.country) + " has no open national radar feed here."],
