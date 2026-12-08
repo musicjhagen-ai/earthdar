@@ -152,6 +152,7 @@
     legendEl.hidden = !has(legendEl);
     barEl.hidden = !(has(slot.time) || has(slot.ctl) || (!slot.chip.hidden && phone()));
     rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px");
+    rootStyle.setProperty("--dock-h", bottomEl.offsetHeight + "px");   // also here: the observer below can miss the first size, and the phone panel sits above the dock
   };
   if (window.ResizeObserver) {
     new ResizeObserver(() => { rootStyle.setProperty("--dock-h", bottomEl.offsetHeight + "px"); rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px"); pad(); }).observe(bottomEl);

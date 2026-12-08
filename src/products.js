@@ -314,6 +314,13 @@ export const PRODUCTS = {
   "airports-world": { label: "World Airports", std: false, tip: "Airports with scheduled service: search by code or name", absorbs: { "airports-world": "self" } },
   "flight-path": { label: "Flight Path", std: false, tip: "Great-circle route between airports with distance and time", absorbs: { "flight-path": "self" } },
   "flight-duration": { label: "Flight Duration", std: false, tip: "Flight-time rings around an airport and the airports in each band", absorbs: { "flight-duration": "self" } },
+  "power-plants": { label: "Power Plants", std: false, tip: "Power plants of the world by fuel and capacity", absorbs: { "power-plants": "self" } },
+  "nuclear-plants": { label: "Nuclear Plants", std: false, tip: "Nuclear plants: operating, building, shut down", absorbs: { "nuclear-plants": "self" } },
+  "wind-farms": { label: "Wind Farms", std: false, tip: "Wind farms sized by capacity", absorbs: { "wind-farms": "self" } },
+  "solar-farms": { label: "Solar Farms", std: false, tip: "Solar farms sized by capacity", absorbs: { "solar-farms": "self" } },
+  "congress-districts": { label: "Congress Districts", std: false, tip: "US House districts by party, 119th Congress", absorbs: { "congress-districts": "self" } },
+  "zip-codes": { label: "ZIP Codes", std: false, tip: "Find a ZIP code: place, county, population", absorbs: { "zip-codes": "self" } },
+  "area-codes": { label: "Area Codes", std: false, tip: "US area codes by place and state", absorbs: { "area-codes": "self" } },
 };
 
 SEASONAL.extendProducts(PRODUCTS);   // the White Christmas, Extremes and Snowfall rows (src/seasonal.js)
