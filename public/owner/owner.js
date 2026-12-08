@@ -271,7 +271,7 @@ import { createSearch } from "./search.js";
     // "actual" from what today really has so far (the black dot), also when that is below the prediction (in "pace" mode before a quarter of the day it moves the line only once above)
     const canPace = !!(paceV.est && paceV.share >= 0.25), live = canPace && projToday === "pace";
     const KEYS = F0.poor ? ["med", "lo", "hi", "poor", "great"] : ["med", "lo", "hi"], front = (arr, v) => [v, ...arr];
-    let f = F0;
+    let f = F0, anchored = false;
     if (live) {
       const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
       // the model gets the pace only as far as the day has gone: a third of the day done = a third of the way from the prediction to the pace (an early burst is often not the whole day)
@@ -281,16 +281,19 @@ import { createSearch } from "./search.js";
         // the line ahead starts from today's pace and eases into the model over about ten days (the gap fades by 0.9 a day), so it follows the actual instead of dropping away from the white dot;
         // the weight is how far into the day we are (half a day or more = fully)
         const gap = (paceV.est - F1.med[0]) * Math.min(1, paceV.share * 2);
-        f = { params: F1.params }; for (const kk of KEYS) f[kk] = front(F1[kk].map((v, d) => Math.max(0, v + gap * Math.pow(0.9, d + 1))), paceV.est);
+        anchored = true; f = { params: F1.params }; for (const kk of KEYS) f[kk] = front(F1[kk].map((v, d) => Math.max(0, v + gap * Math.pow(0.9, d + 1))), paceV.est);
       }
     } else if (vs.values.length && (projToday === "actual" || tv > F0.med[0])) {   // Today's actual: the line starts at what today has so far, above or below the prediction
-      const Pa = S.anchorForecast(F0, tv - F0.med[0]); f = { params: F0.params }; for (const kk of KEYS) f[kk] = front(Pa[kk], tv);
+      const Pa = S.anchorForecast(F0, tv - F0.med[0]); anchored = true; f = { params: F0.params }; for (const kk of KEYS) f[kk] = front(Pa[kk], tv);
     }
     const sum = (x) => x.reduce((p, q) => p + q, 0), ratio = sum(vs.values.slice(-7)) ? sum(ns.values.slice(-7)) / sum(vs.values.slice(-7)) : 1;   // page views per visit, last 7 days
     const k = metric === "visits" ? 1 : ratio, hist = (metric === "visits" ? vs : ns).values, H = hist.length, N = H + f.med.length;
     // today's own marks: the black dot is what it has so far, the white dot the whole day at the usual pace of those hours; the dotted green line is what the model
     // predicted the day before for each past day (the model run again on the days before it) and for today (made from yesterday and before)
-    const todayNow = metric === "visits" ? tv : tn, todayEst = live ? f.med[0] * k : null, paceDay = canPace ? paceV.est * k : null, predToday = F0.med[0] * k;
+    // page views: the line starts at today's page views (the black dot, or the white dot at pace), not at visits x the 7-day ratio, so the gap between the two is carried ahead and fades like the visits gap does
+    const pvStart = !anchored || metric === "visits" ? null : live ? paceN.est : tn, adj0 = pvStart != null ? pvStart - f.med[0] * k : 0, decay = live ? 0.9 : (f.params && f.params.phi > 0 ? f.params.phi : 0.9);
+    const P = (arr, d) => Math.max(0, arr[d] * k + adj0 * Math.pow(decay, d));
+    const todayNow = metric === "visits" ? tv : tn, todayEst = live ? P(f.med, 0) : null, paceDay = canPace ? (metric === "visits" ? paceV.est : paceN.est || paceV.est * k) : null, predToday = F0.med[0] * k;
     const back = new Array(H).fill(null);
     for (let i = Math.max(S.FORECAST_MIN_DAYS, H - 45); i < H; i++) {
       const di = new Date(vs.start); di.setDate(di.getDate() + i);
@@ -337,7 +340,7 @@ import { createSearch } from "./search.js";
     const plot = el("div", { class: "plot proj" }), selBox = el("div", { class: "pj-sel", hidden: true }), pinMark = el("div", { class: "pj-pin", hidden: true }, el("span", { class: "pj-chip" })), todayDot = el("div", { class: "pj-dot", hidden: true }), todayEst_ = el("div", { class: "pj-dot est", hidden: true }); plot.append(svg, selBox, pinMark, todayDot, todayEst_);
     let pinned = -1;
     const day = (i) => { const d = new Date(vs.start); d.setDate(d.getDate() + i); return d; }, fmtD = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    const hiTop = f.great || f.hi, valAt = (i) => (i < H ? Math.max(hist[i], back[i] || 0) : Math.max(hiTop[i - H] * k, i === H ? todayNow : 0));
+    const hiTop = f.great || f.hi, valAt = (i) => (i < H ? Math.max(hist[i], back[i] || 0) : Math.max(P(hiTop, i - H), i === H ? todayNow : 0));
     const ymax = el("div", { class: "ymax" }), axis = el("div", { class: "xaxis" }), MINW = 7;
     let a0 = 0, a1 = N;
     if (projView) { const w = Math.max(MINW, Math.min(N, projView[1] - projView[0])), s = Math.max(0, Math.min(N - w, projView[0])); a0 = s; a1 = s + w; }
@@ -361,7 +364,7 @@ import { createSearch } from "./search.js";
           canPace ? ["Whole day at this pace", fmt(Math.round(paceDay))] : ["Whole day at this pace", "needs more of today"], canPace ? ["Pace against predicted", vs0(paceDay, predToday)] : null]));
       } else {
         const d = i - H, src = { poor: f.poor || f.lo, lo: f.lo, med: f.med, hi: f.hi, great: f.great || f.hi }, v = {};
-        for (const [kk] of REV_ROWS) v[kk] = src[kk][d] * k;
+        for (const [kk] of REV_ROWS) v[kk] = P(src[kk], d);
         groups.push(list(longD, d + (d === 1 ? " day" : " days") + " ahead: " + unitN + " per day", REV_ROWS.map(([kk, name]) => [name, fmt(Math.round(v[kk]))])));
         if (as && pay) {   // the ad revenue a month at that day's level (page views a day x 30.44 x pages with ads x the pay rate)
           const mo = (kk) => src[kk][d] * ratio * 30.44 * as.share / 1000;
@@ -383,16 +386,16 @@ import { createSearch } from "./search.js";
       const p0 = Math.max(0, i0 - 1 - H), p1 = Math.min(f.med.length, i1 + 1 - H);   // projected days in view (one more each side so the lines reach the edges)
       if (p1 > p0) {
         const ds = []; for (let d = p0; d < p1; d++) ds.push(d);
-        if (f.poor) mkp("pj-band pj-out", "M" + ds.map((d) => X(H + d) + " " + Y(f.great[d] * k)).join("L") + "L" + ds.slice().reverse().map((d) => X(H + d) + " " + Y(f.poor[d] * k)).join("L") + "Z");
-        mkp("pj-band", "M" + ds.map((d) => X(H + d) + " " + Y(f.hi[d] * k)).join("L") + "L" + ds.slice().reverse().map((d) => X(H + d) + " " + Y(f.lo[d] * k)).join("L") + "Z");
-        mkp("pj-med", "M" + ds.map((d) => X(H + d) + " " + Y(f.med[d] * k)).join("L"));
+        if (f.poor) mkp("pj-band pj-out", "M" + ds.map((d) => X(H + d) + " " + Y(P(f.great, d))).join("L") + "L" + ds.slice().reverse().map((d) => X(H + d) + " " + Y(P(f.poor, d))).join("L") + "Z");
+        mkp("pj-band", "M" + ds.map((d) => X(H + d) + " " + Y(P(f.hi, d))).join("L") + "L" + ds.slice().reverse().map((d) => X(H + d) + " " + Y(P(f.lo, d))).join("L") + "Z");
+        mkp("pj-med", "M" + ds.map((d) => X(H + d) + " " + Y(P(f.med, d))).join("L"));
       }
       const h0 = Math.max(0, i0 - 1), h1 = Math.min(H, i1 + 1);
       // what was predicted (dotted green), then the actual days (solid), a dotted link to today's pace, and today's two dots
       const bi = []; for (let i = Math.max(0, i0 - 1); i <= Math.min(H, i1); i++) if (backAt(i) != null) bi.push(i);
       if (bi.length > 1) mkp("pj-prev", "M" + bi.map((i) => X(i) + " " + Y(backAt(i))).join("L"));
       if (h1 > h0) mkp("pj-hist", "M" + hist.slice(h0, h1).map((v, j) => X(h0 + j) + " " + Y(v)).join("L"));
-      if (H > 0 && H >= i0 - 1 && H - 1 <= i1) mkp("pj-link", "M" + X(H - 1) + " " + Y(hist[H - 1]) + "L" + X(H) + " " + Y((todayEst != null ? todayEst : Math.max(todayNow, f.med[0] * k))));
+      if (H > 0 && H >= i0 - 1 && H - 1 <= i1) mkp("pj-link", "M" + X(H - 1) + " " + Y(hist[H - 1]) + "L" + X(H) + " " + Y((todayEst != null ? todayEst : Math.max(todayNow, P(f.med, 0)))));
       const dotAt = (el0, v) => { const u = (H + 0.5 - a0) / w; el0.hidden = v == null || u < 0 || u > 1; el0.style.left = (u * 100) + "%"; el0.style.top = Y(v || 0) + "%"; };
       dotAt(todayDot, todayNow); dotAt(todayEst_, todayEst);
       ymax.textContent = fmt(Math.round(max)) + " per day";
@@ -406,7 +409,7 @@ import { createSearch } from "./search.js";
     const frac = (x) => { const r = plot.getBoundingClientRect(); return Math.max(0, Math.min(1, (x - r.left) / r.width)); };
     const idx = (x) => Math.max(0, Math.min(N - 1, Math.floor(a0 + frac(x) * (a1 - a0))));
     const tipAt = (ev) => { const i = idx(ev.clientX), r0 = (x) => fmt(Math.round(x));
-      showTip(ev, fmtD(day(i)) + (i < H ? "\nActual " + r0(hist[i]) + (back[i] != null ? "\nPredicted " + r0(back[i]) : "") : i === H ? "\nToday so far " + r0(todayNow) + "\nPredicted " + r0(predToday) + (todayEst != null ? "\nAt this pace " + r0(todayEst) : "") : "\nPredicted " + r0(f.med[i - H] * k) + "\nLow to high " + r0(f.lo[i - H] * k) + "–" + r0(f.hi[i - H] * k))); };
+      showTip(ev, fmtD(day(i)) + (i < H ? "\nActual " + r0(hist[i]) + (back[i] != null ? "\nPredicted " + r0(back[i]) : "") : i === H ? "\nToday so far " + r0(todayNow) + "\nPredicted " + r0(predToday) + (todayEst != null ? "\nAt this pace " + r0(todayEst) : "") : "\nPredicted " + r0(P(f.med, i - H)) + "\nLow to high " + r0(P(f.lo, i - H)) + "–" + r0(P(f.hi, i - H)))); };
     plot.addEventListener("wheel", (ev) => {
       const w = a1 - a0, r = plot.getBoundingClientRect();
       if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {   // move along
