@@ -30,7 +30,7 @@ const LIST = [
   CO("Mount Sherman", 14043, "Mosquito Range"), CO("Redcloud Peak", 14041, "San Juan Mountains"), CO("Pyramid Peak", 14025, "Elk Mountains"), CO("Wilson Peak", 14023, "San Juan Mountains"),
   CO("San Luis Peak", 14022, "San Juan Mountains"), CO("Wetterhorn Peak", 14021, "San Juan Mountains"), CO("Mount of the Holy Cross", 14011, "Sawatch Range"), CO("Huron Peak", 14010, "Sawatch Range"),
   CO("Sunshine Peak", 14007, "San Juan Mountains"),
-  CO("Mount Cameron", 14238, "Mosquito Range", "u"), CO("El Diente Peak", 14159, "San Juan Mountains", "u"), CO("Conundrum Peak", 14060, "Elk Mountains", "u"), CO("North Eolus", 14039, "San Juan Mountains", "u"),
+  CO("Mount Cameron", 14238, "Mosquito Range", "u"), CO("El Diente Peak", 14165, "San Juan Mountains", "u"), CO("Conundrum Peak", 14060, "Elk Mountains", "u"), CO("North Eolus", 14039, "San Juan Mountains", "u"),
   CO("North Maroon Peak", 14014, "Elk Mountains", "u"),
   ["Mount Whitney", 14505, "Sierra Nevada", "CA", "o", []], ["Mount Williamson", 14379, "Sierra Nevada", "CA", "o", []], ["White Mountain Peak", 14252, "White Mountains", "CA", "o", []],
   ["North Palisade", 14248, "Sierra Nevada", "CA", "o", []], ["Mount Shasta", 14179, "Cascade Range", "CA", "o", []], ["Mount Sill", 14159, "Sierra Nevada", "CA", "o", []],
