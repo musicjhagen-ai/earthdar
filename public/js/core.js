@@ -159,6 +159,10 @@
     new ResizeObserver(() => rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px")).observe(barEl);
     new ResizeObserver(() => { if (panelOpen() && phone()) pad(); }).observe(panelEl);
   }
+  // the observers can miss a bar that wraps to a second row after the first paint (a tall chip bar): measure again after the load, the fonts and a moment later
+  const measureBars = () => { rootStyle.setProperty("--dock-h", bottomEl.offsetHeight + "px"); rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px"); pad(); };
+  window.addEventListener("load", measureBars); if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBars);
+  setTimeout(measureBars, 700); setTimeout(measureBars, 2500);
 
   /* ---------- small popup menu (base map, ...) ---------- */
   let menuAnchor = null;
