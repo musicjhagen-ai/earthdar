@@ -504,7 +504,7 @@ export async function warningsCron(env, ctx, opts = {}) {
   for (const f of list) {
     const st = F[f.id] || {};
     const ag = f.ag;
-    feeds.push({ id: f.id, cc: f.cc, ag, n: st.n || 0, sv: st.sv || 0, up: st.up || 0, ck: Math.round((st.t || 0) / 1000), ads: !!(st.ads != null ? st.ads : f.ads), bb: st.bb || null, pt: st.n ? st.pt || [] : undefined, err: st.e ? 1 : 0 });
+    feeds.push({ id: f.id, cc: f.cc, ag, n: st.n || 0, sv: st.sv || 0, up: st.up || 0, ck: Math.round((st.t || 0) / 1000), ads: !!(f.ads != null ? f.ads : st.ads), bb: st.bb || null, pt: st.n ? st.pt || [] : undefined, err: st.e ? 1 : 0 });
     if (st.n) { const k = countries[f.cc] || (countries[f.cc] = { n: 0, sv: 0, up: 0 }); k.n += st.n; k.sv = Math.max(k.sv, st.sv || 0); k.up = Math.max(k.up, st.up || 0); }
   }
   const idx = { v: 1, t: Math.round(now / 1000), feeds, countries };

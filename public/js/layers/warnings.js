@@ -62,6 +62,9 @@
     });
   }
 
+  // MeteoAlarm's terms (section 5): show the source, the time of issue, a link to meteoalarm.org and this disclaimer, word for word
+  const MA_NOTE = "Source: EUMETNET – MeteoAlarm. Time delays between this website and the www.meteoalarm.org website are possible. For the most up-to-date awareness information as published by the participating National Meteorological and Hydrological Services, please refer to www.meteoalarm.org.";
+
   Earthdar.register({
     id: "warnings", cat: "hazards", label: "World Warnings", title: "Weather Warnings Worldwide", kind: "overlay", help: "Official weather warnings from national weather services in more than 100 countries",
     on(ctx) {
@@ -106,7 +109,7 @@
         try {
           const j = await jget(BASE + f.id + ".json");
           if (!ctx.isOn()) return;
-          s.files[f.id] = { up: f.up, ag: j.ag || f.ag, lic: j.lic || "", ads: j.ads, alerts: j.alerts || [] };
+          s.files[f.id] = { up: f.up, ag: j.ag || f.ag, lic: f.id.startsWith("ma-") ? MA_NOTE : j.lic || "", ads: j.ads, alerts: j.alerts || [] };
         } catch (e) { /* the index dots stay */ } finally { s.busy.delete(f.id); }
       }
       async function loadDirect() {
@@ -212,6 +215,7 @@
         if (a.ar) rows.push(["Area", a.ar.length > 300 ? a.ar.slice(0, 299) + "…" : a.ar + (a.ap ? " (place approximate)" : "")]);
         if (t0) rows.push(["From", when(t0)]);
         rows.push(["Until", when(a.ex)], ["Issued by", who + (who !== ag && ag ? " (" + ag + ")" : "")]);
+        if (a.ef) rows.push(["Issued", when(a.ef)]);
         if (lic) rows.push(["License", lic]);
         // the agency text and advice are long: full width under the rows (the detail's body)
         const body = [["Text", a.ds], ["Advice", a.in]].filter((x) => x[1]).map((x) => '<h3 class="lbl">' + E(x[0]) + '</h3><p class="long">' + E(E2(x[1])) + "</p>").join("");

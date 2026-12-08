@@ -239,7 +239,7 @@ export const LAYERS = {
   aquifers:   { cat: "earth", label: "Aquifers", title: "Transboundary Aquifers of the World", ads: false },   // IGRAC: the WMS says no constraints, the data license is unverified
 
   // ======== official weather warnings worldwide (public/js/layers/warnings.js)
-  warnings: { cat: "hazards", label: "World Warnings", title: "Weather Warnings Worldwide", ads: false },
+  warnings: { cat: "hazards", label: "World Warnings", title: "Weather Warnings Worldwide", ads: true },   // Joe 2026-12-07: ads on; each feed carries its own flag (src/warnings-feeds.js) and a page with ads shows only the ad-safe ones
 };
 
 

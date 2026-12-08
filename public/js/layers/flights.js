@@ -28,7 +28,7 @@ Earthdar.register({
       if (need > 250 || map.getZoom() < 3) { bar.readout("Zoom in"); map.getSource("flights").setData(empty); return; }
       busy = true;
       try {
-        const d = await ctx.getJSON("/api/flights?lat=" + c.lat.toFixed(1) + "&lon=" + c.lng.toFixed(1) + "&dist=" + Math.max(20, need));
+        const d = await ctx.getJSON("/api/flights?lat=" + c.lat.toFixed(1) + "&lon=" + c.lng.toFixed(1) + "&dist=" + Math.min(250, Math.ceil(Math.max(20, need) / 25) * 25));   // steps of 25 nautical miles: nearby viewers share one cached answer
         map.getSource("flights").setData({ type: "FeatureCollection", features: d.aircraft.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: [a.lon, a.lat] }, properties: a })) });
         bar.readout("<b>" + d.count.toLocaleString() + "</b>&nbsp;aircraft"); ctx.notice("");
         if (sel) { const a = d.aircraft.find((x) => x.hex === sel); if (a) show(a, [a.lon, a.lat], false); }
@@ -36,7 +36,7 @@ Earthdar.register({
       busy = false;
     }
     let t = null; s.moved = () => { clearTimeout(t); t = setTimeout(load, 600); };
-    map.on("moveend", s.moved); load(); s.refresh = setInterval(load, 15000);
+    map.on("moveend", s.moved); load(); s.refresh = setInterval(() => { if (!document.hidden) load(); }, 15000);   // a tab nobody is looking at asks for nothing (adsb.lol allows 500 requests a day without a key)
     s.un = ctx.pointer("flights", (e) => { const p = e.features[0].properties; sel = p.hex; show(p, e.features[0].geometry.coordinates, true); });
   },
   off(ctx) {

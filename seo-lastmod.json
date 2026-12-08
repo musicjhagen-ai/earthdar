@@ -148,8 +148,8 @@
   "d": "2026-12-07"
  },
  "disaster-alerts.html": {
-  "h": "83e3c0de6f56",
-  "d": "2026-12-07"
+  "h": "ad8b23e4ed25",
+  "d": "2026-12-08"
  },
  "weather-alerts.html": {
   "h": "cade7b1254c3",
@@ -1652,32 +1652,32 @@
   "d": "2026-12-07"
  },
  "weather-warnings.html": {
-  "h": "9ab23ac5f5bd",
-  "d": "2026-12-07"
+  "h": "2e4fc15b7c1a",
+  "d": "2026-12-08"
  },
  "europe-weather-warnings.html": {
-  "h": "6d8a41d1e4a5",
-  "d": "2026-12-07"
+  "h": "9390e2c4bf64",
+  "d": "2026-12-08"
  },
  "africa-weather-warnings.html": {
-  "h": "366fba6b9e59",
-  "d": "2026-12-07"
+  "h": "df1cf6382e12",
+  "d": "2026-12-08"
  },
  "asia-weather-warnings.html": {
-  "h": "94773f613529",
-  "d": "2026-12-07"
+  "h": "a0abf1bf7f34",
+  "d": "2026-12-08"
  },
  "latin-america-weather-warnings.html": {
-  "h": "83454e4d1da9",
-  "d": "2026-12-07"
+  "h": "971d28a79960",
+  "d": "2026-12-08"
  },
  "oceania-weather-warnings.html": {
-  "h": "ba0c18fc1bb3",
-  "d": "2026-12-07"
+  "h": "57181b58f20d",
+  "d": "2026-12-08"
  },
  "north-america-weather-warnings.html": {
-  "h": "fb81713dc596",
-  "d": "2026-12-07"
+  "h": "a67d6a5a9d17",
+  "d": "2026-12-08"
  },
  "rocket-launches.html": {
   "h": "a8eb84298814",
@@ -4140,28 +4140,28 @@
   "d": "2026-12-07"
  },
  "es/disaster-alerts.html": {
-  "h": "ea62a89c591f",
-  "d": "2026-12-07"
+  "h": "1ed6aaad709b",
+  "d": "2026-12-08"
  },
  "pt/disaster-alerts.html": {
-  "h": "90c104ce1c02",
-  "d": "2026-12-07"
+  "h": "80e9bd2d9e44",
+  "d": "2026-12-08"
  },
  "de/disaster-alerts.html": {
-  "h": "069fa9d3095c",
-  "d": "2026-12-07"
+  "h": "97e0737c9c66",
+  "d": "2026-12-08"
  },
  "ja/disaster-alerts.html": {
-  "h": "c56a035226dd",
-  "d": "2026-12-07"
+  "h": "413e52162a11",
+  "d": "2026-12-08"
  },
  "fr/disaster-alerts.html": {
-  "h": "0a9d03ee4f76",
-  "d": "2026-12-07"
+  "h": "966c888a4041",
+  "d": "2026-12-08"
  },
  "zh/disaster-alerts.html": {
-  "h": "1fd9b74ee85b",
-  "d": "2026-12-07"
+  "h": "94d11442fdc0",
+  "d": "2026-12-08"
  },
  "es/weather-alerts.html": {
   "h": "203499075c2e",
@@ -4500,172 +4500,172 @@
   "d": "2026-12-07"
  },
  "es/weather-warnings.html": {
-  "h": "1a2a0cde38c1",
-  "d": "2026-12-07"
+  "h": "3450bf18d3c3",
+  "d": "2026-12-08"
  },
  "pt/weather-warnings.html": {
-  "h": "1c3043ab5c7d",
-  "d": "2026-12-07"
+  "h": "8f193b53fd1b",
+  "d": "2026-12-08"
  },
  "de/weather-warnings.html": {
-  "h": "0039347251e6",
-  "d": "2026-12-07"
+  "h": "aba76bf12d09",
+  "d": "2026-12-08"
  },
  "ja/weather-warnings.html": {
-  "h": "2216114384d8",
-  "d": "2026-12-07"
+  "h": "76918653277e",
+  "d": "2026-12-08"
  },
  "fr/weather-warnings.html": {
-  "h": "a47dde37d9e0",
-  "d": "2026-12-07"
+  "h": "b154ec889383",
+  "d": "2026-12-08"
  },
  "zh/weather-warnings.html": {
-  "h": "1a0e2376b067",
-  "d": "2026-12-07"
+  "h": "d8314cd34690",
+  "d": "2026-12-08"
  },
  "es/europe-weather-warnings.html": {
-  "h": "9f62117c7d17",
-  "d": "2026-12-07"
+  "h": "8f1429243b39",
+  "d": "2026-12-08"
  },
  "pt/europe-weather-warnings.html": {
-  "h": "f68ebeba7adf",
-  "d": "2026-12-07"
+  "h": "9d7abb95ba1f",
+  "d": "2026-12-08"
  },
  "de/europe-weather-warnings.html": {
-  "h": "d464883f6e2c",
-  "d": "2026-12-07"
+  "h": "7881ae48e1e9",
+  "d": "2026-12-08"
  },
  "ja/europe-weather-warnings.html": {
-  "h": "b13930983425",
-  "d": "2026-12-07"
+  "h": "254dac91e0b6",
+  "d": "2026-12-08"
  },
  "fr/europe-weather-warnings.html": {
-  "h": "3f29c2820e3f",
-  "d": "2026-12-07"
+  "h": "7e473168d682",
+  "d": "2026-12-08"
  },
  "zh/europe-weather-warnings.html": {
-  "h": "5dbd2bda7d38",
-  "d": "2026-12-07"
+  "h": "61d1d1323f9f",
+  "d": "2026-12-08"
  },
  "es/africa-weather-warnings.html": {
-  "h": "f3b32a019c3b",
-  "d": "2026-12-07"
+  "h": "b898d54ab864",
+  "d": "2026-12-08"
  },
  "pt/africa-weather-warnings.html": {
-  "h": "36a2c5a0a103",
-  "d": "2026-12-07"
+  "h": "4934fdf6f913",
+  "d": "2026-12-08"
  },
  "de/africa-weather-warnings.html": {
-  "h": "74b3c7b9977a",
-  "d": "2026-12-07"
+  "h": "47e3c962ca51",
+  "d": "2026-12-08"
  },
  "ja/africa-weather-warnings.html": {
-  "h": "b05f94189a77",
-  "d": "2026-12-07"
+  "h": "5bc90285afd5",
+  "d": "2026-12-08"
  },
  "fr/africa-weather-warnings.html": {
-  "h": "15090e1110a4",
-  "d": "2026-12-07"
+  "h": "b6cf2a9ee65e",
+  "d": "2026-12-08"
  },
  "zh/africa-weather-warnings.html": {
-  "h": "054bb936cec9",
-  "d": "2026-12-07"
+  "h": "fc332bc6b027",
+  "d": "2026-12-08"
  },
  "es/asia-weather-warnings.html": {
-  "h": "c5267b78aed4",
-  "d": "2026-12-07"
+  "h": "01eee0cc6015",
+  "d": "2026-12-08"
  },
  "pt/asia-weather-warnings.html": {
-  "h": "b7805f23d5d1",
-  "d": "2026-12-07"
+  "h": "9f248ba7ab2e",
+  "d": "2026-12-08"
  },
  "de/asia-weather-warnings.html": {
-  "h": "4c8b4cb954ad",
-  "d": "2026-12-07"
+  "h": "21d6540140d5",
+  "d": "2026-12-08"
  },
  "ja/asia-weather-warnings.html": {
-  "h": "708dca29f465",
-  "d": "2026-12-07"
+  "h": "39c0a9fa3b27",
+  "d": "2026-12-08"
  },
  "fr/asia-weather-warnings.html": {
-  "h": "25a1c9d41a48",
-  "d": "2026-12-07"
+  "h": "51d5ef06dee7",
+  "d": "2026-12-08"
  },
  "zh/asia-weather-warnings.html": {
-  "h": "aa268ac1723b",
-  "d": "2026-12-07"
+  "h": "35513e8ce023",
+  "d": "2026-12-08"
  },
  "es/latin-america-weather-warnings.html": {
-  "h": "3a80a515543a",
-  "d": "2026-12-07"
+  "h": "1165e680b7f8",
+  "d": "2026-12-08"
  },
  "pt/latin-america-weather-warnings.html": {
-  "h": "20bf16f21d05",
-  "d": "2026-12-07"
+  "h": "e985f34819c5",
+  "d": "2026-12-08"
  },
  "de/latin-america-weather-warnings.html": {
-  "h": "782dc899b6fc",
-  "d": "2026-12-07"
+  "h": "384f7088d938",
+  "d": "2026-12-08"
  },
  "ja/latin-america-weather-warnings.html": {
-  "h": "595b4ffcb29e",
-  "d": "2026-12-07"
+  "h": "897124051e79",
+  "d": "2026-12-08"
  },
  "fr/latin-america-weather-warnings.html": {
-  "h": "a98fcc4d64b4",
-  "d": "2026-12-07"
+  "h": "09c3b6b29c11",
+  "d": "2026-12-08"
  },
  "zh/latin-america-weather-warnings.html": {
-  "h": "766543784709",
-  "d": "2026-12-07"
+  "h": "1490f1ca1269",
+  "d": "2026-12-08"
  },
  "es/oceania-weather-warnings.html": {
-  "h": "146ba99c94d7",
-  "d": "2026-12-07"
+  "h": "c844f9aa664e",
+  "d": "2026-12-08"
  },
  "pt/oceania-weather-warnings.html": {
-  "h": "0b36bc40df98",
-  "d": "2026-12-07"
+  "h": "e72f8105abca",
+  "d": "2026-12-08"
  },
  "de/oceania-weather-warnings.html": {
-  "h": "df719685de86",
-  "d": "2026-12-07"
+  "h": "6d6115886265",
+  "d": "2026-12-08"
  },
  "ja/oceania-weather-warnings.html": {
-  "h": "c61c16f1487f",
-  "d": "2026-12-07"
+  "h": "ad882d01ccd7",
+  "d": "2026-12-08"
  },
  "fr/oceania-weather-warnings.html": {
-  "h": "c9455ed1c176",
-  "d": "2026-12-07"
+  "h": "0c86ef3359fa",
+  "d": "2026-12-08"
  },
  "zh/oceania-weather-warnings.html": {
-  "h": "b236d62b2329",
-  "d": "2026-12-07"
+  "h": "99711b0af482",
+  "d": "2026-12-08"
  },
  "es/north-america-weather-warnings.html": {
-  "h": "57854b342735",
-  "d": "2026-12-07"
+  "h": "c48fa278b37c",
+  "d": "2026-12-08"
  },
  "pt/north-america-weather-warnings.html": {
-  "h": "d067127e8cba",
-  "d": "2026-12-07"
+  "h": "79c52a3fa051",
+  "d": "2026-12-08"
  },
  "de/north-america-weather-warnings.html": {
-  "h": "f703b6a41559",
-  "d": "2026-12-07"
+  "h": "a1a73d76d86a",
+  "d": "2026-12-08"
  },
  "ja/north-america-weather-warnings.html": {
-  "h": "4a63bdf8282b",
-  "d": "2026-12-07"
+  "h": "f9933dc8af7a",
+  "d": "2026-12-08"
  },
  "fr/north-america-weather-warnings.html": {
-  "h": "6b90f449d8fa",
-  "d": "2026-12-07"
+  "h": "66c8fc35f271",
+  "d": "2026-12-08"
  },
  "zh/north-america-weather-warnings.html": {
-  "h": "1de2b131d4a3",
-  "d": "2026-12-07"
+  "h": "a6f36a42c4e1",
+  "d": "2026-12-08"
  },
  "es/satellites.html": {
   "h": "40dd197c3ef9",
@@ -19536,28 +19536,28 @@
   "d": "2026-12-07"
  },
  "ar/disaster-alerts.html": {
-  "h": "8a726ebabeeb",
-  "d": "2026-12-07"
+  "h": "5ca2fa8bb6ee",
+  "d": "2026-12-08"
  },
  "ko/disaster-alerts.html": {
-  "h": "96cfd1c98295",
-  "d": "2026-12-07"
+  "h": "7cf54b6ed7d5",
+  "d": "2026-12-08"
  },
  "id/disaster-alerts.html": {
-  "h": "21f8bb1a3961",
-  "d": "2026-12-07"
+  "h": "716152f33d3a",
+  "d": "2026-12-08"
  },
  "th/disaster-alerts.html": {
-  "h": "918ea1c7c831",
-  "d": "2026-12-07"
+  "h": "a682637b130f",
+  "d": "2026-12-08"
  },
  "ru/disaster-alerts.html": {
-  "h": "a515340c1683",
-  "d": "2026-12-07"
+  "h": "c4b83f1b92e8",
+  "d": "2026-12-08"
  },
  "it/disaster-alerts.html": {
-  "h": "48ccd5af10dd",
-  "d": "2026-12-07"
+  "h": "5980b9d6d5d8",
+  "d": "2026-12-08"
  },
  "ar/weather-alerts.html": {
   "h": "20e76c8dd98f",
@@ -19896,172 +19896,172 @@
   "d": "2026-12-07"
  },
  "ar/weather-warnings.html": {
-  "h": "4b5121777f5a",
-  "d": "2026-12-07"
+  "h": "95f8b9f3cbdd",
+  "d": "2026-12-08"
  },
  "ko/weather-warnings.html": {
-  "h": "0dcb5b91bfa7",
-  "d": "2026-12-07"
+  "h": "779fe3f55ed4",
+  "d": "2026-12-08"
  },
  "id/weather-warnings.html": {
-  "h": "95b0a7d99e63",
-  "d": "2026-12-07"
+  "h": "ee56d32b89da",
+  "d": "2026-12-08"
  },
  "th/weather-warnings.html": {
-  "h": "d086002c5e28",
-  "d": "2026-12-07"
+  "h": "c975bfcedce3",
+  "d": "2026-12-08"
  },
  "ru/weather-warnings.html": {
-  "h": "48e643cc4f64",
-  "d": "2026-12-07"
+  "h": "6350dea6a909",
+  "d": "2026-12-08"
  },
  "it/weather-warnings.html": {
-  "h": "0be7d65ed153",
-  "d": "2026-12-07"
+  "h": "612de045483d",
+  "d": "2026-12-08"
  },
  "ar/europe-weather-warnings.html": {
-  "h": "60e12b9e3066",
-  "d": "2026-12-07"
+  "h": "538207290589",
+  "d": "2026-12-08"
  },
  "ko/europe-weather-warnings.html": {
-  "h": "c2c32ce1ab41",
-  "d": "2026-12-07"
+  "h": "7011961b81e6",
+  "d": "2026-12-08"
  },
  "id/europe-weather-warnings.html": {
-  "h": "ae975b980b2b",
-  "d": "2026-12-07"
+  "h": "fea2042bed98",
+  "d": "2026-12-08"
  },
  "th/europe-weather-warnings.html": {
-  "h": "23f4e7a996c8",
-  "d": "2026-12-07"
+  "h": "a339f0141579",
+  "d": "2026-12-08"
  },
  "ru/europe-weather-warnings.html": {
-  "h": "a1309c7cd463",
-  "d": "2026-12-07"
+  "h": "c2f22da2e65b",
+  "d": "2026-12-08"
  },
  "it/europe-weather-warnings.html": {
-  "h": "0d42996f1139",
-  "d": "2026-12-07"
+  "h": "f542128f91fa",
+  "d": "2026-12-08"
  },
  "ar/africa-weather-warnings.html": {
-  "h": "909532e9858d",
-  "d": "2026-12-07"
+  "h": "5277931bfb03",
+  "d": "2026-12-08"
  },
  "ko/africa-weather-warnings.html": {
-  "h": "e4535ad9f36d",
-  "d": "2026-12-07"
+  "h": "a14b97320489",
+  "d": "2026-12-08"
  },
  "id/africa-weather-warnings.html": {
-  "h": "e6e685cf5c60",
-  "d": "2026-12-07"
+  "h": "17ad5ac05e2f",
+  "d": "2026-12-08"
  },
  "th/africa-weather-warnings.html": {
-  "h": "73c11e311d2c",
-  "d": "2026-12-07"
+  "h": "88424f404436",
+  "d": "2026-12-08"
  },
  "ru/africa-weather-warnings.html": {
-  "h": "acdf2e31d8ef",
-  "d": "2026-12-07"
+  "h": "5f118ec882d5",
+  "d": "2026-12-08"
  },
  "it/africa-weather-warnings.html": {
-  "h": "c504972b393c",
-  "d": "2026-12-07"
+  "h": "8a0c0cd57d70",
+  "d": "2026-12-08"
  },
  "ar/asia-weather-warnings.html": {
-  "h": "48963afed6c0",
-  "d": "2026-12-07"
+  "h": "664a2cce2013",
+  "d": "2026-12-08"
  },
  "ko/asia-weather-warnings.html": {
-  "h": "4fe0a0dc9a00",
-  "d": "2026-12-07"
+  "h": "3ee512c8645c",
+  "d": "2026-12-08"
  },
  "id/asia-weather-warnings.html": {
-  "h": "460ce848b587",
-  "d": "2026-12-07"
+  "h": "86794d025acf",
+  "d": "2026-12-08"
  },
  "th/asia-weather-warnings.html": {
-  "h": "ef16f0c62800",
-  "d": "2026-12-07"
+  "h": "43932af4496f",
+  "d": "2026-12-08"
  },
  "ru/asia-weather-warnings.html": {
-  "h": "85f9f908ca24",
-  "d": "2026-12-07"
+  "h": "fdfc6bf62b3f",
+  "d": "2026-12-08"
  },
  "it/asia-weather-warnings.html": {
-  "h": "103b9a208e43",
-  "d": "2026-12-07"
+  "h": "579ccbdf3b8f",
+  "d": "2026-12-08"
  },
  "ar/latin-america-weather-warnings.html": {
-  "h": "c324abf19843",
-  "d": "2026-12-07"
+  "h": "d56447c94473",
+  "d": "2026-12-08"
  },
  "ko/latin-america-weather-warnings.html": {
-  "h": "0003a3f05b81",
-  "d": "2026-12-07"
+  "h": "4393db5bd91c",
+  "d": "2026-12-08"
  },
  "id/latin-america-weather-warnings.html": {
-  "h": "481f28ec13ce",
-  "d": "2026-12-07"
+  "h": "d728fe8cc6d6",
+  "d": "2026-12-08"
  },
  "th/latin-america-weather-warnings.html": {
-  "h": "83ecde0230f7",
-  "d": "2026-12-07"
+  "h": "56b239b9a840",
+  "d": "2026-12-08"
  },
  "ru/latin-america-weather-warnings.html": {
-  "h": "ea8361e24772",
-  "d": "2026-12-07"
+  "h": "23019699919f",
+  "d": "2026-12-08"
  },
  "it/latin-america-weather-warnings.html": {
-  "h": "cca859c04745",
-  "d": "2026-12-07"
+  "h": "e282fd391cea",
+  "d": "2026-12-08"
  },
  "ar/oceania-weather-warnings.html": {
-  "h": "83104c5aca85",
-  "d": "2026-12-07"
+  "h": "6cab669e34a0",
+  "d": "2026-12-08"
  },
  "ko/oceania-weather-warnings.html": {
-  "h": "d6b47ab3da00",
-  "d": "2026-12-07"
+  "h": "77a43e4c5838",
+  "d": "2026-12-08"
  },
  "id/oceania-weather-warnings.html": {
-  "h": "c9fc0603a0ca",
-  "d": "2026-12-07"
+  "h": "42aabea717cf",
+  "d": "2026-12-08"
  },
  "th/oceania-weather-warnings.html": {
-  "h": "85c488bd0180",
-  "d": "2026-12-07"
+  "h": "1adca9ea0e22",
+  "d": "2026-12-08"
  },
  "ru/oceania-weather-warnings.html": {
-  "h": "f828eb3ea88a",
-  "d": "2026-12-07"
+  "h": "8fd9495ee8d5",
+  "d": "2026-12-08"
  },
  "it/oceania-weather-warnings.html": {
-  "h": "abfaf27403d5",
-  "d": "2026-12-07"
+  "h": "ef15dfe407fc",
+  "d": "2026-12-08"
  },
  "ar/north-america-weather-warnings.html": {
-  "h": "b55b63515dad",
-  "d": "2026-12-07"
+  "h": "cfb5c0059008",
+  "d": "2026-12-08"
  },
  "ko/north-america-weather-warnings.html": {
-  "h": "eb82e04f970c",
-  "d": "2026-12-07"
+  "h": "f9ac31993f65",
+  "d": "2026-12-08"
  },
  "id/north-america-weather-warnings.html": {
-  "h": "3e05bd3574be",
-  "d": "2026-12-07"
+  "h": "08605b40eaa4",
+  "d": "2026-12-08"
  },
  "th/north-america-weather-warnings.html": {
-  "h": "86d92c48383a",
-  "d": "2026-12-07"
+  "h": "60dd6c7d8f24",
+  "d": "2026-12-08"
  },
  "ru/north-america-weather-warnings.html": {
-  "h": "84065cf957ee",
-  "d": "2026-12-07"
+  "h": "80280e1f053c",
+  "d": "2026-12-08"
  },
  "it/north-america-weather-warnings.html": {
-  "h": "e550c95447da",
-  "d": "2026-12-07"
+  "h": "5c5c33d16f74",
+  "d": "2026-12-08"
  },
  "ar/satellites.html": {
   "h": "c72d23c698e1",
@@ -23096,8 +23096,8 @@
   "d": "2026-12-07"
  },
  "hi/disaster-alerts.html": {
-  "h": "cb510c69ffa3",
-  "d": "2026-12-07"
+  "h": "e5e47c7bf619",
+  "d": "2026-12-08"
  },
  "hi/weather-alerts.html": {
   "h": "19ac83a8fc62",
@@ -23156,32 +23156,32 @@
   "d": "2026-12-07"
  },
  "hi/weather-warnings.html": {
-  "h": "f41ed737bfcc",
-  "d": "2026-12-07"
+  "h": "bce4e738ee0e",
+  "d": "2026-12-08"
  },
  "hi/europe-weather-warnings.html": {
-  "h": "76c7883976f6",
-  "d": "2026-12-07"
+  "h": "0de71d1f1777",
+  "d": "2026-12-08"
  },
  "hi/africa-weather-warnings.html": {
-  "h": "ddec0f0d4901",
-  "d": "2026-12-07"
+  "h": "b73db37624c1",
+  "d": "2026-12-08"
  },
  "hi/asia-weather-warnings.html": {
-  "h": "2e3046ccfe3b",
-  "d": "2026-12-07"
+  "h": "0b1a6e55bc20",
+  "d": "2026-12-08"
  },
  "hi/latin-america-weather-warnings.html": {
-  "h": "17400a4c9c12",
-  "d": "2026-12-07"
+  "h": "caea6d51be07",
+  "d": "2026-12-08"
  },
  "hi/oceania-weather-warnings.html": {
-  "h": "e9738bc24956",
-  "d": "2026-12-07"
+  "h": "743b4fc51b35",
+  "d": "2026-12-08"
  },
  "hi/north-america-weather-warnings.html": {
-  "h": "b26a68b2a71e",
-  "d": "2026-12-07"
+  "h": "bf641126b106",
+  "d": "2026-12-08"
  },
  "hi/satellites.html": {
   "h": "4b6b5d3c62c3",
