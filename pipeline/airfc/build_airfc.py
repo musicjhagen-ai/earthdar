@@ -250,14 +250,14 @@ def build(kind, out, skip, day):
         arr, lat, lon, hrs = frames_of(ds[v], t0)
         if rg is None:
             rg = regridder(lat, lon, K["grid"])
-        raw[key] = (arr * factor, hrs)
+        raw[key] = (arr * factor, hrs, v)
     if not raw:
         raise SystemExit("no field found")
     # the 3-hourly steps the file covers (a field that ends sooner sets the end for all)
-    last = min(float(h.max()) for _, h in raw.values())
+    last = min(float(h.max()) for _, h, _ in raw.values())
     steps = [h for h in STEPS if h <= last + 1e-6]
     print("lead hours in file: %s -> %d steps to %d h" % (sorted(set(int(x) for x in next(iter(raw.values()))[1])), len(steps), steps[-1]))
-    for key, (arr, hrs) in raw.items():
+    for key, (arr, hrs, v) in raw.items():
         vals[key] = to_steps(arr, hrs, steps)
         print("%-8s <- %-12s max %.4g" % (key, v, float(np.nanmax(vals[key]))))
     if not vals:

@@ -940,12 +940,12 @@ const PAGE_DEFS = [
     description: "Air quality forecast map for the whole world: AQI, PM2.5, PM10, ozone, NO2 and desert dust every 3 hours for the next 4 days, from Copernicus CAMS.",
     layers: ["aq-forecast"], extras: ["aq-stations", "aq-sensors", "smoke", "pollen"], view: { center: [40, 25], zoom: 1.9 },
     keywords: "air quality forecast aqi tomorrow pm2.5 pm10 ozone smog no2 dust pollution forecast world india china europe usa map",
-    hidden: true },   // on hold (Joe, 2026-12-07): the CAMS data job is off until its key works. Remove `hidden` and re-enable .github/workflows/airfc.yml
+  },
   { slug: "pollen-map", title: "Pollen Forecast Map: Allergy Levels in Europe", seoTitle: "Pollen Map: Pollen Forecast and Allergy Levels | Earthdar", menu: "Pollen", cat: "air", tag: "Forecast",
     description: "Pollen forecast map for Europe: birch, grass, ragweed, alder, olive and mugwort pollen levels every 3 hours for the next 4 days, from Copernicus CAMS.",
     layers: ["pollen"], extras: ["aq-forecast", "aq-stations"], view: { center: [12, 50], zoom: 3.4 },
     keywords: "pollen count pollen forecast allergy hay fever birch grass ragweed alder olive mugwort today tomorrow europe uk germany france map",
-    hidden: true },   // on hold (Joe, 2026-12-07): the CAMS data job is off until its key works. Remove `hidden` and re-enable .github/workflows/airfc.yml
+  },
 
   // ================= Radio
   { slug: "radio-propagation", title: "HF Radio Propagation Map", seoTitle: "HF Propagation Map Today: MUF and Band Conditions | Earthdar", menu: "Propagation", cat: "radio", tag: "Live",
