@@ -12,6 +12,7 @@
     "i18n:test": "node tools/i18n.test.mjs"
   },
   "devDependencies": {
+    "astronomy-engine": "^2.1.19",
     "wrangler": "^4.151.0"
   }
 }
