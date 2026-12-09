@@ -283,6 +283,7 @@ export const PRODUCTS = {
   airports: { label: "Airports", std: false, tip: "Airports colored by flying conditions (VFR, IFR)", absorbs: { airports: "self" } },
   ships: { label: "Ships", std: false, tip: "Live ships on the Baltic Sea and around Finland", box: [[16, 56, 32, 70]], absorbs: { ships: "self" } },
   trains: { label: "Trains", std: false, tip: "Live trains in Finland and Norway", box: [[19.5, 59.5, 32, 70.2], [4, 57.5, 31.5, 71.5]], absorbs: { trains: "self" } },
+  transit: { label: "Public Transport", std: false, tip: "Live buses, trams, metro, trains and ferries in cities with open data", absorbs: { transit: "self" } },
   ev: { label: "EV Chargers", std: false, tip: "Electric car charging stations", absorbs: { "ev-chargers": "self" } },
 
   // ================================================================ EARTH

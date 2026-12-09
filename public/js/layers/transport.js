@@ -472,6 +472,119 @@
   });
 
   /* =====================================================================================================================================
+     Live Transit: buses, trams, metro, trains and ferries from the open GTFS-Realtime feeds of src/transit-feeds.js (research/transit-feeds.md), every 20 s.
+     The Worker relays a feed's bytes (/api/transit/<id>, cached 15 s); public/js/gtfsrt.js decodes them here. Route names, colors and vehicle types come from
+     /data/transit/<id>.json (pipeline/transit: the agency's own timetable file), and the route lines from /data/transit/<id>-lines.json. Both are optional:
+     without them a vehicle is a plain dot with the route code the feed gives.
+     ===================================================================================================================================== */
+  const MODE = { 0: ["Tram", "#f59f00"], 1: ["Metro", "#e03131"], 2: ["Train", "#2f9e44"], 3: ["Bus", "#339af0"], 4: ["Ferry", "#15aabf"], 5: ["Cable tram", "#f59f00"], 6: ["Gondola", "#15aabf"], 7: ["Funicular", "#f59f00"], 11: ["Trolleybus", "#339af0"], 12: ["Monorail", "#e03131"] };
+  const modeOf = (t) => (t >= 100 && t < 200 ? 2 : t >= 200 && t < 300 ? 3 : t >= 400 && t < 500 ? 1 : t >= 700 && t < 800 ? 3 : t >= 900 && t < 1000 ? 0 : t >= 1000 && t < 1100 ? 4 : t);
+  const STATUS = { 0: "Arriving at a stop", 1: "Stopped at a stop", 2: "On the way" };
+  let gtfsrtLoad = null, transitFeeds = null;
+  const loadGtfsrt = () => window.GtfsRt ? Promise.resolve() : (gtfsrtLoad = gtfsrtLoad || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "/js/gtfsrt.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }));
+  const textColor = (hex) => { const n = parseInt(hex.slice(1), 16), l = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000; return l > 150 ? "#000" : "#fff"; };
+  const feedHit = (map, f) => inView(map, [f.bbox[1], f.bbox[0], f.bbox[3], f.bbox[2]], 4.5);
+  Earthdar.register({
+    id: "transit", cat: "transport", label: "Transit", title: "Live Public Transport", kind: "points", help: "Buses, trams, metro, trains and ferries in cities with open live data; zoom in to a city",
+    async on(ctx) {
+      const map = ctx.map, s = ctx.state;
+      if (!map.getSource("transit")) {
+        map.addSource("transit-lines", { type: "geojson", data: fc([]) });
+        map.addLayer({ id: "transit-lines", type: "line", source: "transit-lines", minzoom: 9, layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": ["get", "col"], "line-opacity": 0.75, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.8, 13, 2.2, 16, 4] } });
+        map.addSource("transit", { type: "geojson", data: fc([]) });
+        map.addLayer({ id: "transit", type: "circle", source: "transit", paint: { "circle-color": ["get", "col"], "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 2.5, 9, 4.5, 14, 8], "circle-stroke-color": "#000", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 4, 0.6, 12, 1.4], "circle-opacity": ["case", ["==", ["get", "mv"], 1], 1, 0.6] } });
+        map.addLayer({ id: "transit-lbl", type: "symbol", source: "transit", minzoom: 12, layout: { "text-field": ["get", "lb"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, 1.4], "text-allow-overlap": false }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 1.6 } });
+      }
+      show(map, ["transit-lines", "transit", "transit-lbl"], true);
+      s.mode = "all"; s.vs = {}; s.items = []; s.stat = {}; s.at = 0; s.fail = new Set();
+      const regions = [{ id: "nl", label: "Netherlands", box: [3.3, 50.7, 7.3, 53.6] }, { id: "hsl", label: "Helsinki", box: [24.5, 60.0, 25.5, 60.5] }, { id: "prague", label: "Prague", box: [14.1, 49.9, 14.8, 50.3] }, { id: "krakow", label: "Kraków", box: [19.7, 49.9, 20.3, 50.2] }, { id: "seq", label: "Brisbane", box: [152.6, -27.8, 153.5, -27.0] }, { id: "adelaide", label: "Adelaide", box: [138.4, -35.4, 139.0, -34.6] }, { id: "es", label: "Spain", box: [-9.5, 36, 3.5, 43.8] }, { id: "ttc", label: "Toronto", box: [-79.64, 43.59, -79.12, 43.91] }, { id: "kcm", label: "Seattle", box: [-122.47, 47.28, -121.81, 47.78] }, { id: "capmetro", label: "Austin", box: [-97.9, 30.15, -97.51, 30.94] }, { id: "calgary", label: "Calgary", box: [-114.25, 50.86, -113.91, 51.19] }, { id: "us", label: "Amtrak", box: [-125, 25, -66, 49] }];
+      s.bar = ctx.filters([regionGroup(map, regions, 12), { key: "mode", label: "Type", options: [["all", "All"], ["Bus", "Bus"], ["Tram", "Tram"], ["Metro", "Metro"], ["Train", "Train"], ["Ferry", "Ferry"]], value: "all", onChange(v) { s.mode = v; applyMode(); update(); } }], { readout: true });
+      const track = trackRegion(map, s.bar, regions);
+      function applyMode() { const f = s.mode === "all" ? null : ["==", ["get", "mode"], s.mode]; map.setFilter("transit", f); map.setFilter("transit-lbl", f); map.setFilter("transit-lines", f); }
+      applyMode();
+      try { await loadGtfsrt(); transitFeeds = transitFeeds || (await ctx.getJSON("/api/transit/feeds")); } catch (e) { if (ctx.isOn()) { s.bar.readout("Unavailable"); ctx.notice("Transit data is unavailable"); } return; }
+      if (!ctx.isOn()) return;
+      const feedById = Object.fromEntries(transitFeeds.map((f) => [f.id, f]));
+      const stat = async (id) => { if (!(id in s.stat)) s.stat[id] = ctx.getJSON("/data/transit/" + id + ".json").catch(() => null); return s.stat[id]; };
+      const itemOf = (p, ll) => {
+        const f = feedById[p.f] || {}, m = p.mode || "Transit";
+        const title = (p.lb ? m + " " + p.lb : m) + (p.nm ? " · " + p.nm : "");
+        return lazyItem(s, { id: "v" + p.f + "|" + p.id, lngLat: ll, badge: String(p.lb || "?").slice(0, 4), badgeColor: p.col, title, sub: [f.name, p.mv ? (p.sp >= 0 ? Math.round(p.sp * 3.6) + " km/h" : "Moving") : "Stopped"].filter(Boolean).join(" · "), sp: p.sp >= 0 ? p.sp : 0 },
+          () => ({ title, sub: f.name || "", rows: [["Type", m], ["Route", p.nm || p.lb || "--"], ["Trip", p.dst || "--"], ["Next stop", p.nx || "--"], ["Vehicle", p.vl || "--"], ["Status", p.sm || (p.st != null ? STATUS[p.st] || "--" : "--")], ["Speed", p.sp >= 0 ? kmh(p.sp * 3.6) : "--"], ["Updated", p.t ? hhmm(p.t * 1000) : "--"], ["Data", (f.credit || "") + (f.licence ? ", " + f.licence : "")]] }));
+      };
+      function update() {
+        if (!ctx.isOn()) return;
+        const inside = inBounds(map), items = [], dist = fromCenter(map), want = transitFeeds.filter((f) => feedHit(map, f));
+        if (!want.length) { s.bar.readout(map.getZoom() < 4.5 ? "Zoom in to a city" : "No live transit here"); s.items = []; ctx.setItems([], { noun: "vehicles", empty: "No live transit data here yet: pick a city from the Region tabs" }); track(); return; }
+        Object.values(s.vs).forEach((arr) => arr.forEach((f) => { const p = f.properties; if ((s.mode === "all" || p.mode === s.mode) && inside(f.geometry.coordinates[0], f.geometry.coordinates[1])) { const it = itemOf(p, f.geometry.coordinates.slice()); it.d = dist(it.lngLat[0], it.lngLat[1]); items.push(it); } }));
+        items.sort((a, b) => a.d - b.d); s.items = items.slice(0, 400);
+        s.bar.readout("<b>" + num(items.length) + "</b>&nbsp;vehicles");
+        ctx.setItems(s.items, { noun: items.length === 1 ? "vehicle" : "vehicles", empty: "No vehicles here", sorts: items.length > 1 ? [["Nearest", (a, b) => a.d - b.d], ["Fastest", (a, b) => b.sp - a.sp], ["A to Z", (a, b) => a.title.localeCompare(b.title)]] : undefined });
+        follow(ctx, s, s.items); track();
+      }
+      async function one(f) {
+        if (f.kind === "amtraker") return amtraker(f);
+        const r = await fetch("/api/transit/" + f.id); if (!r.ok) throw new Error(r.status);
+        const d = window.GtfsRt.vehicles(new Uint8Array(await r.arrayBuffer())), st = await stat(f.id), routes = (st && st.routes) || {}, now = Date.now() / 1000, out = [];
+        d.vehicles.forEach((v) => {
+          if (Math.abs(v.lat) < 1 && Math.abs(v.lon) < 1 || Math.abs(v.lon) > 180 || Math.abs(v.lat) > 90) return;
+          if (v.time && now - v.time > 600) return;   // a stale position: the vehicle left the feed
+          const ro = routes[v.route] || routes[v.trip && st && st.trips && st.trips[v.trip]] || null, md = ro ? MODE[modeOf(ro[2])] : null, col = ro && ro[3] ? "#" + ro[3] : md ? md[1] : "#c0c8d0";
+          out.push(pt(v.lon, v.lat, { f: f.id, id: v.id, vl: v.label, lb: ro ? ro[0] || ro[1] || "" : String(v.route || "").length <= 4 ? v.route : "", nm: ro ? ro[1] || "" : "", mode: md ? md[0] : "", col, mv: v.status === 1 || (v.speed != null && v.speed < 0.5) ? 0 : 1, sp: v.speed == null ? -1 : v.speed, st: v.status, t: v.time }));
+        });
+        return out;
+      }
+      // the route lines of the feeds in view (zoom 9 and closer): /data/transit/<id>-lines.json, kept once loaded
+      s.lines = {};
+      async function loadLines() {
+        if (map.getZoom() < 9) return;
+        const want = transitFeeds.filter((f) => feedHit(map, f) && !(f.id in s.lines)).slice(0, 4);
+        if (!want.length) return;
+        want.forEach((f) => { s.lines[f.id] = null; });
+        await Promise.all(want.map(async (f) => {
+          const d = await ctx.getJSON("/data/transit/" + f.id + "-lines.json").catch(() => null); if (!d) return;
+          d.features.forEach((x) => { const p = x.properties, md = MODE[modeOf(p.m)]; p.mode = md ? md[0] : ""; p.col = p.c ? "#" + p.c : md ? md[1] : "#8a949e"; });
+          s.lines[f.id] = d.features;
+        }));
+        if (!ctx.isOn()) return;
+        const all = []; Object.values(s.lines).forEach((a) => { if (a) all.push(...a); });
+        map.getSource("transit-lines").setData(fc(all));
+      }
+      // Amtrak, VIA Rail and Brightline: the Amtraker JSON { trainNumber: [train, ...] }, CORS open, read here directly; the dot color is Amtrak's own (green on time to red late)
+      async function amtraker(f) {
+        const r = await fetch("https://api.amtraker.com/v3/trains"); if (!r.ok) throw new Error(r.status);
+        const d = await r.json(), out = [];
+        Object.values(d).forEach((a) => a.forEach((t) => {
+          if (t.trainState && t.trainState !== "Active" || !isFinite(t.lat) || !isFinite(t.lon)) return;
+          const v = t.velocity == null ? -1 : t.velocity * 0.44704;   // mph to m/s
+          out.push(pt(t.lon, t.lat, { f: f.id, id: t.trainID || t.trainNum, vl: t.providerShort || "", lb: String(t.trainNum), nm: t.routeName || "", dst: [t.origName, t.destName].filter(Boolean).join(" to "), sm: [t.trainTimely, t.statusMsg].map((x) => String(x || "").trim()).filter(Boolean).join(" · "), nx: t.eventName || "", mode: "Train", col: t.iconColor || "#2f9e44", mv: v > 0.5 ? 1 : 0, sp: v, st: null, t: t.updatedAt ? Math.floor(Date.parse(t.updatedAt) / 1000) : 0 }));
+        }));
+        return out;
+      }
+      let busy = false;
+      async function load() {
+        if (busy) return;
+        loadLines();
+        const want = transitFeeds.filter((f) => feedHit(map, f)).slice(0, 8);
+        if (!want.length) { update(); return; }
+        busy = true; let failed = 0;
+        await Promise.all(want.map((f) => one(f).then((a) => { s.vs[f.id] = a; }).catch(() => { failed++; })));
+        if (ctx.isOn()) {
+          const all = []; Object.values(s.vs).forEach((a) => all.push(...a)); s.at = Date.now();
+          map.getSource("transit").setData(fc(all)); ctx.notice(failed ? "Some transit data is unavailable" : "");
+        }
+        busy = false; update();
+      }
+      s.moved = debounce(() => { loadLines(); if (Date.now() - s.at > 15000) load(); else update(); }, 400); map.on("moveend", s.moved); load(); s.refresh = setInterval(load, 20000);
+      s.un = [ctx.pointer("transit", (e) => {
+        const f = e.features[0], p = f.properties, ll = f.geometry.coordinates.slice(), it = itemOf(p, ll);
+        openIt(ctx, s.items.find((x) => x.id === it.id) || it);
+      })];
+    },
+    off(ctx) { const s = ctx.state; clearInterval(s.refresh); if (s.moved) ctx.map.off("moveend", s.moved); (s.un || []).forEach((u) => u()); if (s.bar) s.bar.remove(); ctx.map.setFilter("transit", null); ctx.map.setFilter("transit-lbl", null); ctx.map.setFilter("transit-lines", null); show(ctx.map, ["transit-lines", "transit", "transit-lbl"], false); },
+  });
+
+  /* =====================================================================================================================================
      EV charging stations: Open Charge Map (CC BY providers only), 5-degree cell files built weekly by pipeline/ev/build-ev.mjs.
      STUB until OCM_API_KEY exists: without /data/ev/manifest.json the layer says so and draws nothing.
      ===================================================================================================================================== */

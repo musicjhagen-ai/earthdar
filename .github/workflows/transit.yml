@@ -1,0 +1,28 @@
+name: Transit static data
+# Once a month: turns each agency's static GTFS zip (route names, colors, line shapes) into the small JSON files of public/data/transit that the
+# Live Transit map reads, and commits them when they changed. Zips are up to 280 MB; only routes, trips and shapes are read (about 10-25 minutes).
+on:
+  schedule:
+    - cron: "17 4 3 * *"
+  workflow_dispatch: {}
+concurrency: { group: transit, cancel-in-progress: false }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest   # unzip is already installed
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build public/data/transit
+        run: node pipeline/transit/build-transit.mjs --out public/data/transit --cache "$RUNNER_TEMP/transit-cache"
+      - name: Commit and push when files changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/transit
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "transit: refresh static route and line data"
+          git push

@@ -143,6 +143,7 @@ export const LAYERS = {
   traffic:        { cat: "transport", label: "Traffic", title: "Traffic and Road Incidents", region: [FI, NL, CA, NSW], ads: false },   // Digitraffic CC BY 4.0, NDW CC0; CHP terms not read
   ships:          { cat: "transport", label: "Ships", title: "Live Ships", region: [16, 56, 32, 70], ads: true },   // Digitraffic Marine CC BY 4.0, commercial OK with credit
   trains:         { cat: "transport", label: "Trains", title: "Live Trains", region: [FI, NO], ads: true },   // Digitraffic CC BY 4.0, Entur NLOD (CC BY compatible)
+  transit:        { cat: "transport", label: "Transit", title: "Live Public Transport", ads: true },   // open GTFS-Realtime feeds with an open licence (src/transit-feeds.js, research/transit-feeds.md): CC0, CC BY, Licence Ouverte 2.0; credit shown in each vehicle's detail
   "ev-chargers":  { cat: "transport", label: "EV Chargers", title: "EV Charging Stations", ads: true },   // Open Charge Map: CC BY 4.0 providers only (stub until a key is set)
 
   // ======== air quality, smoke and wildfires (public/js/layers/air.js, fire.js)
@@ -317,7 +318,7 @@ export const LAYER_FILES = {
   regions: ["ca-alerts"], uk: ["uk-floods", "uk-quakes", "uk-warnings", "ie-warnings"], oceania: ["au-fires", "au-quakes", "nz-quakes", "nz-volcano", "nz-alerts"],
   "asia-english": ["sg-rain", "sg-air", "hk-rain", "in-alerts"], africa: ["glofas", "af-fires", "af-alerts"],
   terrain: ["terrain3d", "hillshade", "contours", "elevation"],
-  transport: ["traffic-cams", "traffic", "ships", "trains", "ev-chargers"],
+  transport: ["traffic-cams", "traffic", "ships", "trains", "transit", "ev-chargers"],
   air: ["aq-stations", "aq-sensors", "smoke", "no2"],
   airfc: ["aq-forecast", "pollen"],
   fire: ["fire-detections", "fire-perimeters"],
@@ -997,6 +998,11 @@ const PAGE_DEFS = [
     layers: ["trains"], extras: ["ships", "traffic-cams"], view: { center: [15, 62], zoom: 3.6 },
     keywords: "railway rail locomotive vr finland norway vy oslo helsinki train tracker live train map train tracker map",
     seoTitle: "Live Train Tracker: Finland and Norway Train Map | Earthdar" },
+  { slug: "public-transport", title: "Live Public Transport Map", menu: "Public Transport", cat: "transport", tag: "Live",
+    description: "Live public transport map: buses, trams, metro and trains moving now in Toronto, Seattle, Amtrak, the Netherlands, Helsinki, Prague, Brisbane and more.",
+    layers: ["transit"], extras: ["trains", "traffic-cams"], view: { center: [5, 52.2], zoom: 7 },
+    keywords: "bus tracker tram metro subway train ferry live bus map live transit map where is my bus real time public transit gtfs realtime amtrak via rail toronto seattle austin calgary milwaukee amsterdam utrecht rotterdam helsinki prague krakow warsaw brisbane adelaide madrid barcelona nice rouen",
+    seoTitle: "Live Public Transport Map: Bus, Tram, Metro | Earthdar" },
   { slug: "ev-charging", title: "EV Charging Stations Map", menu: "EV Charging", cat: "transport", tag: "Map",
     description: "Electric car charging stations worldwide with connector types and power, from Open Charge Map.",
     layers: ["ev-chargers"], extras: ["traffic-cams"], view: { center: [10, 50.5], zoom: 5.4 },

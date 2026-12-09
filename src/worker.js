@@ -1,6 +1,7 @@
 import { serveGfs } from "./gfs.js";
 import { radio } from "./radio.js";
 import { regionProxy } from "./regions.js";
+import { transitRoute } from "./transit.js";   // /api/transit/<feed>: live transit vehicle positions relayed as GTFS-Realtime bytes
 import { ownerRoute, archiveStats } from "./owner.js";
 import { stationsApi } from "./stations.js";
 import { metar } from "./aviation.js";
@@ -229,6 +230,7 @@ const inner = {
     if (url.pathname.startsWith("/data/") && R2_DATA.has(url.pathname.split("/")[2])) return serveGfs(request, env);
     if (url.pathname.startsWith("/api/radio/")) return radio(url, env, ctx);
     if (url.pathname.startsWith("/api/region/")) return regionProxy(url, env, ctx);
+    if (url.pathname.startsWith("/api/transit/")) return transitRoute(url, request, ctx);
     if (!url.pathname.startsWith("/api/")) { const ev = (await todayRoute(request, env, ctx)) || (await eventsRoute(request, env, ctx)); return ev || env.ASSETS.fetch(request); }
     if (request.method !== "GET") return bad("GET only", 405);
     try {
