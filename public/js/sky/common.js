@@ -147,22 +147,18 @@
       input.value = name;
       await place.fromCoords(c[1], c[0], name, "search");
     }
+    const label = (f) => { const p = f.properties; return [p.name, p.state, p.country].filter(Boolean).join(", "); };
+    const rows = (q, places) => window.earthdarSearchRows ? window.earthdarSearchRows(list, q, places, label, go) : null;
     async function find(q) {
       const my = ++seq, cur = place.get();
       try {
         const r = await fetch("https://photon.komoot.io/api/?limit=6&lang=en" + (cur ? "&lat=" + cur.lat.toFixed(2) + "&lon=" + cur.lon.toFixed(2) : "") + "&q=" + encodeURIComponent(q));
         const d = await r.json(); if (my !== seq) return;
-        list.innerHTML = "";
-        d.features.forEach((f) => {
-          const p = f.properties, li = document.createElement("li"), b = document.createElement("button");
-          b.type = "button"; b.textContent = [p.name, p.state, p.country].filter(Boolean).join(", ");
-          b.onclick = () => go(f); li.appendChild(b); list.appendChild(li);
-        });
-        list.hidden = !d.features.length;
+        rows(q, d.features);
       } catch (e) { close(); }
     }
-    input.addEventListener("input", () => { clearTimeout(timer); const q = input.value.trim(); if (q.length < 2) return close(); timer = setTimeout(() => find(q), 300); });
-    form.addEventListener("submit", (e) => { e.preventDefault(); const b = list.querySelector("button"); if (b) b.click(); });
+    input.addEventListener("input", () => { clearTimeout(timer); const q = input.value.trim(); if (q.length < 2) return close(); rows(q, []); timer = setTimeout(() => find(q), 300); });
+    form.addEventListener("submit", (e) => { e.preventDefault(); const b = list.querySelector("a, button"); if (b) b.click(); });
     document.addEventListener("click", (e) => { if (!form.contains(e.target)) close(); });
     input.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); input.blur(); form.classList.remove("open"); } });
     if (toggle) toggle.addEventListener("click", () => { const open = !form.classList.contains("open"); form.classList.toggle("open", open); if (open) input.focus(); else { close(); input.blur(); } });
