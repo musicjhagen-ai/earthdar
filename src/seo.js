@@ -73,6 +73,7 @@ export const CREDITS = {
   stations: ["NOAA Aviation Weather Center and National Data Buoy Center, JMA, IMGW-PIB, GeoSphere Austria, MeteoSwiss, SMHI, Buienradar and Environment and Climate Change Canada","https://aviationweather.gov"],
   rivers: ["NOAA / National Weather Service, PEGELONLINE (WSV), IMGW-PIB, Environment and Climate Change Canada and the Environment Agency (England)","https://water.noaa.gov"],
   drought: ["the US Drought Monitor (NDMC, USDA and NOAA)","https://droughtmonitor.unl.edu"],
+  "drought-world": ["the Copernicus Global Drought Observatory (European Commission, JRC)","https://drought.emergency.copernicus.eu"],
   floodmap: ["NASA LANCE / GIBS VIIRS and MODIS flood detection","https://earthdata.nasa.gov/gibs"],
   volcanoes: ["NOAA NCEI Significant Volcanic Eruptions and USGS Volcano Hazards Program","https://volcanoes.usgs.gov"],
   tsunami: ["NOAA / NWS tsunami warning centers, NCEI and NDBC DART buoys","https://www.tsunami.gov"],

@@ -183,6 +183,8 @@ export const LAYERS = {
   // ---- hazards (script file hazards2.js)
   // ads: USDM "available and authorized for use by third parties, including by commercial and non-commercial entities" (droughtmonitor.unl.edu/About/Permission.aspx), credit "courtesy of NDMC"
   drought:    { cat: "hazards", label: "Drought", title: "US Drought Monitor", region: US, ads: true },
+  // ads: Copernicus EMS drought observatory products are free to reuse with credit (EU Commission reuse decision 2011/833/EU, CC BY 4.0)
+  "drought-world": { cat: "hazards", label: "Drought", title: "Global Drought Map", ads: true },
   // ads: NASA GIBS / LANCE are open data (earthdata.nasa.gov data use policy: freely available, no restrictions)
   floodmap:   { cat: "hazards", label: "Flood Map", title: "Flood Map from Satellite", ads: true },
   // ads: NOAA NCEI (public domain, US government work) and USGS (public domain). Smithsonian GVP is NOT used.
@@ -321,7 +323,7 @@ export const LAYER_FILES = {
   fire: ["fire-detections", "fire-perimeters"],
   stations: ["stations"],
   rivers: ["rivers"],
-  hazards2: ["drought", "floodmap", "volcanoes", "tsunami"],
+  hazards2: ["drought", "drought-world", "floodmap", "volcanoes", "tsunami"],
   space2: ["launches", "sunmoon", "eclipses", "meteors"],
   aviation: ["airports"],
   reference: ["plates", "timezones", "landcover"],
@@ -517,7 +519,11 @@ const PAGE_DEFS = [
     description: "River levels map: live river gauges in the United States, Germany, Poland, Canada and England, colored by flood stage, with a 48-hour graph for each.",
     layers: ["rivers"], extras: ["glofas", "uk-floods", "alerts"], view: { center: [-30, 46], zoom: 2.3 },
     keywords: "river gauge stage flood level water height discharge streamflow usgs nws pegel flooding creek levels near me map flow" },
-  { slug: "us-drought-monitor", title: "US Drought Monitor Map", seoTitle: "US Drought Map: Weekly Drought Monitor | Earthdar", menu: "Drought", cat: "hazards", tag: "Weekly",
+  { slug: "drought-map", title: "Drought Map: Global Drought Monitor", seoTitle: "Drought Map: Global Drought Monitor | Earthdar", menu: "Drought", cat: "hazards", tag: "10 Days",
+    description: "World drought map, updated every 10 days: soil moisture, crop risk, rainfall and vegetation against normal, from the Copernicus Global Drought Observatory.",
+    layers: ["drought-world"], extras: ["rain", "heat", "floodmap", "aquifers"], view: { center: [15, 20], zoom: 1.9 },
+    keywords: "drought map world global drought monitor current dry dryness soil moisture rainfall deficit spi vegetation crops water shortage africa europe asia australia south america copernicus gdo" },
+  { slug: "us-drought-monitor", title: "US Drought Monitor Map", seoTitle: "US Drought Map: Weekly Drought Monitor | Earthdar", menu: "US Drought", cat: "hazards", tag: "Weekly",
     description: "US drought map: the weekly US Drought Monitor, from abnormally dry to exceptional drought across the United States, from NDMC, USDA and NOAA.",
     layers: ["drought"], extras: ["alerts", "rain", "heat", "firewx"], view: { center: [-98, 39], zoom: 3.4 },
     keywords: "dry dryness water shortage usdm ndmc usda farm crops exceptional extreme severe moderate us drought map monitor current" },

@@ -162,7 +162,13 @@ export const PRODUCTS = {
     ],
     absorbs: { floodmap: "view water", glofas: "view forecast" } },
   rivers: { label: "River Levels", std: false, tip: "Live river gauges colored by flood stage, with a 48-hour graph", absorbs: { rivers: "self" } },
-  drought: { label: "Drought", std: false, tip: "US Drought Monitor, updated every Thursday", absorbs: { drought: "self" } },
+  drought: { label: "Drought", std: false, tip: "Drought worldwide every 10 days, and the weekly US Drought Monitor",
+    auto: "The world map of the Copernicus Global Drought Observatory. The US Drought Monitor is a source to choose by hand (other classes and colors).",
+    sources: [
+      { key: "auto", label: "Auto", tip: "Drought worldwide, a new map every 10 days" },
+      { key: "usdm", label: "US Drought Monitor", layers: ["drought"], tip: "The weekly US Drought Monitor, D0 to D4", box: US },
+    ],
+    absorbs: { "drought-world": "auto", drought: "usdm" } },
   volcanoes: { label: "Volcanoes", std: false, tip: "Eruptions of the last 100 years and alert levels",
     auto: "NOAA eruptions plus USGS alert levels; GeoNet alert levels in New Zealand.",
     sources: [
@@ -438,6 +444,8 @@ export function productFor(key, pageAds) {
     out.sources = [src(P.sources[0], { layers: ["events"], name: "NASA events" })].concat(rest());
   } else if (key === "volcanoes") {
     out.sources = [src(P.sources[0], { layers: ["volcanoes"], pick: { type: "box", rules: [{ box: NZ, minZoom: 4, name: "GeoNet", layers: ["volcanoes", "nz-volcano"] }], fallback: { name: "NOAA and USGS" } } })].concat(rest());
+  } else if (key === "drought") {
+    out.sources = [src(P.sources[0], { layers: ["drought-world"], name: "World" })].concat(rest());
   } else if (key === "tides") {
     out.sources = [src(P.sources[0], { layers: ["tides"], name: "NOAA" })].concat(rest());
   } else if (P.views) {

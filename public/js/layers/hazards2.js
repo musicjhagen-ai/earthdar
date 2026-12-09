@@ -52,6 +52,65 @@
     off(ctx) { const s = ctx.state; if (s.un) s.un(); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["drought-fill", "drought-line"], false); },
   });
 
+  /* ---------- drought worldwide: Copernicus Global Drought Observatory (JRC). WMS pictures of the newest 10-day map; no TIME = the newest one ---------- */
+  const GDO = "https://drought.emergency.copernicus.eu/api/wms";
+  // the rain picture is opaque white where rain was normal, and it covers the sea: the ocean mask is laid over it and the protocol "gdoclear://" turns white transparent
+  const GDO_MODES = [
+    { key: "soil", label: "Soil Moisture", name: "smang", layers: "smang", lo: "Dry", hi: "Wet", cols: ["#b35806", "#f1a340", "#fee0b6", "#f4f4f4", "#d1e5f0", "#67a9cf", "#2166ac"] },
+    { key: "risk", label: "Crop Risk", name: "rdria", layers: "rdria", lo: "Low", hi: "High", cols: ["#ffff00", "#ffcd00", "#ff0000"] },
+    { key: "rain", label: "Rainfall", name: "spaST", layers: "spaST,ne_10m_ocean_mask&SELECTED_TIMESCALE=03", clear: true, lo: "Dry", hi: "Wet", cols: ["#ff0000", "#ffaa00", "#ffff00", "#f4f4f4", "#e9ccf9", "#c980c6", "#833393"] },
+    { key: "plants", label: "Vegetation", name: "fpanv", layers: "fpanv", lo: "Stressed", hi: "Lush", cols: ["#d73063", "#fc8d95", "#fee0c7", "#afed51", "#4ba600", "#136f00"] },
+  ];
+  let gdoProtocol = false, gdoDates = null;
+  function addGdoProtocol() {
+    if (gdoProtocol || !window.maplibregl || !maplibregl.addProtocol) return;
+    gdoProtocol = true;
+    maplibregl.addProtocol("gdoclear", async (params, abort) => {
+      const res = await fetch("https://" + params.url.slice("gdoclear://".length), { signal: abort.signal });
+      if (!res.ok) throw new Error(res.status);
+      const bmp = await createImageBitmap(await res.blob()), cv = new OffscreenCanvas(bmp.width, bmp.height), g = cv.getContext("2d");
+      g.drawImage(bmp, 0, 0);
+      const im = g.getImageData(0, 0, bmp.width, bmp.height), d = im.data;
+      for (let i = 0; i < d.length; i += 4) if (d[i] > 244 && d[i + 1] > 244 && d[i + 2] > 244) d[i + 3] = 0;   // white (normal) and the ocean mask
+      g.putImageData(im, 0, 0);
+      return { data: await (await cv.convertToBlob({ type: "image/png" })).arrayBuffer() };
+    });
+  }
+  /** the date of the newest map of every layer, from the service's own list (once per visit) */
+  function gdoLatest() {
+    if (!gdoDates) gdoDates = fetch(GDO + "?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1").then((r) => r.text()).then((x) => {
+      const out = {};
+      GDO_MODES.forEach((m) => { const i = x.indexOf("<Name>" + m.name + "</Name>"), e = i < 0 ? null : /<Extent name="time"[^>]*>[^<\/]*\/(\d{4}-\d\d-\d\d)\//.exec(x.slice(i, i + 6000)); if (e) out[m.key] = e[1]; });
+      return out;
+    }).catch(() => { gdoDates = null; return {}; });
+    return gdoDates;
+  }
+  Earthdar.register({
+    id: "drought-world", cat: "hazards", label: "Drought", title: "Global Drought Map", kind: "overlay", help: "Drought worldwide, a new map every 10 days: soil moisture, risk to crops, rainfall and vegetation against normal (Copernicus Global Drought Observatory)",
+    on(ctx) {
+      const map = ctx.map, s = ctx.state, ID = "drought-world";
+      addGdoProtocol();
+      s.mode = GDO_MODES.some((m) => m.key === ctx.store.get("droughtw.mode", "soil")) ? ctx.store.get("droughtw.mode", "soil") : "soil";
+      function draw() {
+        const m = GDO_MODES.find((x) => x.key === s.mode);
+        if (map.getLayer(ID)) map.removeLayer(ID); if (map.getSource(ID)) map.removeSource(ID);
+        const url = (m.clear ? GDO.replace("https://", "gdoclear://") : GDO) + "?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=" + m.layers + "&STYLES=&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512&FORMAT=image/png&TRANSPARENT=true";
+        map.addSource(ID, { type: "raster", tiles: [url], tileSize: 512, minzoom: 0, maxzoom: 7, attribution: '<a href="https://drought.emergency.copernicus.eu" target="_blank" rel="noopener">Copernicus Emergency Management Service</a>, Global Drought Observatory' });
+        map.addLayer({ id: ID, type: "raster", source: ID, paint: { "raster-opacity": 0.85, "raster-fade-duration": 0, "raster-resampling": "nearest" } }, ctx.firstSymbol());
+        if (s.legend) s.legend.remove();
+        s.legend = ctx.legend({ lo: m.lo, hi: m.hi, grad: bands(m.cols) });
+        s.filters.readout("World");
+        gdoLatest().then((d) => {
+          if (!ctx.isOn() || s.mode !== m.key || !d[m.key]) return;
+          s.filters.readout("World · <b>" + ctx.esc(new Date(d[m.key] + "T00:00:00Z").toLocaleDateString([], { month: "short", day: "numeric", timeZone: "UTC" })) + "</b>");
+        });
+      }
+      s.filters = ctx.filters([{ key: "mode", label: "Map", value: s.mode, options: GDO_MODES.map((m) => [m.key, m.label]), onChange: (v) => { s.mode = v; ctx.store.set("droughtw.mode", v); draw(); } }], { readout: true });
+      draw();
+    },
+    off(ctx) { const s = ctx.state; if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); s.legend = null; show(ctx.map, ["drought-world"], false); },
+  });
+
   /* ---------- flood detections from satellite: NASA LANCE VIIRS and MODIS 3-day composites on GIBS ---------- */
   const GIBS = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
   const pad = (n) => String(n).padStart(2, "0");
