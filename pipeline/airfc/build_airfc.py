@@ -135,7 +135,7 @@ def find_var(ds, names):
     return None
 
 
-def frames_of(da):
+def frames_of(da, t0):
     """the field as (steps, lat, lon) numpy + its lat and lon, whatever the file calls its time dimension"""
     latn = next(d for d in da.dims if d.startswith("lat"))
     lonn = next(d for d in da.dims if d.startswith("lon"))
@@ -143,10 +143,43 @@ def frames_of(da):
     for d in list(other):
         if da.sizes[d] == 1:
             da = da.isel({d: 0}); other.remove(d)
-    if len(other) != 1 or da.sizes[other[0]] != len(STEPS):
+    if len(other) != 1:
         raise SystemExit("unexpected dimensions %s for %s" % (dict(da.sizes), da.name))
-    da = da.transpose(other[0], latn, lonn)
-    return da.values.astype(np.float32), da[latn].values.astype(np.float64), da[lonn].values.astype(np.float64)
+    tn = other[0]
+    da = da.transpose(tn, latn, lonn)
+    return da.values.astype(np.float32), da[latn].values.astype(np.float64), da[lonn].values.astype(np.float64), lead_hours(da, tn, t0)
+
+
+def lead_hours(da, tn, t0):
+    """the lead time in hours of each frame, from the file's own time coordinate (lead times, valid times or plain hours)"""
+    n = da.sizes[tn]
+    if tn in da.coords:
+        t = da[tn].values
+        if np.issubdtype(t.dtype, np.timedelta64):
+            return (t / np.timedelta64(1, "h")).astype(np.float64)
+        if np.issubdtype(t.dtype, np.datetime64):
+            return ((t - np.datetime64(t0.replace(tzinfo=None))) / np.timedelta64(1, "h")).astype(np.float64)
+        t = np.asarray(t, np.float64)
+        if n and t.min() >= 0 and t.max() <= 120:
+            return t
+    return np.asarray(STEPS[:n], np.float64)
+
+
+def to_steps(arr, hours, steps):
+    """the frames at the given lead hours, interpolated in time between the file's frames (the pollen forecast can be coarser than 3-hourly)"""
+    order = np.argsort(hours)
+    hours, arr = hours[order], arr[order]
+    out = np.empty((len(steps),) + arr.shape[1:], np.float32)
+    for i, h in enumerate(steps):
+        j = int(np.searchsorted(hours, h))
+        if j < len(hours) and hours[j] == h:
+            out[i] = arr[j]
+        elif j == 0 or j >= len(hours):
+            out[i] = arr[min(max(j, 0), len(hours) - 1)]
+        else:
+            w = (h - hours[j - 1]) / (hours[j] - hours[j - 1])
+            out[i] = arr[j - 1] * (1 - w) + arr[j] * w
+    return out
 
 
 def regridder(lat, lon, step):
@@ -208,15 +241,24 @@ def build(kind, out, skip, day):
     ds = combine([xr.open_dataset(f) for f in files])
     print("variables:", {v: dict(ds[v].sizes) for v in ds.data_vars})
 
-    vals, rg = {}, None
+    t0 = dt.datetime.strptime(run, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc)
+    vals, rg, raw = {}, None, {}
     for key, (names, factor) in K["fields"].items():
         v = find_var(ds, names)
         if v is None:
             print("missing %s (looked for %s): left at 0" % (key, names)); continue
-        arr, lat, lon = frames_of(ds[v])
+        arr, lat, lon, hrs = frames_of(ds[v], t0)
         if rg is None:
             rg = regridder(lat, lon, K["grid"])
-        vals[key] = arr * factor
+        raw[key] = (arr * factor, hrs)
+    if not raw:
+        raise SystemExit("no field found")
+    # the 3-hourly steps the file covers (a field that ends sooner sets the end for all)
+    last = min(float(h.max()) for _, h in raw.values())
+    steps = [h for h in STEPS if h <= last + 1e-6]
+    print("lead hours in file: %s -> %d steps to %d h" % (sorted(set(int(x) for x in next(iter(raw.values()))[1])), len(steps), steps[-1]))
+    for key, (arr, hrs) in raw.items():
+        vals[key] = to_steps(arr, hrs, steps)
         print("%-8s <- %-12s max %.4g" % (key, v, float(np.nanmax(vals[key]))))
     if not vals:
         raise SystemExit("no field found")
@@ -231,13 +273,12 @@ def build(kind, out, skip, day):
     fn, nx, ny = rg
 
     run_id = run.replace("-", "") + "00"
-    t0 = dt.datetime.strptime(run, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc)
     shutil.rmtree(out, ignore_errors=True)
     d_out = os.path.join(out, run_id); os.makedirs(d_out)
     products = {}
     for name, P in K["products"].items():
         files, total = [], 0
-        for i, h in enumerate(STEPS):
+        for i, h in enumerate(steps):
             chans = []
             for c in P["comps"]:
                 g = fn(vals[c["key"]][i]) if c["key"] in vals else np.zeros((ny, nx))
@@ -257,7 +298,7 @@ def build(kind, out, skip, day):
     man = {
         "model": K["model"], "source": "Copernicus Atmosphere Monitoring Service (CAMS), Atmosphere Data Store, CC BY 4.0", "credit": CREDIT + " " + run[:4],
         "run": t0.isoformat().replace("+00:00", "Z"), "runId": run_id, "generated": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
-        "hours": STEPS, "times": [(t0 + dt.timedelta(hours=h)).isoformat().replace("+00:00", "Z") for h in STEPS],
+        "hours": steps, "times": [(t0 + dt.timedelta(hours=h)).isoformat().replace("+00:00", "Z") for h in steps],
         "base": "/data/airfc/%s/%s/" % (kind, run_id), "products": products,
     }
     with open(os.path.join(out, "latest.json"), "w") as fh:
