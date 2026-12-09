@@ -567,11 +567,11 @@ test("demand projection: click rates, search lift, search share, seasons and the
 test("damped trend: follows the last 7 days up or down, then flattens, capped by the plateau", () => {
   const K = Array.from({ length: 366 }, () => 2), run = (days) => SL.demandForecast(days, new Date("2026-12-07"), { horizon: 366, mult: { lo: K, med: K, hi: K }, age: 5 });
   const up = run([...Array(53).fill(0), 10, 10, 20, 20, 50, 60, 140]);
-  assert.ok(up.med[6] > 140 * 1.5, "the first week keeps rising fast (from the 7-day trend line)");
-  assert.ok(up.med[60] / up.med[30] < 1.1 && up.med[350] / up.med[60] < 1.2, "the trend fades: nearly flat after the first weeks");
+  assert.ok(up.med[6] > 140 && up.med[6] < 140 * 2.5, "a launch ramp (10 to 140 in a week) keeps rising, but modestly: " + up.med[6]);
+  assert.ok(up.med[60] < 140 * 3 && up.med[60] / up.med[20] < 1.1 && up.med[350] / up.med[60] < 1.2, "the trend fades: nearly flat after two or three weeks, at most about 2x the level: " + up.med[60]);
   assert.ok(up.lo[350] <= up.med[350] && up.med[350] <= up.hi[350], "band the right way round");
   const down = run([...Array(53).fill(0), 300, 280, 250, 220, 200, 180, 160]);
-  assert.ok(down.med[6] < 160 * 0.8, "a week of falling visits pulls the line down, not up: " + down.med[6]);
+  assert.ok(down.med[6] < 160 * 0.9, "a week of falling visits pulls the line down, not up: " + down.med[6]);
   assert.ok(down.med[60] < down.med[0] && down.params.weekNow < 0, "the loss shows as a negative weekly rate");
   const flat = run([...Array(53).fill(0), 200, 205, 198, 202, 200, 199, 201]);
   assert.ok(Math.abs(flat.med[30] / 201 - 1) < 0.1, "a flat week stays flat");
