@@ -57,6 +57,10 @@
   <a class="brand" href="/zh/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
   <nav class="tabs cats" aria-label="分类"><a href="/zh/weather-radar">雷达</a><a href="/zh/weather">天气</a><a href="/zh/hazards" aria-current="page">灾害</a><a href="/zh/space">太空</a><a href="/zh/ocean">海洋</a><a href="/zh/air">空气</a><a href="/zh/radio">无线电</a><a href="/zh/transport">交通</a><a href="/zh/earth">地球</a></nav>
   <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="查找地图或地点"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="查找地图或地点" aria-label="查找地图或地点" autocomplete="off"><ul hidden></ul>
+  </form>
 <details class="lang" data-i18n="no"><summary aria-label="Language" title="Language">中文</summary><nav class="tabs" aria-label="Language"><a href="/hazards" lang="en" hreflang="en">English</a><a href="/es/hazards" lang="es" hreflang="es">Español</a><a href="/pt/hazards" lang="pt" hreflang="pt">Português</a><a href="/de/hazards" lang="de" hreflang="de">Deutsch</a><a href="/ja/hazards" lang="ja" hreflang="ja">日本語</a><a href="/fr/hazards" lang="fr" hreflang="fr">Français</a><a href="/zh/hazards" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">中文</a><a href="/ar/hazards" lang="ar" hreflang="ar">العربية</a><a href="/ko/hazards" lang="ko" hreflang="ko">한국어</a><a href="/id/hazards" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/th/hazards" lang="th" hreflang="th">ไทย</a><a href="/ru/hazards" lang="ru" hreflang="ru">Русский</a><a href="/hi/hazards" lang="hi" hreflang="hi">हिन्दी</a><a href="/it/hazards" lang="it" hreflang="it">Italiano</a></nav></details>
 </header>
 <div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="今日地球">实时</a><div class="tk-view" role="region" aria-label="最新地震与风暴"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
@@ -75,6 +79,7 @@
 
 </main>
 <footer class="foot"><nav class="tabs" aria-label="更多"><a href="/terms">条款</a><a href="/privacy">隐私</a><a href="/technology">Technology</a><a href="/sources">数据来源</a><a href="/api" rel="nofollow">API</a></nav></footer>
+<script src="/js/site-search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/ticker.js" defer></script>

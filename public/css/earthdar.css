@@ -64,6 +64,10 @@ a { color: var(--ink); text-underline-offset: .2em; }
 .search li + li { border-top: 1px solid var(--ink); }
 .search li button { width: 100%; text-align: left; border: 0; background: transparent; color: var(--ink); padding: 10px 14px; font: 400 .9rem/1.3 var(--font); cursor: pointer; }
 .search li button:hover, .search li button:focus-visible, .search li a:hover, .search li a:focus-visible { background: var(--green); }
+.search ul { max-height: min(70vh, 620px); overflow-y: auto; }
+.search li button.hit-place { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.search li .k { flex: none; font: 500 .7rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+.search li.none { padding: 10px 14px; font: 400 .9rem/1.3 var(--font); }
 .search li a.hit-map { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 14px; color: var(--ink); text-decoration: none; font: 600 .9rem/1.3 var(--font); }
 .search li a.hit-map .k { flex: none; font: 500 .7rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
 .fc { border-collapse: collapse; margin: 8px 0; font: 400 .85rem/1.3 var(--font-mono); }

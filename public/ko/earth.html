@@ -57,6 +57,10 @@
   <a class="brand" href="/ko/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
   <nav class="tabs cats" aria-label="카테고리"><a href="/ko/weather-radar">레이더</a><a href="/ko/weather">날씨</a><a href="/ko/hazards">재해</a><a href="/ko/space">우주</a><a href="/ko/ocean">해양</a><a href="/ko/air">대기</a><a href="/ko/radio">무선</a><a href="/ko/transport">교통</a><a href="/ko/earth" aria-current="page">지구</a></nav>
   <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="지도 또는 장소 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="지도 또는 장소 찾기" aria-label="지도 또는 장소 찾기" autocomplete="off"><ul hidden></ul>
+  </form>
 <details class="lang" data-i18n="no"><summary aria-label="Language" title="Language">한국어</summary><nav class="tabs" aria-label="Language"><a href="/earth" lang="en" hreflang="en">English</a><a href="/es/earth" lang="es" hreflang="es">Español</a><a href="/pt/earth" lang="pt" hreflang="pt">Português</a><a href="/de/earth" lang="de" hreflang="de">Deutsch</a><a href="/ja/earth" lang="ja" hreflang="ja">日本語</a><a href="/fr/earth" lang="fr" hreflang="fr">Français</a><a href="/zh/earth" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ar/earth" lang="ar" hreflang="ar">العربية</a><a href="/ko/earth" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="/id/earth" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/th/earth" lang="th" hreflang="th">ไทย</a><a href="/ru/earth" lang="ru" hreflang="ru">Русский</a><a href="/hi/earth" lang="hi" hreflang="hi">हिन्दी</a><a href="/it/earth" lang="it" hreflang="it">Italiano</a></nav></details>
 </header>
 <div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="오늘의 지구">실시간</a><div class="tk-view" role="region" aria-label="최근 지진과 폭풍"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
@@ -75,6 +79,7 @@
 
 </main>
 <footer class="foot"><nav class="tabs" aria-label="더보기"><a href="/terms">이용약관</a><a href="/privacy">개인정보</a><a href="/technology">Technology</a><a href="/sources">자료 출처</a><a href="/api" rel="nofollow">API</a></nav></footer>
+<script src="/js/site-search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/ticker.js" defer></script>

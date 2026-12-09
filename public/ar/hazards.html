@@ -57,6 +57,10 @@
   <a class="brand" href="/ar/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
   <nav class="tabs cats" aria-label="الفئات"><a href="/ar/weather-radar">الرادار</a><a href="/ar/weather">الطقس</a><a href="/ar/hazards" aria-current="page">المخاطر</a><a href="/ar/space">الفضاء</a><a href="/ar/ocean">المحيط</a><a href="/ar/air">الهواء</a><a href="/ar/radio">الراديو</a><a href="/ar/transport">النقل</a><a href="/ar/earth">الأرض</a></nav>
   <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="ابحث عن خريطة أو مكان"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="ابحث عن خريطة أو مكان" aria-label="ابحث عن خريطة أو مكان" autocomplete="off"><ul hidden></ul>
+  </form>
 <details class="lang" data-i18n="no"><summary aria-label="Language" title="Language">العربية</summary><nav class="tabs" aria-label="Language"><a href="/hazards" lang="en" hreflang="en">English</a><a href="/es/hazards" lang="es" hreflang="es">Español</a><a href="/pt/hazards" lang="pt" hreflang="pt">Português</a><a href="/de/hazards" lang="de" hreflang="de">Deutsch</a><a href="/ja/hazards" lang="ja" hreflang="ja">日本語</a><a href="/fr/hazards" lang="fr" hreflang="fr">Français</a><a href="/zh/hazards" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ar/hazards" lang="ar" hreflang="ar" aria-current="true">العربية</a><a href="/ko/hazards" lang="ko" hreflang="ko">한국어</a><a href="/id/hazards" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/th/hazards" lang="th" hreflang="th">ไทย</a><a href="/ru/hazards" lang="ru" hreflang="ru">Русский</a><a href="/hi/hazards" lang="hi" hreflang="hi">हिन्दी</a><a href="/it/hazards" lang="it" hreflang="it">Italiano</a></nav></details>
 </header>
 <div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="اليوم على الأرض">مباشر</a><div class="tk-view" role="region" aria-label="أحدث الزلازل والعواصف"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
@@ -75,6 +79,7 @@
 
 </main>
 <footer class="foot"><nav class="tabs" aria-label="المزيد"><a href="/terms">الشروط</a><a href="/privacy">الخصوصية</a><a href="/technology">Technology</a><a href="/sources">المصادر</a><a href="/api" rel="nofollow">API</a></nav></footer>
+<script src="/js/site-search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/ticker.js" defer></script>

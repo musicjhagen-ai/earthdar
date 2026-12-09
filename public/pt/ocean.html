@@ -57,6 +57,10 @@
   <a class="brand" href="/pt/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
   <nav class="tabs cats" aria-label="Categorias"><a href="/pt/weather-radar">Radar</a><a href="/pt/weather">Tempo</a><a href="/pt/hazards">Riscos</a><a href="/pt/space">Espaço</a><a href="/pt/ocean" aria-current="page">Oceano</a><a href="/pt/air">Ar</a><a href="/pt/radio">Rádio</a><a href="/pt/transport">Transporte</a><a href="/pt/earth">Terra</a></nav>
   <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="Buscar um mapa ou lugar"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="Buscar um mapa ou lugar" aria-label="Buscar um mapa ou lugar" autocomplete="off"><ul hidden></ul>
+  </form>
 <details class="lang" data-i18n="no"><summary aria-label="Language" title="Language">Português</summary><nav class="tabs" aria-label="Language"><a href="/ocean" lang="en" hreflang="en">English</a><a href="/es/ocean" lang="es" hreflang="es">Español</a><a href="/pt/ocean" lang="pt" hreflang="pt" aria-current="true">Português</a><a href="/de/ocean" lang="de" hreflang="de">Deutsch</a><a href="/ja/ocean" lang="ja" hreflang="ja">日本語</a><a href="/fr/ocean" lang="fr" hreflang="fr">Français</a><a href="/zh/ocean" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ar/ocean" lang="ar" hreflang="ar">العربية</a><a href="/ko/ocean" lang="ko" hreflang="ko">한국어</a><a href="/id/ocean" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/th/ocean" lang="th" hreflang="th">ไทย</a><a href="/ru/ocean" lang="ru" hreflang="ru">Русский</a><a href="/hi/ocean" lang="hi" hreflang="hi">हिन्दी</a><a href="/it/ocean" lang="it" hreflang="it">Italiano</a></nav></details>
 </header>
 <div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Hoje na Terra">Ao vivo</a><div class="tk-view" role="region" aria-label="Últimos terremotos e tempestades"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
@@ -75,6 +79,7 @@
 
 </main>
 <footer class="foot"><nav class="tabs" aria-label="Mais"><a href="/terms">Termos</a><a href="/privacy">Privacidade</a><a href="/technology">Technology</a><a href="/sources">Fontes</a><a href="/api" rel="nofollow">API</a></nav></footer>
+<script src="/js/site-search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/ticker.js" defer></script>

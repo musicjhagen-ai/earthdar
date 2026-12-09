@@ -43,6 +43,10 @@
   <h1 class="page-title"><span>ISS and Starlink Passes Tonight in Pittsburgh</span></h1>
   <nav class="tabs" aria-label="Menu"><button type="button" id="maps-btn" aria-expanded="false" aria-controls="maps-menu">Maps</button></nav>
   <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="Find a map or place"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="Find a map or place" aria-label="Find a map or place" autocomplete="off"><ul hidden></ul>
+  </form>
 </header>
 
 <main class="pass-page" id="passes" data-mode="city">
@@ -84,6 +88,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/6.0.2/satellite.min.js" integrity="sha384-J3D70NIZSVUuhQbp4W22OKF/xNWQjCEXmLxpnBp4CNDaQ+TbS1mmDZ2W3wlgqpKj" crossorigin="anonymous"></script>
 <script src="/js/sat-engine.js"></script>
 <script src="/js/sat-view.js"></script>
+<script src="/js/site-search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/stats.js" defer></script>

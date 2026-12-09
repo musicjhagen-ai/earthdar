@@ -46,6 +46,7 @@ import { cameraPages, cameraLinks, CAMERA_DIRS } from "./src/cameras-pages.js"; 
 import { timediffPages } from "./src/timediff-pages.js";   // the meeting planner, /time-difference/<a>-<b>, the weather unit converter
 import { timezonePages, timezoneLinks, TIME_DIRS } from "./src/timezone-pages.js";
 import { astroPages, astroLinks, ASTRO_DIRS } from "./src/astro-pages.js";   // /sunrise-sunset/<city>, /sky-tonight/<city>, /fishing-times/<city> and their hubs   // /time/<city> and the hub /time/cities
+import { searchIndex } from "./src/search-index.js";   // public/search-index.json: every English page, for the search box
 import { createI18n } from "./i18n/build.mjs";   // translated copies of the pages in the scope of i18n/config.mjs (public/<lang>/...), hreflang links, language menu
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -591,7 +592,8 @@ const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nAllow: /ap
 /* ---------- run ---------- */
 let changed = 0;
 const I18N = createI18n({ SITE, CATEGORIES, PAGES, LAYERS, pagesIn });   // i18n/: which pages are translated is i18n/config.mjs
-const put = (rel, c) => { for (const [r, h] of I18N.pages(rel, c)) if (write(r, h)) changed++; };   // a page in scope also writes its translated copies
+const SEARCH_PAGES = [];   // the English pages, for the site search index (src/search-index.js)
+const put = (rel, c) => { if (rel.endsWith(".html")) SEARCH_PAGES.push([rel, c.slice(0, c.indexOf("</head>") + 1 || 12000)]); for (const [r, h] of I18N.pages(rel, c)) if (write(r, h)) changed++; };   // a page in scope also writes its translated copies
 put("index.html", landing());
 for (const c of CATEGORIES) if (pagesIn(c.slug).length) put(c.slug + ".html", categoryPage(c));
 for (const p of PAGES) put(p.slug + ".html", mapPage(p));
@@ -624,6 +626,7 @@ for (const [rel, html] of satCityPages({ head, tpl, fill, esc, url, MARK, BRAND,
 { const dir = path.join(OUT, "satellite-passes"); for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) { const rel = "satellite-passes/" + f; if (f.endsWith(".html") && !written.has(rel) && fs.readFileSync(path.join(OUT, rel), "utf8").includes(MARK)) { fs.unlinkSync(path.join(OUT, rel)); console.log("removed", rel); changed++; } } }
 { const f = path.join(root, "src/generated/shells.js"), txt = shells(); fs.mkdirSync(path.dirname(f), { recursive: true }); if (!fs.existsSync(f) || fs.readFileSync(f, "utf8") !== txt) { fs.writeFileSync(f, txt); changed++; } }
 put("404.html", notFound());
+put("search-index.json", searchIndex(SEARCH_PAGES, { PAGES, LAYERS, CATEGORIES }));   // every page the search box can find (public/js/site-search.js)
 put("manifest.webmanifest", manifest());
 for (const [f, x] of Object.entries(sitemaps())) put(f, x);
 put("robots.txt", robots());

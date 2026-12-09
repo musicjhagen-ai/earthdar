@@ -57,6 +57,10 @@
   <a class="brand" href="/th/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
   <nav class="tabs cats" aria-label="หมวดหมู่"><a href="/th/weather-radar">เรดาร์</a><a href="/th/weather">อากาศ</a><a href="/th/hazards" aria-current="page">ภัยพิบัติ</a><a href="/th/space">อวกาศ</a><a href="/th/ocean">มหาสมุทร</a><a href="/th/air">คุณภาพอากาศ</a><a href="/th/radio">วิทยุ</a><a href="/th/transport">การเดินทาง</a><a href="/th/earth">โลก</a></nav>
   <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="ค้นหาแผนที่หรือสถานที่"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="ค้นหาแผนที่หรือสถานที่" aria-label="ค้นหาแผนที่หรือสถานที่" autocomplete="off"><ul hidden></ul>
+  </form>
 <details class="lang" data-i18n="no"><summary aria-label="Language" title="Language">ไทย</summary><nav class="tabs" aria-label="Language"><a href="/hazards" lang="en" hreflang="en">English</a><a href="/es/hazards" lang="es" hreflang="es">Español</a><a href="/pt/hazards" lang="pt" hreflang="pt">Português</a><a href="/de/hazards" lang="de" hreflang="de">Deutsch</a><a href="/ja/hazards" lang="ja" hreflang="ja">日本語</a><a href="/fr/hazards" lang="fr" hreflang="fr">Français</a><a href="/zh/hazards" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ar/hazards" lang="ar" hreflang="ar">العربية</a><a href="/ko/hazards" lang="ko" hreflang="ko">한국어</a><a href="/id/hazards" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/th/hazards" lang="th" hreflang="th" aria-current="true">ไทย</a><a href="/ru/hazards" lang="ru" hreflang="ru">Русский</a><a href="/hi/hazards" lang="hi" hreflang="hi">हिन्दी</a><a href="/it/hazards" lang="it" hreflang="it">Italiano</a></nav></details>
 </header>
 <div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="วันนี้บนโลก">สด</a><div class="tk-view" role="region" aria-label="แผ่นดินไหวและพายุล่าสุด"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
@@ -75,6 +79,7 @@
 
 </main>
 <footer class="foot"><nav class="tabs" aria-label="เพิ่มเติม"><a href="/terms">ข้อกำหนด</a><a href="/privacy">ความเป็นส่วนตัว</a><a href="/technology">Technology</a><a href="/sources">แหล่งข้อมูล</a><a href="/api" rel="nofollow">API</a></nav></footer>
+<script src="/js/site-search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/ticker.js" defer></script>

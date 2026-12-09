@@ -57,6 +57,10 @@
   <a class="brand" href="/it/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
   <nav class="tabs cats" aria-label="Categorie"><a href="/it/weather-radar">Radar</a><a href="/it/weather">Meteo</a><a href="/it/hazards">Rischi</a><a href="/it/space">Spazio</a><a href="/it/ocean">Oceano</a><a href="/it/air">Aria</a><a href="/it/radio">Radio</a><a href="/it/transport" aria-current="page">Trasporti</a><a href="/it/earth">Terra</a></nav>
   <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="Trova una mappa o un luogo"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="Trova una mappa o un luogo" aria-label="Trova una mappa o un luogo" autocomplete="off"><ul hidden></ul>
+  </form>
 <details class="lang" data-i18n="no"><summary aria-label="Language" title="Language">Italiano</summary><nav class="tabs" aria-label="Language"><a href="/transport" lang="en" hreflang="en">English</a><a href="/es/transport" lang="es" hreflang="es">Español</a><a href="/pt/transport" lang="pt" hreflang="pt">Português</a><a href="/de/transport" lang="de" hreflang="de">Deutsch</a><a href="/ja/transport" lang="ja" hreflang="ja">日本語</a><a href="/fr/transport" lang="fr" hreflang="fr">Français</a><a href="/zh/transport" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ar/transport" lang="ar" hreflang="ar">العربية</a><a href="/ko/transport" lang="ko" hreflang="ko">한국어</a><a href="/id/transport" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/th/transport" lang="th" hreflang="th">ไทย</a><a href="/ru/transport" lang="ru" hreflang="ru">Русский</a><a href="/hi/transport" lang="hi" hreflang="hi">हिन्दी</a><a href="/it/transport" lang="it" hreflang="it" aria-current="true">Italiano</a></nav></details>
 </header>
 <div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Oggi sulla Terra">In diretta</a><div class="tk-view" role="region" aria-label="Ultimi terremoti e tempeste"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
@@ -75,6 +79,7 @@
 
 </main>
 <footer class="foot"><nav class="tabs" aria-label="Altro"><a href="/terms">Termini</a><a href="/privacy">Privacy</a><a href="/technology">Technology</a><a href="/sources">Fonti</a><a href="/api" rel="nofollow">API</a></nav></footer>
+<script src="/js/site-search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/ticker.js" defer></script>

@@ -57,6 +57,10 @@
   <a class="brand" href="/ja/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>
   <nav class="tabs cats" aria-label="カテゴリ"><a href="/ja/weather-radar">レーダー</a><a href="/ja/weather">天気</a><a href="/ja/hazards">災害</a><a href="/ja/space">宇宙</a><a href="/ja/ocean" aria-current="page">海洋</a><a href="/ja/air">大気</a><a href="/ja/radio">電波</a><a href="/ja/transport">交通</a><a href="/ja/earth">地球</a></nav>
   <div class="spacer"></div>
+  <form id="search" class="search" role="search">
+    <button type="button" class="search-toggle" aria-label="マップまたは場所を探す"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
+    <input type="search" placeholder="マップまたは場所を探す" aria-label="マップまたは場所を探す" autocomplete="off"><ul hidden></ul>
+  </form>
 <details class="lang" data-i18n="no"><summary aria-label="Language" title="Language">日本語</summary><nav class="tabs" aria-label="Language"><a href="/ocean" lang="en" hreflang="en">English</a><a href="/es/ocean" lang="es" hreflang="es">Español</a><a href="/pt/ocean" lang="pt" hreflang="pt">Português</a><a href="/de/ocean" lang="de" hreflang="de">Deutsch</a><a href="/ja/ocean" lang="ja" hreflang="ja" aria-current="true">日本語</a><a href="/fr/ocean" lang="fr" hreflang="fr">Français</a><a href="/zh/ocean" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ar/ocean" lang="ar" hreflang="ar">العربية</a><a href="/ko/ocean" lang="ko" hreflang="ko">한국어</a><a href="/id/ocean" lang="id" hreflang="id">Bahasa Indonesia</a><a href="/th/ocean" lang="th" hreflang="th">ไทย</a><a href="/ru/ocean" lang="ru" hreflang="ru">Русский</a><a href="/hi/ocean" lang="hi" hreflang="hi">हिन्दी</a><a href="/it/ocean" lang="it" hreflang="it">Italiano</a></nav></details>
 </header>
 <div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="今日の地球">ライブ</a><div class="tk-view" role="region" aria-label="最新の地震と嵐"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
@@ -75,6 +79,7 @@
 
 </main>
 <footer class="foot"><nav class="tabs" aria-label="その他"><a href="/terms">利用規約</a><a href="/privacy">プライバシー</a><a href="/technology">Technology</a><a href="/sources">データソース</a><a href="/api" rel="nofollow">API</a></nav></footer>
+<script src="/js/site-search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
 <script src="/js/ticker.js" defer></script>

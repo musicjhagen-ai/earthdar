@@ -137,31 +137,12 @@
   /* ---------- the search box and Locate button in the top bar ---------- */
   function wireSearch() {
     const form = $("search"); if (!form) return;
-    const input = form.querySelector("input"), list = form.querySelector("ul"), toggle = form.querySelector(".search-toggle"), loc = form.querySelector(".locate");
-    let timer = 0, seq = 0;
-    const close = () => { list.hidden = true; list.innerHTML = ""; };
-    async function go(f) {
-      const p = f.properties, c = f.geometry.coordinates;
-      close(); input.blur(); form.classList.remove("open");
-      const name = [p.name, p.state && p.state !== p.name ? p.state : p.country].filter(Boolean).join(", ");
-      input.value = name;
-      await place.fromCoords(c[1], c[0], name, "search");
-    }
-    const label = (f) => { const p = f.properties; return [p.name, p.state, p.country].filter(Boolean).join(", "); };
-    const rows = (q, places) => window.earthdarSearchRows ? window.earthdarSearchRows(list, q, places, label, go) : null;
-    async function find(q) {
-      const my = ++seq, cur = place.get();
-      try {
-        const r = await fetch("https://photon.komoot.io/api/?limit=6&lang=en" + (cur ? "&lat=" + cur.lat.toFixed(2) + "&lon=" + cur.lon.toFixed(2) : "") + "&q=" + encodeURIComponent(q));
-        const d = await r.json(); if (my !== seq) return;
-        rows(q, d.features);
-      } catch (e) { close(); }
-    }
-    input.addEventListener("input", () => { clearTimeout(timer); const q = input.value.trim(); if (q.length < 2) return close(); rows(q, []); timer = setTimeout(() => find(q), 300); });
-    form.addEventListener("submit", (e) => { e.preventDefault(); const b = list.querySelector("a, button"); if (b) b.click(); });
-    document.addEventListener("click", (e) => { if (!form.contains(e.target)) close(); });
-    input.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); input.blur(); form.classList.remove("open"); } });
-    if (toggle) toggle.addEventListener("click", () => { const open = !form.classList.contains("open"); form.classList.toggle("open", open); if (open) input.focus(); else { close(); input.blur(); } });
+    const loc = form.querySelector(".locate");
+    // pages, places and coordinates (site-search.js); a place or point becomes the sky's place
+    if (window.EarthdarSearch) window.EarthdarSearch.wire(form, {
+      near: () => place.get(),
+      pick: (lat, lon, label) => place.fromCoords(lat, lon, label, "search"),
+    });
     if (loc) loc.addEventListener("click", () => { form.classList.remove("open"); place.locate(false); });
   }
 
