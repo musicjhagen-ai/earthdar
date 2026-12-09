@@ -7,6 +7,7 @@ import { GARDEN } from "./garden.js";
 import { SEVERE } from "./severe.js";
 import { WATER } from "./water.js";
 import { CAMERAS } from "./cameras.js";
+import { WORLDSTATS } from "./worldstats-text.js";
 
 /** the credit line "Data from ..." of a layer: [text, url] (the same sources as public/sources.html) */
 export const CREDITS = {
@@ -233,6 +234,7 @@ Object.assign(CREDITS, SEASONAL.CREDITS); Object.assign(ABOUT, SEASONAL.ABOUT); 
 Object.assign(CREDITS, GARDEN.CREDITS); Object.assign(ABOUT, GARDEN.ABOUT); Object.assign(FAQ, GARDEN.FAQ);   // Growing Zones and Frost Dates: src/garden.js
 Object.assign(CREDITS, SEVERE.CREDITS); Object.assign(ABOUT, SEVERE.ABOUT); Object.assign(FAQ, SEVERE.FAQ);
 Object.assign(CREDITS, WATER.CREDITS); Object.assign(ABOUT, WATER.ABOUT); Object.assign(FAQ, WATER.FAQ);
+Object.assign(CREDITS, WORLDSTATS.CREDITS); Object.assign(ABOUT, WORLDSTATS.ABOUT); Object.assign(FAQ, WORLDSTATS.FAQ);   // Currency Map, Cost of Living by Country, Travel Advisories: src/worldstats-text.js
 Object.assign(CREDITS, CAMERAS.CREDITS); Object.assign(ABOUT, CAMERAS.ABOUT); Object.assign(FAQ, CAMERAS.FAQ);
 
 /** words used in the About text of the region pages by radar kind */

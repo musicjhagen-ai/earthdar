@@ -10,6 +10,7 @@ import { eventsRoute } from "./events-route.js";
 import { pushRoute } from "./push.js";
 import { todayRoute } from "./today-route.js";   // /today, /today/<date>, /today/archive, /feeds/*.xml, /sitemap-today.xml (R2 today/*)
 import { orbitsRoute, issRoute } from "./orbits.js";
+import { fx, advisories } from "./worldstats.js";   // /api/fx (ECB rates) and /api/advisories (US State Department), cached 6 h
 import { countUpstream, ADSB } from "./quota.js";   // counts our real requests to adsb.lol per day; one email to the owner at 400
 
 // Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
@@ -18,6 +19,7 @@ import { countUpstream, ADSB } from "./quota.js";   // counts our real requests 
 //   /api/push                            POST / DELETE: save or remove one browser's push alerts (src/push.js; the sending runs in a GitHub Action)
 //   /api/quakes?range=hour|day|week|month&min=all|1.0|2.5|4.5|significant     USGS earthquakes (public domain)
 //   /api/flights?lat=&lon=&dist=         aircraft near a point, max 250 nautical miles (adsb.lol, ODbL)
+//   /api/fx                              euro reference rates (European Central Bank), cached 6 h; /api/advisories: US travel advisories (State Department), cached 6 h (src/worldstats.js)
 //   /api/radar/maps                      radar frame list (LibreWXR, RainViewer-compatible); tiles are proxied below
 //   /api/radar/tile/<path>               one radar tile
 // Event pages filled from R2: /hurricanes/<year>[/<name>], /earthquakes/<date-mag-place>, /earthquakes/significant, /sitemap-events.xml (src/events-route.js).
@@ -243,6 +245,8 @@ const inner = {
         case "/api/orbits": return await orbitsRoute(request, env, ctx);   // the visible-pass pages' orbit file (src/orbits.js)
         case "/api/iss": return await issRoute(request, env, ctx);
         case "/api/storms/active": return await cached(request, ctx, 600, () => activeStorms(env));   // the Storm Tracks layer (public/js/layers/hazards.js)   // the ISS element set for the site background (public/js/earthbg.js)
+        case "/api/fx": return await cached(request, ctx, 21600, () => fx());
+        case "/api/advisories": return await cached(request, ctx, 21600, () => advisories());
         case "/api/point": return await cached(request, ctx, 600, () => point(url));
       }
       if (url.pathname.startsWith("/api/radar/tile/")) return await cached(request, ctx, 300, () => radarTile(url, env));

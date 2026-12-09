@@ -4,4 +4,5 @@ import A from "./A.js";
 import B from "./B.js";
 import C from "./C.js";
 import D from "./D.js";
-export const LAYER_INFO = Object.assign({}, A, B, C, D);
+import { WORLDSTATS } from "../worldstats-text.js";
+export const LAYER_INFO = Object.assign({}, A, B, C, D, WORLDSTATS.LAYER_INFO);
