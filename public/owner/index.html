@@ -58,13 +58,12 @@
       <nav class="tabs" id="d-metric" aria-label="Metric">
         <button type="button" data-metric="v" aria-pressed="true" title="A visit: a page view that arrives from another site, a search or a typed address">Visits</button><button type="button" data-metric="n" aria-pressed="false" title="A page view: one page load">Page views</button>
       </nav>
-      <nav class="tabs" id="d-period" aria-label="Period">
-        <button type="button" data-period="7" aria-pressed="false" title="The last 7 days">7 D</button><button type="button" data-period="28" aria-pressed="true" title="The last 28 days">28 D</button><button type="button" data-period="90" aria-pressed="false" title="The last 90 days">90 D</button><button type="button" data-period="all" aria-pressed="false" title="Everything counted (tables and map: the last 90 days at most)">All</button>
+      <nav class="tabs" id="d-mode" aria-label="Time">
+        <button type="button" data-mode="cal" aria-pressed="true" title="Pacific time: days from midnight to midnight, weeks from Sunday, months, quarters and years. The current one is shown so far, against the same part of the one before.">Calendar PT</button><button type="button" data-mode="roll" aria-pressed="false" title="Windows that end now: the last 24 hours, 7, 30, 90 and 365 days, each against the same length right before">Rolling</button>
       </nav>
-      <nav class="tabs" id="d-group" aria-label="Group by">
-        <button type="button" data-group="hour" aria-pressed="false" title="One bar and one row per hour (the last 7 days at most)">Hour</button><button type="button" data-group="day" aria-pressed="true" title="One bar and one row per day">Day</button><button type="button" data-group="week" aria-pressed="false" title="One bar and one row per week, Sunday to Saturday">Week</button><button type="button" data-group="month" aria-pressed="false" title="One bar and one row per month">Month</button><button type="button" data-group="quarter" aria-pressed="false" title="One bar and one row per quarter (all of them)">Quarter</button><button type="button" data-group="year" aria-pressed="false" title="One bar and one row per year (all of them)">Year</button>
+      <nav class="tabs" id="d-range" aria-label="Range">
+        <button type="button" data-range="day" aria-pressed="false">Today</button><button type="button" data-range="week" aria-pressed="false">Week</button><button type="button" data-range="month" aria-pressed="true">Month</button><button type="button" data-range="quarter" aria-pressed="false">Quarter</button><button type="button" data-range="year" aria-pressed="false">Year</button><button type="button" data-range="all" aria-pressed="false" title="Everything counted (tables and map: the last 90 days at most)">All</button>
       </nav>
-      <nav class="tabs" aria-label="Compare"><button type="button" id="d-compare-btn" aria-pressed="true" title="Draw the period before as a dashed line, and show each bar against it">Previous</button></nav>
       <span class="refresh">
         <nav class="tabs" aria-label="Reload"><button type="button" id="refresh" aria-pressed="false" title="Load the numbers again from Cloudflare and Google">Refresh</button></nav>
         <span class="note" id="updated"></span>
@@ -74,48 +73,68 @@
       </nav>
     </div>
     <div class="fchips" id="chips" aria-label="Filters" hidden></div>
-    <nav class="tabs jump" id="d-jump" aria-label="Sections">
-      <button type="button" data-to="d-kpis">Now</button><button type="button" data-to="p-today">Today</button><button type="button" data-to="p-trend">Trend</button><button type="button" data-to="p-avg">Averages</button><button type="button" data-to="p-compare">Table</button><button type="button" data-to="p-forecast">Forecast</button><button type="button" data-to="p-map">Where</button>
-    </nav>
-    <div class="kpis" id="d-kpis"></div>
-    <div class="panel" id="p-today">
-      <div class="phead"><h2>Today</h2><span class="dkey" id="d-today-key"></span></div>
-      <div class="kpis today" id="d-today-k"></div>
-      <div class="chart dchart" id="d-today-chart"></div>
-    </div>
-    <div class="panel" id="p-trend">
-      <div class="phead"><h2 id="d-trend-h">Visits per day</h2><span class="dkey" id="d-key"></span></div>
+    <div class="kpis four" id="d-kpis"></div>
+    <div class="gstrip" id="d-gsc" title="Google Search Console: searches where earthdar.com showed up. Google's numbers run about 2 days behind."></div>
+    <details class="panel fold" id="p-trend" open>
+      <summary><h2 id="d-trend-h">Visits per day</h2><span class="dkey" id="d-key"></span></summary>
+      <div class="toolbar sub">
+        <nav class="tabs" id="d-group" aria-label="Group by">
+          <button type="button" data-group="hour" aria-pressed="false" title="One bar per hour (the last 14 days of the range at most)">Hour</button><button type="button" data-group="day" aria-pressed="true" title="One bar per day">Day</button><button type="button" data-group="week" aria-pressed="false" title="One bar per week">Week</button><button type="button" data-group="month" aria-pressed="false" title="One bar per month">Month</button><button type="button" data-group="quarter" aria-pressed="false" title="One bar per quarter">Quarter</button><button type="button" data-group="year" aria-pressed="false" title="One bar per year">Year</button>
+        </nav>
+        <nav class="tabs" aria-label="Compare"><button type="button" id="d-compare-btn" aria-pressed="true" title="Draw the range before as a dashed line">Previous</button></nav>
+        <span class="capd"><span>Ahead</span>
+          <nav class="tabs" id="d-horizon" aria-label="Forecast ahead"><button type="button" data-ahead="0" aria-pressed="true" title="No forecast past the end of the range">Off</button><button type="button" data-ahead="30" aria-pressed="false" title="The next 30 days">30 D</button><button type="button" data-ahead="90" aria-pressed="false" title="The next 90 days">90 D</button><button type="button" data-ahead="365" aria-pressed="false" title="The next 12 months">1 Y</button></nav>
+        </span>
+        <span class="capd"><span>Forecast</span>
+          <nav class="tabs d-basis" aria-label="Forecast basis"><button type="button" data-basis="model" aria-pressed="true" title="The forecast model, from the actual full days: level, weekdays and growth, with a low to high range">Model</button><button type="button" data-basis="pace" aria-pressed="false" title="Every day ahead at the current pace">Pace</button><button type="button" data-basis="trend" aria-pressed="false" title="A straight line: the pace window's average a day, changing every window by what it changed against the window before">Trend</button></nav>
+        </span>
+        <span class="capd"><span>Pace</span>
+          <nav class="tabs d-win" aria-label="Pace window"><button type="button" data-win="today" aria-pressed="true" title="Today so far ÷ the part of a usual day that is over by now">Today</button><button type="button" data-win="24" aria-pressed="false" title="The rate of the last 24 hours">24 H</button><button type="button" data-win="168" aria-pressed="false" title="The rate of the last 7 days">7 D</button><button type="button" data-win="720" aria-pressed="false" title="The rate of the last 30 days">30 D</button><button type="button" data-win="2160" aria-pressed="false" title="The rate of the last 90 days">90 D</button></nav>
+        </span>
+      </div>
       <div class="chart dchart" id="d-chart"></div>
       <div class="cpin dsum" id="d-sum"></div>
-    </div>
-    <div class="panel" id="p-avg">
-      <div class="phead"><h2>Averages</h2></div>
-      <div class="tablewrap"><table class="stats matrix avg" id="d-avg"></table></div>
-      <p class="note foot" id="d-avg-note"></p>
-    </div>
-    <div class="panel" id="p-compare">
-      <div class="phead"><h2 id="d-compare-h">Day by day</h2><nav class="tabs" aria-label="Download"><button type="button" id="d-csv" title="Download every row of this table as a CSV file">CSV</button></nav></div>
+    </details>
+    <details class="panel fold" id="p-periods" open>
+      <summary><h2 id="d-periods-h">Periods</h2></summary>
+      <div class="tablewrap"><table class="stats compare periods"><thead><tr id="d-phead"></tr></thead><tbody id="d-pbody"></tbody></table></div>
+    </details>
+    <details class="panel fold" id="p-compare">
+      <summary><h2 id="d-compare-h">Day by day</h2></summary>
       <div class="tablewrap"><table class="stats compare"><thead><tr id="d-chead"></tr></thead><tbody id="d-cbody"></tbody></table></div>
-      <div class="tablefoot"><nav class="tabs" id="d-more-wrap" hidden><button type="button" id="d-more" aria-pressed="false">Show all</button></nav></div>
-    </div>
-    <div class="panel" id="p-forecast">
-      <div class="phead"><h2 id="d-proj-h">Forecast</h2><nav class="tabs" id="d-proj-range" aria-label="Forecast range"><button type="button" data-days="30" aria-pressed="false" title="The next 30 days">30 D</button><button type="button" data-days="90" aria-pressed="false" title="The next 90 days">90 D</button><button type="button" data-days="365" aria-pressed="true" title="The next 12 months">12 M</button></nav></div>
+      <div class="tablefoot"><nav class="tabs" id="d-more-wrap" hidden><button type="button" id="d-more" aria-pressed="false">Show all</button></nav><nav class="tabs" aria-label="Download"><button type="button" id="d-csv" title="Download every row of this table as a CSV file">CSV</button></nav></div>
+    </details>
+    <details class="panel fold" id="p-avg">
+      <summary><h2>Averages</h2></summary>
+      <div class="tablewrap"><table class="stats matrix avg" id="d-avg"></table></div>
+    </details>
+    <details class="panel fold" id="p-forecast">
+      <summary><h2 id="d-proj-h">Forecast</h2></summary>
+      <div class="toolbar sub">
+        <nav class="tabs" id="d-proj-range" aria-label="Forecast range"><button type="button" data-days="30" aria-pressed="false" title="The next 30 days">30 D</button><button type="button" data-days="90" aria-pressed="false" title="The next 90 days">90 D</button><button type="button" data-days="365" aria-pressed="true" title="The next 12 months">12 M</button></nav>
+        <span class="capd"><span>Forecast</span>
+          <nav class="tabs d-basis" aria-label="Forecast basis"><button type="button" data-basis="model" aria-pressed="true" title="The forecast model, from the actual full days: level, weekdays and growth, with a low to high range">Model</button><button type="button" data-basis="pace" aria-pressed="false" title="Every day ahead at the current pace">Pace</button><button type="button" data-basis="trend" aria-pressed="false" title="A straight line: the pace window's average a day, changing every window by what it changed against the window before">Trend</button></nav>
+        </span>
+        <span class="capd"><span>Pace</span>
+          <nav class="tabs d-win" aria-label="Pace window"><button type="button" data-win="today" aria-pressed="true" title="Today so far ÷ the part of a usual day that is over by now">Today</button><button type="button" data-win="24" aria-pressed="false" title="The rate of the last 24 hours">24 H</button><button type="button" data-win="168" aria-pressed="false" title="The rate of the last 7 days">7 D</button><button type="button" data-win="720" aria-pressed="false" title="The rate of the last 30 days">30 D</button><button type="button" data-win="2160" aria-pressed="false" title="The rate of the last 90 days">90 D</button></nav>
+        </span>
+      </div>
       <div class="chart dchart" id="d-proj"></div>
       <div class="cpin" id="d-proj-pin"></div>
       <div class="fgrid">
         <div class="tablewrap"><table class="stats fc" id="d-fc"></table></div>
         <div class="rows assume" id="d-assume"></div>
       </div>
-    </div>
+    </details>
     <div class="split">
-      <div class="panel" id="p-map">
-        <div class="phead"><h2>Location</h2><span class="legend" id="s-legend"></span></div>
+      <details class="panel fold" id="p-map" open>
+        <summary><h2>Location</h2><span class="legend" id="s-legend"></span></summary>
         <div class="worldmap" id="s-map"></div>
-      </div>
-      <div class="panel" id="p-table">
-        <div class="phead"><h2 id="table-h">Breakdown</h2></div>
+      </details>
+      <details class="panel fold" id="p-table" open>
+        <summary><h2 id="table-h">Breakdown</h2></summary>
         <div class="tablewrap"><table class="stats breakdown" id="table"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
-      </div>
+      </details>
     </div>
     <div class="stip" id="s-tip" role="tooltip" hidden></div>
     <details class="panel fold" id="p-notes">

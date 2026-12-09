@@ -382,3 +382,53 @@ table.avg tbody tr { cursor: default; }
 .dbars.dense .dcol > i.zero { box-shadow: none; }
 .dbars.dense .dcol > i.fc { border: 0; background: repeating-linear-gradient(45deg, var(--green) 0 2px, var(--paper) 2px 4px); opacity: .55; }
 .dbars.dense .whisk::before, .dbars.dense .whisk::after { display: none; }
+
+/* ---------- Stats tab, round 3: four compact tiles, the Search strip, sections that fold, predicted ticks and the pace line ---------- */
+#v-stats .panel { margin-bottom: 12px; }
+#v-stats .split { gap: 12px; margin-bottom: 12px; }
+#v-stats .split .panel { margin: 0; }
+#v-stats details.panel.fold:not([open]) { padding: 12px 18px; }
+details.fold > summary { flex-wrap: wrap; }
+details.fold > summary .dkey, details.fold > summary .legend { margin-left: auto; }
+.kpis.four { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
+.kpi.kx { padding: 12px 14px; }
+.kpi.kx .k { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 16px; }
+.kpi.kx .k small, .kpi.off .k small { padding: 2px 5px; border: 1px solid var(--ink); font: 500 .64rem/1 var(--font-mono); letter-spacing: .06em; white-space: nowrap; }
+.kpi.kx .v { margin-top: 8px; font-size: 2rem; }
+.kpi.kx.on, button.kpi.kx.on:hover { background: var(--paper); box-shadow: inset 0 0 0 4px var(--green); }
+.kls { display: grid; margin-top: 8px; }
+.kl { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid rgba(0, 0, 0, .16); font: 400 .8rem/1.3 var(--font-mono); }
+.kl em { font-style: normal; min-width: 0; }
+.kl b { font-weight: 600; white-space: nowrap; }
+.kl b.up, .gi i.up { color: #0a6b2d; } .kl b.down, .gi i.down { color: #a3261c; }
+.gstrip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 0 1px 12px 0; padding: 10px 14px; border: 1px solid var(--ink); background: var(--paper); font: 400 .84rem/1.3 var(--font-mono); }
+.gstrip .gh { font: 700 .95rem/1 var(--font-head); letter-spacing: .16em; text-transform: uppercase; }
+.gi { display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; }
+.gi em { font-style: normal; opacity: .7; } .gi b { font-weight: 600; } .gi i { font-style: normal; font-weight: 600; }
+.owner .toolbar.sub { margin: 14px 0; gap: 10px 14px; }
+.owner main .toolbar.sub .tabs > button { min-height: 38px; min-width: 0; padding: 0 12px; }
+.capd { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.capd > span { font: 500 .7rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.dcol > .ptick { position: absolute; left: -1px; right: -1px; height: 0; border-top: 2px solid #1746a2; pointer-events: none; z-index: 2; }
+.dbars.dense .dcol > .ptick { left: 0; right: 0; border-top-width: 1px; }
+.dkey .k-pred::before { height: 0; border: 0; border-top: 2px solid #1746a2; background: none; }
+.paceline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+.paceline path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
+.dkey .k-pace::before { height: 0; border: 0; border-top: 2px dotted var(--ink); background: none; }
+.cpin .ph b { font-weight: 700; }
+table.periods tbody tr.pick { cursor: pointer; }
+table.periods tbody tr.on td { background: rgba(60, 200, 110, .22); }
+table.periods tbody tr.on th.name { background: var(--green); }
+table.periods td.sel { font-weight: 700; }
+@media (max-width: 1180px) { .kpis.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  #v-stats details.panel.fold:not([open]) { padding: 10px 12px; }
+  #d-range, #d-horizon, .d-basis, .d-win, #d-mode { max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+  .owner main .toolbar .tabs > button { flex: none; }
+  .capd { flex-wrap: wrap; }
+  .kpi.kx .v { font-size: 1.7rem; }
+}
+@media (max-width: 480px) { .kpis.four { grid-template-columns: minmax(0, 1fr); } }
+#v-stats > .toolbar { gap: 10px 12px; margin-bottom: 12px; }
+#v-stats > .toolbar .tabs > button { min-width: 0; padding: 0 13px; }
+details.fold > summary h2 { flex: 1 1 8em; min-width: 8em; }

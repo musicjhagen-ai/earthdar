@@ -1,12 +1,16 @@
-/* Owner dashboard, Stats tab. One source for every number on it: the hourly history (/api/owner/history, kept for good), summed here into calendar
-   days of this device's time zone, weeks (Sunday to Saturday) and months (dash-lib.js). The breakdown tables and the map come from /api/owner/stats for the
-   same complete days, with the period right before for the change column. Google clicks per day come from Search Console (/api/owner/search?range=16m).
-     Now        today so far against yesterday by the same hour, yesterday, the last 7 and 28 complete days against the ones before, all time
-     Today      so far against yesterday by the same hour, the day at its current pace (the usual hour-by-hour shape), the forecast and the usual day
-     Trend      a bar per hour, day, week, month, quarter or year; the rolling average; the period before as a dashed line; today hatched (unfinished); the forecast ahead, outlined, with its low to high range
+/* Owner dashboard, Stats tab. One source for every number on it: the hourly history (/api/owner/history, kept for good), cut by dash-lib.js (calc) either into
+   Pacific calendar hours, days, weeks, months, quarters and years (Calendar PT) or into windows that end now (Rolling). The breakdown tables and the map come
+   from /api/owner/stats for the hours of the chosen range, with the same part of the range before for the change column. Google comes from Search Console.
+     Tiles      the chosen range, visits and page views: actual, predicted, the two compared, at the current pace, against the range before and the average;
+                the average a day; ad revenue
+     Search     Google clicks, impressions, click rate and position
+     Chart      a bar per hour, day, week, month, quarter or year of the range; a click on a bar pins its numbers (actual, predicted, the difference, at pace,
+                against the bar before, a week before, the average, the range before). Dashed: the range before. Line: the rolling average. Ticks: predicted.
+                Ahead: the forecast past the range, on the chosen basis (model, pace, trend)
+     Periods    every range at once, the same numbers
+     Table      the chart's buckets as rows, newest first, with Google's numbers; CSV of all of it
      Averages   24 hours, 7, 30, 90, 365 days and all time against the same length before, and the average hour, day, week, month, quarter and year of each
-     Compare    the same buckets as a table, newest first, each against the one before (and a day against the same weekday a week earlier); CSV of all of it
-     Forecast   a graph (hover or tap a day) and a table of visits, page views and ad revenue for the next 7, 30, 90 and 365 days as low / expected / high, with every assumption listed under it */
+     Forecast   a graph (hover or tap a day) and a table of visits, page views and ad revenue for the next 7, 30, 90 and 365 days, with every assumption listed */
 import * as S from "./stats-lib.js";
 import * as D from "./dash-lib.js";
 
@@ -21,14 +25,20 @@ const PAY_SHARE = { US: 1, GB: 0.8, CA: 0.85, AU: 0.85, NZ: 0.7, IE: 0.8, DE: 0.
 
 export function createDash(h) {
   const { $, el, api, kpi, fmt, showTip, hideTip, adsState, onLoaded } = h;
-  const NAMES = { v: "Visits", n: "Page views" }, GROUP_NAMES = { hour: "hour", day: "day", week: "week", month: "month", quarter: "quarter", year: "year" }, ROLL_NAMES = { hour: "24-hour", day: "7-day", week: "4-week", month: "3-month", quarter: "4-quarter", year: "2-year" };
+  const NAMES = { v: "Visits", n: "Page views" }, UNITS = ["hour", "day", "week", "month", "quarter", "year"], RANGES = ["day", "week", "month", "quarter", "year", "all"];
+  const ROLL_NAMES = { hour: "24-hour", day: "7-day", week: "4-week", month: "3-month", quarter: "4-quarter", year: "2-year" };
+  const CAL_RANGE = { day: "Today", week: "This week", month: "This month", quarter: "This quarter", year: "This year", all: "All time" }, ROLL_RANGE = { day: "Last 24 hours", week: "Last 7 days", month: "Last 30 days", quarter: "Last 90 days", year: "Last 365 days", all: "All time" };
+  const CAL_BTN = { day: "Today", week: "Week", month: "Month", quarter: "Quarter", year: "Year", all: "All" }, ROLL_BTN = { day: "24 H", week: "7 D", month: "30 D", quarter: "90 D", year: "1 Y", all: "All" };
+  const ROLL_UNIT = { hour: "hour", day: "24 hours", week: "7 days", month: "30 days", quarter: "90 days", year: "365 days" }, WIN_NAMES = { today: "today so far", 24: "the last 24 hours", 168: "the last 7 days", 720: "the last 30 days", 2160: "the last 90 days" };
   const DIM_NAMES = { path: "Page", country: "Country", referrer: "Referrer", device: "Device", browser: "Browser", os: "OS" };
   const GROUPS = [["path", "Pages"], ["country", "Countries"], ["referrer", "Referrers"], ["device", "Devices"], ["browser", "Browsers"], ["os", "Operating systems"]];
   const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem("ed-dash-" + k); localStorage.setItem("ed-dash-" + k, v); } catch (e) { /* storage blocked */ } return null; };
-  let metric = keep("metric") === "n" ? "n" : "v", period = ["7", "28", "90", "all"].includes(keep("period")) ? keep("period") : "28", grp = ["hour", "day", "week", "month", "quarter", "year"].includes(keep("group")) ? keep("group") : "day";
-  let compare = keep("compare") !== "0", projDays = [30, 90, 365].includes(Number(keep("proj"))) ? Number(keep("proj")) : 365, fcMemo = null;
+  const pick = (k, list, def) => (list.includes(keep(k)) ? keep(k) : def);
+  let metric = pick("metric", ["v", "n"], "v"), rolling = keep("mode") === "roll", range = pick("range", RANGES, "month"), grp = pick("group", UNITS, "day");
+  let compare = keep("compare") !== "0", horizon = [0, 30, 90, 365].includes(Number(keep("ahead"))) ? Number(keep("ahead")) : 0, basis = pick("basis", ["model", "pace", "trend"], "model");
+  let pwin = [24, 168, 720, 2160].includes(Number(keep("win"))) ? Number(keep("win")) : "today", projDays = [30, 90, 365].includes(Number(keep("proj"))) ? Number(keep("proj")) : 365;
   let siteH0 = null;   // the first counted hour of the whole site (a filtered history starts later)
-  let filters = [], hist = null, days = [], gsc = null, cur = null, prev = null, win = null, seq = 0, allRows = false, pinned = null;
+  let filters = [], hist = null, C = null, measured = null, btMemo = null, gsc = null, cur = null, prev = null, win = null, seq = 0, allRows = false;
   let ppvUser = Number(keep("ppv")) > 0 ? Number(keep("ppv")) : null, rpmUser = (() => { try { const r = JSON.parse(keep("rpm") || "null"); return Array.isArray(r) && r[0] > 0 && r[1] >= r[0] ? r : null; } catch (e) { return null; } })();
   const expanded = new Set();
   const errObj = (e) => ({ error: e.message, connected: false });
@@ -36,58 +46,82 @@ export function createDash(h) {
   const money = (x) => "$" + (x < 100 ? x.toFixed(2) : fmt(Math.round(x)));
   const round = (x) => fmt(Math.round(x));
   const x1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
-  const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, " "); } catch (e) { return "local time"; } })();
+  const avgText = (x) => (x < 10 ? x1(x) : round(x));
+  const signed = (x) => (Math.round(x) >= 0 ? "+" : "−") + fmt(Math.abs(Math.round(x)));
   const upDown = (d) => (!d || d.pct == null || Math.abs(d.pct) < 0.0005 ? "" : d.pct > 0 ? " up" : " down");
   const longDay = (key) => new Date(D.dayNum(key) * D.DAY).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const ppv = () => ppvUser || (measured ? measured.value : PPV_DEFAULT);
+  const W = () => (rolling && pwin === "today" ? 24 : pwin);   // the pace window in use: rolling has no "today"
+  const isOld = (a) => D.ptDay(a * D.HOUR) < PV_FIX;
+  const oldTip = "Counted map moves too (before " + D.dayLabel(PV_FIX, false) + ")";
+  const unitWord = (u) => (rolling ? ROLL_UNIT[u] : u);
+  const stateWord = (st) => (st === "open" ? "so far" : st === "part" ? "partial" : "");
 
-  /* ---------- the window of complete days the breakdown and the map show ---------- */
-  const midnightH = (key) => Math.floor(new Date(+key.slice(0, 4), +key.slice(5, 7) - 1, +key.slice(8, 10)).getTime() / D.HOUR);
-  function windowOf() {
-    if (!hist || hist.connected !== true || hist.h0 == null) return null;
-    const today = D.localDay(hist.to * D.HOUR), span = days.length - 1;   // days before today that hold any data
-    const len = Math.max(1, Math.min(period === "all" ? 90 : Number(period), span));   // never wider than the days that hold data
-    const from = D.shiftDay(today, -len), toH = midnightH(today), fromH = midnightH(from), prevFromH = midnightH(D.shiftDay(from, -len));
-    if (!(toH > fromH)) return null;
-    const start = siteH0 != null ? siteH0 : hist.h0;   // a comparison needs the period before to be inside the counted history
-    return { len, from, to: D.shiftDay(today, -1), fromH, toH, prevFromH, hasPrev: start <= prevFromH };
+  /* ---------- the range: the calendar period that holds now, or the window that ends now ---------- */
+  function rangeOf(key = range) {
+    if (key === "all") return { a: C.h0, e: C.to, unit: "all", all: true, label: "All time" };
+    return { ...C.at(rolling, key, rolling ? C.to - 1 : C.to), unit: key, all: false, label: (rolling ? ROLL_RANGE : CAL_RANGE)[key] };
   }
-  const periodLabel = () => (win ? "Last " + (win.len === 1 ? "day" : win.len + " days") + " · " + D.dayLabel(win.from, false) + " – " + D.dayLabel(win.to, false) : "");
+  const defaultGroup = (r) => (r === "day" ? "hour" : r === "week" || r === "month" ? "day" : r === "quarter" ? "week" : r === "year" ? "month" : !C || C.to - C.h0 <= 120 * 24 ? "day" : C.to - C.h0 <= 900 * 24 ? "week" : "month");
+  /* what a bucket is compared with, in words. now: the range that holds now ("yesterday"); else any bar ("day before") */
+  const prevName = (u, now) => (rolling ? ROLL_UNIT[u] + " before" : now ? { day: "yesterday", week: "last week", month: "last month", quarter: "last quarter", year: "last year" }[u] : u + " before");
+  const backName = (u, now) => (rolling ? { hour: "24 hours", day: "7 days", week: "4 weeks", month: "360 days", quarter: "360 days" }[u] + " earlier"
+    : now ? { day: "a week ago", week: "4 weeks ago", month: "a year ago", quarter: "a year ago" }[u] : { hour: "day", day: "week", week: "4 weeks", month: "year", quarter: "year" }[u] + " before");
+  const avgName = (u) => ROLL_NAMES[u] + " average";
 
-  /* ---------- Now: the tiles ---------- */
+  /* ---------- the window the breakdown and the map show: the range up to now, against the same part of the range before ---------- */
+  function windowOf() {
+    if (!C) return null;
+    const R = rangeOf(); let fromH = Math.max(R.a, C.h0); const toH = C.to;
+    if (R.all) fromH = Math.max(fromH, toH - 90 * 24);
+    if (!(toH > fromH)) return null;
+    const len = toH - fromH, P = R.all ? null : C.before(rolling, R.unit, R), prevFromH = P ? P.a : fromH - len, prevToH = P ? Math.min(P.e, P.a + len) : fromH;
+    const start = siteH0 != null ? siteH0 : C.h0;   // a comparison needs the period before to be inside the counted history
+    return { fromH, toH, prevFromH, prevToH, hasPrev: start <= prevFromH, label: R.all && fromH > C.h0 ? "Last 90 days" : R.label, prevText: R.all ? "the same length before" : prevName(R.unit, true) + (C.state(R) === "open" ? " by now" : "") };
+  }
+  const periodLabel = () => (win ? win.label : "");
+
+  /* ---------- the tiles: the range in four numbers, for visits and page views; the average; ad revenue ---------- */
+  const kl = (rows) => el("span", { class: "kls" }, rows.filter(Boolean).map(([k, v, tip, cls]) => el("span", { class: "kl", title: tip || null }, el("em", { text: k }), el("b", { class: (cls || "").trim() || null, text: v }))));
+  const paceTip = () => "The current pace is set by " + WIN_NAMES[W()] + (W() === "today" ? " ÷ the part of a usual day that is over by now (shown once a quarter of it is over)" : "") + ". A period still running: so far + that pace for the hours left.";
+  /* the rows every period gets: predicted, the two compared, at pace, then what it is compared with */
+  function fourRows(f, u, now) {
+    const open = f.state === "open";
+    return [
+      ["Predicted", f.pred != null ? round(f.pred) : "–", f.pred == null ? "The model needs 7 full days before the period" : f.est ? "So far + the model for the rest (counting began after this period started)" : "The forecast model's number for the whole period, made before it began" + (open ? ". By now: " + round(f.predNow) : "")],
+      ["vs predicted", f.diff ? D.pctText(f.diff) : "–", f.diff ? "Actual " + fmt(f.actual) + " against " + round(f.predNow) + " predicted" + (open ? " by now" : "") + ": " + signed(f.diff.abs) : null, upDown(f.diff)],
+      ["At pace", f.pace != null ? round(f.pace) : "–", paceTip()],
+      f.dPrev ? ["vs " + prevName(u, now), D.pctText(f.dPrev), f.prevLabel + (open ? " by now" : "") + ": " + fmt(f.prev), upDown(f.dPrev)] : null,
+      f.dBack ? ["vs " + backName(u, now), D.pctText(f.dBack), f.backLabel + (open ? " by now" : "") + ": " + fmt(f.back), upDown(f.dBack)] : null,
+      f.dAvg ? ["vs " + ROLL_NAMES[u] + " avg", D.pctText(f.dAvg), "The mean of the " + D.ROLL[u] + " before" + (open ? ", by now" : "") + ": " + avgText(f.avg), upDown(f.dAvg)] : null];
+  }
   function paintKpis() {
     const box = $("d-kpis"); box.replaceChildren();
-    if (!hist || hist.connected !== true) { box.append(kpi(NAMES[metric], hist ? "Not connected" : "Loading", null, { off: true, tip: hist ? need(hist) : "" })); return; }
-    const s = D.summary(days, metric), sf = D.soFar(hist), name = NAMES[metric].toLowerCase();
-    // today
-    if (sf) {
-      const c = sf.today[metric], y = sf.yesterday ? sf.yesterday[metric] : null, d = D.delta(c, y);
-      box.append(kpi("Today so far", fmt(c), y == null ? "No yesterday to compare" : D.pctText(d) + " vs yesterday by now", { subClass: upDown(d).trim(),
-        tip: "Since midnight (" + tz + "): " + sf.hours + " full hour" + (sf.hours === 1 ? "" : "s") + (y == null ? "" : ". Yesterday by the same hour: " + fmt(y)) }));
+    if (!hist || hist.connected !== true || !C) { box.append(kpi(NAMES[metric], !hist ? "Loading" : hist.connected !== true ? "Not connected" : "No data yet", null, { off: true, tip: hist && hist.connected !== true ? need(hist) : "" })); return; }
+    const R = rangeOf(), F = { v: C.four(rolling, R.unit, R, "v", W(), ppv()), n: C.four(rolling, R.unit, R, "n", W(), ppv()) };
+    for (const m of ["v", "n"]) {
+      const f = F[m], old = m === "n" && isOld(Math.max(R.a, C.h0));
+      box.append(el("button", { type: "button", class: "kpi kx" + (metric === m ? " on" : ""), "aria-pressed": String(metric === m), title: old ? oldTip : null, on: { click: () => setMetric(m) } },
+        el("span", { class: "k" }, NAMES[m], stateWord(f.state) ? el("small", { text: stateWord(f.state) }) : null), el("span", { class: "v", text: fmt(f.actual) }), kl(fourRows(f, R.unit, true))));
     }
-    // yesterday
-    if (s.yesterday) {
-      const a = D.delta(s.d.yesterday, s.d.dayBefore), b = D.delta(s.d.yesterday, s.d.weekAgo);
-      const parts = [a ? D.pctText(a) + " vs " + D.dayLabel(s.dayBefore.d).slice(0, 3) : null, b ? D.pctText(b) + " vs last " + D.dayLabel(s.weekAgo.d).slice(0, 3) : null].filter(Boolean);
-      box.append(kpi("Yesterday", fmt(s.d.yesterday), parts.join(" · ") || "First full day", { subClass: upDown(a).trim(),
-        tip: longDay(s.yesterday.d) + (s.dayBefore ? "\nDay before: " + fmt(s.d.dayBefore) : "") + (s.weekAgo ? "\nSame weekday a week earlier: " + fmt(s.d.weekAgo) : "") }));
-    } else box.append(kpi("Yesterday", "–", "No full day yet", { off: true }));
-    for (const [label, w, len] of [["Last 7 days", s.w7, 7], ["Last 28 days", s.w28, 28]]) {
-      if (w.cur == null) { box.append(kpi(label, "–", s.fullDays + " of " + len + " full days", { off: true, tip: "Shown once " + len + " full days are counted" })); continue; }
-      const d = D.delta(w.cur, w.prev);
-      box.append(kpi(label, fmt(w.cur), d ? D.pctText(d) + " vs " + len + " days before" : "No earlier " + len + " days", { subClass: upDown(d).trim(),
-        tip: D.dayLabel(w.from, false) + " – " + D.dayLabel(w.to, false) + ", full days only" + (w.prev != null ? "\nThe " + len + " days before: " + fmt(w.prev) : "") + "\nAverage a day: " + x1(w.cur / len) }));
-    }
-    box.append(kpi("All time", fmt(s.all), s.first ? "since " + D.dayLabel(s.first, false) + " · " + days.length + " days" : "", { tip: "Every " + name.replace(/s$/, "") + " counted, today included" + (s.best ? "\nBest day: " + fmt(s.best[metric]) + " · " + longDay(s.best.d) : "") }));
-    // Google
-    const g = gscWindow(7);
-    if (filters.length) box.append(kpi("Google clicks · 7 d", "–", "Not filtered", { off: true, tip: "Google's numbers cannot be filtered by the filters above" }));
-    else if (gsc && gsc.connected === true && g) {
-      const d = D.delta(g.cur.c, g.prev ? g.prev.c : null);
-      box.append(kpi("Google clicks · 7 d", fmt(g.cur.c), d ? D.pctText(d) + " vs 7 days before" : "No earlier 7 days", { subClass: upDown(d).trim(),
-        tip: D.dayLabel(g.from, false) + " – " + D.dayLabel(g.to, false) + " (Google runs 2 days behind)\nImpressions: " + fmt(g.cur.i) + "\nAverage position: " + (g.cur.pos == null ? "–" : x1(g.cur.pos)) }));
-    } else box.append(kpi("Google clicks · 7 d", gsc && gsc.connected !== true ? "Not connected" : "–", null, { off: true, tip: gsc && gsc.connected !== true ? need(gsc) : "No Google data yet" }));
+    // the average: per day of the hours counted (a range of one day: per hour)
+    const hours = Math.min(R.e, C.to) - Math.max(R.a, C.h0), small = hours <= 24, per = (x) => (hours > 0 ? x / (small ? hours : hours / 24) : null), un = small ? "an hour" : "a day";
+    const last = rolling ? C.at(true, "day", C.to - 1) : C.before(false, "day", C.at(false, "day", C.to)), r7 = C.rollAvg(rolling, "day", last, metric), a = per(F[metric].actual);
+    box.append(el("div", { class: "kpi kx", title: "The range ÷ the " + (small ? "hours" : "days") + " counted in it (" + (small ? hours : x1(hours / 24)) + ")" },
+      el("span", { class: "k", text: "Average " + un }), el("span", { class: "v", text: a == null ? "–" : avgText(a) }),
+      kl([["Visits " + un, a == null ? "–" : avgText(per(F.v.actual))], ["Page views " + un, a == null ? "–" : avgText(per(F.n.actual))], ["Per visit", F.v.actual ? (F.n.actual / F.v.actual).toFixed(2) : "–", "Page views ÷ visits"],
+        ["7-day average", r7 == null ? "–" : avgText(r7), "The mean of the last 7 full " + (rolling ? "24-hour windows" : "days") + ", " + NAMES[metric].toLowerCase()]])));
+    // ad revenue: page views on pages with ads x the pay per 1,000
+    const rate = payRate(), rpm = rpmUser || (rate ? [rate.lo, rate.hi] : null), share = adShare(), ads = adsState(), name = ads.adsOn ? "Ad revenue" : "Ad revenue, if on";
+    if (!rpm) { box.append(kpi(name, cur ? "–" : "Loading", cur ? "Needs the country table" : null, { off: true })); return; }
+    const mid = Math.sqrt(rpm[0] * rpm[1]), sh = share == null ? 1 : share, val = (pv) => money(pv * sh * mid / 1000), Fn = C.forward("n", basis, W(), ppv()), d30 = Fn ? D.total(C.perDay(Fn, "mid", 30), 0, 30) : null;
+    box.append(el("div", { class: "kpi kx", title: "Page views on pages with ads x the pay per 1,000 page views (the middle of low and high). An estimate; your real numbers are in AdSense." },
+      el("span", { class: "k" }, name, stateWord(F.n.state) ? el("small", { text: stateWord(F.n.state) }) : null), el("span", { class: "v", text: val(F.n.actual) }),
+      kl([["At pace", F.n.pace != null ? val(F.n.pace) : "–", paceTip()], ["Next 30 days", d30 != null ? val(d30) : "–", "The forecast (" + basis + ") of the next 30 days, today included"],
+        ["Per 1,000 views", "$" + rpm[0].toFixed(2) + " – $" + rpm[1].toFixed(2), rpmUser ? "Set by you, under Forecast" : "By country mix; set your own under Forecast"], ["Pages with ads", share == null ? "–" : Math.round(share * 100) + "%", "The share of page views on pages that carry ads" + (ads.adsOn ? "" : " (ads are off: the pages that could)")]])));
   }
-  /* Search Console days, summed over the last `len` complete Google days and the `len` before */
+
+  /* ---------- Search: Google's numbers for the newest complete Google days ---------- */
   function gscWindow(len) {
     if (!gsc || gsc.connected !== true || !gsc.to) return null;
     const by = gscByDay(), to = gsc.to, from = D.shiftDay(to, -(len - 1)), pFrom = D.shiftDay(from, -len);
@@ -97,35 +131,27 @@ export function createDash(h) {
   }
   let gscMap = null;
   const gscByDay = () => { if (!gscMap) { gscMap = new Map(); for (const d of (gsc && gsc.days) || []) gscMap.set(d.d, d); } return gscMap; };
-
-  /* ---------- the buckets the chart and the table share ---------- */
-  function buckets() {
-    const all = grp === "hour" ? D.hourly(hist) : D.group(days, grp), by = gscByDay(), gTo = gsc && gsc.connected === true ? gsc.to : null, gFrom = gsc && gsc.days && gsc.days.length ? gsc.days[0].d : null;
-    for (const b of all) {
-      // Google: only when every day of the bucket is inside Google's complete days
-      b.g = null;
-      if (grp !== "hour" && gTo && !filters.length && b.to <= gTo && gFrom && (b.from >= gFrom || b.complete)) {
-        const o = { c: 0, i: 0, pw: 0 }; for (let k = D.dayNum(b.from); k <= D.dayNum(b.to); k++) { const d = by.get(D.dayKey(k)); if (d) { o.c += d.c; o.i += d.i; o.pw += (d.pos || 0) * d.i; } }
-        o.pos = o.i ? o.pw / o.i : null; b.g = o;
-      }
-    }
-    const back = grp === "hour" ? 24 : grp === "day" ? 7 : 0;   // an hour against the same hour a day before, a day against the same weekday a week before
-    all.forEach((b, i) => {
-      const p = all[i - 1], ok = b.complete && p && p.complete;
-      b.dv = ok ? D.delta(b.v, p.v) : null; b.dn = ok ? D.delta(b.n, p.n) : null;
-      if (back) { const w = all[i - back]; b.wv = b.complete && w && w.complete ? D.delta(b.v, w.v) : null; b.wn = b.complete && w && w.complete ? D.delta(b.n, w.n) : null; }
-    });
-    const rv = D.rolling(all, D.ROLL[grp], "v"), rn = D.rolling(all, D.ROLL[grp], "n");
-    all.forEach((b, i) => { b.rv = rv[i]; b.rn = rn[i]; });
-    return all;
+  function paintGsc() {
+    const box = $("d-gsc"); box.replaceChildren();
+    const len = { day: 7, week: 7, month: 28, quarter: 90, year: 365 }[range] || Math.max(1, ((gsc && gsc.days) || []).length);
+    const item = (k, v, d, tip) => el("span", { class: "gi", title: tip || null }, el("em", { text: k }), el("b", { text: v }), d ? el("i", { class: d[1], text: d[0] }) : null);
+    box.append(el("b", { class: "gh", text: "Search" }));
+    if (filters.length) { box.append(el("span", { class: "gi", text: "Not filtered", title: "Google's numbers cannot be filtered by the filters above" })); return; }
+    if (!gsc) { box.append(el("span", { class: "gi", text: "Loading" })); return; }
+    const g = gscWindow(len);
+    if (gsc.connected !== true || !g) { box.append(el("span", { class: "gi", text: gsc.connected !== true ? "Not connected" : "No Google data yet", title: gsc.connected !== true ? need(gsc) : null })); return; }
+    const c = g.cur, p = g.prev, ch = (x, y) => { const d = p ? D.delta(x, y) : null; return d ? [D.pctText(d), upDown(d).trim()] : null; }, ctr = (o) => (o.i ? o.c / o.i : null);
+    const pts = p && ctr(p) != null && ctr(c) != null ? (ctr(c) - ctr(p)) * 100 : null, mv = p && p.pos != null && c.pos != null ? p.pos - c.pos : null;   // a lower position number is better
+    const before = "The " + len + " days before: ";
+    box.append(el("span", { class: "gi", title: D.dayLabel(g.from, false) + " – " + D.dayLabel(g.to, false) + ", the newest complete Google days" }, el("em", { text: len + " d" })),
+      item("Clicks", fmt(c.c), ch(c.c, p && p.c), p ? before + fmt(p.c) : null), item("Impressions", fmt(c.i), ch(c.i, p && p.i), p ? before + fmt(p.i) : null),
+      item("Click rate", ctr(c) == null ? "–" : (ctr(c) * 100).toFixed(1) + "%", pts == null || Math.abs(pts) < 0.05 ? null : [(pts > 0 ? "+" : "−") + Math.abs(pts).toFixed(1), pts > 0 ? "up" : "down"], p && ctr(p) != null ? before + (ctr(p) * 100).toFixed(1) + "%" : null),
+      item("Position", c.pos == null ? "–" : x1(c.pos), mv == null || Math.abs(mv) < 0.05 ? null : [(mv > 0 ? "▲" : "▼") + Math.abs(mv).toFixed(1), mv > 0 ? "up" : "down"], "Average position in results; 1 is the top" + (p && p.pos != null ? ". " + before + x1(p.pos) : "")));
   }
-  const state = (b) => (b.open ? "so far" : !b.complete ? "partial" : "");
-  const avgText = (x) => (x < 10 ? x1(x) : round(x));
-  const rollKey = () => (metric === "v" ? "rv" : "rn");
-  const rollName = () => ROLL_NAMES[grp] + " average";
-  const hourText = (h) => ((h % 12) || 12) + (h < 12 ? " AM" : " PM");
+
+  /* ---------- shared pieces of the charts ---------- */
   const tipOf = (lines) => lines.filter(Boolean).join("\n");
-  const pinSpans = (lines) => lines.filter(Boolean).map((t) => { const i = t.indexOf(": "); return el("span", {}, i > 0 ? el("em", { text: t.slice(0, i) }) : null, el("b", { text: i > 0 ? t.slice(i + 2) : t })); });
+  const pinSpans = (lines) => lines.filter(Boolean).map((t, k) => { const i = t.indexOf(": "); return el("span", { class: k ? null : "ph" }, i > 0 ? el("em", { text: t.slice(0, i) }) : null, el("b", { text: i > 0 ? t.slice(i + 2) : t })); });
   /* one bar of a chart: hover or focus shows the lines in the tip, a click or Enter pins them under the chart (st remembers the pinned bar) */
   function colNode(st, pinId, cls, heightPct, label, lines) {
     const n = el("i", { class: cls, tabindex: "0" }, label != null ? el("b", { text: label }) : null);
@@ -140,211 +166,210 @@ export function createDash(h) {
     svg.setAttribute("class", cls); svg.setAttribute("viewBox", "0 0 " + viewW + " 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
     p.setAttribute("d", d); p.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(p); return svg;
   }
+  function whisker(cell, lo, hi) { const w = el("u", { class: "whisk" }); w.style.bottom = lo + "%"; w.style.height = Math.max(0.5, hi - lo) + "%"; cell.append(w); }
+  function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p, steps = p >= 10 ? [1, 1.2, 1.6, 2, 2.4, 3, 4, 5, 6, 8, 10] : [1, 2, 4, 5, 8, 10]; return steps.find((x) => m <= x) * p; }
 
-  /* ---------- Trend: the chart ---------- */
-  function fcBuckets(fc, lastComplete) {   // the forecast as buckets of the current grouping, starting the day after the last complete day
-    if (!fc) return [];
-    const fd = [], min = grp === "day" ? (period === "7" ? 7 : 14) : grp === "week" ? 28 : grp === "month" ? 62 : grp === "quarter" ? 92 : 1;   // then on to the end of that week, month, quarter or year, so no forecast bar is a part of one
-    const edge = (d) => { const nx = D.shiftDay(d, 1); return grp === "day" || (grp === "week" ? D.weekday(d) === 6 : grp === "month" ? nx.slice(8) === "01" : grp === "quarter" ? nx.slice(8) === "01" && ["01", "04", "07", "10"].includes(nx.slice(5, 7)) : nx.slice(5) === "01-01"); };
-    for (let i = 0; i < fc.mid.length && i < 366; i++) {
-      const d = D.shiftDay(lastComplete, i + 1); fd.push({ d, lo: fc.lo[i], mid: fc.mid[i], hi: fc.hi[i] });
-      if (i + 1 >= min && edge(d)) break;
-    }
-    const out = []; let c = null;
-    for (const d of fd) {
-      const key = D.bucketKey(grp, d.d);
-      if (!c || c.key !== key) { c = { key, lo: 0, mid: 0, hi: 0, days: 0, from: d.d, to: d.d }; out.push(c); }
-      c.lo += d.lo; c.mid += d.mid; c.hi += d.hi; c.days++; c.to = d.d;
-    }
-    return out;
+  /* ---------- the chart: the buckets of the range, and the forecast ahead ---------- */
+  /* everything the chart, the table and the CSV say about one bucket that has begun */
+  function bucketInfo(b, u) {
+    const f = C.four(rolling, u, b, metric, W(), ppv());
+    return { b, st: f.state, f, roll: C.rollAvg(rolling, u, b, metric), v: C.sum("v", b.a, b.e), n: C.sum("n", b.a, b.e) };
+  }
+  function barLines(x, u) {
+    const { b, f, st } = x, m = metric, val = f.actual, old = m === "n" && isOld(Math.max(b.a, C.h0)), open = st === "open";
+    return [b.label + (stateWord(st) ? " (" + stateWord(st) + ")" : ""), "Actual: " + fmt(val),
+      "Predicted: " + (f.pred != null ? round(f.pred) + (open && !f.est ? " · " + round(f.predNow) + " by now" : "") : "–"),
+      "vs predicted: " + (f.diff ? signed(f.diff.abs) + " (" + D.pctText(f.diff) + ")" : "–"),
+      "At pace: " + (f.pace != null ? round(f.pace) : "–"),
+      f.dPrev ? "vs " + prevName(u) + ": " + D.pctText(f.dPrev) + " (" + fmt(f.prev) + ")" : null,
+      f.dBack ? "vs " + backName(u) + ": " + D.pctText(f.dBack) + " (" + fmt(f.back) + ")" : null,
+      f.dAvg ? "vs " + avgName(u) + ": " + D.pctText(f.dAvg) + " (" + avgText(f.avg) + ")" : null,
+      x.p != null ? "Range before: " + fmt(x.p) + (st === "" ? " (" + D.pctText(D.delta(val, x.p)) + ")" : "") + " · " + x.pLabel : null,
+      x.whole ? "Forecast: " + round(x.whole.mid) + (x.whole.hi - x.whole.lo >= 1 ? " (" + round(x.whole.lo) + " to " + round(x.whole.hi) + ")" : "") : null,
+      m === "v" ? "Page views: " + fmt(x.n) : "Visits: " + fmt(x.v),
+      rolling ? "Hours: " + C.spanText(b.a, b.e) : null, old ? oldTip : null];
   }
   function paintChart() {
-    const box = $("d-chart"), sum = $("d-sum"); box.replaceChildren(); sum.replaceChildren();
-    const st = { node: null };
-    $("d-trend-h").textContent = NAMES[metric] + " per " + GROUP_NAMES[grp];
+    const box = $("d-chart"), sumBox = $("d-sum"), key = $("d-key"); box.replaceChildren(); sumBox.replaceChildren(); key.replaceChildren();
+    const u = grp, m = metric, st = { node: null }, unit = unitWord(u);
+    $("d-trend-h").textContent = NAMES[m] + " per " + (rolling ? ROLL_UNIT[u] : u);
     if (!hist || hist.connected !== true) { box.append(el("p", { class: "none-line", text: hist ? need(hist) : "Loading" })); return; }
-    if (!days.length) { box.append(el("p", { class: "none-line", text: "No data yet" })); return; }
-    const all = buckets(), today = D.localDay(hist.to * D.HOUR), pos = new Map(all.map((b, i) => [b, i]));
-    let firstDay;
-    if (grp === "quarter" || grp === "year") firstDay = days[0].d;
-    else if (grp === "hour") firstDay = D.shiftDay(today, -(Math.min(period === "all" ? 7 : Number(period), 7) - 1));
-    else firstDay = period === "all" ? days[0].d : D.shiftDay(today, -(Number(period) - (grp === "day" ? 1 : 0)));
-    const shown = all.filter((b) => b.to >= firstDay), cnt = shown.length;
-    // the forecast is in visits; page views = visits x pages per visit. Hours have none.
-    const model = grp === "hour" ? null : forecastOf(), k = metric === "v" ? 1 : model ? model.ppv : 1, pc = D.pace(hist, metric), rk = rollKey();
-    const ahead = model ? fcBuckets(model.fc, model.fc.lastKey) : [];
-    // a bucket that is still open holds real days and forecast days: the forecast part is drawn on top of the real part
-    const byKey = new Map(ahead.map((a) => [a.key, a]));
-    const whole = (b, a, q) => Math.max(b[metric], b.c[metric] + a[q] * k);   // an open bucket: its complete days + the forecast of the rest, never under what is already counted
-    // the period before: the same number of buckets earlier, whole ones only
-    const prevOf = (b) => { if (!compare) return null; const j = pos.get(b) - cnt, q = j >= 0 ? all[j] : null; return q && q.complete ? q : null; };
-    const bars = shown.map((b) => { const a = b.open ? byKey.get(b.key) : null; return { b, p: prevOf(b), add: a ? { lo: whole(b, a, "lo"), mid: whole(b, a, "mid"), hi: whole(b, a, "hi") } : null }; });
-    const later = ahead.filter((a) => !shown.some((b) => b.key === a.key));
-    const top = Math.max(1, ...bars.map((x) => Math.max(x.add ? x.add.hi : x.b[metric], x.p ? x.p[metric] : 0)), ...later.map((a) => a.hi * k));
-    const nice = niceMax(top), pct = (v) => (v <= 0 ? 0 : Math.max(0.6, v / nice * 100));
-    const count = bars.length + later.length, tight = count > 34;
+    if (!C) { box.append(el("p", { class: "none-line", text: "No data yet" })); return; }
+    const R = rangeOf(), to = C.to, F = C.forward(m, basis, W(), ppv());
+    let a = Math.max(R.a, C.h0); const e = R.all ? to : R.e;
+    if (u === "hour") a = Math.max(a, Math.min(e, to) - 14 * 24);
+    let bs = C.list(rolling, u, a, Math.max(e, a + 1));
+    if (horizon) { const endH = to + Math.min(horizon, u === "hour" ? 7 : 365) * 24; let last = bs[bs.length - 1]; while (last.e < endH && bs.length < 1500) { last = C.at(rolling, u, last.e); bs.push(last); } }
+    if (bs.length > 1200) bs = bs.slice(-1200);
+    const PR = !R.all && compare ? C.before(rolling, R.unit, R) : null;
+    let bars = bs.map((b) => {
+      const x = C.state(b) === "future" ? { b, st: "future", fut: C.ahead(F, m, b.a, b.e) } : bucketInfo(b, u);
+      if (x.st === "open") { const rest = C.ahead(F, m, to, b.e); if (rest) x.whole = { lo: x.f.actual + rest.lo, mid: x.f.actual + rest.mid, hi: x.f.actual + rest.hi }; }
+      if (PR && b.a < R.e) { const q = C.at(rolling, u, Math.floor(PR.a + (b.a + b.e) / 2 - R.a)); if (q.a >= C.h0 && q.e <= to) { x.p = C.sum(m, q.a, q.e); x.pLabel = q.label; } }
+      return x;
+    });
+    bars = bars.filter((x) => x.st !== "future" || x.fut || x.p != null);
+    const count = bars.length, tight = count > 34, r = C.rate(m, W()), paceBar = r != null ? r * D.UNIT_H[u] / 24 : null;
+    const top = Math.max(1, ...bars.map((x) => Math.max(x.fut ? x.fut.hi : 0, x.whole ? x.whole.hi : 0, x.f ? x.f.actual : 0, x.f && x.f.pred != null ? x.f.pred : 0, x.p || 0)));
+    const nice = niceMax(top), pct = (v) => (v <= 0 ? 0 : Math.max(0.6, Math.min(100, v / nice * 100)));
     const plot = el("div", { class: "plot dplot" }), row = el("div", { class: "cbars dbars" + (tight ? " tight" : "") + (count > 90 ? " dense" : "") });
-    const dm = metric === "v" ? "dv" : "dn", wm = metric === "v" ? "wv" : "wn", unit = GROUP_NAMES[grp];
-    for (const { b, p, add } of bars) {
-      const val = b[metric], old = metric === "n" && b.from < PV_FIX, dp = p && b.complete ? D.delta(val, p[metric]) : null;
-      const lines = [b.label + (state(b) ? " (" + state(b) + ")" : ""), NAMES[metric] + ": " + fmt(val),
-        b[dm] ? "vs " + unit + " before: " + D.pctText(b[dm]) + " (" + (b[dm].abs >= 0 ? "+" : "−") + fmt(Math.abs(b[dm].abs)) + ")" : null,
-        b[wm] ? "vs a " + (grp === "hour" ? "day" : "week") + " before: " + D.pctText(b[wm]) : null,
-        p ? "Previous period: " + fmt(p[metric]) + (dp ? " (" + D.pctText(dp) + ")" : "") + " · " + p.label : null,
-        b[rk] != null ? rollName() + ": " + avgText(b[rk]) : null,
-        metric === "v" ? "Page views: " + fmt(b.n) : "Visits: " + fmt(b.v),
-        b.open && grp === "day" && pc && pc.est != null ? "At current pace: " + round(pc.est) : null,
-        add ? "Forecast for the whole " + unit + ": " + round(add.mid) + " (" + round(add.lo) + " to " + round(add.hi) + ")" : null,
-        old ? "Counted map moves too (before " + D.dayLabel(PV_FIX, false) + ")" : null];
+    let anyFc = false, anyPred = false, anyOld = false;
+    for (const x of bars) {
       const cell = el("div", { class: "dcol" });
-      if (add) { cell.append(colNode(st, "d-pin", "fc", pct(add.mid), null, lines)); whisker(cell, pct(add.lo), pct(add.hi)); }
-      cell.append(colNode(st, "d-pin", (b.open ? "open" : b.complete ? "" : "part") + (old ? " old" : "") + (val ? "" : " zero"), pct(val), tight ? null : fmt(val), lines));
+      if (x.st === "future") {
+        if (x.fut) {
+          anyFc = true;
+          const lines = [x.b.label + " (forecast)", NAMES[m] + ": " + round(x.fut.mid), x.fut.hi - x.fut.lo >= 1 ? "Range: " + round(x.fut.lo) + " to " + round(x.fut.hi) : null, paceBar != null ? "At pace: " + round(r * (x.b.e - x.b.a) / 24) : null,
+            x.p != null ? "Range before: " + fmt(x.p) + " · " + x.pLabel : null, rolling ? "Hours: " + C.spanText(x.b.a, x.b.e) : null];
+          cell.append(colNode(st, "d-pin", "fc", pct(x.fut.mid), tight ? null : round(x.fut.mid), lines)); if (x.fut.hi - x.fut.lo >= 1) whisker(cell, pct(x.fut.lo), pct(x.fut.hi));
+        } else cell.append(el("i", { class: "zero" }));
+      } else {
+        const val = x.f.actual, old = m === "n" && isOld(Math.max(x.b.a, C.h0)), lines = barLines(x, u); anyOld = anyOld || old;
+        if (x.whole) { anyFc = true; cell.append(colNode(st, "d-pin", "fc", pct(x.whole.mid), null, lines)); if (x.whole.hi - x.whole.lo >= 1) whisker(cell, pct(x.whole.lo), pct(x.whole.hi)); }
+        cell.append(colNode(st, "d-pin", (x.st === "open" ? "open" : x.st === "part" ? "part" : "") + (old ? " old" : "") + (val ? "" : " zero"), pct(val), tight ? null : fmt(val), lines));
+        if (x.f.pred != null && !x.f.est) { anyPred = true; const t = el("u", { class: "ptick" }); t.style.bottom = pct(x.f.pred) + "%"; cell.append(t); }
+      }
       row.append(cell);
     }
-    for (const a of later) {
-      const label = grp === "day" ? D.dayLabel(a.from) : grp === "week" ? D.dayLabel(a.from, false) + " – " + D.dayLabel(a.to, false) : grp === "month" ? D.monthLabel(a.key) : grp === "quarter" ? "Q" + a.key.slice(6) + " " + a.key.slice(0, 4) : a.key;
-      const lines = [label + " (forecast)", NAMES[metric] + ": " + round(a.mid * k), "Range: " + round(a.lo * k) + " to " + round(a.hi * k)];
-      const cell = el("div", { class: "dcol" }); cell.append(colNode(st, "d-pin", "fc", pct(a.mid * k), tight ? null : round(a.mid * k), lines)); whisker(cell, pct(a.lo * k), pct(a.hi * k)); row.append(cell);
-    }
     plot.append(row);
-    // the period before, as a dashed step line behind the rolling average
-    if (bars.some((x) => x.p)) {
+    // the range before, as a dashed step line
+    if (bars.some((x) => x.p != null)) {
       let d = "", pen = false;
-      bars.forEach((x, i) => { if (!x.p) { pen = false; return; } const y = (100 - x.p[metric] / nice * 100).toFixed(2); d += (pen ? "L" : "M") + i + " " + y + "L" + (i + 1) + " " + y; pen = true; });
+      bars.forEach((x, i) => { if (x.p == null) { pen = false; return; } const y = (100 - Math.min(1, x.p / nice) * 100).toFixed(2); d += (pen ? "L" : "M") + i + " " + y + "L" + (i + 1) + " " + y; pen = true; });
       plot.append(lineSvg("prevline", count, d));
     }
-    // the rolling average of the complete buckets, over the bars
-    const pts = []; bars.forEach((x, i) => { const v = x.b[rk]; if (v != null) pts.push([(i + 0.5) / count * 100, 100 - v / nice * 100]); });
+    // the current pace, as a dotted line across
+    if (paceBar != null && paceBar <= nice) { const y = (100 - paceBar / nice * 100).toFixed(2); plot.append(lineSvg("paceline", 100, "M0 " + y + "L100 " + y)); }
+    // the rolling average of the full buckets, over the bars
+    const pts = []; bars.forEach((x, i) => { if (x.roll != null) pts.push([(i + 0.5) / count * 100, 100 - Math.min(1, x.roll / nice) * 100]); });
     if (pts.length > 1) plot.append(lineSvg("avgline", 100, "M" + pts.map((q) => q[0].toFixed(2) + " " + q[1].toFixed(2)).join("L")));
-    const firstL = shown.length ? shown[0].label : "", lastB = later.length ? later[later.length - 1] : null;
-    const lastL = lastB ? (grp === "month" ? D.monthLabel(lastB.key) : grp === "quarter" ? "Q" + lastB.key.slice(6) + " " + lastB.key.slice(0, 4) : grp === "year" ? lastB.key : D.dayLabel(lastB.to, grp === "day")) : shown.length ? shown[shown.length - 1].label : "";
+    const firstFut = bars.find((x) => x.st === "future" && x.fut);
     box.append(el("div", { class: "yaxis", "aria-hidden": "true" }, el("span", { text: fmt(nice) }), el("span", { text: fmt(nice / 2) }), el("span", { text: "0" })), plot,
-      el("div", { class: "xaxis" }, el("span", { text: firstL }), el("span", { text: later.length ? "Forecast from " + D.dayLabel(D.shiftDay(model.fc.lastKey, 1), false) : "" }), el("span", { text: lastL })),
+      el("div", { class: "xaxis" }, el("span", { text: count ? bars[0].b.label : "" }), el("span", { text: firstFut ? "Forecast from " + firstFut.b.label : "" }), el("span", { text: count > 1 ? bars[count - 1].b.label : "" })),
       el("div", { class: "cpin", id: "d-pin" }));
     // the key
-    const key = $("d-key"); key.replaceChildren(el("span", { class: "k-bar", text: "Full " + unit }), el("span", { class: "k-open", text: "So far" }));
-    if (ahead.length) key.append(el("span", { class: "k-fc", text: "Forecast, low to high" }));
-    key.append(el("span", { class: "k-avg", text: rollName() }));
-    if (bars.some((x) => x.p)) key.append(el("span", { class: "k-prev", text: "Previous period" }));
-    if (metric === "n" && shown.some((b) => b.from < PV_FIX)) key.append(el("span", { class: "k-old", text: "Map moves counted", title: "Before " + D.dayLabel(PV_FIX, false) + " every map move was counted as a page view. Visits were not affected." }));
-    // the line under it: totals of what is shown, against the period before
-    const done = bars.filter((x) => x.b.complete), tot = bars.reduce((s, x) => s + x.b[metric], 0), totDone = done.reduce((s, x) => s + x.b[metric], 0);
-    const withP = done.filter((x) => x.p), dTot = withP.length ? D.delta(withP.reduce((s, x) => s + x.b[metric], 0), withP.reduce((s, x) => s + x.p[metric], 0)) : null;
-    const best = done.reduce((a, x) => (!a || x.b[metric] > a.b[metric] ? x : a), null), lastR = [...done].reverse().find((x) => x.b[rk] != null);
-    const item = (a, b) => el("span", {}, el("em", { text: a }), el("b", { text: b }));
-    sum.append(item("Total", fmt(tot)));
-    if (dTot) sum.append(item("Previous period", fmt(withP.reduce((s, x) => s + x.p[metric], 0)) + " · " + D.pctText(dTot)));
-    if (done.length) sum.append(item("Average per " + unit, avgText(totDone / done.length)));
-    if (lastR) sum.append(item(rollName(), avgText(lastR.b[rk])));
-    if (best && best.b[metric]) sum.append(item("Best " + unit, fmt(best.b[metric]) + " · " + best.b.label));
+    key.append(el("span", { class: "k-bar", text: "Actual" }));
+    if (bars.some((x) => x.st === "open")) key.append(el("span", { class: "k-open", text: "So far" }));
+    if (anyFc) key.append(el("span", { class: "k-fc", text: "Forecast" + (basis === "model" ? "" : " · " + basis), title: { model: "The forecast model, low to high", pace: "Every day at the current pace", trend: "The pace window's average, changing as it did" }[basis] }));
+    if (anyPred) key.append(el("span", { class: "k-pred", text: "Predicted", title: "The forecast model's number for each bar, made before the bar began" }));
+    if (pts.length > 1) key.append(el("span", { class: "k-avg", text: avgName(u) }));
+    if (paceBar != null && paceBar <= nice) key.append(el("span", { class: "k-pace", text: "Pace", title: paceTip() }));
+    if (bars.some((x) => x.p != null)) key.append(el("span", { class: "k-prev", text: "Range before" }));
+    if (anyOld) key.append(el("span", { class: "k-old", text: "Map moves counted", title: "Before " + D.dayLabel(PV_FIX, false) + " every map move was counted as a page view. Visits were not affected." }));
+    // the line under it: totals of what is shown, against the range before
+    const begun = bars.filter((x) => x.f), done = begun.filter((x) => x.st === ""), tot = begun.reduce((s, x) => s + x.f.actual, 0), totDone = done.reduce((s, x) => s + x.f.actual, 0);
+    const withP = done.filter((x) => x.p != null), pTot = withP.reduce((s, x) => s + x.p, 0), dTot = withP.length ? D.delta(withP.reduce((s, x) => s + x.f.actual, 0), pTot) : null;
+    const best = done.reduce((q, x) => (!q || x.f.actual > q.f.actual ? x : q), null), lastR = [...done].reverse().find((x) => x.roll != null), fcTot = bars.reduce((s, x) => s + (x.fut ? x.fut.mid : x.whole ? x.whole.mid - x.f.actual : 0), 0);
+    const item = (k, v) => el("span", {}, el("em", { text: k }), el("b", { text: v }));
+    sumBox.append(item("Total", fmt(tot)));
+    if (dTot) sumBox.append(item("Range before", fmt(pTot) + " · " + D.pctText(dTot)));
+    if (done.length) sumBox.append(item("Average per " + unit, avgText(totDone / done.length)));
+    if (lastR) sumBox.append(item(avgName(u), avgText(lastR.roll)));
+    if (best && best.f.actual) sumBox.append(item("Best", fmt(best.f.actual) + " · " + best.b.label));
+    if (anyFc) sumBox.append(item("Forecast ahead", round(fcTot)));
   }
-  function whisker(cell, lo, hi) { const w = el("u", { class: "whisk" }); w.style.bottom = lo + "%"; w.style.height = Math.max(0.5, hi - lo) + "%"; cell.append(w); }
-  function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 4 ? 4 : m <= 5 ? 5 : m <= 8 ? 8 : 10) * p; }
 
-  /* ---------- Today: the day so far, at its current pace ---------- */
-  function paintToday() {
-    const k = $("d-today-k"), box = $("d-today-chart"), key = $("d-today-key"); k.replaceChildren(); box.replaceChildren(); key.replaceChildren();
-    if (!hist || hist.connected !== true) { box.append(el("p", { class: "none-line", text: hist ? need(hist) : "Loading" })); return; }
-    const dayWords = (p) => p.days + (p.basis === "same weekday" ? " same weekday" + (p.days === 1 ? "" : "s") : " day" + (p.days === 1 ? "" : "s"));
-    const P = D.pace(hist, metric), sf = D.soFar(hist), m = forecastOf(), kk = metric === "v" ? 1 : m ? m.ppv : 1;
-    if (!P) { box.append(el("p", { class: "none-line", text: "No data yet" })); return; }
-    const y = sf && sf.yesterday ? sf.yesterday[metric] : null, dBy = D.delta(P.so, y), name = NAMES[metric].toLowerCase();
-    const paceTip = "Today so far ÷ the part of a usual day that is over by now" + (P.share != null ? " (" + Math.round(P.share * 100) + "%)" : "") + ". A usual day: the hour-by-hour shape of the last " + dayWords(P) + ". Shown once a quarter of a usual day is over.";
-    if (P.est != null) { const d = P.usual ? D.delta(P.est, P.usual) : null; k.append(kpi("At current pace", round(P.est), d ? D.pctText(d) + " vs a usual day" : "", { subClass: upDown(d).trim(), tip: paceTip })); }
-    else k.append(kpi("At current pace", "–", P.share == null ? "No usual day yet" : "After a quarter of the day", { off: true, tip: paceTip }));
-    if (m) k.append(kpi("Forecast", round(m.fc.mid[0] * kk), round(m.fc.lo[0] * kk) + " to " + round(m.fc.hi[0] * kk), { tip: "The model's number for today (level, growth and weekday, listed under the forecast table), moved toward the pace as the day goes: a third of the day over = a third of the way" + (m.fc.base0 != null ? "\nThe model alone: " + round(m.fc.base0 * kk) : "") }));
-    else k.append(kpi("Forecast", "–", "Needs 7 full days", { off: true }));
-    k.append(kpi("Usual day", P.usual != null ? round(P.usual) : "–", P.days ? dayWords(P) : "No full day yet", { off: P.usual == null, tip: "The average of the last " + dayWords(P) + " before today, " + name }));
-    k.append(kpi("Yesterday by now", y != null ? fmt(y) : "–", y != null ? "so far today " + fmt(P.so) + " · " + D.pctText(dBy) : P.hours + " full hour" + (P.hours === 1 ? "" : "s") + " so far today: " + fmt(P.so), { off: y == null, subClass: upDown(dBy).trim(), tip: "Since midnight (" + tz + "): " + P.hours + " full hour" + (P.hours === 1 ? "" : "s") + (y == null ? "" : ". Yesterday by the same hour: " + fmt(y)) }));
-    const proj = P.est != null && P.usual > 0 ? P.est / P.usual : null, st = { node: null };
-    const cols = []; let run = 0;
-    for (let i = 0; i < 24; i++) { const act = i < P.hours ? P.today[i] : null; if (act != null) run += act; cols.push({ i, act, exp: proj != null && i >= P.hours && P.shape ? P.shape[i] * proj : null, usual: P.shape ? P.shape[i] : null, run }); }
-    const top = Math.max(1, ...cols.map((c) => Math.max(c.act || 0, c.exp || 0, c.usual || 0))), nice = niceMax(top), pct = (v) => (v <= 0 ? 0 : Math.max(0.6, v / nice * 100));
-    const plot = el("div", { class: "plot dplot" }), row = el("div", { class: "cbars dbars tight" });
-    for (const c of cols) {
-      const when = hourText(c.i) + " – " + hourText((c.i + 1) % 24), val = c.act != null ? c.act : c.exp;
-      const lines = [when, c.act != null ? NAMES[metric] + ": " + fmt(c.act) : c.exp != null ? "At current pace: " + round(c.exp) : null, c.usual != null ? "Usual: " + avgText(c.usual) : null,
-        c.act != null ? "So far by then: " + fmt(c.run) : P.curve && proj != null ? "Day by then, at pace: " + round(P.curve[c.i + 1] * P.est) : null];
-      const cell = el("div", { class: "dcol" });
-      if (val != null) cell.append(colNode(st, "d-tpin", (c.act != null ? "" : "fc") + (val ? "" : " zero"), pct(val), null, lines));
-      else { const n = el("i", { class: "zero" }); cell.append(n); }
-      row.append(cell);
+  /* ---------- Periods: every range at once ---------- */
+  function paintPeriods() {
+    const head = $("d-phead"), body = $("d-pbody"); head.replaceChildren(); body.replaceChildren();
+    $("d-periods-h").textContent = "Periods · " + NAMES[metric].toLowerCase();
+    if (!hist || hist.connected !== true || !C) { body.append(el("tr", {}, el("td", { class: "none", text: !hist ? "Loading" : hist.connected !== true ? need(hist) : "No data yet" }))); return; }
+    const th = (t, cls, tip) => el("th", { scope: "col", class: cls || null, title: tip || null, text: t });
+    head.append(th("", "name"), th("Actual", "num"), th("Predicted", "num", "The forecast model's number for the whole period, made before it began"), th("vs predicted", "num", "Actual against predicted; a period still running: against what was predicted by now"),
+      th("At pace", "num", paceTip()), th("vs previous", "num", "Against the period right before; a period still running: against the same part of it"), th("vs earlier", "num", "Today against the same weekday a week ago, a week against 4 weeks ago, a month or quarter against a year ago"), th("vs average", "num", "Against the mean of the periods before: 7 days, 4 weeks, 3 months, 4 quarters, 2 years"));
+    const rows = RANGES.map((k) => ({ k, R: rangeOf(k), name: (rolling ? ROLL_RANGE : CAL_RANGE)[k] }));
+    if (!rolling) { const y = C.before(false, "day", C.at(false, "day", C.to)); rows.splice(1, 0, { k: null, R: { ...y, unit: "day", all: false }, name: "Yesterday" }); }
+    const ch = (d, tip) => el("td", { class: "num" + upDown(d), text: d ? D.pctText(d) : "–", title: d ? tip : null });
+    for (const { k, R, name } of rows) {
+      const f = C.four(rolling, R.unit, R, metric, W(), ppv()), open = f.state === "open", by = open ? " by now" : "", old = metric === "n" && isOld(Math.max(R.a, C.h0));
+      const go = k ? { click: () => setRange(k), keydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setRange(k); } } } : null;
+      body.append(el("tr", { class: (k === range ? "on" : "") + (k ? " pick" : "") || null, tabindex: k ? "0" : null, title: k ? (k === range ? null : "Show this range") : null, on: go },
+        el("th", { scope: "row", class: "name" }, el("span", { text: name }), stateWord(f.state) ? el("small", { text: stateWord(f.state) }) : null),
+        el("td", { class: "num sel" + (old ? " old" : ""), text: fmt(f.actual), title: (R.all ? "Since " + longDay(D.ptDay(C.h0 * D.HOUR)) : C.spanText(R.a, Math.min(R.e, C.to))) + (old ? "\n" + oldTip : "") }),
+        el("td", { class: "num", text: f.pred != null ? round(f.pred) : "–", title: f.pred == null ? null : f.est ? "So far + the model for the rest (counting began after this period started)" : open ? "By now: " + round(f.predNow) : null }),
+        ch(f.diff, f.diff ? signed(f.diff.abs) + " against " + round(f.predNow) + " predicted" + by : null), el("td", { class: "num", text: f.pace != null ? round(f.pace) : "–" }),
+        ch(f.dPrev, f.dPrev ? f.prevLabel + by + ": " + fmt(f.prev) : null), ch(f.dBack, f.dBack ? f.backLabel + by + ": " + fmt(f.back) : null), ch(f.dAvg, f.dAvg ? "The " + D.ROLL[R.unit] + " before" + by + ": " + avgText(f.avg) : null)));
     }
-    plot.append(row);
-    if (P.shape) plot.append(lineSvg("avgline", 100, "M" + cols.map((c) => ((c.i + 0.5) / 24 * 100).toFixed(2) + " " + (100 - c.usual / nice * 100).toFixed(2)).join("L")));
-    box.append(el("div", { class: "yaxis", "aria-hidden": "true" }, el("span", { text: fmt(nice) }), el("span", { text: fmt(nice / 2) }), el("span", { text: "0" })), plot,
-      el("div", { class: "xaxis" }, el("span", { text: "12 AM" }), el("span", { text: "12 PM" }), el("span", { text: "11 PM" })), el("div", { class: "cpin", id: "d-tpin" }));
-    key.append(el("span", { class: "k-bar", text: "Hour so far" }));
-    if (proj != null) key.append(el("span", { class: "k-fc", text: "At current pace" }));
-    if (P.shape) key.append(el("span", { class: "k-avg", text: "Usual day" }));
   }
 
   /* ---------- Averages: every window against the one before, and the average hour, day, week, month, quarter and year of each ---------- */
   function paintAverages() {
     const t = $("d-avg"); t.replaceChildren();
     if (!hist || hist.connected !== true || hist.h0 == null) { t.append(el("tbody", {}, el("tr", {}, el("td", { class: "none", text: hist && hist.connected !== true ? need(hist) : "Loading" })))); return; }
-    const total = hist.to - hist.h0, W = D.WINDOWS.map(([h, label]) => ({ h, label, w: D.windowTotals(hist, h) }));
-    t.append(el("thead", {}, el("tr", {}, el("th", { class: "name", scope: "col", text: "" }), ...W.map((x) => el("th", { class: "num", scope: "col", text: x.label,
+    const total = hist.to - hist.h0, WN = D.WINDOWS.map(([hh, label]) => ({ h: hh, label, w: D.windowTotals(hist, hh) }));
+    t.append(el("thead", {}, el("tr", {}, el("th", { class: "name", scope: "col", text: "" }), ...WN.map((x) => el("th", { class: "num", scope: "col", text: x.label,
       title: x.h ? "The last " + x.label + ", ending at the last full hour; the change is against the same length right before" : "Everything counted: " + (Math.round(total / 24 * 10) / 10) + " days" })))));
-    const body = el("tbody"), ncol = W.length + 1; t.append(body);
-    const cell = (x, f, extra) => {
-      if (!x.w) return el("td", { class: "num", text: "–", title: "Needs " + (x.h / 24) + " days of counting, " + Math.floor(total / 24) + " so far" });
-      return f(x, extra);
-    };
+    const body = el("tbody"), ncol = WN.length + 1; t.append(body);
+    const cell = (x, f) => (x.w ? f(x) : el("td", { class: "num", text: "–", title: "Needs " + (x.h / 24) + " days of counting, " + Math.floor(total / 24) + " so far" }));
     for (const [key, name] of [["v", "Visits"], ["n", "Page views"]]) {
       body.append(el("tr", { class: "grp" }, el("th", { colspan: String(ncol), scope: "colgroup" }, el("span", { text: name }))));
-      const old = (x) => key === "n" && D.localDay(x.w.from * D.HOUR) < PV_FIX, flag = (x) => (old(x) ? { class: "num old", title: "Counts map moves too (before " + D.dayLabel(PV_FIX, false) + ")" } : { class: "num" });
-      body.append(el("tr", {}, el("th", { class: "name", scope: "row", text: "Total" }), ...W.map((x) => cell(x, () => el("td", { ...flag(x), text: fmt(x.w.cur[key]) })))));
-      body.append(el("tr", {}, el("th", { class: "name", scope: "row", text: "Change" }), ...W.map((x) => cell(x, () => {
+      const flag = (x) => (key === "n" && isOld(x.w.from) ? { class: "num old", title: oldTip } : { class: "num" });
+      body.append(el("tr", {}, el("th", { class: "name", scope: "row", text: "Total" }), ...WN.map((x) => cell(x, () => el("td", { ...flag(x), text: fmt(x.w.cur[key]) })))));
+      body.append(el("tr", {}, el("th", { class: "name", scope: "row", text: "Change" }), ...WN.map((x) => cell(x, () => {
         const d = x.w.prev ? D.delta(x.w.cur[key], x.w.prev[key]) : null;
         return el("td", { class: "num" + upDown(d), text: d ? D.pctText(d) : "–", title: d ? "The " + x.label + " before: " + fmt(x.w.prev[key]) : x.h ? "No earlier " + x.label + " counted" : "Nothing before it" });
       }))));
       for (const [unit, uh] of D.UNITS) {
-        body.append(el("tr", {}, el("th", { class: "name", scope: "row", text: "Per " + unit }), ...W.map((x) => cell(x, () => {
-          const a = D.perUnit(x.w.cur[key], x.w.hours, uh);
-          return a == null ? el("td", { class: "num dim", text: "·", title: "A " + unit + " is longer than this window" }) : el("td", { ...flag(x), text: avgText(a), title: fmt(x.w.cur[key]) + " ÷ " + (Math.round(x.w.hours / uh * 100) / 100) + " " + unit + "s" });
+        body.append(el("tr", {}, el("th", { class: "name", scope: "row", text: "Per " + unit }), ...WN.map((x) => cell(x, () => {
+          const av = D.perUnit(x.w.cur[key], x.w.hours, uh);
+          return av == null ? el("td", { class: "num dim", text: "·", title: "A " + unit + " is longer than this window" }) : el("td", { ...flag(x), text: avgText(av), title: fmt(x.w.cur[key]) + " ÷ " + (Math.round(x.w.hours / uh * 100) / 100) + " " + unit + "s" });
         }))));
       }
     }
   }
 
-  /* ---------- Compare: the table ---------- */
+  /* ---------- Table: the chart's buckets as rows, newest first ---------- */
+  const gOf = (b) => {   // Google's numbers of a calendar bucket: only when every day of it is inside Google's complete days
+    if (rolling || grp === "hour" || filters.length || !gsc || gsc.connected !== true || !gsc.to || !gsc.days || !gsc.days.length) return null;
+    const from = D.ptDay(b.a * D.HOUR), to = D.ptDay((b.e - 1) * D.HOUR); if (to > gsc.to || from < gsc.days[0].d) return null;
+    const by = gscByDay(), o = { c: 0, i: 0, pw: 0 }; for (let k = D.dayNum(from); k <= D.dayNum(to); k++) { const d = by.get(D.dayKey(k)); if (d) { o.c += d.c; o.i += d.i; o.pw += (d.pos || 0) * d.i; } }
+    o.pos = o.i ? o.pw / o.i : null; return o;
+  };
+  const allBuckets = () => C.list(rolling, grp, C.h0, C.to).reverse();
   function paintCompare() {
     const head = $("d-chead"), body = $("d-cbody"); head.replaceChildren(); body.replaceChildren();
-    $("d-compare-h").textContent = { hour: "Hour by hour", day: "Day by day", week: "Week by week", month: "Month by month", quarter: "Quarter by quarter", year: "Year by year" }[grp];
-    if (!hist || hist.connected !== true || !days.length) { body.append(el("tr", {}, el("td", { class: "none", text: hist && hist.connected !== true ? need(hist) : "No data yet" }))); $("d-more-wrap").hidden = true; return; }
-    const cap = grp === "hour" ? 672 : Infinity, every = buckets().slice().reverse(), all = every.slice(0, cap), unit = GROUP_NAMES[grp], th = (t, cls, tip) => el("th", { scope: "col", class: cls || null, title: tip || null, text: t });
-    const sel = (m) => (metric === m ? " sel" : ""), g = grp !== "hour", back = grp === "hour" || grp === "day", backName = grp === "hour" ? "vs day before" : "vs week before";
-    head.append(...[th(unit[0].toUpperCase() + unit.slice(1), "name"),
-      th("Visits", "num" + sel("v")), th("vs " + unit + " before", "num" + sel("v"), "Change against the " + unit + " right before; full " + unit + "s only"),
-      back ? th(backName, "num" + sel("v"), "Change against the same " + (grp === "hour" ? "hour a day" : "weekday a week") + " earlier") : null,
-      th("Page views", "num" + sel("n")), th("vs " + unit + " before", "num" + sel("n")), th("Per visit", "num", "Page views divided by visits"),
-      th(ROLL_NAMES[grp] + " avg", "num sel", "The average of the last " + D.ROLL[grp] + " full " + unit + "s, this one included (" + NAMES[metric].toLowerCase() + ")"),
+    const u = grp, unit = unitWord(u);
+    $("d-compare-h").textContent = "Table · per " + unit;
+    if (!hist || hist.connected !== true || !C) { body.append(el("tr", {}, el("td", { class: "none", text: hist && hist.connected !== true ? need(hist) : "No data yet" }))); $("d-more-wrap").hidden = true; return; }
+    const all = allBuckets().slice(0, u === "hour" ? 672 : 1200), th = (t, cls, tip) => el("th", { scope: "col", class: cls || null, title: tip || null, text: t });
+    const sel = (mm) => (metric === mm ? " sel" : ""), g = !rolling && u !== "hour", back = !!D.BACK[u], other = metric === "v" ? "n" : "v";
+    head.append(...[th(rolling ? "Window" : u[0].toUpperCase() + u.slice(1), "name"),
+      th(NAMES[metric], "num sel"), th("Predicted", "num", "The forecast model's number, made before the " + (rolling ? "window" : u) + " began"), th("vs predicted", "num"), th("At pace", "num", paceTip()),
+      th("vs " + prevName(u), "num", "Full ones only; one still running: against the same part of the one before"), back ? th("vs " + backName(u), "num") : null,
+      th(ROLL_NAMES[u] + " avg", "num", "The mean of the last " + D.ROLL[u] + ", this one included"),
+      th(NAMES[other], "num"), th("Per visit", "num", "Page views divided by visits"),
       g ? th("Google clicks", "num", "Clicks from Google Search (Search Console; complete Google days only)") : null, g ? th("Impressions", "num", "Times earthdar.com showed up in Google results") : null, g ? th("Position", "num", "Average position in Google results; 1 is the top") : null].filter(Boolean));
-    const cols = head.children.length, ch = (d) => el("td", { class: "num" + upDown(d), text: d ? D.pctText(d) : "–", title: d ? (d.abs >= 0 ? "+" : "−") + fmt(Math.abs(d.abs)) : null });
-    const rows = allRows ? all : all.slice(0, grp === "hour" ? 24 : grp === "day" ? 14 : grp === "quarter" || grp === "year" ? 12 : 12), rk = rollKey();
+    const cols = head.children.length, ch = (d, tip) => el("td", { class: "num" + upDown(d), text: d ? D.pctText(d) : "–", title: d ? tip : null });
+    const rows = allRows ? all : all.slice(0, u === "hour" ? 24 : u === "day" ? 14 : 12);
     for (const b of rows) {
-      const old = b.from < PV_FIX;
-      body.append(el("tr", { class: b.complete ? null : "soft" },
-        el("th", { scope: "row", class: "name" }, el("span", { text: b.label }), state(b) ? el("small", { text: state(b) }) : null),
-        el("td", { class: "num" + sel("v"), text: fmt(b.v) }), ch(b.dv), back ? ch(b.wv) : null,
-        el("td", { class: "num" + sel("n") + (old ? " old" : ""), text: fmt(b.n), title: old ? "Counted map moves too (before " + D.dayLabel(PV_FIX, false) + ")" : null }), ch(b.dn),
-        el("td", { class: "num" + (old ? " old" : ""), text: b.v ? (b.n / b.v).toFixed(2) : "–" }),
-        el("td", { class: "num sel", text: b[rk] != null ? avgText(b[rk]) : "–" }),
-        g ? el("td", { class: "num", text: b.g ? fmt(b.g.c) : "–" }) : null, g ? el("td", { class: "num", text: b.g ? fmt(b.g.i) : "–" }) : null, g ? el("td", { class: "num", text: b.g && b.g.pos != null ? x1(b.g.pos) : "–" }) : null));
+      const x = bucketInfo(b, u), f = x.f, old = isOld(Math.max(b.a, C.h0)), gg = g ? gOf(b) : null, open = x.st === "open";
+      body.append(el("tr", { class: x.st ? "soft" : null },
+        el("th", { scope: "row", class: "name", title: rolling ? C.spanText(b.a, b.e) : null }, el("span", { text: b.label }), stateWord(x.st) ? el("small", { text: stateWord(x.st) }) : null),
+        el("td", { class: "num sel" + (old && metric === "n" ? " old" : ""), text: fmt(f.actual), title: old && metric === "n" ? oldTip : null }),
+        el("td", { class: "num", text: f.pred != null ? round(f.pred) : "–", title: f.est ? "So far + the model for the rest" : open && f.pred != null ? "By now: " + round(f.predNow) : null }),
+        ch(f.diff, f.diff ? signed(f.diff.abs) : null), el("td", { class: "num", text: f.pace != null ? round(f.pace) : "–" }),
+        ch(f.dPrev, f.dPrev ? fmt(f.prev) : null), back ? ch(f.dBack, f.dBack ? fmt(f.back) : null) : null,
+        el("td", { class: "num", text: x.roll != null ? avgText(x.roll) : "–" }),
+        el("td", { class: "num" + (old && other === "n" ? " old" : ""), text: fmt(x[other]), title: old && other === "n" ? oldTip : null }), el("td", { class: "num" + (old ? " old" : ""), text: x.v ? (x.n / x.v).toFixed(2) : "–" }),
+        g ? el("td", { class: "num", text: gg ? fmt(gg.c) : "–" }) : null, g ? el("td", { class: "num", text: gg ? fmt(gg.i) : "–" }) : null, g ? el("td", { class: "num", text: gg && gg.pos != null ? x1(gg.pos) : "–" }) : null));
     }
     if (!rows.length) body.append(el("tr", {}, el("td", { colspan: String(cols), class: "none", text: "No data yet" })));
     const more = $("d-more"); $("d-more-wrap").hidden = all.length <= rows.length && !allRows;
     more.textContent = allRows ? "Show fewer" : "Show all " + all.length; more.setAttribute("aria-pressed", String(allRows));
   }
   function downloadCsv() {
-    if (!days.length) return;
-    const all = buckets(), unit = GROUP_NAMES[grp], p = (d) => (d && d.pct != null ? (d.pct * 100).toFixed(1) : ""), back = grp === "hour" || grp === "day", g = grp !== "hour";
-    const rows = [[unit, "from", "to", "status", "visits", "visits_change_pct", ...(back ? [grp === "hour" ? "visits_change_vs_day_before_pct" : "visits_change_vs_week_before_pct"] : []), "page_views", "page_views_change_pct", "page_views_per_visit",
-      "rolling_" + D.ROLL[grp] + "_" + unit + "_avg_visits", "rolling_" + D.ROLL[grp] + "_" + unit + "_avg_page_views", ...(g ? ["google_clicks", "google_impressions", "google_position"] : [])]];
-    for (const b of all) rows.push([b.label, b.from, b.to, state(b) || "full", b.v, p(b.dv), ...(back ? [p(b.wv)] : []), b.n, p(b.dn), b.v ? (b.n / b.v).toFixed(3) : "",
-      b.rv != null ? b.rv.toFixed(2) : "", b.rn != null ? b.rn.toFixed(2) : "", ...(g ? [b.g ? b.g.c : "", b.g ? b.g.i : "", b.g && b.g.pos != null ? b.g.pos.toFixed(2) : ""] : [])]);
-    const a = el("a", { href: URL.createObjectURL(new Blob([D.csv(rows)], { type: "text/csv" })), download: "earthdar-stats-by-" + unit + ".csv" });
+    if (!C) return;
+    const u = grp, unit = unitWord(u).replace(/ /g, "_"), p = (d) => (d && d.pct != null ? (d.pct * 100).toFixed(1) : ""), n2 = (x) => (x == null ? "" : x.toFixed(2)), g = !rolling && u !== "hour", back = !!D.BACK[u];
+    const keepM = metric, out = [[rolling ? "window" : u, "from_pacific", "to_pacific", "status",
+      ...["visits", "page_views"].flatMap((k) => [k, k + "_predicted", k + "_vs_predicted_pct", k + "_at_pace", k + "_vs_previous_pct", ...(back ? [k + "_vs_earlier_pct"] : []), k + "_rolling_" + D.ROLL[u] + "_avg"]), "page_views_per_visit", ...(g ? ["google_clicks", "google_impressions", "google_position"] : [])]];
+    for (const b of allBuckets().reverse()) {
+      const line = [b.label, C.hourLabel(b.a), C.hourLabel(b.e), stateWord(C.state(b)) || "full"]; let v = 0, n = 0;
+      for (const mm of ["v", "n"]) { metric = mm; const x = bucketInfo(b, u), f = x.f; v = x.v; n = x.n; line.push(f.actual, n2(f.pred), p(f.diff), n2(f.pace), p(f.dPrev), ...(back ? [p(f.dBack)] : []), n2(x.roll)); }
+      metric = keepM; const gg = g ? gOf(b) : null;
+      line.push(v ? (n / v).toFixed(3) : "", ...(g ? [gg ? gg.c : "", gg ? gg.i : "", gg && gg.pos != null ? gg.pos.toFixed(2) : ""] : []));
+      out.push(line);
+    }
+    const a = el("a", { href: URL.createObjectURL(new Blob([D.csv(out)], { type: "text/csv" })), download: "earthdar-stats-by-" + unit + ".csv" });
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
@@ -368,60 +393,51 @@ export function createDash(h) {
     }
     return all ? ad / all : null;
   }
-  function forecastOf() {
-    if (!fcMemo || fcMemo.hist !== hist || fcMemo.days !== days) {
-      const full = days.filter((d) => d.complete);
-      let v = null;
-      if (full.length >= D.MODEL.minDays) {
-        const vals = full.map((d) => d.v), lastKey = full[full.length - 1].d; let fc = D.forecast(vals, lastKey, 365);
-        if (fc) {
-          // today (the first day ahead) follows the day: never under what it has, and moved toward the pace once a quarter of a usual day is over (a third of the day gone = a third of the way);
-          // the gap fades by 10% a day
-          const pc = D.pace(hist, "v"), mid0 = fc.mid[0];
-          let gap = 0; if (pc && pc.est != null) gap = (Math.max(pc.so, mid0 + (pc.est - mid0) * Math.min(1, pc.share)) - mid0);
-          const adj = (arr) => arr.map((x, d) => Math.max(d === 0 && pc ? pc.so : 0, x + gap * Math.pow(0.9, d)));
-          fc = { ...fc, base0: mid0, lo: adj(fc.lo), mid: adj(fc.mid), hi: adj(fc.hi), pace: pc };
-          v = { fc, measured: D.pagesPerVisit(days, PV_FIX), bt: D.backtest(vals, lastKey, 7), full: full.length };
-        }
-      }
-      fcMemo = { hist, days, v };
-    }
-    if (!fcMemo.v) return null;
-    return { ...fcMemo.v, ppv: ppvUser || (fcMemo.v.measured ? fcMemo.v.measured.value : PPV_DEFAULT) };
-  }
+  const backtest = () => { if (!btMemo || btMemo.C !== C) btMemo = { C, v: C.full.length ? D.backtest(C.full.map((d) => d.v), C.full[C.full.length - 1].d, 7) : null }; return btMemo.v; };
+  const noForecast = () => (basis === "model" ? C.full.length + " of " + D.MODEL.minDays + " full days" : "Needs 24 hours of counting");
   function paintForecast() {
     const table = $("d-fc"), rows = $("d-assume"); table.replaceChildren(); rows.replaceChildren();
-    if (!hist || hist.connected !== true) { table.append(el("tbody", {}, el("tr", {}, el("td", { class: "none", text: hist ? need(hist) : "Loading" })))); return; }
-    const full = days.filter((d) => d.complete).length, m = forecastOf();
-    if (!m) { table.append(el("tbody", {}, el("tr", {}, el("td", { class: "none", text: full + " of " + D.MODEL.minDays + " full days" })))); return; }
-    const { fc, ppv } = m, H = [[7, "Next 7 days"], [30, "Next 30 days"], [90, "Next 90 days"], [365, "Next 12 months"]];
+    if (!hist || hist.connected !== true || !C) { table.append(el("tbody", {}, el("tr", {}, el("td", { class: "none", text: !hist ? "Loading" : hist.connected !== true ? need(hist) : "No data yet" })))); return; }
+    const pv = ppv(), Fv = C.forward("v", basis, W(), pv), Fn = C.forward("n", basis, W(), pv);
+    if (!Fv || !Fn) { table.append(el("tbody", {}, el("tr", {}, el("td", { class: "none", text: noForecast() })))); return; }
+    const H = [[7, "Next 7 days"], [30, "Next 30 days"], [90, "Next 90 days"], [365, "Next 12 months"]], flat = basis !== "model";
     const rate = payRate(), rpm = rpmUser || (rate ? [rate.lo, rate.hi] : null), share = adShare(), a = adsState();
     const rpmMid = rpm ? Math.sqrt(rpm[0] * rpm[1]) : null, sh = share == null ? 1 : share;
-    const sum = (k, n) => D.total(fc[k], 0, n);
+    const sum = (F, k, n) => D.total(C.perDay(F, k, 365), 0, n);
     table.append(el("thead", {}, el("tr", {}, el("th", { class: "name", scope: "col", text: "" }), ...H.map(([, t]) => el("th", { class: "num", scope: "col", text: t })))));
     const body = el("tbody"); table.append(body);
     const grpRow = (t, tip) => body.append(el("tr", { class: "grp" }, el("th", { colspan: "5", scope: "colgroup", title: tip || null }, el("span", { text: t }))));
     const line = (name, f, strong) => body.append(el("tr", { class: strong ? "strong" : null }, el("th", { class: "name", scope: "row", text: name }), ...H.map(([n]) => el("td", { class: "num", text: f(n) }))));
-    grpRow("Visits");
-    line("Low", (n) => round(sum("lo", n))); line("Expected", (n) => round(sum("mid", n)), true); line("High", (n) => round(sum("hi", n)));
-    grpRow("Page views", "Visits x pages per visit");
-    line("Low", (n) => round(sum("lo", n) * ppv)); line("Expected", (n) => round(sum("mid", n) * ppv), true); line("High", (n) => round(sum("hi", n) * ppv));
+    const three = (F, k) => { if (!flat) line("Low", (n) => round(sum(F, "lo", n) * k)); line("Expected", (n) => round(sum(F, "mid", n) * k), true); if (!flat) line("High", (n) => round(sum(F, "hi", n) * k)); };
+    grpRow("Visits"); three(Fv, 1);
+    grpRow("Page views", basis === "model" ? "Visits x pages per visit" : "From the page views' own pace"); three(Fn, 1);
     grpRow(a.adsOn ? "Ad revenue" : "Ad revenue, if ads were on", "Page views on pages with ads x the pay per 1,000 page views. Low: low traffic at the low rate. High: high traffic at the high rate.");
-    if (rpm) { line("Low", (n) => money(sum("lo", n) * ppv * sh * rpm[0] / 1000)); line("Expected", (n) => money(sum("mid", n) * ppv * sh * rpmMid / 1000), true); line("High", (n) => money(sum("hi", n) * ppv * sh * rpm[1] / 1000)); }
+    if (rpm) { line("Low", (n) => money(sum(Fn, "lo", n) * sh * rpm[0] / 1000)); line("Expected", (n) => money(sum(Fn, "mid", n) * sh * rpmMid / 1000), true); line("High", (n) => money(sum(Fn, "hi", n) * sh * rpm[1] / 1000)); }
     else body.append(el("tr", {}, el("td", { colspan: "5", class: "none", text: "Needs the country table" })));
     // every assumption, as a row
     const wk = (r) => (Math.abs(r) < 0.0005 ? "0" : (r > 0 ? "+" : "−") + String(Math.round(Math.abs(r) * 1000) / 10)) + "% a week";
     const row = (k, v, tip) => rows.append(el("div", { class: "row", title: tip || null }, el("span", { text: k }), v instanceof Node ? v : el("span", { text: v })));
-    row("Level now", (fc.level >= 100 ? round(fc.level) : x1(fc.level)) + " visits a day", "Where the forecast starts: a weighted average of the full days, the newest counting most (yesterday 40%, the day before 24%, then 14%, ...)");
-    if (fc.pace && fc.pace.est != null) row("Today", "Pace " + round(fc.pace.est) + " · " + Math.round(fc.pace.share * 100) + "% of a usual day over", "Today so far ÷ the part of a usual day that is over by now. The forecast for today moves toward it as the day goes (a third of the day over = a third of the way), and the gap fades by 10% a day.");
-    row("Growth measured", fc.gObs == null ? m.full + " of " + D.MODEL.trendDays + " full days" : wk(fc.gObs), "The last 7 full days against the 7 before");
-    row("Growth used", wk(fc.g) + " (" + wk(fc.g - fc.spread).replace(" a week", "") + " to " + wk(fc.g + fc.spread).replace(" a week", "") + ")", "The measured growth, held between −25% and +10% a week. The weekly rate shrinks by 10% every week, so it levels off. Low and High are " + Math.round(fc.spread * 100) + " points under and over.");
-    row("Weekdays", fc.seasonal ? "From the last 28 days" : m.full + " of " + D.MODEL.seasonDays + " full days", "Each weekday's usual share of its week; until 28 full days are counted every weekday counts the same");
-    row("Past error", m.bt ? "±" + Math.round(m.bt.median * 100) + "% on 7-day forecasts · " + m.bt.count + " tests" : "Not testable yet", "The forecast of the next 7 days, made again at every earlier day with only what was known then, against what happened: the median miss. Needs 26 full days.");
+    const wName = WIN_NAMES[Fv.W ? Fv.W : W()] || WIN_NAMES[W()];
+    if (basis === "model") {
+      const fc = Fv.fc, bt = backtest(), full = C.full.length;
+      row("Level now", (fc.level >= 100 ? round(fc.level) : x1(fc.level)) + " visits a day", "Where the forecast starts: a weighted average of the full days, the newest counting most (yesterday 40%, the day before 24%, then 14%, ...)");
+      if (Fv.pace && Fv.pace.est != null) row("Today", "Pace " + round(Fv.pace.est) + " · " + Math.round(Fv.pace.share * 100) + "% of a usual day over", "Today so far ÷ the part of a usual day that is over by now. The forecast for today moves toward it as the day goes (a third of the day over = a third of the way), and the gap fades by 10% a day.");
+      row("Growth measured", fc.gObs == null ? full + " of " + D.MODEL.trendDays + " full days" : wk(fc.gObs), "The last 7 full days against the 7 before");
+      row("Growth used", wk(fc.g) + " (" + wk(fc.g - fc.spread).replace(" a week", "") + " to " + wk(fc.g + fc.spread).replace(" a week", "") + ")", "The measured growth, held between −25% and +10% a week. The weekly rate shrinks by 10% every week, so it levels off. Low and High are " + Math.round(fc.spread * 100) + " points under and over.");
+      row("Weekdays", fc.seasonal ? "From the last 28 days" : full + " of " + D.MODEL.seasonDays + " full days", "Each weekday's usual share of its week; until 28 full days are counted every weekday counts the same");
+      row("Past error", bt ? "±" + Math.round(bt.median * 100) + "% on 7-day forecasts · " + bt.count + " tests" : "Not testable yet", "The forecast of the next 7 days, made again at every earlier day with only what was known then, against what happened: the median miss. Needs 26 full days.");
+    } else if (basis === "pace") {
+      row("Pace", avgText(Fv.rate) + " visits a day", "Set by " + wName + (W() === "today" && C.rate("v", "today") == null ? " (today is too young: the last 24 hours instead)" : "") + ". Every day ahead gets this number.");
+      row("Page views", avgText(Fn.rate) + " a day", "The same, from the page views' own hours");
+    } else {
+      row("Average", avgText(Fv.rate) + " visits a day", "The mean a day of " + wName);
+      row("Window before", Fv.before == null ? "Not counted yet" : avgText(Fv.before) + " visits a day", "The same length right before. Without it the line is flat.");
+      row("Change a window", Fv.before == null ? "–" : signed(Fv.step) + " visits a day", "The line rises or falls by this much every window, never under 0. A straight line: the shorter the window, the jumpier.");
+    }
     const num = (id, value, step, onInput) => el("input", { id, type: "number", min: "0", step, value, inputmode: "decimal", "aria-label": id, on: { change: onInput } });
-    row("Pages per visit", el("span", { class: "inl" }, num("d-ppv", ppv.toFixed(2), "0.05", (e) => { const v = Number(e.target.value); ppvUser = v > 0 ? v : null; keep("ppv", ppvUser ? String(ppvUser) : ""); paintForecast(); paintChart(); paintToday(); paintProj(); }),
-      el("small", { text: ppvUser ? "set by you" : m.measured ? "measured, " + m.measured.days + " days" : "assumed" })),
-      "Page views per visit. Measured from full days since " + D.dayLabel(PV_FIX, false) + " (3 are needed); before that day map moves were counted as page views, so the old ratio is not used. Clear the box to go back to the measured value.");
+    row("Pages per visit", el("span", { class: "inl" }, num("d-ppv", pv.toFixed(2), "0.05", (e) => { const v = Number(e.target.value); ppvUser = v > 0 ? v : null; keep("ppv", ppvUser ? String(ppvUser) : ""); paintMain(); }),
+      el("small", { text: ppvUser ? "set by you" : measured ? "measured, " + measured.days + " days" : "assumed" })),
+      "Page views per visit: what turns the model's visits into predicted page views. Measured from full days since " + D.dayLabel(PV_FIX, false) + " (3 are needed); before that day map moves were counted as page views, so the old ratio is not used. Clear the box to go back to the measured value.");
     if (rpm) row("Pay per 1,000 page views", el("span", { class: "inl" }, el("small", { text: "$" }), num("d-rpm-lo", rpm[0].toFixed(2), "0.1", setRpm), el("small", { text: "to $" }), num("d-rpm-hi", rpm[1].toFixed(2), "0.1", setRpm), el("small", { text: rpmUser ? "set by you" : "by country mix" })),
       "Low and high pay for 1,000 page views. Default: $" + US_RPM[0] + " to $" + US_RPM[1] + " for US visitors, less for other countries" + (rate ? " (your mix pays " + Math.round(rate.f * 100) + "% of the US rate)" : "") + ". Expected uses the middle of the two (their geometric mean). Replace with your real AdSense page RPM once you have it; clear both boxes to reset.");
     row("Pages with ads", share == null ? "–" : Math.round(share * 100) + "% of page views", "The share of page views on the home page, category pages and the map pages whose ads are On" + (a.adsOn ? "" : " (ads are off: the pages that could carry them)"));
@@ -429,44 +445,43 @@ export function createDash(h) {
   }
   function setRpm() {
     const lo = Number($("d-rpm-lo").value), hi = Number($("d-rpm-hi").value);
-    rpmUser = lo > 0 && hi >= lo ? [lo, hi] : null; keep("rpm", rpmUser ? JSON.stringify(rpmUser) : ""); paintForecast(); paintProj();
+    rpmUser = lo > 0 && hi >= lo ? [lo, hi] : null; keep("rpm", rpmUser ? JSON.stringify(rpmUser) : ""); paintKpis(); paintForecast(); paintProj();
   }
 
   /* ---------- Forecast: the graph ---------- */
   function paintProj() {
     const box = $("d-proj"), pin = $("d-proj-pin"); box.replaceChildren(); pin.replaceChildren();
-    press("d-proj-range", "data-days", String(projDays));
     $("d-proj-h").textContent = "Forecast · " + NAMES[metric].toLowerCase() + " per day";
     if (!hist || hist.connected !== true) { box.append(el("p", { class: "none-line", text: hist ? need(hist) : "Loading" })); return; }
-    const m = forecastOf(), fullDays = days.filter((d) => d.complete);
-    if (!m) { box.append(el("p", { class: "none-line", text: fullDays.length + " of " + D.MODEL.minDays + " full days" })); return; }
-    const k = metric === "v" ? 1 : m.ppv, lastKey = m.fc.lastKey, H = Math.min(60, fullDays.length), past = fullDays.slice(-H).map((d) => d[metric]);
-    const N = projDays, mid = m.fc.mid.slice(0, N).map((v) => v * k), lo = m.fc.lo.slice(0, N).map((v) => v * k), hi = m.fc.hi.slice(0, N).map((v) => v * k);
+    if (!C) { box.append(el("p", { class: "none-line", text: "No data yet" })); return; }
+    const F = C.forward(metric, basis, W(), ppv()), Fn = C.forward("n", basis, W(), ppv());
+    if (!F || !Fn) { box.append(el("p", { class: "none-line", text: noForecast() })); return; }
+    const H = Math.min(60, C.full.length), past = C.full.slice(-H).map((d) => d[metric]), N = projDays, mid = C.perDay(F, "mid", N), lo = C.perDay(F, "lo", N), hi = C.perDay(F, "hi", N), pvMid = C.perDay(Fn, "mid", N);
     const T = H + N, nice = niceMax(Math.max(1, ...past, ...hi)), X = (i) => i / (T - 1) * 100, Y = (v) => 100 - Math.min(1, v / nice) * 100;
     const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "projsvg"); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
     const path = (cls, d) => { const p = document.createElementNS(NS, "path"); p.setAttribute("class", cls); p.setAttribute("d", d); svg.append(p); };
     const f2 = (x, y) => x.toFixed(2) + " " + y.toFixed(2);
-    path("pj-band", "M" + hi.map((v, j) => f2(X(H + j), Y(v))).join("L") + "L" + lo.map((v, j) => f2(X(H + j), Y(v))).reverse().join("L") + "Z");
+    if (basis === "model") path("pj-band", "M" + hi.map((v, j) => f2(X(H + j), Y(v))).join("L") + "L" + lo.map((v, j) => f2(X(H + j), Y(v))).reverse().join("L") + "Z");
     if (past.length > 1) path("pj-hist", "M" + past.map((v, i) => f2(X(i), Y(v))).join("L"));
     if (past.length) path("pj-link", "M" + f2(X(H - 1), Y(past[H - 1])) + "L" + f2(X(H), Y(mid[0])));
     path("pj-med", "M" + mid.map((v, j) => f2(X(H + j), Y(v))).join("L"));
     const plot = el("div", { class: "plot dplot proj" }); plot.append(svg);
-    const today = el("i", { class: "pj-pin" }, el("span", { class: "pj-chip", text: "Today" })); today.style.left = X(H) + "%"; plot.append(today);
+    const todayPin = el("i", { class: "pj-pin" }, el("span", { class: "pj-chip", text: "Today" })); todayPin.style.left = X(H) + "%"; plot.append(todayPin);
     const hov = el("i", { class: "pj-pin hov" }), dot = el("i", { class: "pj-dot" }); hov.hidden = dot.hidden = true; plot.append(hov, dot);
     const rate = payRate(), rpm = rpmUser || (rate ? [rate.lo, rate.hi] : null), share = adShare(), rpmMid = rpm ? Math.sqrt(rpm[0] * rpm[1]) : null, sh = share == null ? 1 : share;
     let run = 0; const cum = mid.map((v) => (run += v));
     const linesAt = (i) => {
-      const day = D.shiftDay(lastKey, i - H + 1), past_ = i < H, j = i - H, v = past_ ? past[i] : mid[j], pv = metric === "v" ? v * m.ppv : v;
-      return [D.dayLabel(day) + (i === H ? " (today)" : ""), past_ ? NAMES[metric] + ": " + fmt(v) : "Expected: " + round(v), !past_ ? "Range: " + round(lo[j]) + " to " + round(hi[j]) : null,
-        !past_ ? "Total from today: " + round(cum[j]) : null, !past_ && rpmMid != null ? "Ad revenue: " + money(pv * sh * rpmMid / 1000) : null];
+      const day = D.shiftDay(C.today, i - H), past_ = i < H, j = i - H, v = past_ ? past[i] : mid[j];
+      return [D.dayLabel(day) + (i === H ? " (today)" : ""), past_ ? NAMES[metric] + ": " + fmt(v) : "Expected: " + round(v), !past_ && hi[j] - lo[j] >= 1 ? "Range: " + round(lo[j]) + " to " + round(hi[j]) : null,
+        !past_ ? "Total from today: " + round(cum[j]) : null, !past_ && rpmMid != null ? "Ad revenue: " + money(pvMid[j] * sh * rpmMid / 1000) : null];
     };
-    const at = (ev) => { const r = plot.getBoundingClientRect(), i = Math.max(0, Math.min(T - 1, Math.round((ev.clientX - r.left) / r.width * (T - 1)))); return i; };
+    const at = (ev) => { const r = plot.getBoundingClientRect(); return Math.max(0, Math.min(T - 1, Math.round((ev.clientX - r.left) / r.width * (T - 1)))); };
     const place = (i) => { const v = i < H ? past[i] : mid[i - H]; hov.style.left = dot.style.left = X(i) + "%"; dot.style.top = Y(v) + "%"; hov.hidden = dot.hidden = false; };
     plot.addEventListener("pointermove", (ev) => { const i = at(ev); place(i); showTip(ev, tipOf(linesAt(i))); });
     plot.addEventListener("pointerleave", () => { hov.hidden = dot.hidden = true; hideTip(); });
     plot.addEventListener("click", (ev) => { const i = at(ev); place(i); pin.replaceChildren(...pinSpans(linesAt(i))); });
-    const dl = (i) => D.dayLabel(D.shiftDay(lastKey, i - H + 1), false);
+    const dl = (i) => D.dayLabel(D.shiftDay(C.today, i - H), false);
     box.append(el("div", { class: "yaxis", "aria-hidden": "true" }, el("span", { text: fmt(nice) }), el("span", { text: fmt(nice / 2) }), el("span", { text: "0" })), plot,
       el("div", { class: "xaxis" }, el("span", { text: dl(0) }), el("span", { text: dl(T - 1) })));
   }
@@ -477,7 +492,7 @@ export function createDash(h) {
     const head = $("thead"), body = $("tbody"), s = cur, mk = metric === "v" ? "visits" : "views";
     $("table-h").textContent = "Breakdown" + (win ? " · " + periodLabel() : "");
     head.replaceChildren(el("th", { class: "name", scope: "col", text: "" }), el("th", { class: "num" + (metric === "v" ? " sel" : ""), scope: "col", text: "Visits" }), el("th", { class: "num" + (metric === "n" ? " sel" : ""), scope: "col", text: "Page views" }),
-      el("th", { class: "num share", scope: "col", text: "Share" }), el("th", { class: "num", scope: "col", text: "Change", title: "Against the " + (win ? win.len : "") + " days before" }));
+      el("th", { class: "num share", scope: "col", text: "Share" }), el("th", { class: "num", scope: "col", text: "Change", title: win ? "Against " + win.prevText : null }));
     body.replaceChildren();
     if (!s) { body.append(el("tr", {}, el("td", { colspan: "5", class: "none", text: "Loading" }))); return; }
     if (s.connected !== true) { body.append(el("tr", {}, el("td", { colspan: "5", class: "none", text: need(s) }))); return; }
@@ -500,7 +515,7 @@ export function createDash(h) {
           on: { click: () => toggleFilter(dk, r.k), keydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFilter(dk, r.k); } } } },
           el("td", { class: "name" }, el("span", { text: r.name })), el("td", { class: "num" + (metric === "v" ? " sel" : ""), text: fmt(vis) }), el("td", { class: "num" + (metric === "n" ? " sel" : ""), text: fmt(pv) }),
           el("td", { class: "num share" }, bar, el("span", { text: (r.share * 100).toFixed(r.share < 0.1 ? 1 : 0) + "%" })),
-          el("td", { class: "num" + upDown(d), text: d ? D.pctText(d, 0) : "–", title: d ? "The " + win.len + " days before: " + fmt(was.get(r.k) || 0) : null })));
+          el("td", { class: "num" + upDown(d), text: d ? D.pctText(d, 0) : "–", title: d ? win.prevText[0].toUpperCase() + win.prevText.slice(1) + ": " + fmt(was.get(r.k) || 0) : null })));
       }
     }
   }
@@ -587,25 +602,35 @@ export function createDash(h) {
     row("Visit", "A page view that arrives from another site, a search or a typed address");
     row("Page view", "One page load. Before " + D.dayLabel(PV_FIX, false) + ", 2026 map moves were counted too");
     row("Not counted", "Automated browsers, this device unless Count Me is on, visitors who block counters");
-    row("Day", "Midnight to midnight, " + tz);
-    row("Week", "Sunday to Saturday");
-    row("Quarter", "January to March, April to June, July to September, October to December");
+    row("Calendar PT", "Pacific time. A day runs midnight to midnight, a week Sunday to Saturday. The current one is shown so far and compared with the same part of the one before");
+    row("Rolling", "Windows that end at the last full hour: 24 hours, 7, 30, 90 and 365 days, each against the same length right before");
+    row("Predicted", "The forecast model's number for a period, made from the full days before it began and spread over the hours by the usual shape of a day");
+    row("vs predicted", "Actual against predicted; a period still running: against what was predicted by now");
+    row("At pace", "The period at the current pace. The pace is a rate a day set by the Pace window: today so far ÷ the part of a usual day that is over, or the last 24 hours, 7, 30 or 90 days. A period still running: so far + that rate for the hours left");
+    row("Forecast", "Model: level x growth x weekday, with a low to high range. Pace: every day at the current pace. Trend: a straight line from the Pace window's average and its change against the window before");
     row("Average", "The mean of the last full hours, days, weeks, months, quarters or years: 24, 7, 4, 3, 4 or 2 of them");
-    row("At current pace", "Today so far ÷ the part of a usual day that is over by now; the usual day is the hour-by-hour shape of the last days (the same weekday when there are 3 or more)");
-    row("Change", "Full periods only, against the period right before");
     row("Sampling", !ok ? "–" : hist.sampling > 1.02 ? "Cloudflare read 1 in " + hist.sampling.toFixed(2) + " page loads of the newest days and scaled up" : "Every page load of the newest days was read");
-    row("History", !ok || hist.h0 == null ? "–" : "Since " + longDay(D.localDay(hist.h0 * D.HOUR)) + (hist.live ? " (filtered: the last 13 weeks, read live)" : ", saved for good" + (hist.more ? " (older weeks still loading)" : "")));
+    row("History", !ok || hist.h0 == null ? "–" : "Since " + longDay(D.ptDay(hist.h0 * D.HOUR)) + (hist.live ? " (filtered: the last 13 weeks, read live)" : ", saved for good" + (hist.more ? " (older weeks still loading)" : "")));
     const load = cur && cur.connected === true && cur.load ? S.loadMs(cur.load.p50) : null;
     row("Median page load", load == null ? "–" : S.msText(load) + (win ? " · " + periodLabel() : "") + (cur.parts > 1 ? ", average of the " + cur.parts + " weekly medians" : ""));
     row("Google", "Search Console, Pacific days; the newest 2 days are left out until Google finishes them");
-    row("Forecast", "Level x growth x weekday, every input listed under the forecast table");
   }
 
   /* ---------- loading ---------- */
-  function paintMain() { paintChips(); paintKpis(); paintToday(); paintChart(); paintAverages(); paintCompare(); paintForecast(); paintProj(); paintNotes(); }
-  function paintSide() { paintTable(); paintMap(); paintForecast(); paintProj(); paintNotes(); }
-  function press(id, attr, value) { $(id).querySelectorAll("[" + attr + "]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value))); }
-  function paintControls() { press("d-metric", "data-metric", metric); press("d-period", "data-period", period); press("d-group", "data-group", grp); $("d-compare-btn").setAttribute("aria-pressed", String(compare)); }
+  function paintMain() { paintControls(); paintChips(); paintKpis(); paintGsc(); paintChart(); paintPeriods(); paintCompare(); paintAverages(); paintForecast(); paintProj(); paintNotes(); }
+  function paintSide() { paintTable(); paintMap(); paintKpis(); paintForecast(); paintProj(); paintNotes(); }
+  const pressIn = (root, attr, value) => root.querySelectorAll("[" + attr + "]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value)));
+  function paintControls() {
+    const root = $("v-stats");
+    pressIn($("d-metric"), "data-metric", metric); pressIn($("d-mode"), "data-mode", rolling ? "roll" : "cal"); pressIn($("d-range"), "data-range", range); pressIn($("d-group"), "data-group", grp);
+    pressIn($("d-horizon"), "data-ahead", String(horizon)); pressIn($("d-proj-range"), "data-days", String(projDays)); pressIn(root, "data-basis", basis); pressIn(root, "data-win", String(W()));
+    $("d-compare-btn").setAttribute("aria-pressed", String(compare));
+    $("d-range").querySelectorAll("[data-range]").forEach((b) => { const k = b.dataset.range; b.textContent = (rolling ? ROLL_BTN : CAL_BTN)[k]; if (k !== "all") b.title = (rolling ? ROLL_RANGE : CAL_RANGE)[k] + (rolling ? "" : ", so far"); });
+    root.querySelectorAll('[data-win="today"]').forEach((b) => { b.hidden = rolling; });
+    $("d-group").querySelectorAll("[data-group]").forEach((b) => { const k = b.dataset.group; b.textContent = rolling ? { hour: "1 H", day: "24 H", week: "7 D", month: "30 D", quarter: "90 D", year: "1 Y" }[k] : k[0].toUpperCase() + k.slice(1); });
+  }
+  function setMetric(m) { metric = m; keep("metric", m); paintMain(); paintTable(); paintMap(); }
+  function setRange(r) { range = r; keep("range", r); grp = defaultGroup(r); keep("group", grp); allRows = false; paintMain(); loadSide(seq); }
   const qs = (extra, fresh) => { const q = new URLSearchParams(extra || {}); for (const [k, v] of filters) q.set(k, v); if (fresh) q.set("fresh", "1"); const t = q.toString(); return t ? "?" + t : ""; };
   /* The tables of a window, read a week at a time and added up: Cloudflare samples a long range harder (a 28-day read keeps about 1 page load in 10,
      a 7-day read nearly all), so four weekly reads are more exact than one 28-day read. Over 28 days: four equal pieces. */
@@ -634,7 +659,7 @@ export function createDash(h) {
   async function loadSide(my, fresh) {
     win = windowOf(); cur = null; prev = null; paintSide();
     if (!win) { cur = hist && hist.connected !== true ? hist : { connected: true, tables: {}, hours: [], total: { n: 0, v: 0, s: null } }; paintSide(); return; }
-    const [c, p] = await Promise.all([statsWindow(win.fromH, win.toH, fresh), win.hasPrev ? statsWindow(win.prevFromH, win.fromH, fresh) : Promise.resolve(null)]);
+    const [c, p] = await Promise.all([statsWindow(win.fromH, win.toH, fresh), win.hasPrev && win.prevToH > win.prevFromH ? statsWindow(win.prevFromH, win.prevToH, fresh) : Promise.resolve(null)]);
     if (my !== seq) return;
     cur = c; prev = p; paintSide();
   }
@@ -646,27 +671,34 @@ export function createDash(h) {
     if (my !== seq) return;
     btn.disabled = false; btn.setAttribute("aria-pressed", "false"); $("v-stats").classList.remove("loading");
     if (hst.error === "Signed out") return;
-    hist = hst; days = hist.connected === true ? D.daily(hist) : [];
+    hist = hst; C = hist.connected === true && hist.h0 != null && hist.to > hist.h0 ? D.calc(hist, { fixKey: PV_FIX }) : null; measured = C ? D.pagesPerVisit(C.days, PV_FIX) : null;
     if (hist.connected === true && !hist.live && hist.h0 != null) siteH0 = hist.h0;
     $("updated").textContent = hist.connected === true ? "Updated " + new Date(Date.parse(hist.at) || Date.now()).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
+    if (!keep("group")) grp = defaultGroup(range);
     paintMain();
     loadSide(my, fresh);
-    if (!gsc || fresh || Date.now() - gscAt > 3600e3) { const g = await api("search?range=16m" + (fresh ? "&fresh=1" : "")).catch(errObj); gsc = g; gscMap = null; gscAt = Date.now(); if (my === seq) { paintKpis(); paintChart(); paintCompare(); } }
+    if (!gsc || fresh || Date.now() - gscAt > 3600e3) { const g = await api("search?range=16m" + (fresh ? "&fresh=1" : "")).catch(errObj); gsc = g; gscMap = null; gscAt = Date.now(); if (my === seq) { paintGsc(); paintCompare(); } }
     if (onLoaded) onLoaded(fresh);
   }
   let gscAt = 0;
 
-  $("d-metric").addEventListener("click", (e) => { const b = e.target.closest("[data-metric]"); if (!b) return; metric = b.dataset.metric; keep("metric", metric); paintControls(); paintMain(); paintTable(); paintMap(); });
-  $("d-period").addEventListener("click", (e) => { const b = e.target.closest("[data-period]"); if (!b) return; period = b.dataset.period; keep("period", period); allRows = false; paintControls(); paintMain(); loadSide(seq); });
-  $("d-group").addEventListener("click", (e) => { const b = e.target.closest("[data-group]"); if (!b) return; grp = b.dataset.group; keep("group", grp); allRows = false; paintControls(); paintChart(); paintCompare(); });
+  const on = (id, attr, fn) => $(id).addEventListener("click", (e) => { const b = e.target.closest("[" + attr + "]"); if (b) fn(b.getAttribute(attr)); });
+  on("d-metric", "data-metric", setMetric);
+  on("d-mode", "data-mode", (v) => { rolling = v === "roll"; keep("mode", v); allRows = false; paintMain(); loadSide(seq); });
+  on("d-range", "data-range", setRange);
+  on("d-group", "data-group", (v) => { grp = v; keep("group", v); allRows = false; paintControls(); paintChart(); paintCompare(); });
+  on("d-horizon", "data-ahead", (v) => { horizon = Number(v); keep("ahead", v); paintControls(); paintChart(); });
+  on("d-proj-range", "data-days", (v) => { projDays = Number(v); keep("proj", v); paintControls(); paintProj(); });
+  on("v-stats", "data-basis", (v) => { basis = v; keep("basis", v); paintControls(); paintKpis(); paintChart(); paintForecast(); paintProj(); });
+  on("v-stats", "data-win", (v) => { pwin = v === "today" ? "today" : Number(v); keep("win", v); paintMain(); });
   $("d-compare-btn").addEventListener("click", () => { compare = !compare; keep("compare", compare ? "1" : "0"); paintControls(); paintChart(); });
-  $("d-proj-range").addEventListener("click", (e) => { const b = e.target.closest("[data-days]"); if (!b) return; projDays = Number(b.dataset.days); keep("proj", String(projDays)); paintProj(); });
-  $("d-jump").addEventListener("click", (e) => { const b = e.target.closest("[data-to]"); if (b) $(b.dataset.to).scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("d-more").addEventListener("click", () => { allRows = !allRows; paintCompare(); });
   $("d-csv").addEventListener("click", downloadCsv);
   $("refresh").addEventListener("click", () => load(true));
+  // the sections fold; each remembers whether it was left open
+  $("v-stats").querySelectorAll("details.fold[id]").forEach((d) => { const s = keep("fold-" + d.id); if (s === "1") d.open = true; else if (s === "0") d.open = false; d.addEventListener("toggle", () => keep("fold-" + d.id, d.open ? "1" : "0")); });
   // the numbers keep following the site: every 5 minutes while the tab is in view
   setInterval(() => { if (!document.hidden && !$("v-stats").hidden && hist) load(); }, 300e3);
 
-  return { load, repaint: () => { paintForecast(); paintProj(); } };
+  return { load, repaint: () => { paintKpis(); paintForecast(); paintProj(); } };
 }

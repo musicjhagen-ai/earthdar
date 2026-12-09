@@ -69,15 +69,17 @@ export const bucketKey = (by, d) => (by === "year" ? d.slice(0, 4) : by === "qua
 
 /** the days as buckets of a day, a week (Sunday to Saturday), a month, a quarter or a year, oldest first:
     { key, label, from, to (day keys), n, v, days, complete, open } ; `complete` = every day of the bucket is in the data and complete */
+/** first day, number of days and label of the bucket `key` (from bucketKey) */
+export function bucketSpan(by, key) {
+  if (by === "year") return { from: key + "-01-01", len: dayNum(+key + 1 + "-01-01") - dayNum(key + "-01-01"), label: key };
+  if (by === "quarter") { const y = +key.slice(0, 4), q = +key.slice(6), from = y + "-" + pad((q - 1) * 3 + 1) + "-01", next = q === 4 ? y + 1 + "-01-01" : y + "-" + pad(q * 3 + 1) + "-01"; return { from, len: dayNum(next) - dayNum(from), label: "Q" + q + " " + y }; }
+  if (by === "month") return { from: key + "-01", len: daysInMonth(key), label: monthLabel(key) };
+  if (by === "week") return { from: key, len: 7, label: dayLabel(key, false) + " – " + dayLabel(shiftDay(key, 6), false) };
+  return { from: key, len: 1, label: dayLabel(key) };
+}
 export function group(days, by) {
   const out = []; let cur = null;
-  const span = (key) => {   // first day, number of days and label of a bucket
-    if (by === "year") return { from: key + "-01-01", len: dayNum(+key + 1 + "-01-01") - dayNum(key + "-01-01"), label: key };
-    if (by === "quarter") { const y = +key.slice(0, 4), q = +key.slice(6), from = y + "-" + pad((q - 1) * 3 + 1) + "-01", next = q === 4 ? y + 1 + "-01-01" : y + "-" + pad(q * 3 + 1) + "-01"; return { from, len: dayNum(next) - dayNum(from), label: "Q" + q + " " + y }; }
-    if (by === "month") return { from: key + "-01", len: daysInMonth(key), label: monthLabel(key) };
-    if (by === "week") return { from: key, len: 7, label: dayLabel(key, false) + " – " + dayLabel(shiftDay(key, 6), false) };
-    return { from: key, len: 1, label: dayLabel(key) };
-  };
+  const span = (key) => bucketSpan(by, key);
   for (const d of days) {
     const key = bucketKey(by, d.d);
     if (!cur || cur.key !== key) {
@@ -224,4 +226,170 @@ export function pagesPerVisit(days, fromKey) {
 export function csv(rows) {
   const q = (x) => (x == null ? "" : /[",\n]/.test(String(x)) ? '"' + String(x).replace(/"/g, '""') + '"' : String(x));
   return rows.map((r) => r.map(q).join(",")).join("\r\n") + "\r\n";
+}
+
+/* ---------- Pacific time (America/Los_Angeles) without Intl, by the US rule in force since 2007:
+   daylight time from the second Sunday of March, 10:00 UTC, to the first Sunday of November, 9:00 UTC. Hours are counted since 1970, UTC. ---------- */
+const PT_T = (() => { const t = []; for (let y = 2015; y <= 2060; y++) { const mar1 = new Date(Date.UTC(y, 2, 1)).getUTCDay(), nov1 = new Date(Date.UTC(y, 10, 1)).getUTCDay(); t.push(Date.UTC(y, 2, 1 + ((7 - mar1) % 7) + 7, 10) / HOUR, Date.UTC(y, 10, 1 + ((7 - nov1) % 7), 9) / HOUR); } return t; })();
+let ptLo = 0, ptHi = 0, ptOff = -8;
+/** Pacific time minus UTC at hour h, in hours: -8 (standard) or -7 (daylight) */
+export function ptOffH(h) {
+  if (h >= ptLo && h < ptHi) return ptOff;
+  let k = 0; while (k < PT_T.length && PT_T[k] <= h) k++;
+  ptLo = k ? PT_T[k - 1] : -Infinity; ptHi = k < PT_T.length ? PT_T[k] : Infinity; ptOff = k % 2 ? -7 : -8;
+  return ptOff;
+}
+export const ptDayNum = (h) => Math.floor((h + ptOffH(h)) / 24);                                   // the Pacific day of hour h, as days since 1970
+export const ptHourOf = (h) => { const x = h + ptOffH(h); return x - 24 * Math.floor(x / 24); };   // its hour of the day, 0 to 23
+export const ptDay = (ms) => dayKey(ptDayNum(Math.floor(ms / HOUR)));
+/** the hour at which the Pacific day `key` begins */
+export function ptMidnightH(key) { const b = dayNum(key) * 24; return ptOffH(b + 8) === -8 ? b + 8 : b + 7; }
+export const hourText = (h) => ((h % 12) || 12) + (h < 12 ? " AM" : " PM");
+
+/* ---------- the engine of the Stats tab: every number on it for any span of hours ----------
+   Two ways to cut time:
+     calendar   Pacific hours, days, weeks (Sunday to Saturday), months, quarters and years; the one that holds now is open ("so far")
+     rolling    blocks that end now: the last hour, 24 hours, 7, 30, 90 and 365 days, and the same lengths before and after; none is open
+   For a bucket [a, e) of hours and a metric ("v" visits, "n" page views), four() gives the four numbers:
+     actual     the hours counted (an open bucket: so far)
+     pred       what the forecast model said going in: made from the full days before the bucket's first day, spread over the hours by the usual
+                hour-of-day shares. predNow = its part up to now (an open bucket), which is what `diff` compares the actual with.
+                Page views = visits x pages per visit. An open bucket that began before 7 full days were counted has no going-in forecast:
+                then pred = so far + the model for the rest (est: true), and there is no diff.
+     pace       the bucket at the current pace. The pace is a rate per day set by the window: "today" = today so far / the part of a usual day
+                that is over (pace()); 24, 168, 720, 2160 = the last so many hours. An open bucket: so far + the rate for the hours left;
+                any other: the rate x its length.
+   and the comparisons, an open bucket always against the same part of the other one ("by now"):
+     prev       the bucket right before          back   BACK buckets before (the same hour a day before, the same weekday a week before, ...)
+     avg        the mean of the ROLL buckets before
+   forward() is what lies ahead, per day, on one of three bases:
+     model      the forecast (today moved toward its pace as the day goes, as before), with its low to high range
+     pace       every day at the current pace
+     trend      a straight line: the window's average a day, changing every window by what it changed against the window before */
+export const UNIT_H = { hour: 1, day: 24, week: 168, month: 720, quarter: 2160, year: 8760 };
+export const BACK = { hour: 24, day: 7, week: 4, month: 12, quarter: 4, year: 0 };
+const REL = { hour: ["hour", (k) => k + " h"], day: ["24 h", (k) => k + " d"], week: ["7 d", (k) => k + " w"], month: ["30 d", (k) => 30 * k + " d"], quarter: ["90 d", (k) => 90 * k + " d"], year: ["365 d", (k) => k + " y"] };
+/** the name of the rolling block k steps from now: -1 the last one, 0 the next one */
+export const relLabel = (unit, k) => (k === -1 ? "Last " + REL[unit][0] : k === 0 ? "Next " + REL[unit][0] : k < 0 ? REL[unit][1](-k - 1) + " ago" : "+" + REL[unit][1](k));
+const FLAT = new Array(24).fill(1 / 24), HORIZON = 400;
+
+export function calc(hist, opts = {}) {
+  const h0 = hist.h0, to = hist.to, N = to - h0;
+  const P = { n: new Float64Array(N + 1), v: new Float64Array(N + 1) };
+  for (let i = 0; i < N; i++) { P.n[i + 1] = P.n[i] + (hist.n[i] || 0); P.v[i + 1] = P.v[i] + (hist.vis[i] || 0); }
+  /** the hours counted in [a, e) */
+  const sum = (m, a, e) => { a = Math.max(a, h0); e = Math.min(e, to); return e > a ? P[m][e - h0] - P[m][a - h0] : 0; };
+  const days = daily(hist, ptDay), full = days.filter((d) => d.complete), fullNum0 = full.length ? dayNum(full[0].d) : 0, vals = full.map((d) => d.v);
+  const todayNum = ptDayNum(to), today = dayKey(todayNum), todayH = ptMidnightH(today);
+  const pc = { v: pace(hist, "v", ptDay), n: pace(hist, "n", ptDay) };
+  const sh = {}, gone = {};
+  for (const m of ["v", "n"]) {
+    const p = pc[m];
+    sh[m] = p && p.shape && p.usual > 0 ? p.shape.map((x) => x / p.usual) : FLAT;
+    gone[m] = p && p.share != null ? p.share : Math.min(1, (to - todayH) / 24);
+  }
+  // opts.fixKey: the Pacific day from which page views are one per page load. Before it they were counted differently (map moves too), so a prediction
+  // of page views for those hours uses the ratio the old hours really had (oldK), not the pages per visit of today.
+  const fixH = opts.fixKey ? ptMidnightH(opts.fixKey) : -Infinity, oldV = sum("v", h0, fixH), oldK = oldV > 0 ? sum("n", h0, fixH) / oldV : null;
+  const kOf = (m, h, ppv) => (m === "v" ? 1 : h < fixH && oldK != null ? oldK : ppv);
+  const hourLabel = (h) => dayLabel(dayKey(ptDayNum(h))) + " " + hourText(ptHourOf(h));
+  const spanText = (a, e) => (e - a === 1 ? hourLabel(a) : e - a <= 24 && ptDayNum(a) === ptDayNum(e - 1) && ptHourOf(a) === 0 ? dayLabel(dayKey(ptDayNum(a))) : hourLabel(a) + " – " + hourLabel(e));
+
+  /* buckets */
+  function cal(unit, h) {
+    if (unit === "hour") return { a: h, e: h + 1, label: hourLabel(h) };
+    const sp = bucketSpan(unit, bucketKey(unit, dayKey(ptDayNum(h))));
+    return { a: ptMidnightH(sp.from), e: ptMidnightH(shiftDay(sp.from, sp.len)), label: sp.label };
+  }
+  function roll(unit, h) { const L = UNIT_H[unit], k = Math.floor((h - to) / L); return { a: to + k * L, e: to + (k + 1) * L, label: relLabel(unit, k) }; }
+  /** the bucket that holds hour h */
+  const at = (rolling, unit, h) => (rolling ? roll : cal)(unit, h);
+  /** every bucket that touches [a, e), oldest first */
+  const list = (rolling, unit, a, e) => { const out = []; for (let b = at(rolling, unit, a); b.a < e; b = at(rolling, unit, b.e)) out.push(b); return out; };
+  /** the bucket k steps before b */
+  const before = (rolling, unit, b, k = 1) => { let x = b; for (let i = 0; i < k; i++) x = at(rolling, unit, x.a - 1); return x; };
+  /** "open": holds now (calendar only); "future": begins now or later; "part": began before counting did; else "" */
+  const state = (b) => (b.a >= to ? "future" : b.e > to ? "open" : b.a < h0 ? "part" : "");
+
+  /* the pace */
+  const rate = (m, win) => (win === "today" ? (pc[m] ? pc[m].est : null) : to - win >= h0 ? sum(m, to - win, to) / (win / 24) : null);
+  const restShare = (m, x, e) => { let s = 0; for (let h = x; h < e; h++) s += sh[m][ptHourOf(h)]; return s; };
+
+  /* the model, going in */
+  const fcMemo = new Map();
+  const fcAt = (count) => { if (!fcMemo.has(count)) fcMemo.set(count, forecast(vals.slice(0, count), full[count - 1].d, HORIZON)); return fcMemo.get(count); };
+  /** what the model expected for [a, e), made from the full days before the day of hour a; null without 7 of them or past its horizon */
+  function predict(a, e, m = "v", ppv = 1) {
+    const count = Math.max(0, Math.min(full.length, ptDayNum(a) - fullNum0));
+    if (count < MODEL.minDays) return null;
+    const fc = fcAt(count), base = fullNum0 + count; let s = 0;
+    for (let h = a; h < e; h++) { const di = ptDayNum(h) - base; if (di >= HORIZON) return null; s += fc.mid[di] * sh.v[ptHourOf(h)] * kOf(m, h, ppv); }
+    return s;
+  }
+
+  /* what lies ahead */
+  const fwMemo = new Map();
+  function forward(m, basis, win, ppv) {
+    const id = m + basis + win + (m === "n" && basis === "model" ? ppv : "");
+    if (fwMemo.has(id)) return fwMemo.get(id);
+    const so = sum(m, todayH, to), g = gone[m]; let out = null;
+    if (basis === "model") {
+      if (full.length >= MODEL.minDays) {
+        const fc = fcAt(full.length), off = todayNum - (fullNum0 + full.length), p = pc.v, soV = sum("v", todayH, to);   // off: 0 unless a day is missing
+        const mid0 = fc.mid[off], gap = p && p.est != null ? Math.max(soV, mid0 + (p.est - mid0) * Math.min(1, p.share)) - mid0 : 0;
+        const adj = (arr) => arr.slice(off).map((x, d) => Math.max(d === 0 ? soV : 0, x + gap * Math.pow(0.9, d)) * kOf(m, todayH + d * 24 + 12, ppv));
+        const lo = adj(fc.lo), mid = adj(fc.mid), hi = adj(fc.hi);
+        out = { basis, today: { lo: lo[0], mid: mid[0], hi: hi[0] }, next: { lo: lo.slice(1), mid: mid.slice(1), hi: hi.slice(1) }, fc, base0: mid0 * kOf(m, todayH + 12, ppv), pace: p };
+      }
+    } else {
+      const W = win === "today" ? 24 : win, r = basis === "pace" ? (rate(m, win) ?? rate(m, 24)) : rate(m, W);
+      if (r != null) {
+        const before_ = basis === "trend" && to - 2 * W >= h0 ? sum(m, to - 2 * W, to - W) / (W / 24) : null, step = before_ == null ? 0 : r - before_;   // the change from one window to the next
+        const lvl = (d) => (basis === "trend" ? Math.max(0, r + step * (0.5 + d / (W / 24))) : r);   // the window's average sits half a window back
+        const t = so + (1 - g) * lvl(0), nx = Array.from({ length: HORIZON }, (_, j) => lvl(j + 1));
+        out = { basis, today: { lo: t, mid: t, hi: t }, next: { lo: nx, mid: nx, hi: nx }, rate: r, before: before_, step, W };
+      }
+    }
+    fwMemo.set(id, out); return out;
+  }
+  /** the hours [x, e) ahead (x >= now) of a forward(): { lo, mid, hi }, or null past the horizon */
+  function ahead(F, m, x, e) {
+    if (!F) return null;
+    const so = sum(m, todayH, to), g = gone[m], o = { lo: 0, mid: 0, hi: 0 };
+    for (let h = Math.max(x, to); h < e; h++) {
+      const di = ptDayNum(h) - todayNum, w = sh[m][ptHourOf(h)];
+      if (di > HORIZON - 1) return null;
+      for (const k of ["lo", "mid", "hi"]) o[k] += di === 0 ? (g < 1 ? Math.max(0, F.today[k] - so) * w / (1 - g) : 0) : F.next[k][di - 1] * w;
+    }
+    return o;
+  }
+  /** a forward() as one number per Pacific day, today (whole) first */
+  const perDay = (F, key, n) => (F ? [F.today[key], ...F.next[key].slice(0, n - 1)] : null);
+
+  /* the four numbers and the comparisons of a bucket */
+  function four(rolling, unit, b, m, win, ppv) {
+    const st = state(b), open = st === "open", end = Math.min(b.e, to), el_ = end - b.a;
+    const o = { state: st, actual: sum(m, b.a, end), pred: null, predNow: null, est: false, diff: null, pace: null, prev: null, dPrev: null, back: null, dBack: null, avg: null, dAvg: null };
+    if (st === "future") return o;
+    const pv = st === "part" ? null : predict(b.a, b.e, m, ppv);
+    if (pv != null) { o.pred = pv; o.predNow = open ? predict(b.a, to, m, ppv) : pv; o.diff = delta(o.actual, o.predNow); }
+    else if (open) { const rest = ahead(forward(m, "model", win, ppv), m, to, b.e); if (rest) { o.pred = o.actual + rest.mid; o.est = true; } }
+    const r = unit === "all" ? null : rate(m, rolling && win === "today" ? 24 : win);
+    if (r != null) o.pace = open ? o.actual + r * restShare(m, to, b.e) : r * (b.e - b.a) / 24;
+    if (unit === "all" || st === "part") return o;
+    const part = (x) => (x.a >= h0 ? sum(m, x.a, Math.min(x.e, x.a + el_)) : null);
+    const p1 = before(rolling, unit, b); o.prev = part(p1); o.dPrev = delta(o.actual, o.prev); o.prevLabel = p1.label;
+    if (BACK[unit]) { const pb = before(rolling, unit, b, BACK[unit]); o.back = part(pb); o.dBack = delta(o.actual, o.back); o.backLabel = pb.label; }
+    let x = b, s = 0, c = 0; for (; c < ROLL[unit]; c++) { x = before(rolling, unit, x); const q = part(x); if (q == null) break; s += q; }
+    if (c === ROLL[unit]) { o.avg = s / c; o.dAvg = delta(o.actual, o.avg); }
+    return o;
+  }
+  /** the rolling average at a bucket: the mean of it and the ROLL - 1 before, all of them over and counted from their first hour; else null */
+  function rollAvg(rolling, unit, b, m) {
+    if (b.e > to) return null;
+    let x = b, s = 0; const k = ROLL[unit];
+    for (let i = 0; i < k; i++) { if (x.a < h0) return null; s += sum(m, x.a, x.e); if (i < k - 1) x = before(rolling, unit, x); }
+    return s / k;
+  }
+  return { h0, to, days, full, today, todayH, pc, sh, gone, oldK, sum, at, list, before, state, rate, restShare, predict, forward, ahead, perDay, four, rollAvg, spanText, hourLabel };
 }

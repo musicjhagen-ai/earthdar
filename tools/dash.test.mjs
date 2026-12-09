@@ -95,5 +95,39 @@ check(D.pace({ h0: p0, to: p0 + 5, n: pn.slice(0, 5), vis: pv.slice(0, 5) }, "v"
 const wkh = D.pace({ h0: p0, to: p0 + 30 * 24 + 6, n: [], vis: new Array(30 * 24 + 6).fill(1) }, "v", D.utcDay);
 check(wkh.basis === "same weekday" && wkh.days === 4, "pace: the same weekday when there are 3 or more of them");
 
+
+// ---------- Pacific time and the engine (calc) ----------
+check(D.ptDay(Date.UTC(2026, 11, 9, 7, 59)) === "2026-12-08" && D.ptDay(Date.UTC(2026, 11, 9, 8)) === "2026-12-09", "a Pacific day begins at 08:00 UTC in winter");
+check(D.ptDay(Date.UTC(2026, 6, 4, 6, 59)) === "2026-07-03" && D.ptDay(Date.UTC(2026, 6, 4, 7)) === "2026-07-04", "and at 07:00 UTC in summer");
+check(D.ptMidnightH("2026-11-01") * D.HOUR === Date.UTC(2026, 10, 1, 7) && D.ptMidnightH("2026-11-02") - D.ptMidnightH("2026-11-01") === 25, "the day the clocks go back has 25 hours");
+check(D.ptMidnightH("2026-03-09") - D.ptMidnightH("2026-03-08") === 23, "the day they go forward has 23");
+{
+  // 5 hours of a stub day, 28 full Pacific days at 10 visits and 20 page views an hour, then 12 hours of today
+  const a0 = D.ptMidnightH("2026-11-10"), H0 = a0 - 5, TO = a0 + 28 * 24 + 12, V = [], Nn = [];
+  for (let h = H0; h < TO; h++) { V.push(10); Nn.push(20); }
+  const C = D.calc({ h0: H0, to: TO, vis: V, n: Nn }), near2 = (x, y) => Math.abs(x - y) < 1e-6;
+  check(C.today === "2026-12-08" && C.full.length === 28 && C.sum("v", C.todayH, TO) === 120, "calc: Pacific days, today so far");
+  const day = C.at(false, "day", TO), f = C.four(false, "day", day, "v", "today", 2);
+  check(C.state(day) === "open" && day.e - day.a === 24 && day.label === "Tue Dec 8", "the calendar day that holds now is open");
+  check(f.actual === 120 && near2(f.pred, 240) && near2(f.predNow, 120) && near2(f.diff.abs, 0), "today: actual so far, the model's day, and the comparison by now");
+  check(near2(f.pace, 240) && f.prev === 120 && f.back === 120 && near2(f.avg, 120), "today at its pace; yesterday, last week and the 7-day average by the same hour");
+  check(near2(C.four(false, "day", day, "n", 24, 2).pace, 240 + 240) && near2(C.four(false, "day", day, "n", 24, 2).pred, 480), "page views: pace from their own hours, prediction = visits x pages per visit");
+  const wk = C.at(false, "week", TO), fwk = C.four(false, "week", wk, "v", 168, 2);
+  check(D.ptDay(wk.a * D.HOUR) === "2026-12-06" && wk.e - wk.a === 168 && fwk.actual === 2 * 240 + 120 && near2(fwk.pace, 7 * 240) && near2(fwk.pred, 7 * 240), "this week: so far, at pace, predicted");
+  const yr = C.at(false, "year", TO), fy = C.four(false, "year", yr, "v", 24, 2);
+  check(C.state(yr) === "open" && fy.est && fy.diff === null && fy.pred > fy.actual, "a period that began before counting: so far + the model for the rest, no comparison");
+  const r24 = C.at(true, "day", TO - 1), fr = C.four(true, "day", r24, "v", "today", 2);
+  check(r24.a === TO - 24 && r24.e === TO && r24.label === "Last 24 h" && C.state(r24) === "" && fr.actual === 240 && near2(fr.pred, 240) && near2(fr.pace, 240) && fr.prev === 240, "rolling: the last 24 hours end now and are never open");
+  check(C.at(true, "week", TO).label === "Next 7 d" && C.before(true, "day", r24).label === "1 d ago" && C.list(true, "day", TO - 72, TO + 24).length === 4, "rolling blocks before and after now");
+  check(C.list(false, "day", H0, TO).length === 30 && C.state(C.at(false, "day", H0)) === "part" && near2(C.rollAvg(false, "day", C.before(false, "day", day), "v"), 240), "calendar buckets over the history; the 7-day average");
+  const Fm = C.forward("v", "model", "today", 2), Fp = C.forward("n", "pace", 24, 2), Ft = C.forward("v", "trend", 168, 2);
+  check(near2(Fm.today.mid, 240) && near2(Fm.next.mid[0], 240) && Fm.next.lo[100] < Fm.next.hi[100], "forward, model: flat history, a range around it");
+  check(near2(Fp.today.mid, 480) && near2(Fp.next.mid[5], 480) && near2(Ft.next.mid[10], 240) && Ft.step === 0, "forward, pace and trend: flat");
+  check(near2(C.ahead(Fm, "v", TO, day.e).mid, 120) && near2(C.ahead(Fp, "n", day.e, day.e + 48).mid, 960) && near2(C.perDay(Fm, "mid", 3).reduce((x, y) => x + y, 0), 720), "the hours ahead add up to the days");
+  // the last 24 hours at double: the 24-hour trend rises by a day's difference every day
+  const V2 = V.slice(); for (let i = V2.length - 24; i < V2.length; i++) V2[i] = 20;
+  const C2 = D.calc({ h0: H0, to: TO, vis: V2, n: Nn }), T2 = C2.forward("v", "trend", 24, 2);
+  check(near2(T2.rate, 480) && near2(T2.before, 240) && near2(T2.next.mid[0], 480 + 240 * 1.5) && near2(C2.forward("v", "pace", 24, 2).next.mid[0], 480), "trend: the window's average, moved every window by its change");
+}
 console.log(failed ? failed + " FAILED" : "all passed");
 process.exit(failed ? 1 : 0);
