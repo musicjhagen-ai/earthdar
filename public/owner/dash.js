@@ -331,6 +331,41 @@ export function createDash(h) {
     }
   }
 
+  /* ---------- Ad revenue ahead: low, expected and high for every period, the running one and the next ---------- */
+  function paintRevenue() {
+    const head = $("d-rhead"), body = $("d-rbody"); head.replaceChildren(); body.replaceChildren();
+    const ads = adsState();
+    $("d-rev-h").textContent = (ads.adsOn ? "Ad revenue" : "Ad revenue, if on") + " · ahead";
+    const none = (t) => body.append(el("tr", {}, el("td", { class: "none", text: t })));
+    if (!hist || hist.connected !== true || !C) { none(!hist ? "Loading" : hist.connected !== true ? need(hist) : "No data yet"); return; }
+    const rate = payRate(), rpm = rpmUser || (rate ? [rate.lo, rate.hi] : null);
+    if (!rpm) { none(cur ? "Needs the country table" : "Loading"); return; }
+    const share = adShare(), sh = share == null ? 1 : share, mid = Math.sqrt(rpm[0] * rpm[1]), Fn = C.forward("n", basis, W(), ppv());
+    if (!Fn) { none(noForecast()); return; }
+    const th = (t, cls, tip) => el("th", { scope: "col", class: cls || null, title: tip || null, text: t });
+    head.append(th("", "name"), th("So far", "num", "Page views counted so far in the period x pages with ads x the middle pay per 1,000"), th("Low", "num", "Low traffic at the low pay: $" + rpm[0].toFixed(2) + " per 1,000 page views"),
+      th("Expected", "num", "Expected traffic at the middle pay"), th("High", "num", "High traffic at the high pay: $" + rpm[1].toFixed(2) + " per 1,000 page views"), th("At pace", "num", paceTip()));
+    const money1 = (pv, k) => money(pv * sh * k / 1000), r = C.rate("n", W());
+    const NEXT = { day: ["Today", "Tomorrow"], week: ["This week", "Next week"], month: ["This month", "Next month"], quarter: ["This quarter", "Next quarter"], year: ["This year", "Next year"] };
+    const ROLL_NEXT = { day: ["Last 24 hours", "Next 24 hours"], week: ["Last 7 days", "Next 7 days"], month: ["Last 30 days", "Next 30 days"], quarter: ["Last 90 days", "Next 90 days"], year: ["Last 365 days", "Next 365 days"] };
+    const cell = (t, cls, tip) => el("td", { class: "num" + (cls ? " " + cls : ""), text: t, title: tip || null });
+    for (const u of ["day", "week", "month", "quarter", "year"]) {
+      const cur0 = rolling ? C.at(true, u, C.to - 1) : C.at(false, u, C.to), nxt = rolling ? C.at(true, u, C.to) : C.at(false, u, cur0.e), names = (rolling ? ROLL_NEXT : NEXT)[u];
+      const f = C.four(rolling, u, cur0, "n", W(), ppv()), open = f.state === "open", old = isOld(Math.max(cur0.a, C.h0));
+      const rest = open ? C.ahead(Fn, "n", C.to, cur0.e) : null, whole = open && rest ? { lo: f.actual + rest.lo, mid: f.actual + rest.mid, hi: f.actual + rest.hi } : null;
+      body.append(el("tr", { class: "pick" + (u === (range === "all" ? "" : range) ? " on" : ""), title: C.spanText(cur0.a, Math.min(cur0.e, C.to)) + (old ? String.fromCharCode(10) + oldTip : "") },
+        el("th", { scope: "row", class: "name" }, el("span", { text: names[0] }), stateWord(f.state) ? el("small", { text: stateWord(f.state) }) : null),
+        cell(money1(f.actual, mid), "sel" + (old ? " old" : "")),
+        cell(whole ? money1(whole.lo, rpm[0]) : "–"), cell(whole ? money1(whole.mid, mid) : "–", whole ? "sel" : ""), cell(whole ? money1(whole.hi, rpm[1]) : "–"),
+        cell(f.pace != null ? money1(f.pace, mid) : "–")));
+      const fu = C.ahead(Fn, "n", nxt.a, nxt.e);
+      body.append(el("tr", { title: C.spanText(nxt.a, nxt.e) },
+        el("th", { scope: "row", class: "name" }, el("span", { text: names[1] })), cell("–"),
+        cell(fu ? money1(fu.lo, rpm[0]) : "–"), cell(fu ? money1(fu.mid, mid) : "–", fu ? "sel" : ""), cell(fu ? money1(fu.hi, rpm[1]) : "–"),
+        cell(r != null ? money1(r * (nxt.e - nxt.a) / 24, mid) : "–")));
+    }
+  }
+
   /* ---------- Averages: every window against the one before, and the average hour, day, week, month, quarter and year of each ---------- */
   function paintAverages() {
     const t = $("d-avg"); t.replaceChildren();
@@ -670,8 +705,8 @@ export function createDash(h) {
   }
 
   /* ---------- loading ---------- */
-  function paintMain() { paintControls(); paintChips(); paintKpis(); paintGsc(); paintChart(); paintPeriods(); paintCompare(); paintAverages(); paintForecast(); paintProj(); paintNotes(); }
-  function paintSide() { paintTable(); paintMap(); paintKpis(); paintForecast(); paintProj(); paintNotes(); }
+  function paintMain() { paintControls(); paintChips(); paintKpis(); paintGsc(); paintChart(); paintPeriods(); paintRevenue(); paintCompare(); paintAverages(); paintForecast(); paintProj(); paintNotes(); }
+  function paintSide() { paintTable(); paintMap(); paintKpis(); paintRevenue(); paintForecast(); paintProj(); paintNotes(); }
   const pressIn = (root, attr, value) => root.querySelectorAll("[" + attr + "]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value)));
   function paintControls() {
     const root = $("v-stats");
@@ -797,5 +832,5 @@ export function createDash(h) {
   setInterval(() => { if (!document.hidden && !$("v-stats").hidden && hist) load(); }, 300e3);
   setInterval(() => { if (!document.hidden && !$("v-stats").hidden && hist && range === "hour") loadMinutes(); }, 60e3);   // the Hour range follows by the minute
 
-  return { load, repaint: () => { paintKpis(); paintForecast(); paintProj(); } };
+  return { load, repaint: () => { paintKpis(); paintRevenue(); paintForecast(); paintProj(); } };
 }
