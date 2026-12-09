@@ -1,28 +1,36 @@
-/* The ticker strip (public/js/ticker.js): one quiet row under the header on the home and category pages. Square, 1px rules, the site's own colors. */
-.ticker { display: flex; align-items: stretch; height: 34px; background: var(--paper, #eaf6ff); border-bottom: 1px solid var(--ink, #000); font: 400 .8rem/1 var(--font-mono, ui-monospace, Consolas, monospace); color: var(--ink, #000); }
+/* The ticker strip (public/js/ticker.js): a news banner under the header on the home and category pages. Square, 1px rules. A red, glowing "Live"
+   button on the left; the newest headlines and the big events are set in red (.tk-i.hot, picked by the script). */
+.ticker { --tk-red: #d3122b; --tk-red-text: #c2102a; display: flex; align-items: stretch; height: 44px; background: var(--paper, #eaf6ff); border-bottom: 1px solid var(--ink, #000); font: 400 .9rem/1 var(--font-mono, ui-monospace, Consolas, monospace); color: var(--ink, #000); }
 .ticker[hidden] { display: none; }
-.tk-live { min-width: 44px; display: flex; align-items: center; gap: 8px; flex: none; padding: 0 14px; border-right: 1px solid var(--ink, #000); background: var(--sky-2, #b4dbf5); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: inherit; text-decoration: none; }
-.tk-live::before { content: ""; width: 7px; height: 7px; background: var(--green, #2fb457); border: 1px solid var(--ink, #000); }
-.tk-live:hover { background: var(--paper, #eaf6ff); }
+.tk-live { position: relative; z-index: 1; min-width: 44px; display: flex; align-items: center; gap: 9px; flex: none; padding: 0 18px; border-right: 1px solid var(--ink, #000); background: var(--tk-red); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #fff; text-decoration: none; box-shadow: 0 0 12px 1px rgba(211, 18, 43, .7), 0 0 26px 4px rgba(211, 18, 43, .3); animation: tk-glow 1.8s ease-in-out infinite; }
+.tk-live::before { content: ""; width: 8px; height: 8px; background: #fff; animation: tk-blink 1.8s ease-in-out infinite; }
+.tk-live:hover, .tk-live:focus-visible { background: #a90d21; }
 .tk-view { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; align-items: center; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }   /* items slide in and out softly, never cut mid-letter against a rule */
 .tk-track { display: flex; flex: none; width: max-content; white-space: nowrap; animation: tk-move var(--tk-s, 60s) linear infinite; }
 .tk-track:hover, .tk-track:focus-within { animation-play-state: paused; }
 .tk-copy { display: flex; }
 .tk-i { display: inline-flex; align-items: baseline; gap: 8px; padding: 0 22px 0 0; }
 .tk-i::before { content: ""; align-self: center; width: 4px; height: 4px; margin-right: 14px; background: var(--ink, #000); opacity: .45; }
-.tk-i a { display: inline-flex; align-items: center; min-height: 34px; color: inherit; text-decoration: none; }   /* a tap target as tall as the strip (it was only the text line) */
+.tk-i a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }   /* a tap target as tall as the strip (it was only the text line) */
 .tk-i { align-items: center; }
 .tk-i a:hover, .tk-i a:focus-visible { text-decoration: underline; }
-.tk-t { opacity: .6; font-size: .74rem; }
-.tk-upd { display: flex; align-items: center; flex: none; padding: 0 14px; line-height: 1; border-left: 1px solid var(--ink, #000); font-size: .74rem; opacity: .85; white-space: nowrap; }
+.tk-t { opacity: .6; font-size: .8rem; }
+.tk-i.hot a { color: var(--tk-red-text); font-weight: 600; }
+.tk-i.hot::before { background: var(--tk-red); opacity: 1; }
+.tk-i.hot .tk-t { color: var(--tk-red-text); opacity: .85; }
+.tk-upd { display: flex; align-items: center; flex: none; padding: 0 16px; line-height: 1; border-left: 1px solid var(--ink, #000); font-size: .8rem; opacity: .85; white-space: nowrap; }
+.tk-upd .tk-w { margin-right: .6em; }   /* the space after "Latest": a flex row drops the one in the text */
 @keyframes tk-move { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes tk-glow { 0%, 100% { box-shadow: 0 0 6px 0 rgba(211, 18, 43, .55), 0 0 14px 1px rgba(211, 18, 43, .2); } 50% { box-shadow: 0 0 14px 2px rgba(211, 18, 43, .85), 0 0 32px 6px rgba(211, 18, 43, .4); } }
+@keyframes tk-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) {
-  .tk-track { animation: none; }
+  .tk-track, .tk-live, .tk-live::before { animation: none; }
   .tk-view { overflow-x: auto; scrollbar-width: none; }
   .tk-copy { display: none; }
 }
 @media (max-width: 640px) {
-  .tk-live { padding: 0 10px; }
-  .tk-upd { padding: 0 10px; font-size: .7rem; }
+  .ticker { font-size: .84rem; }
+  .tk-live { padding: 0 12px; }
+  .tk-upd { padding: 0 10px; font-size: .74rem; }
   .tk-upd .tk-w { display: none; }   /* "Latest" goes; the age ("2 d ago") stays, so the news gets the room */
 }

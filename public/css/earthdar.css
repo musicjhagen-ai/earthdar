@@ -178,10 +178,18 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--ink); }
 .hero-in { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 84px 24px 68px; }
 .hero h1 { margin: 0; font: 700 clamp(3.6rem, 12vw, 8.6rem)/.86 var(--font-head); letter-spacing: .05em; text-transform: uppercase; }
-/* the crosshair mark (the favicon) beside the title: phones only, where the radar globe is hidden */
+/* the crosshair mark (the favicon) beside the title: only where the radar globe has no room (narrow windows and phones) */
 .hero h1 .h1-mark { display: none; }
 .lede { margin: 18px 0 0; max-width: 32rem; font: 400 1.05rem/1.5 var(--font); }
-.globe { position: absolute; z-index: 0; right: max(-20px, calc(50% - 680px)); top: 50%; height: 88%; aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
+/* the first screen is a grid: the title, the line and the search box on the left; the radar globe has the free space on the right to itself (from the
+   header down to the category tabs), in its middle, as large as that space allows with a margin all round. The tabs get the row below, so nothing is
+   ever drawn over anything. Where that space is too small for a globe (the breakpoint below) the crosshair mark beside the title takes its place. */
+.hero-in { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); }
+.hero-in > :is(h1, .lede, .finder) { grid-column: 1; }
+.hero-in > .cats { grid-column: 1 / -1; justify-self: start; }
+.globe-cell { grid-column: 2; grid-row: 1 / span 3; container-type: size; display: grid; place-items: center; min-width: 0; margin: -52px 0 0; padding: 0 24px 10px; }
+.globe { width: min(100cqw, 100cqh); aspect-ratio: 1; pointer-events: none; }
+@container (max-width: 150px) { .globe { display: none; } }   /* a last guard (an odd font, a long line): never a squeezed globe */
 .finder { display: flex; margin-top: 30px; max-width: 520px; border: 1px solid var(--ink); background: var(--paper); }
 .finder input { flex: 1 1 auto; min-width: 0; height: 54px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); font: 400 1.05rem/1 var(--font); -webkit-appearance: none; appearance: none; border-radius: 0; }
 .finder input::placeholder { color: #1d2b36; }
@@ -197,6 +205,14 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .foot .tabs > a:first-child { border-left: 0; }
 .bar .cats > a { min-width: 0; }
 
+/* ---------- no room for the globe: the mark beside the title instead ---------- */
+@media (max-width: 819px) {
+  .hero-in { display: block; }
+  .globe-cell { display: none; }
+  .hero h1 { display: flex; align-items: center; gap: .14em; }
+  .hero h1 .h1-mark { display: block; flex: none; width: .82em; height: .82em; }
+}
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
   .page-title { flex: 1 1 auto; padding: 0 10px; font-size: .98rem; letter-spacing: .05em; line-height: 1.05; }
@@ -210,9 +226,6 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
   .search.open ul { position: absolute; left: 0; right: 0; top: 100%; width: auto; min-width: 0; }
   .search.open .search-toggle { order: 2; }
   .hero-in { padding: 40px 16px 36px; }
-  .globe { display: none; }
-  .hero h1 { display: flex; align-items: center; gap: .14em; }
-  .hero h1 .h1-mark { display: block; flex: none; width: .82em; height: .82em; }
   .head-in { padding: 30px 16px 26px; }
   .maps-list { padding: 0 16px 8px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -310,6 +323,15 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .search { align-items: stretch; }
 .search-toggle { display: flex; width: 44px; border-left: 1px solid var(--ink); }
 .search input { width: 260px; }
+/* a header that has no room for everything (category tabs + search + language, at laptop widths): the search box gives way first, down to a small
+   box, then the category tabs scroll (js/cues.js shows the arrows). The page itself never scrolls sideways. */
+@media (min-width: 641px) {
+  .bar .search { flex: 0 1000 auto; min-width: 164px; }
+  .bar .search input { flex: 1 1 auto; min-width: 0; }
+  .bar .cats { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .bar .cats::-webkit-scrollbar { display: none; }
+  .bar .cats > a { flex: none; }
+}
 @media (min-width: 641px) {
   .search-toggle { order: 0; border-left: 1px solid var(--ink); }
   .search input { background: var(--paper); padding: 0 14px 0 4px; }

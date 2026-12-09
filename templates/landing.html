@@ -14,11 +14,11 @@
 <div class="ticker" id="ticker" hidden><a class="tk-live" href="/today" title="Today on Earth">Live</a><div class="tk-view" role="region" aria-label="Latest earthquakes and storms"><div class="tk-track" id="tk-track"></div></div><span class="tk-upd" id="tk-upd"></span></div>
 <main>
   <section class="hero">
-    {{GLOBE}}
     <div class="hero-in">
       <h1><svg class="h1-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3.5v17M3.5 12h17"/></g></svg><span class="word">Earthdar</span><span class="sr-only">: free live weather radar and maps of the Earth</span></h1>
       <p class="lede">{{SUMMARY}}</p>
       <form class="finder" id="finder" role="search"><input type="search" id="q" placeholder="Find a map or place" aria-label="Find a map or place" autocomplete="off" enterkeyhint="go"></form>
+      <div class="globe-cell">{{GLOBE}}</div>
       {{CATS}}
     </div>
   </section>

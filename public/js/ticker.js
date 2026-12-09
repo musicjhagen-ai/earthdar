@@ -1,7 +1,9 @@
 /* Earthdar ticker: the thin news strip under the header of the home and category pages. Reads the site's own Atom feed (/feeds/events.xml: the newest
    earthquake and storm pages) and scrolls the headlines, each a link to its page, with "Latest ... ago" on the right. Nothing shows until the feed
    answers, and nothing breaks when it does not. The strip pauses on hover and focus, and does not move at all for visitors who ask for reduced motion
-   (they get a plain row they can scroll). One small request per page view; the feed is cached by the Worker. */
+   (they get a plain row they can scroll). One small request per page view; the feed is cached by the Worker.
+   Red headlines (.hot): the newest one, everything of the last 24 hours, and the big events whenever they were: an earthquake of magnitude 6.5 or
+   more (from the title) and a storm that reached major-hurricane winds, 111 mph or more (from the feed's summary line). */
 (function () {
   "use strict";
   const box = document.getElementById("ticker");
@@ -22,17 +24,18 @@
       let href = link && link.getAttribute("href") || "";
       try { const u = new URL(href, location.origin); href = u.hostname === location.hostname || /(^|\.)earthdar\.com$/.test(u.hostname) ? u.pathname : ""; } catch (x) { href = ""; }
       const t = Date.parse((e.querySelector("published") || e.querySelector("updated") || {}).textContent || "");
-      if (title && href && t) items.push({ title: title.trim(), href, t });
+      const mag = /^M(\d+(?:\.\d+)?)/.exec(title.trim()), mph = /(\d+)\s*mph/.exec((e.querySelector("summary") || {}).textContent || "");
+      if (title && href && t) items.push({ title: title.trim(), href, t, big: !!((mag && Number(mag[1]) >= 6.5) || (mph && Number(mph[1]) >= 111)) });
     });
     items.sort((a, b) => b.t - a.t);
     const top = items.slice(0, 12);
     if (!top.length) return;
     const frag = () => {
       const f = document.createDocumentFragment();
-      top.forEach((it) => {
+      top.forEach((it, n) => {
         const a = document.createElement("a"); a.href = it.href; a.textContent = it.title;
         const t = document.createElement("span"); t.className = "tk-t"; t.textContent = ago(it.t);
-        const i = document.createElement("span"); i.className = "tk-i"; i.appendChild(a); i.appendChild(t);
+        const i = document.createElement("span"); i.className = n === 0 || it.big || Date.now() - it.t < 864e5 ? "tk-i hot" : "tk-i"; i.appendChild(a); i.appendChild(t);
         f.appendChild(i);
       });
       return f;
