@@ -61,5 +61,39 @@ check(D.pagesPerVisit(days, days[5].d).days === fullDays - 4 && near(D.pagesPerV
 check(D.pagesPerVisit(days, days[days.length - 3].d) === null, "pages per visit needs 3 full days");
 check(D.csv([["a", "b"], ["x,y", 'q"r']]) === 'a,b\r\n"x,y","q""r"\r\n', "CSV quoting");
 
+// hours, quarters and years
+const hq0 = Date.UTC(2026, 8, 1) / D.HOUR, hq1 = Date.UTC(2027, 0, 5) / D.HOUR, hqN = [], hqV = [];
+for (let h = hq0; h < hq1; h++) { hqN.push(2); hqV.push(1); }
+const hq = { h0: hq0, to: hq1, n: hqN, vis: hqV }, hqDays = D.daily(hq, D.utcDay);
+const qs = D.group(hqDays, "quarter"), ys = D.group(hqDays, "year");
+check(qs.map((q) => q.key).join() === "2026-Q3,2026-Q4,2027-Q1" && qs[1].len === 92 && qs[1].from === "2026-10-01" && qs[1].to === "2026-12-31", "quarters are calendar quarters");
+check(qs[1].complete && qs[1].v === 92 * 24 && !qs[0].complete && !qs[2].complete && qs[1].label === "Q4 2026", "a quarter is complete with all its days; Q3 starts before the data");
+check(ys.map((y) => y.key).join() === "2026,2027" && ys[0].len === 365 && !ys[0].complete && ys[0].label === "2026", "years are calendar years");
+check(ys.reduce((t, y) => t + y.v, 0) === hqV.length && qs.reduce((t, q) => t + q.n, 0) === hqN.length * 2, "quarters and years add up to the hours");
+const hrs = D.hourly(hq);
+check(hrs.length === hq1 - hq0 && hrs.every((b) => b.complete && b.v === 1 && b.n === 2) && hrs[0].h === hq0, "an hour bucket for every full hour");
+const rl = D.rolling([1, 2, 3, 4, 5].map((x) => ({ v: x, complete: true })).concat([{ v: 9, complete: false }]), 3, "v");
+check(rl[0] === null && rl[1] === null && rl[2] === 2 && rl[4] === 4 && rl[5] === null, "rolling average: mean of the last k complete buckets, none through an open one");
+
+// averages over windows
+const wt = D.windowTotals(hist, 24), wa = D.windowTotals(hist, 0), wb = D.windowTotals(hist, 24 * 30);
+check(wt.cur.v === vis.slice(-24).reduce((a, b) => a + b, 0) && wt.prev.v === vis.slice(-48, -24).reduce((a, b) => a + b, 0), "a 24-hour window and the 24 hours before");
+check(wa.cur.v === vis.reduce((a, b) => a + b, 0) && wa.prev === null && wa.hours === n.length, "all time has no earlier period");
+check(D.windowTotals(hist, 24 * 90) === null && wb.hours === 720, "a window longer than the history is not shown");
+check(D.perUnit(720, 720, 24) === 24 && D.perUnit(720, 720, 168) === 720 / (720 / 168) && D.perUnit(100, 24, 168) === null && D.perUnit(720, 720, 720) === 720, "average per unit; none when the unit is longer than the window");
+
+// today at the current pace: ten days that are busy in their first 12 hours, a today with 6 busy hours so far
+const p0 = Date.UTC(2026, 11, 1) / D.HOUR, pn = [], pv = [];
+for (let d = 0; d < 10; d++) for (let i = 0; i < 24; i++) { pv.push(i < 12 ? 10 : 0); pn.push(i < 12 ? 20 : 0); }
+for (let i = 0; i < 6; i++) { pv.push(20); pn.push(40); }
+const ph = { h0: p0, to: p0 + 10 * 24 + 6, n: pn, vis: pv }, pc = D.pace(ph, "v", D.utcDay);
+check(pc.hours === 6 && pc.so === 120 && pc.days === 10 && pc.basis === "every day" && near(pc.usual, 120), "pace: today so far, 10 usual days of 120");
+check(near(pc.share, 0.5) && near(pc.est, 240), "pace: half a usual day is over, so the day is 240 at this pace");
+check(near(D.pace(ph, "n", D.utcDay).est, 480) && pc.curve.length === 25 && near(pc.curve[24], 1) && pc.shape[0] === 10, "pace: page views and the shape of a usual day");
+check(D.pace({ ...ph, to: p0 + 10 * 24 + 2, n: pn.slice(0, -4), vis: pv.slice(0, -4) }, "v", D.utcDay).est === null, "pace: not before a quarter of a usual day is over");
+check(D.pace({ h0: p0, to: p0 + 5, n: pn.slice(0, 5), vis: pv.slice(0, 5) }, "v", D.utcDay).est === null, "pace: not without a full usual day");
+const wkh = D.pace({ h0: p0, to: p0 + 30 * 24 + 6, n: [], vis: new Array(30 * 24 + 6).fill(1) }, "v", D.utcDay);
+check(wkh.basis === "same weekday" && wkh.days === 4, "pace: the same weekday when there are 3 or more of them");
+
 console.log(failed ? failed + " FAILED" : "all passed");
 process.exit(failed ? 1 : 0);

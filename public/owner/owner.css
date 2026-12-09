@@ -355,3 +355,30 @@ details.fold[open] > summary { padding-bottom: 12px; border-bottom: 1px solid va
   .rows .row > .dim { flex-basis: 58%; }
 }
 @media (max-width: 420px) { .owner main .phead .tabs > button { padding: 0 8px; letter-spacing: .06em; } }
+
+/* ---------- Stats tab, round 2: section bar, Today, summary line, averages, forecast graph ---------- */
+nav.jump { margin: 0 0 16px; }
+.kpis.today { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; }
+@media (max-width: 760px) { .kpis.today { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cpin.dsum { margin-top: 12px; }
+.cpin.dsum:empty { display: none; }
+.prevline path { vector-effect: non-scaling-stroke; }
+.dkey .k-prev::before { height: 0; border: 0; border-top: 2px dashed var(--ink); background: none; opacity: .6; }
+table.avg { min-width: 640px; }
+table.avg td.dim { font-weight: 400; opacity: .45; }
+table.avg td.old { font-weight: 400; color: #3b4a56; }
+table.avg tbody tr { cursor: default; }
+.pj-pin.hov { border-left-width: 1px; opacity: .6; }
+.plot.proj { height: 280px; }
+.cpin:empty { display: none; }
+@media (max-width: 640px) {
+  #d-group, #d-jump { max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
+  #d-group > button, #d-jump > button { min-width: 0; padding: 0 9px; letter-spacing: .04em; flex: none; }
+}
+/* hundreds of bars (a year of days, 28 days of hours): no gaps, columns may be narrower than a pixel, a thin paper line between them */
+.dbars.dense { gap: 0; }
+.dbars.dense .dcol { min-width: 0; }
+.dbars.dense .dcol > i { border-width: 0; box-shadow: inset -1px 0 0 var(--paper); }
+.dbars.dense .dcol > i.zero { box-shadow: none; }
+.dbars.dense .dcol > i.fc { border: 0; background: repeating-linear-gradient(45deg, var(--green) 0 2px, var(--paper) 2px 4px); opacity: .55; }
+.dbars.dense .whisk::before, .dbars.dense .whisk::after { display: none; }

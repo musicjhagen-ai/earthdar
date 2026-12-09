@@ -64,22 +64,88 @@ export const dayLabel = (key, withWeekday = true) => (withWeekday ? WD[weekday(k
 export const monthLabel = (key) => MON[+key.slice(5, 7) - 1] + " " + key.slice(0, 4);
 const daysInMonth = (key) => new Date(Date.UTC(+key.slice(0, 4), +key.slice(5, 7), 0)).getUTCDate();
 
-/** the days as buckets of a day, a week (Sunday to Saturday) or a month, oldest first:
+/** the key of the day, week (its Sunday), month, quarter or year that a day belongs to */
+export const bucketKey = (by, d) => (by === "year" ? d.slice(0, 4) : by === "quarter" ? d.slice(0, 4) + "-Q" + (Math.floor((+d.slice(5, 7) - 1) / 3) + 1) : by === "month" ? d.slice(0, 7) : by === "week" ? shiftDay(d, -weekday(d)) : d);
+
+/** the days as buckets of a day, a week (Sunday to Saturday), a month, a quarter or a year, oldest first:
     { key, label, from, to (day keys), n, v, days, complete, open } ; `complete` = every day of the bucket is in the data and complete */
 export function group(days, by) {
   const out = []; let cur = null;
+  const span = (key) => {   // first day, number of days and label of a bucket
+    if (by === "year") return { from: key + "-01-01", len: dayNum(+key + 1 + "-01-01") - dayNum(key + "-01-01"), label: key };
+    if (by === "quarter") { const y = +key.slice(0, 4), q = +key.slice(6), from = y + "-" + pad((q - 1) * 3 + 1) + "-01", next = q === 4 ? y + 1 + "-01-01" : y + "-" + pad(q * 3 + 1) + "-01"; return { from, len: dayNum(next) - dayNum(from), label: "Q" + q + " " + y }; }
+    if (by === "month") return { from: key + "-01", len: daysInMonth(key), label: monthLabel(key) };
+    if (by === "week") return { from: key, len: 7, label: dayLabel(key, false) + " – " + dayLabel(shiftDay(key, 6), false) };
+    return { from: key, len: 1, label: dayLabel(key) };
+  };
   for (const d of days) {
-    const key = by === "month" ? d.d.slice(0, 7) : by === "week" ? shiftDay(d.d, -weekday(d.d)) : d.d;
+    const key = bucketKey(by, d.d);
     if (!cur || cur.key !== key) {
-      const from = by === "month" ? key + "-01" : key, len = by === "month" ? daysInMonth(key) : by === "week" ? 7 : 1, to = shiftDay(from, len - 1);
-      cur = { key, from, to, len, n: 0, v: 0, days: 0, full: 0, open: false, complete: false, c: { n: 0, v: 0 },   // c: the complete days only
-        label: by === "month" ? monthLabel(key) : by === "week" ? dayLabel(from, false) + " – " + dayLabel(to, false) : dayLabel(d.d) };
+      const sp = span(key);
+      cur = { key, from: sp.from, to: shiftDay(sp.from, sp.len - 1), len: sp.len, n: 0, v: 0, days: 0, full: 0, open: false, complete: false, c: { n: 0, v: 0 }, label: sp.label };   // c: the complete days only
       out.push(cur);
     }
     cur.n += d.n; cur.v += d.v; cur.days++; if (d.complete) { cur.full++; cur.c.n += d.n; cur.c.v += d.v; } if (d.open) cur.open = true;
   }
   for (const b of out) b.complete = b.full === b.len;
   return out;
+}
+
+/** every full hour of the history as a bucket of its own (the current, unfinished hour is not in it) */
+export function hourly(hist, dayOf = localDay) {
+  if (!hist || hist.h0 == null || !(hist.to > hist.h0)) return [];
+  const out = [];
+  for (let h = hist.h0; h < hist.to; h++) {
+    const i = h - hist.h0, d = dayOf(h * HOUR), hh = new Date(h * HOUR).getHours(), n = hist.n[i] || 0, v = hist.vis[i] || 0;
+    out.push({ key: String(h), h, from: d, to: d, len: 1, n, v, days: 1, full: 1, open: false, complete: true, c: { n, v }, label: dayLabel(d) + " " + ((hh % 12) || 12) + (hh < 12 ? " AM" : " PM") });
+  }
+  return out;
+}
+
+/** the rolling average of each bucket: the mean of it and the k - 1 before it, all complete; null elsewhere */
+export const ROLL = { hour: 24, day: 7, week: 4, month: 3, quarter: 4, year: 2 };
+export function rolling(all, k, m) {
+  return all.map((b, i) => {
+    if (i < k - 1) return null;
+    let s = 0; for (let q = i - k + 1; q <= i; q++) { if (!all[q].complete) return null; s += all[q][m]; }
+    return s / k;
+  });
+}
+
+/** the averages table: totals over the last 24 hours, 7, 30, 90 and 365 days and everything counted, each against the same number of hours right before,
+    and the average per hour, day, week, month, quarter and year of each (a unit longer than the window is left out). All of it plain sums of the hours. */
+export const WINDOWS = [[24, "24 hours"], [168, "7 days"], [720, "30 days"], [2160, "90 days"], [8760, "365 days"], [0, "All time"]];
+export const UNITS = [["hour", 1], ["day", 24], ["week", 168], ["month", 730], ["quarter", 2190], ["year", 8760]];
+export function windowTotals(hist, hours) {
+  if (!hist || hist.h0 == null || !(hist.to > hist.h0)) return null;
+  const total = hist.to - hist.h0, len = hours || total;
+  if (len > total) return null;
+  const sum = (a, b) => { const o = { n: 0, v: 0 }; for (let h = a; h < b; h++) { o.n += hist.n[h - hist.h0] || 0; o.v += hist.vis[h - hist.h0] || 0; } return o; };
+  return { hours: len, from: hist.to - len, cur: sum(hist.to - len, hist.to), prev: hours && total >= 2 * len ? sum(hist.to - 2 * len, hist.to - len) : null };
+}
+/** the average of a window total per unit; null when the unit is longer than the window */
+export const perUnit = (total, windowHours, unitHours) => (windowHours >= unitHours ? total / (windowHours / unitHours) : null);
+
+/** Today at the current pace. The usual day: the hourly shape of the last complete days (the same weekday when there are 3 or more of them, else every day);
+    share = the part of a usual day that is over by now; pace = what today has so far / share. Without a quarter of a usual day gone there is no pace.
+    metric "v" or "n". Returns { so, hours, share, est, usual, days, basis, today[] (hours of today), shape[] (the usual hour values), curve[] (cumulative share after 0..24 hours) } or null. */
+export function pace(hist, metric = "v", dayOf = localDay) {
+  if (!hist || hist.h0 == null || !(hist.to > hist.h0)) return null;
+  const arr = metric === "n" ? hist.n : hist.vis, at = (h) => arr[h - hist.h0] || 0;
+  const today = dayOf(hist.to * HOUR); let start = hist.to;
+  while (start - 1 >= hist.h0 && dayOf((start - 1) * HOUR) === today) start--;
+  const hours = hist.to - start, todayHours = []; let so = 0;
+  for (let h = start; h < hist.to; h++) { todayHours.push(at(h)); so += at(h); }
+  const byDay = new Map();
+  for (let h = hist.h0; h < start; h++) { const k = dayOf(h * HOUR); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(at(h)); }
+  const full = [...byDay.entries()].filter(([, a]) => a.length === 24);   // a stub day, or a day of 23 or 25 hours (clock change), is not a usual day
+  const same = full.filter(([k]) => weekday(k) === weekday(today)), basis = same.length >= 3 ? "same weekday" : "every day";
+  const use = (basis === "same weekday" ? same.slice(-8) : full.slice(-28)).map(([, a]) => a);
+  if (!use.length) return { so, hours, share: null, est: null, usual: null, days: 0, basis, today: todayHours, shape: null, curve: null };
+  const shape = new Array(24).fill(0); for (const a of use) a.forEach((x, i) => { shape[i] += x / use.length; });
+  const usual = shape.reduce((p, q) => p + q, 0), curve = [0]; for (let i = 0; i < 24; i++) curve.push(curve[i] + (usual > 0 ? shape[i] / usual : 0));
+  const share = usual > 0 ? curve[Math.min(24, hours)] : null;
+  return { so, hours, share, est: share != null && share >= 0.25 ? so / share : null, usual, days: use.length, basis, today: todayHours, shape, curve };
 }
 
 /** the headline numbers for one metric ("v" visits, "n" page views). Every comparison is between complete days only. */
