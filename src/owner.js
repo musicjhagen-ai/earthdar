@@ -167,7 +167,7 @@ async function siteTag(env, site) {
     return hit ? hit.site_tag : "";
   } catch (e) { return ""; }
 }
-async function statsData(env, range, from, to, filters) {   // from..to = the window (whole hours); the previous one is the same length right before
+async function statsData(env, range, from, to, filters, span) {   // from..to = the window (whole hours); the previous one is the same length right before
   const site = await loadSite(env), need = [];
   if (!env.CF_ANALYTICS_TOKEN) need.push("CF_ANALYTICS_TOKEN");
   if (!env.CF_ACCOUNT_ID) need.push("CF_ACCOUNT_ID");
@@ -175,7 +175,7 @@ async function statsData(env, range, from, to, filters) {   // from..to = the wi
   if (need.length) return { connected: false, need };
   const tag = await siteTag(env, site);
   if (!tag) return { connected: false, need: ["site tag"] };
-  const P = RANGES[range], cur = { acc: env.CF_ACCOUNT_ID, from: from.toISOString(), to: to.toISOString(), tag };
+  const P = span || RANGES[range], cur = { acc: env.CF_ACCOUNT_ID, from: from.toISOString(), to: to.toISOString(), tag };
   const prev = { ...cur, from: new Date(from.getTime() - P).toISOString(), to: new Date(from.getTime() - 1000).toISOString() };
   const run = (panel, opts, vars) => { const q = statsQuery(panel, filters, opts); return gql(env, q.query, { ...vars, ...q.vars }); };
   const errors = {};
@@ -248,18 +248,25 @@ async function statsData(env, range, from, to, filters) {   // from..to = the wi
   return out;
 }
 async function stats(request, env, ctx, url) {
-  const range = RANGES[url.searchParams.get("range")] ? url.searchParams.get("range") : "7d";
+  let range = RANGES[url.searchParams.get("range")] ? url.searchParams.get("range") : "7d";
   const f = parseStatsFilters(url.searchParams);
   if (!f.ok) return fail(f.error, 400);
   // the window ends at the last full hour, so this one and the previous one hold the same number of whole hours
-  const to = new Date(Math.floor(Date.now() / H) * H - 1000), from = new Date(to.getTime() + 1000 - RANGES[range]);
+  let to = new Date(Math.floor(Date.now() / H) * H - 1000), from = new Date(to.getTime() + 1000 - RANGES[range]), span = 0;
+  // a window of the page's own choosing (the new Stats tab): ?fromH=&toH= are whole hours since 1970, [fromH, toH); 1 hour to 92 days (Cloudflare refuses a wider range)
+  const fh = Number(url.searchParams.get("fromH")), th = Number(url.searchParams.get("toH"));
+  if (url.searchParams.has("fromH")) {
+    const nowH = Math.floor(Date.now() / H);
+    if (!Number.isInteger(fh) || !Number.isInteger(th) || !(th > fh) || th - fh > 92 * 24 || th > nowH || fh < nowH - 400 * 24) return fail("Bad window", 400);
+    from = new Date(fh * H); to = new Date(th * H - 1000); span = (th - fh) * H; range = "h" + (th - fh);
+  }
   const hasCache = typeof caches !== "undefined" && caches.default;
   const key = hasCache && new Request(url.origin + "/api/owner/cache/" + statsCacheKey(range, from.getTime(), f.filters, env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id), { method: "GET" });
   if (hasCache && url.searchParams.get("fresh") !== "1") {
     const hit = await caches.default.match(key);
     if (hit) { const body = await hit.json(); body.cached = true; return json(body); }
   }
-  const body = await statsData(env, range, from, to, f.filters);
+  const body = await statsData(env, range, from, to, f.filters, span);
   if (hasCache && body.connected) {
     ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + STATS_TTL } })).catch((e) => console.error("owner stats cache: " + e.message)));
   }
@@ -321,6 +328,86 @@ async function statsCompare(env, ctx, url) {
   const body = { connected: true, clean: opts.clean, sampled: opts.si, to: new Date(end - 1000).toISOString(), at: new Date().toISOString(), windows };
   if (hasCache && windows.some((w) => w.cur)) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + STATS_TTL } })).catch((e) => console.error("owner compare cache: " + e.message)));
   return json(body);
+}
+/* ---------- the hourly history (the Stats tab's chart, comparisons and forecast) ----------
+   Page views and visits of every hour since the first one counted, kept for good in the owner bucket (stats/hours.json): Cloudflare itself deletes
+   anything older than 26 weeks. Hours are read from Cloudflare a week at a time (a short range is sampled least); the newest three days are read
+   again on every call, because Cloudflare still adds late reports to them, and older weeks are fetched once (12 a call until the start is reached).
+   With filters nothing is stored: the last 13 weeks are read live. Counts in this dataset are already estimates (scaled by Cloudflare). */
+const HIST_KEY = "stats/hours.json", WEEK_H = 168, KEEP_H = 26 * WEEK_H - 48, BACK_PER_CALL = 12;
+async function statsReady(env) {
+  const site = await loadSite(env), need = [];
+  if (!env.CF_ANALYTICS_TOKEN) need.push("CF_ANALYTICS_TOKEN");
+  if (!env.CF_ACCOUNT_ID) need.push("CF_ACCOUNT_ID");
+  if (!site.stats.token && !site.stats.tag) need.push("site tag");
+  if (need.length) return { connected: false, need };
+  const tag = await siteTag(env, site);
+  return tag ? { tag } : { connected: false, need: ["site tag"] };
+}
+async function hourChunk(env, tag, fromH, toH, filters, opts) {   // the hours [fromH, toH) that have traffic: [hour, page views, visits, sampling interval]
+  const q = statsQuery("hours", filters, opts);
+  const acc = await gql(env, q.query, { acc: env.CF_ACCOUNT_ID, tag, from: new Date(fromH * H).toISOString(), to: new Date(toH * H - 1000).toISOString(), ...q.vars });
+  return rowsOf(acc).map((r) => [Math.floor(Date.parse(r.dimensions.datetimeHour) / H), r.count || 0, (r.sum && r.sum.visits) || 0, (r.avg && r.avg.sampleInterval) || 1]);
+}
+async function historyData(env, filters) {
+  const ready = await statsReady(env);
+  if (!ready.tag) return ready;
+  const tag = ready.tag, nowH = Math.floor(Date.now() / H), floorH = nowH - KEEP_H, live = filters.length > 0, store = storeOf(env);
+  let arc = live ? null : await store.get(HIST_KEY);
+  if (!arc || arc.v !== 1 || !Array.isArray(arc.n)) arc = { v: 1, h0: null, n: [], vis: [], back: null, done: false };
+  const endH = arc.h0 != null ? arc.h0 + arc.n.length : null;
+  // the pieces to read: the newest hours first, then older weeks
+  const chunks = [];
+  const recentFrom = live ? nowH - 13 * WEEK_H : endH != null && endH > nowH - 60 * 24 ? Math.max(endH - 72, floorH) : nowH - WEEK_H;
+  for (let a = recentFrom; a < nowH; a += WEEK_H) chunks.push([a, Math.min(nowH, a + WEEK_H)]);
+  let back = arc.back != null ? arc.back : recentFrom;
+  if (!live && !arc.done) for (let i = 0; i < BACK_PER_CALL && back > floorH; i++) { const a = Math.max(floorH, back - WEEK_H); chunks.push([a, back, true]); back = a; }
+  // what this account accepts, found with the first piece
+  let opts = null, first = null, err = "";
+  for (const o of [{ clean: true, si: true }, { clean: true, si: false }, { clean: false, si: false }]) {
+    try { first = await hourChunk(env, tag, chunks[0][0], chunks[0][1], filters, o); opts = o; break; } catch (e) { err = short(e.message); console.error("owner history " + JSON.stringify(o) + " refused: " + err); }
+  }
+  if (!opts) return { connected: false, need: [], error: err };
+  const got = await Promise.all(chunks.map(async (c, i) => {
+    if (i === 0) return { rows: first };
+    try { return { rows: await hourChunk(env, tag, c[0], c[1], filters, opts) }; }
+    catch (e) { if (/older than/i.test(e.message)) return { old: true, rows: [] }; console.error("owner history " + c[0] + "-" + c[1] + " refused: " + short(e.message)); return { error: short(e.message) }; }
+  }));
+  // merge: a piece that was read replaces its hours (an hour without a row had no traffic)
+  const m = new Map();
+  if (arc.h0 != null) arc.n.forEach((n, i) => { if (n || arc.vis[i]) m.set(arc.h0 + i, [n, arc.vis[i]]); });
+  let sw = 0, sn = 0, emptyBack = 0, reached = false, failed = "";
+  chunks.forEach((c, i) => {
+    const g = got[i];
+    if (g.error) { failed = g.error; if (c[2]) back = Math.max(back, c[1]); return; }   // a failed older week is asked again next time
+    for (let h = c[0]; h < c[1]; h++) m.delete(h);
+    for (const r of g.rows) { if (r[1] || r[2]) m.set(r[0], [r[1], r[2]]); if (!c[2]) { sw += r[3] * r[1]; sn += r[1]; } }
+    if (c[2]) { if (g.old) reached = true; if (!g.rows.length) emptyBack++; else emptyBack = 0; }
+  });
+  // the start is reached at Cloudflare's 26 weeks, or after four older weeks in a row without one page view (before the site had its counter)
+  const done = arc.done || (!failed && (reached || back <= floorH || emptyBack >= 4));
+  const keys = [...m.keys()]; let h0 = null, n = [], vis = [];
+  if (keys.length) {
+    h0 = Math.min(...keys); const top = Math.max(...keys);
+    n = new Array(top - h0 + 1).fill(0); vis = new Array(top - h0 + 1).fill(0);
+    for (const [h, r] of m) { n[h - h0] = r[0]; vis[h - h0] = r[1]; }
+  }
+  if (!live) { try { await store.put(HIST_KEY, { v: 1, h0, n, vis, back, done, at: new Date().toISOString() }); } catch (e) { console.error("owner history save: " + e.message); } }
+  return { connected: true, h0, n, vis, to: nowH, more: !live && !done, sampling: sn ? sw / sn : 1, clean: opts.clean, live, weeks: live ? 13 : null, error: failed || undefined, at: new Date().toISOString() };
+}
+async function history(env, ctx, url) {
+  const f = parseStatsFilters(url.searchParams);
+  if (!f.ok) return fail(f.error, 400);
+  const hasCache = typeof caches !== "undefined" && caches.default, nowH = Math.floor(Date.now() / H);
+  const key = hasCache && new Request(url.origin + "/api/owner/cache/" + statsCacheKey("hist" + nowH, 0, f.filters, env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id), { method: "GET" });
+  if (hasCache && url.searchParams.get("fresh") !== "1") { const hit = await caches.default.match(key); if (hit) { const body = await hit.json(); body.cached = true; return json(body); } }
+  const body = await historyData(env, f.filters);
+  if (hasCache && body.connected && !body.more) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + STATS_TTL } })).catch((e) => console.error("owner history cache: " + e.message)));
+  return json(body);
+}
+/** the cron's part (worker.js, twice a day): the archive keeps growing when nobody opens the dashboard */
+export async function archiveStats(env) {
+  try { const r = await historyData(env, []); if (r.connected !== true) console.error("owner archive: " + (r.error || (r.need || []).join(", "))); } catch (e) { console.error("owner archive: " + e.message); }
 }
 async function usage(env) {
   if (!env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID) return { connected: false, need: ["CF_ANALYTICS_TOKEN", "CF_ACCOUNT_ID"].filter((k) => !env[k]) };
@@ -433,6 +520,7 @@ async function api(request, env, ctx, url) {
     }
     if (route === "stats" && request.method === "GET") return stats(request, env, ctx, url);
     if (route === "stats-compare" && request.method === "GET") return statsCompare(env, ctx, url);
+    if (route === "history" && request.method === "GET") return history(env, ctx, url);
     if (route === "search" && request.method === "GET") return json(await gscRoute(env, ctx, url));
     if (route === "usage" && request.method === "GET") return json(await usage(env));
     if (route === "jobs" && request.method === "GET") return json(await jobs(env));

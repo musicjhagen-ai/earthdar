@@ -285,3 +285,73 @@ table.stats tbody tr.on td.sel { background: var(--green); }
 .remember input { appearance: none; -webkit-appearance: none; flex: none; background: var(--paper); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
 .remember input:checked { background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.5' fill='none' stroke='%23000' stroke-width='2.4'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .remember input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Stats tab (dash.js): trend chart, comparison table, forecast, definitions ---------- */
+.kpi .s.up { color: #0a6b2d; } .kpi .s.down { color: #a3261c; }
+.kpi.off .v { font-size: 1.3rem; }
+.dchart { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; }
+.dchart > .none-line { grid-column: 1 / -1; }
+.yaxis { grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding-top: 12px; font: 500 .74rem/1 var(--font-mono); }
+.yaxis span:last-child { transform: translateY(50%); } .yaxis span:first-child { transform: translateY(-50%); }
+.dplot { grid-column: 2; height: 260px; cursor: default; }
+.dchart > .xaxis, .dchart > .cpin { grid-column: 2; }
+.dchart > .cpin:empty { display: none; }
+.dbars { gap: 3px; }
+.dbars.tight { gap: 1px; }
+.dcol { position: relative; flex: 1 1 0; min-width: 1px; height: 100%; }
+.dcol > i { position: absolute; left: 0; right: 0; bottom: 0; display: block; background: var(--green); border: 1px solid var(--ink); border-bottom: 0; cursor: pointer; }
+.dcol > i > b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; padding: 1px 2px; background: var(--paper); font: 500 .68rem/1 var(--font-mono); font-style: normal; white-space: nowrap; pointer-events: none; z-index: 1; }
+.dcol > i.zero { border: 0; height: 0; }
+.dcol > i.old { background: #b9dcc4; }
+.dcol > i.open, .dkey .k-open::before { background: repeating-linear-gradient(135deg, var(--green) 0 4px, var(--paper) 4px 7px); }
+.dcol > i.part { background: #b9dcc4; }
+.dcol > i.fc, .dkey .k-fc::before { background: var(--paper); border: 1px dashed var(--ink); border-bottom: 0; }
+.dcol > i.on { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 2; }
+.dcol > i:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.dcol > .whisk { position: absolute; left: 50%; width: 0; border-left: 2px solid var(--ink); pointer-events: none; z-index: 1; }
+.dcol > .whisk::before, .dcol > .whisk::after { content: ""; position: absolute; left: -5px; width: 8px; border-top: 2px solid var(--ink); }
+.dcol > .whisk::before { top: 0; } .dcol > .whisk::after { bottom: 0; }
+.dbars.tight .whisk::before, .dbars.tight .whisk::after { display: none; }
+.avgline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 3; }
+.avgline path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.dkey { display: inline-flex; flex-wrap: wrap; gap: 6px 16px; font: 500 .76rem/1 var(--font-mono); }
+.dkey span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.dkey span::before { content: ""; width: 14px; height: 14px; border: 1px solid var(--ink); background: var(--green); }
+.dkey .k-old::before { background: #b9dcc4; }
+.dkey .k-avg::before { height: 0; border: 0; border-top: 3px solid var(--ink); background: none; }
+table.compare tbody tr, table.fc tbody tr { cursor: default; }
+table.compare thead th, table.fc thead th { padding: 11px 10px; font: 700 .82rem/1.15 var(--font-head); letter-spacing: .08em; text-transform: uppercase; text-align: right; white-space: nowrap; }
+table.compare thead th.name, table.fc thead th.name { text-align: left; }
+table.compare tbody th.name, table.fc tbody th.name { white-space: nowrap; font-weight: 600; }
+table.compare tbody th.name small { margin-left: 8px; padding: 1px 5px; border: 1px solid var(--ink); font: 500 .68rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+table.compare tr.soft td, table.compare tr.soft th { background: var(--sky); }
+table.compare td.old { color: #3b4a56; font-weight: 400; }
+table.stats td.up { color: #0a6b2d; } table.stats td.down { color: #a3261c; }
+table.fc tr.strong td, table.fc tr.strong th { background: rgba(60, 200, 110, .22); font-weight: 700; }
+table.fc tbody th.name { font-weight: 400; padding-left: 22px; }
+table.fc tr.strong th.name { font-weight: 700; }
+.fgrid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+.assume { border: 1px solid var(--ink); }
+.assume .row { align-items: center; }
+.assume .row > span:first-child { flex: 0 0 auto; white-space: nowrap; }
+.assume .row > span:last-child { flex: 0 1 auto; text-align: right; }
+.assume .inl { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+.assume .inl small { font: 400 .78rem/1.2 var(--font-mono); }
+.assume input { width: 5.2em; height: 34px; padding: 0 6px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 600 .88rem/1 var(--font-mono); text-align: right; }
+.rows .row > .dim { flex: 0 1 62%; text-align: right; font-weight: 400; }
+details.fold > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "\25B8"; font-size: 1.1rem; }
+details.fold[open] > summary::before { content: "\25BE"; }
+details.fold > summary h2 { margin: 0; }
+details.fold[open] > summary { padding-bottom: 12px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; }
+@media (max-width: 1180px) { .fgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .dplot { height: 190px; }
+  .dbars { gap: 1px; }
+  .dcol > i > b { display: none; }
+  .yaxis { font-size: .68rem; }
+  .owner main .toolbar .tabs > button { min-width: 0; padding: 0 12px; }
+  .rows .row > .dim { flex-basis: 58%; }
+}
+@media (max-width: 420px) { .owner main .phead .tabs > button { padding: 0 8px; letter-spacing: .06em; } }

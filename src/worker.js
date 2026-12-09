@@ -1,7 +1,7 @@
 import { serveGfs } from "./gfs.js";
 import { radio } from "./radio.js";
 import { regionProxy } from "./regions.js";
-import { ownerRoute } from "./owner.js";
+import { ownerRoute, archiveStats } from "./owner.js";
 import { stationsApi } from "./stations.js";
 import { metar } from "./aviation.js";
 import { ocean } from "./ocean.js";
@@ -259,6 +259,9 @@ const inner = {
   // than the free plan's 10 ms of CPU and runs in the GitHub Action .github/workflows/gfs.yml.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(warningsCron(env, ctx));
+    // twice a day: the owner's hourly visit history into its bucket (Cloudflare deletes its own after 26 weeks)
+    const at = new Date(event.scheduledTime || Date.now());
+    if (at.getUTCMinutes() === 7 && at.getUTCHours() % 12 === 3) ctx.waitUntil(archiveStats(env));
   },
 };
 

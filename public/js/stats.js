@@ -13,7 +13,9 @@
     if (!/^[A-Za-z0-9]{16,64}$/.test(token || "")) return;
     const s = document.createElement("script");
     s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    s.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+    // spa: false = one page view per page load. By default the beacon also counts every same-page address change, and a map page rewrites its
+    // #view=... on every move, so one visitor dragging the map was counted as hundreds of page views (616 in one hour, 2026-12-07).
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: token, spa: false }));
     document.head.appendChild(s);
   });
 })();

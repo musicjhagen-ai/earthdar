@@ -6,7 +6,7 @@
 
 const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
 const API = "https://searchconsole.googleapis.com/webmasters/v3/sites/";
-export const GSC_RANGES = { "7d": 7, "28d": 28, "3m": 90 };
+export const GSC_RANGES = { "7d": 7, "28d": 28, "3m": 90, "16m": 486 };   // 16m = everything Search Console keeps (the Stats tab's day table)
 const TTL = 3600;
 
 let tokenCache = null, siteCache = null;
@@ -73,7 +73,7 @@ export async function gscData(env, range, allPages = false) {
   const parts = await Promise.allSettled([
     q({}),
     q({ startDate: day(pStart), endDate: day(pEnd) }),
-    q({ dimensions: ["date"], rowLimit: 100 }),
+    q({ dimensions: ["date"], rowLimit: 1000 }),
     q({ dimensions: ["query"], rowLimit: 250 }),
     q({ dimensions: ["page"], rowLimit: 250 }),
     q({ dimensions: ["country"], rowLimit: 250 }),
