@@ -10,7 +10,7 @@
 import { gscRoute } from "./gsc.js";
 import {
   PLACEMENTS, SESSION_TTL, REMEMBER_TTL, CODE_TTL, emptySite, normalizeSite, publicSite, adsTxt, jsonStore, verifyPassword, signToken, readToken, secretOk, ipKey,
-  lockStatus, recordFailure, clearFailures, allowSend, createChallenge, checkCode, randomBytes, hex, parseStatsFilters, statsQuery, statsCacheKey, STAT_PANELS,
+  lockStatus, recordFailure, clearFailures, allowSend, createChallenge, checkCode, randomBytes, hex, parseStatsFilters, statsQuery, statsCacheKey, STAT_PANELS, MINUTE_DIMS,
 } from "./owner-lib.js";
 
 const FROM = "noreply@earthdar.com";
@@ -405,6 +405,38 @@ async function history(env, ctx, url) {
   if (hasCache && body.connected && !body.more) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=" + STATS_TTL } })).catch((e) => console.error("owner history cache: " + e.message)));
   return json(body);
 }
+/* ---------- the newest hours by the minute (the Stats tab's Hour range) ----------
+   Page views and visits of the last 3 hours and a bit, in slots of 1 minute; an account whose dataset refuses that gets 5-minute or 15-minute slots.
+   Nothing is stored: one small query, kept for a minute in the Cache API. The slot that holds now is part of the answer but not over (`to` is its number). */
+const MIN_WAYS = [[1, "min1"], [5, "min5"], [15, "min15"]].flatMap(([res, panel]) => [{ clean: true, si: true }, { clean: true, si: false }, { clean: false, si: false }].map((o) => ({ res, panel, o })));
+let minuteWay = null;   // what this account accepted last time: asked first
+async function minutesData(env, filters) {
+  const ready = await statsReady(env);
+  if (!ready.tag) return ready;
+  const now = Date.now(), fromMin = Math.floor((now / 60e3 - 200) / 15) * 15;
+  let err = "";
+  for (const way of (minuteWay ? [minuteWay] : []).concat(MIN_WAYS.filter((w) => w !== minuteWay))) {
+    try {
+      const q = statsQuery(way.panel, filters, way.o), dim = MINUTE_DIMS[way.panel], slot = way.res * 60e3;
+      const acc = await gql(env, q.query, { acc: env.CF_ACCOUNT_ID, tag: ready.tag, from: new Date(fromMin * 60e3).toISOString(), to: new Date(now).toISOString(), ...q.vars });
+      const s0 = fromMin / way.res, to = Math.floor(now / slot), n = new Array(to - s0 + 1).fill(0), vis = new Array(to - s0 + 1).fill(0);
+      for (const r of rowsOf(acc)) { const i = Math.floor(Date.parse(r.dimensions[dim]) / slot) - s0; if (i >= 0 && i < n.length) { n[i] = r.count || 0; vis[i] = (r.sum && r.sum.visits) || 0; } }
+      minuteWay = way;
+      return { connected: true, res: way.res, s0, n, vis, to, clean: way.o.clean, at: new Date().toISOString() };
+    } catch (e) { err = short(e.message); console.error("owner minutes " + way.panel + " " + JSON.stringify(way.o) + " refused: " + err); }
+  }
+  return { connected: false, need: [], error: err || "No minute data" };
+}
+async function minutes(env, ctx, url) {
+  const f = parseStatsFilters(url.searchParams);
+  if (!f.ok) return fail(f.error, 400);
+  const hasCache = typeof caches !== "undefined" && caches.default;
+  const key = hasCache && new Request(url.origin + "/api/owner/cache/" + statsCacheKey("min" + Math.floor(Date.now() / 60e3), 0, f.filters, env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id), { method: "GET" });
+  if (hasCache && url.searchParams.get("fresh") !== "1") { const hit = await caches.default.match(key); if (hit) { const body = await hit.json(); body.cached = true; return json(body); } }
+  const body = await minutesData(env, f.filters);
+  if (hasCache && body.connected) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(body), { headers: { "content-type": "application/json", "cache-control": "private, max-age=60" } })).catch((e) => console.error("owner minutes cache: " + e.message)));
+  return json(body);
+}
 /** the cron's part (worker.js, twice a day): the archive keeps growing when nobody opens the dashboard */
 export async function archiveStats(env) {
   try { const r = await historyData(env, []); if (r.connected !== true) console.error("owner archive: " + (r.error || (r.need || []).join(", "))); } catch (e) { console.error("owner archive: " + e.message); }
@@ -521,6 +553,7 @@ async function api(request, env, ctx, url) {
     if (route === "stats" && request.method === "GET") return stats(request, env, ctx, url);
     if (route === "stats-compare" && request.method === "GET") return statsCompare(env, ctx, url);
     if (route === "history" && request.method === "GET") return history(env, ctx, url);
+    if (route === "minutes" && request.method === "GET") return minutes(env, ctx, url);
     if (route === "search" && request.method === "GET") return json(await gscRoute(env, ctx, url));
     if (route === "usage" && request.method === "GET") return json(await usage(env));
     if (route === "jobs" && request.method === "GET") return json(await jobs(env));

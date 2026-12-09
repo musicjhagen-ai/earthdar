@@ -269,6 +269,8 @@ export function statsWhere(filters, clean) {
 // each panel is its own query, so a field Cloudflare refuses empties only that panel
 //   si: ask for avg { sampleInterval } (the page scales sampled counts with it); conf: the total also asks Cloudflare's own estimate (confidence)
 export const STAT_PANELS = ["total", "hours", "prev", "load", "loadPrev"].concat(Object.keys(STAT_DIMS).map((k) => "t_" + k));
+/** the time dimension of the by-the-minute read (the Hour range), by slot length in minutes */
+export const MINUTE_DIMS = { min1: "datetimeMinute", min5: "datetimeFiveMinutes", min15: "datetimeFifteenMinutes" };
 export function statsQuery(panel, filters, { clean = true, si = true, conf = false } = {}) {
   const { where, decl, vars } = statsWhere(filters, clean);
   const head = "query ($acc: String!, $from: Time!, $to: Time!, $tag: String!" + decl.map((d) => ", " + d).join("") + ") { viewer { accounts(filter: {accountTag: $acc}) { ";
@@ -277,6 +279,7 @@ export function statsQuery(panel, filters, { clean = true, si = true, conf = fal
   if (panel === "total") body = "rows: rumPageloadEventsAdaptiveGroups(limit: 1, " + where + ") { " + m + (conf ? " confidence(level: 0.95) { count { estimate sampleSize } sum { visits { estimate } } }" : "") + " }";
   // one row per hour with traffic (a year = 8760 at most): the page sums them into the bars of its rolling window
   else if (panel === "hours" || panel === "prev") body = "rows: rumPageloadEventsAdaptiveGroups(limit: 10000, orderBy: [datetimeHour_ASC], " + where + ") { " + m + " dimensions { datetimeHour } }";
+  else if (MINUTE_DIMS[panel]) body = "rows: rumPageloadEventsAdaptiveGroups(limit: 1000, orderBy: [" + MINUTE_DIMS[panel] + "_ASC], " + where + ") { " + m + " dimensions { " + MINUTE_DIMS[panel] + " } }";
   else if (panel === "load" || panel === "loadPrev") body = "rows: rumPerformanceEventsAdaptiveGroups(limit: 1, " + where + ") { count quantiles { pageLoadTimeP50 } }";
   else if (panel.startsWith("t_") && STAT_DIMS[panel.slice(2)]) body = "rows: rumPageloadEventsAdaptiveGroups(limit: 100, orderBy: [count_DESC], " + where + ") { " + m + " dimensions { " + STAT_DIMS[panel.slice(2)] + " } }";
   else throw new Error("unknown panel " + panel);

@@ -393,3 +393,56 @@ export function calc(hist, opts = {}) {
   }
   return { h0, to, days, full, today, todayH, pc, sh, gone, oldK, sum, at, list, before, state, rate, restShare, predict, forward, ahead, perDay, four, rollAvg, spanText, hourLabel };
 }
+
+/* ---------- the newest hour by the minute (the Stats tab's Hour range) ----------
+   min = { res, s0, n[], vis[], to }: slots of `res` minutes (1, 5 or 15) counted from 1970; the slots [s0, to) are over, the one that holds now is
+   left out (as the running hour is in the hourly history). C = calc(hist) gives what minutes cannot: the model's number for an hour (spread evenly
+   over its slots), the pace, the same hour yesterday and the 24-hour average.
+     range(rolling)   calendar: the Pacific hour that holds now (open); rolling: the 60 minutes that end now
+     four(...)        the four numbers of that range, as calc().four gives them
+     bars(...)        one bar per slot, in the shape the chart draws (calendar: the slots still to come are forecast bars) */
+export function minuteCalc(min, C) {
+  const res = min.res || 1, sph = 60 / res, s0 = min.s0, to = min.to, AVG = res === 1 ? 10 : sph;
+  const arr = (m) => (m === "n" ? min.n : min.vis) || [];
+  const has = (s) => s >= s0 && s < to;
+  const val = (m, s) => (has(s) ? arr(m)[s - s0] || 0 : 0);
+  const sum = (m, x, y) => { let t = 0; for (let s = Math.max(x, s0), e = Math.min(y, to); s < e; s++) t += arr(m)[s - s0] || 0; return t; };
+  const hourOf = (s) => Math.floor(s / sph);
+  const memo = new Map();
+  const hourPred = (m, H, ppv) => { const k = m + "|" + H + "|" + ppv; if (!memo.has(k)) memo.set(k, C.predict(H, H + 1, m, ppv)); return memo.get(k); };
+  const pred = (m, x, y, ppv) => { let t = 0; for (let s = x; s < y; s++) { const p = hourPred(m, hourOf(s), ppv); if (p == null) return null; t += p / sph; } return t; };
+  const hourly = (m, x, y, shift) => { let t = 0; for (let s = x; s < y; s++) { const H = hourOf(s) - shift; if (H < C.h0 || H >= C.to) return null; t += C.sum(m, H, H + 1) / sph; } return t; };
+  /* what one slot holds at the current pace. shaped: by the usual share of its hour of the day (what is left of a running hour); else an even day */
+  const paceSlot = (m, s, win, shaped) => { const r = C.rate(m, win); return r == null ? null : shaped ? r * C.restShare(m, hourOf(s), hourOf(s) + 1) / sph : r / 24 / sph; };
+  const clock = (s) => { const H = hourOf(s), mm = (s - H * sph) * res; return hourText(ptHourOf(H)).replace(" ", ":" + String(mm).padStart(2, "0") + " "); };
+  const label = (rolling, s) => (rolling ? (to - s) * res + " min ago" : clock(s));
+  const range = (rolling) => { const a = rolling ? to - sph : hourOf(to) * sph; return { a, e: a + sph, label: rolling ? "Last 60 minutes" : "This hour" }; };
+  function four(rolling, m, win, ppv) {
+    const b = range(rolling), open = b.e > to, x = Math.min(b.e, to), len = x - b.a, w = rolling && win === "today" ? 24 : win;
+    const o = { state: open ? "open" : "", actual: sum(m, b.a, x), pred: pred(m, b.a, b.e, ppv), predNow: null, est: false, diff: null, pace: null, prev: null, dPrev: null, back: null, dBack: null, avg: null, dAvg: null };
+    if (o.pred != null) { o.predNow = open ? pred(m, b.a, x, ppv) : o.pred; o.diff = delta(o.actual, o.predNow); }
+    const r = C.rate(m, w);
+    if (r != null) { if (open) { let p = o.actual; for (let s = x; s < b.e; s++) p += paceSlot(m, s, w, true); o.pace = p; } else o.pace = r / 24; }
+    if (has(b.a - sph)) { o.prev = sum(m, b.a - sph, b.a - sph + len); o.dPrev = delta(o.actual, o.prev); o.prevLabel = rolling ? "The 60 minutes before" : "The hour before"; }
+    const bk = len ? hourly(m, b.a, x, 24) : null;
+    if (bk != null) { o.back = bk; o.dBack = delta(o.actual, bk); o.backLabel = rolling ? "The same minutes a day earlier (from hours)" : "The same hour yesterday (from its whole hour)"; }
+    const H0 = hourOf(b.a);
+    if (len && H0 - 24 >= C.h0 && H0 <= C.to) { o.avg = C.sum(m, H0 - 24, H0) / 24 * len / sph; o.dAvg = delta(o.actual, o.avg); }
+    return o;
+  }
+  function bars(rolling, m, win, ppv, basis, compare) {
+    const b = range(rolling), w = rolling && win === "today" ? 24 : win, out = [];
+    for (let s = b.a; s < b.e; s++) {
+      const bk = { a: s, e: s + 1, label: label(rolling, s) }, hasP = compare && has(s - sph), p = hasP ? val(m, s - sph) : null, pLabel = hasP ? label(rolling, s - sph) : null;
+      const hp = hourPred(m, hourOf(s), ppv), pr = hp != null ? hp / sph : null;
+      if (s >= to) { const mid = basis === "model" ? pr : paceSlot(m, s, w, true); out.push({ b: bk, st: "future", live: s === to, fut: mid != null ? { lo: mid, mid, hi: mid } : null, p, pLabel }); continue; }
+      const actual = val(m, s);
+      const f = { state: "", actual, pred: pr, predNow: pr, est: false, diff: pr != null ? delta(actual, pr) : null, pace: paceSlot(m, s, w, false), prev: null, dPrev: null, back: null, dBack: null, avg: null, dAvg: null };
+      if (has(s - 1)) { f.prev = val(m, s - 1); f.dPrev = delta(actual, f.prev); f.prevLabel = label(rolling, s - 1); }
+      if (has(s - AVG)) { f.avg = sum(m, s - AVG, s) / AVG; f.dAvg = delta(actual, f.avg); }
+      out.push({ b: bk, st: "", f, roll: has(s - AVG + 1) ? sum(m, s - AVG + 1, s + 1) / AVG : null, v: val("v", s), n: val("n", s), p, pLabel });
+    }
+    return out;
+  }
+  return { res, sph, s0, to, avgN: AVG, sum, range, four, bars, label, clock };
+}

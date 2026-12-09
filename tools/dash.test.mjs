@@ -129,5 +129,21 @@ check(D.ptMidnightH("2026-03-09") - D.ptMidnightH("2026-03-08") === 23, "the day
   const C2 = D.calc({ h0: H0, to: TO, vis: V2, n: Nn }), T2 = C2.forward("v", "trend", 24, 2);
   check(near2(T2.rate, 480) && near2(T2.before, 240) && near2(T2.next.mid[0], 480 + 240 * 1.5) && near2(C2.forward("v", "pace", 24, 2).next.mid[0], 480), "trend: the window's average, moved every window by its change");
 }
+{
+  // minutes: 28 flat days at 10 visits an hour, 12 hours into a day; the minute feed has 1 visit in every even minute of the last 200
+  const H0 = D.ptMidnightH("2026-11-10"), TO = D.ptMidnightH("2026-12-08") + 12, V = new Array(TO - H0).fill(10), Nn = V.map((x) => x * 2);
+  const C = D.calc({ h0: H0, to: TO, vis: V, n: Nn }), near2 = (x, y) => Math.abs(x - y) < 1e-6;
+  const to = TO * 60 + 20, s0 = to - 200, vis = [], n = []; for (let s = s0; s <= to; s++) { vis.push(s % 2 === 0 ? 1 : 0); n.push(s % 2 === 0 ? 2 : 0); }
+  const M = D.minuteCalc({ res: 1, s0, n, vis, to }, C), rc = M.range(false), rr = M.range(true);
+  check(rc.a === TO * 60 && rc.e - rc.a === 60 && rr.a === to - 60 && rr.e === to && M.sph === 60, "minutes: this Pacific hour, and the 60 minutes that end now");
+  const fc = M.four(false, "v", 24, 2), fr = M.four(true, "v", 24, 2);
+  check(fc.state === "open" && fc.actual === 10 && near2(fc.pred, 10) && near2(fc.predNow, 10 / 3) && fc.prev === 10 && near2(fc.back, 10 / 3) && near2(fc.avg, 10 / 3), "this hour: so far, the model's hour, by now; the hour before, yesterday and the 24-hour average by now");
+  check(near2(fc.pace, 10 + 240 * (1 / 24) * 40 / 60) && fr.state === "" && fr.actual === 30 && near2(fr.pred, 10) && near2(fr.pace, 10) && fr.prev === 30, "this hour at pace (so far + the rate for the minutes left); the last 60 minutes are over");
+  const bc = M.bars(false, "v", 24, 2, "model", true), br = M.bars(true, "n", 24, 2, "pace", true);
+  check(bc.length === 60 && bc[0].st === "" && bc[0].f.actual === 1 && near2(bc[0].f.pred, 1 / 6) && bc[0].p === 1 && bc[20].st === "future" && bc[20].live && near2(bc[20].fut.mid, 1 / 6) && !bc[21].live && bc[0].b.label === "12:00 PM", "a bar a minute: actual, the model's share, the hour before; the minutes to come are forecast");
+  check(br.length === 60 && br.every((x) => x.st === "") && br[59].n === 0 && br[58].f.actual === 2 && near2(br[58].roll, 1) && br[59].b.label === "1 min ago" && near2(br[0].f.pace, 480 / 24 / 60), "rolling minutes: none open, a 10-minute average, the pace of a minute");
+  const M5 = D.minuteCalc({ res: 5, s0: Math.floor(s0 / 5), n: new Array(41).fill(4), vis: new Array(41).fill(2), to: Math.floor(to / 5) }, C);
+  check(M5.sph === 12 && M5.bars(false, "v", 24, 2, "model", false).length === 12 && M5.four(false, "v", 24, 2).actual === 8 && M5.range(false).a * 5 === TO * 60, "5-minute slots work the same way");
+}
 console.log(failed ? failed + " FAILED" : "all passed");
 process.exit(failed ? 1 : 0);

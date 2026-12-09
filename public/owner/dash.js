@@ -25,20 +25,23 @@ const PAY_SHARE = { US: 1, GB: 0.8, CA: 0.85, AU: 0.85, NZ: 0.7, IE: 0.8, DE: 0.
 
 export function createDash(h) {
   const { $, el, api, kpi, fmt, showTip, hideTip, adsState, onLoaded } = h;
-  const NAMES = { v: "Visits", n: "Page views" }, UNITS = ["hour", "day", "week", "month", "quarter", "year"], RANGES = ["day", "week", "month", "quarter", "year", "all"];
+  const NAMES = { v: "Visits", n: "Page views" }, UNITS = ["hour", "day", "week", "month", "quarter", "year"], RANGES = ["hour", "day", "week", "month", "quarter", "year", "all"];
+  /* the bars a range can be cut into: always something smaller than the range itself (minutes exist for the newest hours only) */
+  const SUB = { hour: ["minute"], day: ["hour"], week: ["hour", "day"], month: ["hour", "day", "week"], quarter: ["hour", "day", "week", "month"], year: ["hour", "day", "week", "month", "quarter"], all: ["hour", "day", "week", "month", "quarter", "year"] };
+  const MAX_BARS = 480;   // more than this in view: neighbors are drawn as one bar (their average), until the zoom is close enough
   const ROLL_NAMES = { hour: "24-hour", day: "7-day", week: "4-week", month: "3-month", quarter: "4-quarter", year: "2-year" };
-  const CAL_RANGE = { day: "Today", week: "This week", month: "This month", quarter: "This quarter", year: "This year", all: "All time" }, ROLL_RANGE = { day: "Last 24 hours", week: "Last 7 days", month: "Last 30 days", quarter: "Last 90 days", year: "Last 365 days", all: "All time" };
-  const CAL_BTN = { day: "Today", week: "Week", month: "Month", quarter: "Quarter", year: "Year", all: "All" }, ROLL_BTN = { day: "24 H", week: "7 D", month: "30 D", quarter: "90 D", year: "1 Y", all: "All" };
-  const ROLL_UNIT = { hour: "hour", day: "24 hours", week: "7 days", month: "30 days", quarter: "90 days", year: "365 days" }, WIN_NAMES = { today: "today so far", 24: "the last 24 hours", 168: "the last 7 days", 720: "the last 30 days", 2160: "the last 90 days" };
+  const CAL_RANGE = { hour: "This hour", day: "Today", week: "This week", month: "This month", quarter: "This quarter", year: "This year", all: "All time" }, ROLL_RANGE = { hour: "Last 60 minutes", day: "Last 24 hours", week: "Last 7 days", month: "Last 30 days", quarter: "Last 90 days", year: "Last 365 days", all: "All time" };
+  const CAL_BTN = { hour: "Hour", day: "Today", week: "Week", month: "Month", quarter: "Quarter", year: "Year", all: "All" }, ROLL_BTN = { hour: "1 H", day: "24 H", week: "7 D", month: "30 D", quarter: "90 D", year: "1 Y", all: "All" };
+  const ROLL_UNIT = { minute: "minute", hour: "hour", day: "24 hours", week: "7 days", month: "30 days", quarter: "90 days", year: "365 days" }, WIN_NAMES = { today: "today so far", 24: "the last 24 hours", 168: "the last 7 days", 720: "the last 30 days", 2160: "the last 90 days" };
   const DIM_NAMES = { path: "Page", country: "Country", referrer: "Referrer", device: "Device", browser: "Browser", os: "OS" };
   const GROUPS = [["path", "Pages"], ["country", "Countries"], ["referrer", "Referrers"], ["device", "Devices"], ["browser", "Browsers"], ["os", "Operating systems"]];
   const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem("ed-dash-" + k); localStorage.setItem("ed-dash-" + k, v); } catch (e) { /* storage blocked */ } return null; };
   const pick = (k, list, def) => (list.includes(keep(k)) ? keep(k) : def);
-  let metric = pick("metric", ["v", "n"], "v"), rolling = keep("mode") === "roll", range = pick("range", RANGES, "month"), grp = pick("group", UNITS, "day");
+  let metric = pick("metric", ["v", "n"], "v"), rolling = keep("mode") === "roll", range = pick("range", RANGES, "month"), grp = pick("group", UNITS.concat("minute"), "day");
   let compare = keep("compare") !== "0", horizon = [0, 30, 90, 365].includes(Number(keep("ahead"))) ? Number(keep("ahead")) : 0, basis = pick("basis", ["model", "pace", "trend"], "model");
   let pwin = [24, 168, 720, 2160].includes(Number(keep("win"))) ? Number(keep("win")) : "today", projDays = [30, 90, 365].includes(Number(keep("proj"))) ? Number(keep("proj")) : 365;
   let siteH0 = null;   // the first counted hour of the whole site (a filtered history starts later)
-  let filters = [], hist = null, C = null, measured = null, btMemo = null, gsc = null, cur = null, prev = null, win = null, seq = 0, allRows = false;
+  let filters = [], hist = null, C = null, measured = null, btMemo = null, gsc = null, cur = null, prev = null, win = null, seq = 0, allRows = false, mins = null, MC = null, zoom = null, view = null, bsMemo = null;
   let ppvUser = Number(keep("ppv")) > 0 ? Number(keep("ppv")) : null, rpmUser = (() => { try { const r = JSON.parse(keep("rpm") || "null"); return Array.isArray(r) && r[0] > 0 && r[1] >= r[0] ? r : null; } catch (e) { return null; } })();
   const expanded = new Set();
   const errObj = (e) => ({ error: e.message, connected: false });
@@ -60,14 +63,17 @@ export function createDash(h) {
   /* ---------- the range: the calendar period that holds now, or the window that ends now ---------- */
   function rangeOf(key = range) {
     if (key === "all") return { a: C.h0, e: C.to, unit: "all", all: true, label: "All time" };
+    if (key === "hour") return { ...C.at(true, "hour", C.to - 1), unit: "hour", all: false, hour: true, label: "Last full hour" };   // in whole hours (the tables and the map); the minutes are MC
     return { ...C.at(rolling, key, rolling ? C.to - 1 : C.to), unit: key, all: false, label: (rolling ? ROLL_RANGE : CAL_RANGE)[key] };
   }
-  const defaultGroup = (r) => (r === "day" ? "hour" : r === "week" || r === "month" ? "day" : r === "quarter" ? "week" : r === "year" ? "month" : !C || C.to - C.h0 <= 120 * 24 ? "day" : C.to - C.h0 <= 900 * 24 ? "week" : "month");
+  const defaultGroup = (r) => (r === "hour" ? "minute" : r === "day" ? "hour" : r === "week" || r === "month" ? "day" : r === "quarter" ? "week" : r === "year" ? "month" : !C || C.to - C.h0 <= 120 * 24 ? "day" : C.to - C.h0 <= 900 * 24 ? "week" : "month");
   /* what a bucket is compared with, in words. now: the range that holds now ("yesterday"); else any bar ("day before") */
-  const prevName = (u, now) => (rolling ? ROLL_UNIT[u] + " before" : now ? { day: "yesterday", week: "last week", month: "last month", quarter: "last quarter", year: "last year" }[u] : u + " before");
+  const prevName = (u, now) => (rolling ? ROLL_UNIT[u] + " before" : now ? { hour: "last hour", day: "yesterday", week: "last week", month: "last month", quarter: "last quarter", year: "last year" }[u] : u + " before");
   const backName = (u, now) => (rolling ? { hour: "24 hours", day: "7 days", week: "4 weeks", month: "360 days", quarter: "360 days" }[u] + " earlier"
-    : now ? { day: "a week ago", week: "4 weeks ago", month: "a year ago", quarter: "a year ago" }[u] : { hour: "day", day: "week", week: "4 weeks", month: "year", quarter: "year" }[u] + " before");
-  const avgName = (u) => ROLL_NAMES[u] + " average";
+    : now ? { hour: "same hour yesterday", day: "a week ago", week: "4 weeks ago", month: "a year ago", quarter: "a year ago" }[u] : { hour: "day", day: "week", week: "4 weeks", month: "year", quarter: "year" }[u] + " before");
+  const rollName = (u) => (u === "minute" ? (MC ? MC.avgN * MC.res : 10) + "-minute" : ROLL_NAMES[u]);
+  const avgName = (u) => rollName(u) + " average";
+  const numU = (u, v) => (u === "minute" ? avgText(v) : round(v));   // a minute holds one or two: one decimal
 
   /* ---------- the window the breakdown and the map show: the range up to now, against the same part of the range before ---------- */
   function windowOf() {
@@ -77,7 +83,7 @@ export function createDash(h) {
     if (!(toH > fromH)) return null;
     const len = toH - fromH, P = R.all ? null : C.before(rolling, R.unit, R), prevFromH = P ? P.a : fromH - len, prevToH = P ? Math.min(P.e, P.a + len) : fromH;
     const start = siteH0 != null ? siteH0 : C.h0;   // a comparison needs the period before to be inside the counted history
-    return { fromH, toH, prevFromH, prevToH, hasPrev: start <= prevFromH, label: R.all && fromH > C.h0 ? "Last 90 days" : R.label, prevText: R.all ? "the same length before" : prevName(R.unit, true) + (C.state(R) === "open" ? " by now" : "") };
+    return { fromH, toH, prevFromH, prevToH, hasPrev: start <= prevFromH, label: R.all && fromH > C.h0 ? "Last 90 days" : R.label, prevText: R.all ? "the same length before" : R.hour ? "the hour before" : prevName(R.unit, true) + (C.state(R) === "open" ? " by now" : "") };
   }
   const periodLabel = () => (win ? win.label : "");
 
@@ -98,16 +104,20 @@ export function createDash(h) {
   function paintKpis() {
     const box = $("d-kpis"); box.replaceChildren();
     if (!hist || hist.connected !== true || !C) { box.append(kpi(NAMES[metric], !hist ? "Loading" : hist.connected !== true ? "Not connected" : "No data yet", null, { off: true, tip: hist && hist.connected !== true ? need(hist) : "" })); return; }
-    const R = rangeOf(), F = { v: C.four(rolling, R.unit, R, "v", W(), ppv()), n: C.four(rolling, R.unit, R, "n", W(), ppv()) };
+    const hr = range === "hour";
+    if (hr && !MC) { box.append(kpi(NAMES[metric], !mins ? "Loading" : mins.connected !== true ? "Not connected" : "No data yet", null, { off: true, tip: mins && mins.connected !== true ? need(mins) : "" })); return; }
+    const R = hr ? { ...MC.range(rolling), unit: "hour" } : rangeOf();
+    const F = hr ? { v: MC.four(rolling, "v", W(), ppv()), n: MC.four(rolling, "n", W(), ppv()) } : { v: C.four(rolling, R.unit, R, "v", W(), ppv()), n: C.four(rolling, R.unit, R, "n", W(), ppv()) };
     for (const m of ["v", "n"]) {
-      const f = F[m], old = m === "n" && isOld(Math.max(R.a, C.h0));
+      const f = F[m], old = !hr && m === "n" && isOld(Math.max(R.a, C.h0));
       box.append(el("button", { type: "button", class: "kpi kx" + (metric === m ? " on" : ""), "aria-pressed": String(metric === m), title: old ? oldTip : null, on: { click: () => setMetric(m) } },
         el("span", { class: "k" }, NAMES[m], stateWord(f.state) ? el("small", { text: stateWord(f.state) }) : null), el("span", { class: "v", text: fmt(f.actual) }), kl(fourRows(f, R.unit, true))));
     }
     // the average: per day of the hours counted (a range of one day: per hour)
-    const hours = Math.min(R.e, C.to) - Math.max(R.a, C.h0), small = hours <= 24, per = (x) => (hours > 0 ? x / (small ? hours : hours / 24) : null), un = small ? "an hour" : "a day";
+    const mn = hr ? (Math.min(R.e, MC.to) - R.a) * MC.res : 0, hours = hr ? mn / 60 : Math.min(R.e, C.to) - Math.max(R.a, C.h0), small = hours <= 24;
+    const per = (x) => (hr ? (mn > 0 ? x / mn : null) : hours > 0 ? x / (small ? hours : hours / 24) : null), un = hr ? "a minute" : small ? "an hour" : "a day";
     const last = rolling ? C.at(true, "day", C.to - 1) : C.before(false, "day", C.at(false, "day", C.to)), r7 = C.rollAvg(rolling, "day", last, metric), a = per(F[metric].actual);
-    box.append(el("div", { class: "kpi kx", title: "The range ÷ the " + (small ? "hours" : "days") + " counted in it (" + (small ? hours : x1(hours / 24)) + ")" },
+    box.append(el("div", { class: "kpi kx", title: "The range ÷ the " + (hr ? "minutes" : small ? "hours" : "days") + " counted in it (" + (hr ? mn : small ? hours : x1(hours / 24)) + ")" },
       el("span", { class: "k", text: "Average " + un }), el("span", { class: "v", text: a == null ? "–" : avgText(a) }),
       kl([["Visits " + un, a == null ? "–" : avgText(per(F.v.actual))], ["Page views " + un, a == null ? "–" : avgText(per(F.n.actual))], ["Per visit", F.v.actual ? (F.n.actual / F.v.actual).toFixed(2) : "–", "Page views ÷ visits"],
         ["7-day average", r7 == null ? "–" : avgText(r7), "The mean of the last 7 full " + (rolling ? "24-hour windows" : "days") + ", " + NAMES[metric].toLowerCase()]])));
@@ -133,7 +143,7 @@ export function createDash(h) {
   const gscByDay = () => { if (!gscMap) { gscMap = new Map(); for (const d of (gsc && gsc.days) || []) gscMap.set(d.d, d); } return gscMap; };
   function paintGsc() {
     const box = $("d-gsc"); box.replaceChildren();
-    const len = { day: 7, week: 7, month: 28, quarter: 90, year: 365 }[range] || Math.max(1, ((gsc && gsc.days) || []).length);
+    const len = { hour: 7, day: 7, week: 7, month: 28, quarter: 90, year: 365 }[range] || Math.max(1, ((gsc && gsc.days) || []).length);
     const item = (k, v, d, tip) => el("span", { class: "gi", title: tip || null }, el("em", { text: k }), el("b", { text: v }), d ? el("i", { class: d[1], text: d[0] }) : null);
     box.append(el("b", { class: "gh", text: "Search" }));
     if (filters.length) { box.append(el("span", { class: "gi", text: "Not filtered", title: "Google's numbers cannot be filtered by the filters above" })); return; }
@@ -176,18 +186,18 @@ export function createDash(h) {
     return { b, st: f.state, f, roll: C.rollAvg(rolling, u, b, metric), v: C.sum("v", b.a, b.e), n: C.sum("n", b.a, b.e) };
   }
   function barLines(x, u) {
-    const { b, f, st } = x, m = metric, val = f.actual, old = m === "n" && isOld(Math.max(b.a, C.h0)), open = st === "open";
+    const { b, f, st } = x, m = metric, val = f.actual, mi = u === "minute", old = !mi && m === "n" && isOld(Math.max(b.a, C.h0)), open = st === "open";
     return [b.label + (stateWord(st) ? " (" + stateWord(st) + ")" : ""), "Actual: " + fmt(val),
-      "Predicted: " + (f.pred != null ? round(f.pred) + (open && !f.est ? " · " + round(f.predNow) + " by now" : "") : "–"),
-      "vs predicted: " + (f.diff ? signed(f.diff.abs) + " (" + D.pctText(f.diff) + ")" : "–"),
-      "At pace: " + (f.pace != null ? round(f.pace) : "–"),
+      "Predicted: " + (f.pred != null ? numU(u, f.pred) + (open && !f.est ? " · " + round(f.predNow) + " by now" : "") : "–"),
+      "vs predicted: " + (f.diff ? (mi ? (f.diff.abs >= 0 ? "+" : "−") + avgText(Math.abs(f.diff.abs)) : signed(f.diff.abs)) + " (" + D.pctText(f.diff) + ")" : "–"),
+      "At pace: " + (f.pace != null ? numU(u, f.pace) : "–"),
       f.dPrev ? "vs " + prevName(u) + ": " + D.pctText(f.dPrev) + " (" + fmt(f.prev) + ")" : null,
       f.dBack ? "vs " + backName(u) + ": " + D.pctText(f.dBack) + " (" + fmt(f.back) + ")" : null,
       f.dAvg ? "vs " + avgName(u) + ": " + D.pctText(f.dAvg) + " (" + avgText(f.avg) + ")" : null,
       x.p != null ? "Range before: " + fmt(x.p) + (st === "" ? " (" + D.pctText(D.delta(val, x.p)) + ")" : "") + " · " + x.pLabel : null,
       x.whole ? "Forecast: " + round(x.whole.mid) + (x.whole.hi - x.whole.lo >= 1 ? " (" + round(x.whole.lo) + " to " + round(x.whole.hi) + ")" : "") : null,
       m === "v" ? "Page views: " + fmt(x.n) : "Visits: " + fmt(x.v),
-      rolling ? "Hours: " + C.spanText(b.a, b.e) : null, old ? oldTip : null];
+      rolling && !mi ? "Hours: " + C.spanText(b.a, b.e) : null, old ? oldTip : null];
   }
   function paintChart() {
     const box = $("d-chart"), sumBox = $("d-sum"), key = $("d-key"); box.replaceChildren(); sumBox.replaceChildren(); key.replaceChildren();
@@ -195,36 +205,65 @@ export function createDash(h) {
     $("d-trend-h").textContent = NAMES[m] + " per " + (rolling ? ROLL_UNIT[u] : u);
     if (!hist || hist.connected !== true) { box.append(el("p", { class: "none-line", text: hist ? need(hist) : "Loading" })); return; }
     if (!C) { box.append(el("p", { class: "none-line", text: "No data yet" })); return; }
-    const R = rangeOf(), to = C.to, F = C.forward(m, basis, W(), ppv());
-    let a = Math.max(R.a, C.h0); const e = R.all ? to : R.e;
-    if (u === "hour") a = Math.max(a, Math.min(e, to) - 14 * 24);
-    let bs = C.list(rolling, u, a, Math.max(e, a + 1));
-    if (horizon) { const endH = to + Math.min(horizon, u === "hour" ? 7 : 365) * 24; let last = bs[bs.length - 1]; while (last.e < endH && bs.length < 1500) { last = C.at(rolling, u, last.e); bs.push(last); } }
-    if (bs.length > 1200) bs = bs.slice(-1200);
-    const PR = !R.all && compare ? C.before(rolling, R.unit, R) : null;
-    let bars = bs.map((b) => {
+    const minute = u === "minute";
+    if (minute && !MC) { box.append(el("p", { class: "none-line", text: !mins ? "Loading" : mins.connected !== true ? need(mins) : "No data yet" })); view = null; return; }
+    const R = rangeOf(), to = C.to, F = minute ? null : C.forward(m, basis, W(), ppv()), PR = !minute && !R.all && compare ? C.before(rolling, R.unit, R) : null;
+    // everything the range holds, in order: the minutes as they are, or buckets of hours (their numbers are worked out only for the ones in view)
+    let items;
+    if (minute) items = MC.bars(rolling, m, W(), ppv(), basis, compare).filter((x) => x.st !== "future" || x.fut || x.p != null);
+    else {
+      const bk = [range, u, rolling, horizon, C.h0, to, !!F, !!PR].join("|");
+      if (!bsMemo || bsMemo.k !== bk) {
+        const a = Math.max(R.a, C.h0), e = R.all ? to : R.e; let bs = C.list(rolling, u, a, Math.max(e, a + 1));
+        if (horizon) { const endH = to + Math.min(horizon, u === "hour" ? 7 : 365) * 24; let last = bs[bs.length - 1]; while (last.e < endH && bs.length < 40000) { last = C.at(rolling, u, last.e); bs.push(last); } }
+        if (!F && !PR) bs = bs.filter((b) => b.a < to);
+        bsMemo = { k: bk, bs: bs.slice(-40000) };
+      }
+      items = bsMemo.bs;
+    }
+    // the part in view: the wheel zooms, a drag moves it, a double click shows everything again
+    const total = items.length, zk = [range, u, rolling, horizon].join("|");
+    if (!zoom || zoom.k !== zk || zoom.z0 >= total) zoom = { k: zk, z0: 0, z1: total, all: true };
+    if (zoom.all) { zoom.z0 = 0; zoom.z1 = total; } else zoom.z1 = Math.min(zoom.z1, total);
+    view = { total }; $("d-zoom").hidden = zoom.all;
+    const vis = items.slice(zoom.z0, zoom.z1), per = minute ? 1 : Math.ceil(vis.length / MAX_BARS);
+    let bars;
+    if (minute) bars = vis;
+    else if (per === 1) bars = vis.map((b) => {
       const x = C.state(b) === "future" ? { b, st: "future", fut: C.ahead(F, m, b.a, b.e) } : bucketInfo(b, u);
       if (x.st === "open") { const rest = C.ahead(F, m, to, b.e); if (rest) x.whole = { lo: x.f.actual + rest.lo, mid: x.f.actual + rest.mid, hi: x.f.actual + rest.hi }; }
       if (PR && b.a < R.e) { const q = C.at(rolling, u, Math.floor(PR.a + (b.a + b.e) / 2 - R.a)); if (q.a >= C.h0 && q.e <= to) { x.p = C.sum(m, q.a, q.e); x.pLabel = q.label; } }
       return x;
     });
-    bars = bars.filter((x) => x.st !== "future" || x.fut || x.p != null);
-    const count = bars.length, tight = count > 34, r = C.rate(m, W()), paceBar = r != null ? r * D.UNIT_H[u] / 24 : null;
-    const top = Math.max(1, ...bars.map((x) => Math.max(x.fut ? x.fut.hi : 0, x.whole ? x.whole.hi : 0, x.f ? x.f.actual : 0, x.f && x.f.pred != null ? x.f.pred : 0, x.p || 0)));
+    else {   // too many for one bar each: `per` neighbors share a bar, drawn at their average
+      bars = [];
+      for (let i = 0; i < vis.length; i += per) {
+        const g = vis.slice(i, i + per), b = { a: g[0].a, e: g[g.length - 1].e, label: g[0].label + " – " + g[g.length - 1].label };
+        if (b.a >= to) { const fu = C.ahead(F, m, b.a, b.e); bars.push({ b, st: "future", merged: g.length, fut: fu ? { lo: fu.lo / g.length, mid: fu.mid / g.length, hi: fu.hi / g.length } : null }); }
+        else { const t = C.sum(m, b.a, Math.min(b.e, to)); bars.push({ b, st: "", merged: g.length, tot: t, mean: t / g.length }); }
+      }
+    }
+    const count = bars.length, tight = count > 34, r = C.rate(m, W()), paceBar = r != null ? (minute ? r / 24 / MC.sph : r * D.UNIT_H[u] / 24) : null;
+    const top = Math.max(1, ...bars.map((x) => Math.max(x.fut ? x.fut.hi : 0, x.whole ? x.whole.hi : 0, x.f ? x.f.actual : 0, x.f && x.f.pred != null ? x.f.pred : 0, x.p || 0, x.mean || 0)));
     const nice = niceMax(top), pct = (v) => (v <= 0 ? 0 : Math.max(0.6, Math.min(100, v / nice * 100)));
-    const plot = el("div", { class: "plot dplot" }), row = el("div", { class: "cbars dbars" + (tight ? " tight" : "") + (count > 90 ? " dense" : "") });
+    const plot = el("div", { class: "plot dplot" + (zoom.all ? "" : " zoomed") }), row = el("div", { class: "cbars dbars" + (tight ? " tight" : "") + (count > 90 ? " dense" : "") });
     let anyFc = false, anyPred = false, anyOld = false;
     for (const x of bars) {
       const cell = el("div", { class: "dcol" });
+      if (x.merged && x.st !== "future") {
+        cell.append(colNode(st, "d-pin", x.mean ? "" : "zero", pct(x.mean), null, [x.b.label, "Average per " + unit + ": " + avgText(x.mean), "Total: " + fmt(x.tot), x.merged + " bars in one: zoom in"]));
+        row.append(cell); continue;
+      }
+      if (x.live || (!minute && x.b.a <= to && to < x.b.e)) cell.classList.add("live");   // the bar that holds now glows slowly
       if (x.st === "future") {
         if (x.fut) {
           anyFc = true;
-          const lines = [x.b.label + " (forecast)", NAMES[m] + ": " + round(x.fut.mid), x.fut.hi - x.fut.lo >= 1 ? "Range: " + round(x.fut.lo) + " to " + round(x.fut.hi) : null, paceBar != null ? "At pace: " + round(r * (x.b.e - x.b.a) / 24) : null,
-            x.p != null ? "Range before: " + fmt(x.p) + " · " + x.pLabel : null, rolling ? "Hours: " + C.spanText(x.b.a, x.b.e) : null];
-          cell.append(colNode(st, "d-pin", "fc", pct(x.fut.mid), tight ? null : round(x.fut.mid), lines)); if (x.fut.hi - x.fut.lo >= 1) whisker(cell, pct(x.fut.lo), pct(x.fut.hi));
+          const lines = [x.b.label + " (forecast" + (x.merged ? ", average per " + unit : "") + ")", NAMES[m] + ": " + numU(u, x.fut.mid), x.fut.hi - x.fut.lo >= 1 ? "Range: " + round(x.fut.lo) + " to " + round(x.fut.hi) : null, paceBar != null ? "At pace: " + numU(u, paceBar) : null,
+            x.p != null ? "Range before: " + fmt(x.p) + " · " + x.pLabel : null, rolling && !minute ? "Hours: " + C.spanText(x.b.a, x.b.e) : null];
+          cell.append(colNode(st, "d-pin", "fc", pct(x.fut.mid), tight ? null : round(x.fut.mid), lines)); if (!x.merged && x.fut.hi - x.fut.lo >= 1) whisker(cell, pct(x.fut.lo), pct(x.fut.hi));
         } else cell.append(el("i", { class: "zero" }));
       } else {
-        const val = x.f.actual, old = m === "n" && isOld(Math.max(x.b.a, C.h0)), lines = barLines(x, u); anyOld = anyOld || old;
+        const val = x.f.actual, old = !minute && m === "n" && isOld(Math.max(x.b.a, C.h0)), lines = barLines(x, u); anyOld = anyOld || old;
         if (x.whole) { anyFc = true; cell.append(colNode(st, "d-pin", "fc", pct(x.whole.mid), null, lines)); if (x.whole.hi - x.whole.lo >= 1) whisker(cell, pct(x.whole.lo), pct(x.whole.hi)); }
         cell.append(colNode(st, "d-pin", (x.st === "open" ? "open" : x.st === "part" ? "part" : "") + (old ? " old" : "") + (val ? "" : " zero"), pct(val), tight ? null : fmt(val), lines));
         if (x.f.pred != null && !x.f.est) { anyPred = true; const t = el("u", { class: "ptick" }); t.style.bottom = pct(x.f.pred) + "%"; cell.append(t); }
@@ -257,13 +296,13 @@ export function createDash(h) {
     if (bars.some((x) => x.p != null)) key.append(el("span", { class: "k-prev", text: "Range before" }));
     if (anyOld) key.append(el("span", { class: "k-old", text: "Map moves counted", title: "Before " + D.dayLabel(PV_FIX, false) + " every map move was counted as a page view. Visits were not affected." }));
     // the line under it: totals of what is shown, against the range before
-    const begun = bars.filter((x) => x.f), done = begun.filter((x) => x.st === ""), tot = begun.reduce((s, x) => s + x.f.actual, 0), totDone = done.reduce((s, x) => s + x.f.actual, 0);
-    const withP = done.filter((x) => x.p != null), pTot = withP.reduce((s, x) => s + x.p, 0), dTot = withP.length ? D.delta(withP.reduce((s, x) => s + x.f.actual, 0), pTot) : null;
-    const best = done.reduce((q, x) => (!q || x.f.actual > q.f.actual ? x : q), null), lastR = [...done].reverse().find((x) => x.roll != null), fcTot = bars.reduce((s, x) => s + (x.fut ? x.fut.mid : x.whole ? x.whole.mid - x.f.actual : 0), 0);
+    const act = (x) => (x.f ? x.f.actual : x.tot), begun = bars.filter((x) => x.f || x.tot != null), done = begun.filter((x) => x.st === ""), tot = begun.reduce((s, x) => s + act(x), 0), totDone = done.reduce((s, x) => s + act(x), 0), nDone = done.reduce((s, x) => s + (x.merged || 1), 0);
+    const withP = done.filter((x) => x.p != null), pTot = withP.reduce((s, x) => s + x.p, 0), dTot = withP.length ? D.delta(withP.reduce((s, x) => s + act(x), 0), pTot) : null;
+    const best = done.filter((x) => x.f).reduce((q, x) => (!q || x.f.actual > q.f.actual ? x : q), null), lastR = [...done].reverse().find((x) => x.roll != null), fcTot = bars.reduce((s, x) => s + (x.fut ? x.fut.mid * (x.merged || 1) : x.whole ? x.whole.mid - x.f.actual : 0), 0);
     const item = (k, v) => el("span", {}, el("em", { text: k }), el("b", { text: v }));
     sumBox.append(item("Total", fmt(tot)));
     if (dTot) sumBox.append(item("Range before", fmt(pTot) + " · " + D.pctText(dTot)));
-    if (done.length) sumBox.append(item("Average per " + unit, avgText(totDone / done.length)));
+    if (nDone) sumBox.append(item("Average per " + unit, avgText(totDone / nDone)));
     if (lastR) sumBox.append(item(avgName(u), avgText(lastR.roll)));
     if (best && best.f.actual) sumBox.append(item("Best", fmt(best.f.actual) + " · " + best.b.label));
     if (anyFc) sumBox.append(item("Forecast ahead", round(fcTot)));
@@ -277,15 +316,15 @@ export function createDash(h) {
     const th = (t, cls, tip) => el("th", { scope: "col", class: cls || null, title: tip || null, text: t });
     head.append(th("", "name"), th("Actual", "num"), th("Predicted", "num", "The forecast model's number for the whole period, made before it began"), th("vs predicted", "num", "Actual against predicted; a period still running: against what was predicted by now"),
       th("At pace", "num", paceTip()), th("vs previous", "num", "Against the period right before; a period still running: against the same part of it"), th("vs earlier", "num", "Today against the same weekday a week ago, a week against 4 weeks ago, a month or quarter against a year ago"), th("vs average", "num", "Against the mean of the periods before: 7 days, 4 weeks, 3 months, 4 quarters, 2 years"));
-    const rows = RANGES.map((k) => ({ k, R: rangeOf(k), name: (rolling ? ROLL_RANGE : CAL_RANGE)[k] }));
-    if (!rolling) { const y = C.before(false, "day", C.at(false, "day", C.to)); rows.splice(1, 0, { k: null, R: { ...y, unit: "day", all: false }, name: "Yesterday" }); }
+    const rows = RANGES.filter((k) => k !== "hour" || MC).map((k) => ({ k, R: k === "hour" ? { ...MC.range(rolling), unit: "hour", min: true } : rangeOf(k), name: (rolling ? ROLL_RANGE : CAL_RANGE)[k] }));
+    if (!rolling) { const y = C.before(false, "day", C.at(false, "day", C.to)); rows.splice(rows.findIndex((x) => x.k === "day") + 1, 0, { k: null, R: { ...y, unit: "day", all: false }, name: "Yesterday" }); }
     const ch = (d, tip) => el("td", { class: "num" + upDown(d), text: d ? D.pctText(d) : "–", title: d ? tip : null });
     for (const { k, R, name } of rows) {
-      const f = C.four(rolling, R.unit, R, metric, W(), ppv()), open = f.state === "open", by = open ? " by now" : "", old = metric === "n" && isOld(Math.max(R.a, C.h0));
+      const f = R.min ? MC.four(rolling, metric, W(), ppv()) : C.four(rolling, R.unit, R, metric, W(), ppv()), open = f.state === "open", by = open ? " by now" : "", old = !R.min && metric === "n" && isOld(Math.max(R.a, C.h0));
       const go = k ? { click: () => setRange(k), keydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setRange(k); } } } : null;
       body.append(el("tr", { class: (k === range ? "on" : "") + (k ? " pick" : "") || null, tabindex: k ? "0" : null, title: k ? (k === range ? null : "Show this range") : null, on: go },
         el("th", { scope: "row", class: "name" }, el("span", { text: name }), stateWord(f.state) ? el("small", { text: stateWord(f.state) }) : null),
-        el("td", { class: "num sel" + (old ? " old" : ""), text: fmt(f.actual), title: (R.all ? "Since " + longDay(D.ptDay(C.h0 * D.HOUR)) : C.spanText(R.a, Math.min(R.e, C.to))) + (old ? "\n" + oldTip : "") }),
+        el("td", { class: "num sel" + (old ? " old" : ""), text: fmt(f.actual), title: R.min ? "Up to the last full minute" : (R.all ? "Since " + longDay(D.ptDay(C.h0 * D.HOUR)) : C.spanText(R.a, Math.min(R.e, C.to))) + (old ? "\n" + oldTip : "") }),
         el("td", { class: "num", text: f.pred != null ? round(f.pred) : "–", title: f.pred == null ? null : f.est ? "So far + the model for the rest (counting began after this period started)" : open ? "By now: " + round(f.predNow) : null }),
         ch(f.diff, f.diff ? signed(f.diff.abs) + " against " + round(f.predNow) + " predicted" + by : null), el("td", { class: "num", text: f.pace != null ? round(f.pace) : "–" }),
         ch(f.dPrev, f.dPrev ? f.prevLabel + by + ": " + fmt(f.prev) : null), ch(f.dBack, f.dBack ? f.backLabel + by + ": " + fmt(f.back) : null), ch(f.dAvg, f.dAvg ? "The " + D.ROLL[R.unit] + " before" + by + ": " + avgText(f.avg) : null)));
@@ -331,23 +370,25 @@ export function createDash(h) {
     const u = grp, unit = unitWord(u);
     $("d-compare-h").textContent = "Table · per " + unit;
     if (!hist || hist.connected !== true || !C) { body.append(el("tr", {}, el("td", { class: "none", text: hist && hist.connected !== true ? need(hist) : "No data yet" }))); $("d-more-wrap").hidden = true; return; }
-    const all = allBuckets().slice(0, u === "hour" ? 672 : 1200), th = (t, cls, tip) => el("th", { scope: "col", class: cls || null, title: tip || null, text: t });
-    const sel = (mm) => (metric === mm ? " sel" : ""), g = !rolling && u !== "hour", back = !!D.BACK[u], other = metric === "v" ? "n" : "v";
+    const minute = u === "minute";
+    if (minute && !MC) { body.append(el("tr", {}, el("td", { class: "none", text: !mins ? "Loading" : mins.connected !== true ? need(mins) : "No data yet" }))); $("d-more-wrap").hidden = true; return; }
+    const all = minute ? MC.bars(rolling, metric, W(), ppv(), basis, false).filter((x) => x.st !== "future").reverse() : allBuckets().slice(0, u === "hour" ? 672 : 1200), th = (t, cls, tip) => el("th", { scope: "col", class: cls || null, title: tip || null, text: t });
+    const sel = (mm) => (metric === mm ? " sel" : ""), g = !rolling && u !== "hour" && !minute, back = !!D.BACK[u], other = metric === "v" ? "n" : "v";
     head.append(...[th(rolling ? "Window" : u[0].toUpperCase() + u.slice(1), "name"),
       th(NAMES[metric], "num sel"), th("Predicted", "num", "The forecast model's number, made before the " + (rolling ? "window" : u) + " began"), th("vs predicted", "num"), th("At pace", "num", paceTip()),
       th("vs " + prevName(u), "num", "Full ones only; one still running: against the same part of the one before"), back ? th("vs " + backName(u), "num") : null,
-      th(ROLL_NAMES[u] + " avg", "num", "The mean of the last " + D.ROLL[u] + ", this one included"),
+      th(rollName(u) + " avg", "num", "The mean of the last " + (minute ? MC.avgN : D.ROLL[u]) + ", this one included"),
       th(NAMES[other], "num"), th("Per visit", "num", "Page views divided by visits"),
       g ? th("Google clicks", "num", "Clicks from Google Search (Search Console; complete Google days only)") : null, g ? th("Impressions", "num", "Times earthdar.com showed up in Google results") : null, g ? th("Position", "num", "Average position in Google results; 1 is the top") : null].filter(Boolean));
     const cols = head.children.length, ch = (d, tip) => el("td", { class: "num" + upDown(d), text: d ? D.pctText(d) : "–", title: d ? tip : null });
-    const rows = allRows ? all : all.slice(0, u === "hour" ? 24 : u === "day" ? 14 : 12);
-    for (const b of rows) {
-      const x = bucketInfo(b, u), f = x.f, old = isOld(Math.max(b.a, C.h0)), gg = g ? gOf(b) : null, open = x.st === "open";
+    const rows = allRows ? all : all.slice(0, u === "hour" ? 24 : minute ? 15 : u === "day" ? 14 : 12);
+    for (const it of rows) {
+      const x = minute ? it : bucketInfo(it, u), b = x.b, f = x.f, old = !minute && isOld(Math.max(b.a, C.h0)), gg = g ? gOf(b) : null, open = x.st === "open";
       body.append(el("tr", { class: x.st ? "soft" : null },
-        el("th", { scope: "row", class: "name", title: rolling ? C.spanText(b.a, b.e) : null }, el("span", { text: b.label }), stateWord(x.st) ? el("small", { text: stateWord(x.st) }) : null),
+        el("th", { scope: "row", class: "name", title: rolling && !minute ? C.spanText(b.a, b.e) : null }, el("span", { text: b.label }), stateWord(x.st) ? el("small", { text: stateWord(x.st) }) : null),
         el("td", { class: "num sel" + (old && metric === "n" ? " old" : ""), text: fmt(f.actual), title: old && metric === "n" ? oldTip : null }),
-        el("td", { class: "num", text: f.pred != null ? round(f.pred) : "–", title: f.est ? "So far + the model for the rest" : open && f.pred != null ? "By now: " + round(f.predNow) : null }),
-        ch(f.diff, f.diff ? signed(f.diff.abs) : null), el("td", { class: "num", text: f.pace != null ? round(f.pace) : "–" }),
+        el("td", { class: "num", text: f.pred != null ? numU(u, f.pred) : "–", title: f.est ? "So far + the model for the rest" : open && f.pred != null ? "By now: " + round(f.predNow) : null }),
+        ch(f.diff, f.diff ? signed(f.diff.abs) : null), el("td", { class: "num", text: f.pace != null ? numU(u, f.pace) : "–" }),
         ch(f.dPrev, f.dPrev ? fmt(f.prev) : null), back ? ch(f.dBack, f.dBack ? fmt(f.back) : null) : null,
         el("td", { class: "num", text: x.roll != null ? avgText(x.roll) : "–" }),
         el("td", { class: "num" + (old && other === "n" ? " old" : ""), text: fmt(x[other]), title: old && other === "n" ? oldTip : null }), el("td", { class: "num" + (old ? " old" : ""), text: x.v ? (x.n / x.v).toFixed(2) : "–" }),
@@ -357,8 +398,18 @@ export function createDash(h) {
     const more = $("d-more"); $("d-more-wrap").hidden = all.length <= rows.length && !allRows;
     more.textContent = allRows ? "Show fewer" : "Show all " + all.length; more.setAttribute("aria-pressed", String(allRows));
   }
+  function saveCsv(out, name) {
+    const a = el("a", { href: URL.createObjectURL(new Blob([D.csv(out)], { type: "text/csv" })), download: name });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
   function downloadCsv() {
     if (!C) return;
+    if (grp === "minute") {
+      if (!MC) return;
+      const out = [[rolling ? "minutes_ago" : "minute_pacific", "visits", "page_views"]];
+      for (const x of MC.bars(rolling, "v", W(), ppv(), basis, false)) if (x.st !== "future") out.push([x.b.label, x.v, x.n]);
+      saveCsv(out, "earthdar-stats-by-minute.csv"); return;
+    }
     const u = grp, unit = unitWord(u).replace(/ /g, "_"), p = (d) => (d && d.pct != null ? (d.pct * 100).toFixed(1) : ""), n2 = (x) => (x == null ? "" : x.toFixed(2)), g = !rolling && u !== "hour", back = !!D.BACK[u];
     const keepM = metric, out = [[rolling ? "window" : u, "from_pacific", "to_pacific", "status",
       ...["visits", "page_views"].flatMap((k) => [k, k + "_predicted", k + "_vs_predicted_pct", k + "_at_pace", k + "_vs_previous_pct", ...(back ? [k + "_vs_earlier_pct"] : []), k + "_rolling_" + D.ROLL[u] + "_avg"]), "page_views_per_visit", ...(g ? ["google_clicks", "google_impressions", "google_position"] : [])]];
@@ -600,6 +651,8 @@ export function createDash(h) {
     const ok = hist && hist.connected === true;
     row("Source", "Cloudflare Web Analytics, a cookieless counter in every page");
     row("Visit", "A page view that arrives from another site, a search or a typed address");
+    row("Hour", "Counted by the minute up to the last full minute; Cloudflare still adds to the newest few. A minute's prediction is the model's hour ÷ 60");
+    row("Chart", "The wheel zooms, a drag moves, a double click shows the whole range. Too many bars to draw: neighbors share one bar at their average until the zoom is closer");
     row("Page view", "One page load. Before " + D.dayLabel(PV_FIX, false) + ", 2026 map moves were counted too");
     row("Not counted", "Automated browsers, this device unless Count Me is on, visitors who block counters");
     row("Calendar PT", "Pacific time. A day runs midnight to midnight, a week Sunday to Saturday. The current one is shown so far and compared with the same part of the one before");
@@ -622,12 +675,17 @@ export function createDash(h) {
   const pressIn = (root, attr, value) => root.querySelectorAll("[" + attr + "]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value)));
   function paintControls() {
     const root = $("v-stats");
+    if (!SUB[range].includes(grp)) grp = defaultGroup(range);
     pressIn($("d-metric"), "data-metric", metric); pressIn($("d-mode"), "data-mode", rolling ? "roll" : "cal"); pressIn($("d-range"), "data-range", range); pressIn($("d-group"), "data-group", grp);
     pressIn($("d-horizon"), "data-ahead", String(horizon)); pressIn($("d-proj-range"), "data-days", String(projDays)); pressIn(root, "data-basis", basis); pressIn(root, "data-win", String(W()));
     $("d-compare-btn").setAttribute("aria-pressed", String(compare));
     $("d-range").querySelectorAll("[data-range]").forEach((b) => { const k = b.dataset.range; b.textContent = (rolling ? ROLL_BTN : CAL_BTN)[k]; if (k !== "all") b.title = (rolling ? ROLL_RANGE : CAL_RANGE)[k] + (rolling ? "" : ", so far"); });
     root.querySelectorAll('[data-win="today"]').forEach((b) => { b.hidden = rolling; });
-    $("d-group").querySelectorAll("[data-group]").forEach((b) => { const k = b.dataset.group; b.textContent = rolling ? { hour: "1 H", day: "24 H", week: "7 D", month: "30 D", quarter: "90 D", year: "1 Y" }[k] : k[0].toUpperCase() + k.slice(1); });
+    $("d-group").querySelectorAll("[data-group]").forEach((b) => {
+      const k = b.dataset.group; b.hidden = !SUB[range].includes(k);
+      b.textContent = k === "minute" ? (MC && MC.res > 1 ? MC.res + " Min" : rolling ? "1 Min" : "Minute") : rolling ? { hour: "1 H", day: "24 H", week: "7 D", month: "30 D", quarter: "90 D", year: "1 Y" }[k] : k[0].toUpperCase() + k.slice(1);
+    });
+    $("d-horizon").parentElement.hidden = range === "hour";   // an hour has its own minutes ahead, nothing past it
   }
   function setMetric(m) { metric = m; keep("metric", m); paintMain(); paintTable(); paintMap(); }
   function setRange(r) { range = r; keep("range", r); grp = defaultGroup(r); keep("group", grp); allRows = false; paintMain(); loadSide(seq); }
@@ -663,6 +721,14 @@ export function createDash(h) {
     if (my !== seq) return;
     cur = c; prev = p; paintSide();
   }
+  /* the newest hours by the minute: the Hour range, and the first row of Periods */
+  async function loadMinutes(fresh) {
+    const my = seq, g = await api("minutes" + qs(null, fresh)).catch(errObj);
+    if (my !== seq || g.error === "Signed out") return;
+    mins = g; MC = C && g.connected === true && g.s0 != null ? D.minuteCalc(g, C) : null;
+    paintControls(); paintPeriods();
+    if (range === "hour") { paintKpis(); paintChart(); paintCompare(); }
+  }
   async function load(fresh) {
     const my = ++seq, btn = $("refresh");
     btn.disabled = true; btn.setAttribute("aria-pressed", "true"); $("v-stats").classList.add("loading"); paintControls();
@@ -675,8 +741,10 @@ export function createDash(h) {
     if (hist.connected === true && !hist.live && hist.h0 != null) siteH0 = hist.h0;
     $("updated").textContent = hist.connected === true ? "Updated " + new Date(Date.parse(hist.at) || Date.now()).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "";
     if (!keep("group")) grp = defaultGroup(range);
+    MC = C && mins && mins.connected === true && mins.s0 != null ? D.minuteCalc(mins, C) : null;
     paintMain();
     loadSide(my, fresh);
+    loadMinutes(fresh);
     if (!gsc || fresh || Date.now() - gscAt > 3600e3) { const g = await api("search?range=16m" + (fresh ? "&fresh=1" : "")).catch(errObj); gsc = g; gscMap = null; gscAt = Date.now(); if (my === seq) { paintGsc(); paintCompare(); } }
     if (onLoaded) onLoaded(fresh);
   }
@@ -694,11 +762,40 @@ export function createDash(h) {
   $("d-compare-btn").addEventListener("click", () => { compare = !compare; keep("compare", compare ? "1" : "0"); paintControls(); paintChart(); });
   $("d-more").addEventListener("click", () => { allRows = !allRows; paintCompare(); });
   $("d-csv").addEventListener("click", downloadCsv);
+  /* the chart zooms with the wheel (around the pointer), moves with a drag (or a sideways scroll), and a double click or Reset shows the whole range */
+  let zraf = 0, drag = null, dragged = false;
+  const plotAt = (ev) => (ev.target && ev.target.closest ? ev.target.closest(".dplot") : null);
+  const rezoom = (z0, len) => {
+    if (!view || !zoom) return;
+    const t = view.total; len = Math.max(Math.min(4, t), Math.min(t, Math.round(len))); z0 = Math.max(0, Math.min(t - len, Math.round(z0)));
+    zoom.z0 = z0; zoom.z1 = z0 + len; zoom.all = len >= t; hideTip();
+    if (!zraf) zraf = setTimeout(() => { zraf = 0; paintChart(); }, 16);   // a timer, not an animation frame: a frame never comes while the tab is in the background
+  };
+  $("d-chart").addEventListener("wheel", (ev) => {
+    const plot = plotAt(ev); if (!plot || !view || !zoom || view.total < 5) return;
+    const len = zoom.z1 - zoom.z0, rect = plot.getBoundingClientRect(), fx = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+    if (ev.shiftKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {   // sideways: move
+      if (zoom.all) return;
+      ev.preventDefault(); rezoom(zoom.z0 + ((ev.deltaX || ev.deltaY) > 0 ? 1 : -1) * Math.max(1, Math.round(len * 0.1)), len); return;
+    }
+    if (ev.deltaY > 0 && zoom.all) return;   // everything is in view already: the page scrolls
+    ev.preventDefault();
+    const nl = Math.max(4, Math.min(view.total, ev.deltaY < 0 ? Math.floor(len * 0.8) : Math.ceil(len * 1.25))), at = zoom.z0 + fx * len;
+    rezoom(at - fx * nl, nl);
+  }, { passive: false });
+  $("d-chart").addEventListener("pointerdown", (ev) => { const plot = plotAt(ev); if (!plot || !zoom || zoom.all || ev.button !== 0) return; drag = { x: ev.clientX, z0: zoom.z0, len: zoom.z1 - zoom.z0, w: plot.getBoundingClientRect().width || 1, moved: false }; });
+  window.addEventListener("pointermove", (ev) => { if (!drag) return; const dx = ev.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true; if (drag.moved) rezoom(drag.z0 - Math.round(dx / drag.w * drag.len), drag.len); });
+  window.addEventListener("pointerup", () => { if (drag && drag.moved) { dragged = true; setTimeout(() => { dragged = false; }, 0); } drag = null; });
+  $("d-chart").addEventListener("click", (ev) => { if (dragged) { ev.stopPropagation(); ev.preventDefault(); } }, true);   // the end of a drag is not a click on a bar
+  const zoomOut = () => { if (zoom) { zoom.all = true; paintChart(); } };
+  $("d-chart").addEventListener("dblclick", (ev) => { if (plotAt(ev)) zoomOut(); });
+  $("d-zoom").addEventListener("click", zoomOut);
   $("refresh").addEventListener("click", () => load(true));
   // the sections fold; each remembers whether it was left open
   $("v-stats").querySelectorAll("details.fold[id]").forEach((d) => { const s = keep("fold-" + d.id); if (s === "1") d.open = true; else if (s === "0") d.open = false; d.addEventListener("toggle", () => keep("fold-" + d.id, d.open ? "1" : "0")); });
   // the numbers keep following the site: every 5 minutes while the tab is in view
   setInterval(() => { if (!document.hidden && !$("v-stats").hidden && hist) load(); }, 300e3);
+  setInterval(() => { if (!document.hidden && !$("v-stats").hidden && hist && range === "hour") loadMinutes(); }, 60e3);   // the Hour range follows by the minute
 
   return { load, repaint: () => { paintKpis(); paintForecast(); paintProj(); } };
 }

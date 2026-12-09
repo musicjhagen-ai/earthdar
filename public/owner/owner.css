@@ -432,3 +432,14 @@ table.periods td.sel { font-weight: 700; }
 #v-stats > .toolbar { gap: 10px 12px; margin-bottom: 12px; }
 #v-stats > .toolbar .tabs > button { min-width: 0; padding: 0 13px; }
 details.fold > summary h2 { flex: 1 1 8em; min-width: 8em; }
+
+/* ---------- Stats, round 4: bars are always a cut of the range; the wheel zooms the chart; the bar that holds now glows ---------- */
+.tabs > [hidden] { display: none; }
+.capd[hidden] { display: none; }
+.dplot { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.dplot.zoomed { cursor: grab; }
+.dplot.zoomed:active { cursor: grabbing; }
+.dcol.live { z-index: 1; }
+.dcol.live > i:not(.zero) { animation: live-glow 3.2s ease-in-out infinite; }
+@keyframes live-glow { 0%, 100% { box-shadow: 0 0 3px 0 rgba(47, 180, 87, .35); } 50% { box-shadow: 0 0 16px 4px rgba(47, 180, 87, .95), 0 0 3px 1px rgba(47, 180, 87, .9); } }
+@media (prefers-reduced-motion: reduce) { .dcol.live > i:not(.zero) { animation: none; box-shadow: 0 0 10px 2px rgba(47, 180, 87, .8); } }
