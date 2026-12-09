@@ -31,6 +31,7 @@ check(s.w28.cur != null && s.w28.prev === null, "no change shown when the period
 check(D.summary(days.slice(0, 5), "v").w7.cur === null, "no 7-day total before 7 full days");
 
 check(D.delta(120, 100).pct === 0.2 && D.pctText(D.delta(120, 100)) === "+20%" && D.pctText(D.delta(95, 100)) === "−5.0%", "change in percent");
+check(D.pctText(D.delta(305, 10)) === "30.5×" && D.pctText(D.delta(99, 10)) === "+890%", "ten times and more is shown as a multiple");
 check(D.delta(5, 0).pct === null && D.pctText(D.delta(5, 0)) === "new" && D.delta(5, null) === null, "no percent against zero or nothing");
 
 const weeks = D.group(days, "week"), months = D.group(days, "month");

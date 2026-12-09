@@ -54,6 +54,7 @@ export function delta(cur, prev) {
 export function pctText(d, digits) {
   if (!d) return "";
   if (d.pct == null) return d.abs ? "new" : "±0%";
+  if (d.pct >= 9) { const x = 1 + d.pct; return (x < 100 ? x.toFixed(1) : Math.round(x).toLocaleString("en-US")) + "×"; }   // ten times and more reads better as a multiple: 30.5× (not +2,950%)
   const p = d.pct * 100, a = Math.abs(p), t = a >= 999.5 ? Math.round(a).toLocaleString("en-US") : a < 10 && digits !== 0 ? a.toFixed(1) : String(Math.round(a));
   return (Number(t.replace(/,/g, "")) === 0 ? "±" : p > 0 ? "+" : "−") + t + "%";
 }

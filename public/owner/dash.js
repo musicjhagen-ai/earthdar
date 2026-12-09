@@ -432,7 +432,7 @@ export function createDash(h) {
     row("Sampling", !ok ? "–" : hist.sampling > 1.02 ? "Cloudflare read 1 in " + hist.sampling.toFixed(2) + " page loads of the newest days and scaled up" : "Every page load of the newest days was read");
     row("History", !ok || hist.h0 == null ? "–" : "Since " + longDay(D.localDay(hist.h0 * D.HOUR)) + (hist.live ? " (filtered: the last 13 weeks, read live)" : ", saved for good" + (hist.more ? " (older weeks still loading)" : "")));
     const load = cur && cur.connected === true && cur.load ? S.loadMs(cur.load.p50) : null;
-    row("Median page load", load == null ? "–" : S.msText(load) + (win ? " · " + periodLabel() : ""));
+    row("Median page load", load == null ? "–" : S.msText(load) + (win ? " · " + periodLabel() : "") + (cur.parts > 1 ? ", average of the " + cur.parts + " weekly medians" : ""));
     row("Google", "Search Console, Pacific days; the newest 2 days are left out until Google finishes them");
     row("Forecast", "Level x growth x weekday, every input listed under the forecast table");
   }
@@ -443,13 +443,34 @@ export function createDash(h) {
   function press(id, attr, value) { $(id).querySelectorAll("[" + attr + "]").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value))); }
   function paintControls() { press("d-metric", "data-metric", metric); press("d-period", "data-period", period); press("d-group", "data-group", grp); }
   const qs = (extra, fresh) => { const q = new URLSearchParams(extra || {}); for (const [k, v] of filters) q.set(k, v); if (fresh) q.set("fresh", "1"); const t = q.toString(); return t ? "?" + t : ""; };
+  /* The tables of a window, read a week at a time and added up: Cloudflare samples a long range harder (a 28-day read keeps about 1 page load in 10,
+     a 7-day read nearly all), so four weekly reads are more exact than one 28-day read. Over 28 days: four equal pieces. */
+  async function statsWindow(fromH, toH, fresh) {
+    const days = (toH - fromH) / 24, step = (days <= 28 ? 7 : Math.ceil(days / 4)) * 24, parts = [];
+    for (let a = fromH; a < toH; a += step) parts.push(api("stats" + qs({ fromH: a, toH: Math.min(toH, a + step) }, fresh)).catch(errObj));
+    const got = await Promise.all(parts), bad = got.find((g) => g.connected !== true);
+    if (bad) return bad;
+    const out = { connected: true, total: { n: 0, v: 0, s: null }, hours: [], tables: {}, errors: {}, load: null, parts: got.length }, by = {}; let lw = 0, ln = 0;
+    for (const g of got) {
+      const m = S.scaleMode(g), t = S.sum(g.hours || [], m);
+      out.total.n += t.n; out.total.v += t.v;
+      for (const r of g.hours || []) { const e = S.est(r, m); out.hours.push({ t: r.t, n: e.n, v: e.v, s: null }); }
+      for (const [dim, rows] of Object.entries(g.tables || {})) {
+        if (!rows) continue;
+        const map = by[dim] || (by[dim] = new Map());
+        for (const r of rows) { const e = S.est(r, m), c = map.get(r.k) || { k: r.k, n: 0, v: 0, s: null }; c.n += e.n; c.v += e.v; map.set(r.k, c); }
+      }
+      Object.assign(out.errors, g.errors || {});
+      if (g.load && g.load.p50 != null) { const w = g.load.n || t.n || 1; lw += S.loadMs(g.load.p50) * w; ln += w; }
+    }
+    for (const [dim, map] of Object.entries(by)) out.tables[dim] = [...map.values()];
+    if (ln) out.load = { p50: lw / ln, n: ln };
+    return out;
+  }
   async function loadSide(my, fresh) {
     win = windowOf(); cur = null; prev = null; paintSide();
     if (!win) { cur = hist && hist.connected !== true ? hist : { connected: true, tables: {}, hours: [], total: { n: 0, v: 0, s: null } }; paintSide(); return; }
-    const [c, p] = await Promise.all([
-      api("stats" + qs({ fromH: win.fromH, toH: win.toH }, fresh)).catch(errObj),
-      win.hasPrev ? api("stats" + qs({ fromH: win.prevFromH, toH: win.fromH }, fresh)).catch(errObj) : Promise.resolve(null),
-    ]);
+    const [c, p] = await Promise.all([statsWindow(win.fromH, win.toH, fresh), win.hasPrev ? statsWindow(win.prevFromH, win.fromH, fresh) : Promise.resolve(null)]);
     if (my !== seq) return;
     cur = c; prev = p; paintSide();
   }
