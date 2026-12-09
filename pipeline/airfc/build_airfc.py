@@ -104,6 +104,25 @@ def retrieve(dataset, req, work):
     return [path]
 
 
+def combine(dss):
+    """one dataset from the downloaded files: CAMS splits a long request by lead time (0-48 h and 51-96 h come as two files with the same
+    variables), so files with the same variables are joined along their time dimension in time order, then different variables are merged"""
+    groups = {}
+    for x in dss:
+        groups.setdefault(tuple(sorted(x.data_vars)), []).append(x)
+    parts = []
+    for g in groups.values():
+        if len(g) == 1:
+            parts.append(g[0]); continue
+        v0 = g[0][next(iter(g[0].data_vars))]
+        tdim = next((d for d in v0.dims if not d.startswith("lat") and not d.startswith("lon") and d != "level"), None)
+        if tdim is None:
+            parts.extend(g); continue
+        g = sorted(g, key=lambda x: x[tdim].values[0] if tdim in x.coords else 0)
+        parts.append(xr.concat(g, dim=tdim, data_vars="minimal", coords="minimal", compat="override", join="override"))
+    return parts[0] if len(parts) == 1 else xr.merge(parts, compat="override", join="override")
+
+
 def find_var(ds, names):
     for v in ds.data_vars:
         text = (v + " " + str(ds[v].attrs.get("long_name", "")) + " " + str(ds[v].attrs.get("species", ""))).lower()
@@ -186,7 +205,7 @@ def build(kind, out, skip, day):
             print("run %s not available: %s" % (run_id, e))
     if not run:
         raise SystemExit("no CAMS run available")
-    ds = xr.merge([xr.open_dataset(f) for f in files], compat="override", join="override")
+    ds = combine([xr.open_dataset(f) for f in files])
     print("variables:", {v: dict(ds[v].sizes) for v in ds.data_vars})
 
     vals, rg = {}, None
