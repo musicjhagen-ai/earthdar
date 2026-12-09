@@ -6,13 +6,14 @@
 // (the NOAA solar position of public/js/aurora-calc.js) and the time difference to nine world cities. The clock changes are those of the year of the build.
 import { CITIES } from "./cities.js";
 import { fitText, esc } from "./events.js";
+import { pairsOf, pairSlug, PAIR_CITIES } from "./timediff-pairs.js";
 
-export const TIME_DIRS = ["time"];
-const YEAR = new Date().getUTCFullYear();
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const H12 = new Set(["US", "CA", "AU", "NZ"]);   // countries that tell time in 12 hours
+export const TIME_DIRS = ["time", "time-difference"];
+export const YEAR = new Date().getUTCFullYear();
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const H12 = new Set(["US", "CA", "AU", "NZ"]);   // countries that tell time in 12 hours
 const SHORT = { "United Kingdom": "UK", "United Arab Emirates": "UAE", "South Korea": "S. Korea", "The Netherlands": "Netherlands" };
-const label = (c) => c.name + ", " + (c.cc === "US" && c.region ? c.region : SHORT[c.country] || c.country);
+export const label = (c) => c.name + ", " + (c.cc === "US" && c.region ? c.region : SHORT[c.country] || c.country);
 const path = (c) => "/time/" + c.slug;
 const bySlug = Object.fromEntries(CITIES.map((c) => [c.slug, c]));
 // the cities the table compares with (their zones; shown by these names)
@@ -21,14 +22,14 @@ export const WORLD = [["New York", "America/New_York"], ["Los Angeles", "America
 
 /* ---------- the zone data, from Intl ---------- */
 const dtf = {};
-function offsetMin(tz, ms) {
+export function offsetMin(tz, ms) {
   const f = dtf[tz] || (dtf[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));
   const o = {}; for (const p of f.formatToParts(new Date(ms))) o[p.type] = +p.value;
   return Math.round((Date.UTC(o.year, o.month - 1, o.day, o.hour % 24, o.minute, o.second) - Math.floor(ms / 1000) * 1000) / 60000);
 }
-const MIN = 60000;
+export const MIN = 60000;
 const ZONES = {};
-function zone(tz) {
+export function zone(tz) {
   if (ZONES[tz]) return ZONES[tz];
   const t0 = Date.UTC(YEAR, 0, 1), t1 = Date.UTC(YEAR + 1, 0, 1), changes = [];
   let prevT = t0, prev = offsetMin(tz, t0);
@@ -48,21 +49,21 @@ function zone(tz) {
   return (ZONES[tz] = { tz, std, changes, longName });
 }
 
-const utc = (m) => "UTC" + (m < 0 ? "-" : "+") + Math.floor(Math.abs(m) / 60) + (Math.abs(m) % 60 ? ":" + String(Math.abs(m) % 60).padStart(2, "0") : "");
+export const utc = (m) => "UTC" + (m < 0 ? "-" : "+") + Math.floor(Math.abs(m) / 60) + (Math.abs(m) % 60 ? ":" + String(Math.abs(m) % 60).padStart(2, "0") : "");
 const hours = (m) => { const a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return (h ? h + " h" : "") + (h && r ? " " : "") + (r ? r + " min" : "") || "0 h"; };
-const hmWord = (m) => { const a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return h && !r ? h + (h === 1 ? " hour" : " hours") : (h ? h + " h " : "") + r + " min"; };
-const dayOf = (c, at, from) => { const d = new Date(at + from * MIN); return MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear(); };
-const wall = (c, at, from) => {
+export const hmWord = (m) => { const a = Math.abs(m), h = Math.floor(a / 60), r = a % 60; return h && !r ? h + (h === 1 ? " hour" : " hours") : (h ? h + " h " : "") + r + " min"; };
+export const dayOf = (c, at, from) => { const d = new Date(at + from * MIN); return MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear(); };
+export const wall = (c, at, from) => {
   const d = new Date(at + from * MIN), h = d.getUTCHours(), m = String(d.getUTCMinutes()).padStart(2, "0");
   return H12.has(c.cc) ? ((h % 12) || 12) + ":" + m + " " + (h < 12 ? "AM" : "PM") : String(h).padStart(2, "0") + ":" + m;
 };
 
 /** the sentences about the clock changes of the year */
-function changesText(c, Z) {
+export function changesText(c, Z) {
   if (!Z.changes.length) return "";
   return Z.changes.map((x) => "On " + dayOf(c, x.at, x.from) + " at " + wall(c, x.at, x.from) + " local time, clocks go " + (x.to > x.from ? "forward " : "back ") + hmWord(x.to - x.from) + ", from " + utc(x.from) + " to " + utc(x.to) + ".");
 }
-function dstWord(c, Z) {
+export function dstWord(c, Z) {
   if (!Z.changes.length) return "No. " + c.name + " stays on " + utc(Z.std) + " all year, and its clocks do not change in " + YEAR + ".";
   const hi = Math.max(...Z.changes.flatMap((x) => [x.from, x.to]));
   return "Yes. " + c.name + " is on " + utc(Z.std) + " in standard time and " + utc(hi) + " in daylight saving time. " + changesText(c, Z).join(" ");
@@ -72,6 +73,7 @@ const stdDiff = (a, b) => {
   return d === 0 ? "the same time as" : hmWord(d) + (d > 0 ? " ahead of" : " behind");
 };
 
+const Z0 = (c) => zone(c.tz).std;
 const diffShort = (d) => (d === 0 ? "same time" : hmWord(d) + (d > 0 ? " ahead" : " behind"));
 
 function copy(c) {
@@ -121,6 +123,11 @@ function cityPage(c, h) {
   ], 155);
   const near = (c.near || []).map((s) => bySlug[s]).filter(Boolean).map((q) => ({ html: '<a class="tile" href="' + path(q) + '" title="' + esc("Current time in " + label(q)) + '" data-tz="' + esc(q.tz) + '" data-h12="' + (H12.has(q.cc) ? 1 : 0) + '"><span class="tag">' + esc(utc(zone(q.tz).std)) + '</span><span class="name">' + esc(q.name) + "</span></a>" }));
   const tz = h.pageBySlugLocal("time-zones");
+  // the time difference pages of the city (when it has them), or else the meeting planner opened on it
+  const mine = pairsOf(c.slug).map(([a, b]) => (a.slug === c.slug ? b : a)).slice(0, 8);
+  const diff = mine.length
+    ? mine.map((o) => { const [a, b] = PAIR_CITIES.indexOf(c) < PAIR_CITIES.indexOf(o) ? [c, o] : [o, c]; return { href: "/time-difference/" + pairSlug(a, b), name: o.name, tag: diffShort(Z0(c) - Z0(o)), title: "Time difference between " + c.name + " and " + o.name }; })
+    : ["new-york-city", "london", "tokyo"].map((s) => bySlug[s]).map((o) => ({ href: "/meeting-planner?c=" + c.slug + "," + o.slug, name: o.name, tag: diffShort(Z0(c) - Z0(o)), title: "Meeting planner: " + c.name + " and " + o.name }));
   const related = [{ href: "/time/cities", name: "Time by City", tag: "All cities", title: "Current time in " + CITIES.length + " cities" }]
     .concat(["time-zones", "day-night", "sunrise-sunset-moon", "distance-between-cities"].map((s) => h.pageBySlugLocal(s)).filter(Boolean).map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })));
   const slug = "time/" + c.slug;
@@ -130,7 +137,7 @@ function cityPage(c, h) {
       slug, title: "Current Time in " + c.name, seoTitle, description, cat: "earth", layers: ["timezones"], extras: ["daynight"], ads: true,
       view: { center: [c.lon, c.lat], zoom: 3.4 }, params: {}, og: "time-zones", ogAlt: "Current time in " + L + " on Earthdar",
       crumbs: [["Earth", "/earth"], [tz ? tz.menu : "Time Zones", "/time-zones"]], about: d.about, faq: d.faq,
-      lists: [{ id: "nearby", title: "Time in nearby cities", items: near }].filter((l) => l.items.length), related, topHtml: card(c, d),
+      lists: [{ id: "nearby", title: "Time in nearby cities", items: near }, { id: "timediff", title: "Time difference", items: diff }].filter((l) => l.items.length), related, topHtml: card(c, d),
       aboutLd: { "@type": "Place", name: c.name, geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon }, address: { "@type": "PostalAddress", addressRegion: c.region || undefined, addressCountry: c.cc } },
     },
   };
@@ -172,5 +179,5 @@ export function timezonePages(h) {
 /** the strip of links under the time zone map: the hub and the biggest cities */
 export function timezoneLinks(slug, linksHtml) {
   if (slug !== "time-zones") return "";
-  return linksHtml([["/time/cities", "Time by City"]].concat(CITIES.slice().sort((a, b) => b.pop - a.pop).slice(0, 5).map((c) => [path(c), label(c)])), "Cities");
+  return linksHtml([["/time/cities", "Time by City"], ["/meeting-planner", "Meeting Planner"], ["/time-difference", "Time Difference"]].concat(CITIES.slice().sort((a, b) => b.pop - a.pop).slice(0, 5).map((c) => [path(c), label(c)])), "Cities");
 }

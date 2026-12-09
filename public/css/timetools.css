@@ -1,0 +1,89 @@
+/* Time and unit tools (src/timediff-pages.js): the meeting planner grid, the time difference pages and the weather unit converter. Same look as the rest: sky blue, black rules, square. */
+body:has(.mp), body:has(.wc) { --mp-work: #2fb457; --mp-edge: #bfe9a8; --mp-night: #c9d2da; }
+body:has(.mp) .stage, body:has(.wc) .stage { height: clamp(260px, 36vh, 380px); min-height: 260px; }
+@media (max-width: 640px) { body:has(.mp) .stage, body:has(.wc) .stage { height: 260px; } }
+/* ---------- the planner ---------- */
+.mp-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 12px 0 8px; }
+.mp-add { position: relative; flex: 1 1 220px; max-width: 420px; }
+.mp-bar input, .mp-bar button { min-height: 44px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 400 .95rem/1 var(--font-mono); padding: 0 12px; border-radius: 0; }
+.mp-add input { width: 100%; }
+.mp-bar button { cursor: pointer; font: 700 1rem/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; background: var(--sky-2); }
+.mp-bar button:hover { background: var(--green-hover); }
+#mp-list { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: var(--paper); border: 1px solid var(--ink); border-top: 0; max-height: 330px; overflow: auto; }
+#mp-list li { padding: 10px 12px; cursor: pointer; font: 400 .9rem/1.2 var(--font-mono); border-top: 1px solid var(--sky-2); overflow-wrap: anywhere; }
+#mp-list li b { font-family: var(--font-head); letter-spacing: .04em; font-size: 1rem; }
+#mp-list li span { opacity: .7; }
+#mp-list li.on, #mp-list li:hover { background: var(--green-hover); }
+.mp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.chip { display: inline-flex; align-items: stretch; border: 1px solid var(--ink); background: var(--paper); max-width: 100%; }
+.chip.first { background: var(--sky-2); }
+.chip button { min-height: 40px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font: 700 1rem/1 var(--font-head); letter-spacing: .06em; padding: 0 10px; }
+.chip button.nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip button.x { border-left: 1px solid var(--ink); font-size: 1.25rem; padding: 0 12px; }
+.chip button:hover:not(:disabled) { background: var(--green-hover); }
+.chip button:disabled { opacity: .35; cursor: default; }
+.chip i { align-self: center; font: 400 .78rem/1 var(--font-mono); font-style: normal; opacity: .75; padding-right: 8px; white-space: nowrap; }
+.mp-best { margin: 4px 0 10px; font: 400 .95rem/1.45 var(--font-mono); overflow-wrap: anywhere; }
+.mp-best strong { font: 700 1.05rem/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; margin-right: 4px; }
+.mp-grid { max-width: 100%; }
+.mp-t { border-collapse: collapse; width: 100%; table-layout: fixed; background: var(--paper); font: 500 .8rem/1.1 var(--font-mono); }
+.mp-t th, .mp-t td { border: 1px solid var(--ink); text-align: center; padding: 0; }
+.mp-t small { display: block; font-size: .58rem; line-height: 1; opacity: .8; }
+.mp-t td.w, .mp-key .w { background: var(--mp-work); }
+.mp-t td.e, .mp-key .e { background: var(--mp-edge); }
+.mp-t td.n, .mp-key .n { background: var(--mp-night); color: #3a4650; }
+.mp-t td.best { box-shadow: inset 0 0 0 3px var(--ink); font-weight: 700; }
+.mp-h th { width: 124px; padding: 6px 8px; text-align: left; background: var(--sky-2); }
+.mp-h th .n { display: block; font: 700 .95rem/1.15 var(--font-head); letter-spacing: .04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-h th .u { display: block; font: 400 .66rem/1.2 var(--font-mono); opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-h td { height: 44px; }
+.mp-v th { padding: 6px 2px; background: var(--sky-2); font: 700 .8rem/1.1 var(--font-head); letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; }
+.mp-v td { height: 30px; font-size: .78rem; }
+.mp-v tr.best td { box-shadow: inset 0 3px 0 var(--ink), inset 0 -3px 0 var(--ink); font-weight: 700; }
+.mp-v tr.best td:first-child { box-shadow: inset 3px 3px 0 var(--ink), inset 0 -3px 0 var(--ink); }
+.mp-v tr.best td:last-child { box-shadow: inset -3px 3px 0 var(--ink), inset 0 -3px 0 var(--ink); }
+.mp-key { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0 0; padding: 0; font: 400 .8rem/1 var(--font-mono); }
+.mp-key li { padding: 6px 10px; border: 1px solid var(--ink); }
+.mp-key .b { background: var(--paper); box-shadow: inset 0 0 0 3px var(--ink); }
+/* ---------- a pair page ---------- */
+.tt-clocks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0; }
+.tt-c { border: 1px solid var(--ink); background: var(--paper); padding: 10px 12px; min-width: 0; }
+.tt-c h3 { margin: 0 0 2px; font: 700 1.1rem/1.2 var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
+.tt-clock { font: 700 clamp(1.5rem, 5.4vw, 2.6rem)/1.2 var(--font-head); letter-spacing: .03em; font-variant-numeric: tabular-nums; min-height: 1.2em; white-space: nowrap; }
+.tt-date { margin: 0; font: 400 .8rem/1.35 var(--font-mono); overflow-wrap: anywhere; }
+.tt-now { margin: 10px 0 8px; font: 500 1rem/1.4 var(--font-mono); }
+.tt-link { margin: 0 0 6px; }
+.tt-link .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); background: var(--sky-2); font: 700 1rem/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.tt-link .btn:hover { background: var(--green-hover); }
+@media (max-width: 640px) { .tt-clocks { grid-template-columns: 1fr; } .below .tt .tz-cmp td, .below .tz-cmp td { overflow-wrap: anywhere; } }
+/* ---------- the weather unit converter ---------- */
+.wc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
+.wc-box { margin: 0; padding: 8px 12px 12px; border: 1px solid var(--ink); background: var(--paper); min-width: 0; }
+.wc-box legend { padding: 0 6px; font: 700 1rem/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; }
+.wc-fs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wc-f { display: flex; flex-direction: column; gap: 3px; min-width: 0; font: 400 .8rem/1.2 var(--font-mono); }
+.wc-f input, .wc-f select { min-height: 44px; width: 100%; min-width: 0; border: 1px solid var(--ink); background: var(--sky); color: var(--ink); font: 500 1rem/1 var(--font-mono); padding: 0 8px; border-radius: 0; }
+.wc-f .u { font: 500 1rem/1 var(--font-mono); }
+.wc-note { grid-column: 1 / -1; margin: 2px 0 0; font: 700 1rem/1.3 var(--font-head); letter-spacing: .06em; min-height: 1.3em; }
+.wc-calc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; margin: 10px 0; }
+.wc-in { display: grid; gap: 8px; }
+.wc-in .wc-f { display: grid; grid-template-columns: 90px 1fr 86px; align-items: center; gap: 8px; }
+.wc-in .wc-f > .u { text-align: center; }
+.wc-out { display: grid; gap: 8px; margin: 0; }
+.wc-out div { border: 1px solid var(--ink); background: var(--paper); padding: 8px 12px; }
+.wc-out dt { font: 700 .95rem/1.2 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+.wc-out dd { margin: 0; font: 700 clamp(1.5rem, 5vw, 2.1rem)/1.2 var(--font-head); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .wc-calc { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .wc-in .wc-f { grid-template-columns: 76px 1fr 78px; } }
+@media (max-width: 520px) {
+  .chip { flex: 1 1 calc(50% - 4px); min-width: 0; }
+  .chip button.nm { flex: 1 1 auto; min-width: 0; text-align: left; padding: 0 6px; font-size: .9rem; }
+  .chip i { font-size: .68rem; padding-right: 4px; }
+  .chip button.x { padding: 0 10px; }
+}
+@media (max-width: 640px) {
+  .below .tt-tbl th, .below .tt-tbl td { padding: 6px 5px; }
+  .below .tt-tbl th[scope="row"] { width: 24%; font-size: .74rem; letter-spacing: .02em; }
+  .below .tt-tbl td { font-size: .72rem; }
+  .below .tt-tbl thead th { font-size: .8rem; letter-spacing: .02em; }
+}

@@ -43,6 +43,7 @@ import { belowHtml, backlinks, extremesHub, HUB } from "./src/seasonal-pages.js"
 import { satCityPages, satSitemapItems, satLinks } from "./src/sat-pages.js";   // the visible-pass pages: /satellite-passes/<city> (the hub and /starlink-train are catalog pages)
 import { CAMERAS } from "./src/cameras.js";   // speed camera and license plate camera pages: the layers, the BACKLINKS
 import { cameraPages, cameraLinks, CAMERA_DIRS } from "./src/cameras-pages.js";   // /speed-cameras/<city>, /license-plate-cameras/<city> and their hubs
+import { timediffPages } from "./src/timediff-pages.js";   // the meeting planner, /time-difference/<a>-<b>, the weather unit converter
 import { timezonePages, timezoneLinks, TIME_DIRS } from "./src/timezone-pages.js";
 import { astroPages, astroLinks, ASTRO_DIRS } from "./src/astro-pages.js";   // /sunrise-sunset/<city>, /sky-tonight/<city>, /fishing-times/<city> and their hubs   // /time/<city> and the hub /time/cities
 import { createI18n } from "./i18n/build.mjs";   // translated copies of the pages in the scope of i18n/config.mjs (public/<lang>/...), hreflang links, language menu
@@ -614,6 +615,7 @@ put("solar-eclipses/upcoming.html", hubPage("solar-eclipses/upcoming", eclipseHu
 { const cp = cameraPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of cp.files) put(rel, html); CAMERA_SITEMAP = cp.sitemap; }
 // the current time city pages and their hub (src/timezone-pages.js)
 { const tp = timezonePages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of tp.files) put(rel, html); TIME_SITEMAP = tp.sitemap; }
+{ const dp = timediffPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of dp.files) put(rel, html); TIME_SITEMAP = TIME_SITEMAP.concat(dp.sitemap); }   // src/timediff-pages.js
 { const ap = astroPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }, OUT); for (const [rel, html] of ap.files) put(rel, html); ASTRO_SITEMAP = ap.sitemap; }   // src/astro-pages.js
 { const gp = gardenPages({ renderMap, head, tpl, fill, catTabs, pageBySlugLocal, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of gp.files) put(rel, html); GARDEN_SITEMAP = gp.sitemap; }   // src/garden-pages.js
 { const tp = techPages({ tpl, fill, catTabs, head, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of tp.files) put(rel, html); TECH_SITEMAP = tp.sitemap; }   // src/tech-pages.js
