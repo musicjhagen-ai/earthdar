@@ -345,6 +345,7 @@ export function chanceAbove(v, x) {
   const z = PCT_Z[i] + (lx - ln[i]) / (ln[i + 1] - ln[i]) * (PCT_Z[i + 1] - PCT_Z[i]);
   return 1 - PHI(z);
 }
+const DAMP = 0.95;   // the trend keeps 95% of itself each day (half-life about 14 days)
 export function demandForecast(days, today, opts = {}) {
   const horizon = opts.horizon || 365, n = days.length;
   if (n < FORECAST_MIN_DAYS) return null;
@@ -359,7 +360,7 @@ export function demandForecast(days, today, opts = {}) {
     const M = opts.mult;
     const y7 = flat.slice(-7).map((v) => Math.log(v + 1)), k7 = y7.length, mx7 = (k7 - 1) / 2, my7 = y7.reduce((p, q) => p + q, 0) / k7;
     let sxy = 0, sxx = 0; y7.forEach((v, i) => { sxy += (i - mx7) * (v - my7); sxx += (i - mx7) * (i - mx7); });
-    const r7 = Math.max(0, Math.min(Math.LN2 / 2, sxx ? sxy / sxx : 0));
+    const r7 = Math.max(-Math.LN2 / 2, Math.min(Math.LN2 / 2, sxx ? sxy / sxx : 0));   // signed: the last 7 days' growth or loss a day (log slope); a fall pulls the line down
     // the starting level: where the line through the last 7 days ends (log scale), not the last day alone, so one unusual day does not lift or sink the whole year
     const fit = Math.exp(my7 + (sxx ? sxy / sxx : 0) * mx7) - 1, v0 = fit > 0 ? fit : flat.reduce((p, q) => p + q, 0) / flat.length || 1;
     // two phases, both Gompertz curves in log (fast early rise, long tail), from yesterday's level on yesterday's slope:
@@ -381,11 +382,18 @@ export function demandForecast(days, today, opts = {}) {
     // five scenarios: poor, low, expected, good, great (the page-by-page ceilings: poor and low the slow ones, expected the typical page, good and great the best tenth)
     const pPoor = path(PLATEAU.poor, M.poor || M.lo || M.med, r7 / 3), pLo = path(PLATEAU.lo, M.lo || M.med, r7 / 2), pm = path(PLATEAU.med, M.exp || M.med, r7),
       pHi = path(PLATEAU.hi, M.med, r7), pGr = path(PLATEAU.great, M.hi || M.med, r7);
-    const med = pm.arr, lo = pLo.arr.map((v, d) => Math.min(v, med[d])), hi = pHi.arr.map((v, d) => Math.max(v, med[d]));
-    const poor = pPoor.arr.map((v, d) => Math.min(v, lo[d])), great = pGr.arr.map((v, d) => Math.max(v, hi[d]));
+    // The expected line is a damped-trend forecast, the standard method (Gardner and McKenzie 1985; Hyndman and Athanasopoulos, "Forecasting: Principles and Practice", ETS(A,Ad,N)),
+    // run on log visits: today's level is the line through the last 7 days, the trend is that line's slope (growth or loss a day), and the trend fades by DAMP each day, so the
+    // line follows the last week's direction and flattens over a few weeks. It cannot pass the page-by-page plateau (pm.K), which only caps it.
+    const damp = (t) => r7 * DAMP * (1 - Math.pow(DAMP, t)) / (1 - DAMP);
+    const med = Array.from({ length: horizon }, (_, d) => { const t = d + 1, f = Math.exp(gL * t) * S(dayAt(d)); return Math.max(0, Math.min(v0 * Math.exp(damp(t)) * f, pm.K * f)); });
+    // the low side keeps the scenarios' own spread below the expected line (low and poor as a share of the plateau curve), the high side is the growth scenario or the line itself
+    const lo = med.map((m, d) => m * Math.min(1, pLo.arr[d] / Math.max(1e-9, pm.arr[d])));
+    const hi = pHi.arr.map((v, d) => Math.max(v, med[d]));
+    const poor = med.map((m, d) => Math.min(lo[d], m * Math.min(1, pPoor.arr[d] / Math.max(1e-9, pm.arr[d])))), great = pGr.arr.map((v, d) => Math.max(v, hi[d]));
     return {
       med, lo, hi, poor, great,
-      params: { weekNow: Math.exp(r7 * 7) - 1, weekMeasured: base.params.weekMeasured, days: 7, level: v0, pages: true, ceiling: (M.exp || M.med)[(M.exp || M.med).length - 1],
+      params: { phi: DAMP, weekNow: Math.exp(r7 * 7) - 1, weekMeasured: base.params.weekMeasured, days: 7, level: v0, pages: true, ceiling: (M.exp || M.med)[(M.exp || M.med).length - 1],
         plateau: { poor: pPoor.K, lo: pLo.K, med: pm.K, hi: pHi.K, great: pGr.K }, t90: pm.t90 },
     };
   }

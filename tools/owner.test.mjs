@@ -564,13 +564,17 @@ test("demand projection: click rates, search lift, search share, seasons and the
   assert.equal(SL.demandForecast([1, 2], today, {}), null);
 });
 
-test("two-phase projection: keeps the current slope, then climbs for a year toward the research plateau", () => {
-  const days = [...Array(53).fill(0), 10, 10, 20, 20, 50, 60, 140], K = Array.from({ length: 366 }, () => 2);
-  const F = SL.demandForecast(days, new Date("2026-12-07"), { horizon: 366, mult: { lo: K, med: K, hi: K }, age: 5 });
-  assert.ok(F.med[6] > 140 * 1.5, "the first week keeps rising fast (from the 7-day trend line)");
-  assert.ok(F.med[180] > F.med[30] * 2 && F.med[350] > F.med[180], "still rising after month 1 and month 6");
-  assert.ok(F.med[350] > 140 * 6 && F.med[350] < 140 * 14, "about 10x at a year (the expected line)");
-  assert.ok(F.lo[350] < F.med[350] && F.med[350] < F.hi[350], "band the right way round");
+test("damped trend: follows the last 7 days up or down, then flattens, capped by the plateau", () => {
+  const K = Array.from({ length: 366 }, () => 2), run = (days) => SL.demandForecast(days, new Date("2026-12-07"), { horizon: 366, mult: { lo: K, med: K, hi: K }, age: 5 });
+  const up = run([...Array(53).fill(0), 10, 10, 20, 20, 50, 60, 140]);
+  assert.ok(up.med[6] > 140 * 1.5, "the first week keeps rising fast (from the 7-day trend line)");
+  assert.ok(up.med[60] / up.med[30] < 1.1 && up.med[350] / up.med[60] < 1.2, "the trend fades: nearly flat after the first weeks");
+  assert.ok(up.lo[350] <= up.med[350] && up.med[350] <= up.hi[350], "band the right way round");
+  const down = run([...Array(53).fill(0), 300, 280, 250, 220, 200, 180, 160]);
+  assert.ok(down.med[6] < 160 * 0.8, "a week of falling visits pulls the line down, not up: " + down.med[6]);
+  assert.ok(down.med[60] < down.med[0] && down.params.weekNow < 0, "the loss shows as a negative weekly rate");
+  const flat = run([...Array(53).fill(0), 200, 205, 198, 202, 200, 199, 201]);
+  assert.ok(Math.abs(flat.med[30] / 201 - 1) < 0.1, "a flat week stays flat");
 });
 
 test("five scenarios: ordered, with a chance that follows them", () => {
