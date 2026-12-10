@@ -165,17 +165,23 @@ export function summary(days, m) {
 }
 
 /* ---------- the forecast ----------
-   Deliberately simple, so that every number can be checked by hand:
-     level     where the site stands now: a weighted average of the complete days, the newest counting most (yesterday 40%, the day before 24%, ...)
+   Deliberately simple, so that every number can be checked by hand. A damped trend (Holt's method with Gardner and McKenzie's damping), so that growth
+   goes on and then levels off, instead of dropping back toward an average that trails the climb:
      weekdays  from 28 complete days on, each weekday's usual share of its week (before that every weekday counts the same)
-     growth    the last 7 complete days against the 7 before, as a rate per week; held between -25% and +10% a week; without 14 complete days: 0
-     fade      the weekly rate shrinks by 10% every week, so growth (or a fall) levels off instead of compounding forever
-     range     Low and High use the weekly rate minus and plus `spread` (7 points with under 28 days of history, 5 after)
+     level     where the site stands now, found day by day over the last 56 complete days (each divided by its weekday's share): the newest day counts most
+               (a half while the site is under 28 days old, 30% after)
+     trend     visits added a day, smoothed the same way from the level's change; held between -8% and +15% of the level a day
+     ahead     day d = level + trend x (0.9 + 0.9^2 + ... + 0.9^d): each day adds 90% of what the one before added, so a rise goes on and flattens out at
+               about 9 x the trend above the level (a fall the same way), then x the weekday's share
+     range     Low and High: 0.35 and 1.65 times the trend (the other way round for a fall), and the level times e^(+-spread), the spread being
+               5 points a week, each week's share 10% smaller than the one before
    Nothing here knows about seasons, news or Google updates: the range is the honest part. */
-export const MODEL = { alpha: 0.4, capUp: 0.10, capDown: -0.25, spread: 0.05, spreadEarly: 0.07, fade: 0.9, minDays: 7, trendDays: 14, seasonDays: 28 };
+export const MODEL = { alpha: 0.5, beta: 0.3, alphaLate: 0.3, betaLate: 0.1, phi: 0.9, trendUp: 0.15, trendDown: -0.08, lowShare: 0.35, highShare: 1.65, spread: 0.05, spreadEarly: 0.05, fade: 0.9, minDays: 7, trendDays: 14, seasonDays: 28, window: 56 };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
-/** vals: the complete days in order, the last one being day `lastKey`. Returns null with fewer than 7 days. */
+/** vals: the complete days in order, the last one being day `lastKey`. Returns null with fewer than 7 days.
+    { lo, mid, hi: a number a day from the day after lastKey; level, trend (a day, now), gObs (the last 7 days against the 7 before; null under 14 days),
+      g (the first week's rate the trend gives), spread, seasonal, f, n, lastKey } */
 export function forecast(vals, lastKey, horizon = 365) {
   const n = vals.length;
   if (n < MODEL.minDays) return null;
@@ -186,18 +192,25 @@ export function forecast(vals, lastKey, horizon = 365) {
     for (let i = n - 28; i < n; i++) { s[wd(i)] += vals[i]; tot += vals[i]; }
     if (tot > 0) { for (let w = 0; w < 7; w++) f[w] = clamp(s[w] / (tot / 7), 0.4, 2.5); seasonal = true; }
   }
-  const a = MODEL.alpha, start = Math.max(0, n - 14);
-  let level = vals[start] / f[wd(start)];
-  for (let i = start + 1; i < n; i++) level = a * (vals[i] / f[wd(i)]) + (1 - a) * level;
+  const late = n >= MODEL.seasonDays, a = late ? MODEL.alphaLate : MODEL.alpha, b = late ? MODEL.betaLate : MODEL.beta, phi = MODEL.phi;
+  const start = Math.max(0, n - MODEL.window), z = (i) => vals[i] / f[wd(i)], k0 = Math.min(3, n - 1 - start);
+  let level = z(start), trend = k0 > 0 ? (z(start + k0) - z(start)) / k0 : 0;
+  for (let i = start + 1; i < n; i++) { const was = level; level = a * z(i) + (1 - a) * (was + phi * trend); trend = b * (level - was) + (1 - b) * phi * trend; }
+  trend = clamp(trend, MODEL.trendDown * level, MODEL.trendUp * level);
   let gObs = null;
   if (n >= MODEL.trendDays) { let s1 = 0, s0 = 0; for (let i = n - 7; i < n; i++) s1 += vals[i]; for (let i = n - 14; i < n - 7; i++) s0 += vals[i]; if (s0 > 0) gObs = s1 / s0 - 1; }
-  const g = gObs == null ? 0 : clamp(gObs, MODEL.capDown, MODEL.capUp), spread = n >= MODEL.seasonDays ? MODEL.spread : MODEL.spreadEarly;
-  const run = (rate) => {
-    const out = new Array(horizon); let lv = level;
-    for (let d = 1; d <= horizon; d++) { lv *= Math.pow(1 + rate * Math.pow(MODEL.fade, (d - 1) / 7), 1 / 7); out[d - 1] = lv * f[(wLast + d) % 7]; }
+  const spread = late ? MODEL.spread : MODEL.spreadEarly, g = level > 0 ? 7 * trend / level : 0;
+  const run = (share, sign) => {
+    const out = new Array(horizon); let gain = 0, p = 1;
+    for (let d = 1; d <= horizon; d++) {
+      p *= phi; gain += p;
+      const weeks = (1 - Math.pow(MODEL.fade, d / 7)) / (1 - MODEL.fade);   // the weekly spread, each week's share 10% smaller
+      out[d - 1] = Math.max(0, level + trend * share * gain) * Math.exp(sign * spread * weeks) * f[(wLast + d) % 7];
+    }
     return out;
   };
-  return { lo: run(g - spread), mid: run(g), hi: run(g + spread), level, gObs, g, spread, seasonal, f, n, lastKey };
+  const rising = trend >= 0;
+  return { lo: run(rising ? MODEL.lowShare : MODEL.highShare, -1), mid: run(1, 0), hi: run(rising ? MODEL.highShare : MODEL.lowShare, 1), level, trend, gObs, g, spread, seasonal, f, n, lastKey };
 }
 export const total = (arr, from, len) => { let s = 0; for (let i = from; i < Math.min(arr.length, from + len); i++) s += arr[i]; return s; };
 
@@ -337,8 +350,10 @@ export function calc(hist, opts = {}) {
       if (full.length >= MODEL.minDays) {
         const fc = fcAt(full.length), off = todayNum - (fullNum0 + full.length), p = pc.v, soV = sum("v", todayH, to);   // off: 0 unless a day is missing
         const mid0 = fc.mid[off], gap = p && p.est != null ? Math.max(soV, mid0 + (p.est - mid0) * Math.min(1, p.share)) - mid0 : 0;
-        const adj = (arr) => arr.slice(off).map((x, d) => Math.max(d === 0 ? soV : 0, x + gap * Math.pow(0.9, d)) * kOf(m, todayH + d * 24 + 12, ppv));
-        const lo = adj(fc.lo), mid = adj(fc.mid), hi = adj(fc.hi);
+        // today's whole-day estimate is one more day for the model: the days after it start from the level it moves to (the gap does not fade back to a trailing average)
+        const fc2 = off === 0 && p && p.est != null ? forecast([...vals, mid0 + gap], today, HORIZON) : null;
+        const adj = (arr, nxt) => arr.slice(off).map((x, d) => Math.max(d === 0 ? soV : 0, fc2 ? (d === 0 ? x + gap : nxt[d - 1]) : x + gap * Math.pow(0.9, d)) * kOf(m, todayH + d * 24 + 12, ppv));
+        const lo = adj(fc.lo, fc2 && fc2.lo), mid = adj(fc.mid, fc2 && fc2.mid), hi = adj(fc.hi, fc2 && fc2.hi);
         out = { basis, today: { lo: lo[0], mid: mid[0], hi: hi[0] }, next: { lo: lo.slice(1), mid: mid.slice(1), hi: hi.slice(1) }, fc, base0: mid0 * kOf(m, todayH + 12, ppv), pace: p };
       }
     } else {

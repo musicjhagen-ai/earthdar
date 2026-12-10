@@ -47,9 +47,14 @@ check(near(f.level, 100) && f.g === 0 && f.mid.every((x) => near(x, 100, 1e-6)),
 check(f.lo[364] < 100 && f.hi[364] > 100 && f.lo[364] > 40 && f.hi[364] < 250, "low and high spread around it and level off");
 check(D.forecast(flat.slice(0, 6), "2026-12-06") === null, "no forecast before 7 full days");
 const up = Array.from({ length: 21 }, (_, i) => 100 * Math.pow(1.5, i / 7)), fu = D.forecast(up, "2026-12-21", 28);
-check(fu.gObs > 0.49 && fu.gObs < 0.51 && fu.g === D.MODEL.capUp, "measured growth of 50% a week is held to the cap");
+check(fu.gObs > 0.49 && fu.gObs < 0.51 && fu.trend > 0 && fu.trend <= D.MODEL.trendUp * fu.level + 1e-9 && fu.mid[0] > fu.level, "measured growth of 50% a week goes on, with the trend held to the cap");
+check(fu.mid[27] - fu.mid[26] < fu.mid[1] - fu.mid[0] && fu.mid[27] > fu.mid[0], "a rise goes on but each day adds less: it levels off");
+// a young site (8 full days) that climbed fast: the line keeps climbing and flattens, never dives back below where it stands
+const young = [14, 34, 46, 86, 190, 336, 320, 300], fy = D.forecast(young, "2026-12-08", 60);
+check(fy.mid[0] > 300 && fy.mid.every((x, i) => i === 0 || x >= fy.mid[i - 1] - 1e-9), "after a steep climb the expected line does not fall");
+check(fy.mid[59] - fy.mid[44] < (fy.mid[14] - fy.mid[0]) / 5 && fy.mid[59] < 3 * young[7] && fy.lo[59] < fy.mid[59] && fy.hi[59] > fy.mid[59], "... it flattens out, inside a range");
 const down = Array.from({ length: 21 }, (_, i) => 100 * Math.pow(0.9, i / 7)), fd = D.forecast(down, "2026-12-21", 28);
-check(fd.g < -0.09 && fd.g > -0.11 && fd.mid[27] < fd.level, "a fall is followed");
+check(fd.gObs < -0.09 && fd.gObs > -0.11 && fd.trend < 0 && fd.mid[27] < fd.level && fd.mid[27] > 0 && fd.mid[27] - fd.mid[26] > fd.mid[1] - fd.mid[0], "a fall is followed, and slows");
 check(D.forecast(flat.slice(0, 10), "2026-12-10").gObs === null, "no growth measured before 14 full days");
 // weekday shares: Saturdays and Sundays at half
 const wk = Array.from({ length: 28 }, (_, i) => { const w = (D.weekday("2026-12-01") + i) % 7; return w === 0 || w === 6 ? 50 : 100; }), fw = D.forecast(wk, D.shiftDay("2026-12-01", 27), 14);

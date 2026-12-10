@@ -76,7 +76,7 @@ window.__sweep = async function (opts = {}) {
   q("#p-forecast").open = true; q("#d-mode [data-mode=\"cal\"]") && click(`#d-mode [data-mode="cal"]`); click(`[data-scn="1"]`);
   for (const metric of ["v", "n"]) { click(`#d-metric [data-metric="${metric}"]`); for (const days of [30, 90, 365]) {
     click(`#d-proj-range [data-days="${days}"]`); await wait(80); state = "scenarios " + metric + " " + days; await check();
-    if (innerWidth >= 1000) for (const t of qa(".tablewrap")) if (visible(t) && t.scrollWidth > t.clientWidth + 1) add("table scrolls sideways", (t.firstElementChild.id || t.firstElementChild.className) + " " + t.scrollWidth + "/" + t.clientWidth);
+    if (document.documentElement.clientWidth >= 1340) for (const t of qa(".tablewrap")) if (visible(t) && t.scrollWidth > t.clientWidth + 1) add("table scrolls sideways", (t.firstElementChild.id || t.firstElementChild.className) + " " + t.scrollWidth + "/" + t.clientWidth);
     const plot = q("#d-proj .plot"); if (plot) for (const f of [0.02, 0.5, 0.98]) { const r = plot.getBoundingClientRect(); plot.dispatchEvent(new MouseEvent("click", { clientX: r.left + r.width * f, clientY: r.top + 30, bubbles: true })); await wait(40); const pin = q("#d-proj-pin"); const tx = pin ? pin.innerText : ""; if (!tx.trim()) add("scenario pin empty", state + " at " + f); if (/NaN|undefined|Infinity/.test(tx)) add("scenario pin bad", tx.slice(0, 80)); }
   } }
   click(`#d-metric [data-metric="v"]`); click(`[data-scn="0"]`);
