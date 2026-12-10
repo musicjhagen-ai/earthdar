@@ -73,6 +73,7 @@
       </nav>
     </div>
     <div class="fchips" id="chips" aria-label="Filters" hidden></div>
+    <div class="kpis six" id="d-avgs" aria-label="Rolling averages" hidden></div>
     <div class="kpis four" id="d-kpis"></div>
     <div class="gstrip" id="d-gsc" title="Google Search Console: searches where earthdar.com showed up. Google's numbers run about 2 days behind."></div>
     <details class="panel fold" id="p-trend" open>
@@ -102,6 +103,7 @@
     <details class="panel fold" id="p-revenue" open>
       <summary><h2 id="d-rev-h">Ad revenue ahead</h2></summary>
       <div class="tablewrap"><table class="stats compare periods"><thead><tr id="d-rhead"></tr></thead><tbody id="d-rbody"></tbody></table></div>
+      <div class="tablewrap" id="d-scn-wrap" hidden><table class="stats compare periods scn" id="d-scn"></table></div>
     </details>
     <details class="panel fold" id="p-compare">
       <summary><h2 id="d-compare-h">Day by day</h2></summary>
@@ -116,6 +118,9 @@
       <summary><h2 id="d-proj-h">Forecast</h2></summary>
       <div class="toolbar sub">
         <nav class="tabs" id="d-proj-range" aria-label="Forecast range"><button type="button" data-days="30" aria-pressed="false" title="The next 30 days">30 D</button><button type="button" data-days="90" aria-pressed="false" title="The next 90 days">90 D</button><button type="button" data-days="365" aria-pressed="true" title="The next 12 months">12 M</button></nav>
+        <span class="capd"><span>Lines</span>
+          <nav class="tabs" aria-label="Forecast lines"><button type="button" data-scn="0" aria-pressed="true" title="The forecast model: level, weekdays and growth, with a low to high range">Model</button><button type="button" data-scn="1" aria-pressed="false" title="Five scenarios from Poor to Highest: an S-curve toward a ceiling, with the ad revenue as a range">Scenarios</button></nav>
+        </span>
         <span class="capd"><span>Forecast</span>
           <nav class="tabs d-basis" aria-label="Forecast basis"><button type="button" data-basis="model" aria-pressed="true" title="The forecast model, from the actual full days: level, weekdays and growth, with a low to high range">Model</button><button type="button" data-basis="pace" aria-pressed="false" title="Every day ahead at the current pace">Pace</button><button type="button" data-basis="trend" aria-pressed="false" title="A straight line: the pace window's average a day, changing every window by what it changed against the window before">Trend</button></nav>
         </span>
