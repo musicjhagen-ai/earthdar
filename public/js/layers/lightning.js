@@ -14,7 +14,7 @@ Earthdar.register({
         bounds: [1.7, 46.9, 18.5, 54.95], every: 300, attr: "Quelle: Deutscher Wetterdienst", note: "Germany, last 15 minutes" },
     };
     s.src = ctx.store.get("lt.src", "goes"); if (!SRC[s.src]) s.src = "goes";
-    s.win = Number(ctx.store.get("lt.win", "15")); if (![5, 15, 60].includes(s.win)) s.win = 15;
+    s.win = Number(ctx.store.get("lt.win", "60")); if (![5, 15, 60].includes(s.win)) s.win = 60;   // the file holds the last hour and a scheduled run can be minutes late: the hour is the default
     s.data = null; s.grid = null; s.base = null;
 
     /* ---- map layers ---- */

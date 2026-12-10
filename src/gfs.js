@@ -59,7 +59,7 @@ export async function updateGfs(env, opts = {}) {
 export async function serveGfs(request, env) {
   const path = decodeURIComponent(new URL(request.url).pathname);
   // /data/<prefix>/... is stored under the key <prefix>/... in the same bucket (radio/duct/..., cams/cams.json, air/..., waves/<run>/...); /data/gfs/... under the bare key (<run>/..., latest.json)
-  const key = /^\/data\/(radio|cams|traffic|ev|air|airfc|waves|aurora|water|space|warnings|ecmwf|icon)\//.test(path) ? path.slice("/data/".length) : path.replace(/^\/data\/gfs\//, "");
+  const key = /^\/data\/(radio|cams|traffic|ev|air|airfc|waves|aurora|water|space|warnings|ecmwf|icon|lightning)\//.test(path) ? path.slice("/data/".length) : path.replace(/^\/data\/gfs\//, "");
   if (!key || key.includes("..")) return new Response("Not found", { status: 404 });
   const obj = await env.GFS.get(key);
   if (!obj) return new Response("Not found", { status: 404 });
