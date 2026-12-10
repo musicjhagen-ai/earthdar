@@ -233,7 +233,7 @@ test("stadiums: the league chip filters; every chip has venues", { skip: !have("
   const { ctx, log, sources } = fakeCtx();
   await layer("stadiums").on(ctx);
   const g = log.filters.groups.find((x) => x.key === "league"), all = sources.get("stadiums").data.features.length;
-  assert.deepEqual(g.options.map((o) => o[1]), ["All", "NFL", "MLB", "NBA", "NHL", "MLS", "College"]);
+  assert.deepEqual(g.options.map((o) => o[1]), ["All", "NFL", "MLB", "NBA", "NHL", "MLS", "College football"]);
   let sum = 0; for (const [v] of g.options.slice(1)) { g.onChange(v); const n = sources.get("stadiums").data.features.length; assert.ok(n > 0, v); sum += n; }
   assert.equal(sum, all);
 });

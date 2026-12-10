@@ -100,7 +100,7 @@
       show(map, PATH_LAYERS, true);
       const stops = [null, null], root = el("div", "sect ft"), boxes = el("div"), legsUl = el("ul", "legs");
       const addB = el("button", "", "Add stop"), clrB = el("button", "", "Clear"), tools = el("div", "row"), chkL = el("label", "chk"), chk = el("input");
-      addB.type = clrB.type = "button"; chk.type = "checkbox"; chkL.appendChild(chk); chkL.appendChild(document.createTextNode("Straight line"));
+      addB.type = clrB.type = "button"; chk.type = "checkbox"; chkL.appendChild(chk); chkL.appendChild(document.createTextNode("Compare with straight line"));
       tools.appendChild(addB); tools.appendChild(clrB);
       const out = kvList([["Distance", "d"], ["Flight time", "t"], ["Initial bearing", "b0"], ["Final bearing", "b1"], ["Highest latitude", "v"]]);
       out.hidden = true; legsUl.hidden = true;
@@ -145,7 +145,12 @@
       addB.onclick = () => { stops.splice(stops.length - 1, 0, null); build(); };
       clrB.onclick = () => { stops.length = 0; stops.push(null, null); build(); draw(false); };
       build(); open();
-      airports(ctx).catch(() => ctx.notice("Airports did not load"));
+      // an example route at once (Los Angeles to London), unless a stop was already typed
+      airports(ctx).then((list) => {
+        if (!ctx.isOn() || stops.some(Boolean)) return;
+        const a = list.find((x) => x.iata === "LAX"), b = list.find((x) => x.iata === "LHR");
+        if (a && b) { stops[0] = a; stops[stops.length - 1] = b; build(); draw(true); }
+      }).catch(() => ctx.notice("Airports did not load"));
     },
     off(ctx) { clear(ctx.map, ["ft-path-line", "ft-path-straight", "ft-path-pts"], PATH_LAYERS); ctx.panel.close(); },
   });
@@ -220,6 +225,9 @@
       map.getCanvas().style.cursor = "crosshair";
       open();
       try { all = await airports(ctx); } catch (e) { ctx.notice("Airports did not load"); }
+      // rings at once around New York (JFK) so the page is not empty; a click or a typed airport replaces it
+      const jfk = all.find((x) => x.iata === "JFK");
+      if (jfk && ctx.isOn() && !origin) setOrigin(jfk, true);
     },
     off(ctx) { if (ctx.state.un) ctx.state.un(); ctx.map.getCanvas().style.cursor = ""; clear(ctx.map, ["ft-dur-rings", "ft-dur-route", "ft-dur-pts"], DUR_LAYERS); ctx.panel.close(); },
   });

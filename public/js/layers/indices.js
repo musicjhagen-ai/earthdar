@@ -55,10 +55,10 @@
   field({
     id: "rain", label: "Rain & Snow", help: "Precipitation rate and 3 hour totals, as rain, snow or mixed (NOAA GFS forecast)", opacity: 0.9, unitKey: "rain",
     modes: [
-      { key: "rate", label: "Rate", prod: "rain", ramp: RAIN, pow: 2, paint: rainPaint(RAIN, SNOW, 80, 0.08),
+      { key: "rate", label: "Rate", tip: "How hard it rains or snows at that hour", prod: "rain", ramp: RAIN, pow: 2, paint: rainPaint(RAIN, SNOW, 80, 0.08),
         popup: (r, ex, v) => (r < 0.05 ? "No precipitation" : kindOf(v[1]) + " " + fmtRain(r) + "/h" + (v[1] > 0.4 ? "<br>Snowfall ≈ " + fmtDepth(r * v[1] / 100) + "/h" : "")),
         legend: () => ({ stops: RAIN, pow: 2, text: (v) => sig(v * factor("rain")), unit: unitLabel("rain") + "/h", extra: { stops: SNOW, label: "snow" } }) },
-      { key: "total", label: "3 h total", prod: "rain3", ramp: RAIN3, pow: 2, paint: rainPaint(RAIN3, SNOW3, 150, 0.25),
+      { key: "total", label: "3 h total", tip: "All the rain or snow in the 3 hours up to that time", prod: "rain3", ramp: RAIN3, pow: 2, paint: rainPaint(RAIN3, SNOW3, 150, 0.25),
         popup: (r, ex, v) => (r < 0.1 ? "No precipitation in the 3 h to +" + Math.max(3, G.clock.man.hours[G.clock.idx]) + " h" : kindOf(v[1]) + " " + fmtRain(r) + " in the 3 h to +" + Math.max(3, G.clock.man.hours[G.clock.idx]) + " h" + (v[1] > 0.4 ? "<br>Snowfall ≈ " + fmtDepth(r * v[1] / 100) : "")),
         legend: () => ({ stops: RAIN3, pow: 2, text: (v) => sig(v * factor("rain")), unit: unitLabel("rain"), extra: { stops: SNOW3, label: "snow" } }) },
     ],
@@ -90,7 +90,7 @@
   field({
     id: "snowlevel", label: "Snow Level", help: "Height where falling snow turns to rain: freezing level minus 300 m (NOAA GFS forecast)", opacity: 0.8, unitKey: "alt", elev: true,
     prod: "snowlevel", ramp: SNOWLEVEL,
-    contour: { step: slStep, bold: (k) => k % 2 === 0, labeled: () => true, toggle: "Lines", label: (L) => nf(Math.round(L * factor("alt") / (prefs.alt === "ft" ? 100 : 10)) * (prefs.alt === "ft" ? 100 : 10)) + " " + unitLabel("alt") },
+    contour: { step: slStep, bold: (k) => k % 2 === 0, labeled: () => true, toggle: "Contours", tip: "Lines of equal snow level height", label: (L) => nf(Math.round(L * factor("alt") / (prefs.alt === "ft" ? 100 : 10)) * (prefs.alt === "ft" ? 100 : 10)) + " " + unitLabel("alt") },
     popup: (v, ex) => {
       const lvl = v < 15 ? "Snow level: sea level" : "Snow level " + fmtAlt(v, prefs.alt === "ft" ? 100 : 10);
       if (!ex) return lvl;
@@ -111,13 +111,13 @@
   field({
     id: "visibility", label: "Visibility", help: "Visibility, fog risk and cloud base (NOAA GFS forecast)", opacity: 0.85,
     modes: [
-      { key: "vis", label: "Visibility", prod: "visibility", ramp: VIS, pow: 2, unitKey: "vis",
+      { key: "vis", label: "Visibility", tip: "How far you can see", prod: "visibility", ramp: VIS, pow: 2, unitKey: "vis",
         popup: (v) => fmtVis(v) + " · " + cat(v, [[1000, "fog"], [4000, "mist"], [10000, "haze"], [999999, "clear"]]),
         legend: () => ({ stops: VIS, pow: 2, text: (v) => nf(v * factor("vis")), unit: unitLabel("vis") }) },
-      { key: "fog", label: "Fog risk", prod: "fog", ramp: FOG, title: "Fog risk",
+      { key: "fog", label: "Fog risk", tip: "Chance of fog, from low to high", prod: "fog", ramp: FOG, title: "Fog risk",
         popup: (v) => Math.round(v) + " of 100 · " + cat(v, [[15, "low"], [40, "moderate"], [70, "high"], [999, "very high"]]),
         legend: () => ({ stops: FOG, text: (v) => (v <= FOG[0][0] ? "Low" : "High"), unit: "" }) },
-      { key: "base", label: "Cloud base", prod: "cloudbase", ramp: CLOUDBASE, pow: 2, unitKey: "alt", title: "Cloud base",
+      { key: "base", label: "Cloud base", tip: "Height of the lowest cloud above the ground", prod: "cloudbase", ramp: CLOUDBASE, pow: 2, unitKey: "alt", title: "Cloud base",
         popup: (v) => (v > 7000 ? "No low cloud: dry air" : fmtAlt(v, prefs.alt === "ft" ? 100 : 10) + " above the ground"),
         legend: () => ({ stops: CLOUDBASE, pow: 2, text: altText, unit: unitLabel("alt") }) },
     ],
@@ -127,10 +127,10 @@
   field({
     id: "cape", label: "Storm Energy", help: "CAPE and thunderstorm risk (NOAA GFS forecast)", opacity: 0.85,
     modes: [
-      { key: "cape", label: "CAPE", prod: "cape", ramp: CAPE, pow: 2, title: "CAPE",
+      { key: "cape", label: "Storm energy (CAPE)", tip: "CAPE, the energy in rising air, in J/kg: higher means stronger storms", prod: "cape", ramp: CAPE, pow: 2, title: "Storm energy (CAPE)",
         popup: (v) => nf(Math.round(v)) + " J/kg · " + cat(v, [[100, "none"], [1000, "weak"], [2500, "moderate"], [4000, "strong"], [99999, "extreme"]]),
         legend: () => ({ stops: CAPE, pow: 2, text: plain, unit: "J/kg" }) },
-      { key: "risk", label: "Thunder risk", prod: "thunder", ramp: THUNDER, title: "Thunder risk",
+      { key: "risk", label: "Thunder risk", tip: "Chance of thunderstorms, from low to extreme", prod: "thunder", ramp: THUNDER, title: "Thunder risk",
         popup: (v) => cat(v, [[10, "None"], [25, "Low"], [50, "Moderate"], [75, "High"], [999, "Extreme"]]) + " (" + Math.round(v) + " of 100)",
         legend: () => ({ stops: THUNDER, text: (v) => (v <= THUNDER[0][0] ? "Low" : "High"), unit: "" }) },
     ],
@@ -144,14 +144,14 @@
   field({
     id: "thickness", label: "Thickness", help: "1000-500 hPa thickness (540 dam is the rain-snow line) and 500 hPa height (NOAA GFS forecast)", opacity: 0.7,
     modes: [
-      { key: "thick", label: "Thickness", prod: "thick", ramp: THICK, title: "Thickness",
-        contour: { step: () => 60, bold: (k, L) => L === 5400, labeled: (k) => k % 2 === 0, toggle: "Lines", label: dam },
+      { key: "thick", label: "Thickness (rain or snow)", tip: "Thickness of the air layer between 1000 and 500 hPa: below 540 dam is cold enough for snow", prod: "thick", ramp: THICK, title: "Thickness",
+        contour: { step: () => 60, bold: (k, L) => L === 5400, labeled: (k) => k % 2 === 0, toggle: "Contours", tip: "Lines of equal thickness, in dam (10 m); the bold line, 540 dam, is the usual rain and snow line", label: dam },
         popup: (v) => Math.round(v / 10) + " dam · " + (v < 5400 ? "cold air, snow-prone" : "mild air, rain-prone"),
-        legend: () => ({ stops: THICK, text: (v) => dam(v), unit: "dam" }) },
-      { key: "z500", label: "500 hPa", prod: "z500", ramp: Z500, title: "500 hPa height",
-        contour: { step: () => 60, bold: (k) => k % 5 === 0, labeled: (k) => k % 5 === 0, toggle: "Lines", label: dam },
+        legend: () => ({ stops: THICK, text: (v) => dam(v), unit: "dam (10 m)" }) },
+      { key: "z500", label: "500 hPa height", tip: "Height of the 500 hPa pressure level (about 5.5 km up): ridges are high, troughs are low", prod: "z500", ramp: Z500, title: "500 hPa height",
+        contour: { step: () => 60, bold: (k) => k % 5 === 0, labeled: (k) => k % 5 === 0, toggle: "Contours", tip: "Lines of equal 500 hPa height, in dam (10 m)", label: dam },
         popup: (v) => Math.round(v / 10) + " dam (" + nf(Math.round(v)) + " m)",
-        legend: () => ({ stops: Z500, text: (v) => dam(v), unit: "dam" }) },
+        legend: () => ({ stops: Z500, text: (v) => dam(v), unit: "dam (10 m)" }) },
     ],
   });
 

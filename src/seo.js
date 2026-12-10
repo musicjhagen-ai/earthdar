@@ -108,6 +108,30 @@ export const CREDITS = {
   swell: ["NOAA / NCEP WaveWatch III (GFS-Wave)","https://polar.ncep.noaa.gov/waves/"],
   waveperiod: ["NOAA / NCEP WaveWatch III (GFS-Wave)","https://polar.ncep.noaa.gov/waves/"],
 };
+// the map audit round (2026-12-10): lightning, Japan, Australia and Europe layers (credits as the licences ask)
+Object.assign(CREDITS, {
+  lightning: ["NOAA GOES GLM, Environment and Climate Change Canada, DWD", "https://www.goes-r.gov/spacesegment/glm.html"],
+  "jma-warnings": ["Source: Japan Meteorological Agency website", "https://www.jma.go.jp/jma/indexe.html"],
+  "jma-satellite": ["Source: Japan Meteorological Agency website", "https://www.jma.go.jp/jma/indexe.html"],
+  "jma-risk": ["Source: Japan Meteorological Agency website", "https://www.jma.go.jp/jma/indexe.html"],
+  "au-hotspots": ["Geoscience Australia, Digital Earth Australia Hotspots (CC BY 4.0)", "https://hotspots.dea.ga.gov.au/"],
+  "au-waves": ["Queensland Government coastal data (CC BY 4.0)", "https://www.qld.gov.au/environment/coasts-waterways/beach/waves"],
+  "eu-satellite": ["Contains modified EUMETSAT data", "https://view.eumetsat.int/"],
+  "eu-lightning": ["Contains modified EUMETSAT data", "https://view.eumetsat.int/"],
+  "eu-firedanger": ["European Forest Fire Information System (EFFIS), Copernicus", "https://forest-fire.emergency.copernicus.eu/"],
+  "eu-avalanche": ["European Avalanche Warning Services (EAWS)", "https://www.avalanches.org/"],
+  "eu-gauges": ["Hub'Eau, Environment Agency, Marine Institute", "https://hubeau.eaufrance.fr/"],
+  "us-precip-totals": ["NOAA / National Weather Service", "https://www.weather.gov"],
+  "us-snow-depth": ["NOAA / National Weather Service", "https://www.weather.gov"],
+  "us-winter-severity": ["NOAA / National Weather Service", "https://www.weather.gov"],
+  "us-flash-flood": ["NOAA / National Weather Service", "https://www.weather.gov"],
+  "us-outlooks": ["NOAA / National Weather Service", "https://www.weather.gov"],
+  "us-nhc": ["NOAA National Hurricane Center", "https://www.nhc.noaa.gov"],
+  "canada-lightning": ["Environment and Climate Change Canada (GeoMet)", "https://eccc-msc.github.io/open-data/msc-geomet/readme_en/"],
+  "ca-hrdps": ["Environment and Climate Change Canada (GeoMet)", "https://eccc-msc.github.io/open-data/msc-geomet/readme_en/"],
+  "ca-aq-forecast": ["Environment and Climate Change Canada (GeoMet)", "https://eccc-msc.github.io/open-data/msc-geomet/readme_en/"],
+  "us-airport-delays": ["FAA National Airspace System status", "https://nasstatus.faa.gov"],
+});
 // layers that come from the same GFS model share one credit; list them once
 for (const id of ["temp", "pressure", "humidity", "cloudcover", "gusts", "rain", "feels", "dewpoint", "snowlevel", "snowdepth", "visibility", "cape", "jet", "thickness", "firewx", "heat", "stargaze", "radio-duct"]) CREDITS[id] = CREDITS.wind;
 

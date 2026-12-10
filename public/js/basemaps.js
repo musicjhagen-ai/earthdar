@@ -6,7 +6,7 @@
    labels stays under the labels; one that sat on top stays on top. MapLibre applies the change as a diff, so nothing the app drew is reloaded.
 
    Self-mounting: this file only needs a <script src="/js/basemaps.js"></script> anywhere after core.js. It waits for window.Earthdar and the map's style, adds one
-   button (a list: Map, Light, Dark, Satellite) to the map controls column (top right), and restores the base map you chose last time (localStorage "earthdar.base").
+   button (a list: Map, Light, Dark, Satellite) to the map controls column (top right), and restores the base map you chose last time on this kind of map (localStorage "earthdar.base.<the page's own base map>"; the older single "earthdar.base" is no longer read).
    Licenses: OpenFreeMap styles and tiles: free, commercial use allowed, credit "OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap" (added by MapLibre from the style).
    Satellite: tiles.versatiles.org (Sentinel-2 CC BY 4.0, NASA Blue Marble public domain, national orthophotos under open licenses), credit link versatiles.org/sources. */
 (function () {
@@ -101,6 +101,10 @@
     return s;
   }
 
+  // the base map a page opens on (src/catalog.js: base on a page or its first layer: Dark under aurora, Light under colored weather, Satellite under terrain), "streets" without one.
+  // A visitor's own pick is remembered per kind of page (the page's own base map), so choosing Light under the weather maps never turns the aurora map light too.
+  const pageBase = () => (window.Earthdar.page && window.Earthdar.page.base) || "streets";
+  const memKey = () => "base." + pageBase();
   async function set(id, opts) {
     const b = byId(id);
     if (!b) throw new Error("unknown base map " + id);
@@ -114,7 +118,7 @@
     map.setStyle(style, { diff: true, transformStyle: transformer });
     baseSrc = new Set(sources);
     cur = id;
-    if (opts.remember !== false) window.Earthdar.store.set("base", id);
+    if (opts.remember !== false) window.Earthdar.store.set(memKey(), id);
     if (ctl) ctl.paint();
     map.fire("earthdar:basemap", { id });
     listeners.forEach((f) => { try { f(id); } catch (e) { console.error(e); } });
@@ -173,7 +177,7 @@
       fetchStyle(byId("streets").url).then((j) => { if (cur === "streets") baseSrc = new Set(Object.keys(j.sources)); }).catch(() => {});
       watchSatellite();
       mount();
-      const saved = window.Earthdar.store.get("base", "") || (window.Earthdar.page && window.Earthdar.page.base) || "streets";   // the visitor's choice, else the page's (the Light map under colored weather)
+      const saved = window.Earthdar.store.get(memKey(), "") || pageBase();   // the visitor's choice for this kind of map, else the page's own (src/catalog.js: base)
       const want = pending ? pending[0] : saved;
       if (byId(want) && want !== "streets") set(want, pending ? pending[1] : { remember: false });
     };

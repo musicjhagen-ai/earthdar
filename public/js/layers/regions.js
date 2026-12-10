@@ -82,6 +82,18 @@
 
   /* ---------- Canada: weather alerts (ECCC), polygons ---------- */
   const CA = "Environment and Climate Change Canada";
+  // the kind of an ECCC alert from its name ("tornado warning", "snowfall warning", "heat warning" ...), for the Type tabs
+  const CA_TYPES = [["wind", "Wind"], ["rain", "Rain"], ["winter", "Winter"], ["heat", "Heat"], ["storm", "Storm"], ["fog", "Fog"]];
+  function caType(name) {
+    const n = String(name || "").toLowerCase();
+    if (/tornado|thunderstorm|funnel|waterspout|hail/.test(n)) return "storm";
+    if (/snow|blizzard|winter|freezing|frost|biceb|flurr|squall|wind chill|cold/.test(n)) return "winter";
+    if (/heat|humidex/.test(n)) return "heat";
+    if (/fog|smoke|air quality|dust/.test(n)) return "fog";
+    if (/wind|gale|storm|hurricane|tropical|surge/.test(n)) return "wind";
+    if (/rain|flood|precipitation|shower|drizzle/.test(n)) return "rain";
+    return "other";
+  }
   Earthdar.register({
     id: "ca-alerts", cat: "hazards", label: "Canada Alerts", title: "Canada Weather Alerts", kind: "overlay", help: "Canada: weather warnings, advisories and statements (Environment and Climate Change Canada)",
     on(ctx) {
@@ -93,13 +105,17 @@
       R.show(map, ["ca-alerts-fill", "ca-alerts-line"], true);
       s.mode = ctx.store.get("ca.alerts", "warning"); s.byId = {};
       s.legend = ctx.legend(R.alertLegend());
-      s.bar = ctx.filters([{ key: "mode", label: "Show", value: s.mode, options: [["warning", "Warnings"], ["all", "All Alerts"]], onChange: (v) => { s.mode = v; ctx.store.set("ca.alerts", v); load(); } }]);
+      s.kind = ctx.store.get("ca.alerts.type", "all");
+      s.bar = ctx.filters([
+        { key: "mode", label: "Show", value: s.mode, options: [["warning", "Warnings"], ["all", "All Alerts"]], onChange: (v) => { s.mode = v; ctx.store.set("ca.alerts", v); load(); } },
+        { key: "type", label: "Type", value: s.kind, options: [["all", "All"]].concat(CA_TYPES.map((t) => [t[0], t[1]])), onChange: (v) => { s.kind = v; ctx.store.set("ca.alerts.type", v); load(); } },
+      ]);
       async function load() {
         try {
           const d = await ctx.getJSON("https://api.weather.gc.ca/collections/weather-alerts/items?f=json&limit=1000");
           if (!ctx.isOn()) return;
           const feats = [], items = []; s.byId = {};
-          d.features.filter((f) => f.geometry && f.properties.status_en !== "ended" && (s.mode === "all" || f.properties.alert_type === "warning")).forEach((f, i) => {
+          d.features.filter((f) => f.geometry && f.properties.status_en !== "ended" && (s.mode === "all" || f.properties.alert_type === "warning") && (s.kind === "all" || caType(f.properties.alert_name_en) === s.kind)).forEach((f, i) => {
             const p = f.properties, c = p.risk_colour_en, color = R.LEVEL[c] || R.LEVEL.info, name = R.cap(p.alert_name_en), area = [p.feature_name_en, p.province].filter(Boolean).join(", ");
             const it = R.item("ca-alerts", { id: i, lngLat: R.center(f.geometry), time: Date.parse(p.publication_datetime), rank: { red: 3, orange: 2, yellow: 1 }[c] || 0, color, title: name, sub: area + (p.expiration_datetime ? " · until " + R.when(p.expiration_datetime) : ""),
               rows: [["Area", area], ["Level", c ? R.cap(c) : R.cap(p.alert_type)], ["Issued", R.when(p.publication_datetime)], ["Until", R.when(p.event_end_datetime || p.expiration_datetime)], ["Details", String(p.alert_text_en || "").replace(/\s+/g, " ").trim()], ["Source", CA]],
@@ -120,4 +136,6 @@
       R.show(ctx.map, ["ca-alerts-fill", "ca-alerts-line"], false); R.unlist(ctx);
     },
   });
+  // for tools/regions.test.mjs
+  if (typeof module !== "undefined" && module.exports) module.exports = { caType };
 })();

@@ -35,7 +35,10 @@
     vis: { label: "Visibility", title: "Visibility", prop: "vis", unit: "vis", ramp: [[0, "#8c1a5b"], [1, "#d6293e"], [3, "#e8590c"], [6, "#c99700"], [10, "#2f9e44"], [20, "#1c8fd6"]] },
   };
   const ORDER = ["temp", "wind", "gust", "pres", "hum", "vis"];
-  const DEFAULTS = { temp: "c", wind: "kmh", pres: "hpa", vis: "km" };
+  // US visitors start on °F, mph, inHg and miles, everyone else on the metric set; a unit chosen on a forecast page (gfs.temp ...) or here wins
+  const US = /^en-US/i.test(navigator.language || "");
+  const DEFAULTS = US ? { temp: "f", wind: "mph", pres: "inhg", vis: "mi" } : { temp: "c", wind: "kmh", pres: "hpa", vis: "km" };
+  const GFS_KEY = { temp: "temp", wind: "wind", pres: "press", vis: "vis" };
 
   /* ---------- small helpers ---------- */
   const num = (v) => { if (v === null || v === undefined || v === "" || v === "MM" || v === "-") return null; const x = typeof v === "number" ? v : parseFloat(v); return Number.isFinite(x) ? x : null; };
@@ -87,26 +90,40 @@
   };
   const cache = {};   // static tables (station lists) kept for the page's life
 
+  /** ICAO code -> a place name for the list (the airport's name, from the OurAirports file the Airports layer also uses); {} when the file is not there */
+  async function airportNames(getJSON) {
+    if (cache.apt) return cache.apt;
+    try {
+      const j = await getJSON("/data/static/airports.json"), I = {}; j.fields.forEach((n, i) => (I[n] = i));
+      const m = {}; for (const r of j.rows) m[r[I.icao]] = String(r[I.name] || r[I.city] || "").replace(/\s+Airport$/i, "");
+      return (cache.apt = m);
+    } catch (e) { return {}; }
+  }
+  async function buoyNames(getJSON) {
+    if (cache.buoy) return cache.buoy;
+    try { const j = await getJSON("/data/static/buoy-stations.json"), m = {}; for (const r of j.s) m[r[2]] = r[3]; return (cache.buoy = m); } catch (e) { return {}; }
+  }
+
   async function metar(base, getJSON) {
-    const j = await getJSON(base + "metar"), f = {}; j.fields.forEach((n, i) => (f[n] = i));
+    const [j, names] = await Promise.all([getJSON(base + "metar"), airportNames(getJSON)]), f = {}; j.fields.forEach((n, i) => (f[n] = i));
     const out = [];
     for (const r of j.rows) {
       const wspd = num(r[f.wspd]), wdir = num(r[f.wdir]), gust = num(r[f.wgst]), vis = num(r[f.vis]);
       const t = num(r[f.t]), td = num(r[f.td]), obs = stampSec(r[f.obs]);
       const o = clean({ t, td, wd: wspd && wspd > 0 && wdir !== null && wdir > 0 ? wdir : null, ws: wspd === null ? null : wspd * KT, wg: gust === null ? null : gust * KT, p: num(r[f.alt]), rh: rh(t, td), vis: vis === null ? null : vis * 1.60934, time: obs });
       const raw = r[f.raw] ? String(r[f.raw]).slice(0, 220) : null;
-      const x = feature("METAR", r[f.id], r[f.id], num(r[f.lon]), num(r[f.lat]), Object.assign(o, { wx: r[f.wx] || null, cat: r[f.cat] || null, raw }));
+      const x = feature("METAR", r[f.id], names[r[f.id]] || r[f.id], num(r[f.lon]), num(r[f.lat]), Object.assign(o, { wx: r[f.wx] || null, cat: r[f.cat] || null, raw, code: r[f.id] }));
       if (x) out.push(x);
     }
     return out;
   }
 
   async function ndbc(base, getJSON) {
-    const j = await getJSON(base + "stations/buoys"), f = {}; j.fields.forEach((n, i) => (f[n] = i));
+    const [j, names] = await Promise.all([getJSON(base + "stations/buoys"), buoyNames(getJSON)]), f = {}; j.fields.forEach((n, i) => (f[n] = i));
     const out = [];
     for (const r of j.rows) {
       const o = clean({ t: num(r[f.t]), td: num(r[f.td]), wd: num(r[f.wspd]) > 0 ? num(r[f.wdir]) : null, ws: num(r[f.wspd]), wg: num(r[f.wgst]), p: num(r[f.p]), rh: rh(num(r[f.t]), num(r[f.td])), vis: num(r[f.vis]), time: num(r[f.obs]) });
-      const x = feature("NDBC", r[f.id], "Station " + r[f.id], num(r[f.lon]), num(r[f.lat]), Object.assign(o, { wt: ok(num(r[f.wt]), -5, 45), wh: ok(num(r[f.wh]), 0, 40) }));
+      const x = feature("NDBC", r[f.id], names[r[f.id]] && !/^Station /.test(names[r[f.id]]) ? names[r[f.id]] + " (buoy " + r[f.id] + ")" : "Buoy " + r[f.id], num(r[f.lon]), num(r[f.lat]), Object.assign(o, { wt: ok(num(r[f.wt]), -5, 45), wh: ok(num(r[f.wh]), 0, 40), code: r[f.id] }));
       if (x) out.push(x);
     }
     return out;
@@ -347,10 +364,11 @@
     if (p.wh !== undefined) rows.push(["Waves", Math.round(p.wh * 10) / 10 + " m"]);
     if (p.wx) rows.push(["Weather", p.wx]);
     if (p.cat) rows.push(["Category", p.cat]);
+    if (p.code) rows.push(["Station code", p.code]);
     if (p.raw) rows.push(["METAR", p.raw]);
     const n = NETS[p.src];
     rows.push(["Source", n.credit]);
-    return { title: head(p.name), sub: n.name + (p.time ? " · " + ago(p.time) + " · " + new Date(p.time * 1000).toISOString().slice(11, 16) + " UTC" : ""), rows, link: { href: n.url, label: n.name } };
+    return { title: head(p.name), sub: (p.code ? p.code + " · " : "") + n.name + (p.time ? " · " + ago(p.time) + " · " + new Date(p.time * 1000).toISOString().slice(11, 16) + " UTC" : ""), rows, link: { href: n.url, label: n.name } };
   }
   function fmt(units) {
     const T = (t) => (units.temp === "f" ? Math.round(t * 1.8 + 32) + " °F" : Math.round(t * 10) / 10 + " °C");
@@ -387,7 +405,7 @@
       s.data = {}; s.counts = {}; s.pts = [];
       const pick = (k, d) => store.get("st." + k, d);
       s.field = FIELDS[ctx.params.field] ? ctx.params.field : FIELDS[pick("field", "temp")] ? pick("field", "temp") : "temp";
-      s.units = {}; Object.keys(DEFAULTS).forEach((u) => { const v = pick("u." + u, DEFAULTS[u]); s.units[u] = UNITS[u].some((x) => x[0] === v) ? v : DEFAULTS[u]; });
+      s.units = {}; Object.keys(DEFAULTS).forEach((u) => { const v = pick("u." + u, store.get("gfs." + GFS_KEY[u], DEFAULTS[u])); s.units[u] = UNITS[u].some((x) => x[0] === v) ? v : DEFAULTS[u]; });
 
       // source and layers, once
       if (!map.getSource("stations")) {
@@ -417,7 +435,7 @@
       }
 
       // the bar: the field tabs and the count; the legend: the field's colors and its unit button
-      const setLegend = () => { const sp = legendSpec(s.field, s.units), fam = FIELDS[s.field].unit; s.legend.update(Object.assign(sp, { onUnit: fam ? () => { const l = UNITS[fam], i = l.findIndex((u) => u[0] === s.units[fam]); s.units[fam] = l[(i + 1) % l.length][0]; store.set("st.u." + fam, s.units[fam]); paint(); setLegend(); push(true); } : null })); };
+      const setLegend = () => { const sp = legendSpec(s.field, s.units), fam = FIELDS[s.field].unit; s.legend.update(Object.assign(sp, { onUnit: fam ? () => { const l = UNITS[fam], i = l.findIndex((u) => u[0] === s.units[fam]); s.units[fam] = l[(i + 1) % l.length][0]; store.set("st.u." + fam, s.units[fam]); store.set("gfs." + GFS_KEY[fam], s.units[fam]); paint(); setLegend(); push(true); } : null })); };
       s.legend = ctx.legend(legendSpec(s.field, s.units));
       s.fil = ctx.filters([{ key: "field", label: "Measurement", value: s.field, options: ORDER.map((k) => [k, FIELDS[k].label]),
         onChange: (v) => { s.field = v; store.set("st.field", v); paint(); setLegend(); s.cur = null; push(true); } }], { readout: true });
@@ -435,7 +453,7 @@
         if (key === sig && !force) return; sig = key;
         const items = v.list.map((x, n) => {
           const p = s.cur[x.i].f.properties, val = p[prop];
-          return { id: p.id, lngLat: s.cur[x.i].f.geometry.coordinates, d: n, v: val, badge: conv(s.field, val, s.units), badgeColor: rampAt(f.ramp, val), title: p.name, sub: NETS[p.src].name + (p.time ? " · " + ago(p.time) : ""), detail: detailOf(p, s.units) };
+          return { id: p.id, lngLat: s.cur[x.i].f.geometry.coordinates, d: n, v: val, badge: conv(s.field, val, s.units), badgeColor: rampAt(f.ramp, val), title: p.name, sub: (p.code ? p.code + " · " : "") + NETS[p.src].name + (p.time ? " · " + ago(p.time) : ""), detail: detailOf(p, s.units) };
         });
         s.listed = new Set(items.map((x) => x.id));
         ctx.setItems(items, { noun: v.all > CAP ? "stations near center" : "stations in view", empty: "No stations in view", sorts });

@@ -64,9 +64,9 @@ const FILE_OF = {};
 for (const [f, ids] of Object.entries(LAYER_FILES)) for (const id of ids) FILE_OF[id] = f;
 for (const id of Object.keys(LAYERS)) if (!FILE_OF[id]) throw new Error("no script file for layer " + id);
 // load order: regions.js before the regional files; wind.js before indices.js; the radar protocol before radar
-const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "airfc", "snow",
-  "atlas", "geotools", "flighttools", "places", "statestats", "worldstats", "waterclimate", "health", "hazardhistory", "outdoors", "energy", "civic", "elections", "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden"];
-const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa"]);
+const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "hazards", "severe", "hazards2", "warnings", "space", "space2", "quakes", "flights", "transport", "cameras", "aviation", "wind", "indices", "airfc", "snow", "noaa-services",
+  "atlas", "geotools", "flighttools", "places", "statestats", "worldstats", "waterclimate", "health", "hazardhistory", "outdoors", "energy", "civic", "elections", "ocean", "ocean-tides", "tides-world", "ocean-gibs", "niche", "radio", "reference", "regions", "uk", "oceania", "japan", "australia", "asia-english", "africa", "terrain", "stations", "rivers", "xmas", "extremes", "water", "garden", "lightning", "europe"];
+const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa", "japan", "australia"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const tpl = (name) => fs.readFileSync(path.join(root, "templates", name), "utf8");
@@ -267,6 +267,7 @@ function renderMap(s) {
   const base = s.base || LAYERS[s.layers[0]].base;   // the base map the page opens on until the visitor picks one (src/catalog.js: LAYER base)
   const cfg = { slug: s.slug, title: s.title, cat: s.cat, layers: s.layers, extras: s.extras, view: s.view, params: s.params || {}, ads: s.ads, defs };
   if (base) cfg.base = base;
+  if (s.proj) cfg.proj = s.proj;   // "flat": the page opens on the flat map until the visitor picks the globe or the flat map (core.js)
   // the layer list: one row per product (src/products.js); ads:false views and sources are left out on a page whose ads flag is true
   const pro = pageProducts({ slug: s.slug, layers: s.layers, extras: s.extras, on: s.on, params: s.params || {}, ads: s.ads });
   for (const [k, o] of Object.entries(s.open || {})) if (pro.products[k]) pro.open[k] = o;   // an event page opens a product on a fixed source (a quake page: USGS)
@@ -339,7 +340,7 @@ function mapPage(p) {
     related = withBacklinks(p.slug, relatedTiles(p));
   }
   return renderMap({
-    slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, on: p.on, view: p.view, params: p.params, ads: p.ads, hidden: p.hidden,
+    slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, on: p.on, view: p.view, params: p.params, base: p.base, proj: p.proj, ads: p.ads, hidden: p.hidden,
     og: p.slug, ogAlt: p.title + " on Earthdar", crumbs: [[cat.name, "/" + cat.slug]], about, faq, lists, related: related.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
     topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + satLinks(p.slug, linksHtml) + cameraLinks(p.slug, linksHtml) + timezoneLinks(p.slug, linksHtml) + astroLinks(p.slug, linksHtml) + belowHtml(p.slug, { root, esc }) + SEVERE.belowHtml(p.slug, esc), gear: GEAR[p.slug],
     extraHead: SEASONAL_SLUGS.has(p.slug) ? ['<link rel="stylesheet" href="/css/seasonal.css">'] : p.slug === "severe-weather-outlook" ? ['<link rel="stylesheet" href="/css/severe.css">'] : [],

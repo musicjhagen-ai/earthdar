@@ -404,10 +404,21 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 .scrub input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 28px; margin-top: -9px; background: var(--green); border: 2px solid var(--ink); }
 .scrub input[type="range"]::-moz-range-thumb { width: 10px; height: 26px; background: var(--green); border: 2px solid var(--ink); border-radius: 0; }
 .scrub .now-mark { position: absolute; left: calc(var(--sp) + 7px + (100% - 2 * var(--sp) - 14px) * var(--f, 1)); top: calc(50% + 9px); width: 0; height: 0; margin-left: -1px; border: 5px solid transparent; border-bottom: 7px solid var(--ink); border-top: 0; transform: translateX(-5px); pointer-events: none; }
+/* the two-handle range of a history map (ctx.range): a track, the shown part in green, two thumbs; the inputs let clicks through to their thumbs only */
+.scrub.rng { --a: 0; --b: 0; min-height: 44px; }
+.scrub.rng .rng-track { position: absolute; left: var(--sp); right: var(--sp); top: 50%; height: 12px; margin-top: -6px; background: var(--paper); border: 1px solid var(--ink); pointer-events: none; }
+.scrub.rng .rng-fill { position: absolute; top: 50%; height: 12px; margin-top: -6px; left: calc(var(--sp) + 7px + (100% - 2 * var(--sp) - 14px) * var(--a)); right: calc(var(--sp) + 7px + (100% - 2 * var(--sp) - 14px) * var(--b)); background: var(--green); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); pointer-events: none; }
+.scrub.rng input[type="range"] { position: absolute; left: var(--sp); top: 50%; width: calc(100% - 2 * var(--sp)); margin: -7px 0 0; pointer-events: none; }
+.scrub.rng input[type="range"]::-webkit-slider-runnable-track { background: transparent; border: 0; }
+.scrub.rng input[type="range"]::-moz-range-track { background: transparent; border: 0; }
+.scrub.rng input[type="range"]::-webkit-slider-thumb { pointer-events: auto; cursor: ew-resize; }
+.scrub.rng input[type="range"]::-moz-range-thumb { pointer-events: auto; cursor: ew-resize; }
+.scrub.rng input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ink); outline-offset: 2px; }
 #bar .slot-time .readout { min-width: 118px; flex: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 0 14px; line-height: 1.1; border-left: 1px solid var(--ink); white-space: nowrap; }
 #bar .slot-time .readout b { font-size: .95rem; white-space: nowrap; }
 #bar .slot-time .readout .sub { font-size: .75rem; white-space: nowrap; }
 #bar .slot-ctl .readout { flex: 1 1 auto; min-width: 0; flex-direction: row; align-items: center; white-space: normal; overflow-wrap: anywhere; }
+#bar .slot-ctl .readout .rd { min-width: 0; line-height: 1.3; padding: 4px 0; }
 
 /* map buttons and credits sit above the bar, left of the panel */
 .maplibregl-ctrl-top-right { right: var(--panel-w); }
@@ -558,10 +569,11 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
 
   /* ONE bar row: the layer chip, then the timeline or the filter groups (which scroll sideways); a layer with both gets a second row for the timeline */
   #bar { flex-wrap: wrap; }
-  #bar .slot-chip { display: flex; flex: none; }
+  #bar .slot-chip { display: flex; flex: 0 1 auto; max-width: 48vw; }   /* a long layer name is cut with an ellipsis so the time controls still fit */
   #bar .slot-chip[hidden] { display: none; }
   .chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 104px; height: 100%; min-height: 47px; padding: 0 12px; border: 0; background: var(--sky-2); color: var(--ink); cursor: pointer; font: 700 .9rem/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
   .chip svg { width: 10px; height: 10px; flex: none; }
+  .chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .chip:hover { background: var(--paper); }
   #bar .slot-time { flex: 1 1 0; order: 2; min-width: 0; }
   #bar .slot-time .dock-part { flex: 1 1 0; flex-wrap: nowrap; min-width: 0; }
@@ -572,7 +584,8 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
   #bar .tabs > button.play { min-width: 52px; }
   .scrub { --sp: 12px; padding: 0 12px; min-width: 40px; flex: 1 1 40px; }
   #bar .slot-time .readout { min-width: 0; padding: 0 8px; }
-  #bar .slot-time .readout b { font-size: .85rem; }
+  #bar .slot-time .readout { max-width: 38vw; flex: 0 1 auto; }   /* a long time label ("Dec 10, 9:00 AM · GOES-East") wraps instead of widening the page */
+  #bar .slot-time .readout b { font-size: .85rem; white-space: normal; }
   #bar .slot-ctl { order: 3; flex: 1 1 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: none; }
   #bar .slot-ctl::-webkit-scrollbar { display: none; }
   #bar .slot-ctl:empty { display: none; }   /* a layer with no filters (radar): the timeline gets the whole row instead of sharing it with an empty cell */
@@ -582,6 +595,7 @@ body.is-site { height: auto; min-height: 100%; display: flex; flex-direction: co
   #bar .tabs > button { flex: none; white-space: nowrap; }
   #bar .tabs.no-phone { display: none; }
   #bar .slot-ctl .readout { flex: none; white-space: nowrap; padding: 0 10px; font-size: .78rem; min-width: 0; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+  #bar .slot-ctl .readout .rd { overflow: hidden; text-overflow: ellipsis; padding: 0; }
   #panel { left: 0; right: 0; top: auto; bottom: var(--dock-h, 48px); width: auto; max-height: min(50%, calc(100% - 200px)); border-left: 0; border-top: 1px solid var(--ink); z-index: 5; }
   #panel .pb { max-height: 40vh; }
   .notice { left: 50%; }

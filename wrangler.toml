@@ -1,6 +1,8 @@
 name = "earthdar"
 main = "src/worker.js"
 compatibility_date = "2025-01-01"
+# nodejs_compat: src/severe-cron.js reuses pipeline/severe/build-severe.mjs, which imports node:zlib / node:fs / node:path / node:url (the Worker never reads a file)
+compatibility_flags = ["nodejs_compat"]
 
 [assets]
 directory = "./public"
@@ -8,7 +10,7 @@ binding = "ASSETS"
 # Every page is a static file built by `node build-pages.mjs` (/radar is public/radar.html, / is public/index.html): static files cost nothing and
 # have no request limit, while the free Workers plan allows 100,000 Worker requests a day. The Worker therefore runs only for the data routes below
 # (/data/<prefix>/* is read from the R2 bucket GFS under the key <prefix>/*; /data/warnings/* is written by the cron below; /data/static/* is a plain static file).
-run_worker_first = ["/rain-next-2-hours", "/es/rain-next-2-hours", "/pt/rain-next-2-hours", "/de/rain-next-2-hours", "/ja/rain-next-2-hours", "/fr/rain-next-2-hours", "/zh/rain-next-2-hours", "/ar/rain-next-2-hours", "/ko/rain-next-2-hours", "/id/rain-next-2-hours", "/th/rain-next-2-hours", "/ru/rain-next-2-hours", "/hi/rain-next-2-hours", "/it/rain-next-2-hours", "/api/*", "/data/gfs/*", "/data/radio/*", "/data/cams/*", "/data/traffic/*", "/data/ev/*", "/data/air/*", "/data/airfc/*", "/data/waves/*", "/data/aurora/*", "/data/water/*", "/data/ecmwf/*", "/data/icon/*","/data/warnings/*", "/data/site.json", "/ads.txt", "/owner", "/owner/*", "/hurricanes/*", "/earthquakes/*", "/sitemap-events.xml", "/today", "/today/*", "/feeds/*", "/sitemap-today.xml"]
+run_worker_first = ["/rain-next-2-hours", "/es/rain-next-2-hours", "/pt/rain-next-2-hours", "/de/rain-next-2-hours", "/ja/rain-next-2-hours", "/fr/rain-next-2-hours", "/zh/rain-next-2-hours", "/ar/rain-next-2-hours", "/ko/rain-next-2-hours", "/id/rain-next-2-hours", "/th/rain-next-2-hours", "/ru/rain-next-2-hours", "/hi/rain-next-2-hours", "/it/rain-next-2-hours", "/api/*", "/data/gfs/*", "/data/radio/*", "/data/cams/*", "/data/traffic/*", "/data/ev/*", "/data/air/*", "/data/airfc/*", "/data/waves/*", "/data/aurora/*", "/data/water/*", "/data/ecmwf/*", "/data/icon/*", "/data/lightning/*","/data/warnings/*", "/data/site.json", "/ads.txt", "/owner", "/owner/*", "/hurricanes/*", "/earthquakes/*", "/sitemap-events.xml", "/today", "/today/*", "/feeds/*", "/sitemap-today.xml"]
 # /today, /today/<date>, /today/archive, /feeds/today.xml, /feeds/events.xml and /sitemap-today.xml: the daily digest pages and Atom feeds (src/today-route.js)
 # /hurricanes/<year>[/<name>], /earthquakes/<...> and /sitemap-events.xml are event pages filled from R2 by the Worker (src/events-route.js; /hurricanes
 # and /earthquakes themselves stay static files). Each is cached at the edge, so a page costs one Worker request.
@@ -57,8 +59,11 @@ name = "MAIL"
 
 # The only cron: official weather warnings (src/warnings.js). Every minute it reads the few most overdue feeds (a few ms of CPU) and writes warnings/*.json into R2.
 # 1440 runs a day count against the free plan's 100,000 requests a day.
+# A second cron, every 5 minutes, only rebuilds the SPC severe weather file (src/severe-cron.js; the GitHub workflow severe.yml is scheduled every 5 minutes
+# but runs only every 10 to 14 hours). It is a separate trigger so that a run cut off for CPU can never stop the warnings cron above. The first cron also
+# refreshes the GDACS alerts at minutes 3 and 33 (src/gdacs.js).
 [triggers]
-crons = ["* * * * *"]
+crons = ["* * * * *", "*/5 * * * *"]
 
 # the deploy version id: the event pages put it in their cache key, so a deploy shows its changes at once
 [version_metadata]

@@ -24,6 +24,10 @@ test("filters, totals, notable list", () => {
   assert.equal(rows.filter((r) => L.passesT(r, { d: new Set(), m: new Set() })).length, 3);
   assert.equal(rows.filter((r) => L.passesT(r, { d: new Set([3]), m: new Set() })).length, 2);
   assert.equal(rows.filter((r) => L.passesT(r, { d: new Set([3]), m: new Set([-9]) })).length, 1);
+  const yrs = [{ y: 1953, d: 0, m: 1 }, { y: 1999, d: 4, m: 3 }, { y: 2011, d: 6, m: 4 }];   // the year slider: first and last year, both included
+  assert.equal(yrs.filter((r) => L.passesT(r, { d: new Set(), m: new Set(), y: [1999, 2011] })).length, 2);
+  assert.equal(yrs.filter((r) => L.passesT(r, { d: new Set([4]), m: new Set(), y: [1950, 2000] })).length, 1);
+  assert.equal(yrs.filter((r) => L.passesT(r, { d: new Set(), m: new Set(), y: null })).length, 3);
   assert.deepEqual(L.totalsT(rows), { n: 3, fat: 10, inj: 52 });
   assert.deepEqual(L.notable(rows, 1, 1, 1).map((r) => r.i), [1]); assert.equal(L.notable(rows, 3, 0, 0).length, 3);
   assert.equal(L.casualty({ fat: 1, inj: 0 }), "1 death"); assert.equal(L.casualty({ fat: 2, inj: 1000 }), "2 deaths, 1,000 injured"); assert.equal(L.casualty({ fat: 0, inj: 0 }), "");
@@ -58,4 +62,18 @@ test("storm report files", () => {
     for (const r of rows) assert.ok(r.ymd >= 20241231 && r.ymd <= 20251231 && r.ll[1] > 17 && r.ll[1] < 72 && r.hhmm >= 0 && r.hhmm < 2400, name + r.ymd);
   }
   assert.ok(L.parseReports(data("storm-reports-2025-hail.json"), 1, 0).every((r) => r.mag >= 75 && r.mag <= 800));
+});
+
+test("storm reports: day of year, date labels, date and state filters, every year file", () => {
+  assert.equal(L.dayOfYear(20250101), 1); assert.equal(L.dayOfYear(20251231), 365); assert.equal(L.dayOfYear(20240301), 61); assert.equal(L.dayOfYear(20241231, 2025), 0);
+  assert.equal(L.fmtDay(2025, 1), "Jan 1"); assert.equal(L.fmtDay(2024, 60), "Feb 29"); assert.equal(L.fmtDay(2025, 366), "Dec 31");
+  const rows = [{ t: 0, mo: 3, doy: 70, st: "TX" }, { t: 1, mo: 5, doy: 130, st: "OK" }, { t: 2, mo: 5, doy: 140, st: "TX" }];
+  const n = (sel) => rows.filter((r) => L.passesR(r, sel)).length;
+  assert.equal(n({ t: new Set(), mo: new Set(), doy: null, st: "" }), 3);
+  assert.equal(n({ t: new Set(), mo: new Set(), doy: [100, 366], st: "" }), 2);
+  assert.equal(n({ t: new Set(), mo: new Set(), doy: [100, 135], st: "TX" }), 0);
+  assert.equal(n({ t: new Set([2]), mo: new Set([5]), doy: [1, 366], st: "TX" }), 1);
+  const idx = data("storm-reports-years.json");
+  assert.ok(idx.years.length >= 1);
+  for (const y of idx.years) for (const k of ["tornado", "hail", "wind"]) { const f = data("storm-reports-" + y + "-" + k + ".json"); assert.ok(f.rows.length > 100, y + k); assert.ok(f.rows.filter((r) => Math.floor(r[0] / 10000) !== y).length <= 3, y + k + " rows outside the year"); assert.equal(f.year, y); }
 });

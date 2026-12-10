@@ -28,7 +28,7 @@ Earthdar.register({
     }
     [DOTS, LAB].forEach((id) => map.setLayoutProperty(id, "visibility", "visible"));
     s.un = ctx.pointer(DOTS, (e) => ctx.openItem(e.features[0].properties.id));
-    s.leg = ctx.legend({ key: "xmas", lo: "0%", hi: "100%", grad: "linear-gradient(90deg," + RAMP.map((r) => r[1] + " " + r[0] + "%").join(",") + ")" });
+    s.leg = ctx.legend({ key: "xmas", lo: "0% chance", hi: "100%", grad: "linear-gradient(90deg," + RAMP.map((r) => r[1] + " " + r[0] + "%").join(",") + ")" });
 
     const fcOf = (c) => (s.fc && s.fc.available && s.fc.cities[c.id] ? s.fc.cities[c.id] : null);
     const avail = () => !!(s.fc && s.fc.available);
@@ -47,7 +47,7 @@ Earthdar.register({
         if (c.last) rows.push(["Last white Christmas", String(c.last)]);
         rows.push(["Basis", BASIS[c.m] + (c.stName ? ": " + c.stName.toLowerCase().replace(/\b\w/g, (x) => x.toUpperCase()) + ", " + c.km + " km away" : "")]);
         return { id: c.id, lngLat: [c.lon, c.lat], val: v == null ? -1 : v, norm: c.p, fcv: f ? f[0] : null, name: c.name, pop: c.pop, badge: v == null ? "n/a" : v + "%", badgeColor: col, badgeText: lum(col) > 0.55 ? "#000" : "#fff",
-          title: c.name, sub: [c.region && c.cc !== "GB" ? c.region : "", c.cc].filter(Boolean).join(", ") + (f ? " · normal " + c.p + "%" : ""),
+          title: c.name, sub: [c.region && c.cc !== "GB" ? c.region : "", c.cc].filter(Boolean).join(", ") + (f ? " · normal odds " + c.p + "%" : ""),
           detail: { title: c.name, sub: [c.region, c.cc].filter(Boolean).join(", "), rows, body: '<a class="ext" href="/radar/' + E(c.id) + '">Weather radar</a>' } };
       });
       const sorts = [["Chance", (a, b) => b.val - a.val || b.pop - a.pop], ["A to Z", (a, b) => a.name.localeCompare(b.name)], ["Biggest", (a, b) => b.pop - a.pop]];

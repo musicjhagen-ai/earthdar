@@ -9,8 +9,8 @@
   const { depth: fmtDepth, sig } = G.fmt, { factor, label: unitLabel } = G.unit;
   const MAXLAT = 85.0511287798, COORDS = [[-180, MAXLAT], [180, MAXLAT], [180, -MAXLAT], [-180, -MAXLAT]];
   const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-  const RANGE = 3;   // meters at the top of the 8-bit scale (squared)
-  const STOPS = [[0, 255, 255, 255, 0], [0.004, 232, 238, 252, 110], [0.02, 190, 205, 250, 165], [0.05, 140, 165, 240, 200], [0.1, 100, 120, 225, 220], [0.25, 95, 80, 205, 236], [0.5, 110, 50, 170, 246], [1, 85, 20, 120, 252], [3, 50, 8, 70, 255]];
+  const RANGE = 1.02;   // meters at the top of the color scale (40 in); the data file itself is encoded up to 3 m (squared 8-bit), a 3 m snowfall paints in the top color
+  const STOPS = [[0, 255, 255, 255, 0], [0.004, 232, 238, 252, 110], [0.02, 190, 205, 250, 165], [0.05, 140, 165, 240, 200], [0.1, 100, 120, 225, 220], [0.25, 95, 80, 205, 236], [0.5, 110, 50, 170, 246], [0.75, 85, 20, 120, 252], [1.02, 50, 8, 70, 255]];
   const SPANS = [["snow1", "24 h", "Next 24 hours"], ["snow3", "3 days", "Next 3 days"], ["snow7", "7 days", "Next 7 days"]];
   const ATTR = 'Model: <a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/" target="_blank" rel="noopener">NOAA GFS</a>';
   const when = (iso) => new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });

@@ -25,8 +25,14 @@
      ctx.pointer(layerId, handler)         map click + hand cursor on a map layer; returns an unsubscribe function. Clicks on it never open the place forecast.
      ctx.timeline(key, frames, opts)       raster frames: frames [{ time (s), tiles: [url], label? }], opts { tileSize, maxzoom, opacity, start (index of "now"), fmt(time), attribution, before }.
                                            Draws the bottom timeline bar (Play, step, scrubber, time + age, Now), keys Space / Left / Right / Home. Returns { show(i), stop(), destroy() }.
-     ctx.transport({ count, nowIndex, onScrub(i), onToggle(), onStep(d), onNow() })
+     ctx.transport({ count, nowIndex, onScrub(i), onToggle(), onStep(d), onNow(), label? })
                                            the same bar for a layer that draws its own frames (wind fields, nowcast). Returns { update({ index, playing, text, sub }), destroy() }.
+     ctx.range({ min, max, step?, value: [from, to], fmt(v), sub?(from, to), label?, from?, to?, all?, onChange([from, to], final) })
+                                           a two-handle range slider (a date range, a year range) in the time area of the bar, for a history map that has no timeline: the green part is what
+                                           is shown. fmt(v) = the text of one end ("1998"); sub(from, to) = the small line under the two ends; label = the tooltip of the bar; from / to = the tooltips
+                                           of the two handles; all = the text of the reset button (default "All", which puts the range back to min - max). onChange runs while a handle moves
+                                           (final = false) and when it is let go (final = true): keep the first cheap (a map filter), do the slow work (the list) on the second.
+                                           Returns { el, set([from, to], silent?), get(), destroy() }.
      ctx.legend({ key?, lo, hi, grad | draw(canvas) | gibs, unit, onUnit() })
                                            the color bar above the bar. grad = CSS gradient; draw(canvas) paints your own (150 x 12); lo / hi = the end labels; gibs = the name of a NASA GIBS
                                            colormap ("GHRSST_Sea_Surface_Temperature"): the core fetches it and draws its bar with the end values and units. unit = the label of the unit button
@@ -82,7 +88,7 @@
   const defs = {}, order = [], on = new Set(), noticeTimers = {};
 
   /* ---------- the map ---------- */
-  let proj = store.get("proj", "globe") === "flat" ? "mercator" : "globe";
+  let proj = store.get("proj", CFG.proj === "flat" ? "flat" : "globe") === "flat" ? "mercator" : "globe";   // a page may open flat (CFG.proj) until the visitor has picked
   const box = $("map"), W = box.clientWidth || window.innerWidth, H = box.clientHeight || window.innerHeight;
   // a whole-Earth view is scaled to the free part of the screen (the bottom bar takes about 70 px)
   const startZoom = CFG.view.zoom < 3 ? CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.7, Math.min(W, H - 70) / 740))) : CFG.view.zoom < 5 ? CFG.view.zoom + Math.log2(Math.max(0.3, Math.min(1, W / 1000))) : CFG.view.zoom;   // a country or region view (3 to 5) is also scaled down on a narrow screen
@@ -418,7 +424,7 @@
     const root = ctx.dock("tl");
     root.innerHTML =
       '<div class="tabs"><button type="button" data-a="prev" title="' + esc(tr("ui.back_key", "Back (Left arrow)")) + '" aria-label="' + esc(tr("chrome.back", "Back")) + '">' + I.prev + '</button><button type="button" data-a="play" class="play" title="' + esc(tr("ui.play_key", "Play (Space)")) + '" aria-label="' + esc(tr("ui.play", "Play")) + '">' + I.play + '</button><button type="button" data-a="next" title="' + esc(tr("ui.forward_key", "Forward (Right arrow)")) + '" aria-label="' + esc(tr("ui.forward", "Forward")) + '">' + I.next + "</button></div>" +
-      '<div class="scrub"><input type="range" min="0" max="' + Math.max(0, o.count - 1) + '" value="0" aria-label="' + esc(tr("ui.time", "Time")) + '"><i class="now-mark"></i></div>' +
+      '<div class="scrub"><input type="range" min="0" max="' + Math.max(0, o.count - 1) + '" value="0" aria-label="' + esc(o.label || tr("ui.time", "Time")) + '"' + (o.label ? ' title="' + esc(o.label) + '"' : '') + '><i class="now-mark"></i></div>' +
       '<div class="readout">--</div><div class="tabs"><button type="button" data-a="now" title="' + esc(tr("ui.now_key", "Now (Home)")) + '">' + esc(tr("ui.now", "Now")) + "</button></div>";
     const range = root.querySelector("input"), label = root.querySelector(".readout"), playBtn = root.querySelector('[data-a="play"]'), nowBtn = root.querySelector('[data-a="now"]'), mk = root.querySelector(".now-mark");
     const nowIdx = o.nowIndex != null ? o.nowIndex : o.count - 1;
@@ -437,6 +443,39 @@
         if (s.text != null) label.innerHTML = "<b>" + esc(s.text) + "</b>" + (s.sub ? '<span class="sub">' + esc(s.sub) + "</span>" : "");
       },
       destroy() { const i = ctrls.indexOf(ctl); if (i >= 0) ctrls.splice(i, 1); current = ctrls[ctrls.length - 1] || null; root.remove(); showNewest(); sync(); },
+    };
+  }
+  /* ---------- a two-handle range: the date range of a history map (ctx.range) ---------- */
+  function range(ctx, o) {
+    const root = ctx.dock("tl"), min = o.min, max = o.max, step = o.step || 1, fmt = o.fmt || String;
+    const clamp = (v) => Math.min(max, Math.max(min, Number(v)));
+    root.innerHTML =
+      '<div class="scrub rng"' + (o.label ? ' title="' + esc(o.label) + '"' : "") + '><i class="rng-track"></i><i class="rng-fill"></i>' +
+      '<input type="range" class="lo" min="' + min + '" max="' + max + '" step="' + step + '" aria-label="' + esc(o.from || tr("ui.from", "From")) + '" title="' + esc(o.from || tr("ui.from", "From")) + '">' +
+      '<input type="range" class="hi" min="' + min + '" max="' + max + '" step="' + step + '" aria-label="' + esc(o.to || tr("ui.to", "To")) + '" title="' + esc(o.to || tr("ui.to", "To")) + '"></div>' +
+      '<div class="readout"></div><div class="tabs"><button type="button" data-a="all" aria-pressed="true">' + esc(o.all || tr("ui.all", "All")) + "</button></div>";
+    const box = root.querySelector(".rng"), lo = root.querySelector(".lo"), hi = root.querySelector(".hi"), label = root.querySelector(".readout"), allBtn = root.querySelector('[data-a="all"]');
+    let a = clamp((o.value || [min, max])[0]), b = clamp((o.value || [min, max])[1]);
+    if (a > b) { const t = a; a = b; b = t; }
+    const frac = (v) => (max > min ? (v - min) / (max - min) : 0);
+    const paint = () => {
+      lo.value = a; hi.value = b;
+      box.style.setProperty("--a", frac(a)); box.style.setProperty("--b", 1 - frac(b));
+      lo.style.zIndex = frac(a) > 0.5 ? 3 : 1; hi.style.zIndex = 2;   // when both handles sit at one end, the one that can still move is on top
+      label.innerHTML = "<b>" + esc(a === b ? fmt(a) : fmt(a) + " – " + fmt(b)) + "</b>" + (o.sub ? '<span class="sub">' + esc(o.sub(a, b) || "") + "</span>" : "");
+      allBtn.setAttribute("aria-pressed", String(a === min && b === max));
+    };
+    const emit = (final) => { if (o.onChange) o.onChange([a, b], final); };
+    lo.oninput = () => { a = Math.min(Number(lo.value), b); paint(); emit(false); };
+    hi.oninput = () => { b = Math.max(Number(hi.value), a); paint(); emit(false); };
+    lo.onchange = hi.onchange = () => emit(true);
+    allBtn.onclick = () => { a = min; b = max; paint(); emit(false); emit(true); };
+    paint();
+    return {
+      el: root,
+      get: () => [a, b],
+      set(v, silent) { a = clamp(v[0]); b = clamp(v[1]); if (a > b) { const t = a; a = b; b = t; } paint(); if (!silent) { emit(false); emit(true); } },
+      destroy() { root.remove(); sync(); },
     };
   }
   // raster frames with their own play loop
@@ -540,7 +579,10 @@
       el,
       set(k, v) { const g = groups.find((x) => x.key === k); val[k] = g && g.multi ? new Set([].concat(v).map(String)) : v; paint(); },
       get(k) { return val[k] instanceof Set ? [...val[k]] : val[k]; },
-      readout(html, title) { const r = el.querySelector(".readout"); if (r) { r.innerHTML = html; if (title !== undefined) r.title = title || ""; } },
+      readout(html, title) {   // the text sits in one span, so it can wrap as a whole; only the " · " between the parts is breakable (a number stays with its label)
+        const r = el.querySelector(".readout");
+        if (r) { r.innerHTML = '<span class="rd">' + String(html).replace(/&nbsp;·&nbsp;| · /g, " · ") + "</span>"; if (title !== undefined) r.title = title || ""; }
+      },
       remove() { el.remove(); sync(); },
     };
   }
@@ -572,6 +614,7 @@
       popup, pointer, firstSymbol,
       timeline: (key, frames, opts) => timeline(c, id + "-" + key, frames, opts),
       transport: (o) => transport(c, o),
+      range: (o) => range(c, o),
       legend: (spec) => legend(c, spec),
       filters: (groups, opts) => filters(c, groups, opts),
       setItems: (list, opts) => setItems(id, list, opts), openItem: (itemId, o) => openItem(itemId, o), showList: () => { if (!lists.size) return false; showList(); return true; },

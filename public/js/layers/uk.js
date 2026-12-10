@@ -74,7 +74,7 @@
         "circle-opacity": 0.85, "circle-stroke-color": "#000", "circle-stroke-width": 1 } }], null, "British Geological Survey, UKRI");
       R.show(map, ["uk-quakes"], true);
       s.byId = {};
-      s.legend = ctx.legend({ key: "uk-quake-depth", lo: "0 km", hi: "30 km", grad: "linear-gradient(90deg,#ffd000,#ff7a00 33%,#d1001f)" });
+      s.legend = ctx.legend({ key: "uk-quake-depth", lo: "Depth 0 km", hi: "30 km", grad: "linear-gradient(90deg,#ffd000,#ff7a00 33%,#d1001f)" });
       const color = (d) => (d < 10 ? "#ffd000" : d < 30 ? "#ff7a00" : "#d1001f");
       async function load() {
         try {

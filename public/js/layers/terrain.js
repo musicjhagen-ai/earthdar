@@ -57,7 +57,8 @@
       map.setTerrain({ source: "ed-dem-3d", exaggeration: s.ex });
       s.bar = ctx.filters([{ key: "ex", label: "Exaggeration", value: String(s.ex), options: [["1", "1x"], ["1.5", "1.5x"], ["2", "2x"]], onChange: (v) => {
         s.ex = Number(v); store().set("terrain.ex", v); map.setTerrain({ source: "ed-dem-3d", exaggeration: s.ex });
-      } }]);
+      } }], { readout: true });
+      s.bar.readout("Height exaggeration", "How much the relief is stretched upward");
       if (map.getPitch() < 30) { s.pitch0 = map.getPitch(); map.easeTo({ pitch: 60, duration: 900 }); }   // relief needs a tilt to be seen
     },
     off(ctx) {

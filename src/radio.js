@@ -74,13 +74,43 @@ export function km(a, b) {
 }
 const attrs = (tag) => { const o = {}; tag.replace(/(\w+)="([^"]*)"/g, (_, k, v) => { o[k] = v; return ""; }); return o; };
 
-async function spotsFresh(url, env) {
+// PSK Reporter answers a non-200 now and then (a rate limit shared by every Worker egress address). So the finished answer of a band is also kept in R2
+// (env.GFS, key radio/spots-<band>.json, served to the browser too as /data/radio/spots-<band>.json): a copy younger than 4 minutes is used as the fresh answer (so
+// the many Cloudflare locations together ask PSK Reporter about once per 5 minutes, which is what that site asks for), and a copy up to 24 hours old stands in
+// when the source fails. The bucket's own lifecycle rule (5 days) is longer than that, so nothing here deletes anything.
+const SPOTS_FRESH_S = 240, SPOTS_STALE_S = 24 * 3600;
+const spotsKey = (band) => "radio/spots-" + band + ".json";
+async function readStored(env, band) {
+  if (!env || !env.GFS) return null;
+  try { const o = await env.GFS.get(spotsKey(band)); if (!o) return null; const b = await o.json(); return b && Array.isArray(b.spots) && b.generated ? b : null; } catch (e) { return null; }
+}
+/** the stored body as a Response: stale (served because the source failed) or fresh (young enough to skip the source) */
+export function storedResponse(b, nowS, stale) {
+  const ageSec = Math.max(0, nowS - b.generated);
+  return json(stale ? { ...b, stale: true, ageSec, updatedMinAgo: Math.round(ageSec / 60) } : { ...b, ageSec, updatedMinAgo: Math.round(ageSec / 60) }, stale ? 60 : 300);
+}
+/** The PSK Reporter query text and the user-agent: the contact (env RADIO_CONTACT) goes in both when it is set; without it the agent is the generic one. */
+export function pskRequest(band, env) {
+  const [lo, hi] = BANDS[band];
+  const contact = env && env.RADIO_CONTACT ? String(env.RADIO_CONTACT) : "";
+  const q = `flowStartSeconds=-3600&rronly=1&noactive=1&rptlimit=6000&frange=${lo}-${hi}` + (contact ? `&appcontact=${encodeURIComponent(contact)}` : "");
+  return { q, ua: contact ? UA.replace(")", "; contact " + contact + ")") : UA };
+}
+
+async function spotsFresh(url, env, ctx) {
   const band = url.searchParams.get("band") || "20";
   if (!BANDS[band]) return bad("band must be one of " + Object.keys(BANDS).join(", "));
-  const [lo, hi] = BANDS[band];
-  const q = `flowStartSeconds=-3600&rronly=1&noactive=1&rptlimit=6000&frange=${lo}-${hi}` + (env && env.RADIO_CONTACT ? `&appcontact=${encodeURIComponent(env.RADIO_CONTACT)}` : "");
-  const res = await fetch(`https://retrieve.pskreporter.info/query?${q}`, { headers: { "user-agent": UA, "accept-encoding": "gzip" } });
-  if (!res.ok) return bad("spot source unavailable (" + res.status + ")", 502);
+  const nowS = Math.floor(Date.now() / 1000);
+  const kept = await readStored(env, band);
+  if (kept && nowS - kept.generated < SPOTS_FRESH_S) return storedResponse(kept, nowS, false);
+  const { q, ua } = pskRequest(band, env);
+  let res = null, why = "";
+  try { res = await fetch(`https://retrieve.pskreporter.info/query?${q}`, { headers: { "user-agent": ua, "accept-encoding": "gzip" }, signal: AbortSignal.timeout(20000) }); } catch (e) { why = String(e && e.message || e); }
+  if (!res || !res.ok) {
+    console.log("radio spots: PSK Reporter band " + band + " " + (res ? "answered " + res.status : "failed: " + why) + (kept ? "; serving the stored copy of " + Math.round((nowS - kept.generated) / 60) + " min ago" : "; no stored copy"));
+    if (kept && nowS - kept.generated < SPOTS_STALE_S) return storedResponse(kept, nowS, true);
+    return json({ error: "spot source unavailable" + (res ? " (" + res.status + ")" : ""), status: res ? res.status : 0, retryAfter: 30 }, 0, 502);
+  }
   const xml = await res.text();
   const pairs = new Map();   // one line per sender and receiver: the newest report
   let total = 0, newest = 0;
@@ -102,17 +132,23 @@ async function spotsFresh(url, env) {
     out.push([t, a.sNR === undefined ? null : +a.sNR, +s[0].toFixed(2), +s[1].toFixed(2), +r[0].toFixed(2), +r[1].toFixed(2), a.senderCallsign, a.receiverCallsign, a.mode || "", Math.round(+a.frequency / 1000), Math.round(d)]);
   }
   out.sort((x, y) => y[0] - x[0]);
-  return json({
+  const body = {
     band: +band, generated: Math.floor(Date.now() / 1000), newest, window: 3600, reports: total, paths: out.length, shown: Math.min(out.length, MAX_SPOTS),
     columns: ["time", "snr", "txLat", "txLon", "rxLat", "rxLon", "tx", "rx", "mode", "kHz", "km"], credit: "PSK Reporter",
     spots: out.slice(0, MAX_SPOTS),
-  }, 300);
+  };
+  // an empty answer (PSK Reporter had nothing to say) does not replace a good stored copy
+  if (env && env.GFS && (out.length || !kept)) {
+    const p = env.GFS.put(spotsKey(band), JSON.stringify(body), { httpMetadata: { contentType: "application/json; charset=utf-8", cacheControl: "public, max-age=300" } }).catch((e) => console.log("radio spots: R2 write failed " + e));
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p);
+  }
+  return json({ ...body, ageSec: 0, updatedMinAgo: 0 }, 300);
 }
 export const radioSpots = (url, env, ctx) => {
   const band = url.searchParams.get("band") || "20";
   if (!BANDS[band]) return Promise.resolve(bad("band must be one of " + Object.keys(BANDS).join(", ")));
   const key = new URL(url.origin + "/api/radio/spots?band=" + band);   // one cache entry per band, whatever else is on the address
-  return memo(key, 300, ctx, () => spotsFresh(url, env));
+  return memo(key, 300, ctx, () => spotsFresh(url, env, ctx));
 };
 
 // ---------- ionosphere: NOAA SWPC GloTEC (public domain) ----------
@@ -144,8 +180,17 @@ async function receiversFresh() {
   const res = await fetch("https://network.satnogs.org/api/stations/?format=json", { headers: { "user-agent": UA, "accept-encoding": "gzip" } });
   if (!res.ok) return bad("receiver source unavailable", 502);
   const all = await res.json();
-  const rows = all.filter((s) => s.status === "Online" && isFinite(s.lat) && isFinite(s.lng))
-    .map((s) => [s.id, String(s.name || "").slice(0, 40), +(+s.lat).toFixed(3), +(+s.lng).toFixed(3), [...new Set((s.antenna || []).map((a) => a.band))].join("/"), s.observations || 0, s.success_rate == null ? null : s.success_rate, (s.last_seen || "").slice(0, 16)]);
+  // a station's antennas each carry a band text like "VHF, UHF" or "HF, VHF, UHF, L": split them, drop repeats, one canonical order ("VHF/UHF/L", not "VHF/UHF/UHF, L")
+  const ORDER = ["ULF", "VLF", "LF", "MF", "HF", "VHF", "UHF", "L", "S", "C", "X", "Ku", "K", "Ka"];
+  const bandsOf = (s) => [...new Set((s.antenna || []).flatMap((a) => String(a.band || "").split(",").map((x) => x.trim()).filter(Boolean)))].sort((x, y) => (ORDER.indexOf(x) < 0 ? 99 : ORDER.indexOf(x)) - (ORDER.indexOf(y) < 0 ? 99 : ORDER.indexOf(y))).join("/");
+  const best = new Map();   // the same name within about a kilometer is one station registered twice: keep the one with more observations
+  for (const s of all) {
+    if (s.status !== "Online" || !isFinite(s.lat) || !isFinite(s.lng)) continue;
+    const k = String(s.name || "").trim().toLowerCase() + "@" + (+s.lat).toFixed(2) + "," + (+s.lng).toFixed(2), old = best.get(k);
+    if (!old || (s.observations || 0) > (old.observations || 0)) best.set(k, s);
+  }
+  const rows = [...best.values()]
+    .map((s) => [s.id, String(s.name || "").slice(0, 40), +(+s.lat).toFixed(3), +(+s.lng).toFixed(3), bandsOf(s), s.observations || 0, s.success_rate == null ? null : s.success_rate, (s.last_seen || "").slice(0, 16)]);
   return json({ columns: ["id", "name", "lat", "lon", "bands", "observations", "successRate", "lastSeen"], count: rows.length, credit: "SatNOGS Network, CC BY-SA 4.0", stations: rows }, 3600);
 }
 export const radioReceivers = (url, env, ctx) => memo(new URL(url.origin + "/api/radio/receivers"), 3600, ctx, receiversFresh);

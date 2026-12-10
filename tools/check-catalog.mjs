@@ -30,13 +30,15 @@ for (const [file, ids] of Object.entries(LAYER_FILES)) {
     if (/kind: "/.test(line) && get("title") !== L.title) problems.push(id + ": title in " + file + ' is "' + get("title") + '", catalog says "' + L.title + '"');
   }
 }
+// the base map a layer or page opens on (public/js/basemaps.js ids)
+for (const [id, L] of Object.entries(LAYERS)) if (L.base && !["streets", "light", "bright", "dark", "satellite"].includes(L.base)) problems.push(id + ": base " + L.base + " is not a base map (streets, light, bright, dark, satellite)");
+for (const p of PAGES) if (p.base && !["streets", "light", "bright", "dark", "satellite"].includes(p.base)) problems.push(p.slug + ": base " + p.base + " is not a base map");
 for (const id of Object.keys(LAYERS)) if (!seen[id]) problems.push(id + ": in the catalog but in no LAYER_FILES entry");
 // every layer has its place in a product (src/products.js): a row of its own, a view or a source of one (or retired: Point Forecast)
 { const fate = fateOf(); for (const id of Object.keys(LAYERS)) if (!fate[id]) problems.push(id + ": in no product (src/products.js)"); for (const id of Object.keys(fate)) if (!LAYERS[id]) problems.push(id + ": in src/products.js but not in the catalog"); }
-// layers registered in a file but missing from LAYER_FILES (lightning.js is built but not wired, on purpose)
+// layers registered in a file but missing from LAYER_FILES
 for (const f of fs.readdirSync(dir)) {
   const name = f.replace(/\.js$/, "");
-  if (name === "lightning") continue;
   if (!LAYER_FILES[name]) problems.push("layer file " + f + " is not in LAYER_FILES");
   const text = fs.readFileSync(path.join(dir, f), "utf8");
   for (const m of text.matchAll(/^\s*(?:Earthdar\.register\(\{|make\(\{|windLayer\(\{|field\(\{)\s*\n?\s*id: "([^"]+)"/gm)) if (!LAYERS[m[1]]) problems.push(f + ": " + m[1] + " is registered but not in the catalog");

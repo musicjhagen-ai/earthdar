@@ -122,19 +122,47 @@ async function nzAlerts() {
   return reply({ type: "FeatureCollection", features, attribution: "MetService NZ, CC BY 4.0" }, 120);
 }
 
+// NDMA SACHET: the RSS list (rss/rss_india.xml) became an HTML page in late 2026; the list is now the JSON FetchAllAlertDetails (about 15 live alerts), one object per
+// alert: identifier, effective_start_time / effective_end_time ("Thu Dec 10 17:55:00 IST 2026"), disaster_type, area_description, warning_message, severity_color
+// (red / orange / yellow / green), severity (ALERT / WATCH / MEDIUM / LOW), centroid "lon,lat", alert_source, area_covered (km2). The polygon comes from
+// FetchPolygonXMLFile?identifier=<id>; an alert without one is drawn as a circle around its centroid.
+const MONTH3 = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+const TZ_MIN = { IST: 330, UTC: 0, GMT: 0 };
+/** "Thu Dec 10 17:55:00 IST 2026" -> "2026-12-10T12:25:00Z" ("" when it is not in that form) */
+export function sachetTime(t) {
+  const m = /^\w{3}\s+(\w{3})\s+(\d{1,2})\s+(\d{2}):(\d{2}):(\d{2})\s+(\w+)\s+(\d{4})$/.exec(String(t || "").trim());
+  if (!m || !MONTH3[m[1]]) return "";
+  const ms = Date.UTC(+m[7], MONTH3[m[1]] - 1, +m[2], +m[3], +m[4], +m[5]) - (TZ_MIN[m[6]] == null ? 330 : TZ_MIN[m[6]]) * 60000;
+  return new Date(ms).toISOString().replace(/\.\d+Z$/, "Z");
+}
+const IN_LEVEL = { red: "Extreme", orange: "Severe", yellow: "Moderate", green: "Minor" };
+/** the FetchAllAlertDetails array -> GeoJSON features without geometry yet ({ props, id, centroid, area }) */
+export function sachetAlerts(list, now = Date.now()) {
+  const out = [];
+  for (const a of Array.isArray(list) ? list : []) {
+    if (!a || !a.identifier) continue;
+    const expires = sachetTime(a.effective_end_time), onset = sachetTime(a.effective_start_time);
+    if (expires && Date.parse(expires) < now) continue;
+    const c = String(a.centroid || "").split(",").map(Number);
+    const sev = IN_LEVEL[String(a.severity_color || "").toLowerCase()] || "Minor";
+    out.push({ id: String(a.identifier), centroid: c.length === 2 && isFinite(c[0]) && isFinite(c[1]) ? c : null, area: Number(a.area_covered) || 0, props: {
+      id: String(a.identifier), source: "NDMA SACHET (IMD and state agencies)", sender: a.alert_source || "", event: a.disaster_type || "Alert", severity: sev, urgency: "",
+      headline: "", description: String(a.warning_message || "").slice(0, 500), instruction: "", sent: onset, onset, expires, area: String(a.area_description || "").slice(0, 200),
+    } });
+  }
+  return out;
+}
 async function inAlerts() {
-  const rss = await up("https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml", 120);
-  const ids = tags(rss, "item").map((i) => tag(i, "guid")).filter((g) => /^\d+$/.test(g)).slice(0, 40);
-  const feats = await pool(ids, 6, async (id) => {
-    const cap = await up("https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=" + id, 120);
-    if (!/<(cap:)?expires>/.test(cap)) return [];
-    const exp = Date.parse(tag(stripNs(cap), "expires"));
-    if (exp && exp < Date.now()) return [];
+  const list = await up("https://sachet.ndma.gov.in/cap_public_website/FetchAllAlertDetails", 120, "json");
+  const alerts = sachetAlerts(list);
+  const feats = await pool(alerts.slice(0, 40), 6, async (a) => {
     let poly = [];
-    try { const p = await up("https://sachet.ndma.gov.in/cap_public_website/FetchPolygonXMLFile?identifier=" + id, 300); poly = tags(p, "polygon"); } catch (e) { /* alert without polygon is skipped below */ }
-    return capFeatures(cap, "NDMA SACHET (IMD and state agencies)", poly);
+    try { const p = await up("https://sachet.ndma.gov.in/cap_public_website/FetchPolygonXMLFile?identifier=" + a.id, 300); poly = tags(p, "polygon").map((x) => ring(x)).filter((r) => r.length > 3); } catch (e) { /* the circle below stands in */ }
+    if (!poly.length && a.centroid) { const r = circle(a.centroid[1] + "," + a.centroid[0] + " " + Math.min(60, Math.max(8, Math.sqrt(a.area / Math.PI) || 15)), 24); if (r) poly = [r]; }
+    if (!poly.length) return null;
+    return { type: "Feature", properties: a.props, geometry: poly.length === 1 ? { type: "Polygon", coordinates: [poly[0]] } : { type: "MultiPolygon", coordinates: poly.map((r) => [r]) } };
   });
-  return reply({ type: "FeatureCollection", features: feats.flat().filter(Boolean), attribution: "NDMA SACHET, India" }, 180);
+  return reply({ type: "FeatureCollection", features: feats.filter(Boolean), attribution: "NDMA SACHET, India" }, 180);
 }
 
 // The Queensland feed has been published in Web Mercator (meters) and in lon/lat; whatever it sends, a position that cannot be lon/lat (more than 180 / 90) is converted, one that can is kept.

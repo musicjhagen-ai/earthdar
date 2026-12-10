@@ -51,116 +51,138 @@ export const CATEGORIES = [
 // regional boxes: [west, south, east, north]
 const US = [[-170, 17, -64, 72]];
 const AFRICA = [-20, -36, 52, 38], SOUTH_ASIA = [60, 5, 100, 38], OCEANIA = [110, -50, 180, 0], SE_ASIA = [90, -12, 141, 25], CARIBBEAN = [-90, 8, -58, 28];
+const EU = [-25, 34, 45, 72];
 const FI = [19.5, 59.5, 32, 70.2], NO = [4, 57.5, 31.5, 71.5], NL = [3.2, 50.7, 7.3, 53.6], CA = [-124.6, 32.4, -114, 42.1], NSW = [140.9, -37.6, 154, -28.1];
 
 export const LAYERS = {
   // ---- weather
   radar:      { base: "light", cat: "weather", label: "Radar", title: "Live Weather Radar", ads: true },                  // LibreWXR API data: CC BY 4.0, "no ban on commercial use" (librewxr.net/terms, 2026-11-17); credit "Weather data via LibreWXR (librewxr.net)"; Italian (DPC) tiles CC BY-SA 4.0
   hdradar:    { base: "light", cat: "weather", label: "HD Radar", title: "High-Resolution Weather Radar", ads: true },   // NOAA public domain, ECCC OGL-Canada, DWD GeoNutzV, JMA open license
+  "us-precip-totals":   { base: "light", cat: "weather", label: "Rain Totals", title: "US Rain and Snow Totals", region: US, ads: true },   // NOAA / NWS public domain
+  "us-snow-depth":      { base: "light", cat: "weather", label: "Snow Depth", title: "US Snow Depth Map", region: US, ads: true },   // NOAA NOHRSC, public domain
+  "us-winter-severity": { base: "light", cat: "weather", label: "Winter Severity", title: "US Winter Storm Severity", region: US, ads: true },   // NOAA WPC, public domain
+  "us-flash-flood":     { base: "light", cat: "weather", label: "Flash Flood Risk", title: "US Flash Flood Guidance", region: US, ads: true },   // NOAA RFCs, public domain
+  "us-outlooks":        { base: "light", cat: "weather", label: "Outlooks", title: "US Weather Outlooks", region: US, ads: true },   // NOAA CPC / SPC, public domain
+  "us-nhc":             { base: "light", cat: "hazards", label: "Hurricane Cone", title: "Hurricane Forecast Cone and Surge", ads: true },   // NOAA NHC, public domain
+  "canada-lightning":   { base: "dark", cat: "weather", label: "Canada Lightning", title: "Canada Lightning Map", region: [-142, 41, -52, 84], ads: true },   // ECCC open data licence
+  "ca-hrdps":           { base: "light", cat: "weather", label: "Canada Model", title: "Canada High-Resolution Forecast (HRDPS)", region: [-142, 41, -52, 84], ads: true },   // ECCC
+  "ca-aq-forecast":     { base: "light", cat: "air", label: "Canada Air Forecast", title: "Canada Air Quality Forecast (PM2.5)", region: [-142, 41, -52, 84], ads: true },   // ECCC RAQDPS covers North America
+  "us-airport-delays":  { base: "light", cat: "transport", label: "Airport Delays", title: "US Airport Delays", region: US, ads: true },   // FAA NAS status: terms page not read (US government data)
   satellite:  { cat: "weather", label: "Satellite", title: "Live Satellite Imagery", ads: true },
   infrared:   { cat: "weather", label: "Infrared", title: "Infrared Satellite Imagery", ads: true },
   satrain:    { cat: "weather", label: "Satellite Rain", title: "Satellite Rain Rate (IMERG)", ads: true },
   snow:       { base: "light", cat: "weather", label: "Snow Cover", title: "Snow Cover from Satellite", ads: true },
   clouds:     { cat: "weather", label: "Observed Clouds", title: "Observed Cloud Cover from Satellite", ads: true },
-  forecast:   { cat: "weather", label: "Point Forecast", title: "Weather Forecast for Any Place", ads: true },    // MET Norway: CC BY 4.0 / NLOD
+  forecast:   { base: "light", cat: "weather", label: "Point Forecast", title: "Weather Forecast for Any Place", ads: true },    // MET Norway: CC BY 4.0 / NLOD
   wind:       { base: "light", cat: "weather", label: "Wind", title: "Wind Forecast Map", ads: true },
-  temp:       { cat: "weather", label: "Temperature", title: "Air Temperature Forecast", ads: true },
-  pressure:   { cat: "weather", label: "Pressure", title: "Sea-Level Pressure and Isobars", ads: true },
-  humidity:   { cat: "weather", label: "Humidity", title: "Relative Humidity Forecast", ads: true },
-  cloudcover: { cat: "weather", label: "Cloud Forecast", title: "Cloud Cover Forecast", ads: true },
+  temp:       { base: "light", cat: "weather", label: "Temperature", title: "Air Temperature Forecast", ads: true },
+  pressure:   { base: "light", cat: "weather", label: "Pressure", title: "Sea-Level Pressure and Isobars", ads: true },
+  humidity:   { base: "light", cat: "weather", label: "Humidity", title: "Relative Humidity Forecast", ads: true },
+  cloudcover: { base: "dark", cat: "weather", label: "Cloud Forecast", title: "Cloud Cover Forecast", ads: true },
   gusts:      { base: "light", cat: "weather", label: "Gusts", title: "Wind Gust Forecast", ads: true },
   rain:       { base: "light", cat: "weather", label: "Rain & Snow", title: "Rain and Snow Forecast", ads: true },
-  feels:      { cat: "weather", label: "Feels Like", title: "Feels-Like Temperature", ads: true },
-  dewpoint:   { cat: "weather", label: "Dew Point", title: "Dew Point and Wet-Bulb Temperature", ads: true },
-  snowlevel:  { cat: "weather", label: "Snow Level", title: "Snow Level and Freezing Level", ads: true },
-  snowdepth:  { cat: "weather", label: "Snow Depth", title: "Snow Depth Forecast", ads: true },
+  feels:      { base: "light", cat: "weather", label: "Feels Like", title: "Feels-Like Temperature", ads: true },
+  dewpoint:   { base: "light", cat: "weather", label: "Dew Point", title: "Dew Point and Wet-Bulb Temperature", ads: true },
+  snowlevel:  { base: "light", cat: "weather", label: "Snow Level", title: "Snow Level and Freezing Level", ads: true },
+  snowdepth:  { base: "light", cat: "weather", label: "Snow Depth", title: "Snow Depth Forecast", ads: true },
   visibility: { base: "light", cat: "weather", label: "Visibility", title: "Visibility, Fog Risk and Cloud Base", ads: true },
   cape:       { base: "light", cat: "weather", label: "Storm Energy", title: "Thunderstorm Energy (CAPE)", ads: true },
   jet:        { base: "light", cat: "weather", label: "Jet Stream", title: "Jet Stream Wind Map", ads: true },
-  thickness:  { cat: "weather", label: "Thickness", title: "Thickness and 500 hPa Height", ads: true },
+  thickness:  { base: "light", cat: "weather", label: "Thickness", title: "Thickness and 500 hPa Height", ads: true },
   "hk-rain":  { base: "light", cat: "weather", label: "Hong Kong Rain", title: "Hong Kong Rain Forecast", region: [112.5, 21, 116, 24], ads: false, noCommercial: true },   // HKO: commercial use needs written permission
   "sg-rain":  { base: "light", cat: "weather", label: "Singapore Rain", title: "Singapore Rain Gauges and Forecast", region: [102.5, 0.5, 105.2, 2.3], ads: true },   // data.gov.sg wording to confirm   // cleared 2026-12-07 (research/paid-data-plan.md)
 
   // ---- hazards
-  quakes:     { cat: "hazards", label: "Earthquakes", title: "Live Earthquake Map", ads: true },
-  storms:     { cat: "hazards", label: "Storm Tracks", title: "Hurricane, Typhoon and Cyclone Tracks", ads: true },
+  quakes:     { base: "dark", cat: "hazards", label: "Earthquakes", title: "Live Earthquake Map", ads: true },
+  storms:     { base: "light", cat: "hazards", label: "Storm Tracks", title: "Hurricane, Typhoon and Cyclone Tracks", ads: true },
   fires:      { cat: "hazards", label: "Fires Worldwide", title: "Active Fires Worldwide (Satellite)", ads: true },
-  events:     { cat: "hazards", label: "Natural Events", title: "NASA Natural Events", ads: true },
-  gdacs:      { cat: "hazards", label: "Disaster Alerts", title: "UN and EU Disaster Alerts (GDACS)", ads: true },    // reuse terms not captured   // cleared 2026-12-07 (research/paid-data-plan.md)
-  alerts:     { cat: "hazards", label: "US Alerts", title: "US Severe Weather Alerts", region: US, ads: true },
-  "storm-warn": { cat: "hazards", label: "Storm Warnings", title: "Tornado and Severe Thunderstorm Warnings (NWS)", ads: true },   // NWS storm-based warning polygons read by the browser from api.weather.gov: US government work, public domain; drawn only where the view is on US territory
-  firewx:     { cat: "hazards", label: "Fire Weather", title: "Fire Weather Index (Hot-Dry-Windy)", ads: true },
-  heat:       { cat: "hazards", label: "Heat Stress", title: "Heat Stress (WBGT)", ads: true },
-  glofas:     { cat: "hazards", label: "River Floods", title: "River Flood Alerts (GloFAS)", ads: true },
+  events:     { base: "light", cat: "hazards", label: "Natural Events", title: "NASA Natural Events", ads: true },
+  gdacs:      { base: "light", cat: "hazards", label: "Disaster Alerts", title: "UN and EU Disaster Alerts (GDACS)", ads: true },    // reuse terms not captured   // cleared 2026-12-07 (research/paid-data-plan.md)
+  alerts:     { base: "light", cat: "hazards", label: "US Alerts", title: "US Severe Weather Alerts", region: US, ads: true },
+  "storm-warn": { base: "light", cat: "hazards", label: "Storm Warnings", title: "Tornado and Severe Thunderstorm Warnings (NWS)", ads: true },   // NWS storm-based warning polygons read by the browser from api.weather.gov: US government work, public domain; drawn only where the view is on US territory
+  lightning:  { base: "dark", cat: "hazards", label: "Lightning", title: "Live Lightning Map", ads: true },   // NOAA GOES GLM (public domain), ECCC (OGL-Canada), DWD (CC BY 4.0): research/lightning-sources.md
+  firewx:     { base: "light", cat: "hazards", label: "Fire Weather", title: "Fire Weather Index (Hot-Dry-Windy)", ads: true },
+  heat:       { base: "light", cat: "hazards", label: "Heat Stress", title: "Heat Stress (WBGT)", ads: true },
+  glofas:     { base: "light", cat: "hazards", label: "River Floods", title: "River Flood Alerts (GloFAS)", ads: true },
   "af-fires": { cat: "hazards", label: "Fires 24 h", title: "Fire Hotspots, Last 24 Hours (NASA FIRMS)", region: [AFRICA, SOUTH_ASIA, OCEANIA, SE_ASIA, CARIBBEAN], ads: true },
-  "af-alerts": { cat: "hazards", label: "Official Alerts", title: "Official Weather Alerts for Africa, South Asia and the Pacific", region: [AFRICA, SOUTH_ASIA, OCEANIA, [-180, -50, -130, 30]], ads: false },
-  "ca-alerts": { cat: "hazards", label: "Canada Alerts", title: "Canada Weather Alerts", region: [-142, 41, -52, 84], ads: true },
+  "af-alerts": { base: "light", cat: "hazards", label: "Official Alerts", title: "Official Weather Alerts for Africa, South Asia and the Pacific", region: [AFRICA, SOUTH_ASIA, OCEANIA, [-180, -50, -130, 30]], ads: false },
+  "ca-alerts": { base: "light", cat: "hazards", label: "Canada Alerts", title: "Canada Weather Alerts", region: [-142, 41, -52, 84], ads: true },
   "uk-floods": { cat: "hazards", label: "UK Floods", title: "UK Flood Warnings (England)", region: [-6.5, 49.8, 2, 55.9], ads: true },
   "uk-quakes": { cat: "hazards", label: "UK Quakes", title: "UK Earthquakes", region: [-11, 49.5, 2.5, 61], ads: true },       // BGS: licence to confirm   // cleared 2026-12-07 (research/paid-data-plan.md)
-  "uk-warnings": { cat: "hazards", label: "UK Warnings", title: "UK Weather Warnings", region: [-11, 49.5, 2.5, 61], ads: false },   // Met Office: copyright wording to confirm
-  "ie-warnings": { cat: "hazards", label: "Ireland Warnings", title: "Ireland Weather Warnings", region: [-11, 51, -5, 55.7], ads: true },   // CC BY 4.0, shown unaltered
-  "au-fires": { cat: "hazards", label: "Australia Fires", title: "Australia Bushfires and Warnings", region: [112, -44, 155, -9], ads: false },   // Victoria feed to confirm
+  "uk-warnings": { base: "light", cat: "hazards", label: "UK Warnings", title: "UK Weather Warnings", region: [-11, 49.5, 2.5, 61], ads: false },   // Met Office: copyright wording to confirm
+  "ie-warnings": { base: "light", cat: "hazards", label: "Ireland Warnings", title: "Ireland Weather Warnings", region: [-11, 51, -5, 55.7], ads: true },   // CC BY 4.0, shown unaltered
+  "au-fires": { base: "light", cat: "hazards", label: "Australia Fires", title: "Australia Bushfires and Warnings", region: [112, -44, 155, -9], ads: false },   // Victoria feed to confirm
   "au-quakes": { cat: "hazards", label: "Australia Quakes", title: "Australia Earthquakes", region: [112, -44, 155, -9], ads: true },
-  "nz-quakes": { cat: "hazards", label: "New Zealand Quakes", title: "New Zealand Earthquakes", region: [165, -48, 179, -34], ads: true },
+  "au-hotspots": { base: "dark", cat: "hazards", label: "Australia Hotspots", title: "Australia Bushfire Hotspots", region: [112, -44, 155, -9], ads: true },   // Geoscience Australia CC BY 4.0 (DEA hotspots): "not for safety of life" is in the layer help and the detail rows
+  "jma-warnings": { base: "light", cat: "hazards", label: "Japan Warnings", title: "Japan Weather Warnings", region: [122, 20, 150, 47], ads: true },   // JMA Public Data License v1.0 (CC BY compatible), credit "Source: Japan Meteorological Agency website"
+  "jma-satellite": { cat: "weather", label: "Japan Satellite", title: "Himawari Satellite over Japan", region: [100, 0, 180, 60], ads: true },   // JMA PDL; satellite pictures are opaque, base map irrelevant
+  "jma-risk": { base: "light", cat: "hazards", label: "Japan Rain Risk", title: "Japan Landslide and Flood Risk", region: [122, 20, 150, 47], ads: true },   // JMA PDL
+  "eu-satellite":  { cat: "weather", label: "Europe Satellite", title: "Europe Satellite: Meteosat and MTG", region: EU, ads: false },   // EUMETSAT licence page was 403 to the research check: not confirmed for ads; credit "Contains modified EUMETSAT data"
+  "eu-lightning":  { base: "dark", cat: "hazards", label: "Europe Lightning", title: "Europe Lightning: Last Hour", region: EU, ads: false },   // same EUMETSAT source as eu-satellite
+  "eu-firedanger": { base: "light", cat: "hazards", label: "Europe Fire Danger", title: "Europe Fire Danger and Burnt Areas", region: EU, ads: true },   // EFFIS / Copernicus: free reuse with credit (legal-notice page 404 on 2026-12-10, confirm; set ads:false if Joe wants it certain)
+  "eu-avalanche":  { base: "light", cat: "hazards", label: "Avalanche Danger", title: "Europe Avalanche Danger", region: EU, ads: true },   // EAWS bulletins CC BY 4.0 (avalanche.report; wording to confirm)
+  "eu-gauges":     { base: "light", cat: "hazards", label: "Europe Gauges", title: "Europe Gauges: Rivers, Rain, Tides and Waves", region: [[-5.5, 41.2, 9.8, 51.2], [-16.5, 49.8, 2, 55.9]], ads: true },   // Hub'Eau Licence Ouverte 2.0, Environment Agency OGL v3, Marine Institute CC BY 4.0
+  "nz-quakes": { base: "dark", cat: "hazards", label: "New Zealand Quakes", title: "New Zealand Earthquakes", region: [165, -48, 179, -34], ads: true },
   "nz-volcano": { cat: "hazards", label: "New Zealand Volcanoes", title: "New Zealand Volcano Alert Levels", region: [165, -48, 179, -34], ads: true },
-  "nz-alerts": { cat: "hazards", label: "New Zealand Warnings", title: "New Zealand Weather Warnings", region: [165, -48, 179, -34], ads: true },
-  "in-alerts": { cat: "hazards", label: "India Alerts", title: "India Weather and Disaster Alerts", region: [67, 6, 98, 37], ads: false },   // NDMA SACHET terms to confirm
+  "nz-alerts": { base: "light", cat: "hazards", label: "New Zealand Warnings", title: "New Zealand Weather Warnings", region: [165, -48, 179, -34], ads: true },
+  "in-alerts": { base: "light", cat: "hazards", label: "India Alerts", title: "India Weather and Disaster Alerts", region: [67, 6, 98, 37], ads: false },   // NDMA SACHET terms to confirm
 
   // ---- space
-  aurora:     { cat: "space", label: "Aurora", title: "Aurora Forecast", ads: true },
-  daynight:   { cat: "space", label: "Day & Night", title: "Day and Night on Earth", ads: true },
-  satellites: { cat: "space", label: "Satellites", title: "Live Satellite Tracker", ads: true },
-  stargaze:   { cat: "space", label: "Stargazing", title: "Stargazing Forecast", ads: true },
+  aurora:     { base: "dark", cat: "space", label: "Aurora", title: "Aurora Forecast", ads: true },
+  daynight:   { base: "dark", cat: "space", label: "Day & Night", title: "Day and Night on Earth", ads: true },
+  satellites: { base: "dark", cat: "space", label: "Satellites", title: "Live Satellite Tracker", ads: true },
+  stargaze:   { base: "dark", cat: "space", label: "Stargazing", title: "Stargazing Forecast", ads: true },
 
   // ---- ocean
-  sst:        { cat: "ocean", label: "Sea Temperature", title: "Sea Surface Temperature", ads: true },
+  sst:        { base: "light", cat: "ocean", label: "Sea Temperature", title: "Sea Surface Temperature", ads: true },
+  "au-waves": { base: "light", cat: "ocean", label: "Queensland Waves", title: "Queensland Wave and Sea Temperature Buoys", region: [138, -29.5, 155, -9.5], ads: true },   // Queensland Government CC BY 4.0
 
   // ---- air
-  aerosol:    { cat: "air", label: "Smoke & Dust", title: "Smoke, Dust and Haze from Satellite", ads: true },
+  aerosol:    { base: "dark", cat: "air", label: "Smoke & Dust", title: "Smoke, Dust and Haze from Satellite", ads: true },
   "sg-air":   { cat: "air", label: "Singapore Air", title: "Singapore Air Quality", region: [102.5, 0.5, 105.2, 2.3], ads: true },   // cleared 2026-12-07 (research/paid-data-plan.md)
 
   // ---- radio
-  "radio-spots": { cat: "radio", label: "Radio Spots", title: "Live Ham Radio Spots (HF)", ads: false },        // PSK Reporter: ask before ads
-  "radio-iono": { cat: "radio", label: "Ionosphere", title: "Ionosphere: MUF, TEC and Radio Absorption", ads: true },
-  "radio-duct": { cat: "radio", label: "Tropo Ducting", title: "VHF and UHF Tropospheric Ducting Forecast", ads: true },
-  "radio-receivers": { cat: "radio", label: "Ground Stations", title: "Satellite Ground Stations (SatNOGS)", ads: true },
+  "radio-spots": { base: "dark", cat: "radio", label: "Radio Spots", title: "Live Ham Radio Spots (HF)", ads: false },        // PSK Reporter: ask before ads
+  "radio-iono": { base: "dark", cat: "radio", label: "Ionosphere", title: "Ionosphere: MUF, TEC and Radio Absorption", ads: true },
+  "radio-duct": { base: "dark", cat: "radio", label: "Tropo Ducting", title: "VHF and UHF Tropospheric Ducting Forecast", ads: true },
+  "radio-receivers": { base: "dark", cat: "radio", label: "Ground Stations", title: "Satellite Ground Stations (SatNOGS)", ads: true },
 
   // ---- transport
   flights:    { cat: "transport", label: "Flights", title: "Live Flight Tracker", ads: true },
 
   // ---- earth
   truecolor:  { cat: "earth", label: "True Color", title: "True Color Earth Imagery", ads: true },
-  nightlights: { cat: "earth", label: "Night Lights", title: "Earth at Night (City Lights)", ads: true },
+  nightlights: { base: "dark", cat: "earth", label: "Night Lights", title: "Earth at Night (City Lights)", ads: true },
 
   // ======== terrain and base maps (public/js/layers/terrain.js, public/js/basemaps.js)
-  terrain3d: { cat: "earth", label: "3D Terrain", title: "3D Terrain Map", ads: true },
+  terrain3d: { base: "satellite", cat: "earth", label: "3D Terrain", title: "3D Terrain Map", ads: true },
   hillshade: { cat: "earth", label: "Hillshade", title: "Hillshade Map", ads: true },
   contours:  { cat: "earth", label: "Contour Lines", title: "Contour Lines Map", ads: true },
   elevation: { cat: "earth", label: "Elevation", title: "Elevation Map", ads: true },
 
   // ======== transport: traffic cameras, traffic, ships, trains, EV charging (public/js/layers/transport.js)
   "traffic-cams": { cat: "transport", label: "Traffic Cams", title: "Live Traffic Cameras", ads: false },   // Caltrans, NZTA, TfL, DriveBC, Austin, Calgary: no commercial grant found; Digitraffic, Hong Kong, Singapore OK
-  traffic:        { cat: "transport", label: "Traffic", title: "Traffic and Road Incidents", region: [FI, NL, CA, NSW], ads: false },   // Digitraffic CC BY 4.0, NDW CC0; CHP terms not read
+  traffic:        { base: "light", cat: "transport", label: "Traffic", title: "Traffic and Road Incidents", region: [FI, NL, CA, NSW], ads: false },   // Digitraffic CC BY 4.0, NDW CC0; CHP terms not read
   ships:          { cat: "transport", label: "Ships", title: "Live Ships", region: [16, 56, 32, 70], ads: true },   // Digitraffic Marine CC BY 4.0, commercial OK with credit
-  trains:         { cat: "transport", label: "Trains", title: "Live Trains", region: [FI, NO], ads: true },   // Digitraffic CC BY 4.0, Entur NLOD (CC BY compatible)
+  trains:         { cat: "transport", label: "Trains", title: "Live Trains", ads: true },   // Digitraffic CC BY 4.0, Entur NLOD, Renfe CC BY 4.0, Amtraker ODC-By, city feeds: see src/transit-feeds.js
   transit:        { cat: "transport", label: "Transit", title: "Live Public Transport", ads: true },   // open GTFS-Realtime feeds with an open licence (src/transit-feeds.js, research/transit-feeds.md): CC0, CC BY, Licence Ouverte 2.0; credit shown in each vehicle's detail
   "ev-chargers":  { cat: "transport", label: "EV Chargers", title: "EV Charging Stations", ads: true },   // Open Charge Map: CC BY 4.0 providers only (stub until a key is set)
 
   // ======== air quality, smoke and wildfires (public/js/layers/air.js, fire.js)
   // ---- air
-  "aq-stations": { cat: "air", label: "Air Stations", title: "Air Quality Stations", ads: true },
+  "aq-stations": { base: "light", cat: "air", label: "Air Stations", title: "Air Quality Stations", ads: true },
   //   AirNow (US EPA + partner agencies; files.airnowtech.org): "These data are not fully verified or validated and should be considered preliminary and subject to change"
   //   (docs.airnowapi.org); US government data, no commercial restriction found, credit AirNow. UK-AIR (Defra): "All content is available under the Open Government
   //   Licence v3.0, except where otherwise stated" (uk-air.defra.gov.uk data licence page). Environment and Climate Change Canada AQHI: ECCC end-use licence (commercial use OK).
-  "aq-sensors": { cat: "air", label: "Citizen Sensors", title: "Citizen Air Quality Sensors", ads: true },
+  "aq-sensors": { base: "light", cat: "air", label: "Citizen Sensors", title: "Citizen Air Quality Sensors", ads: true },
   //   Sensor.Community: footer link "DB Contents License" = Open Data Commons DbCL 1.0 (opendatacommons.org/licenses/dbcl/1-0/), commercial use allowed; credit "Sensor.Community contributors".
-  smoke: { cat: "air", label: "Wildfire Smoke", title: "Wildfire Smoke Plumes", ads: true },                       // NOAA HMS: US government, public domain
-  "aq-forecast": { cat: "air", label: "AQI Forecast", title: "Air Quality Forecast", ads: true },   // Copernicus CAMS global forecasts: CC BY 4.0 (licence accepted on the ADS account 2026-12-07); credit "Generated using Copernicus Atmosphere Monitoring Service information <year>"
-  pollen: { cat: "air", label: "Pollen", title: "Pollen Forecast", ads: true },                         // Copernicus CAMS European air quality forecasts (ensemble): CC BY 4.0, same credit
-  no2: { cat: "air", label: "Nitrogen Dioxide", title: "Nitrogen Dioxide from Satellite", ads: true },            // NASA GIBS, TROPOMI (Copernicus Sentinel-5P, free and open) and TEMPO (NASA, provisional): NASA open data
+  smoke: { base: "light", cat: "air", label: "Wildfire Smoke", title: "Wildfire Smoke Plumes", ads: true },                       // NOAA HMS: US government, public domain
+  "aq-forecast": { base: "light", cat: "air", label: "AQI Forecast", title: "Air Quality Forecast", ads: true },   // Copernicus CAMS global forecasts: CC BY 4.0 (licence accepted on the ADS account 2026-12-07); credit "Generated using Copernicus Atmosphere Monitoring Service information <year>"
+  pollen: { base: "light", cat: "air", label: "Pollen", title: "Pollen Forecast", ads: true },                         // Copernicus CAMS European air quality forecasts (ensemble): CC BY 4.0, same credit
+  no2: { base: "dark", cat: "air", label: "Nitrogen Dioxide", title: "Nitrogen Dioxide from Satellite", ads: true },            // NASA GIBS, TROPOMI (Copernicus Sentinel-5P, free and open) and TEMPO (NASA, provisional): NASA open data
 
   // ---- hazards
-  "fire-detections": { cat: "hazards", label: "Active Fires", title: "Active Fires (Satellite Hotspots)", ads: true },   // NASA FIRMS VIIRS + GIBS GOES FireTemp: NASA open data, credit FIRMS / GIBS
+  "fire-detections": { base: "dark", cat: "hazards", label: "Active Fires", title: "Active Fires (Satellite Hotspots)", ads: true },   // NASA FIRMS VIIRS + GIBS GOES FireTemp: NASA open data, credit FIRMS / GIBS
   "fire-perimeters": { cat: "hazards", label: "Fire Perimeters", title: "Wildfire Perimeters", ads: true },
   //   NIFC WFIGS: no use restriction on the item, only a no-warranty disclaimer. CWFIS: Open Government Licence - Canada. EFFIS: "content owned by the EU on this website
   //   is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence ... reuse is allowed, provided appropriate credit is given" (forest-fire.emergency.copernicus.eu/about-effis/data-license).
@@ -175,33 +197,33 @@ export const LAYERS = {
   //   SMHI: "Med våra öppna data följer licensvillkoren Creative commons Erkännande 4.0 SE" (smhi.se, read 2026-12-01)
   //   Buienradar feed: "mag vrij worden gebruikt onder voorwaarde van bronvermelding buienradar.nl inclusief een hyperlink" (the popup carries the link)
   //   ECCC SWOB: "a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information, including for commercial purposes"
-  stations: { cat: "weather", label: "Stations", title: "Live Weather Stations Worldwide", ads: true },
+  stations: { base: "light", cat: "weather", label: "Stations", title: "Live Weather Stations Worldwide", ads: true },
   // ads: true: NOAA/NWS gauges public domain; PEGELONLINE "Datenlizenz Deutschland Zero 2.0" (commercial use, any change);
   //   IMGW-PIB statutory re-use; ECCC licence (commercial use stated); Environment Agency Open Government Licence v3.0
-  rivers: { cat: "hazards", label: "River Levels", title: "Live River Levels and Gauges", ads: true },
+  rivers: { base: "light", cat: "hazards", label: "River Levels", title: "Live River Levels and Gauges", ads: true },
 
   // ======== hazards, space, aviation and reference maps (hazards2.js, space2.js, aviation.js, reference.js)
   // ---- hazards (script file hazards2.js)
   // ads: USDM "available and authorized for use by third parties, including by commercial and non-commercial entities" (droughtmonitor.unl.edu/About/Permission.aspx), credit "courtesy of NDMC"
-  drought:    { cat: "hazards", label: "Drought", title: "US Drought Monitor", region: US, ads: true },
+  drought:    { base: "light", cat: "hazards", label: "Drought", title: "US Drought Monitor", region: US, ads: true },
   // ads: Copernicus EMS drought observatory products are free to reuse with credit (EU Commission reuse decision 2011/833/EU, CC BY 4.0)
-  "drought-world": { cat: "hazards", label: "Drought", title: "Global Drought Map", ads: true },
+  "drought-world": { base: "light", cat: "hazards", label: "Drought", title: "Global Drought Map", ads: true },
   // ads: NASA GIBS / LANCE are open data (earthdata.nasa.gov data use policy: freely available, no restrictions)
-  floodmap:   { cat: "hazards", label: "Flood Map", title: "Flood Map from Satellite", ads: true },
+  floodmap:   { base: "light", cat: "hazards", label: "Flood Map", title: "Flood Map from Satellite", ads: true },
   // ads: NOAA NCEI (public domain, US government work) and USGS (public domain). Smithsonian GVP is NOT used.
   volcanoes:  { cat: "hazards", label: "Volcanoes", title: "Volcanoes: Eruptions and Alert Levels", ads: true },
   // ads: NOAA/NWS bulletins, NCEI tsunami database and NDBC DART buoys are US government works (public domain)
-  tsunami:    { cat: "hazards", label: "Tsunami Alerts", title: "Tsunami Alerts and DART Buoys", ads: true },
+  tsunami:    { base: "light", cat: "hazards", label: "Tsunami Alerts", title: "Tsunami Alerts and DART Buoys", ads: true },
 
   // ---- space (script file space2.js)
   // ads false: Launch Library 2 only states a rate limit ("15 non-authenticated requests per hour"), no commercial terms: ask The Space Devs first
-  launches:   { cat: "space", label: "Rocket Launches", title: "Rocket Launches and Launch Pads", ads: false },
+  launches:   { base: "dark", cat: "space", label: "Rocket Launches", title: "Rocket Launches and Launch Pads", ads: false },
   // ads: computed in the browser with astronomy-engine (MIT)
   sunmoon:    { cat: "space", label: "Sun and Moon", title: "Sun and Moon Times for Any Place", ads: true },
   // ads: NASA GSFC eclipse site "Permission is freely granted to reproduce the data when accompanied by an acknowledgment" (credit shown in the popup)
   eclipses:   { cat: "space", label: "Eclipse Paths", title: "Solar Eclipse Paths", ads: true },
   // ads: facts from the IMO working list (not copyrightable), peaks computed with astronomy-engine
-  meteors:    { cat: "space", label: "Meteor Showers", title: "Meteor Showers and Where to See Them", ads: true },
+  meteors:    { base: "dark", cat: "space", label: "Meteor Showers", title: "Meteor Showers and Where to See Them", ads: true },
 
   // ---- transport (script file aviation.js)
   // ads: METAR from NOAA AWC (public domain), airports from OurAirports ("released to the Public Domain, no restrictions")
@@ -209,7 +231,7 @@ export const LAYERS = {
 
   // ---- earth (script file reference.js)
   // ads: PB2002 under Open Data Commons Attribution License 1.0, credit "Hugo Ahlenius, Nordpil and Peter Bird" (shown in the map credits)
-  plates:     { cat: "earth", label: "Tectonic Plates", title: "Tectonic Plates and Plate Boundaries", ads: true },
+  plates:     { base: "light", cat: "earth", label: "Tectonic Plates", title: "Tectonic Plates and Plate Boundaries", ads: true },
   // ads: timezone-boundary-builder is ODbL 1.0 (commercial use allowed with credit), credit shown in the map credits; the file is offered unchanged-in-kind (a simplified copy of the database)
   timezones:  { cat: "earth", label: "Time Zones", title: "World Time Zones with Live Clocks", ads: true },
   // ads: Natural Earth is public domain; the US census population and the statehood years are facts
@@ -252,14 +274,14 @@ export const LAYERS = {
   // ads: peak and ski positions from OpenStreetMap contributors (ODbL), stadiums and state high point positions from Wikidata (CC0), hot springs from NOAA NCEI (public domain)
   "fourteeners": { cat: "earth", label: "14ers", title: "US 14ers Map", ads: true },
   "high-points": { cat: "earth", label: "Highest Points", title: "Highest Points by State Map", ads: true },
-  "stadiums": { cat: "earth", label: "Stadiums", title: "NFL, MLB, NBA, NHL, MLS and College Stadium Map", ads: true },
+  "stadiums": { cat: "earth", label: "Stadiums", title: "Stadiums Map", ads: true },
   "ski-resorts": { cat: "earth", label: "Ski Resorts", title: "Ski Resorts Map", ads: true },
   "hot-springs": { cat: "earth", label: "Hot Springs", title: "Hot Springs Map", ads: true },
   // ads: EIA (US government, public domain), USGS (public domain), WRI Global Power Plant Database (CC BY 4.0, credited), Wikidata (CC0)
-  "power-plants": { cat: "earth", label: "Power Plants", title: "Power Plants Map", ads: true },
-  "nuclear-plants": { cat: "earth", label: "Nuclear Plants", title: "Nuclear Power Plants Map", ads: true },
-  "wind-farms": { cat: "earth", label: "Wind Farms", title: "Wind Farms Map", ads: true },
-  "solar-farms": { cat: "earth", label: "Solar Farms", title: "Solar Farms Map", ads: true },
+  "power-plants": { base: "light", cat: "earth", label: "Power Plants", title: "Power Plants Map", ads: true },
+  "nuclear-plants": { base: "light", cat: "earth", label: "Nuclear Plants", title: "Nuclear Power Plants Map", ads: true },
+  "wind-farms": { base: "light", cat: "earth", label: "Wind Farms", title: "Wind Farms Map", ads: true },
+  "solar-farms": { base: "light", cat: "earth", label: "Solar Farms", title: "Solar Farms Map", ads: true },
   // ads: US Census Bureau (public domain), congress-legislators (CC0) and Wikidata (CC0) data
   "congress-districts": { cat: "earth", label: "Congress Districts", title: "Congressional District Map", ads: true },
   "zip-codes": { cat: "earth", label: "ZIP Codes", title: "ZIP Code Map", ads: true },
@@ -267,36 +289,36 @@ export const LAYERS = {
   "flight-path":     { cat: "earth", label: "Flight Path", title: "Flight Path: Great Circle Map", ads: true },
   "flight-duration": { cat: "earth", label: "Flight Duration", title: "Flight Duration Map", ads: true },
   // ads: ESA WorldCover 2021 CC BY 4.0 + OpenStreetMap ODbL via VersaTiles, credits shown in the map credits
-  landcover:  { cat: "earth", label: "Land Cover", title: "Land Cover: Forest, Crops, Grass and Cities", ads: true },
+  landcover:  { base: "light", cat: "earth", label: "Land Cover", title: "Land Cover: Forest, Crops, Grass and Cities", ads: true },
 
   // ======== ocean: waves, swell, surf, tides, buoys, sea ice, chlorophyll (ocean.js, ocean-tides.js, ocean-gibs.js)
-  waves:      { cat: "ocean", label: "Wave Height", title: "Ocean Wave Height Forecast", ads: true },
-  swell:      { cat: "ocean", label: "Swell", title: "Swell Forecast: Height, Period and Direction", ads: true },
-  waveperiod: { cat: "ocean", label: "Wave Period", title: "Wave Period Forecast", ads: true },
-  surf:       { cat: "ocean", label: "Surf Spots", title: "Surf Spots and Surf Forecast", ads: true },
+  waves:      { base: "light", cat: "ocean", label: "Wave Height", title: "Ocean Wave Height Forecast", ads: true },
+  swell:      { base: "light", cat: "ocean", label: "Swell", title: "Swell Forecast: Height, Period and Direction", ads: true },
+  waveperiod: { base: "light", cat: "ocean", label: "Wave Period", title: "Wave Period Forecast", ads: true },
+  surf:       { base: "light", cat: "ocean", label: "Surf Spots", title: "Surf Spots and Surf Forecast", ads: true },
   tides:      { cat: "ocean", label: "Tide Stations", title: "Tide Times and Tide Stations (NOAA)", ads: true },
   "ca-tides": { cat: "ocean", label: "Canada Tides", title: "Canada Tide Stations (Canadian Hydrographic Service)", region: [-142, 41, -52, 84], ads: false, noCommercial: true },   // CHS licence forbids commercial use
   "world-tides": { cat: "ocean", label: "World Tides", title: "World Tide Stations (computed tide times)", ads: true },   // TICON-4 constants (DGFI-TUM, CC BY 4.0, doi 10.17882/109129); tide times computed in the browser (public/js/tide-predict.js); CMEMS, UZ, CV and Canadian MEDS records left out (pipeline/tides/build-tides.mjs)
   buoys:      { cat: "ocean", label: "Ocean Buoys", title: "Ocean Buoys: Waves, Wind and Water Temperature", ads: true },
-  seaice:     { cat: "ocean", label: "Sea Ice", title: "Sea Ice Concentration and Extent", ads: true },
-  chlorophyll: { cat: "ocean", label: "Chlorophyll", title: "Ocean Chlorophyll from Satellite", ads: true },
-  salinity:   { cat: "ocean", label: "Salinity", title: "Sea Surface Salinity from Satellite", ads: true },   // NASA SMAP (CAP) through GIBS, open data
+  seaice:     { base: "dark", cat: "ocean", label: "Sea Ice", title: "Sea Ice Concentration and Extent", ads: true },
+  chlorophyll: { base: "dark", cat: "ocean", label: "Chlorophyll", title: "Ocean Chlorophyll from Satellite", ads: true },
+  salinity:   { base: "light", cat: "ocean", label: "Salinity", title: "Sea Surface Salinity from Satellite", ads: true },   // NASA SMAP (CAP) through GIBS, open data
 
   // ======== niche rasters (niche.js; ozone, stratosphere and so2 are in gibs.js, salinity in ocean-gibs.js)
   ozone:      { cat: "space", label: "Ozone Layer", title: "Ozone Layer: Total Ozone from Satellite", ads: true },   // NASA Aura OMI through GIBS
   stratosphere: { cat: "space", label: "Stratosphere", title: "Stratosphere: Temperature and Ozone at 46 hPa", ads: true },   // NASA Aura MLS through GIBS
   so2:        { cat: "hazards", label: "Volcanic SO2", title: "Volcanic Sulfur Dioxide from Satellite", ads: true },   // NASA OMPS through GIBS
-  "landslide-risk": { cat: "hazards", label: "Landslide Risk", title: "Global Landslide Hazard Map", ads: true },   // NASA SEDAC NDH through GIBS (Joe 2026-12-07: NASA data is fine to show; the landslide page itself carries no ads, see noAds on the page)
-  "faults-us": { cat: "hazards", label: "US Faults", title: "US Quaternary Faults (USGS)", ads: true },   // USGS public domain
-  coralheat:  { cat: "ocean", label: "Coral Heat Stress", title: "Coral Reef Heat Stress and Bleaching Alerts", ads: true },   // NOAA Coral Reef Watch: "available for use without restriction", credit requested
-  mheatwave:  { cat: "ocean", label: "Marine Heatwaves", title: "Marine Heatwave Category Map", ads: true },   // same NOAA CRW terms
+  "landslide-risk": { base: "light", cat: "hazards", label: "Landslide Risk", title: "Global Landslide Hazard Map", ads: true },   // NASA SEDAC NDH through GIBS (Joe 2026-12-07: NASA data is fine to show; the landslide page itself carries no ads, see noAds on the page)
+  "faults-us": { base: "light", cat: "hazards", label: "US Faults", title: "US Quaternary Faults (USGS)", ads: true },   // USGS public domain
+  coralheat:  { base: "light", cat: "ocean", label: "Coral Heat Stress", title: "Coral Reef Heat Stress and Bleaching Alerts", ads: true },   // NOAA Coral Reef Watch: "available for use without restriction", credit requested
+  mheatwave:  { base: "light", cat: "ocean", label: "Marine Heatwaves", title: "Marine Heatwave Category Map", ads: true },   // same NOAA CRW terms
   seafloor:   { cat: "ocean", label: "Seafloor Depth", title: "Seafloor Depth Map (GEBCO Bathymetry)", ads: true },   // GEBCO: attribution required; commercial-use wording not confirmed   // cleared 2026-12-07 (research/paid-data-plan.md)
   seasurvey:  { cat: "ocean", label: "Seafloor Surveys", title: "Seafloor Mapping Coverage (Multibeam Surveys)", ads: true },   // NOAA NCEI terms page not read   // cleared 2026-12-07 (research/paid-data-plan.md)
-  glaciers:   { cat: "earth", label: "Glaciers", title: "Glacier Outlines of the World (RGI 7)", ads: true },   // RGI 7 is CC BY 4.0 per its docs, not verified here   // cleared 2026-12-07 (research/paid-data-plan.md)
+  glaciers:   { base: "satellite", cat: "earth", label: "Glaciers", title: "Glacier Outlines of the World (RGI 7)", ads: true },   // RGI 7 is CC BY 4.0 per its docs, not verified here   // cleared 2026-12-07 (research/paid-data-plan.md)
   aquifers:   { cat: "earth", label: "Aquifers", title: "Transboundary Aquifers of the World", ads: false },   // IGRAC: the WMS says no constraints, the data license is unverified
 
   // ======== official weather warnings worldwide (public/js/layers/warnings.js)
-  warnings: { cat: "hazards", label: "World Warnings", title: "Weather Warnings Worldwide", ads: true },   // Joe 2026-12-07: ads on; each feed carries its own flag (src/warnings-feeds.js) and a page with ads shows only the ad-safe ones
+  warnings: { base: "light", cat: "hazards", label: "World Warnings", title: "Weather Warnings Worldwide", ads: true },   // Joe 2026-12-07: ads on; each feed carries its own flag (src/warnings-feeds.js) and a page with ads shows only the ad-safe ones
 };
 
 
@@ -323,6 +345,10 @@ export const LAYER_FILES = {
   airfc: ["aq-forecast", "pollen"],
   fire: ["fire-detections", "fire-perimeters"],
   stations: ["stations"],
+  lightning: ["lightning"],
+  "noaa-services": ["us-precip-totals", "us-snow-depth", "us-winter-severity", "us-flash-flood", "us-outlooks", "us-nhc", "canada-lightning", "ca-hrdps", "ca-aq-forecast", "us-airport-delays"],
+  japan: ["jma-warnings", "jma-satellite", "jma-risk"], australia: ["au-hotspots", "au-waves"],
+  europe: ["eu-satellite", "eu-lightning", "eu-firedanger", "eu-avalanche", "eu-gauges"],
   rivers: ["rivers"],
   hazards2: ["drought", "drought-world", "floodmap", "volcanoes", "tsunami"],
   space2: ["launches", "sunmoon", "eclipses", "meteors"],
@@ -348,43 +374,83 @@ const PAGE_DEFS = [
   // ================= Weather
   { slug: "radar", title: "World Weather Radar", seoTitle: "World Weather Radar Live: Rain Radar Map | Earthdar", menu: "World Radar", cat: "weather", tag: "Live",
     description: "Live world weather radar map on a 3D globe: rain and snow anywhere, the last 2 hours of radar plus a 30-minute forecast. Free, no sign-up.",
-    layers: ["radar"], extras: ["storm-warn", "spc", "forecast"], on: ["storm-warn"], view: { center: [-60, 32], zoom: 2.2 },
+    layers: ["radar"], extras: ["storm-warn", "spc", "forecast", "warnings", "lightning", "eu-lightning", "us-precip-totals", "canada-lightning"], on: ["storm-warn"], view: { center: [-60, 32], zoom: 2.2 },
     keywords: "rain snow precipitation storm doppler world weather radar global full earth live map worldwide" },
   { slug: "hd-radar", title: "HD Weather Radar", seoTitle: "HD Weather Radar: Live High-Resolution Map | Earthdar", menu: "HD Radar", cat: "weather", tag: "Live",
     description: "HD weather radar at 1 km for the United States, Canada, Germany and Japan: a live high resolution doppler radar map, updated every few minutes.",
-    layers: ["hdradar"], extras: ["storm-warn", "spc", "radar", "forecast"], on: ["storm-warn"], view: { center: [-96, 38], zoom: 3.6 },
+    layers: ["hdradar"], extras: ["storm-warn", "spc", "radar", "forecast", "ca-alerts", "lightning", "eu-lightning", "us-precip-totals", "us-flash-flood", "us-outlooks", "canada-lightning", "ca-hrdps"], on: ["storm-warn"], view: { center: [-96, 38], zoom: 3.6 },
     keywords: "nexrad mrms usa canada germany japan doppler hd radar high resolution live map weather definition" },
+  { slug: "rain-totals-map", title: "US Rain and Snow Totals Map", seoTitle: "Rainfall Totals Map: Rain That Fell, 24-72 Hours | Earthdar", menu: "Rain Totals", cat: "weather", tag: "Live",
+    description: "How much rain and melted snow fell in the last hour to 30 days across the United States, from NOAA radar and rain gauges. Click the map for the total.",
+    layers: ["us-precip-totals"], extras: ["hdradar", "us-flash-flood", "storm-warn"], view: { center: [-96, 38], zoom: 3.6 },
+    keywords: "rainfall totals last 24 hours 48 72 hour rain amount precipitation accumulation map usa noaa mrms qpe" },
+  { slug: "snow-depth-map", title: "US Snow Depth Map", seoTitle: "Snow Depth Map: Snow on the Ground in the US | Earthdar", menu: "Snow Depth", cat: "weather", tag: "Daily",
+    description: "Current snow depth and snow water equivalent across the lower 48 states from the NOAA snow analysis, updated every 6 hours.",
+    layers: ["us-snow-depth"], extras: ["us-winter-severity", "snowdepth", "snow"], view: { center: [-100, 41], zoom: 3.6 },
+    keywords: "snow depth map current snow on the ground inches nohrsc snow water equivalent swe usa" },
+  { slug: "winter-storm-severity-map", title: "Winter Storm Severity Map", seoTitle: "Winter Storm Severity Map: Snow, Ice, Travel | Earthdar", menu: "Winter Storm Severity", cat: "weather", tag: "Live",
+    description: "The NOAA Winter Storm Severity Index for the next 3 days: overall impact, snow amount, ice, snow load and blowing snow.",
+    layers: ["us-winter-severity"], extras: ["us-snow-depth", "hdradar", "storm-warn"], view: { center: [-96, 40], zoom: 3.6 },
+    keywords: "wssi winter storm severity index wpc snow ice blizzard travel impacts forecast map usa" },
+  { slug: "flash-flood-map", title: "Flash Flood Guidance Map", seoTitle: "Flash Flood Map: Rain Needed to Flood Streams | Earthdar", menu: "Flash Flood Risk", cat: "weather", tag: "Live",
+    description: "How much rain in 1, 3, 6, 12 or 24 hours would cause flash flooding, from the NOAA River Forecast Centers.",
+    layers: ["us-flash-flood"], extras: ["us-precip-totals", "hdradar", "storm-warn", "rivers"], view: { center: [-96, 38], zoom: 3.6 },
+    keywords: "flash flood guidance ffg map rainfall needed flood threshold river forecast center usa" },
+  { slug: "weather-outlook-8-14-day", title: "8-14 Day Weather Outlook Map", seoTitle: "8-14 Day Weather Outlook Map: Temp and Rain | Earthdar", menu: "Weather Outlooks", cat: "weather", tag: "Daily",
+    description: "The NOAA 6-10 and 8-14 day temperature and precipitation outlooks, the drought outlook and Storm Prediction Center storm discussions.",
+    layers: ["us-outlooks"], extras: ["spc", "drought", "hdradar"], params: { "us-outlooks": { window: "8-14" } }, view: { center: [-96, 38], zoom: 3.4 },
+    keywords: "8 14 day outlook 6 10 day outlook cpc temperature precipitation drought outlook mesoscale discussion map" },
+  { slug: "canada-lightning-map", title: "Canada Lightning Map", seoTitle: "Canada Lightning Map: Live Strikes, Last 3 Hours | Earthdar", menu: "Canada Lightning", cat: "weather", tag: "Live",
+    description: "Lightning flash density over Canada in 10-minute steps for the last 3 hours, from Environment and Climate Change Canada.",
+    layers: ["canada-lightning"], extras: ["hdradar", "ca-alerts", "ca-hrdps"], view: { center: [-96, 55], zoom: 3.2 },
+    keywords: "canada lightning map live strikes thunderstorm eccc flash density" },
+  { slug: "canada-weather-forecast-map", title: "Canada High-Resolution Weather Forecast Map", seoTitle: "Canada Weather Forecast Map: 2.5 km Model | Earthdar", menu: "Canada Forecast", cat: "weather", tag: "Live",
+    description: "The 2.5 km Canadian weather model (HRDPS): temperature, precipitation and wind for the next 48 hours.",
+    layers: ["ca-hrdps"], extras: ["canada-lightning", "ca-aq-forecast", "ca-alerts", "hdradar"], view: { center: [-96, 55], zoom: 3.2 },
+    keywords: "canada weather forecast map hrdps 2.5 km temperature precipitation wind eccc model" },
+  { slug: "canada-air-quality-forecast", title: "Canada Air Quality Forecast Map", seoTitle: "Canada Air Quality Forecast: PM2.5, Next 72 Hours | Earthdar", menu: "Canada Air Forecast", cat: "air", tag: "Live",
+    description: "PM2.5 air pollution and wildfire smoke forecast for Canada and North America for the next 72 hours, from Environment and Climate Change Canada.",
+    layers: ["ca-aq-forecast"], extras: ["smoke", "fire-detections", "ca-alerts"], view: { center: [-96, 55], zoom: 3.2 },
+    keywords: "canada air quality forecast pm2.5 smoke map raqdps eccc wildfire smoke forecast" },
+  { slug: "airport-delays-map", title: "US Airport Delays Map", seoTitle: "Airport Delays Today: Live FAA Delay Map | Earthdar", menu: "Airport Delays", cat: "transport", tag: "Live",
+    description: "Live map of US airport ground stops, ground delay programs, delays and closures from the FAA, with the reason and average delay.",
+    layers: ["us-airport-delays"], extras: ["flights", "airports", "hdradar", "storm-warn"], view: { center: [-96, 38], zoom: 3.6 },
+    keywords: "airport delays today faa ground stop ground delay program flight delays map usa" },
   { slug: "satellite", title: "Live Satellite Weather Map", seoTitle: "Live Satellite Weather Map: GOES and Himawari | Earthdar", menu: "Satellite", cat: "weather", tag: "Live",
     description: "Live satellite weather map of the Earth from GOES and Himawari, refreshed every 10 minutes, with the last 2 hours as a loop of cloud imagery.",
-    layers: ["satellite"], extras: [], view: { center: [-85, 15], zoom: 1.9 },
+    layers: ["satellite"], extras: ["radar", "storms", "lightning", "infrared", "eu-satellite", "eu-lightning"], view: { center: [-85, 15], zoom: 1.9 },
     keywords: "goes himawari geocolor clouds weather satellite view map live world images" },
   { slug: "infrared-satellite", title: "Infrared Satellite Map", seoTitle: "Infrared Satellite Map: Live Imagery | Earthdar", menu: "Infrared", cat: "weather", tag: "Live",
     description: "Live infrared satellite imagery: cloud-top temperature day and night from GOES and Himawari, shown on a weather map with a 2-hour loop.",
-    layers: ["infrared"], extras: [], view: { center: [-85, 15], zoom: 1.9 },
+    layers: ["infrared"], extras: ["storms", "lightning", "radar", "eu-satellite", "eu-lightning"], view: { center: [-85, 15], zoom: 1.9 },
     keywords: "ir clouds cold tops goes himawari infrared satellite imagery weather map live images" },
+  { slug: "europe-satellite", title: "Europe Satellite Map", seoTitle: "Europe Satellite Map: Live Meteosat Clouds | Earthdar", menu: "Europe Satellite", cat: "weather", tag: "Live",
+    description: "Live satellite map of Europe and Africa from the Meteosat and MTG satellites: natural color, infrared, dust, fog, air mass and storms, with a 4-hour loop.",
+    layers: ["eu-satellite"], extras: ["eu-lightning", "warnings", "uk-warnings"], view: { center: [12, 48], zoom: 3.4 },
+    keywords: "europe satellite meteosat mtg eumetsat clouds live map uk germany france spain italy saharan dust fog" },
   { slug: "wind", title: "Live Wind Map", seoTitle: "Wind Map Live: Speed and Direction Forecast | Earthdar", menu: "Wind Map", cat: "weather", tag: "Forecast",
     description: "Live wind map of the world: wind speed and direction forecast as moving particles on a globe or flat map, from the NOAA GFS model. Free.",
-    layers: ["wind"], extras: ["pressure"], view: { center: [-30, 30], zoom: 1.9 },
+    layers: ["wind"], extras: ["pressure", "waves", "storms"], view: { center: [-30, 30], zoom: 1.9 },
     keywords: "windy gfs noaa speed direction gale wind map live world forecast today" },
   { slug: "temperature", title: "World Temperature Map", seoTitle: "World Temperature Map Today: Live in °C and °F | Earthdar", menu: "Temperature", cat: "weather", tag: "Forecast",
     description: "World temperature map for today: the air temperature forecast at 2 meters in degrees Celsius or Fahrenheit, from the NOAA GFS model.",
-    layers: ["temp"], extras: [], view: { center: [10, 25], zoom: 1.9 },
+    layers: ["temp"], extras: ["stations", "feels"], view: { center: [10, 25], zoom: 1.9 },
     keywords: "heat cold degrees celsius fahrenheit gfs noaa world temperature map today live" },
   { slug: "rain-forecast", title: "Rain and Snow Forecast Map", seoTitle: "World Rain Forecast Map: Hourly Rain and Snow | Earthdar", menu: "Rain Forecast", cat: "weather", tag: "Forecast",
     description: "World rain forecast map: hourly rain and snow, precipitation rate and 3-hour totals, rain, snow or mixed, from the NOAA GFS model. Free.",
-    layers: ["rain"], extras: ["snow"], view: { center: [10, 30], zoom: 1.9 },
+    layers: ["rain"], extras: ["snow", "radar", "snowfall", "us-precip-totals", "ca-hrdps"], view: { center: [10, 30], zoom: 1.9 },
     keywords: "precipitation rainfall snowfall mixed freezing rain total forecast map will it snow world worldwide live today" },
   { slug: "snow", title: "Snow Cover Map", seoTitle: "Snow Map: World Snow Cover Today | Earthdar", menu: "Snow Map", cat: "weather", tag: "Daily",
     description: "Snow map of the world: daily snow cover from the MODIS satellite, plus the snow depth and snow level forecast. Free snow cover map.",
-    layers: ["snow"], extras: ["snowdepth", "snowlevel", "rain"], view: { center: [30, 55], zoom: 1.9 },
+    layers: ["snow"], extras: ["snowdepth", "snowlevel", "rain", "us-snow-depth", "us-winter-severity"], view: { center: [30, 55], zoom: 1.9 },
     keywords: "winter snowfall ice modis snow map cover world depth today current" },
   { slug: "clouds", title: "Cloud Cover Map", seoTitle: "Cloud Cover Map: Live Clouds and Forecast | Earthdar", menu: "Clouds", cat: "weather", tag: "Forecast",
     description: "Cloud cover map: the live cloud cover forecast for the world next to the clouds satellites saw today, as a cloud map. Free, no sign-up.",
-    layers: ["cloudcover"], extras: ["clouds", "satellite", "infrared"], view: { center: [10, 25], zoom: 1.9 },
+    layers: ["cloudcover"], extras: ["clouds", "satellite", "infrared", "radar"], view: { center: [10, 25], zoom: 1.9 },
     keywords: "overcast sky cloudy clear cloud cover map live clouds forecast world satellite" },
   { slug: "pressure", title: "Weather Pressure Map", seoTitle: "Weather Pressure Map: Isobar Map, Highs, Lows | Earthdar", menu: "Pressure", cat: "weather", tag: "Forecast",
     description: "Weather pressure map with isobars, highs and lows, in hPa or inHg, from the NOAA GFS model. A live isobar map of the world.",
-    layers: ["pressure"], extras: ["wind"], view: { center: [-30, 45], zoom: 1.9 },
+    layers: ["pressure"], extras: ["wind", "storms"], view: { center: [-30, 45], zoom: 1.9 },
     keywords: "isobars barometric high low front hpa inhg synoptic pressure map weather isobar current live" },
   { slug: "humidity", title: "Humidity Map", seoTitle: "Humidity Map: Live World Humidity, Dew Point | Earthdar", menu: "Humidity", cat: "weather", tag: "Forecast",
     description: "Humidity map of the world: relative humidity and dew point map forecast, with wet-bulb temperature, from the NOAA GFS model.",
@@ -392,11 +458,11 @@ const PAGE_DEFS = [
     keywords: "muggy moisture wet bulb humidity map world dew point today live" },
   { slug: "fog-visibility", title: "Fog and Visibility Map", seoTitle: "Fog Map: Forecast, Visibility and Cloud Base | Earthdar", menu: "Fog", cat: "weather", tag: "Forecast",
     description: "Fog map for the world: a fog forecast with visibility, fog risk and cloud base height, from the NOAA GFS model. Free, no sign-up needed.",
-    layers: ["visibility"], extras: ["humidity"], view: { center: [10, 45], zoom: 2.4 },
+    layers: ["visibility"], extras: ["humidity", "wind", "stations"], view: { center: [10, 45], zoom: 2.4 },
     keywords: "mist haze low cloud ceiling fog map forecast visibility live today" },
   { slug: "thunderstorm-risk", title: "Thunderstorm Risk Map", seoTitle: "Thunderstorm Map: Storm Risk and CAPE Forecast | Earthdar", menu: "Storm Risk", cat: "weather", tag: "Forecast",
     description: "Thunderstorm map: where storms can form, with convective energy (CAPE) and a thunderstorm risk score from the NOAA GFS model.",
-    layers: ["cape"], extras: ["jet"], view: { center: [-90, 35], zoom: 2.6 },
+    layers: ["cape"], extras: ["jet", "radar", "storm-warn", "lightning", "eu-lightning", "us-outlooks", "us-flash-flood", "canada-lightning"], view: { center: [-90, 35], zoom: 2.6 },
     keywords: "cape lightning severe convective supercell tornado thunderstorm map storm forecast live world" },
   { slug: "feels-like", title: "Feels-Like Temperature Map", seoTitle: "Wind Chill and Heat Index Map: Feels Like | Earthdar", menu: "Feels Like", cat: "weather", tag: "Forecast",
     description: "Feels-like temperature map of the world: a wind chill map when it is cold and a heat index map when it is hot, on a free live world map.",
@@ -408,7 +474,7 @@ const PAGE_DEFS = [
     keywords: "250 hpa upper level winds aviation jet stream map today live jetstream forecast global" },
   { slug: "snow-level", title: "Snow Level Forecast", seoTitle: "Snow Level and Freezing Level Forecast Map | Earthdar", menu: "Snow Level", cat: "weather", tag: "Forecast",
     description: "Snow level forecast map: the height where falling snow turns to rain, shown as the freezing level from the NOAA GFS model.",
-    layers: ["snowlevel"], extras: ["thickness", "temp"], view: { center: [10, 46], zoom: 3.4 },
+    layers: ["snowlevel"], extras: ["thickness", "temp", "us-snow-depth"], view: { center: [10, 46], zoom: 3.4 },
     keywords: "freezing level ski mountains elevation snow map forecast levels" },
   { slug: "wind-gusts", title: "Wind Gust Forecast Map", seoTitle: "Wind Gust Map: Forecast in mph, km/h, Knots | Earthdar", menu: "Gusts", cat: "weather", tag: "Forecast",
     description: "Wind gust map: the forecast of surface wind gusts in km/h, mph, knots or m/s, from the NOAA GFS model. Free and worldwide.",
@@ -440,33 +506,45 @@ const PAGE_DEFS = [
     params: { stations: { field: "temp" } }, keywords: "how hot cold right now degrees celsius fahrenheit measured actual current temp temperature map world live in the" },
   { slug: "wind-now", title: "Current Wind Observations", seoTitle: "Current Wind Map: Live Wind Speed Observations | Earthdar", menu: "Wind Now", cat: "weather", tag: "Live",
     description: "Current wind map: measured wind speed, direction and gusts at thousands of stations worldwide, drawn as wind barbs in km/h, mph, knots or m/s.",
-    layers: ["stations"], extras: ["wind", "gusts", "pressure"], view: { center: [8, 42], zoom: 2.6 },
+    layers: ["stations"], extras: ["wind", "gusts", "pressure", "storms"], view: { center: [8, 42], zoom: 2.6 },
     params: { stations: { field: "wind" } }, keywords: "wind barbs gale storm knots beaufort measured actual current gust anemometer map speed gusts observations" },
 
   // ================= Hazards
   { slug: "earthquakes", title: "Live Earthquake Map", seoTitle: "Earthquake Map: Live Earthquakes Today | Earthdar", menu: "Earthquakes", cat: "hazards", tag: "Live",
     description: "Live earthquake map of the world from USGS and EMSC: recent earthquakes of the last hour, day, week or month, colored by depth and sized by magnitude.",
-    layers: ["quakes"], extras: ["au-quakes", "nz-quakes", "uk-quakes"], view: { center: [140, 30], zoom: 1.9 },
+    layers: ["quakes"], extras: ["au-quakes", "nz-quakes", "uk-quakes", "plates", "volcanoes", "tsunami"], view: { center: [140, 30], zoom: 1.9 },
     keywords: "quake seismic tremor magnitude usgs emsc tsunami earthquake map live earthquakes today latest world now recent worldwide" },
   { slug: "typhoon-tracker", title: "Typhoon Tracker", seoTitle: "Typhoon Tracker: Live Typhoon Map and Tracks | Earthdar", menu: "Typhoons", cat: "hazards", tag: "Live",
     description: "Live typhoon tracker for the western Pacific: active typhoons near Japan, the Philippines, Taiwan and China, with tracks, category and wind speed.",
-    layers: ["storms"], extras: ["gdacs", "hdradar", "wind", "satellite"], view: { center: [135, 24], zoom: 3.3 },
+    layers: ["storms"], extras: ["gdacs", "hdradar", "wind", "satellite", "jma-warnings", "jma-satellite"], view: { center: [135, 24], zoom: 3.3 }, params: { storms: { basin: "WP" } },
     keywords: "typhoon tracker western pacific japan philippines taiwan china okinawa tropical storm cyclone path forecast track live map 台風 台風情報 台風進路" },
   { slug: "japan-earthquakes", title: "Japan Earthquake Map", seoTitle: "Japan Earthquake Map: Live Quakes Today | Earthdar", menu: "Japan Quakes", cat: "hazards", tag: "Live",
     description: "Live earthquake map of Japan from USGS and EMSC: quakes of the last hour, day, week or month in Japan and nearby seas, by depth and magnitude.",
-    layers: ["quakes"], extras: ["storms"], view: { center: [138, 37], zoom: 4.4 },
+    layers: ["quakes"], extras: ["storms", "jma-warnings", "jma-risk"], view: { center: [138, 37], zoom: 4.4 },
     keywords: "japan earthquake today latest tokyo tsunami quake map live magnitude jma 地震 地震情報 日本" },
+  { slug: "japan-weather-warnings", title: "Japan Weather Warnings Map", seoTitle: "Japan Weather Warnings: Live JMA Alerts Map | Earthdar", menu: "Japan Warnings", cat: "hazards", tag: "Live",
+    description: "Live map of Japan Meteorological Agency weather warnings, advisories and emergency warnings by forecast area, with the municipalities and warning types.",
+    layers: ["jma-warnings"], extras: ["jma-risk", "jma-satellite", "hdradar", "storms"], view: { center: [137, 37], zoom: 4.4 },
+    keywords: "japan weather warnings advisory jma alert map typhoon heavy rain 気象警報 注意報 特別警報 日本" },
+  { slug: "japan-satellite", title: "Japan Satellite Map", seoTitle: "Japan Satellite: Live Himawari Clouds | Earthdar", menu: "Japan Satellite", cat: "weather", tag: "Live",
+    description: "Live Himawari-9 satellite pictures of Japan every 2.5 minutes, infrared, visible and true color, with a 2-hour loop.",
+    layers: ["jma-satellite"], extras: ["hdradar", "jma-warnings", "storms"], view: { center: [137, 36], zoom: 4.4 },
+    keywords: "japan satellite himawari live clouds map typhoon weather satellite 衛星画像 ひまわり" },
+  { slug: "japan-landslide-flood-risk", title: "Japan Landslide and Flood Risk Map", seoTitle: "Japan Landslide and Flood Risk: Live Kikikuru Map | Earthdar", menu: "Japan Rain Risk", cat: "hazards", tag: "Live",
+    description: "Live JMA risk maps for Japan: landslide, river flood and inundation risk now and over the last 6 hours.",
+    layers: ["jma-risk"], extras: ["jma-warnings", "hdradar"], view: { center: [137, 36], zoom: 4.4 },
+    keywords: "japan landslide flood risk kikikuru jma heavy rain map 危険度分布 キキクル" },
   { slug: "hurricanes", title: "Hurricane Tracker", seoTitle: "Hurricane Tracker: Live Storm and Typhoon Map | Earthdar", menu: "Hurricanes", cat: "hazards", tag: "Live",
     description: "Live hurricane tracker and storm tracker: active hurricanes, typhoons and cyclones in every ocean basin with their tracks, category and wind speed.",
-    layers: ["storms"], extras: ["gdacs", "wind", "satellite"], view: { center: [-60, 20], zoom: 2.2 },
+    layers: ["storms"], extras: ["gdacs", "wind", "satellite", "us-nhc"], view: { center: [-60, 20], zoom: 2.2 },
     keywords: "typhoon cyclone tropical storm atlantic pacific nhc category hurricane tracker live map radar current hurricanes" },
   { slug: "wildfires", title: "Live Wildfire Map", seoTitle: "Wildfire Map: Live Fire Map and Active Fires | Earthdar", menu: "Wildfires", cat: "hazards", tag: "Live",
     description: "Live wildfire map of active fires worldwide: satellite hotspots from the last 24 hours and a 10-minute view of the Americas, with perimeters and smoke.",
-    layers: ["fire-detections"], extras: ["fire-perimeters", "smoke", "fires", "af-fires", "au-fires", "firewx", "aerosol"], view: { center: [-20, 20], zoom: 1.9 },
+    layers: ["fire-detections"], extras: ["fire-perimeters", "smoke", "fires", "af-fires", "au-fires", "firewx", "aerosol", "au-hotspots", "eu-firedanger"], view: { center: [-20, 20], zoom: 1.9 },
     keywords: "fire bushfire forest fire hotspots smoke viirs modis firms goes fire map near me active fires live satellite wildfire right now" },
   { slug: "volcanoes", title: "Volcano Map: Eruptions and Alert Levels", seoTitle: "Volcano Map: Active Volcanoes and Alert Levels | Earthdar", menu: "Volcanoes", cat: "hazards", tag: "Live",
     description: "Volcano map of eruptions from the last 100 years and the USGS alert level of every US volcano, with NASA events and New Zealand alert levels.",
-    layers: ["volcanoes"], extras: ["events", "nz-volcano", "quakes"], view: { center: [150, 15], zoom: 1.9 }, params: { events: { cats: ["volcanoes"] } },
+    layers: ["volcanoes"], extras: ["events", "nz-volcano", "quakes", "plates"], view: { center: [150, 15], zoom: 1.9 }, params: { events: { cats: ["volcanoes"] } },
     keywords: "eruption lava ash volcano alert level vei usgs ncei noaa kilauea etna active volcanoes today activity map live" },
   { slug: "natural-events", title: "NASA Natural Events Map", seoTitle: "Natural Disasters Map: Live NASA Events | Earthdar", menu: "Natural Events", cat: "hazards", tag: "Live",
     description: "Live natural disasters map: open NASA natural events, including wildfires, volcanoes, storms, floods, dust and ice, on one world map.",
@@ -482,7 +560,7 @@ const PAGE_DEFS = [
     keywords: "us usa warnings watches tornado flood heat winter storm nws national weather service map alert near me warning today" },
   { slug: "floods", title: "Flood Map: Satellite Flood Detection", seoTitle: "Flood Map: Live Satellite Flood Detection | Earthdar", menu: "Floods", cat: "hazards", tag: "Daily",
     description: "Live flood map: flood water seen by VIIRS and MODIS satellites over the last 3 days, with GloFAS river flood alerts and England flood warnings.",
-    layers: ["floodmap"], extras: ["glofas", "uk-floods", "gdacs"], view: { center: [20, 20], zoom: 1.9 },
+    layers: ["floodmap"], extras: ["glofas", "uk-floods", "gdacs", "rivers", "alerts", "us-flash-flood", "us-precip-totals"], view: { center: [20, 20], zoom: 1.9 },
     keywords: "flooding flooded river inundation viirs modis lance glofas copernicus flash flood map live warning satellite" },
   { slug: "heat-stress", title: "Heat Stress Map", seoTitle: "Heat Stress Map: WBGT Heat Wave Forecast | Earthdar", menu: "Heat Stress", cat: "hazards", tag: "Forecast",
     description: "Heat stress map and heat wave forecast: the WBGT (wet bulb globe temperature) in the sun for the world, from the NOAA GFS model.",
@@ -490,20 +568,24 @@ const PAGE_DEFS = [
     keywords: "wbgt heat wave hot humid danger map wet bulb globe temperature index world" },
   { slug: "fire-weather", title: "Fire Weather Forecast", seoTitle: "Fire Weather Map: Hot-Dry-Windy Fire Danger | Earthdar", menu: "Fire Weather", cat: "hazards", tag: "Forecast",
     description: "Fire weather map: where weather makes wildfires spread, with the Hot-Dry-Windy index forecast and today's satellite fire hotspots.",
-    layers: ["firewx"], extras: ["fires", "wind", "humidity"], view: { center: [-100, 38], zoom: 2.6 },
+    layers: ["firewx"], extras: ["fires", "wind", "humidity", "eu-firedanger"], view: { center: [-100, 38], zoom: 2.6 },
     keywords: "hot dry windy hdw red flag wildfire danger fire weather map forecast warning index" },
   { slug: "uk-weather-warnings", title: "UK and Ireland Weather Warnings", seoTitle: "UK Weather Warnings Map: Met Office Alerts | Earthdar", menu: "UK & Ireland", cat: "hazards", tag: "Live",
     description: "UK weather warnings map today: Met Office and Met Eireann warnings, England flood warnings and UK earthquakes on one map.",
-    layers: ["uk-warnings"], extras: ["ie-warnings", "uk-floods", "uk-quakes", "warnings"], view: { center: [-3.5, 54.3], zoom: 4.6 },
+    layers: ["uk-warnings"], extras: ["ie-warnings", "uk-floods", "uk-quakes", "warnings", "eu-satellite", "eu-gauges", "eu-lightning"], view: { center: [-3.5, 54.3], zoom: 4.6 },
     keywords: "uk gb united kingdom britain england scotland wales ireland met office flood eireann london weather warnings today alerts map" },
   { slug: "canada-weather-alerts", title: "Canada Weather Alerts", seoTitle: "Canada Weather Alerts Map: Live Warnings | Earthdar", menu: "Canada Alerts", cat: "hazards", tag: "Live",
     description: "Canada weather alerts map: current warnings, watches and statements from Environment and Climate Change Canada for every province.",
-    layers: ["ca-alerts"], extras: ["hdradar"], view: { center: [-96, 56], zoom: 3.0 },
+    layers: ["ca-alerts"], extras: ["hdradar", "canada-lightning", "ca-hrdps", "ca-aq-forecast"], view: { center: [-96, 56], zoom: 3.0 },
     keywords: "canada eccc ontario quebec alberta british columbia toronto weather warnings alerts today environment map" },
   { slug: "australia-bushfires", title: "Australia Bushfire Map", seoTitle: "Bushfire Map Australia: Live Fires and Warnings | Earthdar", menu: "Australia Fires", cat: "hazards", tag: "Live",
     description: "Bushfire map of Australia: fires and emergency warnings from New South Wales, Victoria, Queensland and Western Australia, plus earthquakes.",
-    layers: ["au-fires"], extras: ["au-quakes", "af-fires"], view: { center: [134, -27], zoom: 3.4 },
+    layers: ["au-fires"], extras: ["au-quakes", "af-fires", "au-hotspots"], view: { center: [134, -27], zoom: 3.4 },
     keywords: "australia nsw victoria queensland western fire emergency sydney melbourne map bushfire bushfires near me fires" },
+  { slug: "australia-bushfire-hotspots", title: "Australia Bushfire Hotspots Map", seoTitle: "Australia Bushfire Hotspots: Live Fire Map | Earthdar", menu: "Australia Hotspots", cat: "hazards", tag: "Live",
+    description: "Satellite fire detections over Australia from Himawari-9 and the polar satellites, updated every 10 minutes: last 6 hours, 24 hours or 3 days.",
+    layers: ["au-hotspots"], extras: ["au-fires", "af-fires", "smoke"], view: { center: [134, -27], zoom: 3.4 },
+    keywords: "australia bushfire hotspots satellite fire map himawari dea geoscience australia fires near me live" },
   { slug: "new-zealand-hazards", title: "New Zealand Quakes and Volcanoes", seoTitle: "NZ Earthquakes Today and Volcano Alert Levels | Earthdar", menu: "New Zealand", cat: "hazards", tag: "Live",
     description: "NZ earthquakes today and volcano alert levels from GeoNet, with MetService weather warnings, on one live New Zealand map showing recent quakes.",
     layers: ["nz-quakes"], extras: ["nz-volcano", "nz-alerts"], view: { center: [172.5, -41], zoom: 4.8 },
@@ -514,11 +596,11 @@ const PAGE_DEFS = [
     keywords: "india ndma imd cyclone monsoon delhi mumbai weather warnings alert today warning tracker" },
   { slug: "fire-perimeters", title: "Wildfire Perimeter Map", seoTitle: "Wildfire Perimeter Map: Current Fire Boundaries | Earthdar", menu: "Fire Perimeters", cat: "hazards", tag: "Live",
     description: "Wildfire perimeter map: current fire boundaries for US incidents from NIFC, Canadian fire polygons from CWFIS and burnt areas in Europe from EFFIS.",
-    layers: ["fire-perimeters"], extras: ["fire-detections", "smoke", "fires", "au-fires", "af-fires"], view: { center: [-112, 45], zoom: 3.2 },
+    layers: ["fire-perimeters"], extras: ["fire-detections", "smoke", "fires", "au-fires", "af-fires", "au-hotspots", "eu-firedanger"], view: { center: [-112, 45], zoom: 3.2 },
     keywords: "fire boundary fire map nifc wfigs inciweb cwfis effis burnt area acres containment incident perimeter wildfire perimeters canada europe" },
   { slug: "river-levels", title: "Live River Levels and Gauges", seoTitle: "River Levels Near Me: Live River Gauge Map | Earthdar", menu: "River Levels", cat: "hazards", tag: "Live",
     description: "River levels map: live river gauges in the United States, Germany, Poland, Canada and England, colored by flood stage, with a 48-hour graph for each.",
-    layers: ["rivers"], extras: ["glofas", "uk-floods", "alerts"], view: { center: [-30, 46], zoom: 2.3 },
+    layers: ["rivers"], extras: ["glofas", "uk-floods", "alerts", "eu-gauges"], view: { center: [-30, 46], zoom: 2.3 },
     keywords: "river gauge stage flood level water height discharge streamflow usgs nws pegel flooding creek levels near me map flow" },
   { slug: "drought-map", title: "Drought Map: Global Drought Monitor", seoTitle: "Drought Map: Global Drought Monitor | Earthdar", menu: "Drought", cat: "hazards", tag: "10 Days",
     description: "World drought map, updated every 10 days: soil moisture, crop risk, rainfall and vegetation against normal, from the Copernicus Global Drought Observatory.",
@@ -538,15 +620,27 @@ const PAGE_DEFS = [
     keywords: "weather warnings alerts world global official national weather service severe storm flood heat wind snow cap meteoalarm wmo today worldwide map" },
   { slug: "europe-weather-warnings", title: "Europe Weather Warnings", seoTitle: "Europe Weather Warnings Map: MeteoAlarm | Earthdar", menu: "Europe Warnings", cat: "hazards", tag: "Live",
     description: "Europe weather warnings map: live MeteoAlarm warnings for 39 European countries from the national weather services, in yellow, orange and red.",
-    layers: ["warnings"], extras: ["uk-warnings", "ie-warnings", "uk-floods", "gdacs"], view: { center: [14, 50], zoom: 3.6 },
+    layers: ["warnings"], extras: ["uk-warnings", "ie-warnings", "uk-floods", "gdacs", "eu-satellite", "eu-lightning", "eu-avalanche"], view: { center: [14, 50], zoom: 3.6 },
     keywords: "europe meteoalarm yellow orange red warning germany france spain italy uk poland sweden norway greece wind storm snow heat eumetnet dwd weather warnings today map" },
+  { slug: "europe-lightning", title: "Europe Lightning Map", seoTitle: "Europe Lightning Map: Live Thunderstorms | Earthdar", menu: "Europe Lightning", cat: "hazards", tag: "Live",
+    description: "Live lightning map of Europe and Africa from the MTG satellite: flashes in 5-minute pictures for the last hour.",
+    layers: ["eu-lightning"], extras: ["eu-satellite", "warnings"], view: { center: [12, 46], zoom: 3.6 },
+    keywords: "europe lightning thunderstorm strikes live map mtg uk germany france italy spain" },
+  { slug: "avalanche-danger", title: "Avalanche Danger Map", seoTitle: "Avalanche Danger Map: Europe Bulletins Today | Earthdar", menu: "Avalanche", cat: "hazards", tag: "Daily",
+    description: "Avalanche danger map of Europe: today's danger level 1 to 5 by region in the Alps, Pyrenees, Scotland, Norway and more, with a 2-week date control.",
+    layers: ["eu-avalanche"], extras: ["snow", "wind", "eu-satellite"], view: { center: [10, 46.5], zoom: 5 },
+    keywords: "avalanche danger level bulletin alps switzerland austria france italy norway scotland eaws slf ski backcountry" },
+  { slug: "europe-gauges", title: "Europe River, Rain, Tide and Wave Gauges", seoTitle: "UK and Europe Gauges: River, Rain, Tide, Wave | Earthdar", menu: "Europe Gauges", cat: "hazards", tag: "Live",
+    description: "Live gauges for France, England and Ireland: river levels, rainfall, tide levels and wave buoys, with a filter for how fresh the reading is.",
+    layers: ["eu-gauges"], extras: ["uk-floods", "rivers", "warnings"], view: { center: [-2, 49], zoom: 4.2 },
+    keywords: "uk europe river level rain gauge tide gauge wave buoy france england ireland environment agency hub eau live map" },
   { slug: "africa-weather-warnings", title: "Africa Weather Warnings", seoTitle: "Africa Weather Warnings Map: Official Alerts | Earthdar", menu: "Africa Warnings", cat: "hazards", tag: "Live",
     description: "Africa weather warnings map: official warnings and advisories from national weather services, including Kenya, Tanzania, Ghana, Nigeria and Morocco.",
     layers: ["warnings"], extras: ["af-alerts", "glofas", "af-fires", "gdacs"], view: { center: [20, 3], zoom: 3.1 },
     keywords: "africa kenya tanzania ghana nigeria algeria mozambique zambia madagascar heavy rain flood drought advisory cap south weather warnings alerts" },
   { slug: "asia-weather-warnings", title: "Asia Weather Warnings", seoTitle: "Asia Weather Warnings Map: Typhoon and Alerts | Earthdar", menu: "Asia Warnings", cat: "hazards", tag: "Live",
     description: "Asia weather warnings map: official warnings from weather services in India, Indonesia, South Korea, Thailand, Saudi Arabia, Kazakhstan and Russia.",
-    layers: ["warnings"], extras: ["in-alerts", "storms", "gdacs", "glofas"], view: { center: [90, 32], zoom: 2.9 },
+    layers: ["warnings"], extras: ["in-alerts", "storms", "gdacs", "glofas", "jma-warnings"], view: { center: [90, 32], zoom: 2.9 },
     keywords: "asia india indonesia korea thailand saudi arabia kazakhstan russia japan typhoon monsoon heat dust storm warnings weather warning map alerts" },
   { slug: "latin-america-weather-warnings", title: "Latin America Weather Warnings", seoTitle: "Latin America Weather Warnings Map | Earthdar", menu: "Latin America", cat: "hazards", tag: "Live",
     description: "Latin America weather warnings map: official warnings for Argentina, Chile, Colombia, Ecuador, Paraguay, Uruguay, Central America and the Caribbean.",
@@ -554,7 +648,7 @@ const PAGE_DEFS = [
     keywords: "latin america south america argentina chile colombia ecuador paraguay uruguay caribbean central america trinidad dominican alerta weather warnings alerts" },
   { slug: "oceania-weather-warnings", title: "Oceania Weather Warnings", seoTitle: "Oceania and Pacific Weather Warnings Map | Earthdar", menu: "Oceania Warnings", cat: "hazards", tag: "Live",
     description: "Pacific weather warnings map: warnings for New Zealand and the Pacific islands, with Australian bushfire warnings and tropical cyclone tracks.",
-    layers: ["warnings"], extras: ["nz-alerts", "au-fires", "storms", "gdacs"], view: { center: [160, -20], zoom: 3.0 },
+    layers: ["warnings"], extras: ["nz-alerts", "au-fires", "storms", "gdacs", "au-hotspots"], view: { center: [160, -20], zoom: 3.0 },
     keywords: "oceania pacific new zealand fiji vanuatu solomon islands samoa tonga cyclone metservice warnings weather tracker watch" },
   { slug: "north-america-weather-warnings", title: "North America Weather Warnings", seoTitle: "North America Weather Warnings: US and Canada | Earthdar", menu: "North America", cat: "hazards", tag: "Live",
     description: "North America weather warnings map: warnings from the National Weather Service and Environment Canada, with Mexico and the Caribbean.",
@@ -585,11 +679,11 @@ const PAGE_DEFS = [
     keywords: "northern lights southern kp index borealis australis swpc aurora forecast tonight northern lights forecast aurora map northern lights map aurora tonight kp index today aurora borealis forecast" },
   { slug: "day-night", title: "Day and Night Map", seoTitle: "Day and Night Map: Live World Daylight Map | Earthdar", menu: "Day & Night", cat: "space", tag: "Live",
     description: "Live day and night map of the world: where it is day and night on Earth right now, with the position of the Sun and the twilight line (terminator).",
-    layers: ["daynight"], extras: ["nightlights", "truecolor"], view: { center: [20, 15], zoom: 1.9 },
+    layers: ["daynight"], extras: ["nightlights", "truecolor"], view: { center: [20, 15], zoom: 1.9 }, view: { center: [100, 20], zoom: 1.9 },
     keywords: "terminator sunrise sunset sun position daylight day night map world day and night map live world day night map live earth day night map" },
   { slug: "stargazing", title: "Stargazing Forecast Map", seoTitle: "Stargazing Forecast Map: Clear Sky Tonight | Earthdar", menu: "Stargazing", cat: "space", tag: "Forecast",
     description: "Stargazing forecast map: where the sky is clear tonight, with cloud cover, moisture, the Moon and darkness combined in one score for every place.",
-    layers: ["stargaze"], extras: ["daynight", "cloudcover"], view: { center: [-40, 30], zoom: 1.9 },
+    layers: ["stargaze"], extras: ["daynight", "cloudcover", "nightlights"], view: { center: [-40, 30], zoom: 1.9 },
     keywords: "stars astronomy dark sky clear night moon milky way stargazing forecast stargazing tonight clear sky tonight clear sky map tonight stargazing forecast tonight" },
   { slug: "rocket-launches", title: "Rocket Launch Schedule Map", menu: "Launches", cat: "space", tag: "Live",
     description: "Rocket launch schedule on a map: next SpaceX, NASA, Rocket Lab and other launches with a live countdown, pad, rocket and mission, from Launch Library 2.",
@@ -598,7 +692,7 @@ const PAGE_DEFS = [
     seoTitle: "Rocket Launch Schedule: Next Launches on a Map | Earthdar" },
   { slug: "sunrise-sunset-moon", title: "Sunrise, Sunset and Moon Times for Any Place", menu: "Sun & Moon", cat: "space", tag: "Click",
     description: "Sunrise and sunset map: click anywhere on Earth for sunrise, sunset, golden hour, twilight, moonrise, moonset and the moon phase on any day.",
-    layers: ["sunmoon"], extras: ["stargaze"], view: { center: [10, 30], zoom: 2.0 },
+    layers: ["sunmoon"], extras: ["stargaze", "daynight"], view: { center: [10, 30], zoom: 2.0 },
     keywords: "golden hour dawn dusk twilight moon phase full moon new moon daylight hours photography sunrise sunset map golden hour calculator sunrise sunset times moon tonight",
     seoTitle: "Sunrise Sunset Map: Golden Hour and Moon Times | Earthdar" },
   // `tool`: not a map but a page of its own, built by src/sky-pages.js (templates/sky.html, public/css/sky.css, public/js/sky/<tool>.js); no layers, so `ads` comes out true
@@ -628,7 +722,7 @@ const PAGE_DEFS = [
   // ================= Ocean
   { slug: "sea-temperature", title: "Sea Temperature Map", seoTitle: "Sea Surface Temperature Map: Live Ocean Temp | Earthdar", menu: "Sea Temperature", cat: "ocean", tag: "Daily",
     description: "Sea surface temperature map: daily ocean temperature of every sea at 1 km, with an anomaly view of warm and cold water against normal.",
-    layers: ["sst"], extras: ["storms"], view: { center: [-40, 15], zoom: 1.9 },
+    layers: ["sst"], extras: ["storms", "mheatwave", "coralheat", "buoys"], view: { center: [-40, 15], zoom: 1.9 },
     keywords: "ocean water temperature el nino anomaly ghrsst mur marine heatwave sea surface map today live" },
   { slug: "waves", title: "Live Ocean Wave Height Map", seoTitle: "Wave Height Map: Live Ocean Wave Forecast | Earthdar", menu: "Waves", cat: "ocean", tag: "Forecast",
     description: "Ocean wave height map: wave height, period and direction for every sea from the NOAA WaveWatch III model, with a 3-day wave forecast timeline.",
@@ -644,7 +738,7 @@ const PAGE_DEFS = [
     keywords: "surfing surf report waves beach break reef point swell tide wind offshore onshore surfer forecast map spots near me" },
   { slug: "tides", title: "Tide Times and Tide Stations", seoTitle: "Tide Times and Tide Chart: Tide Station Map | Earthdar", menu: "Tides", cat: "ocean", tag: "Click",
     description: "Tide times and tide charts: heights and a two-day tide curve for thousands of NOAA stations in the US and territories, with Canadian stations.",
-    layers: ["tides"], extras: ["ca-tides", "world-tides", "waves", "surf", "buoys"], view: { center: [-96, 38], zoom: 3.4 },
+    layers: ["tides"], extras: ["ca-tides", "world-tides", "waves", "surf", "buoys", "eu-gauges"], view: { center: [-96, 38], zoom: 3.4 },
     keywords: "high tide low tide tide table tide chart noaa co-ops chs canada coast harbor port times near me today map" },
   { slug: "countries-map", title: "Countries of the World Map", seoTitle: "Countries of the World Map: Click a Country | Earthdar", menu: "Countries", cat: "earth", tag: "Static",
     description: "World map of every country: click one for its capital, population, area, continent and region. Hover to highlight, filter by continent.",
@@ -652,27 +746,27 @@ const PAGE_DEFS = [
     keywords: "countries of the world map world map with countries political map capitals population area list of countries map" },
   { slug: "europe-countries-map", title: "Europe Countries Map", seoTitle: "Europe Countries Map: Capitals and Population | Earthdar", menu: "Europe", cat: "earth", tag: "Static",
     description: "Map of the countries of Europe: click a country for its capital, population, area and region. Hover to highlight; zoom in for small states.",
-    layers: ["countries"], extras: ["timezones"], view: { center: [15, 52], zoom: 3.4 },
+    layers: ["countries"], extras: ["timezones"], view: { center: [15, 52], zoom: 3.4 }, proj: "flat", params: { countries: { continent: "Europe" } },
     keywords: "europe map countries european countries and capitals map of europe political map eu countries" },
   { slug: "africa-countries-map", title: "Africa Countries Map", seoTitle: "Africa Countries Map: Capitals and Population | Earthdar", menu: "Africa", cat: "earth", tag: "Static",
     description: "Map of the countries of Africa: click a country for its capital, population, area and region. Hover to highlight; zoom in for small countries.",
-    layers: ["countries"], extras: ["timezones"], view: { center: [20, 2], zoom: 2.8 },
+    layers: ["countries"], extras: ["timezones"], view: { center: [20, 2], zoom: 2.8 }, proj: "flat", params: { countries: { continent: "Africa" } },
     keywords: "africa map countries african countries and capitals map of africa political map" },
   { slug: "asia-countries-map", title: "Asia Countries Map", seoTitle: "Asia Countries Map: Capitals and Population | Earthdar", menu: "Asia", cat: "earth", tag: "Static",
     description: "Map of the countries of Asia: click a country for its capital, population, area and region. Hover to highlight; zoom in for small states.",
-    layers: ["countries"], extras: ["timezones"], view: { center: [95, 35], zoom: 2.6 },
+    layers: ["countries"], extras: ["timezones"], view: { center: [95, 35], zoom: 2.6 }, proj: "flat", params: { countries: { continent: "Asia" } },
     keywords: "asia map countries asian countries and capitals map of asia political map" },
   { slug: "south-america-countries-map", title: "South America Countries Map", seoTitle: "South America Countries Map: Capitals | Earthdar", menu: "South America", cat: "earth", tag: "Static",
     description: "Map of the countries of South America: click a country for its capital, population, area and region. Hover to highlight a country.",
-    layers: ["countries"], extras: ["timezones"], view: { center: [-60, -16], zoom: 2.9 },
+    layers: ["countries"], extras: ["timezones"], view: { center: [-60, -16], zoom: 2.9 }, proj: "flat", params: { countries: { continent: "South America" } },
     keywords: "south america map countries south american countries and capitals map of south america political map" },
   { slug: "north-america-countries-map", title: "North America Countries Map", seoTitle: "North America Countries Map: Capitals | Earthdar", menu: "North America", cat: "earth", tag: "Static",
     description: "Map of the countries of North America, Central America and the Caribbean: click one for its capital, population, area and region.",
-    layers: ["countries"], extras: ["timezones"], view: { center: [-95, 42], zoom: 2.5 },
+    layers: ["countries"], extras: ["timezones"], view: { center: [-95, 42], zoom: 2.5 }, proj: "flat", params: { countries: { continent: "North America" } },
     keywords: "north america map countries central america caribbean countries and capitals map of north america political map" },
   { slug: "oceania-countries-map", title: "Oceania Countries Map", seoTitle: "Oceania Countries Map: Capitals and Islands | Earthdar", menu: "Oceania", cat: "earth", tag: "Static",
     description: "Map of the countries of Oceania: Australia, New Zealand and the Pacific islands. Click one for its capital, population, area and region.",
-    layers: ["countries"], extras: ["timezones"], view: { center: [155, -18], zoom: 2.6 },
+    layers: ["countries"], extras: ["timezones"], view: { center: [155, -18], zoom: 2.6 }, proj: "flat", params: { countries: { continent: "Oceania" } },
     keywords: "oceania map countries pacific islands australia new zealand fiji papua new guinea countries and capitals map of oceania" },
   { slug: "continents-and-oceans", title: "Continents and Oceans Map", seoTitle: "Continents and Oceans Map of the World | Earthdar", menu: "Continents", cat: "earth", tag: "Static",
     description: "World map of the seven continents and five oceans: click a continent or ocean for its area and facts, such as the highest point.",
@@ -736,11 +830,11 @@ const PAGE_DEFS = [
     keywords: "nuclear power plants map nuclear plants near me nuclear reactors map nuclear power plants in the us nuclear power plants in the world list of nuclear power plants shut down nuclear plants" },
   { slug: "wind-farms-map", title: "Wind Farms Map", seoTitle: "Wind Farms Map: US and World by Capacity | Earthdar", menu: "Wind Farms", cat: "earth", tag: "Static",
     description: "Map of wind farms: every US project from the USGS database plus wind farms worldwide, sized by megawatts. Click one for its owner and turbines.",
-    layers: ["wind-farms"], extras: [], view: { center: [-30, 42], zoom: 2.2 },
+    layers: ["wind-farms"], extras: [], view: { center: [-30, 42], zoom: 2.2 }, proj: "flat",
     keywords: "wind farms map wind farms near me wind turbines map us wind turbine map offshore wind farms map wind farms uk map wind farms europe map wind farm locations" },
   { slug: "solar-farms-map", title: "Solar Farms Map", seoTitle: "Solar Farms Map: US and World by Capacity | Earthdar", menu: "Solar Farms", cat: "earth", tag: "Static",
     description: "Map of solar farms: every large US solar facility from the USGS database plus solar farms worldwide, sized by megawatts. Click one for its owner.",
-    layers: ["solar-farms"], extras: [], view: { center: [10, 30], zoom: 1.8 },
+    layers: ["solar-farms"], extras: [], view: { center: [10, 30], zoom: 1.8 }, proj: "flat",
     keywords: "solar farms map solar farms near me solar power plants map us solar farm map solar farms australia map solar farms uk map large scale solar map solar farm locations" },
   { slug: "us-14ers-map", title: "US 14ers Map", seoTitle: "US 14ers Map: Colorado's 58 Fourteeners | Earthdar", menu: "14ers", cat: "earth", tag: "Static",
     description: "Map of the 58 Colorado fourteeners and every other US peak over 14,000 feet: elevation, range, and a checklist saved in your browser.",
@@ -750,7 +844,7 @@ const PAGE_DEFS = [
     description: "Map of the highest point in each of the 50 US states with its elevation in feet and meters: click one for details, mark the ones you have visited.",
     layers: ["high-points"], extras: [], view: { center: [-108, 40], zoom: 2.9 },
     keywords: "highest point in each state map state high points list highpointing highest points by state elevation highest point in every state map high point checklist" },
-  { slug: "stadiums-map", title: "NFL, MLB, NBA, NHL, MLS and College Stadium Map", seoTitle: "Stadiums Map: NFL, MLB, NBA, NHL, MLS, College | Earthdar", menu: "Stadiums", cat: "earth", tag: "Static",
+  { slug: "stadiums-map", title: "Stadiums Map", seoTitle: "Stadiums Map: NFL, MLB, NBA, NHL, MLS, College | Earthdar", menu: "Stadiums", cat: "earth", tag: "Static",
     description: "Map of the home stadiums and arenas of NFL, MLB, NBA, NHL, MLS and FBS college teams: filter by league, find a team, click for venue and capacity.",
     layers: ["stadiums"], extras: [], view: { center: [-96, 39], zoom: 3.4 },
     keywords: "nfl stadiums map mlb ballparks map nba arenas map nhl arenas map college football stadiums map stadium capacity list mls stadiums map where does my team play" },
@@ -855,8 +949,12 @@ const PAGE_DEFS = [
     keywords: "world tide times tide tables high tide low tide ports harbors europe japan australia uk france germany tide chart map" },
   { slug: "buoys", title: "Live Ocean Buoys Map", seoTitle: "NOAA Buoy Map: Live Ocean Buoy Data | Earthdar", menu: "Buoys", cat: "ocean", tag: "Live",
     description: "NOAA buoy map: live wave height, wind and water temperature from NOAA ocean buoys and coastal stations around the world, plus tsunami buoys.",
-    layers: ["buoys"], extras: ["waves", "sst", "tides", "storms"], view: { center: [-100, 30], zoom: 2.6 },
+    layers: ["buoys"], extras: ["waves", "sst", "tides", "storms", "eu-gauges"], view: { center: [-100, 30], zoom: 2.6 },
     keywords: "ndbc dart tsunami buoy water temperature wave height wind observations marine weather noaa map live data ocean buoys" },
+  { slug: "queensland-waves", title: "Queensland Waves and Sea Temperature Map", seoTitle: "Queensland Waves: Live Buoys and Sea Temperature | Earthdar", menu: "Queensland Waves", cat: "ocean", tag: "Live",
+    description: "Observed wave height, period and sea temperature at the Queensland buoys, every 30 minutes, with a 48-hour graph.",
+    layers: ["au-waves"], extras: ["waves", "swell", "sst"], view: { center: [151, -23], zoom: 4.6 },
+    keywords: "queensland waves buoy wave height sea temperature gold coast brisbane cairns surf live" },
   { slug: "sea-ice", title: "Sea Ice Map of the Arctic and Antarctic", seoTitle: "Sea Ice Map: Arctic and Antarctic Sea Ice Extent | Earthdar", menu: "Sea Ice", cat: "ocean", tag: "Daily",
     description: "Sea ice map of the Arctic and Antarctic: daily sea ice concentration and extent from NASA satellites, with a day-by-day slider.",
     layers: ["seaice"], extras: ["sst", "waves"], view: { center: [-20, 78], zoom: 2.2 },
@@ -906,7 +1004,7 @@ const PAGE_DEFS = [
     keywords: "glacier ice cap himalaya alps greenland patagonia alaska rgi glims inventory outlines melting map" },
   { slug: "aquifers", title: "Aquifer Map", seoTitle: "Aquifer Map: Transboundary Groundwater Aquifers | Earthdar", menu: "Aquifers", cat: "earth", tag: "Static",
     description: "Aquifer map of the world: the groundwater aquifers that lie under more than one country, from the IGRAC Transboundary Aquifers of the World map.",
-    layers: ["aquifers"], extras: ["drought", "rivers", "landcover"], view: { center: [20, 15], zoom: 1.9 },
+    layers: ["aquifers"], extras: ["drought", "rivers", "landcover"], view: { center: [20, 15], zoom: 1.9 }, view: { center: [20, 20], zoom: 2.6 },
     keywords: "groundwater aquifer transboundary water basin igrac nubian guarani ogallala shared water border well map" },
   // ================= Space (upper atmosphere)
   { slug: "ozone-layer", title: "Ozone Layer Map", seoTitle: "Ozone Layer Map: Daily Ozone Hole Tracker | Earthdar", menu: "Ozone Layer", cat: "space", tag: "Daily",
@@ -921,7 +1019,7 @@ const PAGE_DEFS = [
   // ================= Air
   { slug: "air-quality", title: "Air Quality Map: Live AQI and PM2.5", seoTitle: "Air Quality Map: Live AQI and PM2.5 Worldwide | Earthdar", menu: "Air Quality", cat: "air", tag: "Live",
     description: "Live air quality map: AQI and PM2.5 from thousands of official stations in the US, Canada and the UK, plus wildfire smoke, satellite NO2 and sensors.",
-    layers: ["aq-stations"], extras: ["aq-sensors", "smoke", "no2", "aerosol", "fire-detections", "sg-air"], view: { center: [-30, 42], zoom: 2.2 },
+    layers: ["aq-stations"], extras: ["aq-sensors", "smoke", "no2", "aerosol", "fire-detections", "sg-air"], view: { center: [-30, 42], zoom: 2.2 }, view: { center: [-96, 40], zoom: 3 },
     keywords: "aqi pm2.5 pm10 pollution smog ozone airnow us aqi uk-air defra aqhi canada haze air quality index near me map world" },
   { slug: "smoke-and-dust", title: "Smoke and Dust Map", seoTitle: "Smoke and Dust Map: Saharan Dust and Haze | Earthdar", menu: "Smoke & Dust", cat: "air", tag: "Daily",
     description: "Smoke and dust map: wildfire smoke and desert dust plumes across the world from MODIS and OMI satellite aerosol data, with NOAA smoke polygons.",
@@ -931,7 +1029,7 @@ const PAGE_DEFS = [
     description: "Singapore PSI and air quality map by region: PSI and PM2.5 readings from the National Environment Agency, useful when haze is in the news.",
     layers: ["sg-air"], extras: ["sg-rain"], view: { center: [103.82, 1.35], zoom: 9.6 },
     keywords: "singapore psi pm2.5 haze nea now today air quality index" },
-  { slug: "air-quality-sensors", title: "Citizen Air Quality Sensor Map (PM2.5)", seoTitle: "Air Quality Sensor Map: Citizen PM2.5 Sensors | Earthdar", menu: "Air Sensors", cat: "air", tag: "Live",
+  { slug: "air-quality-sensors", title: "Citizen Air Quality Sensor Map", seoTitle: "Air Quality Sensor Map: Citizen PM2.5 Sensors | Earthdar", menu: "Air Sensors", cat: "air", tag: "Live",
     description: "Air quality sensor map: live PM2.5 and PM10 from thousands of low-cost citizen air sensors, mostly in Europe, updated every few hours.",
     layers: ["aq-sensors"], extras: ["aq-stations", "smoke", "aerosol"], view: { center: [10, 50], zoom: 3.6 },
     keywords: "sensor community luftdaten airrohr purpleair low cost pm2.5 pm10 particulate dust citizen science air quality sensors monitor map" },
@@ -975,7 +1073,7 @@ const PAGE_DEFS = [
   // ================= Transport
   { slug: "flights", title: "Live Flight Tracker", menu: "Flights", cat: "transport", tag: "Live",
     description: "Live flight tracker map: planes in the air right now from community ADS-B receivers, with callsign, aircraft type, altitude and speed. Free, no sign-up.",
-    layers: ["flights"], extras: ["airports", "jet", "wind"], view: { center: [-96, 38], zoom: 7 },
+    layers: ["flights"], extras: ["airports", "jet", "wind", "us-airport-delays"], view: { center: [-96, 38], zoom: 7 },
     keywords: "plane planes aircraft airplanes adsb flightradar airport callsign flight tracker live flight map flight radar live flight tracker plane tracker planes above me flight tracker live map",
     seoTitle: "Flight Tracker: Live Flight Map of Planes Now | Earthdar" },
   { slug: "traffic-cameras", title: "Live Traffic Cameras", menu: "Traffic Cameras", cat: "transport", tag: "Live",
@@ -985,7 +1083,7 @@ const PAGE_DEFS = [
     seoTitle: "Live Traffic Cameras Map: Highway and Road Cams | Earthdar" },
   { slug: "traffic", title: "Live Traffic and Road Incidents", menu: "Traffic", cat: "transport", tag: "Live",
     description: "Live traffic map with road speeds and incidents where agencies publish them: Finland, the Netherlands, California and New South Wales.",
-    layers: ["traffic"], extras: [], view: { center: [20, 58], zoom: 3.4 },
+    layers: ["traffic"], extras: [], view: { center: [20, 58], zoom: 3.4 }, view: { center: [5, 52], zoom: 6 },
     keywords: "congestion accident crash roadworks jam speed road conditions finland netherlands california chp ndw sydney live traffic map traffic map traffic incidents map",
     seoTitle: "Live Traffic Map: Road Speeds and Incidents | Earthdar" },
   { slug: "ships", title: "Live Ship Tracker", menu: "Ships", cat: "transport", tag: "Live",
@@ -994,14 +1092,14 @@ const PAGE_DEFS = [
     keywords: "vessel boat ferry cargo tanker ais marine traffic baltic finland helsinki gulf of finland ship tracker live ship tracker vessel tracker ship tracker map",
     seoTitle: "Ship Tracker: Live Ships on the Baltic Sea (AIS) | Earthdar" },
   { slug: "trains", title: "Live Train Tracker", menu: "Trains", cat: "transport", tag: "Live",
-    description: "Live train tracker map for Finland and Norway: where every passenger and freight train is right now, from open rail data.",
-    layers: ["trains"], extras: ["ships", "traffic-cams"], view: { center: [15, 62], zoom: 3.6 },
-    keywords: "railway rail locomotive vr finland norway vy oslo helsinki train tracker live train map train tracker map",
-    seoTitle: "Live Train Tracker: Finland and Norway Train Map | Earthdar" },
+    description: "Live train tracker map: Finland, Norway, Amtrak, VIA Rail, Spain, the Netherlands, Czechia and more. Filter by country, line, operator, delay and type.",
+    layers: ["trains"], extras: ["ships", "traffic-cams", "transit"], view: { center: [15, 62], zoom: 3.6 },
+    keywords: "railway rail locomotive vr finland norway vy oslo helsinki amtrak via rail brightline renfe cercanias train tracker live train map train tracker map where is my train train delays",
+    seoTitle: "Live Train Tracker: Amtrak, VIA, Finland, Norway | Earthdar" },
   { slug: "public-transport", title: "Live Public Transport Map", menu: "Public Transport", cat: "transport", tag: "Live",
-    description: "Live public transport map: buses, trams, metro and trains moving now in Toronto, Seattle, Amtrak, the Netherlands, Helsinki, Prague, Brisbane and more.",
+    description: "Live public transport map: buses, trams, metro, trains and ferries moving now in about 60 cities and regions: the US, Canada, Norway, Japan and more.",
     layers: ["transit"], extras: ["trains", "traffic-cams"], view: { center: [5, 52.2], zoom: 7 },
-    keywords: "bus tracker tram metro subway train ferry live bus map live transit map where is my bus real time public transit gtfs realtime amtrak via rail toronto seattle austin calgary milwaukee amsterdam utrecht rotterdam helsinki prague krakow warsaw brisbane adelaide madrid barcelona nice rouen",
+    keywords: "bus tracker tram metro subway train ferry live bus map live transit map where is my bus real time public transit gtfs realtime amtrak via rail toronto seattle austin calgary milwaukee amsterdam utrecht rotterdam helsinki prague krakow warsaw brisbane adelaide madrid barcelona nice rouen boston mbta denver rtd minneapolis utah uta cleveland halifax mississauga miway norway entur ruter oslo bergen trondheim kochi kumamoto toyama",
     seoTitle: "Live Public Transport Map: Bus, Tram, Metro | Earthdar" },
   { slug: "ev-charging", title: "EV Charging Stations Map", menu: "EV Charging", cat: "transport", tag: "Map",
     description: "Electric car charging stations worldwide with connector types and power, from Open Charge Map.",
@@ -1042,7 +1140,7 @@ const PAGE_DEFS = [
     seoTitle: "Elevation Map of the World: Altitude of Any Point | Earthdar" },
   { slug: "tectonic-plates", title: "Tectonic Plates Map", menu: "Plates", cat: "earth", tag: "Static",
     description: "Tectonic plates map: the plates of the Earth and their boundaries, colored by how they move: spreading, colliding or sliding.",
-    layers: ["plates"], extras: ["quakes", "volcanoes", "timezones"], view: { center: [160, 10], zoom: 1.9 },
+    layers: ["plates"], extras: ["quakes", "volcanoes", "timezones"], view: { center: [160, 10], zoom: 1.9 }, view: { center: [30, 20], zoom: 1.9 },
     keywords: "plate boundaries subduction ring of fire fault rift transform pangea geology bird pb2002 tectonic plates map tectonic plates map of the world",
     seoTitle: "Tectonic Plates Map: World Plate Boundaries | Earthdar" },
   { slug: "time-zones", title: "World Time Zones Map", menu: "Time Zones", cat: "earth", tag: "Live",
@@ -1078,7 +1176,7 @@ const regionPage = (r) => {
     description: r.description || (sat
       ? r.name + " rain radar map: a satellite rain estimate for " + r.long + ", the last 2 hours and the next 30 minutes, with a forecast for any place."
       : "Live " + r.name + " weather radar on a 3D globe or flat map: rain and snow across " + r.long + ", the last 2 hours and a 30-minute forecast. Free."),
-    layers: ["radar"], extras: r.extras.filter((id) => LAYERS[id]), view: r.view,
+    layers: ["radar"], extras: r.extras.filter((id) => LAYERS[id]), on: r.on, view: r.view,
     keywords: r.seoKeywords || r.keywords + " weather radar rain radar live radar map",   // seoTitle, description, seoKeywords: optional per-country search wording (research/seo/)
   };
 };

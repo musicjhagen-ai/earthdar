@@ -78,8 +78,8 @@
       if (bar) bar.readout(chk ? "<b>" + nVis() + "</b>&nbsp;of&nbsp;<b>" + NP + "</b>&nbsp;visited" : "<b>" + nf(list.length) + "</b>&nbsp;" + (mode === "parks" ? "parks" : "units"));
     }
 
-    const opts = chk ? [["all", "All"], ["visited", "Visited", { color: GREEN }], ["todo", "Not visited", { color: GRAY }]] : [["parks", "National Parks", { color: GREEN }], ["all", "All units", { color: ORANGE }]];
-    bar = ctx.filters([{ key: "show", label: chk ? "Show" : "Show units", value: mode, options: opts, onChange: (v) => { mode = v; ctx.store.set(chk ? "parks.show" : "parks.scope", v); draw(); } }], { readout: true });
+    const opts = chk ? [["all", "All"], ["visited", "Visited", { color: GREEN }], ["todo", "Not visited", { color: GRAY }]] : [["parks", "National Parks", { color: GREEN }], ["all", "All NPS sites", { color: ORANGE, title: "Every site of the National Park Service: parks, monuments, historic sites and more" }]];
+    bar = ctx.filters([{ key: "show", label: "Show", value: mode, options: opts, onChange: (v) => { mode = v; ctx.store.set(chk ? "parks.show" : "parks.scope", v); draw(); } }], { readout: true });
     s.bar = bar;
     s.un.push(ctx.pointer(P + "-pt", (e) => { const r = rows[e.features[0].properties.i]; if (r) ctx.detail(Object.assign(detailOf(r, e.features[0].geometry.coordinates), { fly: false })); }));
     draw();
@@ -155,7 +155,7 @@
         const list = rows.filter(pass);
         map.getSource(AW).setData({ type: "FeatureCollection", features: list.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: r.ll }, properties: { i: r.i, t: r.t, code: r.iata } })) });
         ctx.setItems(list.map((r) => ({ id: AW + ":" + r.iata, lngLat: r.ll, badge: r.iata, badgeColor: r.t === "L" ? BIG : SMALL, badgeText: r.t === "L" ? "#fff" : "#000", title: r.name, sub: [r.city, names[r.cc]].filter(Boolean).join(", "), detail: () => detailOf(r), r })),
-          { noun: "airports", empty: "Nothing here", sorts: [["Name", (a, b) => a.title.localeCompare(b.title)], ["Code", (a, b) => a.r.iata.localeCompare(b.r.iata)], ["Country", (a, b) => names[a.r.cc].localeCompare(names[b.r.cc]) || a.title.localeCompare(b.title)], ["Elevation", (a, b) => (b.r.elev || 0) - (a.r.elev || 0)]] });
+          { noun: "airports", empty: "Nothing here", sorts: [["Name", (a, b) => a.title.localeCompare(b.title)], ["Code", (a, b) => a.r.iata.localeCompare(b.r.iata)], ["Country", (a, b) => names[a.r.cc].localeCompare(names[b.r.cc]) || a.title.localeCompare(b.title)], ["Elev. (ft)", (a, b) => (b.r.elev || 0) - (a.r.elev || 0)]] });
         if (bar) bar.readout("<b>" + nf(list.length) + "</b>&nbsp;airports" + (f.country !== "all" ? "&nbsp;·&nbsp;" + E2(names[f.country]) : ""));
       }
 
@@ -184,9 +184,9 @@
         if (!("ontouchstart" in window)) setTimeout(() => inp.focus(), 50);
       }
 
-      const cont = [["all", "All"]].concat(Object.keys(CONT_VIEW).map((c) => [c, CONT[c]]));
+      const cont = [["all", "All continents"]].concat(Object.keys(CONT_VIEW).map((c) => [c, CONT[c]]));
       bar = ctx.filters([
-        { key: "size", label: "Size", value: f.size, options: [["all", "All"], ["L", "Large", { color: BIG }], ["M", "Medium", { color: SMALL }]], onChange: (v) => { f.size = v; ctx.store.set(AW + ".size", v); draw(); } },
+        { key: "size", label: "Size", value: f.size, options: [["all", "All sizes", { title: "Large and medium airports with scheduled service" }], ["L", "Large", { color: BIG }], ["M", "Medium", { color: SMALL }]], onChange: (v) => { f.size = v; ctx.store.set(AW + ".size", v); draw(); } },
         { key: "cont", label: "Continent", value: f.cont, options: cont, onChange: (v) => { f.cont = v; f.country = "all"; ctx.store.set(AW + ".cont", v); ctx.store.set(AW + ".country", "all"); draw(); go(); } },
         { key: "find", label: "Find an airport", value: "", options: [["find", "Find"]], onChange: () => { find(); bar.set("find", ""); } },
       ], { readout: true });

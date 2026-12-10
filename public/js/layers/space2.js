@@ -80,6 +80,13 @@
     const neg = ms < 0, a = Math.abs(ms) / 1000, d = Math.floor(a / 86400), h = Math.floor((a % 86400) / 3600), m = Math.floor((a % 3600) / 60), s = Math.floor(a % 60);
     return "T" + (neg ? "+" : "-") + (d ? d + "d " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
   };
+  const PROVIDERS = [["all", "All"], ["SpaceX", "SpaceX"], ["NASA", "NASA"], ["Rocket Lab", "Rocket Lab"], ["ULA", "ULA"], ["China", "China"], ["Europe", "Europe"], ["Other", "Other"]];
+  function providerOf(name) {
+    const n = String(name || "");
+    if (/spacex/i.test(n)) return "SpaceX"; if (/national aeronautics|nasa/i.test(n)) return "NASA"; if (/rocket lab/i.test(n)) return "Rocket Lab"; if (/united launch/i.test(n)) return "ULA";
+    if (/china|casc|casic|landspace|galactic energy|i-space|expace|orienspace/i.test(n)) return "China"; if (/arianespace|european space|avio|isar aerospace|rfa|ariane/i.test(n)) return "Europe";
+    return "Other";
+  }
   Earthdar.register({
     id: "launches", cat: "space", label: "Rocket Launches", title: "Rocket Launches and Launch Pads", kind: "points", help: "Upcoming rocket launches with a live countdown (Launch Library 2, The Space Devs)",
     async on(ctx) {
@@ -89,14 +96,18 @@
         { id: "launch-pads", type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["get", "n"], 1, 8, 6, 13], "circle-color": ["get", "color"], "circle-stroke-color": "#000", "circle-stroke-width": 2 } },
       ]);
       show(map, ["launch-halo", "launch-pads"], true);
-      const bar = ctx.filters([], { readout: true }); s.bar = bar;
+      s.prov = "all";
+      const bar = ctx.filters([{ key: "prov", label: "Launch provider", options: PROVIDERS, value: "all", onChange(v) { s.prov = v; render(); put(); } }], { readout: true }); s.bar = bar;
       let rows = [], list = [];
+      const shown = () => (s.prov === "all" ? list : list.filter((r) => providerOf(r.lsp) === s.prov));
+      const SORTS = [["Soonest", (a, b) => (a.time < Date.now() - 36e5) - (b.time < Date.now() - 36e5) || a.time - b.time], ["Latest", (a, b) => b.time - a.time]];   // upcoming first, the launches of the last hours after them
+      const put = () => ctx.setItems(shown().map(item), { noun: "launches", empty: "No launches listed", sorts: SORTS });
       const when = (r) => Date.parse(r.net);
       const coarse = (ms) => { const neg = ms < 0, a = Math.abs(ms) / 1000, d = Math.floor(a / 86400), h = Math.floor((a % 86400) / 3600), m = Math.floor((a % 3600) / 60); return "T" + (neg ? "+" : "-") + (d ? d + "d " + h + "h" : h ? h + "h " + m + "m" : m + "m"); };
       const stamp = (r) => new Date(r.net).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       const render = () => {
         const feats = {};
-        list.forEach((r) => { const k = r.lat + "," + r.lon; (feats[k] = feats[k] || { r: [], lat: r.lat, lon: r.lon }).r.push(r); });
+        shown().forEach((r) => { const k = r.lat + "," + r.lon; (feats[k] = feats[k] || { r: [], lat: r.lat, lon: r.lon }).r.push(r); });
         const out = Object.values(feats).map((g) => { const first = g.r[0], soon = g.r.some((r) => when(r) - Date.now() < 864e5 && when(r) - Date.now() > -432e5);
           return { type: "Feature", geometry: { type: "Point", coordinates: [g.lon, g.lat] }, properties: { color: STATUS[first.st] || "#adb5bd", n: g.r.length, soon: soon ? 1 : 0, pad: first.pad, loc: first.loc, ids: g.r.map((r) => r.id).join(",") } }; });
         map.getSource("launch-pads").setData({ type: "FeatureCollection", features: out });
@@ -110,7 +121,7 @@
         id: r.id, lngLat: [r.lon, r.lat], time: when(r), badge: r.st || "TBD", badgeColor: STATUS[r.st] || "#adb5bd", title: r.name, sub: coarse(when(r) - Date.now()) + " · " + stamp(r),
         detail: () => ({
           title: r.name, sub: [r.lsp, r.rocket].filter(Boolean).join(" · "), link: /^https:\/\//.test("https://spacelaunchnow.me/launch/" + r.slug) ? { href: "https://spacelaunchnow.me/launch/" + r.slug, label: "Launch page" } : null,
-          rows: [["Countdown", countdown(when(r) - Date.now())], ["Launch", stamp(r) + (r.prec && r.prec !== "MIN" && r.prec !== "SEC" ? " (" + r.prec + ")" : "")], ["Status", r.stName || r.st || ""], ["Pad", r.pad || ""], ["Location", r.loc || ""],
+          rows: [["Provider", r.lsp || ""], ["Countdown", countdown(when(r) - Date.now())], ["Launch", stamp(r) + (r.prec && r.prec !== "MIN" && r.prec !== "SEC" ? " (" + r.prec + ")" : "")], ["Status", r.stName || r.st || ""], ["Pad", r.pad || ""], ["Location", r.loc || ""],
               ["Orbit", r.orbit && r.orbit !== "N/A" ? r.orbit : ""], ["Mission", r.mission && r.mission !== r.name ? r.mission : ""]].filter((x) => x[1]),
         }),
       });
@@ -121,13 +132,13 @@
           const cut = Date.now() - 12 * 36e5;
           list = rows.filter((r) => r.lat != null && r.lon != null && when(r) > cut).sort((a, b) => when(a) - when(b));
           render(); tick();
-          ctx.setItems(list.map(item), { noun: "launches", empty: "No launches listed", sorts: [["Soonest", (a, b) => a.time - b.time], ["Latest", (a, b) => b.time - a.time]] });
+          put();
         } catch (e) { ctx.notice("Launch list unavailable"); }
       };
       await refresh();
-      s.t = setInterval(tick, 1000); s.r = setInterval(refresh, 30 * 60000); s.soon = setInterval(() => { render(); if (list.length) ctx.setItems(list.map(item), { noun: "launches", empty: "No launches listed", sorts: [["Soonest", (a, b) => a.time - b.time], ["Latest", (a, b) => b.time - a.time]] }); }, 60000);
+      s.t = setInterval(tick, 1000); s.r = setInterval(refresh, 30 * 60000); s.soon = setInterval(() => { render(); if (list.length) put(); }, 60000);
       s.un = ctx.pointer("launch-pads", (e) => {
-        const p = e.features[0].properties, ids = p.ids.split(","), here = list.filter((r) => ids.includes(r.id));
+        const p = e.features[0].properties, ids = p.ids.split(","), here = list.filter((r) => ids.includes(r.id) && (s.prov === "all" || providerOf(r.lsp) === s.prov));
         if (here.length === 1) return ctx.openItem(here[0].id);
         const node = document.createElement("div");
         node.innerHTML = '<div class="rows">' + here.map((r) => '<button type="button" class="row" data-id="' + E(r.id) + '"><i class="badge" style="background:' + E(STATUS[r.st] || "#adb5bd") + '">' + E(r.st || "TBD") + '</i><span class="t">' + E(r.name) + '</span><span class="s">' + E(coarse(when(r) - Date.now()) + " · " + stamp(r)) + "</span></button>").join("") + "</div>";
@@ -176,9 +187,19 @@
       s.pick = null;
       const bar = ctx.filters([{ key: "day", label: "Day", value: "0", options: [["-1", "Previous"], ["0", "Today"], ["1", "Next"]], onChange: (v) => {
         if (v === "0") { s.day = new Date(); s.day.setHours(12, 0, 0, 0); } else s.day = new Date(s.day.getTime() + Number(v) * 864e5);
-        bar.set("day", sameDay() ? "0" : ""); paintMap(); showPick();
+        bar.set("day", sameDay() ? "0" : ""); syncDate(); paintMap(); showPick();
       } }], { readout: true });
       s.bar = bar;
+      // a date picker beside Previous / Today / Next
+      if (!document.getElementById("sm-date-css")) { const st = document.createElement("style"); st.id = "sm-date-css"; st.textContent = ".sm-date{min-height:47px;border:0;border-left:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:700 .85rem/1 var(--font-head,inherit);padding:0 10px}"; document.head.appendChild(st); }
+      const dateIn = document.createElement("input"); dateIn.type = "date"; dateIn.className = "sm-date"; dateIn.title = "Pick a date"; dateIn.setAttribute("aria-label", "Date");
+      const ymd = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+      const syncDate = () => { dateIn.value = ymd(s.day); };
+      bar.el.insertBefore(dateIn, bar.el.querySelector(".readout")); syncDate();
+      dateIn.addEventListener("change", () => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateIn.value); if (!m) return;
+        s.day = new Date(+m[1], +m[2] - 1, +m[3], 12); bar.set("day", sameDay() ? "0" : ""); paintMap(); showPick();
+      });
       await loadAstro().catch(() => ctx.notice("Sun and Moon math failed to load"));
       if (!window.Astronomy || !ctx.isOn()) return;
       const dayOf = () => ({ y: s.day.getFullYear(), m: s.day.getMonth(), d: s.day.getDate() });
@@ -200,6 +221,8 @@
       map.on("click", s.click);
       paintMap(); s.t = setInterval(paintMap, 30000);
       TZ.load();   // fetched in the background so that the first click is quick
+      // the page does not open empty: on a wide screen the times of the middle of the map are shown until a place is clicked
+      if (!ctx.params.noPick && !window.matchMedia("(max-width: 640px)").matches) { const c = map.getCenter(); s.pick = [c.lng, c.lat]; showPick(); }
     },
     off(ctx) { const s = ctx.state; clearInterval(s.t); if (s.bar) s.bar.remove(); if (s.click) ctx.map.off("click", s.click); show(ctx.map, ["sunmoon-moon", "sunmoon-sun"], false); },
   });
@@ -218,7 +241,10 @@
       show(map, ["ecl-band", "ecl-line", "ecl-pt"], true);
       const bar = ctx.filters([{ key: "step", label: "Eclipse", value: "", options: [["-1", "Previous"], ["1", "Next"]], onChange: (v) => { bar.set("step", ""); select((s.i + Number(v) + s.list.length) % s.list.length); } }], { readout: true });
       s.bar = bar; bar.readout("--");
-      s.legend = ctx.legend({ key: "eclipse-kind", lo: "Total", hi: "Annular", grad: "linear-gradient(90deg,#7048e8 50%,#f76707 50%)" });
+      s.legend = ctx.legend({ key: "eclipse-kind", lo: "Total", hi: "Partial", draw(cv) {   // three swatches with their names: total, annular, partial
+        cv.width = 150; cv.height = 12; const g = cv.getContext("2d");
+        [["Total", "#7048e8", "#fff", 0, 48], ["Annular", "#f76707", "#000", 48, 56], ["Partial", "#adb5bd", "#000", 104, 46]].forEach((x) => { g.fillStyle = x[1]; g.fillRect(x[3], 0, x[4], 12); g.fillStyle = x[2]; g.font = "700 9px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(x[0], x[3] + x[4] / 2, 6.5); });
+      } });
       const d = await ctx.getJSON("/data/static/eclipses.json");
       if (!ctx.isOn()) return;
       // an event page (/solar-eclipses/<date>) opens its own eclipse (params.id), also after it has passed
@@ -296,15 +322,25 @@
       const now = Date.now(), y = new Date().getUTCFullYear();
       const peakOf = (sh) => { const a = Date.parse(sh.peaks[y]), b = sh.peaks[y + 1] ? Date.parse(sh.peaks[y + 1]) : a; return a > now - 3 * 864e5 ? a : b; };
       // the five showers coming up next (a shower within 3 days after its peak still counts)
-      let list = d.showers.map((sh) => Object.assign({ peak: peakOf(sh) }, sh)).filter((sh) => sh.zhr >= 10 || sh.code === "GEM").sort((a, b) => a.peak - b.peak).slice(0, 5);
+      const everyShower = d.showers.map((sh) => Object.assign({ peak: peakOf(sh) }, sh)).filter((sh) => isFinite(sh.peak)).sort((a, b) => a.peak - b.peak);
+      s.scope = ctx.store.get("meteor.scope", "next") === "all" ? "all" : "next";
+      const pickList = () => (s.scope === "all" ? everyShower.slice() : everyShower.filter((sh) => sh.zhr >= 10 || sh.code === "GEM").slice(0, 5));
+      let list = pickList();
       // an event page (/meteor-showers/perseids-2027) opens one shower on the peak of one year (params.code, params.year), also a past one
       const ev = ctx.params.code && d.showers.find((x) => x.code === ctx.params.code), evPeak = ev && ev.peaks[ctx.params.year] ? Date.parse(ev.peaks[ctx.params.year]) : null;
       if (evPeak) list = list.filter((x) => x.code !== ev.code).concat([Object.assign({}, ev, { peak: evPeak })]).sort((a, b) => a.peak - b.peak);
       const sel = { c: evPeak ? ev.code : ctx.store.get("meteor.sel", list[0].code) };
       if (!list.some((x) => x.code === sel.c)) sel.c = list[0].code;
       s.sel = sel;
-      const bar = ctx.filters([{ key: "shower", label: "Meteor shower", value: sel.c, options: list.map((sh) => [sh.code, sh.name.replace("Southern ", "S. ")]), onChange: (v) => { sel.c = v; if (!evPeak) ctx.store.set("meteor.sel", v); draw(); } }], { readout: true });
-      s.bar = bar;
+      const withEvent = () => { list = pickList(); if (evPeak) list = list.filter((x) => x.code !== ev.code).concat([Object.assign({}, ev, { peak: evPeak })]).sort((a, b) => a.peak - b.peak); };
+      let bar;
+      const makeBar = () => {
+        if (bar) bar.remove();
+        bar = ctx.filters([{ key: "scope", label: "Showers listed: the next five, or every shower of the year", options: [["next", "Next 5"], ["all", "All year"]], value: s.scope, onChange: (v) => { s.scope = v; ctx.store.set("meteor.scope", v); withEvent(); if (!list.some((x) => x.code === sel.c)) sel.c = list[0].code; makeBar(); draw(); } },
+          { key: "shower", label: "Meteor shower", value: sel.c, options: list.map((sh) => [sh.code, sh.name.replace("Southern ", "S. ")]), onChange: (v) => { sel.c = v; if (!evPeak) ctx.store.set("meteor.sel", v); draw(); } }], { readout: true });
+        s.bar = bar;
+      };
+      makeBar();
       const band = (dec, a, q) => { const lo = Math.max(-90, dec - (90 - a)), hi = Math.min(90, dec + (90 - a)); return { type: "Feature", geometry: { type: "Polygon", coordinates: [[[-180, lo], [180, lo], [180, hi], [-180, hi], [-180, lo]]] }, properties: { q } }; };
       const draw = () => {
         const sh = list.find((x) => x.code === sel.c);

@@ -5,7 +5,10 @@
 // -> public/data/static/tornado-history-<decade>s.json  { credit, built, years, fields, states, rows }   rows are arrays of numbers (coordinates in hundredths of a degree)
 //    tornado fields: [ymd, mag, slat, slon, dlat, dlon, len10 (tenths of a mile), wid (yards), inj, fat, state]; mag -9 = not rated; dlat/dlon = end minus start (0, 0 = no end point)
 //    storm-reports-<YEAR>-<tornado|hail|wind>.json  fields: [ymd, hhmm, lat, lon, mag, inj, fat, state, measured]; mag = EF (tornado), hundredths of an inch (hail), knots (wind; 0 = not given)
-//   node pipeline/static/build-hazardhistory.mjs [year]      (downloads are cached in ~/.cache/earthdar-build/hazard; delete the folder to refresh)
+//   node pipeline/static/build-hazardhistory.mjs [year]      tornado history to <year> plus that year's storm reports (default 2025)
+//   node pipeline/static/build-hazardhistory.mjs --reports 2015-2024    ONLY the storm reports of those years (the tornado history files are not touched); a single year works too
+//   Either way storm-reports-years.json { years: [...] } (every year that has its three files) is rewritten: the Year picker of the storm reports map reads it.
+//   (downloads are cached in ~/.cache/earthdar-build/hazard; delete the folder to refresh)
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -14,7 +17,11 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const cache = path.join(os.homedir(), ".cache", "earthdar-build", "hazard");
 fs.mkdirSync(cache, { recursive: true });
-const YEAR = Number(process.argv[2] || 2025);
+const ri = process.argv.indexOf("--reports");
+const REPORTS_ONLY = ri > 0;
+const RANGE = REPORTS_ONLY ? String(process.argv[ri + 1]).split("-").map(Number) : null;
+const YEAR = REPORTS_ONLY ? RANGE[RANGE.length - 1] : Number(process.argv[2] || 2025);
+const YEARS = REPORTS_ONLY ? Array.from({ length: YEAR - RANGE[0] + 1 }, (_, k) => RANGE[0] + k) : [YEAR];
 const BASE = "https://www.spc.noaa.gov/wcm/data/";
 const out = path.join(root, "public/data/static");
 async function get(name) {
@@ -38,6 +45,7 @@ const write = (name, j) => { const t = JSON.stringify(j); fs.writeFileSync(path.
 const CREDIT = "NOAA National Weather Service, Storm Prediction Center, severe weather database (public domain)";
 
 // ---- tornadoes
+if (!REPORTS_ONLY) {
 const all = csv(await get("1950-" + YEAR + "_actual_tornadoes.csv"));
 const byDecade = {};
 let noEnd = 0, far = 0;
@@ -59,10 +67,11 @@ for (const [d, rows] of Object.entries(byDecade)) {
   rows.sort((a, b) => a[0] - b[0]);
   write("tornado-history-" + d + "s.json", { credit: CREDIT, built, years: [Math.floor(rows[0][0] / 10000), Math.floor(rows[rows.length - 1][0] / 10000)], fields: ["ymd", "mag", "slat", "slon", "dlat", "dlon", "len10", "wid", "inj", "fat", "state"], states: STATES, rows });
 }
+}
 
 // ---- storm reports of the year
 const F = ["ymd", "hhmm", "lat", "lon", "mag", "inj", "fat", "state", "measured"];
-for (const [kind, file] of [["tornado", YEAR + "_torn.csv"], ["hail", YEAR + "_hail.csv"], ["wind", YEAR + "_wind.csv"]]) {
+for (const YR of YEARS) for (const [kind, file] of [["tornado", YR + "_torn.csv"], ["hail", YR + "_hail.csv"], ["wind", YR + "_wind.csv"]]) {
   const rows = [];
   for (const o of csv(await get(file))) {
     if (kind === "tornado" && o.sg !== "1" && o.sg !== "-9") continue;
@@ -72,5 +81,11 @@ for (const [kind, file] of [["tornado", YEAR + "_torn.csv"], ["hail", YEAR + "_h
     rows.push([ymd(o), Number(o.time.slice(0, 2) + o.time.slice(3, 5)), c2(o.slat), c2(o.slon), mag, Number(o.inj), Number(o.fat), st(o.st), kind === "wind" && /^M/.test(o.mt) ? 1 : 0]);
   }
   rows.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  write("storm-reports-" + YEAR + "-" + kind + ".json", { credit: CREDIT, built, year: YEAR, kind, fields: F, states: STATES, rows });
+  write("storm-reports-" + YR + "-" + kind + ".json", { credit: CREDIT, built, year: YR, kind, fields: F, states: STATES, rows });
 }
+
+// the years that have all three files (read by the Year picker of the storm reports map)
+const have = fs.readdirSync(out).map((f) => /^storm-reports-(\d{4})-(tornado|hail|wind)\.json$/.exec(f)).filter(Boolean).reduce((m, x) => { (m[x[1]] = m[x[1]] || new Set()).add(x[2]); return m; }, {});
+const years = Object.keys(have).filter((y) => have[y].size === 3).map(Number).sort((a, b) => b - a);
+fs.writeFileSync(path.join(out, "storm-reports-years.json"), JSON.stringify({ years }));
+console.log("storm-reports-years.json", years.join(" "));

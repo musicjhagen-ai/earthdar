@@ -66,10 +66,15 @@
       ], null, "NSW Rural Fire Service, Emergency Victoria, Emergency WA (DFES), Queensland Fire Department");
       R.show(map, ["au-fires-fill", "au-fires-line", "au-fires"], true);
       s.legend = ctx.legend({ key: "au-fire-level", lo: "Burn", hi: "Emergency", grad: R.stops([LV.burn[0], LV.info[0], LV.advice[0], LV.watch[0], LV.emergency[0]]) });
-      s.bar = ctx.filters([{ key: "mode", label: "Show", value: s.mode, options: [["fire", "Fires"], ["all", "All Hazards"]], onChange: (v) => { s.mode = v; ctx.store.set("au.fires", v); draw(); } }]);
+      s.state = "all"; s.lvl = "0";
+      s.bar = ctx.filters([
+        { key: "mode", label: "Show", value: s.mode, options: [["fire", "Fires"], ["all", "All Hazards"]], onChange: (v) => { s.mode = v; ctx.store.set("au.fires", v); draw(); } },
+        { key: "state", label: "State", value: "all", options: [["all", "All"], ["NSW", "NSW", { title: "New South Wales" }], ["VIC", "VIC", { title: "Victoria" }], ["QLD", "QLD", { title: "Queensland" }], ["WA", "WA", { title: "Western Australia" }]], onChange: (v) => { s.state = v; draw(); } },
+        { key: "lvl", label: "Warning level", value: "0", options: [["0", "All"], ["2", "Watch and Act+", { title: "Watch and Act and Emergency Warning" }], ["3", "Emergency", { title: "Emergency Warning only" }]], onChange: (v) => { s.lvl = v; draw(); } },
+      ]);
       s.all = {};
       function draw() {
-        const feats = Object.values(s.all).flat().filter((f) => s.mode === "all" || f.properties.fire);
+        const feats = Object.values(s.all).flat().filter((f) => (s.mode === "all" || f.properties.fire) && (s.state === "all" || f.properties.state === s.state) && (f.properties.rank || 0) >= Number(s.lvl));
         R.set(map, "au-fires", feats);
         s.byId = {}; const list = [];
         feats.forEach((f) => {
@@ -107,7 +112,7 @@
   const quakePaint = { "circle-radius": ["interpolate", ["linear"], ["coalesce", ["get", "mag"], 0], 1, 3, 3, 7, 5, 15, 7, 30],
     "circle-color": ["interpolate", ["linear"], ["coalesce", ["get", "depth"], 0], 0, "#ffd000", 70, "#ff7a00", 300, "#d1001f", 700, "#6a0013"],
     "circle-opacity": 0.85, "circle-stroke-color": "#000", "circle-stroke-width": 1 };
-  const depthLegend = () => ({ key: "quake-depth", lo: "0 km", hi: "700 km", grad: R.DEPTH });
+  const depthLegend = () => ({ key: "quake-depth", lo: "Depth 0 km", hi: "700 km", grad: R.DEPTH });
   Earthdar.register({
     id: "au-quakes", cat: "hazards", label: "Australia Quakes", title: "Australia Earthquakes", kind: "points", help: "Australia: earthquakes of the last 7 days (Geoscience Australia)",
     on(ctx) {

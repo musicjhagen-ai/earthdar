@@ -192,6 +192,14 @@
   const fmtP = (h) => (buoyUnits.v === "us" ? nf(h * 0.02953, 2) + " inHg" : nf(h, 1) + " hPa");
   const fromTxt = (d) => "from " + COMPASS[Math.round(d / 22.5) % 16] + " (" + Math.round(d) + "°)";
   const ago = (t) => { const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60)); return m < 90 ? m + " min ago" : nf(m / 60, 0) + " h ago"; };
+  /** which stations a Type choice shows: "wave" = buoys and platforms (and any station that reports waves), "coastal" = shore stations and tide gauges, "tsunami" = DART buoys, "all" */
+  const BUOY_TYPES = [["wave", "Wave buoys", "Buoys and platforms that measure waves"], ["coastal", "Coastal stations", "Shore stations and tide gauges: mostly no wave data"], ["tsunami", "Tsunami buoys", "DART buoys on the deep seafloor"], ["all", "All"]];
+  function passType(type, kind, hasWaves) {
+    if (type === "all") return true;
+    if (type === "tsunami") return kind === "d";
+    if (type === "coastal") return kind === "f" || kind === "x";
+    return kind === "b" || kind === "o" || kind === "t" || (hasWaves && kind !== "d");
+  }
   const hsColor = (hs) => HS_COLORS[HS_STEPS.filter((x) => hs >= x).length];
   /** the readings of one buoy as a key / value detail for the panel */
   function buoyDetail(st, o) {
@@ -213,9 +221,10 @@
       buoyUnits.v = ctx.store.get("ocean.buoy.unit", buoyUnits.v);
       let list; try { list = await ctx.getJSON("/data/static/buoy-stations.json"); } catch (e) { ctx.notice("Buoy stations are not available right now"); return; }
       if (!ctx.isOn() || s.dead) return;
+      let type = ctx.store.get("ocean.buoy.type", "wave"); if (!BUOY_TYPES.some((t) => t[0] === type)) type = "wave";
       const st = list.s.map((r) => ({ lon: r[0], lat: r[1], id: r[2], name: r[3], kind: r[4] }));
       let obs = {};
-      const fc = () => ({ type: "FeatureCollection", features: st.map((x, i) => { const o = obs[x.id], hs = o && num(o[FIELD.wvht]) ? o[FIELD.wvht] : -1; return { type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: { i, hs, k: x.kind, lbl: hs >= 0 ? nf(buoyUnits.v === "us" ? hs * FT : hs, 1) : "" } }; }) });
+      const fc = () => ({ type: "FeatureCollection", features: st.map((x, i) => { const o = obs[x.id], hs = o && num(o[FIELD.wvht]) ? o[FIELD.wvht] : -1; return !passType(type, x.kind, hs >= 0) ? null : { type: "Feature", geometry: { type: "Point", coordinates: [x.lon, x.lat] }, properties: { i, hs, k: x.kind, lbl: hs >= 0 ? nf(buoyUnits.v === "us" ? hs * FT : hs, 1) : "" } }; }).filter(Boolean) });
       map.addSource("buoys", { type: "geojson", data: fc(), attribution: BUOY_ATTR });
       map.addLayer({ id: "buoys-dots", type: "circle", source: "buoys", paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, 3.5, 7, 6],
@@ -226,8 +235,10 @@
 
       // the legend: the dot colors are the wave height; its unit button switches the readings between US and metric units
       const grad = "linear-gradient(90deg," + HS_COLORS.map((c, i) => c + " " + i * 20 + "% " + (i + 1) * 20 + "%").join(",") + ")";
-      const legendSpec = () => ({ lo: "0", hi: buoyUnits.v === "us" ? "20+" : "6+", grad, unit: buoyUnits.v === "us" ? "ft" : "m", onUnit: () => { buoyUnits.v = buoyUnits.v === "us" ? "metric" : "us"; ctx.store.set("ocean.buoy.unit", buoyUnits.v); s.legend.update(legendSpec()); map.getSource("buoys").setData(fc()); push(true); const k = ctx.panel.key(); if (k) reopen(Number(k), false); } });
+      const legendSpec = () => ({ lo: "0", hi: buoyUnits.v === "us" ? "20+" : "6+", grad, unit: buoyUnits.v === "us" ? "ft | m" : "m | ft", onUnit: () => { buoyUnits.v = buoyUnits.v === "us" ? "metric" : "us"; ctx.store.set("ocean.buoy.unit", buoyUnits.v); s.legend.update(legendSpec()); map.getSource("buoys").setData(fc()); push(true); const k = ctx.panel.key(); if (k) reopen(Number(k), false); } });
       s.legend = ctx.legend(legendSpec());
+      s.filters = ctx.filters([{ key: "type", label: "Type of station", value: type, options: BUOY_TYPES.map((t) => [t[0], t[1], t[2] ? { title: t[2] } : undefined]),
+        onChange: (v) => { type = v; ctx.store.set("ocean.buoy.type", v); map.getSource("buoys").setData(fc()); push(true); } }]);
 
       // a tsunami buoy opens its water column in the panel (it arrives after the panel opens; the same key re-renders it in place)
       let dart = null;
@@ -255,7 +266,9 @@
       const sorts = [["Nearest", (a, b) => a.d - b.d], ["Largest", (a, b) => b.hs - a.hs]];
       const push = (force) => {
         timer = 0;
-        const v = nearView(map, st, CAP), key = v.list.map((x) => x.i).join(",") + "|" + buoyUnits.v + "|" + (s.obsAt || 0);
+        const pts = []; st.forEach((x, i) => { const o = obs[x.id]; if (passType(type, x.kind, !!(o && num(o[FIELD.wvht])))) pts.push({ lon: x.lon, lat: x.lat, i }); });
+        const v = nearView(map, pts, CAP); v.list.forEach((x) => { x.i = pts[x.i].i; });
+        const key = v.list.map((x) => x.i).join(",") + "|" + buoyUnits.v + "|" + (s.obsAt || 0) + "|" + type;
         if (key === sig && !force) return; sig = key;
         const items = v.list.map((x, n) => {
           const b = st[x.i], o = obs[b.id], hs = o && num(o[FIELD.wvht]) ? o[FIELD.wvht] : -1;
@@ -275,9 +288,11 @@
       s.un = () => { un(); map.off("moveend", later); clearTimeout(timer); };
     },
     off(ctx) {
-      const map = ctx.map; ctx.state.dead = true; clearInterval(ctx.state.timer); if (ctx.state.un) ctx.state.un(); if (ctx.state.legend) ctx.state.legend.remove();
+      const map = ctx.map; ctx.state.dead = true; clearInterval(ctx.state.timer); if (ctx.state.un) ctx.state.un(); if (ctx.state.legend) ctx.state.legend.remove(); if (ctx.state.filters) ctx.state.filters.remove();
       for (const l of ["buoys-wave", "buoys-dots"]) if (map.getLayer(l)) map.removeLayer(l);
       if (map.getSource("buoys")) map.removeSource("buoys");
     },
   });
+  // for tools/w3-ocean-air.test.mjs
+  if (typeof module !== "undefined" && module.exports) module.exports = { passType };
 })();

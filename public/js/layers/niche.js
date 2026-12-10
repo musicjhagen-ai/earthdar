@@ -25,7 +25,11 @@
       on(ctx) {
         const s = ctx.state, map = ctx.map, sources = def.sources;
         s.idx = Math.max(0, Number(ctx.store.get("niche." + def.id, "0")) || 0); if (s.idx >= sources.length) s.idx = 0;
-        const sid = () => def.id + "-still";
+        const sid = () => def.id + "-still", maskId = def.id + "-land";
+        if (def.mask) {   // NASA's land mask over the picture: an ocean field has no business on land
+          map.addSource(maskId, { type: "raster", tiles: [GIBS + "OSM_Land_Mask/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png"], tileSize: 256, maxzoom: 9, attribution: link("https://earthdata.nasa.gov/gibs", "NASA GIBS") });
+          map.addLayer({ id: maskId, type: "raster", source: maskId, paint: { "raster-opacity": 1, "raster-fade-duration": 0 } }, ctx.firstSymbol());
+        }
         function clear() {
           if (s.tl) { s.tl.destroy(); s.tl = null; }
           if (map.getLayer(sid())) map.removeLayer(sid());
@@ -39,10 +43,10 @@
             const t = new Date(); t.setUTCHours(0, 0, 0, 0);
             const frames = [];
             for (let i = src.days.count - 1; i >= 0; i--) { const d = new Date(t.getTime() - (i + src.days.lag) * 86400000); frames.push({ time: d.getTime() / 1000, tiles: [src.url(d)] }); }
-            s.tl = ctx.timeline(def.id + s.idx, frames, { tileSize: 256, maxzoom: src.maxzoom, opacity, fmt: fmtDay, attribution: src.attr });
+            s.tl = ctx.timeline(def.id + s.idx, frames, { tileSize: 256, maxzoom: src.maxzoom, opacity, fmt: fmtDay, attribution: src.attr, before: def.mask ? maskId : undefined });
           } else {
             map.addSource(sid(), { type: "raster", tiles: [src.url], tileSize: 256, maxzoom: src.maxzoom, attribution: src.attr });
-            map.addLayer({ id: sid(), type: "raster", source: sid(), paint: { "raster-opacity": opacity, "raster-fade-duration": 0, "raster-resampling": "linear" } }, ctx.firstSymbol());
+            map.addLayer({ id: sid(), type: "raster", source: sid(), paint: { "raster-opacity": opacity, "raster-fade-duration": 0, "raster-resampling": "linear" } }, def.mask ? maskId : ctx.firstSymbol());
           }
           if (src.cm) s.leg = ctx.legend({ gibs: src.cm });
           else if (src.legend) s.leg = ctx.legend({ key: def.id + s.idx, lo: src.legend.lo, hi: src.legend.hi, grad: src.legend.grad });
@@ -54,16 +58,16 @@
         build();
         if (sources.some((x) => x.days)) s.refresh = setInterval(() => Earthdar.reload(def.id), 6 * 3600000);
       },
-      off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.leg) ctx.state.leg.remove(); if (ctx.state.tl) ctx.state.tl.destroy(); if (ctx.state.filters) ctx.state.filters.remove(); const m = ctx.map, id = def.id + "-still"; if (m.getLayer(id)) m.removeLayer(id); if (m.getSource(id)) m.removeSource(id); },
+      off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.leg) ctx.state.leg.remove(); if (ctx.state.tl) ctx.state.tl.destroy(); if (ctx.state.filters) ctx.state.filters.remove(); const m = ctx.map, id = def.id + "-still"; if (m.getLayer(id)) m.removeLayer(id); if (m.getSource(id)) m.removeSource(id); const lm = def.id + "-land"; if (m.getLayer(lm)) m.removeLayer(lm); if (m.getSource(lm)) m.removeSource(lm); },
     });
   }
 
-  make({ id: "coralheat", cat: "ocean", label: "Coral Heat Stress", title: "Coral Reef Heat Stress and Bleaching Alerts", kind: "overlay", help: "Heat stress on coral reefs, daily: degree heating weeks and bleaching alert level (NOAA Coral Reef Watch)", opacity: 0.85,
+  make({ id: "coralheat", cat: "ocean", label: "Coral Heat Stress", title: "Coral Reef Heat Stress and Bleaching Alerts", kind: "overlay", help: "Heat stress on coral reefs, daily. Degree heating weeks (°C-weeks) add up how far and how long the water has been above the usual summer maximum: 4 means bleaching is likely, 8 means widespread bleaching and some coral death. Alert levels: Watch, Warning, Alert 1, 2 and 3 (NOAA Coral Reef Watch)", opacity: 0.85,
     sources: [
-      { name: "Heat stress", url: crw("dhw_5km", "CRW_DHW", "0.5,20"), days: { lag: 3, count: 14 }, maxzoom: 7, attr: "Coral heat stress: " + CRW, legend: { lo: "0.5", hi: "20 °C-weeks", grad: "linear-gradient(90deg,#ffffcc,#fed976,#fd8c3c,#e2191c,#800026)" } },
-      { name: "Alert level", url: crw("dhw_5km", "CRW_BAA", "0.5,5.5", 5), days: { lag: 3, count: 14 }, maxzoom: 7, attr: "Coral bleaching alerts: " + CRW, legend: { lo: "Watch", hi: "Alert 3", grad: steps(YLORRD) } },
+      { name: "Heat stress (°C-weeks)", url: crw("dhw_5km", "CRW_DHW", "0.5,20"), days: { lag: 3, count: 14 }, maxzoom: 7, attr: "Coral heat stress: " + CRW, legend: { lo: "0.5 °C-weeks", hi: "20 °C-weeks", grad: "linear-gradient(90deg,#ffffcc,#fed976,#fd8c3c,#e2191c,#800026)" } },
+      { name: "Alert level", url: crw("dhw_5km", "CRW_BAA", "0.5,5.5", 5), days: { lag: 3, count: 14 }, maxzoom: 7, attr: "Coral bleaching alerts: " + CRW, legend: { lo: "Watch", hi: "Alert level 3", grad: steps(YLORRD) } },
     ] });
-  make({ id: "mheatwave", cat: "ocean", label: "Marine Heatwaves", title: "Marine Heatwave Category Map", kind: "overlay", help: "Ocean heatwaves by category, daily (NOAA Coral Reef Watch)", opacity: 0.85,
+  make({ id: "mheatwave", cat: "ocean", label: "Marine Heatwaves", title: "Marine Heatwave Category Map", kind: "overlay", help: "Ocean heatwaves by category, daily: Moderate, Strong, Severe, Extreme and beyond (NOAA Coral Reef Watch)", opacity: 0.85, mask: true,
     sources: [{ name: "Category", url: crw("mhw_5km", "heatwave_category", "0.5,5.5", 5), days: { lag: 3, count: 14 }, maxzoom: 7, attr: "Marine heatwaves: " + CRW, legend: { lo: "Moderate", hi: "Extreme+", grad: steps(YLORRD) } }] });
   make({ id: "seafloor", cat: "ocean", label: "Seafloor Depth", title: "Seafloor Depth Map (GEBCO Bathymetry)", kind: "field", help: "Depth of the seafloor and height of the land, 15 arc-second grid (GEBCO)", opacity: 1,
     sources: [{ name: "GEBCO", url: "https://wms.gebco.net/mapserv?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEBCO_LATEST_2&STYLES=&CRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=256&HEIGHT=256&FORMAT=image/png", maxzoom: 10,
@@ -79,7 +83,7 @@
       attr: "Faults: " + link("https://www.usgs.gov/programs/earthquake-hazards/faults", "USGS Quaternary Fault and Fold Database") }] });
   make({ id: "seasurvey", cat: "ocean", label: "Seafloor Surveys", title: "Seafloor Mapping Coverage (Multibeam Surveys)", kind: "overlay", help: "Where ships have mapped the seafloor with multibeam sonar (NOAA NCEI)", opacity: 0.85,
     sources: [{ name: "Multibeam", url: "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/multibeam_dynamic/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&f=image", maxzoom: 12,
-      attr: "Surveys: " + link("https://www.ncei.noaa.gov/products/multibeam-bathymetry", "NOAA NCEI multibeam bathymetry") }] });
+      attr: "Surveys: " + link("https://www.ncei.noaa.gov/products/multibeam-bathymetry", "NOAA NCEI multibeam bathymetry"), legend: { lo: "", hi: "Mapped by multibeam sonar", grad: "linear-gradient(90deg,#2fb457,#2fb457)" } }] });
   make({ id: "landslide-risk", cat: "hazards", label: "Landslide Risk", title: "Global Landslide Hazard Map", kind: "overlay", help: "Where landslides are most likely, ranked in 10 classes (NASA SEDAC)", opacity: 0.8,
     sources: [{ name: "SEDAC", url: GIBS + "NDH_Landslide_Hazard_Distribution_2000/default/default/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png", maxzoom: 7, cm: "NDH_Landslide_Hazard_Distribution_2000",
       attr: "Landslide hazard: " + link("https://sedac.ciesin.columbia.edu", "NASA SEDAC") + " through " + link("https://earthdata.nasa.gov/gibs", "NASA GIBS") }] });

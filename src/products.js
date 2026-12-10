@@ -63,12 +63,16 @@ export const PRODUCTS = {
       { key: "nz", label: "New Zealand", layers: ["nz-alerts"], tip: "MetService weather warnings and watches", box: [[165, -48, 179, -34]] },
       { key: "in", label: "India", layers: ["in-alerts"], tip: "NDMA weather and disaster alerts, with IMD and state agencies", box: [[67, 6, 98, 37]], ads: false },
       { key: "wmo", label: "Africa, Asia, Pacific", layers: ["af-alerts"], tip: "Alerts of the national services of Africa, South Asia and the Pacific (WMO Alert Hub)", box: [AFRICA, SOUTH_ASIA, OCEANIA, [-180, -50, -130, 30]], ads: false },
+      { key: "jp", label: "Japan", layers: ["jma-warnings"], tip: "Japan Meteorological Agency warnings, advisories and emergency warnings by forecast area", box: [[122, 20, 150, 47]] },
       { key: "ukfloods", label: "England floods", layers: ["uk-floods"], tip: "Environment Agency flood alerts and warnings for England", box: [[-6.5, 49.8, 2, 55.9]] },
     ],
-    absorbs: { warnings: "auto", alerts: "us", "ca-alerts": "ca", "uk-warnings": "uk", "ie-warnings": "ie", "nz-alerts": "nz", "in-alerts": "in", "af-alerts": "wmo", "uk-floods": "ukfloods" } },
+    absorbs: { warnings: "auto", alerts: "us", "ca-alerts": "ca", "uk-warnings": "uk", "ie-warnings": "ie", "nz-alerts": "nz", "in-alerts": "in", "af-alerts": "wmo", "uk-floods": "ukfloods", "jma-warnings": "jp" } },
   stations: { label: "Stations", section: "Live", std: true, tip: "What weather stations measure right now: temperature, wind, pressure",
     auto: "Single source: every network merged (airport METARs, buoys, JMA, SMHI, GeoSphere, MeteoSwiss, IMGW, Buienradar, ECCC); the page opens on Temperature or Wind through its own Temp | Wind | Gusts | Pressure tabs.",
     absorbs: { stations: "self" } },
+  lightning: { label: "Lightning", section: "Live", std: true, tip: "Lightning flashes now: GOES satellites for the Americas and the Pacific, density maps for Canada and Germany",
+    auto: "Single source: the Americas and Pacific (GOES flashes, last 5, 15 or 60 minutes); Canada and Germany are tabs in the bar.",
+    absorbs: { lightning: "self" } },
   // ================================================================ WEATHER, forecast (NOAA GFS)
   wind: { label: "Wind", noTabs: true, section: "Forecast", std: true, tip: "Wind forecast as moving particles, next days",
     auto: "NOAA GFS by default; ECMWF and DWD ICON are sources to choose by hand. Views are the same model at different heights and strengths.",
@@ -142,8 +146,9 @@ export const PRODUCTS = {
       { key: "modis", label: "MODIS", layers: ["fires"], tip: "Daily hotspots from the older MODIS satellites, 1 km" },
       { key: "firms", label: "FIRMS 24 h", layers: ["af-fires"], tip: "NASA FIRMS detail for Africa, South Asia, Oceania and the Caribbean", box: [AFRICA, SOUTH_ASIA, OCEANIA, SE_ASIA, CARIBBEAN] },
       { key: "au", label: "Australia agencies", layers: ["au-fires"], tip: "Reported bushfires and emergency warnings of the Australian states", box: [[112, -44, 155, -9]], ads: false },
+      { key: "auhot", label: "Australia hotspots", layers: ["au-hotspots"], tip: "Geoscience Australia: satellite hotspots every 10 minutes (Himawari-9)", box: [[112, -44, 155, -9]] },
     ],
-    absorbs: { "fire-detections": "auto", fires: "modis", "af-fires": "firms", "au-fires": "au" } },
+    absorbs: { "fire-detections": "auto", fires: "modis", "af-fires": "firms", "au-fires": "au", "au-hotspots": "auhot" } },
   perimeters: { label: "Fire Perimeters", std: false, tip: "Outlines of the wildfires burning now: United States, Canada, Europe", absorbs: { "fire-perimeters": "self" } },
   fireweather: { label: "Fire Weather", std: false, tip: "Where hot, dry, windy weather makes fires spread (forecast)", absorbs: { firewx: "self" } },
   disasters: { label: "Disasters", std: false, tip: "Natural disasters happening now, from NASA and the UN",
@@ -232,6 +237,14 @@ export const PRODUCTS = {
       { key: "world", label: "World", layers: ["world-tides"], tip: "Tide times computed for tide gauges in 106 countries" },
     ],
     absorbs: { tides: "auto", "ca-tides": "chs", "world-tides": "world" } },
+  "jma-satellite": { label: "Japan Satellite", std: false, tip: "Himawari-9 pictures of Japan every 2.5 minutes", absorbs: { "jma-satellite": "self" } },
+  "jma-risk": { label: "Japan Rain Risk", std: false, tip: "JMA landslide, flood and inundation risk, now and the last 6 hours", absorbs: { "jma-risk": "self" } },
+  "au-waves": { label: "Queensland Waves", std: false, tip: "Observed wave height and sea temperature at Queensland buoys", absorbs: { "au-waves": "self" } },
+  "eu-satellite":  { label: "Europe Satellite", std: false, tip: "Meteosat and MTG pictures of Europe and Africa: natural color, infrared, dust, fog, air mass, storms", absorbs: { "eu-satellite": "self" } },
+  "eu-lightning":  { label: "Europe Lightning", std: false, tip: "Lightning over Europe and Africa from the MTG satellite, last hour", absorbs: { "eu-lightning": "self" } },
+  "eu-firedanger": { label: "Europe Fire Danger", std: false, tip: "Fire Weather Index (3 days back to 3 days ahead) and burnt areas since 2001", absorbs: { "eu-firedanger": "self" } },
+  "eu-avalanche":  { label: "Avalanche Danger", std: false, tip: "European avalanche danger level 1 to 5 by region, one day at a time", absorbs: { "eu-avalanche": "self" } },
+  "eu-gauges":     { label: "Europe Gauges", std: false, tip: "River levels in France, rain and tide gauges in England, wave buoys around Ireland", absorbs: { "eu-gauges": "self" } },
   buoys: { label: "Buoys", std: false, tip: "Live waves, wind and water temperature from ocean buoys", absorbs: { buoys: "self" } },
 
   // ================================================================ AIR
@@ -293,7 +306,7 @@ export const PRODUCTS = {
       { key: "3d", label: "3D", layers: ["terrain3d"], tip: "Tilt the map to see mountains in relief" },
       { key: "shade", label: "Shading", layers: ["hillshade"], tip: "Shaded relief that shows ridges and valleys" },
       { key: "contours", label: "Contours", layers: ["contours"], tip: "Lines of equal height with labels" },
-      { key: "height", label: "Height", layers: ["elevation"], tip: "Height above sea level in color; click for a number" },
+      { key: "height", label: "Elevation", layers: ["elevation"], tip: "Height above sea level in color; click for a number" },
     ],
     absorbs: { terrain3d: "view 3d", hillshade: "view shade", contours: "view contours", elevation: "view height" } },
   glaciers: { label: "Glaciers", std: false, tip: "Outlines of the world's glaciers", absorbs: { glaciers: "self" } },
@@ -332,6 +345,16 @@ export const PRODUCTS = {
   "wastewater-virus": { label: "Wastewater", std: false, tip: "COVID-19, flu and RSV in wastewater by state (CDC)", absorbs: { "wastewater-virus": "self" } },
   "lyme-disease": { label: "Lyme Disease", std: false, tip: "Lyme disease cases per 100,000 by county (CDC)", absorbs: { "lyme-disease": "self" } },
   "tornado-history": { label: "Tornado History", std: false, tip: "Every US tornado since 1950: filter by decade and rating, zoom in for tracks", absorbs: { "tornado-history": "self" } },
+  "us-precip-totals": { label: "Rain Totals", std: false, tip: "Rain and melted snow that fell in the last hour to 30 days: radar and gauges", absorbs: { "us-precip-totals": "self" } },
+  "us-snow-depth": { label: "Snow Depth", std: false, tip: "Measured snow depth and the water in the snow, lower 48", absorbs: { "us-snow-depth": "self" } },
+  "us-winter-severity": { label: "Winter Severity", std: false, tip: "How much a winter storm will disrupt travel, days 1 to 3", absorbs: { "us-winter-severity": "self" } },
+  "us-flash-flood": { label: "Flash Flood Risk", std: false, tip: "The rain that would start flash flooding, 1 to 24 hours", absorbs: { "us-flash-flood": "self" } },
+  "us-outlooks": { label: "Outlooks", std: false, tip: "Temperature, precipitation and drought outlooks, and storm discussions", absorbs: { "us-outlooks": "self" } },
+  "us-nhc": { label: "Hurricane Cone", std: false, tip: "Forecast track and cone, wind field, arrival time and storm surge of active storms", absorbs: { "us-nhc": "self" } },
+  "canada-lightning": { label: "Canada Lightning", std: false, tip: "Lightning over Canada, last 3 hours", absorbs: { "canada-lightning": "self" } },
+  "ca-hrdps": { label: "Canada Model", std: false, tip: "2.5 km temperature, precipitation and wind forecast for Canada", absorbs: { "ca-hrdps": "self" } },
+  "ca-aq-forecast": { label: "Canada Air Forecast", std: false, tip: "PM2.5 air quality forecast, next 72 hours", absorbs: { "ca-aq-forecast": "self" } },
+  "us-airport-delays": { label: "Airport Delays", std: false, tip: "Ground stops, delay programs and closures at US airports", absorbs: { "us-airport-delays": "self" } },
   "storm-reports": { label: "Storm Reports", std: false, tip: "The year's tornado, hail and wind reports: filter by type and month", absorbs: { "storm-reports": "self" } },
   "fourteeners": { label: "14ers", std: false, tip: "The 58 Colorado fourteeners and the other US peaks over 14,000 feet, with a checklist", absorbs: { "fourteeners": "self" } },
   "high-points": { label: "Highest Points", std: false, tip: "The highest point of each of the 50 states", absorbs: { "high-points": "self" } },
@@ -437,7 +460,7 @@ export function productFor(key, pageAds) {
     const fd = (mode) => ({ params: { "fire-detections": { mode } } });
     out.sources = [src(P.sources[0], Object.assign({ layers: ["fire-detections"], name: "VIIRS" }, fd("viirs")))].concat(rest({ viirs: fd("viirs"), "goes-e": fd("East"), "goes-w": fd("West"), modis: { params: { fires: { source: 1, noTabs: true } } } }));
   } else if (key === "airq") {
-    out.sources = [src(P.sources[0], { layers: ["aq-stations"], pick: { type: "box", rules: [{ box: OFFICIAL_AQ, name: "Official stations" }], fallback: { name: "Citizen sensors", layers: ["aq-sensors"] } } })].concat(rest());
+    out.sources = [src(P.sources[0], { layers: ["aq-stations"], pick: { type: "box", rules: [{ box: OFFICIAL_AQ, name: "Official stations" }], fallback: { name: "Official stations and citizen sensors", layers: ["aq-stations", "aq-sensors"] } } })].concat(rest());
   } else if (key === "smoke") {
     const ae = (i) => ({ params: { aerosol: { source: i, noTabs: true } } });
     out.sources = [src(P.sources[0], { layers: ["smoke"], pick: { type: "box", rules: [{ box: NORTH_AMERICA, name: "NOAA smoke" }], fallback: Object.assign({ name: "MODIS", layers: ["aerosol"] }, ae(0)) } })].concat(rest({ modis: ae(0), omi: ae(1) }));

@@ -46,8 +46,10 @@
       const fixed = ["viirs", "East", "West"].includes(ctx.params.mode) ? ctx.params.mode : null;
       s.mode = fixed || (["viirs", "East", "West"].includes(ctx.store.get("fire.mode", "viirs")) ? ctx.store.get("fire.mode", "viirs") : "viirs");
       s.age = ["180", "720", "1440"].includes(ctx.store.get("fire.age", "1440")) ? Number(ctx.store.get("fire.age", "1440")) : 1440; s.built = 0; s.count = 0;
+      s.frp = ["0", "20", "80", "300"].includes(ctx.store.get("fire.frp", "0")) ? Number(ctx.store.get("fire.frp", "0")) : 0;
+      const fdFilter = () => ["all", ["<=", ["get", "age"], s.age], [">=", ["get", "frp"], s.frp]];
       ensure(map, FD, { attribution: 'Fires: <a href="https://firms.modaps.eosdis.nasa.gov" target="_blank" rel="noopener">NASA FIRMS</a> (VIIRS)' }, [
-        { id: FD, type: "circle", filter: ["<=", ["get", "age"], s.age], layout: { "circle-sort-key": ["get", "frp"] }, paint: {
+        { id: FD, type: "circle", filter: fdFilter(), layout: { "circle-sort-key": ["get", "frp"] }, paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.2, 4, 2.2, 8, 5, 12, 10], "circle-opacity": 0.85,
           "circle-color": ["step", ["get", "frp"], FRP_COL[0], FRP_AT[0], FRP_COL[1], FRP_AT[1], FRP_COL[2], FRP_AT[2], FRP_COL[3], FRP_AT[3], FRP_COL[4]],
           "circle-stroke-color": "#000", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 4, 0, 8, 0.8] } },
@@ -59,7 +61,8 @@
         if (s.filters) s.filters.remove();
         if (s.legend) { s.legend.remove(); s.legend = null; }
         const groups = fixed ? [] : [{ key: "mode", label: "Source", value: s.mode, options: [["viirs", "VIIRS"], ["East", "GOES East"], ["West", "GOES West"]], onChange: (x) => { if (x === s.mode) return; s.mode = x; ctx.store.set("fire.mode", x); sync(); } }];
-        if (v) groups.push({ key: "age", label: "Age of the hotspots", value: String(s.age), options: [["180", "3 h"], ["720", "12 h"], ["1440", "24 h"]], onChange: (x) => { s.age = Number(x); ctx.store.set("fire.age", x); map.setFilter(FD, ["<=", ["get", "age"], s.age]); } });
+        if (v) groups.push({ key: "age", label: "Age of the hotspots", value: String(s.age), options: [["180", "3 h"], ["720", "12 h"], ["1440", "24 h"]], onChange: (x) => { s.age = Number(x); ctx.store.set("fire.age", x); map.setFilter(FD, fdFilter()); } });
+        if (v) groups.push({ key: "frp", label: "Minimum power", value: String(s.frp), options: [["0", "All"], ["20", "20+ MW"], ["80", "80+ MW"], ["300", "300+ MW"]], onChange: (x) => { s.frp = Number(x); ctx.store.set("fire.frp", x); map.setFilter(FD, fdFilter()); } });
         s.filters = ctx.filters(groups, { readout: v });
         if (v) s.legend = ctx.legend({ key: "fire-frp", lo: "5 MW", hi: "300+ MW", grad: bands(FRP_COL) });
         show(map, [FD], v); if (v) readout();
@@ -105,7 +108,8 @@
   /* ================================================================ fire perimeters */
   const NIFC = "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters_Current/FeatureServer/0/query";
   const EFFIS = (p) => "https://maps.effis.emergency.copernicus.eu/effis?service=WMS&version=1.3.0&request=GetMap&layers=modis.ba." + p + "&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=512&height=512&format=image/png&transparent=true";
-  const CWFIS = "https://cwfis.cfs.nrcan.gc.ca/geoserver/public/wms";
+  // The CWFIS server sends no CORS headers and fails now and then, so the Worker relays it (src/proxy-cwfis.js, cached; the same WMS parameters)
+  const CWFIS = location.origin + "/api/cwfis";
   const CWFIS_TILES = CWFIS + "?service=WMS&version=1.3.0&request=GetMap&layers=public:m3_polygons_current&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=512&height=512&format=image/png&transparent=true";
   const PM = "perim", PML = [PM + "-fill", PM + "-line", PM + "-name"];
   const PERIOD = [["week", "7 days"], ["month", "30 days"], ["season", "Season"]];
@@ -150,6 +154,7 @@
       function raster(id, tiles, attribution) {
         if (map.getLayer(id)) map.removeLayer(id); if (map.getSource(id)) map.removeSource(id);
         map.addSource(id, { type: "raster", tiles: [tiles], tileSize: 512, minzoom: 1, maxzoom: 12, attribution });
+        if (id === "perim-ca") s.caOk = true;
         map.addLayer({ id, type: "raster", source: id, paint: { "raster-opacity": 0.8, "raster-fade-duration": 0 } }, ctx.firstSymbol());
       }
       function sync() {
@@ -184,6 +189,10 @@
           map.getSource(PM).setData({ type: "FeatureCollection", features: feats }); s.feats = feats; s.n = feats.length; s.loaded = true; ctx.notice(""); readout(); publish();
         } catch (e) { ctx.notice("US fire perimeters unavailable"); if (s.us && s.filters) s.filters.readout("Unavailable"); }
       }
+      // a failed Canada tile (the relay answers 502 when CWFIS is down and nothing is stored): say so; the next good tile clears it
+      s.onError = (e) => { if (e && e.sourceId === "perim-ca" && s.ca) { s.caOk = false; ctx.notice("Canada fire polygons unavailable"); } };
+      s.onData = (e) => { if (e && e.sourceId === "perim-ca" && e.tile && s.ca && !s.caOk) { s.caOk = true; ctx.notice(""); } };
+      map.on("error", s.onError); map.on("data", s.onData);
       bar(); legend(); load(); s.refresh = setInterval(load, 900000); sync();
 
       s.un = ctx.pointer(PM + "-fill", (e) => ctx.openItem(e.features[0].properties.id));
@@ -208,6 +217,7 @@
     },
     off(ctx) {
       const s = ctx.state; clearInterval(s.refresh); if (s.un) s.un(); if (s.onClick) ctx.map.off("click", s.onClick);
+      if (s.onError) ctx.map.off("error", s.onError); if (s.onData) ctx.map.off("data", s.onData);
       if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove();
       show(ctx.map, PML.concat(["perim-ca", "perim-eu"]), false);
     },

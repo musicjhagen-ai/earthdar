@@ -95,7 +95,7 @@
         const list = rows.filter((r) => level === "all" || levelOf(r.p) === level);
         map.getSource(RV).setData({ type: "FeatureCollection", features: list.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: r.ll }, properties: { i: r.i, c: fullColor(r.p), r: Math.sqrt(r.cap / 1e6), lab: r.name + " " + Math.round(r.p) + "%" } })) });
         ctx.setItems(list.map((r) => ({ id: RV + ":" + r.id, lngLat: r.ll, badge: Math.round(r.p) + "%", badgeColor: fullColor(r.p), badgeText: "#000", title: r.name, sub: af(r.st) + " of " + af(r.cap), detail: () => detailOf(r), r })),
-          { noun: "reservoirs", empty: "Nothing here", sorts: [["Size", (a, b) => b.r.cap - a.r.cap], ["Percent full", (a, b) => b.r.p - a.r.p], ["Name", (a, b) => a.title.localeCompare(b.title)]] });
+          { noun: "reservoirs", empty: "Nothing here", sorts: [["Capacity", (a, b) => b.r.cap - a.r.cap], ["Percent full", (a, b) => b.r.p - a.r.p], ["Name", (a, b) => a.title.localeCompare(b.title)]] });
         const tc = rows.reduce((a, r) => a + r.cap, 0), ts = rows.reduce((a, r) => a + r.st, 0);
         if (bar) bar.readout("<b>" + Math.round((ts / tc) * 100) + "%</b>&nbsp;full&nbsp;overall&nbsp;<b>" + list.length + "</b>&nbsp;shown", "Storage of all " + rows.length + " reservoirs against their capacity, as of " + dayText(d.asOf));
       }
@@ -129,7 +129,7 @@
       show(map, [LK + "-pt", LK + "-name"], true);
       const d = await ctx.getJSON("/data/static/lake-levels.json");
       if (!ctx.isOn()) return;
-      const rows = d.rows.map((r, i) => ({ i, id: r[0], name: r[1], st: r[2], ll: [r[3], r[4]], ft: r[5], date: r[6], d7: r[7], days: r[8] }));
+      const rows = d.rows.map((r, i) => ({ i, id: r[0], name: String(r[1]).replace(/\bLk\b/g, "Lake").replace(/\bRes\b/g, "Reservoir").replace(/\babv\b/gi, "above").replace(/\bblw\b/gi, "below").replace(/\bnr\b/gi, "near").replace(/,\s*[A-Za-z]{2}\.?$/, ""), st: r[2], ll: [r[3], r[4]], ft: r[5], date: r[6], d7: r[7], days: r[8] }));
       let kind = ctx.store.get("lakes.change", "all");
       if (!["all", "fall", "steady", "rise"].includes(kind)) kind = "all";
       let bar = null;
@@ -141,7 +141,7 @@
       function draw() {
         const list = rows.filter((r) => kind === "all" || changeKind(r.d7) === kind);
         map.getSource(LK).setData({ type: "FeatureCollection", features: list.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: r.ll }, properties: { i: r.i, c: changeColor(r.d7), lab: r.name } })) });
-        ctx.setItems(list.map((r) => ({ id: LK + ":" + r.id, lngLat: r.ll, badge: r.st || "US", badgeColor: changeColor(r.d7), badgeText: "#000", title: r.name, sub: r.d7 == null ? r.ft.toFixed(1) + " ft" : feetText(r.d7) + " · " + r.ft.toFixed(1) + " ft", detail: () => detailOf(r), r })),
+        ctx.setItems(list.map((r) => ({ id: LK + ":" + r.id, lngLat: r.ll, badge: r.st || "US", badgeColor: changeColor(r.d7), badgeText: "#000", title: r.name, sub: r.d7 == null ? "level " + r.ft.toFixed(1) + " ft" : feetText(r.d7) + " this week · level " + r.ft.toFixed(1) + " ft", detail: () => detailOf(r), r })),
           { noun: "lakes", empty: "Nothing here", sorts: [["Name", (a, b) => a.title.localeCompare(b.title)], ["Change", (a, b) => (a.r.d7 == null) - (b.r.d7 == null) || (a.r.d7 || 0) - (b.r.d7 || 0)], ["State", (a, b) => (a.r.st || "~").localeCompare(b.r.st || "~") || a.title.localeCompare(b.title)]] });
         if (bar) bar.readout("<b>" + nf(list.length) + "</b>&nbsp;of&nbsp;<b>" + nf(rows.length) + "</b>&nbsp;lakes", "Daily means to " + dayText(d.asOf) + ". Change is over the days shown for each lake.");
       }
@@ -165,6 +165,7 @@
   const SLR_PLACES = [["Miami Beach", "FL", -80.13, 25.79], ["Key West", "FL", -81.78, 24.56], ["Tampa Bay", "FL", -82.6, 27.8], ["New Orleans", "LA", -90.07, 29.95], ["Galveston", "TX", -94.8, 29.3], ["Charleston", "SC", -79.93, 32.78],
     ["Savannah", "GA", -81.1, 32.05], ["Outer Banks", "NC", -75.6, 35.6], ["Norfolk", "VA", -76.29, 36.85], ["Annapolis", "MD", -76.49, 38.98], ["Atlantic City", "NJ", -74.42, 39.36], ["Lower Manhattan", "NY", -74.01, 40.71],
     ["Boston", "MA", -71.05, 42.36], ["San Francisco Bay", "CA", -122.25, 37.7], ["Long Beach", "CA", -118.2, 33.77], ["Seattle", "WA", -122.35, 47.6], ["Honolulu", "HI", -157.87, 21.3]];
+  const SLR_STATE = { FL: "Florida", LA: "Louisiana", TX: "Texas", SC: "South Carolina", GA: "Georgia", NC: "North Carolina", VA: "Virginia", MD: "Maryland", NJ: "New Jersey", NY: "New York", MA: "Massachusetts", CA: "California", WA: "Washington", HI: "Hawaii" };
   E.register({
     id: "sea-level-rise", cat: "earth", label: "Sea Level Rise", title: "Sea Level Rise Map", kind: "overlay", help: "US coastal areas that would flood with 0 to 6 feet of sea level rise above the highest tides (NOAA): move the slider",
     async on(ctx) {
@@ -191,10 +192,10 @@
         tr.update({ playing: true });
         timer = setInterval(() => { if (step >= 12) return stop(); show1(step + 1); }, 1100);
       };
-      const tr = ctx.transport({ count: 13, nowIndex: 0, onScrub: (i) => { stop(); show1(i); }, onToggle: play, onStep: (dd) => { stop(); show1(step + dd); }, onNow: () => { stop(); show1(0); } });
+      const tr = ctx.transport({ label: "Feet above high tide", count: 13, nowIndex: 0, onScrub: (i) => { stop(); show1(i); }, onToggle: play, onStep: (dd) => { stop(); show1(step + dd); }, onNow: () => { stop(); show1(0); } });
       s.tr = tr; s.stop = stop;
-      s.legend = ctx.legend({ key: "slr", lo: "Shallow", hi: "Deep water", grad: "linear-gradient(90deg,#4762cb,#3d18a6)" });
-      ctx.setItems(SLR_PLACES.map((p, k) => ({ id: SL + "p" + k, lngLat: [p[2], p[3]], badge: p[1], badgeColor: "#4762cb", badgeText: "#fff", title: p[0], sub: "Low-lying coast",
+      s.legend = ctx.legend({ key: "slr", lo: "Shallow flood", hi: "Deep flood", grad: "linear-gradient(90deg,#4762cb,#3d18a6)" });
+      ctx.setItems(SLR_PLACES.map((p, k) => ({ id: SL + "p" + k, lngLat: [p[2], p[3]], badge: p[1], badgeColor: "#4762cb", badgeText: "#fff", title: p[0], sub: SLR_STATE[p[1]] || p[1],
         detail: () => ({ lngLat: [p[2], p[3]], key: SL + "p" + k, title: p[0] + ", " + p[1], sub: feetLabel(slrFeet(step)) + " above high tide", rows: [["Shown", feetLabel(slrFeet(step)) + " above mean higher high water"], ["Source", "NOAA Office for Coastal Management"]], link: { href: "https://coast.noaa.gov/slr/", label: "NOAA Sea Level Rise Viewer" } }) })),
         { noun: "places", empty: "Nothing here", sorts: [["Name", (a, b) => a.title.localeCompare(b.title)], ["State", (a, b) => a.badge.localeCompare(b.badge) || a.title.localeCompare(b.title)]] });
       show1(step);

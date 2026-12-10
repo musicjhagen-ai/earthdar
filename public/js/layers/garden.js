@@ -92,8 +92,11 @@
     id: "growzone", cat: "earth", label: "Growing Zones", title: "Plant Hardiness Zones (1a to 13b)", kind: "points", help: "Plant hardiness zones 1a to 13b from 30 years of winter lows",
     on(ctx) {
       const s = ctx.state, E = ctx.esc;
-      dots(ctx, "gz", (r) => (r[6] === null ? null : zoneColor(zoneOf(r[6]))), "zone");
-      s.leg = ctx.legend({ key: "growzone", lo: "1a", hi: "13b", grad: grad(ZRAMP), unit: "" });
+      s.band = "all";
+      const BANDS = { all: [1, 13], "1-4": [1, 4], "5-6": [5, 6], "7-8": [7, 8], "9-10": [9, 10], "11-13": [11, 13] };
+      dots(ctx, "gz", (r) => { if (r[6] === null) return null; const z = zoneOf(r[6]), n = parseInt(z, 10), b = BANDS[s.band]; return n >= b[0] && n <= b[1] ? zoneColor(z) : null; }, "zone");
+      s.filters = ctx.filters([{ key: "band", label: "USDA hardiness zone", value: "all", options: [["all", "All zones"]].concat(Object.keys(BANDS).slice(1).map((k) => [k, "Zones " + k.replace("-", " to ")])), onChange: (v) => { s.band = v; s.draw(); } }]);
+      s.leg = ctx.legend({ key: "growzone", lo: "Zone 1a", hi: "Zone 13b", grad: grad(ZRAMP), unit: "" });
       ctx.notice("Loading");
       load(ctx).then((d) => {
         if (!ctx.isOn()) return;
@@ -101,7 +104,7 @@
         const items = d.cities.filter((c) => c.zone).map((c) => {
           const col = zoneColor(c.zone), rows = zoneRows(c.minF);
           rows.push(["Station", d.cstations[c.zs][0] + ", " + c.zk + " km away"]);
-          return Object.assign(cityBase(c), { name: c.name, val: zoneIdx(c.zone), badge: c.zone, badgeColor: col, badgeText: lum(col) > 0.55 ? "#000" : "#fff", sub: c.st + " · " + c.minF + " °F",
+          return Object.assign(cityBase(c), { name: c.name, val: zoneIdx(c.zone), badge: c.zone, badgeColor: col, badgeText: lum(col) > 0.55 ? "#000" : "#fff", sub: c.st + " · coldest night " + c.minF + " °F on average",
             detail: { title: c.name + ", " + c.st, sub: "Zone " + c.zone, rows, body: cityLink(c) } });
         });
         ctx.setItems(items, { noun: "cities", label: "Growing zone", empty: "No cities", sorts: [["Biggest", (a, b) => b.pop - a.pop], ["Coldest", (a, b) => a.val - b.val || b.pop - a.pop], ["Warmest", (a, b) => b.val - a.val || b.pop - a.pop], ["A to Z", (a, b) => a.name.localeCompare(b.name)]] });

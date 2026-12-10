@@ -47,12 +47,13 @@
       // a page can show one kind only (the Volcano Map shows the "volcanoes" events)
       const only = ctx.params.cats, volc = !!(only && only.length === 1 && only[0] === "volcanoes");
       s.grp = ctx.store.get("events.grp", "all"); if (!GROUPS.some((g) => g[0] === s.grp) || only) s.grp = "all";
-      s.all = [];
+      s.all = []; s.age = ["7", "30", "90"].includes(ctx.store.get("events.age", "all")) ? ctx.store.get("events.age", "all") : "all";
       ensure(map, "events", [{ id: "events", type: "circle", paint: {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 5, 6, 9], "circle-opacity": 0.9, "circle-stroke-color": "#000", "circle-stroke-width": 1.5,
         "circle-color": ["match", ["get", "cat"], ...Object.entries(CAT).flat(), "#666"] } }]);
       show(map, ["events"], true);
-      s.filters = ctx.filters(only ? [] : [{ key: "grp", label: "Kind", value: s.grp, options: GROUPS, onChange: (v) => { s.grp = v; ctx.store.set("events.grp", v); draw(); } }], { readout: true });
+      s.filters = ctx.filters(only ? [] : [{ key: "grp", label: "Kind", value: s.grp, options: GROUPS, onChange: (v) => { s.grp = v; ctx.store.set("events.grp", v); draw(); } },
+        { key: "age", label: "Started within", value: s.age, options: [["all", "All"], ["7", "7 days"], ["30", "30 days"], ["90", "90 days"]], onChange: (v) => { s.age = v; ctx.store.set("events.age", v); draw(); } }], { readout: true });
       s.filters.readout("--");
       const item = (f) => {
         const p = f.properties, c = f.geometry.coordinates, t = Date.parse(p.date);
@@ -63,7 +64,8 @@
           detail: { title: p.title, sub: p.catTitle, rows, link: https(p.link) ? { href: p.link, label: "NASA EONET" } : null } };
       };
       function draw() {
-        const shown = s.all.filter((f) => s.grp === "all" || grpOf(f.properties.cat) === s.grp);
+        const cut = s.age === "all" || only ? 0 : Date.now() - Number(s.age) * 864e5;
+        const shown = s.all.filter((f) => (s.grp === "all" || grpOf(f.properties.cat) === s.grp) && (!cut || Date.parse(f.properties.date) >= cut));
         map.getSource("events").setData({ type: "FeatureCollection", features: shown });
         const noun = volc ? (shown.length === 1 ? "volcano" : "volcanoes") : shown.length === 1 ? "event" : "events";
         s.filters.readout(shown.length ? "<b>" + shown.length.toLocaleString() + "</b>&nbsp;" + noun : "No " + (volc ? "volcanoes" : "events"));
@@ -91,8 +93,33 @@
 
   /* ---------- GDACS: orange and red disaster alerts ---------- */
   const GD = { TC: "Cyclone", FL: "Flood", VO: "Volcano", DR: "Drought", WF: "Wildfire", EQ: "Earthquake" };
-  const GD_GROUP = [["all", "All"], ["TC", "Cyclone"], ["FL", "Flood"], ["EQ", "Quake"], ["other", "Other"]];
+  const GD_GROUP = [["all", "All"], ["TC", "Cyclone"], ["FL", "Flood"], ["EQ", "Earthquake"], ["DR", "Drought"], ["WF", "Fire"], ["VO", "Volcano"], ["other", "Other"]];
   const GD_COL = { Red: "#e03131", Orange: "#f59f00" };
+  /** one GDACS call with a time limit; throws on a bad status or a body that is not a feature list */
+  async function gdacsTry(url, ms) {
+    const c = typeof AbortController !== "undefined" ? new AbortController() : null, timer = c ? setTimeout(() => c.abort(), ms) : 0;
+    try {
+      const r = await fetch(url, c ? { signal: c.signal } : undefined);
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      if (!d || !Array.isArray(d.features)) throw new Error("no features");
+      return d;
+    } finally { clearTimeout(timer); }
+  }
+  /** the Worker's cached copy first (/api/gdacs), then the GDACS call itself, twice (it often answers 400 once, or takes 20 to 40 s) */
+  async function gdacsFetch() {
+    const from = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    const up = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC,FL,VO,DR,WF,EQ&fromdate=" + from + "&alertlevel=Orange;Red";
+    let d = null;
+    try { d = await gdacsTry("/api/gdacs", 20000); } catch (e) { /* not there yet, or failed: the call below */ }
+    for (let i = 0; !d && i < 2; i++) { try { d = await gdacsTry(up, 40000); } catch (e) { if (i) throw e; } }
+    return gdacsFeatures(d);
+  }
+  /** the GDACS GeoJSON as the layer's point features */
+  function gdacsFeatures(d) {
+    return ((d && d.features) || []).filter((f) => f.geometry && f.geometry.type === "Point").map((f) => { const p = f.properties; return { type: "Feature", geometry: f.geometry,
+      properties: { id: p.eventtype + p.eventid, name: p.name, code: p.eventtype, type: GD[p.eventtype] || p.eventtype, level: p.alertlevel, from: p.fromdate + (/Z$/.test(p.fromdate) ? "" : "Z"), sev: p.severitydata && p.severitydata.severitytext || "", url: p.url && p.url.report } }; });
+  }
   Earthdar.register({
     id: "gdacs", cat: "hazards", label: "Disaster Alerts", title: "UN and EU Disaster Alerts (GDACS)", kind: "points", help: "UN and EU orange and red disaster alerts of the last 2 weeks",
     async on(ctx) {
@@ -104,7 +131,7 @@
       show(map, ["gdacs"], true);
       s.legend = ctx.legend({ lo: "Orange", hi: "Red", grad: bands([GD_COL.Orange, GD_COL.Red]) });
       s.filters = ctx.filters([
-        { key: "lvl", label: "Alert level", value: s.lvl, options: [["all", "All"], ["Red", "Red"]], onChange: (v) => { s.lvl = v; ctx.store.set("gdacs.lvl", v); draw(); } },
+        { key: "lvl", label: "Alert level", value: s.lvl, options: [["all", "Orange and red"], ["Red", "Red only"]], onChange: (v) => { s.lvl = v; ctx.store.set("gdacs.lvl", v); draw(); } },
         { key: "typ", label: "Kind", value: s.typ, options: GD_GROUP, onChange: (v) => { s.typ = v; ctx.store.set("gdacs.typ", v); draw(); } },
       ], { readout: true });
       s.filters.readout("--");
@@ -116,22 +143,31 @@
           detail: { title: p.level + " " + p.type.toLowerCase(), sub: p.name || "", rows, link: https(p.url) ? { href: p.url, label: "GDACS report" } : null } };
       };
       function draw() {
-        const shown = s.all.filter((f) => (s.lvl === "all" || f.properties.level === s.lvl) && (s.typ === "all" || (s.typ === "other" ? !["TC", "FL", "EQ"].includes(f.properties.code) : f.properties.code === s.typ)));
+        const shown = s.all.filter((f) => (s.lvl === "all" || f.properties.level === s.lvl) && (s.typ === "all" || (s.typ === "other" ? !["TC", "FL", "EQ", "DR", "WF", "VO"].includes(f.properties.code) : f.properties.code === s.typ)));
         map.getSource("gdacs").setData({ type: "FeatureCollection", features: shown });
         s.filters.readout(shown.length ? "<b>" + shown.length + "</b>&nbsp;" + (shown.length === 1 ? "alert" : "alerts") : "No alerts");
         ctx.setItems(shown.map(item), { noun: "alerts", empty: "No alerts of this kind", sorts: [["Severity", (a, b) => b.red - a.red || b.time - a.time], ["Newest", (a, b) => b.time - a.time]] });
       }
+      // the last good answer is kept in this browser (small: only the fields drawn), so a slow or failed call still shows data
+      const KEEP = "gdacs.last";
+      const keep = () => { try { const v = JSON.parse(ctx.store.get(KEEP, "null")); return v && Array.isArray(v.f) && v.f.length ? v : null; } catch (e) { return null; } };
       async function load() {
         try {
-          const from = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
-          const d = await ctx.getJSON("https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC,FL,VO,DR,WF,EQ&fromdate=" + from + "&alertlevel=Orange;Red");
+          s.all = await gdacsFetch();
           if (!ctx.isOn()) return;
-          s.all = (d.features || []).filter((f) => f.geometry && f.geometry.type === "Point").map((f) => { const p = f.properties; return { type: "Feature", geometry: f.geometry,
-            properties: { id: p.eventtype + p.eventid, name: p.name, code: p.eventtype, type: GD[p.eventtype] || p.eventtype, level: p.alertlevel, from: p.fromdate + (/Z$/.test(p.fromdate) ? "" : "Z"), sev: p.severitydata && p.severitydata.severitytext || "", url: p.url && p.url.report } }; });
+          s.stale = Date.now(); ctx.store.set(KEEP, JSON.stringify({ t: Date.now(), f: s.all }));
           ctx.notice(""); draw();
-        } catch (e) { ctx.notice("Disaster alerts unavailable"); s.filters.readout("Unavailable"); }
+        } catch (e) {
+          if (!ctx.isOn()) return;
+          const k = keep();
+          if (!s.all.length && k) { s.all = k.f; s.stale = k.t; draw(); }
+          if (s.all.length) ctx.notice("Showing alerts from " + ago(s.stale) + " (update failed)");
+          else { ctx.notice("Disaster alerts unavailable"); s.filters.readout("Unavailable"); }
+        }
       }
-      await load();
+      // the alerts of the last good visit are drawn at once while the slow call (GDACS takes up to 40 s) runs
+      { const k = keep(); if (k) { s.all = k.f; s.stale = k.t; draw(); ctx.notice("Showing alerts from " + ago(k.t) + ", updating"); } }
+      load();
       s.refresh = setInterval(load, 30 * 60000);
       s.un = ctx.pointer("gdacs", (e) => ctx.openItem(e.features[0].properties.id));
     },
@@ -143,6 +179,9 @@
   const ssOf = (kt) => SS.find((s) => kt >= s[0]);
   const SHORT_SS = { "Cat 5": "C5", "Cat 4": "C4", "Cat 3": "C3", "Cat 2": "C2", "Cat 1": "C1", "Tropical storm": "TS", Depression: "TD" };
   const BASIN = { NA: "North Atlantic", EP: "East Pacific", WP: "West Pacific", NI: "North Indian", SI: "South Indian", SP: "South Pacific", SA: "South Atlantic" };
+  const BASIN_TABS = [["all", "All"], ["NA", "Atlantic"], ["EP", "E Pacific", { title: "Eastern North Pacific" }], ["WP", "W Pacific", { title: "Western North Pacific: typhoons" }], ["NI", "N Indian", { title: "North Indian Ocean" }], ["SI", "S Indian", { title: "South Indian Ocean" }], ["SP", "S Pacific", { title: "South Pacific" }]];
+  /** a storm passes the basin tab ("all" or a basin code) and a minimum wind in knots */
+  const stormPasses = (p, basin, minKt) => (basin === "all" || p.basin === basin) && (p.kt || 0) >= (minKt || 0);
   const WIND = [["kt", 1, "kt"], ["mph", 1.15078, "mph"], ["km/h", 1.852, "km/h"]];
   const nice = (n) => (/^(UNNAMED|NOT[_ ]NAMED)$/i.test(n || "") || !n ? "Unnamed" : n.toLowerCase().replace(/(^|[ -])(\w)/g, (m, a, b) => a + b.toUpperCase()));
   Earthdar.register({
@@ -158,7 +197,11 @@
       show(map, ["storms-line", "storms-pts", "storms-name"], true);
       const spd = (kt) => Math.round(kt * WIND[s.unit][1]) + " " + WIND[s.unit][2];
       s.legend = ctx.legend({ lo: "Depression", hi: "Cat 5", grad: bands(SS.slice().reverse().map((x) => x[1])), unit: WIND[s.unit][0], onUnit: () => { s.unit = (s.unit + 1) % WIND.length; ctx.store.set("storms.unit", WIND[s.unit][0]); s.legend.update({ unit: WIND[s.unit][0] }); publish(); } });
-      s.filters = ctx.filters([], { readout: true }); s.filters.readout("--");
+      s.basin = BASIN_TABS.some((b) => b[0] === ctx.params.basin) ? ctx.params.basin : "all"; s.cat = "0"; s.feats = [];
+      s.filters = ctx.filters([
+        { key: "basin", label: "Ocean basin", value: s.basin, options: BASIN_TABS, onChange: (v) => { s.basin = v; draw(); } },
+        { key: "cat", label: "Strength", value: s.cat, options: [["0", "All"], ["34", "Storm+", { title: "Tropical storm (34 kt, 39 mph) and stronger" }], ["64", "Hurricane+", { title: "Hurricane, typhoon or cyclone strength: Category 1 (64 kt, 74 mph) and stronger" }], ["96", "Major", { title: "Category 3 (96 kt, 111 mph) and stronger" }]], onChange: (v) => { s.cat = v; draw(); } },
+      ], { readout: true }); s.filters.readout("--");
       const item = (p) => {
         const c = [p.lon, p.lat], t = Date.parse(p.time);
         const rows = [["Class", p.cls], ["Wind", spd(p.kt)]];
@@ -168,10 +211,17 @@
         return { id: p.id, lngLat: c, time: t, kt: p.kt, badge: SHORT_SS[p.cls], badgeColor: lite(p.color), title: nice(p.name), sub: p.cls + " · " + spd(p.kt) + " · " + (BASIN[p.basin] || ""),
           detail: { title: nice(p.name), sub: p.cls, rows, link: nhc ? { href: "https://www.nhc.noaa.gov/", label: "National Hurricane Center" } : { href: "https://www.ncei.noaa.gov/products/international-best-track-archive", label: "NOAA IBTrACS" } } };
       };
+      const shown = () => s.list.filter((p) => stormPasses(p, s.basin, Number(s.cat)));
       function publish() {
-        const n = s.list.length;
-        s.filters.readout(n ? "<b>" + n + "</b>&nbsp;active " + (n === 1 ? "storm" : "storms") : "No active storms");
-        ctx.setItems(s.list.map(item), { noun: "storms", empty: "No active storms", sorts: [["Strongest", (a, b) => b.kt - a.kt], ["Newest", (a, b) => b.time - a.time]] });
+        const l = shown(), n = l.length;
+        s.filters.readout(n ? "<b>" + n + "</b>&nbsp;active " + (n === 1 ? "storm" : "storms") : s.list.length ? "No storms match" : "No active storms");
+        ctx.setItems(l.map(item), { noun: "storms", empty: s.list.length ? "No storms match these filters" : "No active storms", sorts: [["Strongest", (a, b) => b.kt - a.kt], ["Newest", (a, b) => b.time - a.time], ["Name", (a, b) => String(a.title).localeCompare(b.title)], ["Basin", (a, b) => String(a.basin || "").localeCompare(b.basin || "") || b.kt - a.kt]] });
+      }
+      // the map shows the storms that pass the basin and strength filters, with their tracks
+      function draw() {
+        const ids = new Set(shown().map((p) => p.id));
+        map.getSource("storms").setData({ type: "FeatureCollection", features: s.feats.filter((f) => ids.has(f.properties.sid)) });
+        publish();
       }
       async function load() {
         try {
@@ -186,12 +236,12 @@
             const last = pts[pts.length - 1], t = new Date(last[4]);
             if (Date.now() - t.getTime() > 10 * 864e5) return;   // no position for 10 days: finished
             const kt = Number(last[2]) || 0, c = ssOf(kt), pres = last[3] ? String(last[3]) : "";
-            feats.push({ type: "Feature", geometry: { type: "LineString", coordinates: pts.map((c) => [c[0], c[1]]) }, properties: { now: 0 } });
-            feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [last[0], last[1]] }, properties: { now: 1, id: st.id, name: st.name || "UNNAMED", kt, cls: c[2], color: c[1], pres, time: t.toISOString() } });
+            feats.push({ type: "Feature", geometry: { type: "LineString", coordinates: pts.map((c) => [c[0], c[1]]) }, properties: { now: 0, sid: st.id } });
+            feats.push({ type: "Feature", geometry: { type: "Point", coordinates: [last[0], last[1]] }, properties: { now: 1, sid: st.id, id: st.id, name: st.name || "UNNAMED", kt, cls: c[2], color: c[1], pres, time: t.toISOString() } });
             s.list.push({ id: st.id, name: st.name, basin: st.basin, lat: last[1], lon: last[0], kt, cls: c[2], color: c[1], pres, time: t.toISOString() });
           });
-          map.getSource("storms").setData({ type: "FeatureCollection", features: feats });
-          ctx.notice(""); publish();
+          s.feats = feats;
+          ctx.notice(""); draw();
         } catch (e) { ctx.notice("Storm tracks unavailable"); s.filters.readout("Unavailable"); }
       }
       // a storm page (/hurricanes/<year>/<name>) draws that storm's whole track (params.event: { id, name, active, track: [[lng, lat, kt, time]] });
@@ -298,7 +348,7 @@
       /* ---- the bar: one toggle per kind of warning (the swatch is the legend) and the count ---- */
       const bar = () => {
         if (s.filters) return;
-        s.filters = ctx.filters([{ key: "kinds", label: "Official National Weather Service warnings", multi: true, value: [...s.shown],
+        s.filters = ctx.filters([{ key: "kinds", label: "US warnings", multi: true, value: [...s.shown],
           options: SW.concat([SW_MORE]).map((t) => [t.id, t.label, { color: t.color, title: t.tip }]),
           onChange: (v, on) => { if (on) s.shown.add(v); else s.shown.delete(v); ctx.store.set("storm-warn.on", [...s.shown].join(",")); if (v === "more" && on && !s.more) load(true); else draw(); } }], { readout: true });
       };
@@ -384,19 +434,25 @@
   });
 
   /* ---------- US severe weather alerts (NWS) ---------- */
+  /** the kind of an NWS alert from its event name (a tab of the US Alerts layer) */
+  const ALERT_KINDS = [["tornado", "Tornado", /tornado/i], ["storm", "Thunderstorm", /thunderstorm/i], ["flood", "Flood", /flood|hydrologic/i], ["winter", "Winter", /winter|snow|blizzard|ice|freez|frost|wind chill|sleet|lake effect/i],
+    ["heat", "Heat", /heat/i], ["marine", "Marine", /marine|gale|storm warning|small craft|surf|rip current|tsunami|coastal|lakeshore|seas/i], ["fire", "Fire", /fire|red flag/i], ["wind", "Wind", /wind|dust|fog|smoke|air quality/i]];
+  const alertKind = (event) => { const k = ALERT_KINDS.find((x) => x[2].test(event || "")); return k ? k[0] : "other"; };
+  ALERT_KINDS.push(["other", "Other", /$^/]);
   const SEV = { Extreme: [4, "#e03131", "Extreme"], Severe: [3, "#f76707", "Severe"], Moderate: [2, "#fcc419", "Moderate"] }, SEV_MIN = [1, "#74c0fc", "Minor"];
   Earthdar.register({
     id: "alerts", cat: "hazards", label: "US Alerts", title: "US Severe Weather Alerts", kind: "overlay", help: "US severe and extreme weather warnings (National Weather Service)",
     on(ctx) {
       const map = ctx.map, s = ctx.state;
-      s.sev = ctx.store.get("alerts.sev", "Extreme,Severe"); if (!["Extreme,Severe", "Extreme,Severe,Moderate"].includes(s.sev)) s.sev = "Extreme,Severe";
+      s.sev = ctx.store.get("alerts.sev", "Extreme,Severe"); if (!["Extreme,Severe", "Extreme,Severe,Moderate", "Extreme,Severe,Moderate,Minor"].includes(s.sev)) s.sev = "Extreme,Severe"; s.kind = "all"; s.raw = [];
       ensure(map, "alerts", [
         { id: "alerts-fill", type: "fill", paint: { "fill-color": ["match", ["get", "severity"], "Extreme", "#e03131", "Severe", "#f76707", "#f59f00"], "fill-opacity": 0.5 } },
         { id: "alerts-line", type: "line", paint: { "line-color": "#000", "line-width": 1 } },
       ]);
       show(map, ["alerts-fill", "alerts-line"], true);
       s.legend = ctx.legend({ lo: "Moderate", hi: "Extreme", grad: bands([SEV.Moderate[1], SEV.Severe[1], SEV.Extreme[1]]) });
-      s.filters = ctx.filters([{ key: "sev", label: "Severity", value: s.sev, options: [["Extreme,Severe", "Severe+"], ["Extreme,Severe,Moderate", "Moderate+"]], onChange: (v) => { s.sev = v; ctx.store.set("alerts.sev", v); load(); } }], { readout: true });
+      s.filters = ctx.filters([{ key: "sev", label: "Severity", value: s.sev, options: [["Extreme,Severe", "Severe+"], ["Extreme,Severe,Moderate", "Moderate+"], ["Extreme,Severe,Moderate,Minor", "All"]], onChange: (v) => { s.sev = v; ctx.store.set("alerts.sev", v); load(); } },
+        { key: "kind", label: "Type of warning", value: "all", options: [["all", "All"]].concat(ALERT_KINDS.map((k) => [k[0], k[1]])), onChange: (v) => { s.kind = v; draw(); } }], { readout: true });
       s.filters.readout("USA");
       s.items = new Map();
       const item = (f) => {
@@ -411,11 +467,16 @@
           const d = await ctx.getJSON("https://api.weather.gov/alerts/active?status=actual&severity=" + s.sev);
           if (!ctx.isOn()) return;
           const feats = d.features.filter((f) => f.geometry).map((f) => ({ type: "Feature", geometry: f.geometry, properties: { id: f.id, event: f.properties.event, severity: f.properties.severity, headline: f.properties.headline, area: f.properties.areaDesc, ends: f.properties.ends || f.properties.expires, sender: f.properties.senderName } }));
+          s.raw = feats; draw(); ctx.notice("");
+        } catch (e) { ctx.notice("US alerts unavailable"); }
+      }
+      function draw() {
+        try {
+          const feats = s.kind === "all" ? s.raw : s.raw.filter((f) => alertKind(f.properties.event) === s.kind);
           map.getSource("alerts").setData({ type: "FeatureCollection", features: feats });
           const list = feats.map(item); s.items = new Map(list.map((x) => [x.id, x]));
           s.filters.readout("USA · " + (feats.length ? "<b>" + feats.length.toLocaleString() + "</b>&nbsp;" + (feats.length === 1 ? "warning" : "warnings") : "No warnings"));
           ctx.setItems(list, { noun: "warnings", empty: "No warnings right now", sorts: [["Severity", (a, b) => b.rank - a.rank || a.ends - b.ends], ["Ends soon", (a, b) => a.ends - b.ends]] });
-          ctx.notice("");
         } catch (e) { ctx.notice("US alerts unavailable"); }
       }
       load(); s.refresh = setInterval(load, 120000);
@@ -426,4 +487,5 @@
     },
     off(ctx) { const s = ctx.state; clearInterval(s.refresh); if (s.un) s.un(); if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); show(ctx.map, ["alerts-fill", "alerts-line"], false); },
   });
+  if (typeof module !== "undefined" && module.exports) module.exports = { gdacsFeatures, stormPasses, BASIN_TABS, alertKind };
 })();

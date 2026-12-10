@@ -1,0 +1,32 @@
+name: Lightning (GOES GLM)
+# NOAA GOES-East and GOES-West Geostationary Lightning Mapper (public domain, from the open noaa-goes19 / noaa-goes18 buckets): the last 60 minutes of flashes
+# -> TWO files in R2: lightning/latest.json (every flash, about 600 KB) and lightning/density.json (a grid of counts), served by the site Worker as
+# /data/lightning/latest.json and /data/lightning/density.json (the Lightning layer reads them; research/lightning-sources.md).
+# pipeline/lightning/build-lightning.mjs does the work (about 6 seconds and 40 MB of downloads a run; plain Node 22 plus jsfive, installed from pipeline/lightning).
+# Why a workflow and not a Worker cron: decoding the files takes more CPU than the free Workers plan allows (src/lightning.js says so); with the Workers Paid plan
+# the cron in src/lightning.js can replace this workflow.
+# Cost: the repo is public, so Actions minutes are free; 2 R2 writes every 5 minutes (about 576 a day; free tier: 1,000,000 a month); no Worker CPU.
+# GitHub may start a scheduled run several minutes late, so the flashes on the map can be 5 to 15 minutes old; a run still going when the next one starts is cancelled.
+on:
+  schedule:
+    - cron: "2-57/5 * * * *"
+  workflow_dispatch: {}
+concurrency: { group: lightning, cancel-in-progress: true }
+jobs:
+  lightning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm ci --prefix pipeline/lightning
+      - run: node pipeline/lightning/build-lightning.mjs --minutes 60 --out lightning-out
+      - name: Upload to R2 (the grid first, the flashes last)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+        run: |
+          node node_modules/wrangler/bin/wrangler.js r2 object put earthdar-gfs/lightning/density.json --file lightning-out/density.json --content-type application/json --cache-control "public, max-age=60" --remote
+          node node_modules/wrangler/bin/wrangler.js r2 object put earthdar-gfs/lightning/latest.json --file lightning-out/latest.json --content-type application/json --cache-control "public, max-age=60" --remote

@@ -77,8 +77,8 @@
         s.filters = ctx.filters([
           { key: "day", label: "Outlook day", value: String(s.day), options: [["1", "Day 1", { title: "Today and tonight" }], ["2", "Day 2", { title: "Tomorrow" }], ["3", "Day 3", { title: "The day after tomorrow" }]],
             onChange: (v) => { s.day = Number(v); st.set("spc.day", v); fixProd(); mkFilters(); draw(); } },
-          { key: "prod", label: "Outlook for", value: s.prod, options: prods.map((p) => [p, lab[p], { title: PROD_TIP[p] }]), onChange: (v) => { s.prod = v; st.set("spc.prod", v); draw(); } },
-          { key: "over", label: "Also show", multi: true, value: [...s.over], options: [["watch", "Watches", { title: "Tornado watch (red) and severe thunderstorm watch (blue) boxes that are in effect" }], ["md", "Discussions", { title: "Mesoscale discussions: the forecasters' notes on storms in the next hours" }]],
+          { key: "prod", label: "Hazard", value: s.prod, options: prods.map((p) => [p, lab[p], { title: PROD_TIP[p] }]), onChange: (v) => { s.prod = v; st.set("spc.prod", v); draw(); } },
+          { key: "over", label: "Overlays", multi: true, value: [...s.over], options: [["watch", "Watches", { title: "Tornado watch (red) and severe thunderstorm watch (blue) boxes that are in effect" }], ["md", "Discussions", { title: "Mesoscale discussions: the forecasters' notes on storms in the next hours" }]],
             onChange: (v, on) => { if (on) s.over.add(v); else s.over.delete(v); st.set("spc.over", [...s.over].join(",")); draw(); } },
         ], { readout: true });
         s.filters.readout("--");
@@ -140,10 +140,14 @@
         map.getSource("spc-pts").setData({ type: "FeatureCollection", features: pts });
         key(P);
         s.items = new Map(items.map((x) => [x.id, x]));
-        ctx.setItems(items, { noun: "areas", label: "Severe outlook", empty: "Nothing issued", quiet: !own, sorts: [["Highest first", (a, b) => b.rank - a.rank]] });
+        ctx.setItems(items, { noun: "areas", label: "Severe outlook", empty: "Nothing in effect", quiet: !own, sorts: [["Highest first", (a, b) => b.rank - a.rank]] });
         const nw = wfs.length, nm = mfs.length;
-        s.filters.readout(P ? (P.areas.length ? "Issued " + hm(t0(P.issue)) : "No risk areas") : "Not issued",
-          "Storm Prediction Center " + PROD_NAME[s.prod].toLowerCase() + ", Day " + s.day + (P ? ". Issued " + dhm(t0(P.issue)) + ", valid " + dhm(t0(P.valid)) + " to " + dhm(t0(P.expire)) : "") + (nw ? ". " + nw + (nw === 1 ? " watch" : " watches") : "") + (nm ? ". " + nm + (nm === 1 ? " discussion" : " discussions") : ""));
+        const issued = P ? (P.areas.length ? "Issued " + hm(t0(P.issue)) : "No risk areas") : "Not issued";
+        // what the overlays that are on found, zero included, so an empty map reads as "none in effect" and not as a broken one
+        const counts = [s.over.has("watch") ? nw + (nw === 1 ? " watch" : " watches") : "", s.over.has("md") ? nm + (nm === 1 ? " discussion" : " discussions") : ""].filter(Boolean);
+        const age = d.t ? Math.round((Date.now() / 1000 - d.t) / 3600) : 0;   // the file's own time stamp (seconds); shown only when it is stale
+        s.filters.readout([issued].concat(counts, age >= 2 ? ["data " + age + " h old"] : []).join(" · "),
+          "Storm Prediction Center " + PROD_NAME[s.prod].toLowerCase() + ", Day " + s.day + (P ? ". Issued " + dhm(t0(P.issue)) + ", valid " + dhm(t0(P.valid)) + " to " + dhm(t0(P.expire)) : "") + (nw ? ". " + nw + (nw === 1 ? " watch" : " watches") + " in effect" : s.over.has("watch") ? ". No watches in effect" : "") + (nm ? ". " + nm + (nm === 1 ? " discussion" : " discussions") + " in effect" : s.over.has("md") ? ". No discussions in effect" : ""));
       }
       const when = H.when;
 
@@ -153,7 +157,7 @@
           const d = await ctx.getJSON(BASE);
           if (!ctx.isOn() || !d || !d.days) return;
           s.d = d;
-          ctx.notice(Date.now() / 1000 - (d.t || 0) > 5400 ? "SPC data may be out of date" : "");
+          { const h = Math.round((Date.now() / 1000 - (d.t || 0)) / 3600); ctx.notice(d.t && h >= 2 ? "SPC data is " + h + " h old" : Date.now() / 1000 - (d.t || 0) > 5400 ? "SPC data may be out of date" : ""); }
           draw();
         } catch (e) { ctx.notice("Severe outlook unavailable"); if (s.filters) s.filters.readout("Unavailable"); }
       }

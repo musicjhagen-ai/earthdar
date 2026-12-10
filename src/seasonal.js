@@ -11,9 +11,9 @@
 export const SEASONAL = {};
 
 SEASONAL.LAYERS = {
-  xmas:     { cat: "weather", label: "White Christmas", title: "White Christmas Odds", ads: false },   // NOAA NCEI normals (public domain); other countries derived from GHCN-D station records (WMO Resolution 40 wording not cleared for ads): false until cleared
-  snowfall: { cat: "weather", label: "Snowfall", title: "Snowfall Forecast", ads: true },               // NOAA GFS (public domain)
-  extremes: { cat: "weather", label: "Extremes", title: "Weather Extremes Right Now", ads: true },      // NOAA GFS, AWC METARs, GFS-Wave, USGS (public domain); GeoNames place names CC BY 4.0
+  xmas:     { base: "light", cat: "weather", label: "White Christmas", title: "White Christmas Odds", ads: false },   // NOAA NCEI normals (public domain); other countries derived from GHCN-D station records (WMO Resolution 40 wording not cleared for ads): false until cleared
+  snowfall: { base: "light", cat: "weather", label: "Snowfall", title: "Snowfall Forecast", ads: true },               // NOAA GFS (public domain)
+  extremes: { base: "light", cat: "weather", label: "Extremes", title: "Weather Extremes Right Now", ads: true },      // NOAA GFS, AWC METARs, GFS-Wave, USGS (public domain); GeoNames place names CC BY 4.0
 };
 SEASONAL.LAYER_FILES = { xmas: ["xmas"], snow: ["snowfall"], extremes: ["extremes"] };
 

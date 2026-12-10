@@ -21,6 +21,21 @@
   if (!document.querySelector('link[href="/css/warnings.css"]')) {
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/css/warnings.css"; document.head.appendChild(l);
   }
+
+  /* ---------- the region of a regional page: only the feeds of its countries (by the feed's country code) are drawn and listed ---------- */
+  const CC = (t) => new Set(t.split(" "));
+  const REGIONS = {
+    europe: CC("AD AL AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA VA XK GG JE IM FO GI"),
+    africa: CC("AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RE RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG YT ZA ZM ZW"),
+    asia: CC("AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA RU SA SG SY TH TJ TL TM TR TW UZ VN YE"),
+    "latin-america": CC("AG AI AR AW BB BO BR BS BZ CL CO CR CU CW DM DO EC FK GD GF GT GY HN HT JM KN KY LC MQ MS MX NI PA PE PR PY SR SV SX TC TT UY VC VE VG VI GP"),
+    oceania: CC("AS AU CK FJ FM GU KI MH MP NC NR NU NZ PF PG PN PW SB TK TO TV VU WF WS"),
+    "north-america": CC("US CA MX GL BM PM AG AI AW BB BS BZ CU CW DM DO GD GP HT JM KN KY LC MQ MS PR SX TC TT VC VG VI"),
+  };
+  const regionOfSlug = (slug) => { const m = /^(europe|africa|asia|latin-america|oceania|north-america)-weather-warnings$/.exec(slug || ""); return m ? m[1] : ""; };
+  const inRegion = (region, cc) => !region || !REGIONS[region] || REGIONS[region].has(cc);
+  let names = null;
+  const countryName = (cc) => { try { names = names || new Intl.DisplayNames(["en"], { type: "region" }); return names.of(cc) || cc; } catch (e) { return cc; } };
   const jget = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); };
   const when = (t) => (t ? new Date(t).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "");
   const pairs = (r) => { const o = []; for (let i = 0; i < r.length; i += 2) o.push([r[i], r[i + 1]]); const a = o[0], z = o[o.length - 1]; if (a[0] !== z[0] || a[1] !== z[1]) o.push(a); return o; };
@@ -73,6 +88,7 @@
       s.idx = null; s.files = {}; s.dir = {}; s.byKey = new Map(); s.busy = new Set();
       const page = (window.Earthdar && Earthdar.page) || {};
       const adsOnly = !!(page.ads || ctx.params.adsOnly);
+      const region = ctx.params.region || regionOfSlug(page.slug);   // "" = the whole world
 
       if (!map.getSource("warn-poly")) {
         map.addSource("warn-poly", { type: "geojson", data: empty() });
@@ -91,12 +107,12 @@
 
       /* ---- the bar: severity tabs, the legend and the count ---- */
       s.legend = ctx.legend({ key: "alert-level", lo: "Minor", hi: "Extreme", grad: "linear-gradient(90deg," + [1, 2, 3, 4].map((v, i) => COL[v] + " " + (i * 25) + "% " + ((i + 1) * 25) + "%").join(",") + ")" });
-      s.filters = ctx.filters([{ key: "sev", label: "This severity and above", value: String(s.sev), options: [["4", "Extreme"], ["3", "Severe"], ["2", "Moderate"], ["1", "All"]],
+      s.filters = ctx.filters([{ key: "sev", label: "Severity: this level and above", value: String(s.sev), options: [["4", "Extreme"], ["3", "Severe"], ["2", "Moderate"], ["1", "All"]],
         onChange: (v) => { s.sev = Number(v); ctx.store.set("warnings.sev", String(s.sev)); render(); moved(); } }], { readout: true });
       s.filters.readout("--");
 
       /* ---- data ---- */
-      const feedOk = (f) => f.n > 0 && (!adsOnly || f.ads);
+      const feedOk = (f) => f.n > 0 && (!adsOnly || f.ads) && inRegion(region, f.cc);
       async function loadIndex() {
         try { s.idx = await jget(BASE + "index.json"); } catch (e) { if (!s.idx) { ctx.notice("Warnings unavailable"); s.filters.readout("Unavailable"); } return; }
         ctx.notice(""); s.dir = {}; s.idx.feeds.forEach((f) => { s.dir[f.id] = f; });
@@ -115,6 +131,7 @@
       async function loadDirect() {
         const v = viewBox(map);
         for (const d of direct) {
+          if (!inRegion(region, d.cc)) continue;
           const near = inView(v, d.box) && map.getZoom() >= 1.5;
           if (!near) continue;
           if (s.files[d.id] && Date.now() - s.files[d.id].t < 150000 && s.files[d.id].sev === s.sev) continue;
@@ -175,7 +192,7 @@
         }
         // the US and Canada, read directly
         for (const d of direct) {
-          const file = s.files[d.id]; if (!file) continue;
+          const file = s.files[d.id]; if (!file || !inRegion(region, d.cc)) continue;
           file.alerts.forEach((a, i) => {
             a._id = d.id + "|" + i;
             if (a.sv < s.sev || a.ex < now) return;
@@ -198,20 +215,22 @@
       function publish() {
         if (!ctx.isOn()) return;
         const v = viewBox(map), now = Date.now(), all = [];
-        const take = (a, ag, lic, url) => { if (a.sv < s.sev || a.ex < now || !a.c || !a._id || !inView(v, [a.c[0], a.c[1], a.c[0], a.c[1]])) return; all.push(item(a, ag, lic, url)); };
-        for (const f of (s.idx ? s.idx.feeds : [])) { const file = s.files[f.id]; if (feedOk(f) && file && file.alerts) file.alerts.forEach((a) => take(a, file.ag, file.lic, file.url)); }
-        for (const d of direct) { const file = s.files[d.id]; if (file) file.alerts.forEach((a) => take(a, file.ag, file.lic, file.url || d.url)); }
+        const take = (a, ag, lic, url, cc) => { if (a.sv < s.sev || a.ex < now || !a.c || !a._id || !inView(v, [a.c[0], a.c[1], a.c[0], a.c[1]])) return; all.push(item(a, ag, lic, url, cc)); };
+        for (const f of (s.idx ? s.idx.feeds : [])) { const file = s.files[f.id]; if (feedOk(f) && file && file.alerts) file.alerts.forEach((a) => take(a, file.ag, file.lic, file.url, f.cc)); }
+        for (const d of direct) { const file = s.files[d.id]; if (file && inRegion(region, d.cc)) file.alerts.forEach((a) => take(a, file.ag, file.lic, file.url || d.url, d.cc)); }
         const sig = s.sev + "|" + all.length + "|" + all.map((x) => x.id).join(",");
         if (sig === s.sig) return;
         s.sig = sig; s.items = new Map(all.map((x) => [x.id, x]));
-        ctx.setItems(all, { noun: "warnings", empty: "Zoom in to a region", sorts: [["Severity", (a, b) => b.sv - a.sv || a.ex - b.ex], ["Ends soon", (a, b) => a.ex - b.ex], ["Newest", (a, b) => b.ef - a.ef]] });
+        ctx.setItems(all, { noun: "warnings", empty: region ? "No warnings in view" : "Zoom in to a region", sorts: [["Severity", (a, b) => b.sv - a.sv || a.ex - b.ex], ["Ends soon", (a, b) => a.ex - b.ex], ["Newest", (a, b) => b.ef - a.ef]] });
       }
 
       /* ---- the list and the detail ---- */
       const SHORT = { 4: "Extreme", 3: "Severe", 2: "Moderate", 1: "Minor" };   // the list badge: the level spelled out
-      function item(a, ag, lic, url) {
+      function item(a, ag, lic, url, cc) {
         const t0 = a.on || a.ef, who = a.sd || ag, src = a.u || url, E2 = (x) => String(x == null ? "" : x);
+        const country = cc ? countryName(cc) : "";
         const rows = [["Severity", NAME[a.sv]]];
+        if (country) rows.push(["Country", country]);
         if (a.ar) rows.push(["Area", a.ar.length > 300 ? a.ar.slice(0, 299) + "…" : a.ar + (a.ap ? " (place approximate)" : "")]);
         if (t0) rows.push(["From", when(t0)]);
         rows.push(["Until", when(a.ex)], ["Issued by", who + (who !== ag && ag ? " (" + ag + ")" : "")]);
@@ -219,7 +238,7 @@
         if (lic) rows.push(["License", lic]);
         // the agency text and advice are long: full width under the rows (the detail's body)
         const body = [["Text", a.ds], ["Advice", a.in]].filter((x) => x[1]).map((x) => '<h3 class="lbl">' + E(x[0]) + '</h3><p class="long">' + E(E2(x[1])) + "</p>").join("");
-        return { id: a._id, lngLat: a.c, sv: a.sv, ex: a.ex, ef: a.ef || t0 || 0, badge: SHORT[a.sv], badgeColor: COL[a.sv], title: a.ev || a.hl || "Warning", sub: (a.ar || "").split(/[;,]/)[0].trim().slice(0, 40) + (a.ar ? " · " : "") + "until " + when(a.ex),
+        return { id: a._id, lngLat: a.c, sv: a.sv, ex: a.ex, ef: a.ef || t0 || 0, badge: SHORT[a.sv], badgeColor: COL[a.sv], title: a.ev || a.hl || "Warning", sub: (country ? country + " · " : "") + (a.ar || "").split(/[;,]/)[0].trim().slice(0, 40) + (a.ar ? " · " : "") + "until " + when(a.ex),
           detail: { title: a.ev || a.hl || "Warning", sub: a.hl && a.hl !== a.ev ? a.hl : "", rows, body, link: /^https?:\/\//.test(src || "") ? { href: src, label: "Official source" } : null } };
       }
       /** one warning opens its detail; several under one click are a short list first */
@@ -275,4 +294,6 @@
       if (s.show) s.show(false);
     },
   });
+  // for tools/warnings.test.mjs
+  if (typeof module !== "undefined" && module.exports) module.exports = { inRegion, regionOfSlug, countryName, REGIONS };
 })();

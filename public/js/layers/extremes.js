@@ -29,14 +29,14 @@ Earthdar.register({
 
     // what each page shows: the lists of the data file, their names, the value format, the colors (weak to strong) and the rows of a detail
     const K = {
-      hottest: { sets: [["model", "Model", "NOAA weather model, every place on land"], ["observed", "Stations", "Real thermometers at airports and weather stations"]], pick: (d, set) => d.hottest[set], f: "temp", c: ["#ffe08a", "#c4261d"], label: "Hottest",
+      hottest: { sets: [["model", "Forecast model", "NOAA weather model (GFS, 25 km grid), every place on land"], ["observed", "Stations", "Real thermometers at airports and weather stations"]], pick: (d, set) => d.hottest[set], f: "temp", c: ["#ffe08a", "#c4261d"], label: "Hottest",
         rows: (x, set) => (set === "observed" ? [["Measured", fmt.tempBoth(x.v)], x.dew != null ? ["Dew point", fmt.tempBoth(x.dew)] : null, ["Station", x.station + (x.elev != null ? " · " + fmt.len(x.elev) : "")], ["Reported", ago(Date.parse(x.time))]] : [["Model", fmt.tempBoth(x.v)], ["Terrain", fmt.len(x.elev)]]) },
-      coldest: { sets: [["model", "Model", "NOAA weather model, every place on land"], ["observed", "Stations", "Real thermometers at airports and weather stations"]], pick: (d, set) => d.coldest[set], f: "temp", c: ["#cfe6fb", "#2a3fa8"], label: "Coldest",
+      coldest: { sets: [["model", "Forecast model", "NOAA weather model (GFS, 25 km grid), every place on land"], ["observed", "Stations", "Real thermometers at airports and weather stations"]], pick: (d, set) => d.coldest[set], f: "temp", c: ["#cfe6fb", "#2a3fa8"], label: "Coldest",
         rows: (x, set) => (set === "observed" ? [["Measured", fmt.tempBoth(x.v)], x.dew != null ? ["Dew point", fmt.tempBoth(x.dew)] : null, ["Station", x.station + (x.elev != null ? " · " + fmt.len(x.elev) : "")], ["Reported", ago(Date.parse(x.time))]] : [["Model", fmt.tempBoth(x.v)], ["Terrain", fmt.len(x.elev)]]) },
-      windiest: { sets: [["land", "Land", "NOAA weather model over land"], ["sea", "Sea", "NOAA weather model over the oceans"], ["observed", "Stations", "Real anemometers: airports, mountains, offshore platforms"]], pick: (d, set) => d.windiest[set], f: "wind", c: ["#c9ecd0", "#0b5a37"], label: "Windiest",
+      windiest: { sets: [["land", "Land", "NOAA forecast model (GFS, 25 km grid) over land"], ["sea", "Sea", "NOAA forecast model (GFS, 25 km grid) over the oceans"], ["observed", "Stations", "Real anemometers: airports, mountains, offshore platforms"]], pick: (d, set) => d.windiest[set], f: "wind", c: ["#c9ecd0", "#0b5a37"], label: "Windiest",
         rows: (x, set) => (set === "observed" ? [["Wind", fmt.windBoth(x.v)], x.gust != null ? ["Gust", fmt.windBoth(x.gust)] : null, ["Station", x.station + (x.elev != null ? " · " + fmt.len(x.elev) : "")], ["Reported", ago(Date.parse(x.time))]] : [["Wind", fmt.windBoth(x.v)], ["Gust", fmt.windBoth(x.gust)]].concat(x.elev != null ? [["Terrain", fmt.len(x.elev)]] : [])) },
       rainiest: { sets: null, pick: (d) => d.rainiest.items, f: "rain", c: ["#c7e8d3", "#0c4a9e"], label: "Rainiest", rows: (x) => [["Rain, next 24 h", fmt.rainBoth(x.rain)], x.snow ? ["Of it snow", fmt.snowBoth(x.snow)] : null] },
-      snowiest: { sets: null, pick: (d) => d.snowiest.items, f: "snow", c: ["#dcdcf7", "#3b1a85"], label: "Snowiest", rows: (x) => [["Snow, next 24 h", fmt.snowBoth(x.snow)], ["Water in it", fmt.rainBoth(x.snow)], ["All precipitation", fmt.rainBoth(x.rain)]] },
+      snowiest: { sets: null, pick: (d) => d.snowiest.items, f: "snow", c: ["#dcdcf7", "#3b1a85"], label: "Snowiest", rows: (x) => [["Snow, next 24 h", fmt.snowBoth(x.snow)], ["Water in it", fmt.rainBoth(x.snow)], ["Precipitation", fmt.rainBoth(x.rain)]] },
       waves: { sets: null, pick: (d) => d.waves.items, f: "wave", c: ["#bfe1f5", "#0a3a7a"], label: "Highest waves",
         rows: (x) => [["Significant height", fmt.waveBoth(x.v)], ["Period", x.period + " s"], ["Coming from", compass(x.dir) + " (" + x.dir + "°)"]] },
       quakes: { sets: null, pick: (d) => d.quakes.items, f: "quake", c: ["#ffd000", "#a1000e"], label: "Biggest quakes",
@@ -63,6 +63,7 @@ Earthdar.register({
     [RING, DOTS, NUM, VAL].forEach((id) => map.setLayoutProperty(id, "visibility", "visible"));
     s.un = ctx.pointer(DOTS, (e) => ctx.openItem(e.features[0].properties.id));
 
+    const wrapLon = (x) => ((((x + 180) % 360) + 360) % 360) - 180;   // the map and the list agree on one longitude, whatever the file holds (0..360 or -180..180)
     function current() { return s.data ? (cfg.pick(s.data, s.set) || []) : []; }
     function itemsOf(list) {
       const vs = list.map((x) => x.v), lo = Math.min(...vs), hi = Math.max(...vs), span = hi - lo || 1;
@@ -75,9 +76,9 @@ Earthdar.register({
     function draw() {
       const list = current(), its = itemsOf(list);
       s.items = its;
-      map.getSource(SRC).setData({ type: "FeatureCollection", features: its.map((i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [i.x.lon, i.x.lat] }, properties: { rank: i.x.rank, color: i.color, ink: lum(i.color) > 0.55 ? "#000" : "#fff", value: i.value, id: i.id } })) });
+      map.getSource(SRC).setData({ type: "FeatureCollection", features: its.map((i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [wrapLon(i.x.lon), i.x.lat] }, properties: { rank: i.x.rank, color: i.color, ink: lum(i.color) > 0.55 ? "#000" : "#fff", value: i.value, id: i.id } })) });
       ctx.setItems(its.map((i) => ({
-        id: i.id, lngLat: [i.x.lon, i.x.lat], rank: i.x.rank, badge: i.value, badgeColor: i.color, title: i.x.rank + ". " + i.x.place, sub: i.x.where || (kind === "quakes" ? ago(i.x.time) : ""),
+        id: i.id, lngLat: [wrapLon(i.x.lon), i.x.lat], rank: i.x.rank, badge: i.value, badgeColor: i.color, title: i.x.rank + ". " + i.x.place, sub: i.x.where || (kind === "quakes" ? ago(i.x.time) : ""),
         detail: { title: i.x.place, sub: i.x.where || "", rows: cfg.rows(i.x, s.set).filter(Boolean).concat([["Position", pos(i.x)]]),
           body: kind === "quakes" && i.x.page ? '<a class="ext" href="' + E(i.x.page) + '">Earthquake page</a>' : "",
           link: kind === "quakes" && /^https:\/\//.test(i.x.url || "") ? { href: i.x.url, label: "USGS details" } : null },
@@ -117,7 +118,12 @@ Earthdar.register({
     // the map goes to the number one place and its detail opens (a phone keeps the map clear: the List tab opens the list)
     function pin() {
       const top = s.items[0]; if (!top) return;
-      if (!(s.hadView && !s.pinned)) map.flyTo({ center: [top.x.lon, top.x.lat], zoom: kind === "waves" || (kind === "windiest" && s.set === "sea") ? 2.6 : 3.4, duration: 1400 });
+      const to = [wrapLon(top.x.lon), top.x.lat];
+      if (!(s.hadView && !s.pinned)) {
+        map.flyTo({ center: to, zoom: kind === "waves" || (kind === "windiest" && s.set === "sea") ? 2.6 : 3.4, duration: 1400 });
+        // a fly that something else interrupts (the page's own opening view arriving late) leaves the map somewhere else than the popup: land on the place
+        map.once("moveend", () => { const c = map.getCenter(); if (Math.abs(wrapLon(c.lng - to[0])) > 8 || Math.abs(c.lat - to[1]) > 8) map.jumpTo({ center: to }); });
+      }
       s.pinned = true;
       if (window.innerWidth > 900) ctx.openItem(top.id, { move: false });
     }

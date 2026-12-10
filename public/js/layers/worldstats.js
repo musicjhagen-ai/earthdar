@@ -111,9 +111,13 @@
         ctx.detail({ lngLat: ll, key: "currency-map:" + r.iso, title: r.n, sub: code ? name + " · " + code : name, rows: rateRows(code).concat([["Source", "ISO 4217; European Central Bank"]]), render: code && C.currencies[code].ecb ? converter(code) : (code ? converter(null) : undefined), fly: false });
       };
       const m = counted(s, mount(ctx, { id: "currency-map", dim: 0.18, attribution: "Map: " + NE + ", rates: European Central Bank", paint: (r) => colorOf(codeOf(r.iso)), inGroup: (r, k) => groupOf(codeOf(r.iso)) === k, open }, recs));
-      const items = recs.map((r) => { const code = codeOf(r.iso); return { id: "currency-map:" + r.iso, lngLat: r.at, badge: code || "-", badgeColor: colorOf(code), title: r.n, sub: code ? nameOf(code) : C.none[r.iso] || "No currency", detail: () => { const c = code, name = c ? nameOf(c) : C.none[r.iso] || "No currency of its own"; return { lngLat: r.at, key: "currency-map:" + r.iso, title: r.n, sub: c ? name + " · " + c : name, rows: rateRows(c).concat([["Source", "ISO 4217; European Central Bank"]]), render: c ? converter(c) : undefined, fly: false }; }, code: code || "~" }; });
-      ctx.setItems(items, { noun: "countries", empty: "Nothing here", sorts: [["Name", (a, b) => a.title.localeCompare(b.title)], ["Code", (a, b) => a.code.localeCompare(b.code) || a.title.localeCompare(b.title)]] });
-      s.bar = ctx.filters([{ key: "g", label: "Currency group", value: "all", options: [["all", "All"], ["eur", "Euro", { color: CUR_COL.EUR }], ["usd", "US dollar", { color: CUR_COL.USD }], ["cfa", "CFA franc", { color: CUR_COL.XOF }], ["shared", "Shared", { color: SHARED }], ["own", "Own currency", { color: OWN }]], onChange: (v) => m.refresh(v) }], { readout: true });
+      const rateSub = (code, base) => (FX && code !== base && C.currencies[code].ecb && cross(code, base) ? " · 1 " + code + " = " + sig(cross(code, base)) + " " + base : "");
+      const mkItems = (base) => recs.map((r) => { const code = codeOf(r.iso); return { id: "currency-map:" + r.iso, lngLat: r.at, badge: code || "-", badgeColor: colorOf(code), title: r.n, sub: code ? nameOf(code) + rateSub(code, base) : C.none[r.iso] || "No currency", detail: () => { const c = code, name = c ? nameOf(c) : C.none[r.iso] || "No currency of its own"; return { lngLat: r.at, key: "currency-map:" + r.iso, title: r.n, sub: c ? name + " · " + c : name, rows: rateRows(c).concat([["Source", "ISO 4217; European Central Bank"]]), render: c ? converter(c) : undefined, fly: false }; }, code: code || "~" }; });
+      let base = ctx.store.get("currency.base", "USD"); if (!["USD", "EUR", "GBP", "JPY", "AUD", "CAD"].includes(base)) base = "USD";
+      const setList = () => ctx.setItems(mkItems(base), { noun: "countries", empty: "Nothing here", sorts: [["Name", (a, b) => a.title.localeCompare(b.title)], ["Code", (a, b) => a.code.localeCompare(b.code) || a.title.localeCompare(b.title)]] });
+      setList();
+      s.bar = ctx.filters([{ key: "g", label: "Currency group", value: "all", options: [["all", "All"], ["eur", "Euro", { color: CUR_COL.EUR }], ["usd", "US dollar", { color: CUR_COL.USD }], ["cfa", "CFA franc", { color: CUR_COL.XOF }], ["shared", "Shared", { color: SHARED, title: "A currency used by several countries, other than the euro, US dollar and CFA franc" }], ["own", "Own currency", { color: OWN }]], onChange: (v) => m.refresh(v) },
+        { key: "base", label: "Rates in the list", value: base, options: ["USD", "EUR", "GBP", "JPY", "AUD", "CAD"].map((c) => [c, c]), onChange: (v) => { base = v; ctx.store.set("currency.base", v); setList(); } }], { readout: true });
       s.bar.readout(fx ? "ECB rates of " + dayText(fx.date) : "Rates unavailable", "European Central Bank euro foreign exchange reference rates");
       if (!fx) ctx.notice("Exchange rates are unavailable right now");
     },
@@ -139,17 +143,18 @@
       const vsUs = (v) => v === 100 ? "Same as the US" : Math.abs(v - 100).toFixed(0) + "% " + (v < 100 ? "cheaper" : "pricier") + " than the US";
       const detail = (r, ll) => { const d = D[r.iso]; return { lngLat: ll, key: "cost-of-living-world:" + r.iso, title: r.n, sub: d.v.toFixed(1) + " (US = 100) · #" + rk[r.iso] + " of " + N, rows: [["Prices vs the US", d.v.toFixed(1) + " (US = 100)"], ["Against the US", vsUs(d.v)], ["Rank", "#" + rk[r.iso] + " of " + N + " (1 = priciest)"], ["Data year", String(d.y)], ["Source", "World Bank, WDI (CC BY 4.0)"]], link: { href: W.url, label: "World Bank" }, fly: false }; };
       counted(s, mount(ctx, { id: "cost-of-living-world", dim: 0.18, attribution: 'Map: ' + NE + ', data: <a href="' + W.url + '" target="_blank" rel="noopener">World Bank</a> (CC BY 4.0)', paint: (r) => colorOf(D[r.iso].v), inGroup: () => true, open: (r, ll) => ctx.detail(detail(r, ll)) }, recs));
-      ctx.setItems(recs.map((r) => ({ id: "cost-of-living-world:" + r.iso, lngLat: r.at, badge: String(rk[r.iso]), badgeColor: colorOf(D[r.iso].v), title: r.n, sub: D[r.iso].v.toFixed(1) + " · " + D[r.iso].y, detail: () => detail(r, r.at), d: D[r.iso], rank: rk[r.iso] })),
+      ctx.setItems(recs.map((r) => ({ id: "cost-of-living-world:" + r.iso, lngLat: r.at, badge: String(rk[r.iso]), badgeColor: colorOf(D[r.iso].v), title: r.n, sub: D[r.iso].v.toFixed(1) + " (US = 100) · prices of " + D[r.iso].y, detail: () => detail(r, r.at), d: D[r.iso], rank: rk[r.iso] })),
         { noun: "countries", empty: "Nothing here", sorts: [["Rank", (a, b) => a.rank - b.rank || a.title.localeCompare(b.title)], ["Name", (a, b) => a.title.localeCompare(b.title)]] });
       s.bar = ctx.filters([], { readout: true });
-      s.bar.readout("US = 100", "Price level of household consumption against the US, World Bank");
-      s.legend = ctx.legend({ key: "cost-of-living-world", lo: lo.toFixed(0), hi: hi.toFixed(0), grad });
+      s.bar.readout("Price index, US = 100", "Price level of household consumption against the US, World Bank");
+      s.legend = ctx.legend({ key: "cost-of-living-world", lo: lo.toFixed(0) + " index", hi: hi.toFixed(0) + " (US = 100)", grad });
     },
     off(ctx) { teardown(ctx); },
   });
 
   /* ---------------- US travel advisories ---------------- */
   const LEVEL_COL = { 1: "#34a08a", 2: "#f2c744", 3: "#ef8a2b", 4: "#c8281e" };
+  const LEVEL_SHORT = { 1: "Normal", 2: "Caution", 3: "Reconsider", 4: "Do not travel" };
   const LEVEL_TXT = { 1: "Exercise Normal Precautions", 2: "Exercise Increased Caution", 3: "Reconsider Travel", 4: "Do Not Travel" };
   E.register({
     id: "travel-advisories", cat: "earth", label: "Travel Advisories", title: "Travel Advisories", kind: "overlay", help: "The US government's travel advice, level 1 to 4: click a country for the advisory",
@@ -178,7 +183,8 @@
       ctx.setItems(withAdv.map((r) => ({ id: "travel-advisories:" + r.iso, lngLat: r.at, badge: String(lvl(r)), badgeColor: LEVEL_COL[lvl(r)], badgeText: lvl(r) === 1 || lvl(r) === 4 ? "#fff" : "#000", title: r.n, sub: LEVEL_TXT[lvl(r)] + (by[r.iso].main.date ? " · " + dayText(by[r.iso].main.date) : ""), detail: () => detail(r, r.at), level: lvl(r), date: by[r.iso].main.date })),
         { noun: "countries", empty: "Nothing here", sorts: [["Level", (a, b) => b.level - a.level || a.title.localeCompare(b.title)], ["Name", (a, b) => a.title.localeCompare(b.title)], ["Issued", (a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title)]] });
       const count = (k) => withAdv.filter((r) => String(lvl(r)) === k).length;
-      s.bar = ctx.filters([{ key: "lv", label: "Advisory level", value: "all", options: [["all", "All"]].concat([1, 2, 3, 4].map((n) => [String(n), "Level " + n, { color: LEVEL_COL[n], title: LEVEL_TXT[n] + ": " + count(String(n)) + " countries" }])), onChange: (v) => m.refresh(v) }], { readout: true });
+      s.bar = ctx.filters([{ key: "lv", label: "Advisory level", value: "all", options: [["all", "All"]].concat([1, 2, 3, 4].map((n) => [String(n), n + " " + LEVEL_SHORT[n], { color: LEVEL_COL[n], title: "Level " + n + ", " + LEVEL_TXT[n] + ": " + count(String(n)) + " countries" }])), onChange: (v) => m.refresh(v) }], { readout: true });
+      s.legend = ctx.legend({ key: "travel-advisories", lo: "1 Normal", hi: "4 Do not travel", grad: "linear-gradient(90deg," + [1, 2, 3, 4].map((n, i) => LEVEL_COL[n] + " " + i * 25 + "%," + LEVEL_COL[n] + " " + (i + 1) * 25 + "%").join(",") + ")" });
       s.bar.readout("US State Dept", "US government travel advice, updated " + dayText(A.updated));
     },
     off(ctx) { teardown(ctx); },

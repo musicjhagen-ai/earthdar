@@ -128,7 +128,7 @@
       const root = el("div", "sect gt"), pb = placeBox(map, (p) => set(p.lat, p.lon, p, true));
       const list = kvList([["Latitude", "lat", 1], ["Longitude", "lon", 1], ["Lat, lng", "ll", 1], ["Lat DMS", "latd", 1], ["Lng DMS", "lond", 1]]);
       root.appendChild(pb.node); root.appendChild(list);
-      const open = () => ctx.panel.open({ title: "Latitude Longitude", node: root, fly: false });
+      const open = () => ctx.panel.open({ title: "Latitude and Longitude", node: root, fly: false });
       function set(lat, lon, from, fit) {
         lon = G.normLon(lon);
         map.getSource("gt-pin").setData(fc([pt(lon, lat)]));
@@ -170,9 +170,9 @@
       });
       const tools = el("div", "row"), swap = el("button", "", "Swap"), clear = el("button", "", "Clear");
       swap.type = clear.type = "button"; tools.appendChild(swap); tools.appendChild(clear); root.appendChild(tools);
-      const out = kvList([["Miles", "mi", 1], ["Kilometers", "km", 1], ["Flight time", "ft"], ["Bearing", "br"]]);
+      const out = kvList([["Miles", "mi", 1], ["Kilometers", "km", 1], ["Nautical miles", "nm", 1], ["Flight time", "ft"], ["Bearing", "br"]]);
       out.hidden = true; root.appendChild(out);
-      const open = () => ctx.panel.open({ title: "City Distance", node: root, fly: false });
+      const open = () => ctx.panel.open({ title: "Distance Between Cities", node: root, fly: false });
       function draw(fit) {
         const feats = [], pts = [];
         ["A", "B"].forEach((k) => { if (P[k]) { pts.push(P[k]); feats.push(pt(G.normLon(P[k].lon), P[k].lat, { t: k })); } });
@@ -180,7 +180,7 @@
         if (pts.length === 2) {
           const a = P.A, b = P.B, km = G.haversineKm(a.lat, a.lon, b.lat, b.lon), mi = km / G.KM_PER_MI, br = G.bearing(a.lat, a.lon, b.lat, b.lon), mins = G.flightMinutes(km), parts = G.greatCircleLine(a, b, 1);
           map.getSource("gt-dist-line").setData({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: parts } });
-          out._v.mi.textContent = nf(mi) + " mi"; out._v.km.textContent = nf(km) + " km";
+          out._v.mi.textContent = nf(mi) + " mi"; out._v.km.textContent = nf(km) + " km"; out._v.nm.textContent = nf(km / 1.852) + " nmi";
           out._v.ft.textContent = "about " + Math.floor(mins / 60) + " h " + String(mins % 60).padStart(2, "0") + " min";
           out._v.br.textContent = nf(br) + "° " + G.compass(br);
           out.hidden = false;
@@ -202,7 +202,13 @@
       });
       map.getCanvas().style.cursor = "crosshair";
       open();
-      cities(ctx).catch(() => {});
+      // an example at once (New York to London) unless a point was already set
+      cities(ctx).then((all) => {
+        if (!ctx.isOn() || P.A || P.B) return;
+        const big = (n, cc) => all.filter((c) => c.name === n && c.cc === cc).sort((a, b) => (b.pop || 0) - (a.pop || 0))[0];
+        const a = big("New York City", "US"), b = big("London", "GB");
+        if (a && b) { P.A = { lat: a.lat, lon: a.lon }; P.B = { lat: b.lat, lon: b.lon }; rows.A.box.value = a.label; rows.B.box.value = b.label; draw(true); }
+      }).catch(() => {});
     },
     off(ctx) { if (ctx.state.un) ctx.state.un(); const m = ctx.map; m.getCanvas().style.cursor = ""; show(m, ["gt-dist-line", "gt-dist-dot", "gt-dist-label"], false); ["gt-dist-line", "gt-dist-pts"].forEach((i) => m.getSource(i) && m.getSource(i).setData(fc([]))); ctx.panel.close(); },
   });
@@ -219,7 +225,7 @@
         Object.assign({ id: "gt-anti-label", filter: ["==", ["geometry-type"], "Point"] }, label(map))]);
       show(map, ["gt-anti-line", "gt-anti-dot", "gt-anti-label"], true);
       const root = el("div", "sect gt"), pb = placeBox(map, (p) => set(p.lat, p.lon, true));
-      const here = kvList([["Latitude", "lat", 1], ["Longitude", "lon", 1], ["Is", "is"]]), there = kvList([["Latitude", "lat", 1], ["Longitude", "lon", 1], ["Is", "is"]]);
+      const here = kvList([["Latitude", "lat", 1], ["Longitude", "lon", 1], ["Located in", "is"]]), there = kvList([["Latitude", "lat", 1], ["Longitude", "lon", 1], ["Located in", "is"]]);
       const h1 = el("h3", "", "Point"), h2 = el("h3", "", "Antipode"), go = el("button", "", "Go to antipode"); go.type = "button";
       const gw = el("div", "row"); gw.appendChild(go);
       root.appendChild(pb.node); root.appendChild(h1); root.appendChild(here); root.appendChild(h2); root.appendChild(there); root.appendChild(gw);
@@ -240,6 +246,7 @@
       s.un = clickable(map, (e) => { pb.bad(""); pb.box.value = ""; set(e.lngLat.lat, e.lngLat.lng, false); });
       map.getCanvas().style.cursor = "crosshair";
       open();
+      { const c = map.getCenter(); set(c.lat, c.lng, false); }   // both points at once, at the middle of the map; a click moves them
     },
     off(ctx) { if (ctx.state.un) ctx.state.un(); const m = ctx.map; m.getCanvas().style.cursor = ""; show(m, ["gt-anti-line", "gt-anti-dot", "gt-anti-label"], false); m.getSource("gt-anti") && m.getSource("gt-anti").setData(fc([])); ctx.panel.close(); },
   });
@@ -298,6 +305,7 @@
         copies.push({ id: ++seq, name: c.name, area: c.area, color: COLORS[(seq - 1) % COLORS.length], polys, c: G.meanVec(all), M: G.IDENTITY.slice() });
         paint(); render(); if (!ctx.panel.isOpen()) open();
       };
+      { const k = sh.findIndex((c) => c.name === "Australia"); if (k >= 0 && !copies.length) add(k); }   // one country in place, so the page is not empty
       const vec = (ll) => G.toVec(ll.lat, ll.lng);
       let guard = false;
       const down = (e) => {

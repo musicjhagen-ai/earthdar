@@ -51,7 +51,8 @@
   const fmtH = (m) => { const v = m * G.unit.factor("alt"); return (v < 10 ? nf(v, 1) : nf(v, 0)) + " " + G.unit.label("alt"); };
 
   /* ---------- color ramps (display units: meters, seconds) ---------- */
-  const HS = [[0, 205, 232, 246, 0], [0.25, 175, 222, 240, 110], [0.75, 120, 200, 230, 170], [1.5, 60, 160, 220, 205], [2.5, 40, 115, 205, 225], [4, 70, 80, 195, 238], [6, 120, 55, 180, 245], [8, 180, 45, 150, 249], [11, 220, 55, 95, 252], [15, 235, 90, 45, 254], [20, 140, 20, 40, 255]];
+  // wave height: the top is 9 m (30 ft), not 20 m: typical open-ocean seas of 1 to 4 m used to sit in the palest third and the map read as empty
+  const HS = [[0, 205, 232, 246, 0], [0.2, 150, 210, 240, 120], [0.5, 100, 185, 235, 170], [1, 50, 150, 225, 205], [2, 40, 110, 210, 225], [3, 80, 90, 200, 238], [4.5, 130, 60, 185, 246], [6, 190, 50, 150, 250], [7.5, 230, 70, 90, 253], [9, 150, 20, 50, 255]];
   const TP = [[0, 235, 240, 190, 120], [4, 215, 232, 170, 160], [7, 140, 212, 170, 195], [10, 60, 180, 195, 220], [13, 50, 130, 215, 232], [16, 80, 90, 205, 240], [19, 130, 60, 185, 246], [22, 190, 45, 145, 250], [26, 150, 20, 60, 254]];
 
   /** Painter for the raster of a wave product: component `chan` colored by `ramp`; a pixel is painted where the weight of the wet nodes around it is at least a half (smooth coast, no blocks). */
@@ -108,7 +109,7 @@
     const later = () => { if (!lay) lay = requestAnimationFrame(layout); };
     function draw(t) {
       g2.clearRect(0, 0, cw, ch);
-      g2.lineCap = "round"; g2.lineWidth = 1.6;
+      g2.lineCap = "round"; g2.lineWidth = 2;
       for (const q of glyphs) {
         const hl = 5 + Math.min(7, q.hs * 1.6), nx = -q.uy, ny = q.ux;
         if (REDUCED) {   // still arrows
@@ -129,7 +130,12 @@
   const flowExtra = (shared) => (ctx) => { const f = flow(ctx, shared); return { update: () => f.refresh(), off: () => f.off() }; };
 
   /* ---------- the three fields ---------- */
-  const heightLegend = (ramp) => () => ({ stops: ramp, text: (v) => nf(v * G.unit.factor("alt"), 0), unit: G.unit.label("alt") });
+  const heightLegend = (ramp) => () => legendOf(ramp, G.unit.label("alt"), G.unit.factor("alt"));
+  /** height legend: the last number carries "+" and the unit button reads "ft | m" (active unit first) */
+  function legendOf(ramp, unit, factor) {
+    const top = ramp[ramp.length - 1][0];
+    return { stops: ramp, text: (v) => nf(v * factor, 0) + (v >= top ? "+" : ""), unit: unit === "ft" ? "ft | m" : "m | ft" };
+  }
   const stW = { grid: null, min: 0 }, stS = { grid: null, min: 0 }, stP = { grid: null, min: 0 };
   const waveText = (w, withHs) => (w ? (withHs ? fmtH(w.hs) + " at " + nf(w.tp, 0) + " s<br>" : nf(w.tp, 0) + " s<br>") + fromText(w.dir) : "No wave data here");
 
@@ -143,11 +149,12 @@
     id: "swell", cat: "ocean", label: "Swell", help: "Height, period and direction of each swell train and of the local wind waves (NOAA WaveWatch III forecast)",
     opacity: 0.85, unitKey: "alt", ramp: HS, extra: flowExtra(stS), legend: heightLegend(HS),
     popup: (v, ex, vals, ll) => waveText(stS.grid && waveAt(stS.grid, ll.lng, ll.lat), true),
+    modeLabel: "Swell",
     modes: [
-      { key: "s1", label: "Swell 1", prod: "swell1", title: "Swell 1", paint: painter(0, HS, 0.15, stS) },
-      { key: "s2", label: "Swell 2", prod: "swell2", title: "Swell 2", paint: painter(0, HS, 0.15, stS) },
-      { key: "s3", label: "Swell 3", prod: "swell3", title: "Swell 3", paint: painter(0, HS, 0.15, stS) },
-      { key: "ww", label: "Wind Waves", prod: "windwave", title: "Wind Waves", paint: painter(0, HS, 0.15, stS) },
+      { key: "s1", label: "Primary swell", tip: "The strongest of the three swell trains: the wave group that carries the most energy", prod: "swell1", title: "Primary swell", paint: painter(0, HS, 0.15, stS) },
+      { key: "s2", label: "Secondary swell", tip: "The second swell train, usually from another storm and direction", prod: "swell2", title: "Secondary swell", paint: painter(0, HS, 0.15, stS) },
+      { key: "s3", label: "Tertiary swell", tip: "The third swell train, the weakest of the three", prod: "swell3", title: "Tertiary swell", paint: painter(0, HS, 0.15, stS) },
+      { key: "ww", label: "Wind waves", tip: "Short, choppy waves raised by the local wind", prod: "windwave", title: "Wind waves", paint: painter(0, HS, 0.15, stS) },
     ],
   });
   G.field({
@@ -192,26 +199,37 @@
     return clamp(Math.round(s), 1, 5);
   }
   const kvHtml = (rows) => '<dl class="kv">' + rows.map((r) => "<dt>" + E.esc(r[0]) + "</dt><dd>" + E.esc(r[1]) + "</dd>").join("") + "</dl>";
-  /** the surf report as the body of the side panel: score, the swells, wind, tide */
-  async function surfReport(man, ll) {
-    const idx = G.clock.members.length ? G.clock.idx : nowIdx(man);
+  /** the wave grids of one forecast hour, as the surf report and the score list read them */
+  async function surfGrids(man, idx) {
     const grid = async (p) => (man.products[p] ? G.getFrame(man, p, G.frameFor(man, p, idx)) : null);
     const [gw, g1, g2, g3, gww, gwind] = await Promise.all(["wave", "swell1", "swell2", "swell3", "windwave", "wvwind"].map(grid));
-    if (!gw) return '<p class="sub empty">Wave data is not available right now</p>';
-    const sea = seaNear(gw, ll.lng, ll.lat);
-    if (!sea || sea.km > 280) return '<p class="sub empty">No sea in the wave model near this spot</p>';
+    return { gw, g1, g2, g3, gww, gwind };
+  }
+  /** what the model says at a spot: the nearest sea node, the swell trains, wind waves, wind and the 1 to 5 score. sea = null when the spot is far from any model sea. */
+  function readSpot(gr, ll) {
+    const sea = gr.gw && seaNear(gr.gw, ll.lng, ll.lat);
+    if (!sea || sea.km > 280) return { sea: null };
     const at = (g) => { if (!g) return null; const o = (sea.j * g.nx + sea.i) * 3; return g.d[o] > 0.05 ? { hs: g.d[o], tp: g.d[o + 1], dir: g.d[o + 2] } : null; };
-    const swells = [at(g1), at(g2), at(g3)].filter(Boolean).sort((a, b) => b.hs * b.hs * b.tp - a.hs * a.hs * a.tp), ww = at(gww), main = swells[0] || null;
+    const swells = [at(gr.g1), at(gr.g2), at(gr.g3)].filter(Boolean).sort((a, b) => b.hs * b.hs * b.tp - a.hs * a.hs * a.tp), ww = at(gr.gww), main = swells[0] || null;
     let wind = null;
-    if (gwind) {
-      const o = (sea.j * gwind.nx + sea.i) * 2, u = gwind.d[o], v = gwind.d[o + 1], speed = Math.hypot(u, v), from = (270 - Math.atan2(v, u) / RAD + 360) % 360;
+    if (gr.gwind) {
+      const g = gr.gwind, o = (sea.j * g.nx + sea.i) * 2, u = g.d[o], v = g.d[o + 1], speed = Math.hypot(u, v), from = (270 - Math.atan2(v, u) / RAD + 360) % 360;
       wind = { speed, from, on: sea.facing == null ? 0 : speed * Math.cos((from - sea.facing) * RAD) };
       wind.kind = sea.facing == null || speed < 1.5 ? "" : wind.on > speed * 0.5 ? ", onshore" : wind.on < -speed * 0.5 ? ", offshore" : ", cross-shore";
     }
-    const sc = score(main, wind), pips = [1, 2, 3, 4, 5].map((k) => "<i" + (k <= sc ? ' class="on"' : "") + "></i>").join("");
+    return { sea, swells, ww, main, wind, sc: score(main, wind) };
+  }
+  /** the surf report as the body of the side panel: score, the swells, wind, tide */
+  async function surfReport(man, ll) {
+    const idx = G.clock.members.length ? G.clock.idx : nowIdx(man);
+    const gr = await surfGrids(man, idx);
+    if (!gr.gw) return '<p class="sub empty">Wave data is not available right now</p>';
+    const r = readSpot(gr, ll);
+    if (!r.sea) return '<p class="sub empty">No sea in the wave model near this spot</p>';
+    const { sea, swells, ww, main, wind, sc } = r, pips = [1, 2, 3, 4, 5].map((k) => "<i" + (k <= sc ? ' class="on"' : "") + "></i>").join("");
     const rows = [];
-    if (main) rows.push(["Swell", fmtH(main.hs) + " at " + nf(main.tp, 0) + " s " + fromText(main.dir)]);
-    if (swells[1]) rows.push(["Second", fmtH(swells[1].hs) + " at " + nf(swells[1].tp, 0) + " s " + fromText(swells[1].dir)]);
+    if (main) rows.push(["Primary swell", fmtH(main.hs) + " at " + nf(main.tp, 0) + " s " + fromText(main.dir)]);
+    if (swells[1]) rows.push(["Secondary swell", fmtH(swells[1].hs) + " at " + nf(swells[1].tp, 0) + " s " + fromText(swells[1].dir)]);
     if (ww && ww.hs >= 0.3) rows.push(["Wind waves", fmtH(ww.hs) + " at " + nf(ww.tp, 0) + " s"]);
     if (!rows.length) rows.push(["Swell", "Flat: under 0.3 m"]);
     if (wind) rows.push(["Wind", G.fmt.speed(wind.speed) + " " + fromText(wind.from) + wind.kind]);
@@ -221,6 +239,10 @@
     return '<span class="oc-score" title="' + SCORE_HELP + '"><span class="oc-pips">' + pips + "</span>" + sc + "/5</span>" + kvHtml(rows) +
       '<span class="oc-foot">' + E.esc(when) + " · model point " + Math.round(sea.km) + " km away</span>";
   }
+  const SURF_REGIONS = [["uk", "UK and Ireland", [-11, 49.5, 2, 56]], ["eu", "Europe", [-12, 35, 30, 60]], ["jp", "Japan", [128, 30, 146, 45]], ["au", "Australia", [112, -40, 155, -10]], ["us", "United States", [-126, 24, -66, 50]], ["hi", "Hawaii", [-161, 18.5, -154, 22.5]]];
+  const SCORE_MINS = [["0", "Any score"], ["3", "3 and up", "Spots scoring 3 out of 5 or better"], ["4", "4 and up", "Spots scoring 4 out of 5 or better"]];
+  const scoreColor = (sc) => (sc >= 4 ? "#16a34a" : sc === 3 ? "#58c47a" : sc > 0 ? "#a8cfb5" : "#2fb457");
+  const scoreWord = (sc) => ["", "Poor", "Poor to fair", "Fair", "Good", "Epic"][sc] || "";
 
   E.register({
     id: "surf", cat: "ocean", label: "Surf Spots", title: "Surf Spots and Surf Forecast", kind: "points", help: "Surf spots from OpenStreetMap: click one for swell, wind and tide",
@@ -228,14 +250,16 @@
       const map = ctx.map, s = ctx.state;
       let data; try { data = await ctx.getJSON("/data/static/surf-spots.json"); } catch (e) { ctx.notice("Surf spots are not available right now"); return; }
       if (!ctx.isOn() || s.dead) return;
-      map.addSource("surf", { type: "geojson", cluster: true, clusterRadius: 44, clusterMaxZoom: 8, attribution: SURF_ATTR,
-        data: { type: "FeatureCollection", features: data.s.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[0], r[1]] }, properties: { n: r[2] } })) } });
+      const spots = data.s.map((r) => ({ lon: r[0], lat: r[1], name: r[2] || "", sc: 0 }));   // sc = today's model score 1 to 5 (0 until the wave data is read)
+      s.min = Number(ctx.store.get("surf.min", "0")) || 0; if (![0, 3, 4].includes(s.min)) s.min = 0;
+      const fc = () => ({ type: "FeatureCollection", features: spots.map((p, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [p.lon, p.lat] }, properties: { n: p.name, i, sc: p.sc } })).filter((f) => !s.min || f.properties.sc >= s.min) });
+      map.addSource("surf", { type: "geojson", cluster: true, clusterRadius: 44, clusterMaxZoom: 8, attribution: SURF_ATTR, data: fc() });
       map.addLayer({ id: "surf-clusters", type: "circle", source: "surf", filter: ["has", "point_count"],
         paint: { "circle-color": "#2fb457", "circle-opacity": 0.9, "circle-stroke-color": "#000", "circle-stroke-width": 1, "circle-radius": ["step", ["get", "point_count"], 11, 10, 14, 50, 18, 250, 23] } });
       map.addLayer({ id: "surf-count", type: "symbol", source: "surf", filter: ["has", "point_count"],
         layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-allow-overlap": true }, paint: { "text-color": "#000" } });
       map.addLayer({ id: "surf-spots", type: "circle", source: "surf", filter: ["!", ["has", "point_count"]],
-        paint: { "circle-color": "#2fb457", "circle-stroke-color": "#000", "circle-stroke-width": 1.2, "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 3.5, 8, 6, 12, 8] } });
+        paint: { "circle-color": ["step", ["get", "sc"], "#2fb457", 1, "#a8cfb5", 3, "#58c47a", 4, "#16a34a"], "circle-stroke-color": "#000", "circle-stroke-width": 1.2, "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 3.5, 8, 6, 12, 8] } });
       map.addLayer({ id: "surf-names", type: "symbol", source: "surf", minzoom: 9, filter: ["all", ["!", ["has", "point_count"]], ["!=", ["get", "n"], ""]],
         layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true }, paint: { "text-color": "#000", "text-halo-color": "#eaf6ff", "text-halo-width": 1.4 } });
       const un1 = ctx.pointer("surf-clusters", async (e) => {
@@ -251,12 +275,62 @@
         try { html = await surfReport(await G.manifest(), ll); } catch (err) { console.error(err); html = '<p class="sub empty">The surf report is not available right now</p>'; }
         if (my === seq) open(html);
       });
-      s.un = () => { un1(); un2(); };
+
+      // today's score of every spot (639 spots: cheap), re-read when the forecast clock moves; the Score filter and the list use it
+      let scoredAt = -1, busy = false, sig = "", timer = 0;
+      const push = () => {
+        timer = 0;
+        const pts = []; spots.forEach((p, i) => { if (p.sc && (!s.min || p.sc >= s.min)) pts.push({ lat: p.lat, lon: p.lon, i }); });
+        const v = nearView(map, pts, 60), key = v.list.map((x) => pts[x.i].i).join(",") + "|" + scoredAt + "|" + s.min;
+        if (key === sig) return; sig = key;
+        const items = v.list.map((x, n) => {
+          const i = pts[x.i].i, p = spots[i];
+          return { id: "surf" + i, lngLat: [p.lon, p.lat], d: n, sc: p.sc, badge: p.sc + "/5", badgeColor: scoreColor(p.sc), title: p.name || "Surf spot", sub: scoreWord(p.sc) + " today",
+            detail: () => ({ title: p.name || "Surf spot", key: "surf" + i, render: (el) => { el.innerHTML = '<div class="oc-body"><p class="sub">Loading</p></div>'; G.manifest().then((m) => surfReport(m, { lng: p.lon, lat: p.lat })).then((h) => { el.innerHTML = '<div class="oc-body">' + h + "</div>"; }, () => { el.innerHTML = '<p class="sub empty">The surf report is not available right now</p>'; }); } }) };
+        });
+        ctx.setItems(items, { noun: v.all > 60 ? "spots near center" : "spots in view", empty: "No surf spots at this score here", sorts: [["Best", (a, b) => (b.sc - a.sc) || (a.d - b.d)], ["Nearest", (a, b) => a.d - b.d]] });
+      };
+      const later = () => { if (!timer) timer = setTimeout(push, 250); };
+      async function rescore() {
+        if (busy) return; busy = true;
+        try {
+          const man = await G.manifest(), idx = G.clock.members.length ? G.clock.idx : nowIdx(man);
+          if (idx === scoredAt) return;
+          const gr = await surfGrids(man, idx);
+          if (!gr.gw || !ctx.isOn() || s.dead) return;
+          spots.forEach((p) => { const r = readSpot(gr, { lng: p.lon, lat: p.lat }); p.sc = r.sea ? r.sc : 0; });
+          scoredAt = idx; const src = map.getSource("surf"); if (src) src.setData(fc()); later();
+        } catch (err) { /* the layer works without scores */ } finally { busy = false; }
+      }
+      rescore(); s.poll = setInterval(rescore, 1500);
+      map.on("moveend", later);
+      s.filters = ctx.filters([
+        { key: "score", label: "Surf score today, 1 to 5", value: String(s.min), options: SCORE_MINS.map((o) => [o[0], o[1], o[2] ? { title: o[2] } : undefined]),
+          onChange: (v) => { s.min = Number(v); ctx.store.set("surf.min", v); const src = map.getSource("surf"); if (src) src.setData(fc()); sig = ""; later(); } },
+        { key: "go", label: "Go to a coast", value: "", options: SURF_REGIONS.map((r) => [r[0], r[1]]),
+          onChange: (v) => { const r = SURF_REGIONS.find((x) => x[0] === v); if (r) map.fitBounds([[r[2][0], r[2][1]], [r[2][2], r[2][3]]], { padding: 40, maxZoom: 6 }); s.filters.set("go", ""); } },
+      ]);
+      s.un = () => { un1(); un2(); map.off("moveend", later); clearInterval(s.poll); clearTimeout(timer); };
     },
     off(ctx) {
-      const map = ctx.map; ctx.state.dead = true; if (ctx.state.un) ctx.state.un();
+      const map = ctx.map; ctx.state.dead = true; if (ctx.state.un) ctx.state.un(); if (ctx.state.filters) ctx.state.filters.remove();
       for (const id of ["surf-names", "surf-spots", "surf-count", "surf-clusters"]) if (map.getLayer(id)) map.removeLayer(id);
       if (map.getSource("surf")) map.removeSource("surf");
     },
   });
+
+  /** the spots nearest to the center of the view (pts: { lat, lon }), at most cap: { all, list: [{ i, d }] } (i = index in pts) */
+  function nearView(map, pts, cap) {
+    const b = map.getBounds(), c = map.getCenter(), w = b.getWest(), e = b.getEast(), so = b.getSouth(), n = b.getNorth(), wide = e - w >= 360 || map.getZoom() < 1.5, out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i]; if (p.lat < so || p.lat > n) continue;
+      if (!wide) { const dx = (((p.lon - w) % 360) + 360) % 360; if (dx > ((e - w) % 360 || 360)) continue; }
+      const dx = (((p.lon - c.lng + 540) % 360) - 180) * Math.cos(c.lat * RAD), dy = p.lat - c.lat;
+      out.push({ i, d: dx * dx + dy * dy });
+    }
+    out.sort((a, b) => a.d - b.d);
+    return { all: out.length, list: out.slice(0, cap) };
+  }
+  // for tools/w3-ocean-air.test.mjs
+  if (typeof module !== "undefined" && module.exports) module.exports = { legendOf, HS, score, scoreColor, scoreWord };
 })();

@@ -80,7 +80,15 @@
      1. HF spots: PSK Reporter reception reports of the last hour, one band at a time
      ====================================================================================================================== */
   const BANDS = [[160, "#6a3d9a"], [80, "#3b4cc0"], [60, "#1f78b4"], [40, "#00a5b5"], [30, "#1b9e5a"], [20, "#7cc02b"], [17, "#d8c400"], [15, "#f59f00"], [12, "#f76707"], [10, "#e03131"], [6, "#c2255c"]];
-  const WINDOWS = [[15, "15 min"], [60, "1 h"]];
+  const WINDOWS = [[15, "Last 15 min"], [60, "Last hour"]];
+  const MODE_OPTS = [["", "All modes"], ["FT8", "FT8"], ["FT4", "FT4"], ["CW", "CW"], ["other", "Other"]];
+  const RETRY_MS = 30000, QUICK_TRIES = 6;   // a failed or empty answer is asked again after 30 s (6 times, then the normal 5 minute round)
+  /** does a spot's mode (FT8, CW, ...) pass the mode filter ("" = all, "other" = none of the named ones) */
+  function modeMatch(mode, sel) {
+    if (!sel) return true;
+    const m = String(mode || "").toUpperCase();
+    return sel === "other" ? !MODE_OPTS.some((o) => o[0] && o[0] !== "other" && o[0] === m) : m === sel;
+  }
 
   /** points of the great circle between a and b ([lon, lat]), split where it crosses the antimeridian */
   function arc(a, b, km) {
@@ -105,7 +113,7 @@
       const map = ctx.map, s = ctx.state, E = ctx.esc;
       s.band = Number(ctx.store.get("radio.band", "20")); if (!BANDS.some((b) => b[0] === s.band)) s.band = 20;
       s.win = Number(ctx.store.get("radio.win", "15")); if (!WINDOWS.some((w) => w[0] === s.win)) s.win = 15;
-      s.data = null;
+      s.data = null; s.good = {}; s.mode = ctx.store.get("radio.mode", ""); if (!MODE_OPTS.some((o) => o[0] === s.mode)) s.mode = ""; s.fails = 0;
       ensure(map, "radio-spots", { type: "geojson", data: empty(), attribution: "Spots: PSK Reporter" }, [
         { id: "radio-spots-hit", type: "line", layout: { "line-cap": "round" }, paint: { "line-width": 12, "line-opacity": 0 } },
         { id: "radio-spots-line", type: "line", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1.1, 6, 2], "line-opacity": 0.5 } },
@@ -119,8 +127,10 @@
       show(map, ["radio-spots-hit", "radio-spots-line", "radio-spots-end", "radio-spots-sel"], true);
 
       s.bar = ctx.filters([
-        { key: "band", label: "Band", value: String(s.band), options: BANDS.map((b) => [String(b[0]), b[0] + "m"]), onChange: (v) => { s.band = Number(v); ctx.store.set("radio.band", v); clearSel(); load(); } },
-        { key: "win", label: "Time window", value: String(s.win), options: WINDOWS.map((w) => [String(w[0]), w[1]]), onChange: (v) => { s.win = Number(v); ctx.store.set("radio.win", v); draw(); } },
+        { key: "band", label: "Amateur radio band, named by wavelength in meters", value: String(s.band), options: BANDS.map((b) => [String(b[0]), b[0] + " m", { title: b[0] + " meter band" }]),
+          onChange: (v) => { s.band = Number(v); ctx.store.set("radio.band", v); clearSel(); s.fails = 0; s.data = s.good[s.band] || null; if (s.data) draw(); else clearMap(); load(); } },
+        { key: "win", label: "Show signals heard within this time", value: String(s.win), options: WINDOWS.map((w) => [String(w[0]), w[1]]), onChange: (v) => { s.win = Number(v); ctx.store.set("radio.win", v); draw(); } },
+        { key: "mode", label: "Transmission mode", value: s.mode, options: MODE_OPTS.map((o) => [o[0], o[1]]), onChange: (v) => { s.mode = v; ctx.store.set("radio.mode", v); draw(); } },
       ], { readout: true });
       const bar = s.bar;
 
@@ -138,11 +148,12 @@
           };
         },
       });
+      const clearMap = () => { map.getSource("radio-spots").setData(empty()); map.getSource("radio-spots-pts").setData(empty()); ctx.setItems([], { noun: "spots", empty: "No spots yet" }); };
       function draw() {
         const d = s.data; if (!d) return;
         const color = (BANDS.find((b) => b[0] === d.band) || BANDS[5])[1], since = Date.now() / 1000 - s.win * 60, lines = [], pts = [], items = [];
         d.spots.forEach((r, i) => {
-          if (r[0] < since) return;
+          if (r[0] < since || !modeMatch(r[8], s.mode)) return;
           const props = { color, i };
           arc([r[3], r[2]], [r[5], r[4]], r[10]).forEach((l) => lines.push({ type: "Feature", geometry: { type: "LineString", coordinates: l }, properties: props }));
           pts.push({ type: "Feature", geometry: { type: "Point", coordinates: [r[3], r[2]] }, properties: { color } }, { type: "Feature", geometry: { type: "Point", coordinates: [r[5], r[4]] }, properties: { color } });
@@ -155,28 +166,37 @@
         ctx.setItems(items, { noun: "spots", empty: "No spots on this band", sorts: [["Newest", (a, b) => b.time - a.time], ["Farthest", (a, b) => b.km - a.km], ["Strongest", (a, b) => b.snr - a.snr]] });
       }
       async function load() {
-        const band = s.band;
+        const band = s.band; clearTimeout(s.retryT);
         bar.readout("<b>…</b>&nbsp;" + band + "&nbsp;m");
-        try {
-          const d = await ctx.getJSON("/api/radio/spots?band=" + band);
-          if (!ctx.isOn() || band !== s.band) return;
-          s.data = d; draw(); ctx.notice("");
-        } catch (e) { if (ctx.isOn() && band === s.band) { s.data = null; bar.readout("--"); ctx.notice("Radio spots unavailable"); } }
+        let d = null, why = "";
+        try { d = await ctx.getJSON("/api/radio/spots?band=" + band); if (!d || !Array.isArray(d.spots) || !d.spots.length) { why = "empty"; d = null; } }
+        catch (e) { why = "failed"; }
+        if (!ctx.isOn() || band !== s.band) return;
+        if (d) { s.fails = 0; s.good[band] = d; s.data = d; draw(); ctx.notice(""); return; }
+        // failed or empty: the last good spots of this band stay on screen, and the same question is asked again soon
+        s.fails++;
+        if (s.data) draw(); else { bar.readout("--"); clearMap(); }
+        if (s.fails <= QUICK_TRIES) {
+          ctx.notice((why === "empty" ? "No spots yet" : "Radio spots unavailable") + (s.data ? ", showing the last ones" : "") + ", trying again in 30 s");
+          s.retryT = setTimeout(load, RETRY_MS);
+        } else ctx.notice(why === "empty" ? "No spots on this band right now" : "Radio spots unavailable right now");
       }
-      load(); s.refresh = setInterval(() => { draw(); load(); }, 300000);
+      load(); s.refresh = setInterval(() => { draw(); s.fails = 0; load(); }, 300000);
       s.un = ctx.pointer("radio-spots-hit", (e) => { ctx.openItem(String(e.features[0].properties.i)); });
     },
-    off(ctx) { clearInterval(ctx.state.refresh); if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); ctx.state.data = null; show(ctx.map, ["radio-spots-hit", "radio-spots-line", "radio-spots-end", "radio-spots-sel"], false); },
+    off(ctx) { clearInterval(ctx.state.refresh); clearTimeout(ctx.state.retryT); if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); ctx.state.data = null; show(ctx.map, ["radio-spots-hit", "radio-spots-line", "radio-spots-end", "radio-spots-sel"], false); },
   });
 
   /* ======================================================================================================================
      2. Ionosphere: MUF estimate, total electron content, D-region absorption; the night side shaded
      ====================================================================================================================== */
   const MODES = [
-    ["muf", "MUF", [[5, "#2b83ba", 0.75], [12, "#abdda4", 0.75], [20, "#ffffbf", 0.75], [28, "#fdae61", 0.75], [36, "#d7191c", 0.8], [45, "#7f0000", 0.85]], "MHz", (v) => v.toFixed(0)],
-    ["tec", "TEC", [[0, "#30123b", 0.75], [12, "#4662d7", 0.75], [24, "#36aaf9", 0.75], [36, "#1ae4b6", 0.75], [48, "#a4fc3b", 0.75], [64, "#f9ba38", 0.8], [80, "#e8590c", 0.85], [100, "#7a0403", 0.9]], "TECU", (v) => v.toFixed(0)],
-    ["drap", "D-RAP", [[0, "#ffe066", 0], [1, "#ffe066", 0.55], [8, "#f59f00", 0.65], [15, "#e8590c", 0.75], [25, "#c92a2a", 0.85], [35, "#7a1f1f", 0.9]], "MHz", (v) => v.toFixed(0)],
+    ["muf", "Usable frequency", [[5, "#2b83ba", 0.75], [12, "#abdda4", 0.75], [20, "#ffffbf", 0.75], [28, "#fdae61", 0.75], [36, "#d7191c", 0.8], [45, "#7f0000", 0.85]], "MHz", (v) => v.toFixed(0)],
+    ["tec", "Electron content", [[0, "#30123b", 0.75], [12, "#4662d7", 0.75], [24, "#36aaf9", 0.75], [36, "#1ae4b6", 0.75], [48, "#a4fc3b", 0.75], [64, "#f9ba38", 0.8], [80, "#e8590c", 0.85], [100, "#7a0403", 0.9]], "TECU", (v) => v.toFixed(0)],
+    ["drap", "Radio blackout", [[0, "#ffe066", 0], [1, "#ffe066", 0.55], [8, "#f59f00", 0.65], [15, "#e8590c", 0.75], [25, "#c92a2a", 0.85], [35, "#7a1f1f", 0.9]], "MHz", (v) => v.toFixed(0)],
   ];
+  // what the three layers mean, in words (the codes stay in the tooltips)
+  const MODE_TIPS = { muf: "MUF: the maximum usable frequency, the highest frequency that bounces off the ionosphere for a 3,000 km path. Higher means more bands are open.", tec: "TEC: total electron content, in TEC units. More free electrons mean a denser ionosphere.", drap: "D-RAP: the D-region absorption prediction. The highest frequency that loses 1 dB to a solar flare blackout; radio below it fades out." };
   function sun(date) {
     const n = date.getTime() / 864e5 - 10957.5, L = (280.46 + 0.9856474 * n) % 360, g = ((357.528 + 0.9856003 * n) % 360) * rad;
     const lam = (L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad, eps = (23.439 - 4e-7 * n) * rad;
@@ -215,12 +235,12 @@
       show(map, ["radio-night"], true);
 
       const spec = () => MODES.find((m) => m[0] === s.mode);
-      const bar = ctx.filters([{ key: "mode", label: "Layer", value: s.mode, options: MODES.map((m) => [m[0], m[1]]), onChange: (v) => { s.mode = v; ctx.store.set("radio.iono", v); render(); } }], { readout: true });
+      const bar = ctx.filters([{ key: "mode", label: "What the map shows", value: s.mode, options: MODES.map((m) => [m[0], m[1], { title: MODE_TIPS[m[0]] }]), onChange: (v) => { s.mode = v; ctx.store.set("radio.iono", v); render(); } }], { readout: true });
       s.bar = bar;
-      const put = () => bar.readout([s.main, s.flux].filter(Boolean).join(" · "));
-      const legendSpec = () => { const sp0 = spec(), st = sp0[2]; return { lo: sp0[4](st[0][0]), hi: sp0[4](st[st.length - 1][0]) + " " + sp0[3], draw: (cv) => paintLegend(cv, st) }; };
+      const put = () => bar.readout([s.main, s.flux].filter(Boolean).join(" · "), "Solar flux: the 10.7 cm solar flux index (higher means a stronger ionosphere). Kp: the planetary geomagnetic activity index, 0 calm to 9 storm.");
+      const legendSpec = () => { const sp0 = spec(), st = sp0[2]; return { lo: sp0[4](st[0][0]) + " " + sp0[3], hi: sp0[4](st[st.length - 1][0]) + " " + sp0[3], draw: (cv) => paintLegend(cv, st) }; };
       s.leg = ctx.legend(legendSpec());
-      const head = () => { const g = s.grids[s.mode === "drap" ? "drap" : "iono"], t = g && (s.mode === "drap" ? g.valid : g.time); return (s.mode === "drap" ? "D-RAP" : "GloTEC") + " " + (t ? hhmm(t) : ""); };
+      const head = () => { const g = s.grids[s.mode === "drap" ? "drap" : "iono"], t = g && (s.mode === "drap" ? g.valid : g.time); return (s.mode === "drap" ? "Updated " : "Updated ") + (t ? hhmm(t) : ""); };
 
       function nightTick() { map.getSource("radio-night").setData({ type: "FeatureCollection", features: [night(new Date())] }); }
       async function needed() {
@@ -245,7 +265,7 @@
         const cv = document.createElement("canvas"); paintGrid(cv, Object.assign({}, g, { v }), (x) => { const t = Math.round((x - lo) / (hi - lo) * 255); return L[t < 0 ? 0 : t > 255 ? 255 : t]; });
         ras.set(cv);
         s.main = head();
-        if (mode === "drap" && !g.v.some((x) => x > 0.5)) s.main += "&nbsp;·&nbsp;<b>no absorption</b>";
+        if (mode === "drap" && !g.v.some((x) => x > 0.5)) s.main += "&nbsp;·&nbsp;<b>no radio blackout</b>";
         put();
       }
       async function flux() {
@@ -253,7 +273,7 @@
           const [f, k] = await Promise.all([ctx.getJSON(SWPC + "/products/summary/10cm-flux.json"), ctx.getJSON(SWPC + "/products/noaa-planetary-k-index.json")]);
           if (!ctx.isOn()) return;
           const last = k[k.length - 1];
-          s.flux = "SFI&nbsp;<b>" + Math.round(Number(f[0] ? f[0].flux : f.flux)) + "</b>&nbsp;·&nbsp;Kp&nbsp;<b>" + Number(last.Kp != null ? last.Kp : last[1]).toFixed(1) + "</b>"; put();
+          s.flux = "Solar flux&nbsp;<b>" + Math.round(Number(f[0] ? f[0].flux : f.flux)) + "</b>&nbsp;·&nbsp;Kp&nbsp;<b>" + Number(last.Kp != null ? last.Kp : last[1]).toFixed(1) + "</b>"; put();
         } catch (e) { s.flux = ""; }
       }
       s.hover = (e) => {
@@ -267,8 +287,8 @@
       s.click = (e) => {
         const ii = s.grids.iono, dr = s.grids.drap, lng = e.lngLat.lng, lat = e.lngLat.lat, rows = [];
         if (!ii && !dr) return;
-        if (ii) { const at = (k) => sample(Object.assign({}, ii, { v: ii[k] }), lng, lat); rows.push(["MUF", at("muf").toFixed(1) + " MHz"], ["foF2", at("fof2").toFixed(1) + " MHz"], ["TEC", at("tec").toFixed(0) + " TECU"]); }
-        if (dr) rows.push(["D-RAP", sample(dr, lng, lat).toFixed(1) + " MHz"]);
+        if (ii) { const at = (k) => sample(Object.assign({}, ii, { v: ii[k] }), lng, lat); rows.push(["Max usable frequency (MUF)", at("muf").toFixed(1) + " MHz"], ["Critical frequency (foF2)", at("fof2").toFixed(1) + " MHz"], ["Electron content (TEC)", at("tec").toFixed(0) + " TECU"]); }
+        if (dr) rows.push(["Radio blackout (D-RAP)", sample(dr, lng, lat).toFixed(1) + " MHz"]);
         ctx.detail({ lngLat: [lng, lat], fly: false, title: fmtLat(lat) + " " + fmtLon(lng), sub: head(), rows });
       };
       map.on("mousemove", s.hover); map.getCanvas().addEventListener("mouseleave", s.leave); map.on("click", s.click);
@@ -289,6 +309,10 @@
      ====================================================================================================================== */
   const DUCT_STOPS = [[0, "#ffe066", 0], [78, "#ffe066", 0], [79, "#ffe066", 0.4], [157, "#f59f00", 0.6], [158, "#e03131", 0.7], [260, "#a61e1e", 0.8], [400, "#5c0b0b", 0.9]];
   const MANIFEST = "/data/radio/duct/latest.json";
+  const DUCT_REGIONS = [["uk", "UK", [-11, 49, 3, 61]], ["eu", "Europe", [-12, 35, 35, 62]], ["gulf", "Gulf of Mexico", [-100, 17, -75, 32]], ["au", "Australia", [110, -45, 155, -9]], ["jp", "Japan", [125, 28, 148, 46]]];
+  /** the strongest gradient of a frame, to tell "no ducting anywhere in this hour" from a map that did not load */
+  const ductMax = (f) => { let m = 0; if (f && f.v) for (let i = 0; i < f.v.length; i += 7) if (f.v[i] > m) m = f.v[i]; return m; };
+  const ductWord = (v) => (v >= 157 ? "Ducting" : v >= 79 ? "Extended range" : "Normal");
   async function ductFrame(base, file) {
     const r = await fetch(base + file); if (!r.ok) throw new Error(r.status);
     const bmp = await createImageBitmap(await r.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
@@ -310,8 +334,9 @@
       try { man = await ctx.getJSON(MANIFEST); } catch (e) { ctx.notice("Ducting forecast not built yet"); return; }
       if (!ctx.isOn()) return;
       s.man = man;
-      const bar = ctx.filters([], { readout: true }); s.bar = bar;
-      s.leg = ctx.legend({ key: "duct", lo: "Bending", hi: "Duct", grad: "linear-gradient(90deg,#f5c34a 50%,#e03131 50%)" });
+      const bar = ctx.filters([{ key: "go", label: "Go to a region", value: "", options: DUCT_REGIONS.map((r) => [r[0], r[1]]),
+        onChange: (v) => { const r = DUCT_REGIONS.find((x) => x[0] === v); if (r) map.fitBounds([[r[2][0], r[2][1]], [r[2][2], r[2][3]]], { padding: 30, maxZoom: 6 }); bar.set("go", ""); } }], { readout: true }); s.bar = bar;
+      s.leg = ctx.legend({ key: "duct", lo: "Extended range", hi: "Ducting", grad: "linear-gradient(90deg,#f5c34a 50%,#e03131 50%)" });
       const n = man.hours.length;
       const stop = () => { clearInterval(s.timer); s.timer = null; tr.update({ playing: false }); };
       const tr = ctx.transport({
@@ -330,10 +355,10 @@
           if (!ctx.isOn() || i !== s.idx) return;
           const L = lut(DUCT_STOPS, 401), cv = document.createElement("canvas");
           paintGrid(cv, f, (x) => L[Math.max(0, Math.min(400, Math.round(x)))]);
-          ras.set(cv); ctx.notice("");
+          ras.set(cv); ctx.notice(ductMax(f) < 79 ? "No ducting forecast for this hour" : "");
         } catch (e) { if (ctx.isOn()) ctx.notice("Ducting frame unavailable"); }
       }
-      const kind = (v) => (v >= 157 ? "Duct" : v >= 79 ? "Bending" : "Normal");
+      const kind = ductWord;
       s.hover = (e) => {
         if (s.raf) return; s.raf = requestAnimationFrame(() => {
           s.raf = 0; const f = s.frames[s.idx]; if (!f || !ctx.isOn()) return;
@@ -345,7 +370,7 @@
       s.click = (e) => {
         const f = s.frames[s.idx]; if (!f) return;
         const v = sample(f, e.lngLat.lng, e.lngLat.lat);
-        ctx.detail({ lngLat: [e.lngLat.lng, e.lngLat.lat], fly: false, title: fmtLat(e.lngLat.lat) + " " + fmtLon(e.lngLat.lng), sub: "GFS " + hhmm(new Date(man.run)) + " +" + man.hours[s.idx] + " h", rows: [["Gradient", Math.round(v) + " N/km"], ["Condition", kind(v)]] });
+        ctx.detail({ lngLat: [e.lngLat.lng, e.lngLat.lat], fly: false, title: fmtLat(e.lngLat.lat) + " " + fmtLon(e.lngLat.lng), sub: "GFS " + hhmm(new Date(man.run)) + " +" + man.hours[s.idx] + " h", rows: [["Refractivity gradient", Math.round(v) + " N/km"], ["Condition", kind(v)]] });
       };
       map.on("mousemove", s.hover); map.getCanvas().addEventListener("mouseleave", s.leave); map.on("click", s.click);
       main = "GFS " + hhmm(new Date(man.run)); bar.readout(main);
@@ -362,6 +387,18 @@
   /* ======================================================================================================================
      4. Receivers: SatNOGS ground stations that are online now (KiwiSDR and WebSDR lists may not be reused: see research/radio-sources.md)
      ====================================================================================================================== */
+  const RX_BANDS = [["", "All bands"], ["VHF", "VHF", "About 144 MHz"], ["UHF", "UHF", "About 430 MHz"], ["L", "L-band", "About 1.7 GHz"], ["S", "S-band", "About 2.2 GHz"]];
+  /** "VHF/UHF/UHF, L" -> ["VHF", "UHF", "L"]: each band once, in the order of the radio spectrum */
+  function normBands(txt) {
+    const seen = new Set(String(txt || "").split(/[\s,\/;]+/).map((x) => x.toUpperCase()).filter(Boolean));
+    return ["HF", "VHF", "UHF", "L", "S", "C", "X", "KU", "KA"].filter((b) => seen.has(b));
+  }
+  /** the same station listed twice (same name and the same spot to 0.01 degrees): keep the one with the most observations */
+  function dedupeStations(rows) {
+    const by = new Map();
+    (rows || []).forEach((r) => { const k = String(r[1]).trim().toLowerCase() + "|" + Number(r[2]).toFixed(2) + "|" + Number(r[3]).toFixed(2), o = by.get(k); if (!o || Number(r[5]) > Number(o[5])) by.set(k, r); });
+    return Array.from(by.values());
+  }
   Earthdar.register({
     id: "radio-receivers", cat: "radio", label: "Ground Stations", title: "Satellite Ground Stations (SatNOGS)", kind: "points", help: "Satellite ground stations that are online now (SatNOGS)",
     async on(ctx) {
@@ -370,18 +407,27 @@
         { id: "radio-rx", type: "circle", paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4, 6, 8], "circle-color": "#1c7ed6", "circle-opacity": 0.9, "circle-stroke-color": "#000", "circle-stroke-width": 1.5 } },
       ]);
       show(map, ["radio-rx"], true);
-      const bar = ctx.filters([], { readout: true }); s.bar = bar; bar.readout("--");
-      const d = await ctx.getJSON("/api/radio/receivers");
+      s.band = ctx.store.get("radio.rxband", ""); if (!RX_BANDS.some((b) => b[0] === s.band)) s.band = "";
+      const bar = ctx.filters([{ key: "band", label: "Frequency band the station listens on", value: s.band, options: RX_BANDS.map((b) => [b[0], b[1], b[2] ? { title: b[2] } : undefined]),
+        onChange: (v) => { s.band = v; ctx.store.set("radio.rxband", v); draw(); } }], { readout: true }); s.bar = bar; bar.readout("--");
+      let d; try { d = await ctx.getJSON("/api/radio/receivers"); } catch (e) { if (ctx.isOn()) { bar.readout("--"); ctx.notice("Ground stations unavailable right now"); } return; }
       if (!ctx.isOn()) return;
-      const feats = d.stations.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[3], r[2]] }, properties: { id: r[0], name: r[1], bands: r[4], obs: r[5], ok: r[6], seen: r[7] } }));
-      map.getSource("radio-rx").setData({ type: "FeatureCollection", features: feats });
-      bar.readout("<b>" + feats.length + "</b>&nbsp;stations online");
-      ctx.setItems(d.stations.map((r) => ({
-        id: String(r[0]), lngLat: [r[3], r[2]], obs: r[5], badge: r[6] == null ? "--" : r[6] + "%", badgeColor: "#1c7ed6", title: r[1], sub: (r[4] || "") + " · " + Number(r[5]).toLocaleString() + " passes",
-        detail: { title: r[1], sub: "SatNOGS station " + r[0], rows: [["Bands", r[4] || "--"], ["Passes", Number(r[5]).toLocaleString()], ["Good", r[6] == null ? "--" : r[6] + "%"], ["Last seen", r[7] ? String(r[7]).replace("T", " ") + " UTC" : "--"]], link: { href: "https://network.satnogs.org/stations/" + encodeURIComponent(r[0]) + "/", label: "SatNOGS" } },
-      })), { noun: "stations", empty: "No stations online", sorts: [["Most passes", (a, b) => b.obs - a.obs], ["Name", (a, b) => a.title.localeCompare(b.title)]] });
+      ctx.notice("");
+      const all = dedupeStations(d.stations);
+      function draw() {
+        const list = all.filter((r) => !s.band || normBands(r[4]).includes(s.band));
+        map.getSource("radio-rx").setData({ type: "FeatureCollection", features: list.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[3], r[2]] }, properties: { id: r[0], name: r[1], bands: normBands(r[4]).join(", "), obs: r[5], ok: r[6], seen: r[7] } })) });
+        bar.readout("<b>" + list.length + "</b>&nbsp;stations online", "Success rate is the share of this station's observations that returned a usable signal");
+        ctx.setItems(list.map((r) => ({
+          id: String(r[0]), lngLat: [r[3], r[2]], obs: r[5], badge: r[6] == null ? "--" : r[6] + "%", badgeColor: "#1c7ed6", title: r[1], sub: (normBands(r[4]).join(", ") || "Band unknown") + " · " + Number(r[5]).toLocaleString() + " observations · " + (r[6] == null ? "no" : r[6] + "%") + " success",
+          detail: { title: r[1], sub: "SatNOGS station " + r[0], rows: [["Bands", normBands(r[4]).join(", ") || "--"], ["Observations", Number(r[5]).toLocaleString()], ["Success rate", r[6] == null ? "--" : r[6] + "%"], ["Last seen", r[7] ? String(r[7]).replace("T", " ") + " UTC" : "--"]], link: { href: "https://network.satnogs.org/stations/" + encodeURIComponent(r[0]) + "/", label: "SatNOGS" } },
+        })), { noun: "stations", empty: "No stations online", sorts: [["Most observations", (a, b) => b.obs - a.obs], ["Name", (a, b) => a.title.localeCompare(b.title)]] });
+      }
+      draw();
       s.un = ctx.pointer("radio-rx", (e) => { ctx.openItem(String(e.features[0].properties.id)); });
     },
     off(ctx) { if (ctx.state.un) ctx.state.un(); if (ctx.state.bar) ctx.state.bar.remove(); show(ctx.map, ["radio-rx"], false); },
   });
+  // for tools/w3-ocean-air.test.mjs
+  if (typeof module !== "undefined" && module.exports) module.exports = { modeMatch, normBands, dedupeStations, ductMax, ductWord, WINDOWS, MODES };
 })();

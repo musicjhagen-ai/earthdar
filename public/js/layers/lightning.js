@@ -3,7 +3,7 @@
    GOES data is rebuilt every 2 minutes by src/lightning.js (Worker cron, R2) and read from /api/lightning/latest.json and density.json;
    in development it falls back to the static copy in /data/lightning/ made by pipeline/lightning/build-lightning.mjs. */
 Earthdar.register({
-  id: "lightning", cat: "hazards", label: "Lightning", kind: "points", help: "Lightning flashes from the GOES satellites, last 5, 15 or 60 minutes",
+  id: "lightning", cat: "hazards", label: "Lightning", title: "Live Lightning Map", kind: "points", help: "Lightning flashes from the GOES satellites, last 5, 15 or 60 minutes; Canada and Germany as density maps",
   on(ctx) {
     const map = ctx.map, s = ctx.state, E = ctx.esc;
     const SRC = { goes: "Americas & Pacific", ca: "Canada", de: "Germany" };
@@ -38,14 +38,17 @@ Earthdar.register({
     const PT = [0, 1, 2, 3].map((i) => "lightning-" + i);
     const vis = (ids, on) => ids.forEach((i) => { if (map.getLayer(i)) map.setLayoutProperty(i, "visibility", on ? "visible" : "none"); });
 
-    /* ---- dock ---- */
-    const root = ctx.dock("lightning");
-    root.innerHTML =
-      '<div class="tabs" data-g="src">' + Object.keys(SRC).map((k) => '<button data-v="' + k + '">' + SRC[k] + "</button>").join("") + "</div>" +
-      '<div class="tabs" data-g="win"><button data-v="5">5 min</button><button data-v="15">15 min</button><button data-v="60">60 min</button></div>' +
-      '<div class="readout">--</div>';
-    const readout = root.querySelector(".readout"), winTabs = root.querySelector('[data-g="win"]');
-    function marks() { root.querySelectorAll(".tabs").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.v === String(s[g.dataset.g]))))); }
+    /* ---- the bar: source tabs, time window tabs and a readout; the legend carries the age colors ---- */
+    const SRC_TIP = { goes: "NOAA GOES satellites: every flash of the Americas and the Pacific, 55 S to 55 N", ca: "Environment Canada: flash density, last 10 minutes", de: "Deutscher Wetterdienst: flash density, last 15 minutes" };
+    const fil = ctx.filters([
+      { key: "src", label: "Lightning source", value: s.src, options: Object.keys(SRC).map((k) => [k, SRC[k], { title: SRC_TIP[k] }]), onChange: (v) => pick("src", v) },
+      { key: "win", label: "How far back", value: String(s.win), options: [["5", "5 min"], ["15", "15 min"], ["60", "60 min"]], onChange: (v) => pick("win", v) },
+    ], { readout: true });
+    s.fil = fil;
+    const legend = (on) => { if (on && !s.leg) s.leg = ctx.legend({ key: "lightning-age", lo: "Older", hi: "Newest", grad: "linear-gradient(90deg,#d1380a,#ff7a00,#ffc21a,#fff04a)" }); if (!on && s.leg) { s.leg.remove(); s.leg = null; } };   // the age colors are for the flashes; the density maps bring their own colors
+    const winTabs = fil.el.querySelector('[data-g="win"]');
+    const readout = { set innerHTML(h) { fil.readout(h); }, style: {} };   // the status line below writes here
+    const marks = () => { fil.set("src", s.src); fil.set("win", String(s.win)); };
 
     /* ---- GOES coverage: GOES-East and GOES-West together see about 55 S to 55 N and from 160 E over the Pacific and Americas to 20 W ---- */
     function lonHit(w, e, a, b) { for (let k = -2; k <= 2; k++) if (w < b + 360 * k && e > a + 360 * k) return true; return false; }
@@ -119,17 +122,15 @@ Earthdar.register({
     function apply() {
       const goes = s.src === "goes";
       vis(PT, goes); vis(["lightning-grid"], goes);
-      winTabs.hidden = !goes;
+      winTabs.hidden = !goes; legend(goes);
       if (goes) { dropWms(); drawGoes(); } else { showWms(s.src); }
       marks(); status();
     }
-    root.addEventListener("click", (e) => {
-      const v = e.target.dataset && e.target.dataset.v; if (!v) return;
-      const g = e.target.parentElement.dataset.g;
+    function pick(g, v) {
       s[g] = g === "win" ? Number(v) : v; ctx.store.set("lt." + g, String(s[g]));
       if (g === "src" && s.src !== "goes") { const w = WMS[s.src]; map.fitBounds([[w.bounds[0], w.bounds[1]], [w.bounds[2], w.bounds[3]]], { padding: 40, duration: 800 }); }
       apply();
-    });
+    }
 
     /* ---- popups, timers ---- */
     const unbind = PT.map((id) => ctx.pointer(id, popup));
@@ -147,6 +148,7 @@ Earthdar.register({
   off(ctx) {
     const s = ctx.state, map = ctx.map;
     clearInterval(s.clock); clearInterval(s.refresh);
+    if (s.fil) s.fil.remove(); if (s.leg) s.leg.remove();
     if (s.un) s.un();
     if (s.onMove) map.off("moveend", s.onMove);
     ["lightning-0", "lightning-1", "lightning-2", "lightning-3", "lightning-grid"].forEach((i) => { if (map.getLayer(i)) map.setLayoutProperty(i, "visibility", "none"); });

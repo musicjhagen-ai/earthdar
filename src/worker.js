@@ -12,7 +12,13 @@ import { pushRoute } from "./push.js";
 import { todayRoute } from "./today-route.js";   // /today, /today/<date>, /today/archive, /feeds/*.xml, /sitemap-today.xml (R2 today/*)
 import { orbitsRoute, issRoute } from "./orbits.js";
 import { fx, advisories } from "./worldstats.js";   // /api/fx (ECB rates) and /api/advisories (US State Department), cached 6 h
+import { gdacsRoute, refreshGdacs } from "./gdacs.js";   // /api/gdacs: GDACS alerts kept in R2, refreshed by the cron, served stale-while-revalidate
+import { cwfisProxy } from "./proxy-cwfis.js";   // /api/cwfis?<WMS params>: Canadian fire polygons (CWFIS WMS) relayed with CORS and a stale copy
 import { countUpstream, ADSB } from "./quota.js";   // counts our real requests to adsb.lol per day; one email to the owner at 400
+import { jmaRoute } from "./jma.js";   // /api/jma/warnings: Japan Meteorological Agency warnings, cached 5 minutes
+import { deaRoute } from "./dea.js";   // /api/dea/hotspots, /api/dea/waves: Geoscience Australia hotspots and Queensland wave buoys
+import { handleEurope } from "./europe.js";   // /api/eu/*: Meteosat and MTG pictures, avalanche bulletins, gauges
+import { serveNoaaServices } from "./noaa-services.js";   // /api/faa-delays, /api/nhc-storms, /api/geomet-times
 
 // Earthdar API. Every route is a GET that fetches one free public source, trims it, and lets Cloudflare's cache absorb the traffic.
 //   /api/status                          what is on, and where each layer's data comes from
@@ -21,13 +27,15 @@ import { countUpstream, ADSB } from "./quota.js";   // counts our real requests 
 //   /api/quakes?range=hour|day|week|month&min=all|1.0|2.5|4.5|significant     USGS earthquakes (public domain)
 //   /api/flights?lat=&lon=&dist=         aircraft near a point, max 250 nautical miles (adsb.lol, ODbL)
 //   /api/fx                              euro reference rates (European Central Bank), cached 6 h; /api/advisories: US travel advisories (State Department), cached 6 h (src/worldstats.js)
+//   /api/gdacs                           GDACS orange/red alerts (GeoJSON), stored in R2, refreshed every 30 min (src/gdacs.js)
+//   /api/cwfis?<WMS params>              Canadian fire polygons, CWFIS WMS relayed (src/proxy-cwfis.js)
 //   /api/radar/maps                      radar frame list (LibreWXR, RainViewer-compatible); tiles are proxied below
 //   /api/radar/tile/<path>               one radar tile
 // Event pages filled from R2: /hurricanes/<year>[/<name>], /earthquakes/<date-mag-place>, /earthquakes/significant, /sitemap-events.xml (src/events-route.js).
 // Today on Earth, filled from R2: /today, /today/<date>, /today/archive[/<year>], /feeds/today.xml, /feeds/events.xml, /sitemap-today.xml (src/today-route.js).
 // Everything else is served from ./public.
 
-const R2_DATA = new Set(["gfs", "radio", "cams", "traffic", "ev", "air", "airfc", "waves", "aurora", "water", "ecmwf", "icon"]);   // /data/<prefix>/... files kept in R2 (wrangler.toml run_worker_first must list the same prefixes)
+const R2_DATA = new Set(["gfs", "radio", "cams", "traffic", "ev", "air", "airfc", "waves", "aurora", "water", "ecmwf", "icon", "lightning"]);   // /data/<prefix>/... files kept in R2 (wrangler.toml run_worker_first must list the same prefixes)
 const RADAR_ORIGIN_DEFAULT = "https://api.librewxr.net";
 const UA = "Earthdar/1.0 (+https://earthdar.com)";
 
@@ -230,6 +238,11 @@ const inner = {
     if (url.pathname.startsWith("/data/") && R2_DATA.has(url.pathname.split("/")[2])) return serveGfs(request, env);
     if (url.pathname.startsWith("/api/radio/")) return radio(url, env, ctx);
     if (url.pathname.startsWith("/api/region/")) return regionProxy(url, env, ctx);
+    if (url.pathname.startsWith("/api/lightning/")) return env.LIGHTNING ? import("./lightning.js").then((m) => m.serveLightning(request, env)) : new Response("{}", { status: 404, headers: { "content-type": "application/json" } });   // loaded only here (it pulls in the GLM decoder). No R2 bucket yet: 404, the layer then reads /data/lightning/ (the filling cron and the LIGHTNING bucket are not wired: needs the Workers Paid plan, see research/audit/wiring/W2.md)
+    if (url.pathname.startsWith("/api/jma/")) return jmaRoute(request, env, ctx);
+    if (url.pathname.startsWith("/api/dea/")) return deaRoute(request, env, ctx);
+    if (url.pathname.startsWith("/api/eu/")) return handleEurope(request, env, ctx);
+    if (/^\/api\/(faa-delays|nhc-storms|geomet-times)$/.test(url.pathname)) return serveNoaaServices(request, env, ctx);
     if (url.pathname.startsWith("/api/transit/")) return transitRoute(url, request, ctx);
     if (!url.pathname.startsWith("/api/")) { const ev = (await todayRoute(request, env, ctx)) || (await eventsRoute(request, env, ctx)); return ev || env.ASSETS.fetch(request); }
     if (request.method !== "GET") return bad("GET only", 405);
@@ -250,6 +263,8 @@ const inner = {
         case "/api/fx": return await cached(request, ctx, 21600, () => fx());
         case "/api/advisories": return await cached(request, ctx, 21600, () => advisories());
         case "/api/point": return await cached(request, ctx, 600, () => point(url));
+        case "/api/gdacs": return await gdacsRoute(request, env, ctx);     // src/gdacs.js (stores and refreshes itself)
+        case "/api/cwfis": return await cwfisProxy(request, ctx);          // src/proxy-cwfis.js (caches itself)
       }
       if (url.pathname.startsWith("/api/radar/tile/")) return await cached(request, ctx, 300, () => radarTile(url, env));
       return bad("not found", 404);
@@ -260,9 +275,15 @@ const inner = {
   // Every minute (wrangler.toml [triggers]): the few most overdue weather warning feeds into R2 (src/warnings.js). The GFS build does NOT run here: it needs far more
   // than the free plan's 10 ms of CPU and runs in the GitHub Action .github/workflows/gfs.yml.
   async scheduled(event, env, ctx) {
+    // the second cron ("*/5 * * * *") only builds the SPC severe weather file, in an invocation of its own so that a cut-off there can never stop the warnings cron
+    if (event.cron === "*/5 * * * *") {
+      ctx.waitUntil(import("./severe-cron.js").then((m) => m.severeCron(env)).catch((e) => console.log("severe cron: " + e)));   // loaded only here (it needs nodejs_compat)
+      return;
+    }
     ctx.waitUntil(warningsCron(env, ctx));
     // twice a day: the owner's hourly visit history into its bucket (Cloudflare deletes its own after 26 weeks)
     const at = new Date(event.scheduledTime || Date.now());
+    if (at.getUTCMinutes() % 30 === 3) ctx.waitUntil(refreshGdacs(env));   // GDACS alerts into R2 every 30 minutes (src/gdacs.js)
     if (at.getUTCMinutes() === 7 && at.getUTCHours() % 12 === 3) ctx.waitUntil(archiveStats(env));
   },
 };

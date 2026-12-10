@@ -44,7 +44,7 @@
           { id: P + "label", type: "symbol", layout: Object.assign({ "text-font": ["Noto Sans Bold"], "text-allow-overlap": false, "symbol-sort-key": ["get", "r"] }, o.label_layout), paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 1.5 } },
         ].concat(o.caps ? [
           { id: P + "cap", type: "circle", minzoom: o.capZoom, source: o.id + "-cap", paint: { "circle-radius": 3.5, "circle-color": "#000", "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } },
-          { id: P + "cap-label", type: "symbol", minzoom: o.capZoom + 1, source: o.id + "-cap", layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-anchor": "top", "text-offset": [0, 0.6] }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 1.5 } },
+          { id: P + "cap-label", type: "symbol", minzoom: o.capZoom + 0.6, source: o.id + "-cap", layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-anchor": "top", "text-offset": [0, 0.6] }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 1.5 } },
         ] : []), undefined, { attribution: "" });
         const all = [P + "fill", P + "line", P + "label"].concat(o.caps ? [P + "cap", P + "cap-label"] : []);
         show(map, all, true);
@@ -53,7 +53,6 @@
         if (!ctx.isOn()) return;
         d.features.forEach((f, i) => { f.id = i; f.properties.r = f.properties.lr == null ? -f.properties.a / 1e6 : f.properties.lr + i / 1000; });
         const pts = d.features.map((f) => { const p = Object.assign({}, f.properties), q = p.lx != null ? [p.lx, p.ly] : labelPoint(f.geometry); return { type: "Feature", properties: p, geometry: { type: "Point", coordinates: q } }; });
-        map.getSource(o.id).setData(d); map.getSource(o.id + "-pt").setData({ type: "FeatureCollection", features: pts });
         if (o.caps && d.capitals) map.getSource(o.id + "-cap").setData({ type: "FeatureCollection", features: d.capitals });
         /* hover */
         let hov = null;
@@ -63,42 +62,76 @@
         s.un.push(() => { map.off("mousemove", move); map.getCanvas().removeEventListener("mouseleave", leave); leave(); });
         /* the list and the click */
         const detail = (p, ll) => ({ lngLat: ll, key: o.id + ":" + p.n, title: o.title_of ? o.title_of(p) : p.n, sub: o.sub(p), rows: rows(o.rows(p)) });
+        if (o.derive) d.features.forEach((f) => o.derive(f.properties));
+        map.getSource(o.id).setData(d);
+        pts.forEach((f, i) => { if (o.derive) o.derive(f.properties); });
+        map.getSource(o.id + "-pt").setData({ type: "FeatureCollection", features: pts });
         const items = pts.map((f) => { const p = f.properties; return { id: o.id + ":" + p.n, lngLat: f.geometry.coordinates, badge: o.badge(p), badgeColor: FILL[p.c % 8], title: o.title_of ? o.title_of(p) : p.n, sub: o.sub(p), detail: () => detail(p, f.geometry.coordinates), p }; });
         const num = (k) => (a, b) => (b.p[k] || 0) - (a.p[k] || 0);
-        ctx.setItems(items, { noun: o.noun, empty: "Nothing here", sorts: [["Name", (a, b) => a.title.localeCompare(b.title)], ["Population", num("pop")], ["Area", num("a")]].filter((x) => x[0] !== "Population" || d.features.some((f) => f.properties.pop)) });
+        const sorts = [["Name", (a, b) => a.title.localeCompare(b.title)], ["Population", num("pop")], ["Area", num("a")]].filter((x) => x[0] !== "Population" || d.features.some((f) => f.properties.pop));
+        const setList = (list) => ctx.setItems(list, { noun: o.noun, empty: "Nothing here", sorts });
+        setList(items);
         s.un.push(ctx.pointer(P + "fill", (e) => { const p = e.features[0].properties; ctx.detail(Object.assign(detail(p, [e.lngLat.lng, e.lngLat.lat]), { fly: false })); }));
         if (o.caps) s.un.push(ctx.pointer(P + "cap", (e) => { const p = e.features[0].properties, f = d.features.find((x) => x.properties.n === p.st); if (f) { ctx.detail(Object.assign(detail(f.properties, [e.lngLat.lng, e.lngLat.lat]), { fly: false })); } }));
-        /* filters */
-        if (o.filter) s.bar = ctx.filters([{ key: "f", label: o.filter.label, value: "all", options: [["all", "All"]].concat(o.filter.options), onChange: (v) => {
-          const f = v === "all" ? null : ["==", ["get", o.filter.prop], v];
-          [P + "fill", P + "line", P + "label"].forEach((l) => map.setFilter(l, f));
-        } }]);
+        /* filters: each group narrows the map and the list together; a page can open on one (ctx.params.continent) */
+        const groups = (o.filter ? [{ key: "f", label: o.filter.label, options: o.filter.options, resets: o.filter.resets, test: (p, v) => p[o.filter.prop] === v, expr: (v) => ["==", ["get", o.filter.prop], v] }] : []).concat(o.extra || []);
+        const vals = {};
+        const want = ctx.params && ctx.params[o.paramKey || "continent"];
+        if (o.filter && want && o.filter.options.some((x) => x[0] === want)) vals.f = want;
+        const apply = () => {
+          const act = groups.filter((g) => vals[g.key]);
+          const exprs = act.map((g) => g.expr(vals[g.key]));
+          const f = exprs.length ? ["all"].concat(exprs) : null;
+          [P + "fill", P + "line", P + "label"].forEach((l) => { if (map.getLayer(l)) map.setFilter(l, f); });
+          setList(items.filter((it) => act.every((g) => g.test(it.p, vals[g.key]))));
+        };
+        const build = () => {
+          if (s.bar) s.bar.remove();
+          const gs = groups.map((g) => { const opts = typeof g.options === "function" ? g.options(d, vals) : g.options; return opts && opts.length ? { key: g.key, label: g.label, value: vals[g.key] || "all", options: [["all", "All"]].concat(opts), onChange: (v) => {
+            if (v === "all") delete vals[g.key]; else vals[g.key] = v;
+            if (g.resets) g.resets.forEach((k) => delete vals[k]);
+            apply(); if (g.resets) build();
+          } } : null; }).filter(Boolean);
+          s.bar = gs.length ? ctx.filters(gs) : null;
+        };
+        build(); apply();
       },
       off(ctx) {
         const P = o.id + "-", s = ctx.state;
         baseNames(ctx.map, false);
-        (s.un || []).forEach((f) => f()); if (s.bar) s.bar.remove();
+        (s.un || []).forEach((f) => f()); if (s.bar) { s.bar.remove(); s.bar = null; }
         [P + "fill", P + "line", P + "label"].forEach((l) => { if (ctx.map.getLayer(l)) ctx.map.setFilter(l, null); });
         show(ctx.map, [P + "fill", P + "line", P + "label", P + "cap", P + "cap-label"], false);
       },
     });
   }
 
+  const POP_BAND = { "100m": [1e8, 1e13], "10m": [1e7, 1e8], "1m": [1e6, 1e7], "0": [0, 1e6] };
+  const inBand = (pop, v) => (pop || 0) >= POP_BAND[v][0] && (pop || 0) < POP_BAND[v][1];
+  // US Census regions
+  const REGION = {}; [["Northeast", "CT ME MA NH RI VT NJ NY PA"], ["Midwest", "IL IN MI OH WI IA KS MN MO NE ND SD"], ["South", "DE FL GA MD NC SC VA DC WV AL KY MS TN AR LA OK TX"], ["West", "AZ CO ID MT NV NM UT WY AK CA HI OR WA"]].forEach(([r, l]) => l.split(" ").forEach((a) => { REGION[a] = r; }));
   const CONT = ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"];
   areas({
     id: "countries", label: "Countries", title: "Countries of the World Map", help: "Every country on the map: click one for its capital, population, area, continent and region",
     file: "atlas-countries.json", noun: "countries", badge: (p) => p.iso,
     label_layout: { "text-field": ["get", "n"], "text-size": ["interpolate", ["linear"], ["zoom"], 1, 8, 4, 11, 7, 14] },
-    title_of: (p) => p.ln || p.n, sub: (p) => p.cap || p.ct,
+    title_of: (p) => p.ln || p.n, sub: (p) => [p.cap, p.ct].filter(Boolean).join(" · "),
     rows: (p) => [row("Capital", p.cap), row("Population", p.pop ? nf(p.pop) : null), row("Area", sqmi(p.a)), row("Continent", p.ct), row("Region", p.rg), row("Code", p.iso), row("Source", "Natural Earth")],
-    filter: { label: "Continent", prop: "ct", options: CONT.map((c) => [c, c]) },
+    filter: { label: "Continent", prop: "ct", options: CONT.map((c) => [c, c]), resets: ["rg"] },
+    extra: [
+      // sub-regions of the chosen continent (Western Europe, Caribbean ...): shown once a continent is picked
+      { key: "rg", label: "Region", options: (d, vals) => (vals.f ? [...new Set(d.features.filter((f) => f.properties.ct === vals.f).map((f) => f.properties.rg))].sort().map((r) => [r, r]) : null), test: (p, v) => p.rg === v, expr: (v) => ["==", ["get", "rg"], v] },
+      { key: "pop", label: "Population", options: [["100m", "100M+"], ["10m", "10M to 100M"], ["1m", "1M to 10M"], ["0", "Under 1M"]], test: (p, v) => inBand(p.pop, v), expr: (v) => ["all", [">=", ["coalesce", ["get", "pop"], 0], POP_BAND[v][0]], ["<", ["coalesce", ["get", "pop"], 0], POP_BAND[v][1]]] },
+    ],
   });
   areas({
     id: "us-states", label: "US States", title: "US States and Capitals Map", help: "The 50 states and DC with their capitals: click for population, area and statehood year",
     file: "atlas-us-states.json", noun: "states", badge: (p) => p.ab, caps: true, capZoom: 3,
     label_layout: { "text-field": ["step", ["zoom"], ["get", "ab"], 5, ["get", "n"]], "text-size": ["interpolate", ["linear"], ["zoom"], 2, 9, 6, 14] },
     sub: (p) => (p.cap ? "Capital: " + p.cap : ""),
-    rows: (p) => [row("Capital", p.cap), row("Abbreviation", p.ab), row("Population", nf(p.pop) + " (2020 census)"), row("Area", sqmi(p.a)), row("Statehood", p.yr), row("Source", "Natural Earth, US Census Bureau")],
+    derive: (p) => { p.rgn = REGION[p.ab] || ""; },
+    extra: [{ key: "rgn", label: "Region", options: [["Northeast", "Northeast"], ["Midwest", "Midwest"], ["South", "South"], ["West", "West"]], test: (p, v) => p.rgn === v, expr: (v) => ["==", ["get", "rgn"], v] }],
+    rows: (p) => [row("Capital", p.cap), row("Region", p.rgn), row("Abbreviation", p.ab), row("Population", nf(p.pop) + " (2020 census)"), row("Area", sqmi(p.a)), row("Statehood", p.yr), row("Source", "Natural Earth, US Census Bureau")],
   });
   areas({
     id: "india-states", label: "India States", title: "India States and Union Territories Map", help: "India's states and union territories with their capitals: click for the capital, type and area",

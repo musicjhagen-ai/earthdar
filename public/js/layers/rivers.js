@@ -197,7 +197,7 @@
     on(ctx) {
       loadCss();
       const map = ctx.map, s = ctx.state, E = ctx.esc, store = ctx.store;
-      s.data = {}; s.mode = store.get("rv.mode", "all") === "high" ? "high" : "all";
+      s.data = {}; s.mode = store.get("rv.mode", "all") === "high" ? "high" : "all"; s.stage = 0;
       if (!map.getSource("rivers")) {
         map.addSource("rivers", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
         // fewer dots when zoomed out (a stable share by the gauge's hash; the high ones always show), all of them close up
@@ -207,11 +207,13 @@
         map.addLayer({ id: "rv-label", type: "symbol", source: "rivers", minzoom: 7, layout: { "text-field": ["get", "lbl"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 7, 10, 11, 13], "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.8, "text-padding": 2, "symbol-sort-key": ["-", 0, ["get", "cat"]] }, paint: { "text-color": catColor, "text-halo-color": "#fff", "text-halo-width": 1.8 } });
       }
       LAYERS.forEach((id) => map.setLayoutProperty(id, "visibility", "visible"));
-      const setMode = () => { const f = s.mode === "high" ? [">=", ["get", "cat"], 3] : null; LAYERS.forEach((id) => map.setFilter(id, f)); };
+      const floor = () => Math.max(s.mode === "high" ? 3 : 0, s.stage);   // the lowest level class shown (see CATS: 3 action, 4 minor, 5 moderate, 6 major)
+      const setMode = () => { const f = floor() > 0 ? [">=", ["get", "cat"], floor()] : null; LAYERS.forEach((id) => map.setFilter(id, f)); };
 
       // the bar: all gauges or the high ones, and the count; the legend: the level classes
       s.legend = ctx.legend({ lo: "Low", hi: "Major", grad: "linear-gradient(90deg," + CATS.slice(1).map((c, i) => c.color + " " + (i * 100 / 6).toFixed(2) + "% " + ((i + 1) * 100 / 6).toFixed(2) + "%").join(",") + ")" });
-      s.fil = ctx.filters([{ key: "mode", label: "Gauges", value: s.mode, options: [["all", "All"], ["high", "High"]], onChange: (v) => { s.mode = v; store.set("rv.mode", v); setMode(); count(); } }], { readout: true });
+      s.fil = ctx.filters([{ key: "mode", label: "Gauges", value: s.mode, options: [["all", "All"], ["high", "High"]], onChange: (v) => { s.mode = v; store.set("rv.mode", v); setMode(); count(); push(); } },
+        { key: "stage", label: "Flood stage", value: "0", options: [["0", "All"], ["4", "Minor+", { title: "At or above minor flood stage" }], ["5", "Moderate+", { title: "At or above moderate flood stage" }], ["6", "Major", { title: "Major flood stage" }]], onChange: (v) => { s.stage = Number(v); setMode(); push(); } }], { readout: true });
       s.fil.readout("loading…");
       setMode();
 
@@ -249,7 +251,7 @@
       // the list: the gauges above normal, worst first; a row opens the gauge in the panel 
       const sorts = [["Severity", (a, b) => (b.cat - a.cat) || (b.time - a.time)], ["Newest", (a, b) => b.time - a.time]];
       function push() {
-        const items = feats.filter((f) => f.properties.cat >= 3).map((f) => {
+        const items = feats.filter((f) => f.properties.cat >= Math.max(3, s.stage)).map((f) => {
           const p = f.properties, c = CATS[p.cat];
           const it = { id: p.id, lngLat: f.geometry.coordinates.slice(), cat: p.cat, time: p.time || 0, badge: BADGE[p.cat], badgeColor: c.color, title: p.name, sub: p.cn + " · " + p.lbl, detail: () => gaugeDetail(p, it.lngLat) };
           return it;

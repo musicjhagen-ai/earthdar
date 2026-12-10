@@ -19,7 +19,7 @@ test("registers the three layers", () => {
   assert.ok(reg.every((l) => l.cat === "earth" && l.label && l.title && l.kind));
 });
 test("party and seat labels", () => {
-  assert.equal(C.partyName("D"), "Democrat"); assert.equal(C.partyName(""), "Vacant"); assert.equal(C.partyColor(""), "#9aa0a6");
+  assert.equal(C.partyName("D"), "Democratic"); assert.equal(C.partyName(""), "Vacant"); assert.equal(C.partyColor(""), "#9aa0a6");
   assert.equal(C.seatLabel("CA", 12, 0, 0), "CA-12"); assert.equal(C.seatLabel("AK", 0, 1, 0), "AK-AL"); assert.equal(C.seatLabel("DC", 0, 1, 1), "DC-Del");
   assert.equal(C.seatName("AK", 0, 1, 0), "Alaska (at large)"); assert.equal(C.seatName("TX", 23, 0, 0), "Texas 23");
   assert.deepEqual(plain(C.partyCounts([{ p: "D" }, { p: "R" }, { p: "R" }, { p: "" }, { p: "I" }])), { D: 1, R: 2, I: 1, V: 1, total: 5 });

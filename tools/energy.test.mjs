@@ -60,3 +60,13 @@ test("data files: small, well formed, plausible totals", () => {
   assert.ok(c[0] > 150 && c[1] > 5 && c[2] > 30, "status counts " + c);
   assert.equal(n.filter((r) => r.country === "United States" && r.k === 0).length > 50, true);
 });
+test("dedupe, country chips, year and setting filters", () => {
+  const mk = (name, ll, extra, o) => Object.assign({ name, ll, mw: 800, k: 5, year: 2025, country: "United States", extra: extra || [] }, o);
+  const a = mk("Vineyard Wind", [-70.44, 41.05], [["Turbines", "33"]]), b = mk("Vineyard Wind", [-70.5, 41.1], [["Turbines", "1"]]), c = mk("Vineyard Wind", [10, 50], [], { country: "Germany" });
+  const out = L.dedupe([a, b, c]); assert.equal(out.length, 2); assert.equal(a.extra[0][1], "34");
+  assert.deepEqual(L.topCountries([a, c, mk("x", [0, 0], [], { country: "Japan" })], 2).length, 2);
+  assert.equal(L.passes({ k: 1, mw: 5, country: "Japan", year: 0 }, { country: "Japan" }), true);
+  assert.equal(L.passes({ k: 1, mw: 5, country: "Japan", year: 0 }, { yr: [1990, 2000] }), false);
+  assert.equal(L.passes({ k: 1, mw: 5, country: "Japan", year: 1995 }, { yr: [1990, 2000] }), true);
+  assert.equal(L.passes({ k: 1, mw: 5, off: 1 }, { set: "on" }), false); assert.equal(L.passes({ k: 1, mw: 5, off: 1 }, { set: "off" }), true);
+});

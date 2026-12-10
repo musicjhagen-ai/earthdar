@@ -20,7 +20,7 @@
     WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", PR: "Puerto Rico", VI: "US Virgin Islands", GU: "Guam", AS: "American Samoa", MP: "Northern Mariana Islands" };
 
   /* ---------- pure functions (tested in tools/civic.test.mjs) ---------- */
-  const PARTY = { D: ["Democrat", "#2f6fd0"], R: ["Republican", "#d6403a"], I: ["Independent", "#8a63d2"] }, VACANT = "#9aa0a6";
+  const PARTY = { D: ["Democratic", "#2f6fd0"], R: ["Republican", "#d6403a"], I: ["Independent", "#8a63d2"] }, VACANT = "#9aa0a6";
   const partyName = (p) => (PARTY[p] ? PARTY[p][0] : p ? p : "Vacant");
   const partyColor = (p) => (PARTY[p] ? PARTY[p][1] : VACANT);
   /** "CA-12", "AK-AL" (one seat for the state), "DC-Del" (a delegate) */
@@ -130,9 +130,9 @@
           { noun: "districts", empty: "Nothing here", sorts: [["District", (a, b) => a.f.p.s.localeCompare(b.f.p.s) || a.f.p.d - b.f.p.d], ["Member", (a, b) => (a.f.p.m || "~").localeCompare(b.f.p.m || "~")], ["State", (a, b) => (STATES[a.f.p.s] || a.f.p.s).localeCompare(STATES[b.f.p.s] || b.f.p.s) || a.f.p.d - b.f.p.d]] });
       }
       const c = partyCounts(feats.map((f) => f.p));
-      s.bar = ctx.filters([{ key: "party", label: "Party", value: party, options: [["all", "All"], ["R", "Republican", { color: PARTY.R[1] }], ["D", "Democrat", { color: PARTY.D[1] }], ["O", "Other", { color: PARTY.I[1] }]], onChange: (v) => { party = v; ctx.store.set("congress.party", v); draw(); } },
+      s.bar = ctx.filters([{ key: "party", label: "Party", value: party, options: [["all", "All"], ["R", "Republican", { color: PARTY.R[1] }], ["D", "Democratic", { color: PARTY.D[1] }], ["O", "Other", { color: PARTY.I[1] }]], onChange: (v) => { party = v; ctx.store.set("congress.party", v); draw(); } },
         { key: "find", label: "Find a state or member", value: "", options: [["find", "Find"]], onChange: () => { find(); s.bar.set("find", ""); } }], { readout: true });
-      s.bar.readout("<b>" + c.R + "</b>&nbsp;R&nbsp;·&nbsp;<b>" + c.D + "</b>&nbsp;D&nbsp;·&nbsp;<b>" + (c.I + c.V) + "</b>&nbsp;other");
+      s.bar.readout("<b>" + c.R + "</b>&nbsp;R&nbsp;·&nbsp;<b>" + c.D + "</b>&nbsp;D&nbsp;·&nbsp;<b>" + c.I + "</b>&nbsp;I&nbsp;·&nbsp;<b>" + c.V + "</b>&nbsp;vacant", "Grey districts have no sitting member (vacant seat)");
       function find() {
         finder(ctx, { title: "Find a district", placeholder: "Member, state or district", states: Object.keys(d.senate).filter((x) => feats.some((f) => f.p.s === x)).sort((a, b) => STATES[a].localeCompare(STATES[b])),
           run: (q, st) => {
@@ -158,16 +158,20 @@
   });
 
   /* ================= ZIP codes ================= */
-  const ZP = "zip-codes", ZIDS = [ZP + "-pt", ZP + "-name"], ZC = "#0b7285";
+  const ZP = "zip-codes", ZIDS = [ZP + "-cl", ZP + "-clc", ZP + "-pt", ZP + "-name"], ZC = "#0b7285";
   E.register({
     id: "zip-codes", cat: "earth", label: "ZIP Codes", title: "ZIP Code Map", kind: "points", help: "Find a ZIP code: its place, county and population, one dot for each ZIP area",
     async on(ctx) {
       const map = ctx.map, s = ctx.state;
       s.un = [];
       if (!map.getSource(ZP)) {
-        map.addSource(ZP, { type: "geojson", data: { type: "FeatureCollection", features: [] }, attribution: "ZIP areas: " + CENSUS });
-        map.addLayer({ id: ZP + "-pt", type: "circle", source: ZP, minzoom: 4.5, paint: { "circle-color": ZC, "circle-opacity": 0.85, "circle-stroke-color": "#fff", "circle-stroke-width": 0.6,
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 4.5, 1.6, 7, 3, 10, 6, 13, 9] } });
+        map.addSource(ZP, { type: "geojson", data: { type: "FeatureCollection", features: [] }, cluster: true, clusterRadius: 46, clusterMaxZoom: 6.5, attribution: "ZIP areas: " + CENSUS });
+        // at the national and state views the ZIP areas are grouped into counted circles (click one to zoom in); single dots appear as you zoom in
+        map.addLayer({ id: ZP + "-cl", type: "circle", source: ZP, filter: ["has", "point_count"], paint: { "circle-color": ZC, "circle-opacity": 0.8, "circle-stroke-color": "#fff", "circle-stroke-width": 1,
+          "circle-radius": ["step", ["get", "point_count"], 9, 20, 12, 100, 16, 500, 21, 2000, 27] } });
+        map.addLayer({ id: ZP + "-clc", type: "symbol", source: ZP, filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-allow-overlap": true }, paint: { "text-color": "#fff" } });
+        map.addLayer({ id: ZP + "-pt", type: "circle", source: ZP, filter: ["!", ["has", "point_count"]], paint: { "circle-color": ZC, "circle-opacity": 0.85, "circle-stroke-color": "#fff", "circle-stroke-width": 0.6,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 2.4, 7, 3.2, 10, 6, 13, 9] } });
         map.addLayer({ id: ZP + "-name", type: "symbol", source: ZP, minzoom: 8.5, layout: { "text-field": ["get", "z"], "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 8.5, 10, 12, 13], "text-offset": [0, 0.9], "text-anchor": "top", "text-optional": true }, paint: halo });
       }
       show(map, ZIDS, true);
@@ -181,13 +185,16 @@
           rows: [row("Place", r[4] >= 0 ? Z.cities[r[4]] + ", " + st : ""), row("County", co[0]), row("State", STATES[st] || st), row("Population", r[3] ? nf(r[3]) : ""), row("Center", r[1].toFixed(3) + ", " + r[2].toFixed(3)), row("Source", "Census ZCTA")].filter(Boolean) };
       };
       const go = (r, back) => { map.flyTo({ center: [r[2], r[1]], zoom: Math.max(map.getZoom(), 10.5) }); ctx.detail(Object.assign(detailOf(r), { onBack: back })); };
-      map.getSource(ZP).setData({ type: "FeatureCollection", features: rows.map((r, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [r[2], r[1]] }, properties: { i, z: r[0] } })) });
+      let zst = "";
+      const zdraw = () => map.getSource(ZP).setData({ type: "FeatureCollection", features: rows.map((r, i) => (zst && Z.counties[r[5]][1] !== zst ? null : { type: "Feature", geometry: { type: "Point", coordinates: [r[2], r[1]] }, properties: { i, z: r[0] } })).filter(Boolean) });
+      zdraw();
       function find() {
-        finder(ctx, { title: "Find a ZIP code", placeholder: "ZIP code or city",
-          run: (q) => zipSearch(Z, q, 60).map((r) => ({ badge: r[0], color: "#c5f6fa", title: place(r), sub: Z.counties[r[5]][0] + (r[3] ? " · " + nf(r[3]) : ""), go: (back) => go(r, back) })) });
+        finder(ctx, { title: "Find a ZIP code", placeholder: "ZIP code or city", states: [...new Set(Z.counties.map((c) => c[1]))].filter((x) => STATES[x]).sort((a, b) => STATES[a].localeCompare(STATES[b])),
+          run: (q, st) => (st && !q.trim() ? rows.filter((r) => Z.counties[r[5]][1] === st).sort((a, b) => b[3] - a[3]).slice(0, 60) : zipSearch(Z, q, st ? 600 : 60).filter((r) => !st || Z.counties[r[5]][1] === st).slice(0, 60)).map((r) => ({ badge: r[0], color: "#c5f6fa", title: place(r), sub: Z.counties[r[5]][0] + (r[3] ? " · " + nf(r[3]) : ""), go: (back) => go(r, back) })) });
       }
       s.bar = ctx.filters([{ key: "find", label: "Find a ZIP code", value: "", options: [["find", "Find"]], onChange: () => { find(); s.bar.set("find", ""); } }], { readout: true });
       s.bar.readout("<b>" + nf(rows.length) + "</b>&nbsp;ZIP areas");
+      s.un.push(ctx.pointer(ZP + "-cl", (e) => { map.easeTo({ center: e.features[0].geometry.coordinates, zoom: Math.min(map.getZoom() + 2.2, 9) }); }));
       s.un.push(ctx.pointer(ZP + "-pt", (e) => { const r = rows[e.features[0].properties.i]; if (r) ctx.detail(detailOf(r, e.features[0].geometry.coordinates)); }));
       const q = new URLSearchParams(location.search).get("zip");
       if (q && byZip.has(q)) go(rows[byZip.get(q)], null);

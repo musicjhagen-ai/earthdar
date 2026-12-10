@@ -71,7 +71,7 @@
         if (M.us) items.unshift({ id: o.id + ":US", lngLat: [-98, 39], badge: "US", badgeColor: "#ddd", badgeText: "#000", title: "United States", sub: o.fmt(M.us.v, M.us), nat: true,
           detail: () => ({ lngLat: [-98, 39], key: o.id + ":US", title: "United States", sub: o.big(M.us.v, M.us), rows: o.natRows(M).filter((r) => r && r[1] != null).concat([["Data year", o.yearText(M)], ["Source", M.source]]), fly: false }) });
         const sorter = (f) => (a, b) => (a.nat ? -1 : b.nat ? 1 : f(a, b));
-        ctx.setItems(items, { noun: "states", empty: "Nothing here", sorts: [
+        ctx.setItems(items, { noun: M.us ? "states, DC and US" : "states and DC", empty: "Nothing here", sorts: [
           ["Name", sorter((a, b) => a.title.localeCompare(b.title))],
           ["Value", sorter((a, b) => b.d.v - a.d.v || a.title.localeCompare(b.title))],
           ["Rank", sorter((a, b) => a.rank - b.rank || a.title.localeCompare(b.title))],
@@ -87,7 +87,7 @@
 
         s.bar = ctx.filters([], { readout: true });
         s.bar.readout(o.readout(M), o.yearText(M));
-        s.legend = ctx.legend({ key: o.id, lo: o.fmt(lo, M.d[abs.find((a) => M.d[a].v === lo)]), hi: o.fmt(hi, M.d[abs.find((a) => M.d[a].v === hi)]), grad });
+        s.legend = ctx.legend({ key: o.id, lo: (o.legendFmt || o.fmt)(lo, M.d[abs.find((a) => M.d[a].v === lo)]) + (o.unit || ""), hi: (o.legendFmt || o.fmt)(hi, M.d[abs.find((a) => M.d[a].v === hi)]) + (o.unit || ""), grad });
       },
       off(ctx) {
         const s = ctx.state;
@@ -111,10 +111,10 @@
 
   stat({
     id: "gas-prices-state", label: "Gas Prices", title: "Gas Prices by State", help: "Regular gasoline price by state, weekly: click a state for the price, rank and change",
-    ramp: RAMPS.gas, dim: true, subNoRank: " · region",
+    ramp: RAMPS.gas, dim: true, subNoRank: " · region average", unit: " per gallon",
     ranked: (d) => d.s === 1,
     fmt: (v) => money(v, 2), big: (v) => money(v, 3) + " per gallon",
-    readout: (M) => "Week of " + dayText(M.dataDate), yearText: (M) => dayText(M.dataDate),
+    readout: (M) => "Regular, week of " + dayText(M.dataDate), yearText: (M) => dayText(M.dataDate),
     rows: (d, c) => [
       ["Price", money(d.v, 3) + " per gallon"],
       ["Basis", d.s ? "State price" : "Region average: " + d.reg],
@@ -125,9 +125,9 @@
   });
   stat({
     id: "min-wage-state", label: "Minimum Wage", title: "Minimum Wage by State", help: "State minimum wage against the federal $7.25: click a state for its rate and rank",
-    ramp: RAMPS.wage,
+    ramp: RAMPS.wage, unit: " per hour",
     fmt: (v) => money(v, 2), big: (v) => money(v, 2) + " per hour",
-    readout: (M) => "Federal " + money(M.federal, 2), yearText: (M) => "Table of " + (M.dataDate || M.dataYear),
+    readout: (M) => "Federal " + money(M.federal, 2) + " per hour, as of " + dayText(M.dataDate || ""), yearText: (M) => "Table of " + (M.dataDate || M.dataYear),
     rows: (d, c) => [
       ["Minimum wage", money(d.v, 2) + " per hour"],
       ["State law", d.f === "none" ? "No state minimum wage law (federal applies)" : d.f === "lower" ? money(d.st, 2) + " (below federal, federal applies)" : d.f === "same" ? money(d.st, 2) + " (same as federal)" : money(d.st, 2)],
@@ -139,9 +139,9 @@
   });
   stat({
     id: "cost-of-living-state", label: "Cost of Living", title: "Cost of Living by State", help: "Regional price parities, US average = 100: click a state for its index and rank",
-    ramp: RAMPS.col,
+    ramp: RAMPS.col, unit: " (US = 100)",
     fmt: (v) => v.toFixed(1), big: (v) => v.toFixed(1) + " (US = 100)",
-    readout: (M) => "US = 100", yearText: (M) => String(M.dataYear),
+    readout: (M) => "Price index, US = 100, " + M.dataYear, yearText: (M) => String(M.dataYear),
     rows: (d, c) => [
       ["Price index", d.v.toFixed(1) + " (US = 100)"],
       ["Against the US", signed(d.v - 100, 1) + "%"],
@@ -152,9 +152,9 @@
   });
   stat({
     id: "property-tax-state", label: "Property Tax", title: "Property Tax Rates by State", help: "Effective property tax rate by state: click for the rate, rank, median tax and home value",
-    ramp: RAMPS.tax,
+    ramp: RAMPS.tax, unit: " of home value",
     fmt: (v) => v.toFixed(2) + "%", big: (v) => v.toFixed(2) + "% of home value",
-    readout: (M) => "ACS 2020-" + M.dataYear, yearText: (M) => "ACS 5-year, 2020-" + M.dataYear,
+    readout: (M) => "Effective rate, Census ACS 5-year, 2020 to " + M.dataYear, yearText: (M) => "ACS 5-year, 2020-" + M.dataYear,
     rows: (d, c) => [
       ["Effective rate", d.v.toFixed(2) + "%"],
       ["Median tax paid", money(d.tax) + " per year"],
@@ -165,9 +165,9 @@
   });
   stat({
     id: "rent-state", label: "Rent", title: "Rent by State", help: "Median gross rent by state: click a state for the rent and rank",
-    ramp: RAMPS.rent,
+    ramp: RAMPS.rent, unit: " per month",
     fmt: (v) => money(v), big: (v) => money(v) + " per month",
-    readout: (M) => "ACS 2020-" + M.dataYear, yearText: (M) => "ACS 5-year, 2020-" + M.dataYear,
+    readout: (M) => "Median rent, Census ACS 5-year, 2020 to " + M.dataYear, yearText: (M) => "ACS 5-year, 2020-" + M.dataYear,
     rows: (d, c) => [
       ["Median rent", money(d.v) + " per month"],
       ["Margin of error", d.moe == null ? null : "±" + money(d.moe)],

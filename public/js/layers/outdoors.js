@@ -241,7 +241,7 @@
 
   /* ---------- stadiums and arenas ---------- */
   const PST = "stadiums";
-  const LG = { NFL: ["NFL", "#1864ab"], MLB: ["MLB", "#c92a2a"], NBA: ["NBA", "#e8590c"], NHL: ["NHL", "#0b7285"], MLS: ["MLS", "#2f9e44"], FBS: ["College", "#7048e8"] };
+  const LG = { NFL: ["NFL", "#1864ab"], MLB: ["MLB", "#c92a2a"], NBA: ["NBA", "#e8590c"], NHL: ["NHL", "#0b7285"], MLS: ["MLS", "#2f9e44"], FBS: ["College football", "#7048e8"] };
   const LG_ORDER = ["NFL", "MLB", "NBA", "NHL", "MLS", "FBS"];
   async function stadiumsOn(ctx) {
     const map = ctx.map, s = ctx.state;
@@ -278,7 +278,7 @@
     draw();
   }
   E.register({
-    id: "stadiums", cat: "earth", label: "Stadiums", title: "NFL, MLB, NBA, NHL, MLS and College Stadium Map", kind: "points", help: "The home stadiums and arenas of the NFL, MLB, NBA, NHL, MLS and college football teams: filter by league, find a team",
+    id: "stadiums", cat: "earth", label: "Stadiums", title: "Stadiums Map", kind: "points", help: "The home stadiums and arenas of the NFL, MLB, NBA, NHL, MLS and college football teams: filter by league, find a team",
     on: (ctx) => stadiumsOn(ctx),
     off: (ctx) => offLayer(ctx, PST, false),
   });
@@ -316,14 +316,14 @@
       const list = rows.filter(pass);
       map.getSource(PSK).setData({ type: "FeatureCollection", features: list.map((r) => feature(r.ll, { i: r.i, c: SK[r.sz][1], r: r.sz === "L" ? 7 : r.sz === "M" ? 5.5 : 4.5, lab: r.name })) });
       ctx.setItems(list.map((r) => ({ id: PSK + ":" + r.i, lngLat: r.ll, badge: r.rg || r.cc || "?", badgeColor: SK[r.sz][1], badgeText: r.sz === "L" ? "#fff" : "#000", title: r.name, sub: r.lifts + (r.lifts === 1 ? " lift" : " lifts") + (where(r) ? " · " + where(r) : ""), detail: () => detailOf(r), r })),
-        { noun: "ski areas", empty: "Nothing here", sorts: [["Name", (x, y) => x.title.localeCompare(y.title)], ["Lifts", (x, y) => y.r.lifts - x.r.lifts || x.title.localeCompare(y.title)], ["Country", (x, y) => (names[x.r.cc] || "").localeCompare(names[y.r.cc] || "") || x.title.localeCompare(y.title)]] });
+        { noun: "ski areas", empty: "Nothing here", sorts: [["Lifts", (x, y) => y.r.lifts - x.r.lifts || x.title.localeCompare(y.title)], ["Name", (x, y) => x.title.localeCompare(y.title)], ["Country", (x, y) => (names[x.r.cc] || "").localeCompare(names[y.r.cc] || "") || x.title.localeCompare(y.title)]] });
       if (bar) bar.readout("<b>" + nf(list.length) + "</b>&nbsp;ski areas" + (country !== "all" ? "&nbsp;·&nbsp;" + ctx.esc(names[country]) : ""));
     }
     const find = () => openFind(ctx, { title: "Find a ski area", label: "Ski area name", rows, text: (r) => [r.name, where(r)],
       select: { label: "Country", all: "All countries", options: countries.map((c) => [c, names[c]]), value: () => country, of: (r) => r.cc, onChange: (v) => { country = v; ctx.store.set("ski-resorts.country", v); draw(); go(); } },
       item: (r) => ({ badge: r.rg || r.cc || "?", badgeColor: SK[r.sz][1], badgeText: r.sz === "L" ? "#fff" : "#000", title: r.name, sub: where(r) }), detail: (r) => detailOf(r) });
     bar = ctx.filters([
-      { key: "size", label: "Size", value: size, options: [["all", "All"]].concat(["L", "M", "S"].map((k) => [k, SK[k][0], { color: SK[k][1], title: SK[k][2] }])), onChange: (v) => { size = v; ctx.store.set("ski-resorts.size", v); draw(); } },
+      { key: "size", label: "Size", value: size, options: [["all", "All sizes"]].concat(["L", "M", "S"].map((k) => [k, SK[k][0], { color: SK[k][1], title: SK[k][2] }])), onChange: (v) => { size = v; ctx.store.set("ski-resorts.size", v); draw(); } },
       findTab("Find a ski area", find, () => bar),
     ], { readout: true });
     s.bar = bar;
@@ -347,7 +347,7 @@
     s.un = [];
     const d = await ctx.getJSON("/data/static/hot-springs.json");
     if (!ctx.isOn()) return;
-    const rows = d.rows.map((r, i) => ({ i, name: r[0], ll: [r[2], r[1]], st: r[3], tf: r[4], tc: r[5], cls: r[6], band: springBand(r[4], r[6]) }));
+    const rows = d.rows.map((r, i) => ({ i, name: String(r[0]).replace(/\[([^\]]*)\]/g, "$1").replace(/\s+/g, " ").trim(), ll: [r[2], r[1]], st: r[3], tf: r[4], tc: r[5], cls: r[6], band: springBand(r[4], r[6]) }));
     const states = [...new Set(rows.map((r) => r.st))].sort((x, y) => placeName(x).localeCompare(placeName(y)));
     let temp = pick(ctx, "hot-springs.temp", ["all", "hot", "warm"], "all"), state = pick(ctx, "hot-springs.state", ["all"].concat(states), "all");
     let bar = null;

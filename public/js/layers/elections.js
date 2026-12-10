@@ -94,12 +94,12 @@
         map.getSource("us-elections-pt").setData({ type: "FeatureCollection", features: pts });
         const items = base.map((b) => {
           const c = calc(b.ab, year), ev = c.v[3] + c.v[4];
-          return { id: "us-elections:" + b.ab, lngLat: b.at, badge: b.ab, badgeColor: c.dw ? DEM : REP, badgeText: "#fff", title: b.n, sub: lead(c) + " · " + ev + " EV", detail: () => detail(b, b.at), c, ev };
+          return { id: "us-elections:" + b.ab, lngLat: b.at, badge: b.ab, badgeColor: c.dw ? DEM : REP, badgeText: "#fff", title: b.n, sub: lead(c) + " · " + ev + " electoral votes", detail: () => detail(b, b.at), c, ev };
         });
         const n = D.meta[year], nw = n.ed > n.er;
         items.unshift({ id: "us-elections:US", lngLat: [-98, 39], badge: "US", badgeColor: nw ? DEM : REP, badgeText: "#fff", title: "United States", sub: summary(), detail: () => national(), nat: true });
         const sorter = (f) => (a, b) => (a.nat ? -1 : b.nat ? 1 : f(a, b));
-        ctx.setItems(items, { noun: "states", empty: "Nothing here", sorts: [
+        ctx.setItems(items, { noun: "states, DC and US", empty: "Nothing here", sorts: [
           ["Name", sorter((a, b) => a.title.localeCompare(b.title))],
           ["Margin", sorter((a, b) => a.c.wm - b.c.wm)],
           ["Votes", sorter((a, b) => b.c.t - a.c.t)],
@@ -118,7 +118,7 @@
 
       bar = ctx.filters([{ key: "year", label: "Election year", value: String(year), options: D.years.map((y) => [String(y), String(y)]), onChange: (v) => { year = +v; ctx.store.set("us-elections.year", String(year)); draw(); } }], { readout: true });
       s.bar = bar;
-      legend = ctx.legend({ key: "us-elections", lo: "Republican", hi: "Democratic", grad: "linear-gradient(90deg," + RAMP.map((r, i) => r[1] + " " + Math.round((i / (RAMP.length - 1)) * 100) + "%").join(",") + ")" });
+      legend = ctx.legend({ key: "us-elections", lo: "Republican +40", hi: "Democratic +40", grad: "linear-gradient(90deg," + RAMP.map((r, i) => r[1] + " " + Math.round((i / (RAMP.length - 1)) * 100) + "%").join(",") + ")" });
       s.legend = legend;
       draw();
     },

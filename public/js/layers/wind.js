@@ -14,8 +14,8 @@
   const ATTR = 'Model: <a href="https://www.nco.ncep.noaa.gov/pmb/products/gfs/" target="_blank" rel="noopener">NOAA GFS</a>';
   // the other forecast models of the Source cell (src/products.js), built by pipeline/build-model.mjs into the same format; a layer's ctx.params.model names one
   const MODELS = {
-    ecmwf: { url: "/data/ecmwf/latest.json", attr: '© <a href="https://www.ecmwf.int/" target="_blank" rel="noopener">ECMWF</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>' },
-    icon: { url: "/data/icon/latest.json", attr: 'Data: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst (DWD)</a>' },
+    ecmwf: { name: "ECMWF", url: "/data/ecmwf/latest.json", attr: '© <a href="https://www.ecmwf.int/" target="_blank" rel="noopener">ECMWF</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>' },
+    icon: { name: "DWD ICON", url: "/data/icon/latest.json", attr: 'Data: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst (DWD)</a>' },
   };
 
   /* ---------- units ---------- */
@@ -78,8 +78,8 @@
       (need(man) -> bool); otherwise NOAA GFS (or the layer's own def.manifest), without a word. Returns { man, attr } (attr: the credit of the data in use). */
   async function pickManifest(ctx, def, need) {
     const m = MODELS[ctx.params && ctx.params.model];
-    if (m && !def.manifest) { try { const man = await manifest(m.url); if (need(man)) return { man, attr: m.attr }; } catch (e) { /* no such data (yet): GFS */ } }
-    return { man: await manifest(def.manifest), attr: def.attr };
+    if (m && !def.manifest) { try { const man = await manifest(m.url); if (need(man)) return { man, attr: m.attr, model: m.name }; } catch (e) { /* no such data (yet): GFS */ } }
+    return { man: await manifest(def.manifest), attr: def.attr, model: def.manifest ? "" : "GFS" };
   }
   const frameCache = new Map();
   let cacheBytes = 0;
@@ -204,11 +204,18 @@
   };
 
   /* ---------- the shared forecast clock ---------- */
-  const clock = { man: null, idx: 0, members: [], playing: false, timer: null, token: 0 };
+  const clock = { man: null, idx: 0, members: [], playing: false, timer: null, token: 0, model: "" };
   function nearestIdx(man) {
     const now = Date.now(); let best = 0;
     man.times.forEach((t, i) => { if (Date.parse(t) <= now + 90 * 60000) best = i; });
     return best;
+  }
+  /** the forecast hour against the clock on the wall: "now", "in 6 h", "in 2 d" (the +N h of the model run is in the popup) */
+  function relNow(i) {
+    const h = Math.round((Date.parse(clock.man.times[i]) - Date.now()) / 3600000), k = Math.abs(h);
+    if (k < 2) return "now";
+    const t = k < 48 ? k + " h" : Math.round(k / 24) + " d";
+    return h > 0 ? "in " + t : t + " ago";
   }
   const fmtValid = (i) => new Date(clock.man.times[i]).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
   /** a member whose data set is not the one driving the clock: its own frame at the clock's time (the newest at or before it, else the first) */
@@ -237,7 +244,7 @@
     const parts = (await Promise.all(members.map((m) => Promise.resolve().then(() => m.popup(e.lngLat)).catch((err) => { console.error(m.id, err); return ""; })))).filter(Boolean);
     if (!parts.length || !members[0]) return;
     const cfg = Earthdar.page, weatherMap = cfg.cat === "weather" || cfg.layers.concat(cfg.extras || []).includes("forecast");
-    const valid = fmtValid(idx) + " · +" + clock.man.hours[idx] + " h";
+    const valid = fmtValid(idx) + " · " + (clock.model ? clock.model + " " : "") + "+" + clock.man.hours[idx] + " h after the run";
     // a weather map: the values join the place forecast (core adds them to its panel). Any other map: a key / value detail with the selected-place frame.
     if (weatherMap) return members[0].ctx.popup(e.lngLat, parts.join('<div style="height:6px"></div>') + '<div class="m" style="margin-top:6px">' + Earthdar.esc(valid) + "</div>");
     const text = (html) => { const d = document.createElement("div"); d.innerHTML = html.replace(/<br\s*\/?>/gi, " · "); return d.textContent; };
@@ -246,14 +253,14 @@
     const lat = e.lngLat.lat, lng = e.lngLat.lng;
     members[0].ctx.detail({ lngLat: e.lngLat, fly: false, title: Math.abs(lat).toFixed(2) + (lat >= 0 ? "° N" : "° S") + ", " + Math.abs(lng).toFixed(2) + (lng >= 0 ? "° E" : "° W"), rows });
   }
-  function join(ctx, man, m) {
+  function join(ctx, man, m, model) {
     m.ctx = ctx; m.id = ctx.id;
-    if (!clock.members.length) { clock.man = man; clock.idx = nearestIdx(man); clock.token++; Earthdar.map.on("click", onMapClick); }
+    if (!clock.members.length) { clock.model = model || ""; clock.man = man; clock.idx = nearestIdx(man); clock.token++; Earthdar.map.on("click", onMapClick); }
     const tr = ctx.transport({
       count: clock.man.hours.length, nowIndex: nearestIdx(clock.man),
       onScrub: (i) => { stop(); go(i); }, onToggle: play, onStep: (d) => { stop(); go(clock.idx + d); }, onNow: () => { stop(); go(nearestIdx(clock.man)); },
     });
-    m.sync = () => tr.update({ index: clock.idx, playing: clock.playing, text: fmtValid(clock.idx), sub: clock.man.hours[clock.idx] ? "+" + clock.man.hours[clock.idx] + " h" : "" });
+    m.sync = () => tr.update({ index: clock.idx, playing: clock.playing, text: fmtValid(clock.idx), sub: clock.man.hours[clock.idx] != null ? relNow(clock.idx) + (clock.model ? " · " + clock.model : "") : "" });
     m.tr = tr;
     clock.members.push(m); m.sync();
   }
@@ -302,7 +309,7 @@
       id: def.id, cat: def.cat || "weather", label: def.label, kind: "overlay", help: def.help,
       async on(ctx) {
         loadPrefs(ctx.store);
-        let man, attr; try { ({ man, attr } = await pickManifest(ctx, def, (m) => !!m.products[def.prod])); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
+        let man, attr, model; try { ({ man, attr, model } = await pickManifest(ctx, def, (m) => !!m.products[def.prod])); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
         if (!ctx.isOn() || ctx.state.dead) return;
         if (!man.products[def.prod]) { ctx.notice("This layer needs the newer forecast data"); return; }
         const map = ctx.map, s = ctx.state, vmax = def.vmax;
@@ -431,7 +438,7 @@
             return "<b style=\"padding-right:18px\">" + def.title + "</b><span class=\"m\">" + fmtSpeed(sp) + " from " + COMPASS[Math.round(from / 22.5) % 16] + " (" + Math.round(from) + "°)</span>";
           },
         };
-        join(ctx, man, member);
+        join(ctx, man, member, model);
         s.un2 = legend(ctx, () => ({ stops: def.stops, text: (v) => String(Math.round(v * windFactor())), unit: windLabel() }), "wind");
         s.member = member;
         await member.show(clock.idx, clock.token);
@@ -562,7 +569,7 @@
       id: def.id, cat: def.cat || "weather", label: def.label, kind: "field", help: def.help,
       async on(ctx) {
         loadPrefs(ctx.store);
-        let man, attr; try { ({ man, attr } = await pickManifest(ctx, def, (m) => modes.some((x) => m.products[x.prod]))); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
+        let man, attr, model; try { ({ man, attr, model } = await pickManifest(ctx, def, (m) => modes.some((x) => m.products[x.prod]))); } catch (e) { ctx.notice("Forecast data is not available right now"); return; }
         if (!ctx.isOn() || ctx.state.dead) return;
         const avail = modes.filter((m) => man.products[m.prod]);
         if (!avail.length) { ctx.notice("This layer needs the newer forecast data"); return; }
@@ -622,20 +629,20 @@
             return "<b style=\"padding-right:18px\">" + (m.title || def.label) + "</b><span class=\"m\">" + m.popup(vals[0], ex, vals, ll, validDate) + "</span>";
           },
         };
-        join(ctx, man, member);
+        join(ctx, man, member, model);
         // the bar: [transport] [mode tabs] [line toggle] and the legend (with the unit button) above it; the line toggle and the legend are rebuilt when the mode changes
         let tail = [], modeTabs = null;
         if (avail.length > 1) {
-          modeTabs = ctx.filters([{ key: "mode", label: def.label, value: String(mi), options: avail.map((m, k) => [String(k), m.label]),
+          modeTabs = ctx.filters([{ key: "mode", label: def.modeLabel || "Show", value: String(mi), options: avail.map((m, k) => [String(k), m.label, m.tip ? { title: m.tip } : undefined]),
             onChange: async (v) => { const k = Number(v); if (k === mi) return; mi = k; ctx.store.set("gfs.mode." + def.id, avail[k].key); grid = null; buildTail(); await member.show(clock.idx, clock.token); } }]);
         }
         function buildTail() {
           tail.forEach((f) => f()); tail = [];
           const m = avail[mi];
           if (m.contour) {
-            const key = m.contour.storeKey || "gfs.lines." + def.id + "." + m.key, name = m.contour.toggle || "Lines";
+            const key = m.contour.storeKey || "gfs.lines." + def.id + "." + m.key, name = m.contour.toggle || "Contours";
             linesOn = ctx.store.get(key, "1") === "1";
-            const f = ctx.filters([{ key: "lines", label: name, value: linesOn ? "1" : "0", options: [["1", name]],
+            const f = ctx.filters([{ key: "lines", label: "Show or hide " + name.toLowerCase(), value: linesOn ? "1" : "0", options: [["1", name, m.contour.tip ? { title: m.contour.tip } : undefined]],
               onChange: () => { linesOn = !linesOn; ctx.store.set(key, linesOn ? "1" : "0"); f.set("lines", linesOn ? "1" : "0"); drawLines(); } }]);
             tail.push(() => f.remove());
           }
@@ -666,7 +673,7 @@
   });
   field({
     id: "pressure", prod: "pressure", label: "Pressure", help: "Sea-level pressure and isobars (NOAA GFS forecast)", opacity: 0.7, unitKey: "press",
-    contour: { step: () => 4, bold: (k) => k % 5 === 0, toggle: "Isobars", storeKey: "gfs.isobars", label: (L) => (prefs.press === "inhg" ? (L * 0.02953).toFixed(2) : String(L)) },
+    contour: { step: () => 4, bold: (k) => k % 5 === 0, toggle: "Isobars", tip: "Lines of equal sea-level pressure; the bold ones are every 20 hPa", storeKey: "gfs.isobars", label: (L) => (prefs.press === "inhg" ? (L * 0.02953).toFixed(2) : String(L)) },
     ramp: RAMPS.pressure, toRamp: (h) => h, popup: (h) => fmtPress(h),
     legend: () => ({ stops: RAMPS.pressure, text: (v) => (prefs.press === "inhg" ? (v * 0.02953).toFixed(1) : String(v)), unit: prefs.press === "inhg" ? "inHg" : "hPa" }),
   });

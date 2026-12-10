@@ -152,16 +152,17 @@
           const list = []; s.byId = {};
           d.features.forEach((f, k) => {
             const p = f.properties, c = R.center(f.geometry); if (!c) return;
-            const color = INC[p.severity] || INC.Unknown;
-            const it = R.item("in-alerts", { id: p.id || k, lngLat: c, time: Date.parse(p.sent), rank: { Extreme: 3, Severe: 2, Moderate: 1 }[p.severity] || 0, color, title: p.event, sub: [p.severity, p.area].filter(Boolean).join(" · "),
-              dTitle: p.event, dSub: [p.severity, p.sender].filter(Boolean).join(" · "),
-              rows: [["Area", p.area], ["Severity", p.severity], ["Urgency", p.urgency], ["From", R.when(p.onset)], ["Until", R.when(p.expires)], ["Details", [p.headline, p.description].filter(Boolean).join(" ")], ["Action", p.instruction], ["Source", "NDMA SACHET, issued by " + (p.sender || "the state agency")]],
+            const sevName = p.severity || { red: "Severe", orange: "Severe", yellow: "Moderate" }[String(p.severity_color || "").toLowerCase()] || "";   // the new SACHET detail feed names the color, not the CAP severity
+            const color = INC[sevName] || INC.Unknown; p.event = p.event || p.disaster_type; p.area = p.area || p.area_description;
+            const it = R.item("in-alerts", { id: p.id || k, lngLat: c, time: Date.parse(p.sent), rank: { Extreme: 3, Severe: 2, Moderate: 1 }[sevName] || 0, color, title: p.event, sub: [sevName, p.area].filter(Boolean).join(" · "),
+              dTitle: p.event, dSub: [sevName, p.sender].filter(Boolean).join(" · "),
+              rows: [["Area", p.area], ["Severity", sevName], ["Urgency", p.urgency], ["From", R.when(p.onset)], ["Until", R.when(p.expires)], ["Details", [p.headline, p.description].filter(Boolean).join(" ")], ["Action", p.instruction], ["Source", "NDMA SACHET, issued by " + (p.sender || "the state agency")]],
               link: R.link("https://sachet.ndma.gov.in/", "NDMA SACHET") });
             s.byId[it.id] = it; list.push(it);
             f.properties = { iid: it.id, color };
           });
           R.set(map, "in-alerts", d.features.filter((f) => f.properties.iid));
-          R.list(ctx, list, { noun: "alerts", empty: "No active alerts in India" }); ctx.notice("");
+          R.list(ctx, list, { noun: "alerts", empty: "No active alerts in India right now" }); ctx.notice("");
         } catch (e) { ctx.notice("India NDMA alerts unavailable"); }
       }
       load(); s.refresh = setInterval(load, 300000);

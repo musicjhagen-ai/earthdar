@@ -28,7 +28,31 @@
   // a plant shows at a zoom when its tier has started
   const visibleAt = (mw, tiers, zoom) => tierRanges(tiers).some((t) => mw >= t.lo && mw < t.hi && zoom >= t.zoom);
   // the filter of a row; sel = { k: Set of numbers (empty = all), size: min MW }
-  const passes = (r, sel) => (!sel.k || !sel.k.size || sel.k.has(r.k)) && r.mw >= (sel.size || 0);
+  // sel may also carry country ("" = all), yr ([from, to] commissioned years, null = all, so plants of unknown year stay) and set ("on" | "off" = onshore | offshore)
+  const passes = (r, sel) => (!sel.k || !sel.k.size || sel.k.has(r.k)) && r.mw >= (sel.size || 0) && (!sel.country || r.country === sel.country) &&
+    (!sel.yr || (r.year >= sel.yr[0] && r.year <= sel.yr[1])) && (!sel.set || (sel.set === "off" ? r.off === 1 : r.off !== 1));
+  /* the same plant listed twice (a project split over several sites in the source, or in two files): same name, capacity and year, within about 70 km. The first stays; its turbines add up. */
+  function dedupe(rows) {
+    const seen = new Map(), out = [];
+    const turb = (r) => { const t = r.extra && r.extra.find((x) => x[0] === "Turbines"); return t ? Number(String(t[1]).replace(/,/g, "")) || 0 : 0; };
+    for (const r of rows) {
+      const key = String(r.name).trim().toLowerCase() + "|" + Math.round(r.mw) + "|" + (r.year || 0) + "|" + r.k;
+      const list = seen.get(key);
+      const twin = list && list.find((q) => Math.abs(q.ll[0] - r.ll[0]) < 0.5 && Math.abs(q.ll[1] - r.ll[1]) < 0.5);
+      if (twin) { const t = turb(r); if (t) { const e = twin.extra.find((x) => x[0] === "Turbines"); if (e) e[1] = nf(turb(twin) + t); } continue; }
+      if (list) list.push(r); else seen.set(key, [r]);
+      out.push(r);
+    }
+    return out;
+  }
+  // the country chips: the visitor's usual regions first (US, UK, Japan, Australia, Canada, Germany, France when they have rows), then the biggest others, at most `n`
+  function topCountries(rows, n) {
+    const c = new Map(); for (const r of rows) if (r.country) c.set(r.country, (c.get(r.country) || 0) + 1);
+    const must = ["United States", "United Kingdom", "Japan", "Australia", "Canada", "Germany"].filter((x) => c.has(x));
+    const rest = [...c.entries()].filter((e) => !must.includes(e[0])).sort((a, b) => b[1] - a[1]).map((e) => e[0]);
+    return must.concat(rest).slice(0, n).sort((a, b) => c.get(b) - c.get(a));
+  }
+  const SHORT = { "United States": "US", "United Kingdom": "UK" };
   function totals(rows) { let mw = 0; for (const r of rows) mw += r.mw; return { n: rows.length, mw }; }
   const top = (rows, n) => rows.slice().sort((a, b) => b.mw - a.mw).slice(0, n);
 
@@ -46,9 +70,9 @@
   // each parser turns the rows of one file into row objects { name, ll: [lon, lat], mw, k (fuel or status index), year, owner, country, st, src, extra: [[label, value]] }
   const PARSE = {
     // plants: [name, lat, lon, mw, fuel, year, owner, country, state]
-    plants: (d, src) => d.rows.map((r) => ({ name: r[0], ll: [r[2], r[1]], mw: r[3], k: r[4], year: r[5] || 0, owner: d.owners[r[6]] || "", country: d.countries[r[7]] || "", st: r[8] || "", src, extra: [] })),
+    plants: (d, src) => d.rows.map((r) => ({ name: r[0], ll: [r[2], r[1]], mw: r[3], k: r[4], year: r[5] || 0, owner: d.owners[r[6]] || "", country: d.countries[r[7]] || "", st: r[8] || "", off: /off-?shore/i.test(r[0]) ? 1 : 0, src, extra: [] })),
     // wind US: [name, lat, lon, mw, year, owner, state, turbines, hub_height_m, manufacturer, offshore]
-    windUS: (d, src) => d.rows.map((r) => ({ name: r[0], ll: [r[2], r[1]], mw: r[3], k: WIND, year: r[4] || 0, owner: d.owners[r[5]] || "", country: "United States", st: r[6], src,
+    windUS: (d, src) => d.rows.map((r) => ({ name: r[0], ll: [r[2], r[1]], mw: r[3], k: WIND, year: r[4] || 0, owner: d.owners[r[5]] || "", country: "United States", st: r[6] === "NA" ? "" : r[6], off: r[10] ? 1 : 0, src,
       extra: [["Turbines", r[7] ? nf(r[7]) : ""], ["Hub height", r[8] ? nf(r[8]) + " m (" + nf(r[8] * 3.28084) + " ft)" : ""], ["Maker", r[9]], ["Setting", r[10] ? "Offshore" : "Onshore"]] })),
     // solar US: [name, lat, lon, mw_ac, year, owner, state, mw_dc, technology, mounting, area_acres]
     solarUS: (d, src) => d.rows.map((r) => ({ name: r[0], ll: [r[2], r[1]], mw: r[3], k: SOLAR, year: r[4] || 0, owner: d.owners[r[5]] || "", country: "United States", st: r[6], src,
@@ -117,6 +141,8 @@
     const parts = await Promise.all(C.files.map((f) => ctx.getJSON(f[0])));
     if (!ctx.isOn()) return;
     C.files.forEach((f, n) => { let list = PARSE[f[1]](parts[n], f[2]); if (f[3]) list = list.filter(f[3]); if (f[4]) list.forEach(f[4]); list.forEach((r) => rows.push(r)); });
+    const all0 = rows.splice(0, rows.length), kept = dedupe(all0);
+    kept.forEach((r) => rows.push(r));
     rows.forEach((r, i) => { r.i = i; });
 
     const saved = (key, dflt) => ctx.store.get("energy." + id + "." + key, dflt);
@@ -124,7 +150,9 @@
     try { ks = new Set(JSON.parse(saved(C.by === "status" ? "status" : "fuel", "[]")).map(Number).filter((n) => n >= 0 && n < C.keys.length)); } catch (e) { ks = new Set(); }
     let size = C.sizes ? Number(saved("size", "0")) : 0;
     if (C.sizes && !C.sizes.some((o) => Number(o[0]) === size)) size = 0;
-    let bar = null;
+    let bar = null, country = saved("country", ""), yr = null, setting = "";
+    if (country && !rows.some((r) => r.country === country)) country = "";
+    const years = rows.map((r) => r.year).filter((y) => y > 0), y0 = years.length ? Math.min(...years) : 1900, y1 = years.length ? Math.max(...years) : new Date().getFullYear();
 
     const where = (r) => [r.st ? STATES[r.st] || r.st : "", r.country].filter(Boolean).join(", ");
     const detailOf = (r, ll) => ({
@@ -133,7 +161,7 @@
       rows: [["Capacity", r.mw > 0 ? fmtPower(r.mw) : "Not listed"], C.by === "status" ? ["Status", STATUS[r.k]] : C.by === "fuel" ? ["Fuel", FUEL[r.k]] : null, ["Owner", r.owner], ["Commissioned", r.year ? String(r.year) : ""]]
         .concat(r.extra, [["State", r.st ? STATES[r.st] || r.st : ""], ["Country", r.country], ["Source", r.src]]).filter((x) => x && x[1] !== "" && x[1] !== undefined),
     });
-    const sel = () => ({ k: ks, size });
+    const sel = () => ({ k: ks, size, country, yr, set: setting });
     function draw() {
       const list = rows.filter((r) => passes(r, sel()));
       map.getSource(id).setData({ type: "FeatureCollection", features: list.map((r) => ({ type: "Feature", geometry: { type: "Point", coordinates: r.ll }, properties: { i: r.i, mw: r.mw, k: r.k, n: r.name } })) });
@@ -147,12 +175,18 @@
       } else { const t = totals(list); bar.readout("<b>" + nf(t.n) + "</b>&nbsp;" + (t.n === 1 ? C.nounOne : C.noun) + (t.mw ? "&nbsp;·&nbsp;<b>" + fmtPower(t.mw).replace(" ", "&nbsp;") + "</b>" : "")); }
     }
     const groups = [];
-    if (C.by) groups.push({ key: C.by, label: C.by === "status" ? "Status" : "Fuel", multi: true, value: [...ks].map(String), options: C.keys.map((n, k) => [String(k), C.by === "status" ? (k === 1 ? "Building" : n) : n === "Geothermal" ? "Geo" : n === "Biomass" ? "Bio" : n, { color: C.color[k], title: n }]),
+    if (C.by) groups.push({ key: C.by, label: C.by === "status" ? "Status" : "Fuel", multi: true, value: [...ks].map(String), options: C.keys.map((n, k) => [String(k), C.by === "status" ? (k === 1 ? "Building" : n) : n, { color: C.color[k], title: n }]),
       onChange: (v, on, all) => { ks = new Set(all[C.by].map(Number)); ctx.store.set("energy." + id + "." + (C.by === "status" ? "status" : "fuel"), JSON.stringify([...ks])); draw(); } });
     if (C.sizes) groups.push({ key: "size", label: "Size", value: String(size), options: C.sizes, onChange: (v) => { size = Number(v); ctx.store.set("energy." + id + ".size", v); draw(); } });
+    if (id === "wind-farms") groups.push({ key: "set", label: "Onshore or offshore", value: "", options: [["", "All"], ["on", "Onshore"], ["off", "Offshore", { title: "Offshore where the source says so: the US database and farm names" }]], onChange: (v) => { setting = v; draw(); } });
+    const cList = topCountries(rows, 9);
+    groups.push({ key: "country", label: "Country", value: country, options: [["", "All"]].concat(cList.map((n) => [n, SHORT[n] || n, { title: n }])), onChange: (v) => { country = v; ctx.store.set("energy." + id + ".country", v); draw(); } });
     bar = ctx.filters(groups, { readout: true });
     s.bar = bar;
-    const ro = bar.el.querySelector(".readout"); if (ro) { ro.style.whiteSpace = "nowrap"; ro.style.overflowWrap = "normal"; }   // the count stays on one line
+    // the year commissioned: plants with no year in the source show while the range is whole
+    s.range = ctx.range({ min: y0, max: y1, value: [y0, y1], label: "Year commissioned (plants with no year show until you narrow it)", from: "First year", to: "Last year", fmt: String, sub: (a, b) => (a === y0 && b === y1 ? "" : a === b ? "1 year" : b - a + 1 + " years"),
+      onChange: (v, final) => { yr = v[0] === y0 && v[1] === y1 ? null : v; if (final) draw(); else if (map.getSource(id)) { clearTimeout(s.rt); s.rt = setTimeout(draw, 120); } } });
+    const ro = bar.el.querySelector(".readout"); if (ro) { ro.style.overflowWrap = "normal"; }   // the count wraps between words, never inside a number
     const click = (e) => { const r = rows[e.features[0].properties.i]; if (r) ctx.detail(Object.assign(detailOf(r, e.features[0].geometry.coordinates), { fly: false })); };
     C.tiers.forEach((t, k) => s.un.push(ctx.pointer(id + "-t" + k, click)));
     draw();
@@ -161,6 +195,8 @@
     const s = ctx.state;
     (s.un || []).forEach((f) => f()); s.un = [];
     if (s.bar) { s.bar.remove(); s.bar = null; }
+    if (s.range) { s.range.destroy(); s.range = null; }
+    clearTimeout(s.rt);
     show(ctx.map, layerIds(id), false);
   }
 
@@ -172,5 +208,5 @@
     E.register({ id: "solar-farms", cat: "earth", label: "Solar Farms", title: "Solar Farms Map", kind: "points", help: "Solar farms of the world sized by capacity: click one for its owner, capacity and year", on: (ctx) => energyOn(ctx, "solar-farms"), off: (ctx) => energyOff(ctx, "solar-farms") });
   }
   // for tools/energy.test.mjs
-  if (typeof module !== "undefined" && module.exports) module.exports = { fmtPower, badgeOf, tierRanges, visibleAt, passes, totals, top, PARSE, CFG, FUEL, STATUS };
+  if (typeof module !== "undefined" && module.exports) module.exports = { dedupe, topCountries, fmtPower, badgeOf, tierRanges, visibleAt, passes, totals, top, PARSE, CFG, FUEL, STATUS };
 })();
