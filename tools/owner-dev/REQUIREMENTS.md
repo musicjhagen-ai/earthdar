@@ -26,3 +26,11 @@ Check with: `node tools/owner-dev/serve.mjs`, open `http://localhost:8991/_dev.h
 ## Bugs found by the sweep (fix list)
 1. Month/Quarter cut into weeks: edge weeks overhang the range (chart total 14,180 vs tile 12,063). Also rolling month/quarter in weeks.
 2. Pace windows longer than the data (30 d, 90 d on a 9-day site): Trend/Pace silently draws nothing; message says "Needs 24 hours".
+
+## 2026-12-10: simplified (Joe: "there are a ton of redundancies and it's getting very confusing. Please simplify any redundancies and merge content into one easy chart and a few metrics that are really the most important.")
+This supersedes R4, R8, R11, R13 (Calendar/Rolling and the Model/Pace/Trend switches), R14 and R18 above. The page is now:
+- Range buttons, Refresh, Count Me.
+- Four tiles: Visits and Page views (vs the period before, at pace or predicted, per day; a click picks the chart), Ad revenue (so far, at pace, next 30 days), Google clicks (vs before, impressions, position).
+- One chart: actual, so far, white at-pace dot, range before (dashed), forecast ahead (Off / 30 D / 90 D / 1 Y); click a bar for actual, predicted, the comparisons and the forecast; CSV.
+- Map and Breakdown (filters), Definitions, System (the ad estimate's pages per visit and pay per 1,000 moved here).
+Removed: the rolling-averages row, the Search strip (now a tile), Periods, Ad revenue ahead + five scenarios, Day by day table, Averages matrix, the separate Forecast graph, the rolling-average and pace lines and the predicted ticks on the chart. stats-lib.js still has demandForecast for the scenarios if Joe wants them back.
