@@ -431,6 +431,7 @@ table.periods td.sel { font-weight: 700; }
 @media (max-width: 480px) { .kpis.four { grid-template-columns: minmax(0, 1fr); } }
 #v-stats > .toolbar { gap: 10px 12px; margin-bottom: 12px; }
 #v-stats > .toolbar .tabs > button { min-width: 0; padding: 0 13px; }
+#v-stats > .toolbar .refresh { flex-wrap: wrap; gap: 8px 12px; }   /* Refresh, when it was updated and Count Me stay together: on one row when there is room, else the whole cluster drops to the next row */
 details.fold > summary h2 { flex: 1 1 8em; min-width: 8em; }
 
 /* ---------- Stats, round 4: bars are always a cut of the range; the wheel zooms the chart; the bar that holds now glows ---------- */
@@ -460,3 +461,59 @@ details.fold > summary h2 { flex: 1 1 8em; min-width: 8em; }
 td.num small.was { display: block; margin-top: 1px; font: 400 .66rem/1.1 var(--font-mono); opacity: .7; }
 @media (min-width: 1181px) { .fgrid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
 .fgrid .tablewrap td.num, .fgrid .tablewrap th.num { padding-left: 8px; padding-right: 8px; }
+
+/* ---------- Stats, round 6: the chart holds every control, one Periods matrix, one Forecast ---------- */
+details.opts { margin: 0 0 12px; }
+details.opts > summary { display: flex; align-items: center; gap: 8px; width: max-content; max-width: 100%; padding: 4px 0; cursor: pointer; list-style: none; font: 500 .78rem/1.25 var(--font-mono); letter-spacing: .04em; }
+details.opts > summary::-webkit-details-marker { display: none; }
+details.opts > summary::before { content: "\25B8"; }
+details.opts[open] > summary::before { content: "\25BE"; }
+details.opts > .toolbar.sub { margin: 8px 0 2px; }
+.zsel { position: absolute; top: 0; bottom: 0; background: rgba(23, 70, 162, .16); border-left: 2px solid #1746a2; border-right: 2px solid #1746a2; pointer-events: none; z-index: 4; }
+table.stats th.sorted .sort { background: var(--sky); }
+table.stats thead th.sel.sorted .sort { background: var(--green); }
+#v-stats .tablefoot { margin-top: 10px; }
+table.compare td.none { padding: 14px 12px; text-align: left; font-weight: 400; }
+#d-grid table.compare thead th { white-space: normal; padding: 9px 7px; vertical-align: bottom; line-height: 1.12; }
+#d-grid table.compare td.num, #d-grid table.compare th.name { padding-left: 7px; padding-right: 7px; }
+#d-grid table.compare thead th.name { min-width: 7.2em; }
+/* the first column (the period's name) stays while a wide table is scrolled sideways */
+table.compare thead th.name, table.compare tbody th[scope="row"] { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--ink); }
+table.compare thead th.name { z-index: 2; }
+@media (max-width: 640px) {
+  table.compare tbody th.name { white-space: normal; max-width: 9em; }
+  table.compare tbody th.name small { display: table; margin: 3px 0 0; }
+  table.fc tbody th.name { padding-left: 10px; }
+  #v-stats > .toolbar { gap: 8px; }
+  #v-stats > .toolbar .refresh { display: inline-flex; align-items: center; gap: 8px; }
+  #v-stats > .toolbar #updated { font-size: .76rem; }
+  #v-stats > .toolbar #refresh, #v-stats > .toolbar #count-me { padding: 0 10px; }
+}
+/* the five scenarios as bands over the future bars */
+.sband { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 2; }
+.sband path { stroke: none; }
+.sband .out { fill: var(--green); opacity: .16; }
+.sband .in { fill: var(--green); opacity: .3; }
+.sband .med { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; opacity: .85; }
+.dkey .k-band::before { background: var(--green); opacity: .5; border-color: transparent; }
+.dkey .k-band2::before { background: var(--green); opacity: .22; border-color: transparent; }
+/* phone: every range button in view (4 + 3 in a grid) instead of a row that scrolls sideways; the forecast basis row fits a 375 px screen */
+@media (max-width: 640px) {
+  #v-stats > .toolbar #d-range { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; width: 100%; overflow: visible; background: var(--ink); }
+  #v-stats > .toolbar #d-range > button { min-height: 44px; padding: 0 4px; border: 0; }
+  #v-stats > .toolbar #d-range > button:last-child { grid-column: span 2; }
+}
+@media (max-width: 420px) { #v-stats .d-basis > button { padding: 0 9px; } }
+@media (max-width: 640px) {   /* the chart's own button rows wrap (the lines between buttons are the 1 px gaps) rather than scroll sideways */
+  #d-metric, #d-mode, #d-group, #d-horizon, .d-basis, .d-win { flex-wrap: wrap; gap: 1px; max-width: 100%; overflow: visible; background: var(--ink); }
+  #d-metric > button, #d-mode > button, #d-group > button, #d-horizon > button, .d-basis > button, .d-win > button { flex: 1 1 auto; border: 0; }
+}
+@media (max-width: 360px) { #v-stats > .toolbar #d-range > button { letter-spacing: .02em; padding: 0 2px; } }
+/* the Forecast assumptions with boxes in them (pages per visit, pay per 1,000): the label above and the boxes under it when the row is narrow */
+@media (max-width: 480px) { .assume .row { flex-wrap: wrap; row-gap: 6px; } .assume .row > .inl { margin-left: auto; } }
+/* the shared header is 2 px too wide at 320: its buttons get less padding */
+@media (max-width: 340px) { .owner .bar .tabs > button { padding: 0 8px; } }
+@media (max-width: 640px) {   /* Search: Queries, Pages, Countries, Devices all in view */
+  #g-dims { display: flex; flex-wrap: wrap; gap: 1px; max-width: 100%; background: var(--ink); }
+  #g-dims > button { flex: 1 1 auto; border: 0; }
+}

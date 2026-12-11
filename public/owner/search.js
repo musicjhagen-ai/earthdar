@@ -1,7 +1,8 @@
 /* Owner dashboard, Search tab: Google Search Console numbers from /api/owner/search (src/gsc.js). Same look as the Stats tab:
    KPI tiles, a bar per day (click a bar to pin its numbers), and a sortable breakdown by query, page, country or device.
    Two answers are loaded: the chosen range (totals and tables) and the whole history by day (range=16m). The history says when Google's data begins,
-   so a change is shown only against a period Google has fully counted, and it feeds the forecast (the same model as the Stats tab, dash-lib.js). */
+   so a change is shown only against a period Google has fully counted. There is no forecast here, only one guess for the next day (Joe, 2026-12-08: "predict a
+   single next slot that is a guess of 'at the current daily growth/loss pace tomorrow could be'"). */
 import * as D from "./dash-lib.js";
 export function createSearch(h) {
   const { $, el, api, kpi, fmt, showTip, hideTip } = h;
@@ -53,13 +54,16 @@ export function createSearch(h) {
       mk("CTR", "ctr", t.ctr, false, "Clicks divided by impressions"), mk("Position", "pos", t.pos, true, "Average position in results; 1 is the top"));
   }
 
-  /* The next 7 days of clicks or impressions: the Stats tab's model (dash-lib.js forecast: level, weekday shares, capped and fading growth) run on the whole
-     history by day. Low and high are its range. Needs 7 days of data; none for Position. */
-  function ahead(m) {
-    const all = series();
-    if (m === "pos" || all.length < D.MODEL.minDays || !data || long.to !== data.to) return null;
-    const last = all[all.length - 1].d, f = D.forecast(all.map((d) => d[m] || 0), last, 7);
-    return f ? f.mid.map((v, k) => ({ d: D.shiftDay(last, k + 1), fc: true, v, lo: f.lo[k], hi: f.hi[k] })) : null;
+  /* One guess, for the day after the newest one: the newest day plus the average change a day of the last 7 days (the slope of a straight line through them).
+     "At the current daily growth or loss pace, the next day could be this." No range, no longer forecast. Fewer than 3 days: no guess. */
+  const DAY = 86400e3;
+  function nextDay(m, days) {
+    const pts = days.slice(-7).map((d) => (m === "pos" ? d.pos : d[m] || 0)).filter((v) => v != null), n = pts.length;
+    if (n < 3) return null;
+    const mx = (n - 1) / 2, my = pts.reduce((p, q) => p + q, 0) / n;
+    let num = 0, den = 0; pts.forEach((v, i) => { num += (i - mx) * (v - my); den += (i - mx) * (i - mx); });
+    const slope = den ? num / den : 0, v = Math.max(m === "pos" ? 1 : 0, pts[n - 1] + slope);
+    return { d: new Date(Date.parse(days[days.length - 1].d + "T12:00:00Z") + DAY).toISOString().slice(0, 10), fc: true, v, slope };
   }
 
   function paintChart() {
@@ -72,13 +76,14 @@ export function createSearch(h) {
     const first = firstDay(), start = first && first > s.from ? first : s.from;
     const days = []; for (let t = Date.parse(start + "T00:00:00Z"); t <= Date.parse(s.to + "T00:00:00Z"); t += 86400e3) { const k = new Date(t).toISOString().slice(0, 10); days.push(by[k] || { d: k, c: 0, i: 0, ctr: 0, pos: null }); }
     if (!days.length) { box.append(el("p", { class: "none-line", text: "No data yet" })); return; }
-    const A = days.length, pr = ahead(metric);
-    if (pr) days.push(...pr);
+    const A = days.length, pr = nextDay(metric, days);
+    if (pr) days.push(pr);
     const vals = days.map((d) => (d.fc ? d.v : d[metric])), real = vals.filter((v) => v != null);
     const max = Math.max(1, ...real), worst = Math.max(1, ...real);
     const height = (v) => (v == null || v === 0 ? 0 : metric === "pos" ? Math.max(4, (worst + 1 - v) / worst * 100) : Math.max(1.5, v / max * 100));
     const label = (k) => new Date(k + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
-    const fc1 = (d, k) => fmt(Math.round(d[k])), span = (d) => fc1(d, "lo") + " to " + fc1(d, "hi");
+    const pace = (d) => (d.slope >= 0 ? "+" : "\u2212") + (metric === "pos" ? val(Math.abs(d.slope), metric) : fmt(Math.round(Math.abs(d.slope) * 10) / 10));
+    const fc1 = (d, k) => val(metric === "pos" ? d[k] : Math.round(d[k]), metric);
     const bars = el("div", { class: "cbars" + (days.length > 45 ? " dense" : "") });
     days.forEach((d, j) => { const v = d.fc ? d.v : d[metric], i = el("i"); const hgt = height(v); if (hgt) { i.style.height = hgt + "%"; i.append(el("b", { text: val(d.fc && metric !== "pos" ? Math.round(v) : v, metric) })); } else i.className = "zero"; if (d.fc) { i.classList.add("fc"); if (j === A) i.classList.add("first"); } bars.append(i); });
     const plot = el("div", { class: "plot" }, bars);
@@ -87,7 +92,7 @@ export function createSearch(h) {
     plot.addEventListener("pointermove", (ev) => {
       const i = pick(ev), d = days[i];
       if (lit) lit.classList.remove("hi"); lit = bars.children[i]; lit.classList.add("hi");
-      showTip(ev, d.fc ? label(d.d) + " (forecast)\n" + M[metric] + " " + fc1(d, "v") + "\nRange " + span(d)
+      showTip(ev, d.fc ? label(d.d) + "\nAt this pace " + fc1(d, "v") + "\n" + pace(d) + " a day, last 7 days"
         : label(d.d) + "\nClicks " + fmt(d.c) + "\nImpressions " + fmt(d.i) + "\nCTR " + pct(d.ctr) + "\nPosition " + posTxt(d.pos));
     });
     plot.addEventListener("pointerleave", () => { if (lit) lit.classList.remove("hi"); lit = null; hideTip(); });
@@ -96,10 +101,10 @@ export function createSearch(h) {
     const t = s.total || {};
     const paintPin = () => {
       const d = pinned < 0 ? null : days[pinned];
-      const sum = (k) => fmt(Math.round(pr.reduce((a, x) => a + x[k], 0))), avg = t.c / A;
-      const rows = d && d.fc ? [[label(d.d) + " (forecast)", ""], [M[metric], fc1(d, "v")], ["Range", span(d)]]
+      const avg = t.c / A;
+      const rows = d && d.fc ? [[label(d.d) + " (at this pace)", ""], [M[metric], fc1(d, "v")], ["Change a day, last 7 days", pace(d)]]
         : d ? [[label(d.d), ""], ["Clicks", fmt(d.c)], ["Impressions", fmt(d.i)], ["CTR", pct(d.ctr)], ["Position", posTxt(d.pos)]]
-        : [["Total clicks", fmt(t.c)], ["Impressions", fmt(t.i)], ["Days with data", fmt(A)], ["Avg clicks per day", avg.toFixed(avg < 10 ? 1 : 0)], ...(pr ? [["Next 7 days, " + M[metric].toLowerCase(), sum("v") + " (" + sum("lo") + " to " + sum("hi") + ")"]] : [])];
+        : [["Total clicks", fmt(t.c)], ["Impressions", fmt(t.i)], ["Days with data", fmt(A)], ["Avg clicks per day", avg.toFixed(avg < 10 ? 1 : 0)]];
       pin.replaceChildren(...rows.map((r) => el("span", {}, el("em", { text: r[0] }), r[1] ? el("b", { text: r[1] }) : null)));
       Array.prototype.forEach.call(bars.children, (c, j) => c.classList.toggle("on", j === pinned));
     };
@@ -107,7 +112,7 @@ export function createSearch(h) {
     paintPin();
     const axis = el("div", { class: "xaxis" }, el("span", { text: label(days[0].d) }), el("span", { text: label(days[Math.floor((days.length - 1) / 2)].d) }), el("span", { text: label(days[days.length - 1].d) }));
     box.append(el("div", { class: "ymax", text: metric === "pos" ? "Top = better" : fmt(Math.ceil(max)) }), plot, axis, pin);
-    const need = Math.max(...days.map((d) => val(d.fc ? Math.round(d.v) : d[metric], metric).length)) * 7 + 8, fit = () => bars.classList.toggle("tight", bars.clientWidth / days.length < need);
+    const need = Math.max(...days.map((d) => val(d.fc ? (metric === "pos" ? d.v : Math.round(d.v)) : d[metric], metric).length)) * 7 + 8, fit = () => bars.classList.toggle("tight", bars.clientWidth / days.length < need);
     fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(bars);
   }
 
