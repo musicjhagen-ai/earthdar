@@ -30,6 +30,8 @@ export const CUT = new Set([
   "us-14ers-map", "highest-points-by-state-map", "stadiums-map", "hot-springs-map", "storm-reports-map", "measles-cases-by-state", "flu-activity-by-state",
   "wastewater-virus-levels-by-state", "lyme-disease-map", "california-reservoir-levels", "us-lake-levels-map", "sea-level-rise-map", "us-national-parks-map", "national-parks-checklist",
   "gas-prices-by-state", "minimum-wage-by-state", "cost-of-living-by-state", "property-tax-rates-by-state", "rent-by-state", "growing-zones", "frost-dates",
+  // Joe, 2026-12-13 (second pass): only maps with complete worldwide data, no duplicates
+  "tornado-history-map", "speed-cameras", "ski-resorts-map", "wind-farms-map", "air-quality-sensors", "surf", "snowfall-forecast",
 ]);
 /** a page is cut when it is in CUT or is one of the country radar pages */
 export const isCut = (p) => CUT.has(p.slug) || p.cat === "weather-radar";
