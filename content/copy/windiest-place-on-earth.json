@@ -1,0 +1,37 @@
+{
+ "about": "This page lists the ten windiest places on Earth right now. You get numbered dots on the map and a table under it. The map flies to the number one place, and a click shows the wind speed, the gust and the position. Speed shows in kilometers per hour or miles per hour, and you can switch with the Units control.\n\nWind is different from temperature because the windiest places are often at sea. So we give you three tabs: Land, Sea and Stations. Land and Sea come from a weather model, and Stations come from real anemometers. We never mix them in one ranking, because they answer different questions.\n\n## Three lists\n\nThe Land tab and the Sea tab use the NOAA GFS model on a grid of about 25 kilometers and rank the strongest wind in each. The Sea tab matters most, since open oceans, with no mountains or trees to slow the air, are where storms push the highest winds. Those values are model estimates for wind near the surface.\n\nThe Stations tab ranks real reports from the last 100 minutes: airports, mountain observatories and offshore platforms. We show the sustained wind, and the gust when the station reported one. Gusts are brief peaks and are always higher than the average.\n\n## How the top 10 is built\n\nThe lists are rebuilt every hour, with at most ten entries, and each place is at least a few hundred kilometers from the others. That prevents one big storm from filling the whole list with neighboring squares. If a hurricane or a deep winter low is moving, it will take one spot, and the next entries show other storms or windy coasts.\n\n## Why some places are so windy\n\nOver the Southern Ocean, between about 40 and 60 degrees south, there is hardly any land to slow the air. Sailors call these latitudes the Roaring Forties and Furious Fifties. Strong westerly winds blow around the globe there, and storms follow one another. That is why the Sea list is so often found there.\n\nOn Antarctica, wind has a second source. Cold, dense air on the high ice sheet flows downhill under gravity. This is a katabatic wind, and at coastal spots such as Cape Denison, where Commonwealth Bay meets the ice, it blows hard and steady, day after day.\n\nTropical cyclones are the other big source. A hurricane or typhoon has its strongest wind near the eye wall, and when one is at sea it can take rank one on the Sea tab.\n\n## Measured records\n\nThe highest wind gust measured by an ordinary surface station is 408 kilometers per hour (253 miles per hour), recorded on Barrow Island, Australia, during Tropical Cyclone Olivia on April 10, 1996. On a mountain, Mount Washington in New Hampshire recorded 372 kilometers per hour (231 miles per hour) on April 12, 1934. These are official records, and a live snapshot like this page will rarely be near them.\n\n## What the numbers do not say\n\nA model grid gives the average over a square. Gusts and local effects, such as wind funneled through a pass, are bigger. Stations are also unevenly spread, so a very windy remote island with no anemometer cannot appear in the Stations list. Wind at 10 meters above flat sea is not the same as wind on an exposed ridge.\n\n## Using the page\n\nStart on Sea to see which storm is strongest. Switch to Stations to see what was measured. Add the Wind extra to watch the air move around the winner, and the Gusts extra to see the peak values the model expects. For wind high up in the sky, open the jet stream page.\n\n## Wind and the sea\n\nFor sailors and ship routing, the Sea list is the one to read. A wind of 90 kilometers per hour over open water builds very large waves within a day or two, and the highest waves often sit a little behind the strongest wind, because the sea needs time to respond. If you want to see that effect, open the Highest Waves page after this one. For people on land, the Land list can point to a mountain pass, a coastal headland or a windstorm crossing a plain. The wind that matters for a roof or a tent is the gust, so read that number first.",
+ "faq": [
+  [
+   "What is the windiest place on Earth right now?",
+   "It is rank 1 of the list you are looking at. On the Sea tab it is usually a storm in the Southern Ocean, the North Atlantic or North Pacific, or a tropical cyclone. The Land tab and the Stations tab can name other places."
+  ],
+  [
+   "Why does the page have three tabs?",
+   "Land and Sea come from a weather model and cover places with no instruments. Stations come from real anemometers. They answer different questions, so we do not mix them."
+  ],
+  [
+   "What is a gust?",
+   "A short peak of wind, a few seconds long, that is stronger than the average wind. It is the gust that breaks branches and lifts roofs."
+  ],
+  [
+   "What is the strongest wind ever recorded?",
+   "The official record for a surface gust is 408 kilometers per hour (253 miles per hour) on Barrow Island, Australia, during Cyclone Olivia on April 10, 1996."
+  ],
+  [
+   "Why is the Southern Ocean so windy?",
+   "Between roughly 40 and 60 degrees south, there is almost no land to slow the westerly winds, and storms form one after another."
+  ],
+  [
+   "What is a katabatic wind?",
+   "Cold, dense air that flows downhill off a high ice sheet under gravity. It is a major reason coastal Antarctica has some of the steadiest high winds on Earth."
+  ],
+  [
+   "How often does it update?",
+   "Every hour. The Stations list uses reports of the last 100 minutes."
+  ],
+  [
+   "Does the speed shown include gusts?",
+   "The main number is the average wind. The detail card also shows the gust, which is higher."
+  ]
+ ]
+}

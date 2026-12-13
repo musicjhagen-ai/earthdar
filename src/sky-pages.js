@@ -2,6 +2,7 @@
 // built here instead of as a map page: templates/sky.html, its own styles (public/css/sky.css) and scripts (public/js/sky/<tool>.js). Everything is computed in the
 // visitor's browser with astronomy-engine (the same pinned copy as the Sun and Moon map, public/js/layers/space2.js); the Moon picture is public/img/moon-lroc-2k.webp.
 // build-pages.mjs calls skyPage(page, helpers); the helpers are its own head(), menu(), footer and so on, so these pages share every part of the site's frame.
+import { aboutHtml as copyParas } from "./copy-load.js";
 import { CITIES } from "./cities.js";
 import { satPage } from "./sat-pages.js";   // the visible-pass pages (tool "passes" and "train") have their own template and script
 
@@ -136,7 +137,7 @@ export function skyPage(p, h) {
   const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => h.linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
   const below = '<div class="below" id="below">' +
-    '<section class="about" id="about"><details><summary><h2>About this page</h2></summary><div class="about-in">' + about.map((t) => "<p>" + esc(t) + "</p>").join("") + '<p class="data">Data from ' + cred.join(", ") + ".</p>" + faqHtml + "</div></details></section>" + (h.techLinksFor ? h.techLinksFor(p.slug) : "") +
+    '<section class="about" id="about"><details' + (about.join("").length > 900 ? " open" : "") + '><summary><h2>About this page</h2></summary><div class="about-in">' + copyParas(about, esc) + '<p class="data">Data from ' + cred.join(", ") + ".</p>" + faqHtml + "</div></details></section>" + (h.techLinksFor ? h.techLinksFor(p.slug) : "") +
     '<section class="part" id="related"><h2>Related maps</h2>' + tiles(related.slice(0, 12)) + "</section>" +
     '<nav class="tabs back" aria-label="Back"><a href="#" data-top>Back to the top</a></nav></div>';
   const cfg = { slug: p.slug, title: p.title, cat: p.cat, layers: [], extras: [], view: { center: [0, 0], zoom: 0 }, params: {}, ads: p.ads, tool: p.tool, defs: {} };

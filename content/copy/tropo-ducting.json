@@ -1,0 +1,33 @@
+{
+  "about": "On some evenings an FM station from 600 kilometers away comes in as clean as the local one, and a handheld radio hears a repeater it should never reach. The cause is the weather. This map shows where the forecast says the lower air can bend or trap VHF and UHF radio so that it follows the Earth instead of flying off into space.\n\nColors are simple. Yellow and orange mark places where the air bends radio waves more than usual, which lengthens the range. Red marks a duct, where the signal can be trapped and carried a very long way. Where there is no color, conditions are normal. Press play and watch the colors move across the next two days.\n\n## Why the weather bends radio\n\nRadio waves travel a little slower in dense, humid air than in thin, dry air. In a normal atmosphere the air thins gradually with height, so a signal curves slightly toward the ground, and that is why the radio horizon sits about 15 percent beyond the optical one. Engineers describe this with a number called refractivity. It is calculated from temperature, air pressure and the amount of water vapor, using a method standardized by the International Telecommunication Union as Recommendation ITU-R P.453.\n\nA temperature inversion changes things. When a layer of warm, dry air sits on top of cooler, damper air, refractivity drops very quickly with height. If it falls by 157 units per kilometer or more, a signal sent at a shallow angle bends downward as fast as the Earth curves away. It bounces between the layer and the ground, or the sea, and travels with little loss. In a normal atmosphere that fall is only about 39 units per kilometer. We call 79 or more extended range and 157 or more ducting.\n\n## When ducts form\n\nDucts like calm, settled weather. A strong high-pressure system sinks air from above, warming it, while the surface stays cool and damp. Skies are clear, winds are light, and an inversion sets up. Late afternoon into the night, and again around dawn, are common times, because the ground cools after sunset. Coastlines help a lot: warm dry air from the land flows out over a cool sea, which makes a layer that can last for days. Flat country and open water carry the signal farthest. A mountain range in the path blocks it.\n\nAmateur radio operators welcome a ducting opening, because they can work stations far away on 144 MHz, the 2 meter band, and 430 MHz, the 70 centimeter band. FM and television listeners hunt for faraway stations in the same way. Ducting can also cause trouble: a distant transmitter on your channel breaks into a local radio system.\n\n## How we make the map\n\nWe take the Global Forecast System, the weather model run by NOAA, at its finest 0.25 degree grid. At each point we read the temperature, humidity and pressure at the surface and at the pressure levels from 1000 to 850 hectopascals, which together cover roughly the lowest one and a half kilometers where most ducts live. We compute refractivity at each level and find the steepest drop between neighboring levels. That number, in units per kilometer, is what you see.\n\nA new model run arrives four times a day. We rebuild the ducting map from each one, with nine frames: the present and then every six hours out to 48 hours. Hover over any point for its value and a word, normal, extended range or ducting, or click to see the model run and forecast hour with the exact gradient. The Go to a region menu jumps to the UK, Europe, the Gulf of Mexico, Australia or Japan.\n\n## What the map cannot promise\n\nThe model has layers about 200 to 250 meters apart, so it cannot resolve thin ducts hugging the surface of the sea. Those evaporation ducts are real and matter to ships and microwave links, but they do not show here. A duct also has to be deep enough for the frequency in question. A thin one can trap 70 centimeters and let 2 meters through. So read a red area as a good chance of unusual propagation, and not a promise that your particular path is open. The forecast can also be off by a few hours or by a few hundred kilometers. The only sure test is a radio and some patience.\n\n## Comparing with what people are hearing\n\nThe Radio Spots extra draws lines between amateur stations that actually heard each other in the last hour, from the PSK Reporter network. Pick a band from 160 meters to 6 meters, and a window of 15 minutes or an hour. Most of that traffic travels by bouncing off the ionosphere, which is a different thing from ducting, and the spots are mostly on the shortwave bands. They are a separate view of the radio sky, so use them to see what the ionosphere is doing today, and the ducting layer to see what the lower air is doing.",
+  "faq": [
+    [
+      "What is tropospheric ducting?",
+      "It is when a layer of the lower atmosphere traps VHF and UHF radio so that it travels hundreds of kilometers beyond the horizon. It happens when warm, dry air lies above cooler, damp air."
+    ],
+    [
+      "What do yellow, orange and red mean on the map?",
+      "Yellow and orange are extended range, where radio bends more than normal. Red is ducting, where the signal can be trapped. No color means normal conditions."
+    ],
+    [
+      "How far ahead does the forecast go?",
+      "48 hours, in steps of six hours. The map is rebuilt from each new run of the NOAA weather model, about four times a day."
+    ],
+    [
+      "Which radio bands does it help with?",
+      "VHF and UHF: FM broadcast, television, 2 meter and 70 centimeter amateur radio, and similar services. It does not describe shortwave radio, which uses the ionosphere."
+    ],
+    [
+      "Why does the map show a duct but I hear nothing?",
+      "The model is a forecast for squares tens of kilometers wide. The real duct may be thinner, in a different place or at a different hour. Terrain in between, or a frequency the duct is too thin for, can also stop the signal."
+    ],
+    [
+      "What is the N/km number when I hover?",
+      "It is how fast radio refractivity falls with height, in N-units per kilometer. About 39 is normal, 79 or more is extended range, and 157 or more is a duct."
+    ],
+    [
+      "Does ducting happen over land or at sea?",
+      "Both, but it is strongest and most reliable over warm seas and coasts, where warm air from land sits over a cooler water surface. Mountains block it."
+    ]
+  ]
+}

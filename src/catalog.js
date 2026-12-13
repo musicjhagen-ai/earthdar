@@ -20,6 +20,7 @@
 //         layers carry their own flag, so an ad system can hide the ones with ads:false on a page that carries ads),
 //         tool (optional: "orrery" | "moon" | "stars" | "passes" | "train": the page is not a map but a tool page, built by src/sky-pages.js (passes and train: src/sat-pages.js); it has no layers, so its ads flag is true).
 
+import { isCut } from "./keep.js";
 import { REGIONS } from "./radar-regions.js";
 import { GARDEN } from "./garden.js";   // Growing Zones and Frost Dates maps (layers, layer file, pages)
 import { SEASONAL } from "./seasonal.js";   // White Christmas, Snowfall and the Extremes pages: their layers, layer files and map pages
@@ -1188,10 +1189,12 @@ PAGE_DEFS.push(...REGIONS.map(regionPage));
 
 const regional = (id) => !!(LAYERS[id] && LAYERS[id].region);
 
-export const PAGES = PAGE_DEFS.map((p) => {
+export const ALL_PAGES = PAGE_DEFS.map((p) => {
   const ids = p.layers.concat(p.extras.filter((id) => !regional(id)));
   return Object.assign({ params: {}, keywords: "" }, p, { ads: !p.noAds && ids.every((id) => LAYERS[id] && LAYERS[id].ads) });   // noAds: the owner keeps this page ad-free whatever the layers allow
 });
+/** the pages the site publishes: ALL_PAGES cut to the list in src/keep.js (the rest stay in the catalog and in git, and return by name) */
+export const PAGES = ALL_PAGES.filter((p) => !isCut(p));
 
 // ---------------------------------------------------------------- helpers (also used by build-pages.mjs and tools/check-catalog.mjs)
 export const pageBySlug = (slug) => PAGES.find((p) => p.slug === slug);
@@ -1214,5 +1217,5 @@ export const adUnsafe = (page) => page.layers.concat(page.extras).filter((id) =>
     if (!CATEGORIES.some((c) => c.slug === p.cat)) throw new Error(p.slug + ": unknown category " + p.cat);
     for (const id of p.layers.concat(p.extras)) if (!LAYERS[id]) throw new Error(p.slug + ": unknown layer " + id);
   }
-  for (const id of Object.keys(LAYERS)) if (!PAGES.some((p) => p.layers.includes(id) || p.extras.includes(id))) throw new Error("layer on no page: " + id);
+  for (const id of Object.keys(LAYERS)) if (!ALL_PAGES.some((p) => p.layers.includes(id) || p.extras.includes(id))) throw new Error("layer on no page: " + id);
 })();

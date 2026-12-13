@@ -1,0 +1,33 @@
+{
+  "about": "This map shows how big the ocean waves are, everywhere, for the next three days. The color runs from pale blue for small waves to dark red for very large ones, and small moving lines show the direction the waves are traveling. Press play to watch a storm build in the North Pacific and send its swell across the ocean.\n\nIt is a forecast, so it works for places with no buoys at all, including the middle of the Southern Ocean. You can click any spot on the sea to read the height, the wave period and the direction. Add the swell, wave period, buoy and wind layers to understand not just how high the waves are, but where they came from.\n\n## What the numbers mean\n\nThe number on the map is significant wave height. It is defined as the average of the highest third of waves, and it matches what a trained observer would call the typical wave height. Individual waves vary a lot. About one wave in a hundred will be nearly twice as high as the significant height, and rogue waves can be larger still. The color scale starts at 0 and passes 2 meters (6.5 feet), 4.5 meters (15 feet) and 7.5 meters (25 feet) on the way to 9 meters (30 feet) and above. You can switch between meters and feet with the legend button.\n\nWave period is the time between crests in seconds. It is worth reading next to the height. Short periods, 4 to 7 seconds, are choppy wind waves. Periods of 12 seconds and longer are swell from distant storms, and such waves carry far more energy. A 1.5 meter wave at 14 seconds can be more powerful than a 2 meter wave at 6 seconds.\n\n## Wind waves and swell\n\nWaves have two origins. Wind waves are raised by the local wind and are steep and short. Swell has left its storm and settled into long, smooth rows that can travel thousands of kilometers. The ocean usually carries several at once. The Swell layer separates the three strongest swell trains and the local wind waves.\n\n## Where the data comes from\n\nThe forecast is NOAA's GFS-Wave, which runs the WAVEWATCH III model. It is driven by winds from the GFS weather model. A new run starts four times a day, at 00, 06, 12 and 18 UTC, and it gives a map every 3 hours up to 72 hours ahead. The source grid is 0.25 degrees, about 28 kilometers at the equator, and we thin it to 0.5 degrees for the web.\n\nWAVEWATCH III does not follow individual waves. It tracks how much wave energy there is at each frequency and direction, and how the wind adds to it, the waves interact and the bottom drags on them.\n\n## Checking the model against reality\n\nThe Buoys layer shows live readings from NOAA's National Data Buoy Center, colored by wave height from under 1 meter to 6 meters and more. Each station shows how long ago it last reported, and updates arrive every 10 minutes. Comparing the forecast with a nearby buoy tells you how well the model is doing today.\n\n## Limits\n\nNo model sees every wave. Ours also averages the original data into 0.5 degree cells, so narrow features such as the edge of a storm can look smoother than they are.\n\n\nThe model is coarse. Coasts, bays, harbors and islands smaller than a grid cell are not resolved, so near land the real waves can differ a lot from the map. Wave forecasts also depend on the wind forecast, and any error there grows with time. Use the map for the big picture at sea and read local marine forecasts for the shore.\n\n## Reading a storm on the map\n\nWatch for a dark red or purple patch moving across the ocean as you play the timeline. That is the storm itself, with the highest and steepest waves right under it. Ahead of it, in a long fan of lighter color, swell races out. Longer periods travel faster, so the first arrivals on a distant coast are the long, slow rollers, with shorter ones following. Switch to the Wave Period layer and you can see that ordering in the colors.\n\n## Ways to use it\n\nSailors and paddlers use it to find calm windows. Surfers look for long-period swell heading toward their coast. Photographers and storm watchers follow big storms. Teachers use it to show how energy moves across an ocean.\n\nAnyone going to sea should rely on official marine forecasts and warnings from their national weather service or coast guard.",
+  "faq": [
+    [
+      "What does significant wave height mean?",
+      "It is the average height of the tallest third of the waves. Individual waves can be much higher, and the biggest one in a hundred may be nearly twice as high."
+    ],
+    [
+      "How far ahead does the wave forecast go?",
+      "Up to 72 hours, with a new map every 3 hours. The model is rerun four times a day."
+    ],
+    [
+      "What is wave period and why does it matter?",
+      "It is the time between wave crests, in seconds. Longer periods mean swell from far away with much more energy."
+    ],
+    [
+      "Where does the wave data come from?",
+      "From NOAA's GFS-Wave forecast, which uses the WAVEWATCH III model. It is a computer forecast, not a measurement."
+    ],
+    [
+      "Can I trust it near the shore?",
+      "Only roughly. The grid is about 50 kilometers across after we thin it, so it does not capture beaches, bays or small islands. Use local forecasts for coastal conditions."
+    ],
+    [
+      "How do I see real wave measurements?",
+      "Turn on the Ocean Buoys layer. It shows NOAA buoy readings, refreshed every 10 minutes, with wave height, wind and water temperature."
+    ],
+    [
+      "What are the lines on the map?",
+      "Small moving lines show which way the waves are traveling. Click the sea to see the direction the waves are coming from."
+    ]
+  ]
+}

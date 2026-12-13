@@ -1,0 +1,37 @@
+{
+  "about": "This is the sky as it looks from where you stand, drawn on a moving chart. You see the stars you could pick out with your own eyes, the lines that join them into constellations, the Milky Way as a faint band, the Sun, the Moon and the planets, and a horizon with compass points. Drag to look around, and use the wheel or a pinch to zoom in on a patch of sky.\n\nThe chart opens facing south if you are north of the equator, and north if you are south of it, because that is where most of the interesting sky is. Press Now for the present moment, or change the date and time to see any night from 1900 to 2100. Press Play and the sky wheels overhead as it does through the night, which is the quickest way to understand why Orion is a winter constellation.\n\n## What is on the chart\n\nThe map holds 5,044 stars, every one down to magnitude 6. Magnitude is the old astronomers' scale of brightness, and it runs backward: the smaller the number, the brighter the star. A difference of 5 magnitudes is a factor of exactly 100 in brightness. Sirius, the brightest star in the night sky, is about magnitude minus 1.5. Polaris is about 2. Magnitude 6 is roughly the faintest star a good eye sees on a clear, dark night away from city lights. Each star is drawn with a size that follows its brightness and a color that follows its temperature, so blue-white stars look different from orange and red ones.\n\nThe constellation lines and names come from data of the International Astronomical Union. The Milky Way outline is drawn behind the stars. The Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune are placed from a calculation, not from a picture, so they are always in their right places for the date you picked.\n\n## How to look around\n\nDrag the sky to turn your head. The plus and minus buttons, the wheel and a two-finger pinch change the field of view, from a wide 150 degrees down to a close 10 degrees. The target button resets the view. Four switches in the corner decide what is shown: Lines, Names, Grid and Daylight. Grid adds circles of equal altitude and lines of equal direction, which helps you find a star by its height above the horizon and its compass point. Daylight turns the blue sky on or off. With it off the stars are visible at any hour, so you can look at what is overhead at noon.\n\nAcross the bottom is a time bar. Play runs time forward at 1 minute, 10 minutes or 1 hour for each second. The slider moves through the day, the buttons step an hour or a day at a time, and the date box jumps to any moment. Search a place or press Locate, and the sky, the horizon and the rise and set times all move to that spot.\n\n## Clicking a star, a planet or the Moon\n\nClick a star and a panel gives its name, magnitude, color, constellation, the time it rises and sets for your place, and its coordinates. Those are right ascension and declination, the sky's own latitude and longitude. Click a planet to see its brightness, whether it is in the morning or evening sky, how many degrees it is from the Sun, and how far away it is in astronomical units. Click the Moon for its phase, how much of it is lit and its distance. The planets and the Moon also link to a fuller page of ours.\n\n## How the chart is drawn\n\nThe sky is a sphere around you, and a flat screen needs a way to flatten it. We use a stereographic projection. It keeps shapes true, so a constellation looks like itself, at the cost of stretching the edges. It is the standard choice for sky charts because it lets us show a very wide view without bending the figures.\n\nThe stars come from the Hipparcos catalog through the d3-celestial project, and are stored as directions on the sphere. For the time you chose, we rotate that sphere into your local view of the horizon, taking into account where you are, the hour, the slow wobble of the Earth's axis and the date. The Sun, Moon and planets come from the astronomy-engine library, which gives positions accurate to a small fraction of a degree. The sky itself is computed in your browser.\n\n## What the chart does not show\n\nIt shows no comets, asteroids or satellites, and faint stars beyond magnitude 6, galaxies and nebulae are left out. It also draws the sky as if the air were perfectly clear: in a city, the faintest stars will be lost to light, and haze or low cloud will hide more. Use it for finding your way, not for judging what you will see. For clear skies, our stargazing map shows where the weather will cooperate, and the meteor shower page tells you when to look.",
+  "faq": [
+    [
+      "What can I see in the sky tonight?",
+      "Everything above the horizon line on the chart is up now. The planets and the Moon carry names, and so do the brightest stars. Turn on Names and Lines to see constellations."
+    ],
+    [
+      "How do I find a constellation?",
+      "Turn on Lines and Names, then drag the sky until you see it. Zoom out to see more at once, and use the Grid if you want a compass direction and a height above the horizon."
+    ],
+    [
+      "Why are there no stars shown in daytime?",
+      "Daylight is on, and the bright sky hides them, as outdoors. Press the Daylight button to switch the blue sky off and see the stars at any hour."
+    ],
+    [
+      "Can I see the sky from another place or date?",
+      "Yes. Search for a place or press Locate for the place, and use the buttons, slider or date box for the time. The chart accepts any date from 1900 to 2100."
+    ],
+    [
+      "How many stars are on the map?",
+      "5,044, all those brighter than magnitude 6, which is about the limit of the naked eye under a dark sky."
+    ],
+    [
+      "What is magnitude?",
+      "A scale of brightness where smaller numbers are brighter. Five magnitudes is a factor of 100 in brightness."
+    ],
+    [
+      "Does it show the Milky Way?",
+      "Yes, as a faint band across the sky, once the Sun is well below the horizon. Turn the Daylight switch off to keep the sky dark at any hour."
+    ],
+    [
+      "Is this the same sky I will see outside?",
+      "It shows where each object is, accurately. Outside, city lights, haze and cloud hide the fainter stars, so the real sky will look sparser."
+    ]
+  ]
+}

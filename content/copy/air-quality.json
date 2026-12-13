@@ -1,0 +1,33 @@
+{
+  "about": "This map shows how clean the air is at official monitoring stations. Each dot is one station, colored from green (good) through yellow, orange, red and purple to maroon (hazardous). Zoom in and the actual number is printed on the dot. The map covers the United States, Canada and the United Kingdom, and you can switch between the US Air Quality Index and the raw concentration of fine particles.\n\nBeyond the stations, it lets you answer the question people actually have: why is the air bad today? You can add the wildfire smoke plumes, satellite maps of haze and nitrogen dioxide, active fire hotspots and a layer of low-cost citizen sensors, all on the same map. The station list on the side shows the worst readings near the center of your view first.\n\n## How to read the colors\n\nThe colors follow the US Air Quality Index, a scale from 0 to 500 that the Environmental Protection Agency uses to turn pollutant concentrations into a single number. From 0 to 50 the air is good. From 51 to 100 it is moderate, and a few unusually sensitive people may notice effects. From 101 to 150 it is unhealthy for sensitive groups, such as people with asthma, heart disease, children and older adults. From 151 to 200 it is unhealthy for everyone, and above 200 it is very unhealthy. Anything over 300 is hazardous.\n\nThe index takes the worst pollutant at each station. The pollutant filter lets you look at PM2.5 (fine particles smaller than 2.5 micrometers), PM10 (coarser dust), ozone or nitrogen dioxide on their own. Click a dot to see the individual values.\n\n## Why PM2.5 matters so much\n\nFine particles are small enough to pass deep into the lungs and some cross into the bloodstream. They come from vehicle exhaust, power plants, cooking fires, and above all wildfire smoke. In the AQI, PM2.5 reaches the moderate level at 9 micrograms per cubic meter and unhealthy for sensitive groups at 35.5. When you press the unit button, the map switches from AQI to those micrograms per cubic meter, which is helpful if you compare with a national or WHO guideline instead.\n\nOzone is a different problem. It is made when sunlight acts on traffic and industrial emissions, so it peaks on hot, sunny afternoons rather than in winter mornings.\n\n## Where the stations come from\n\nThe US readings come from AirNow, a partnership of the EPA, NOAA and state, local and tribal agencies. The UK stations come from UK-AIR, run for Defra and the devolved governments. Canada uses its own Air Quality Health Index, a scale from 1 to 10 and above, with data from Environment and Climate Change Canada, and those stations appear in AQI mode only. We rebuild the data about every hour and your browser checks every 15 minutes. A reading is a snapshot that an agency may revise later.\n\n## Smoke, satellites and citizen sensors\n\nTurn on the Smoke layer to see NOAA's plumes in light, medium and heavy density, and compare them with the stations underneath. The NO2 layer shows nitrogen dioxide from space, from traffic, power plants and industry, daily worldwide and hourly over North America. The aerosol layer shows haze from smoke and dust.\n\nSatellites see the whole air column. Your lungs only care about the bottom few meters. A thick plume overhead may not be at ground level, and a clear satellite picture does not mean a station is clean. Stations measure what you breathe, which is why they come first.\n\nThe Air Sensors layer adds readings from low-cost sensors that volunteers run at home, strongest in Europe. They fill in gaps, but they are not checked the way official stations are. Treat a single sensor with caution.\n\n## Using the map\n\nUse the minimum level filter to hide the green dots and see only trouble spots. Check the map before outdoor exercise, and compare nearby stations rather than relying on one. For Singapore, add the PSI layer from the National Environment Agency.\n\n## Health decisions\n\nOfficial health advice comes from your local air agency and health department, who know the local conditions. If a smoke event is in progress, follow their guidance on masks, staying indoors and sensitive groups.",
+  "faq": [
+    [
+      "What is the difference between AQI and PM2.5?",
+      "PM2.5 is a measurement, in micrograms per cubic meter, of fine particles in the air. AQI is a color-coded index that converts one or more pollutants into a 0 to 500 scale."
+    ],
+    [
+      "Which countries does the station layer cover?",
+      "Official stations in the United States, Canada and the United Kingdom. For other places, use the satellite layers, the air quality forecast page or the citizen sensors."
+    ],
+    [
+      "How often is the air quality data updated?",
+      "The data is rebuilt about once an hour, and the page checks again every 15 minutes. Individual stations may report on their own schedule."
+    ],
+    [
+      "Why is a Canadian station missing in PM2.5 mode?",
+      "Canada publishes its own Air Quality Health Index, not particle concentrations, so those stations only show in AQI mode."
+    ],
+    [
+      "Why does the satellite show smoke but my station reads good?",
+      "Satellites see smoke anywhere in the air column above you. It may be several kilometers up and not reach the ground. The station measures what is actually at your level."
+    ],
+    [
+      "Can I trust the citizen sensors?",
+      "They are useful for spotting local patterns, especially where there are no official stations, but they are low-cost and not checked. Compare them with nearby official stations."
+    ],
+    [
+      "What AQI is bad enough to stay indoors?",
+      "Above 100, sensitive groups should limit time outside, and above 150 everyone may feel effects. Follow your local health authority for specific advice."
+    ]
+  ]
+}

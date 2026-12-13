@@ -1,0 +1,33 @@
+{
+  "about": "This is a world map of tropical cyclones that are active right now. Each storm is a dot with a dashed line behind it showing where it has been. Hurricanes, typhoons and cyclones are the same kind of storm under different regional names, so the Atlantic, the Pacific, the Indian Ocean and the waters around Australia all appear on one screen.\n\nWhat sets the map apart is how much sits beside the track. With a click you can add the wind field, a live satellite picture, official forecast cones from the National Hurricane Center, and UN disaster alerts. That lets you follow a storm from its first depression to its landfall without opening five sites.\n\n## Reading the colors\n\nThe dot color is the storm's strength, taken from its highest sustained wind speed. Blue is a tropical depression, with winds under 34 knots (39 mph). Green is a tropical storm, 34 to 63 knots. From there the Saffir-Simpson scale takes over. Category 1 begins at 64 knots (74 mph), Category 2 at 83 knots (96 mph), Category 3 at 96 knots (111 mph), Category 4 at 113 knots (130 mph) and Category 5 at 137 knots (157 mph). Categories 3 and up are called major hurricanes.\n\nThe scale rates wind only. It says nothing about rain or storm surge, which cause most of the deaths in a typical hurricane. A slow Category 1 can flood a region far worse than a fast Category 4. The legend lets you switch the wind unit between knots, miles per hour and kilometers per hour, because forecasters in different countries use different ones.\n\n## Where the information comes from\n\nThe track layer uses IBTrACS, the International Best Track Archive, together with advisories from the National Hurricane Center and the Joint Typhoon Warning Center. We check for changes every 30 minutes. The National Hurricane Center covers the Atlantic and the eastern and central Pacific. The Joint Typhoon Warning Center, run by the US Navy and Air Force, covers the western Pacific and Indian Ocean, and local agencies such as Japan's weather agency and India's weather department add their own analyses.\n\nClick a storm to see its class, wind, pressure, basin and last position. A storm with no new position for 10 days is dropped from the map. Outside the season you may see no storms at all, and the map says so.\n\n## Cones, wind fields and satellites\n\nTurn on the National Hurricane Center layer for the official forecast. The cone shows where the center of the storm is likely to go. It does not show how large the storm is, and damaging wind, rain and surge reach well outside it. The same layer has tabs for wind fields, arrival time of tropical-storm winds, storm surge and the 7-day outlook for areas where something may form.\n\nAdd the Wind layer to see the circulation around the center, or Satellite to see the clouds themselves. The GOES pictures update about every 10 minutes and show a mature hurricane's eye, spiral bands and outflow. The Disaster Alerts layer adds orange and red cyclone alerts from the UN and EU alert system.\n\n## Why storms form where they do\n\nTropical cyclones need warm ocean water, generally at least 26 or 27 degrees Celsius, plus moist air and little wind shear. That is why the Atlantic season runs roughly from June to November and the western Pacific stays busy for most of the year. They also need to be some distance from the equator, because the Earth's spin helps the circulation organize. This is why storms almost never form right on the line. They spin counterclockwise in the northern hemisphere and clockwise in the southern.\n\n## What the map cannot do\n\nTrack positions are the last official fix, which can be several hours old. Storms change strength fast, and an agency may revise a position or wind speed afterward. We show the strength class from the most recent value we have, not a forecast of what the storm will do. For where it goes next, use the cones and the agency text advisories.\n\n## Safety\n\nIf a storm threatens you, your national weather service and local emergency management decide what you should do. Follow their evacuation orders, even if the dot on our map looks far away. Use Earthdar to understand the storm, not to decide whether to leave.",
+  "faq": [
+    [
+      "Does the tracker cover typhoons and cyclones too?",
+      "Yes. Hurricanes, typhoons and cyclones are the same kind of storm, and we show all active ones in every ocean basin."
+    ],
+    [
+      "What do the dot colors mean?",
+      "Blue is a depression, green a tropical storm, and yellow through purple run from Category 1 to Category 5 on the Saffir-Simpson scale, based on sustained wind."
+    ],
+    [
+      "Why is the map empty?",
+      "There may simply be no active storms. The Atlantic is quiet from December to May, and storms with no position for 10 days are dropped."
+    ],
+    [
+      "How often does it update?",
+      "We check for new storm data every 30 minutes. Agencies themselves issue advisories every 3 to 6 hours, so positions can lag."
+    ],
+    [
+      "What is the cone on the National Hurricane Center layer?",
+      "It shows the probable track of the storm's center, not the size of the storm. Strong wind, rain and surge can reach well beyond the cone."
+    ],
+    [
+      "Can I look at past hurricanes?",
+      "Individual storm pages draw the whole track of that storm, with its peak strength. The IBTrACS archive behind the tracks goes back to 1842."
+    ],
+    [
+      "Is this the official forecast?",
+      "No. The official forecasts and warnings come from the National Hurricane Center, the Joint Typhoon Warning Center and your national weather service. Always follow their advice and local evacuation orders."
+    ]
+  ]
+}

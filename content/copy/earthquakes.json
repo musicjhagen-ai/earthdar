@@ -1,0 +1,37 @@
+{
+ "about": "Every dot on this map is an earthquake. Open the page and you see what shook the world in the last day, with newer quakes at the top of a list on the side. Switch to the last hour, week or month, or go back to a full year of the larger ones, or every magnitude 6 and stronger quake since 1900.\n\nSize and color carry two facts at a glance. The bigger the circle, the stronger the quake. The color shows how deep the rock broke, from yellow for shallow ones near the surface to dark red for the deepest, around 700 kilometers down. You can click any circle or list row to read its magnitude, depth, place and time.\n\n## How to read the circles\n\nMagnitude is on a logarithmic scale. Each whole number is about 10 times more ground motion and about 32 times more energy. A magnitude 6 quake releases roughly a thousand times the energy of a magnitude 4. Quakes under magnitude 3 are rarely felt. Around 5 they shake a room and can damage weak buildings near the source. At 7 and above, they can do serious damage across a wide area. On average the world has about 15 quakes of magnitude 7 to 7.9 a year and one of magnitude 8 or more.\n\nDepth tells another story. Yellow, shallow quakes, under 70 kilometers, cause most damage because the energy is close to the surface. Orange quakes are 70 to 300 kilometers down. Red ones are 300 kilometers and deeper, and the darkest are near 700, as deep as earthquakes get. Deep quakes happen where a plate sinks into the mantle and are felt over wider areas but usually shake less. The Depth filter lets you show only shallow, mid or deep quakes.\n\n## Where the data comes from\n\nBy default we read the USGS feed, the worldwide catalog from the U.S. Geological Survey National Earthquake Information Center in Colorado. A Source tab switches to EMSC, the European-Mediterranean Seismological Centre, so you can compare. The page checks for new quakes every minute. The year and 1900-and-later views come from the USGS archive.\n\nA quake appears within minutes of it happening, and then the numbers change. The first magnitude is a fast estimate, and it is often revised by a tenth or two when more stations report. In some cases it is revised more. Treat the first number as preliminary.\n\n## What the map can and cannot say\n\nSmaller quakes are only recorded where there are enough seismometers. In the United States, the catalog is rather complete down to about magnitude 2.5. Around the rest of the world, it is complete to around magnitude 4.5, and many smaller quakes go unrecorded. That is why the 2.5 and higher filter looks busy in California and Japan and almost empty across parts of the oceans or Africa. A blank place does not mean quiet ground. It often means few instruments.\n\nThe year view shows magnitude 4.5 and up, and the 1900 view shows magnitude 6 and up, because the archive for smaller ones would be too large. The map also cannot predict an earthquake. No one can say when and where the next big one will hit. What it does show is where the Earth is active right now, and that is not random.\n\n## Why the dots form lines\n\nMost quakes follow the edges of the Earth's tectonic plates. The Ring of Fire around the Pacific, from Chile through Alaska and Japan to New Zealand, holds around 90 percent of all quakes. Another belt runs from the Mediterranean through Turkey and Iran to the Himalayas, where plates collide. Long chains of dots in the middle of the oceans mark ridges where new crust forms. Turn on the Plates extra and the boundaries are drawn so you can see how closely the dots follow them.\n\n## Aftershocks, swarms and tsunamis\n\nAfter a big quake, expect a cluster of smaller ones around it, called aftershocks, which can last weeks or years. Use the date slider on the week and month views to replay how they build up and fade. The Tsunami extra shows official alerts and the DART buoys in the deep ocean. USGS flags a quake that may have triggered a tsunami in its detail box, but tsunami warnings come from the national warning centers, so follow them in an emergency.\n\n## Tips for the controls\n\nChoose a time range, a minimum magnitude and a depth class from the bottom bar. Sort the side list by Newest or Largest. Add Volcanoes for eruptions and alert levels, or the Australia, New Zealand and UK catalogs for national detail.",
+ "faq": [
+  [
+   "How often does the earthquake map update?",
+   "It checks for new quakes every minute. New quakes usually appear within a few minutes of happening."
+  ],
+  [
+   "What do the colors and circle sizes mean?",
+   "The size of the circle is the magnitude, and the color is the depth: yellow is shallow, orange is mid, and red and dark red are deep, down to about 700 kilometers."
+  ],
+  [
+   "Why does the magnitude of a quake change after it first appears?",
+   "The first number is a fast estimate. As more seismic stations report, scientists refine it, and a change of a tenth or two is common."
+  ],
+  [
+   "Why are there so few small quakes in some countries?",
+   "Small quakes need nearby instruments to be recorded. Outside the US and a few well-covered regions, the catalog is reliable mostly above about magnitude 4.5."
+  ],
+  [
+   "Can this map predict the next earthquake?",
+   "No. Nobody can predict the time and place of a large earthquake. The map shows where recent quakes have happened, and those places tend to stay active."
+  ],
+  [
+   "What is the difference between the USGS and EMSC sources?",
+   "They are two independent catalogs that use different station networks and methods. The same quake may differ slightly in magnitude or depth, and EMSC is stronger in Europe."
+  ],
+  [
+   "Does a quake with a tsunami flag mean a wave is coming?",
+   "It means USGS thought a tsunami was possible. Official warnings come from the national tsunami warning centers, so check the Tsunami extra and local authorities."
+  ],
+  [
+   "How do I see only the biggest earthquakes?",
+   "Set the minimum magnitude to 6+ or switch the time range to 1900+, which shows every magnitude 6 and larger quake since 1900."
+  ]
+ ]
+}

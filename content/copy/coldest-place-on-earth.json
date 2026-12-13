@@ -1,0 +1,37 @@
+{
+ "about": "This page ranks the ten coldest places on Earth right now. Each one is a numbered dot on the map, and the same list sits in a table below it. The map flies to the number one place when it opens, and a click on any dot gives its temperature in Celsius and Fahrenheit, plus the terrain height or the station name.\n\nThe special thing here is that we do not pretend the polar interior is well measured. The page has two lists, one from a weather model and one from real thermometers, and it tells you which one you are looking at. In winter the two can be very different, and that difference is the most interesting part.\n\n## Model list and station list\n\nThe Forecast model tab uses the NOAA GFS model. It covers every piece of land, including Antarctica and Greenland, in squares of about 25 kilometers. The number is the model's air temperature for that square. It can be off by several degrees, especially in deep cold, where small changes in snow, wind and terrain matter a lot.\n\nThe Stations tab uses real reports from airports and weather stations in the last 100 minutes. These are actual measurements, but the network has big gaps. There are almost no reporting stations on the Antarctic plateau and few in the Siberian interior, so the coldest real air on Earth usually has no station to read it.\n\n## How the top 10 is built\n\nBoth lists are rebuilt every hour. Each has at most ten entries, and they must be at least a few hundred kilometers apart. Otherwise the entire list would be one patch of Antarctic plateau. Spreading them out lets you see Siberia, Greenland, the Canadian North and high mountains where they compete.\n\nPlace names come from the GeoNames database plus a short list of well known spots. Many entries in the Antarctic have no town nearby, so they read as a distance and direction from a station or feature.\n\n## Why Antarctica wins\n\nThe East Antarctic plateau sits more than 3,000 meters above sea level, and the air is thin and extremely dry. It has months of polar night with no sun, and its snow surface reflects most sunlight even in summer. On a calm, clear night, the snow radiates heat to space and the air above it sinks and pools, so the cold builds up with no wind to mix it.\n\nThe lowest air temperature ever recorded at a station is minus 89.2 degrees Celsius (minus 128.6 degrees Fahrenheit), at Vostok Station on July 21, 1983. Satellite measurements of the snow surface on the high plateau have reached about minus 93 degrees Celsius, which is a surface temperature, not an air reading from a thermometer.\n\n## The cold places where people live\n\nThe Northern Hemisphere has its own cold. In the Sakha Republic of Siberia, the towns of Oymyakon and Verkhoyansk sit in valleys where cold air collects in winter. Verkhoyansk recorded about minus 67.8 degrees Celsius in 1892. Those are the coldest places where people live year round, and they often appear in our list from December to February. Greenland's ice sheet and northern Canada follow.\n\n## What the numbers do not say\n\nA forecast value is not an official record, and the World Meteorological Organization has its own process to verify low and high extremes. Also, the cold in a model square is an average of a large area. Cold air pools in basins, so real thermometers in a hollow can be colder than the model's square, and a station on a hill can read warmer.\n\n## Using the page\n\nCheck both tabs. If the model and a station in the same region agree, trust the number. If the model shows minus 60 over the plateau and no station is near, read it as a good estimate. The Feels Like extra shows how wind adds to the cold on exposed skin, and units switch between metric and US with one control. Times appear in your own time zone.\n\n## Cold and the people who read it\n\nDeep cold is dangerous in ways that a number alone hides. Exposed skin can freeze in minutes below minus 30 degrees Celsius when the wind blows, and batteries, engines and fuel behave badly long before that. Polar expedition teams, pilots in the Arctic and people planning a winter trip in Siberia or the Canadian North use maps like this to see where the cold air sits and where it is moving. The list changes during the day, and a cold air mass can slide a thousand kilometers in a few days, so check the page again if you plan travel.",
+ "faq": [
+  [
+   "What is the coldest place on Earth right now?",
+   "Look at rank 1. In the Southern Hemisphere winter it is on the high East Antarctic plateau, and from December to February it is often in Siberia or Greenland. The model list and the station list can name different places."
+  ],
+  [
+   "What is the lowest temperature ever recorded?",
+   "Minus 89.2 degrees Celsius (minus 128.6 degrees Fahrenheit) at Vostok Station in Antarctica on July 21, 1983. Satellites have seen colder snow surfaces on the plateau, but that is surface temperature, not air."
+  ],
+  [
+   "Why are the Stations and Forecast model lists different?",
+   "The station list only has places with a reporting station, and there are almost none on the Antarctic plateau. The model covers all land but gives an estimate for a 25 kilometer square."
+  ],
+  [
+   "Where is the coldest inhabited place?",
+   "Oymyakon and Verkhoyansk in Siberia, in a region called Sakha. Cold air gathers in their valleys, and Verkhoyansk reached about minus 67.8 degrees Celsius in 1892."
+  ],
+  [
+   "Why is Antarctica colder than the Arctic?",
+   "Most of Antarctica is a high ice plateau, and height cools the air. The Arctic is mostly sea ice over water, and the ocean below it releases heat."
+  ],
+  [
+   "How often is the list updated?",
+   "Every hour. The station list uses reports from the last 100 minutes, and the model list is valid at the hour shown on the map."
+  ],
+  [
+   "Is the temperature shown the wind chill?",
+   "No. It is the air temperature. For how the cold feels on skin with wind, add the Feels Like extra."
+  ],
+  [
+   "Can I trust a forecast number as a record?",
+   "No. Records are verified by the World Meteorological Organization and need properly sited instruments. This page is a live snapshot of a model and of real reports."
+  ]
+ ]
+}

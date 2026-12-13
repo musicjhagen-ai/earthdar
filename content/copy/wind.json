@@ -1,0 +1,33 @@
+{
+ "about": "Wind is air moving, and on this map you can see it move. Thousands of tiny particles flow across the globe in the direction the wind blows, drawn longer and brighter where the air is faster. You will see the trade winds, the storm tracks of the mid-latitudes, and the spin of a cyclone without reading a single number.\n\nThis is a forecast, not a live reading. Use the time bar to step through the next days in 3-hour steps and watch fronts sweep through. Click anywhere for the speed at that spot, and switch between kilometers per hour, miles per hour, knots and meters per second with one button.\n\n## What the particles mean\n\nEach particle follows the wind at 10 meters above the ground, the height meteorologists use for surface wind because it is clear of most trees and buildings. Color gives the speed: a dark gray-green for calm air, then steadily brighter greens as it picks up, and a bright lime at the top of the scale, which is 32 meters per second. That is about 115 kilometers per hour, or 62 knots, so anything at the top of the scale is already a storm.\n\nSome everyday anchors. A breeze you can feel on your face is around 4 meters per second (14 km/h, 8 knots). A strong wind that makes walking hard is around 14 meters per second (50 km/h, 27 knots). On the Beaufort scale, a gale (force 8) starts at 34 knots, or about 62 kilometers per hour, and hurricane force (force 12) begins at 64 knots, or 118 kilometers per hour. One knot is one nautical mile per hour, or 1.852 kilometers per hour.\n\n## Where the numbers come from\n\nThe wind is from the GFS, the Global Forecast System run by NOAA's National Centers for Environmental Prediction. The model runs four times a day, and we rebuild the map from each new run, about every 6 hours. Our map covers the next 72 hours in 3-hour steps. The wind is drawn on a grid of about 1 degree, which is around 110 kilometers at the equator. A Source choice lets you compare ECMWF or the German ICON model when their files are available, which is a quick way to see where models agree and where they do not.\n\n## What a forecast can and cannot tell you\n\nA model is a simulation. It can place a jet stream, a front or a hurricane very well several days away, but not the exact hour or the exact street. Because the grid is about 110 kilometers wide, local effects get averaged out: a sea breeze, a valley wind, the funnel between two mountains or the gust that comes with a thunderstorm will not appear at full strength. For gusts, switch to the Gusts view. For wind aloft, try the Jet stream view, which shows the fast river of air about 10 kilometers up, at the 250 hPa level where airliners fly.\n\nIf you need to know what the wind is doing right this minute at one place, observations beat forecasts. Add the Stations layer to compare, or use the Storms extra for hurricane positions.\n\n## Why the wind blows this way\n\nAir moves from high pressure toward low pressure, but the spinning Earth bends the path. In the Northern Hemisphere, wind circles clockwise around a high and counterclockwise around a low; in the Southern Hemisphere it is the other way around. Where lines of particles bunch together on the map, the pressure difference is steep, and that is also where the speed picks up. Turn on the Pressure extra and you will see the strongest wind where the isobars crowd closest.\n\n## Practical uses\n\nSailors read it to plan a passage. Kite surfers, paragliders and cyclists look for wind that is steady and in the right direction. Pilots check the headwind or tailwind on a long flight. Gardeners look at an approaching front before staking tall plants, and drone pilots need the number at the surface before they launch.\n\n## Tips for the controls\n\nDrag the timeline or press play to animate the forecast. Use the Surface, Gusts and Jet stream views to switch the height. You can also draw the globe flat, if you prefer a standard map. Click anywhere on the map to see the speed and direction in your chosen unit. Add Waves to see what the wind does to the sea, which uses the same clock.",
+ "faq": [
+  [
+   "How far ahead does the wind forecast go?",
+   "The map covers the next 72 hours in 3-hour steps, rebuilt from the latest NOAA GFS run about every 6 hours."
+  ],
+  [
+   "What height is the wind measured at?",
+   "The Surface view shows wind at 10 meters above the ground, the standard height for surface wind reports. The Jet stream view shows wind about 10 kilometers up."
+  ],
+  [
+   "How do I change from km/h to knots?",
+   "Use the unit button on the legend. It cycles through meters per second, kilometers per hour, miles per hour and knots."
+  ],
+  [
+   "What is the difference between wind and gusts?",
+   "Wind is the average speed over a few minutes, while a gust is a short burst that can be much stronger. Open the Gusts view for the burst forecast."
+  ],
+  [
+   "Which direction does the wind blow from?",
+   "The particles move in the direction the air is going. A weather report gives the opposite, the direction the wind comes from, so a west wind blows toward the east."
+  ],
+  [
+   "Why does the wind map disagree with my local weather report?",
+   "The model grid is about 110 kilometers wide and cannot capture hills, buildings or sea breezes. Local stations see what the model smooths over."
+  ],
+  [
+   "How fast is a storm wind on this map?",
+   "The top of the scale, 32 meters per second, is about 115 km/h or 62 knots, just under hurricane force at 64 knots, so a patch of bright lime deserves attention."
+  ]
+ ]
+}

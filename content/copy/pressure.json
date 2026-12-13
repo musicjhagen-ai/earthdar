@@ -1,0 +1,37 @@
+{
+ "about": "This page is a live pressure map of the world. It shows sea level air pressure as a color field, with isobars drawn over it, and the highs (H) and lows (L) marked. You can click anywhere for the pressure at that spot, switch between hectopascals and inches of mercury, and step through the next days with the time bar.\n\nThe special thing is that the map is built from the NOAA GFS forecast and works for the whole globe, so you can watch a low cross an ocean or a high settle over a continent. Isobars every 4 hPa are drawn, with every fifth one in bold, so the spacing is easy to read at a glance.\n\n## What the map shows\n\nAir pressure is the weight of the air above you. We use pressure reduced to sea level, so a place on a mountain can be compared with one on the coast. The color scale runs from deep purple and blue at low pressure through pale gray near the standard value to tan, orange and red at high pressure.\n\nThe standard atmosphere is 1013.25 hPa, which is 29.92 inHg. That is not the average of every place, just a reference. Anything under about 1000 hPa is a noticeable low, and above about 1025 hPa is a strong high.\n\n## How to read the isobars\n\nAn isobar joins places with the same pressure. Lines packed close together mean the pressure changes fast over a short distance, and that means strong wind. Lines far apart mean light wind. This is the quickest way to find a stormy area on the map.\n\nWind does not blow straight from high to low. Because the Earth turns, it bends. In the Northern Hemisphere, air circles counterclockwise around a low and clockwise around a high. In the Southern Hemisphere it is the other way around. Wind blows nearly along the isobars, with a slight turn into a low near the ground.\n\n## Highs and lows and what they bring\n\nA low is a place where air rises. Rising air cools, clouds form, and rain or snow often follows. Deep lows, with a center pressure under 980 hPa, are the storms that make the headlines. A high is the opposite, with air sinking, drying and clearing, so it usually means calm and clear skies, hot days in summer and cold nights in winter.\n\nFronts form at the edges of air masses, and you often see them where isobars bend sharply around a low. A falling reading at your own location means a low is approaching. A steady rise means improving weather.\n\n## Records and extremes\n\nThe highest sea-level pressure on record is 1084.8 hPa, measured at Tosontsengel in Mongolia on December 19, 2001; the Siberian record of 1083.8 hPa at Agata dates from December 31, 1968. The lowest was about 870 hPa in the eye of Typhoon Tip in October 1979. Tropical cyclones show up as small, very tight low centers.\n\n## Using the page\n\nTurn on the Wind extra to see the particles follow the isobars. Add Storms to see named storms sitting at pressure lows. Open the Thickness layer for the cold and warm air masses. The map itself is a model forecast, rebuilt about every 6 hours, so use it for the pattern. For the pressure at one station right now, look at the Weather Stations page.\n\n## Pressure and forecasting\n\nBefore satellites, a weather map was a map of pressure measured at many stations and joined with isobars. Forecasters still start there. A deep low moving toward you, with isobars tightening on its side, is a sign of a windy day ahead. A large high parked above a region for a week can mean fog in winter valleys and heat waves in summer, because the sinking air blocks clouds. For a quick check, step the time bar and watch the center of a low: when its pressure falls by 24 hPa or more in 24 hours (at 60 degrees latitude), meteorologists call it a bomb cyclone, and the wind that follows is usually strong.\n\n## Pressure and height\n\nPressure drops as you climb, by roughly 1 hPa for every 8 meters near sea level. That is why the map reduces every reading to sea level: without that step, every mountain would look like a giant low. Your phone barometer does the same trick when an app shows pressure for your town. If your own reading disagrees with the map by a few hPa, check whether the app is showing raw station pressure or the sea level value.",
+ "faq": [
+  [
+   "What does 1013 hPa mean?",
+   "It is the standard sea level pressure, 1013.25 hectopascals or 29.92 inches of mercury. Higher is usually clearer weather, and lower is more often cloudy or wet."
+  ],
+  [
+   "What is an isobar?",
+   "A line joining places with the same pressure. On this map the lines are 4 hPa apart, and every fifth line is bold."
+  ],
+  [
+   "What do close isobars mean?",
+   "Strong wind. The closer the lines, the faster the pressure changes with distance and the stronger the wind."
+  ],
+  [
+   "Why does a low usually bring rain?",
+   "Air rises in a low, cools, and its moisture condenses into cloud and rain. In a high the air sinks and dries."
+  ],
+  [
+   "Which way does wind circle a low?",
+   "Counterclockwise in the Northern Hemisphere and clockwise in the Southern Hemisphere."
+  ],
+  [
+   "Can I see the pressure in inches of mercury?",
+   "Yes. A button on the map switches between hPa and inHg, the unit used in the United States."
+  ],
+  [
+   "Is this the pressure at my location or at sea level?",
+   "The map shows pressure reduced to sea level, so places at different heights can be compared. Your own barometer will read lower on a hill."
+  ],
+  [
+   "What is the lowest pressure ever recorded?",
+   "About 870 hPa, in the eye of Typhoon Tip in October 1979. The highest sea level pressure was 1084.8 hPa, at Agata in Siberia in 2001."
+  ]
+ ]
+}

@@ -251,8 +251,7 @@
   function choose(slug) {
     const c = cityOf(slug); if (!c) return;
     res.hidden = true; q.value = "";
-    if (MODE === "train") setPlace({ kind: "city", slug: c.slug, name: c.name, sub: c.sub, lat: c.lat, lon: c.lon, alt: c.alt, tz: c.tz });
-    else location.href = "/satellite-passes/" + c.slug;
+    setPlace({ kind: "city", slug: c.slug, name: c.name, sub: c.sub, lat: c.lat, lon: c.lon, alt: c.alt, tz: c.tz });   // the city pages are cut (src/keep.js): every page shows the passes in place
   }
   if (q && res) {
     q.addEventListener("input", () => paintResults(find(q.value)));

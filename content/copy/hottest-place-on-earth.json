@@ -1,0 +1,37 @@
+{
+ "about": "This page shows the ten hottest places on Earth right now, as numbered dots on a map and as a table under it. The map opens on the number one place and its details. You can switch between metric and US units, and click any dot for its temperature, its elevation and its position.\n\nWhat makes it different is that we keep two lists apart and say which is which. One list comes from a weather model, the NOAA GFS, which covers every square of land on the planet. The other comes from real thermometers at airports and weather stations. Most sites blend the two or show only one, and then you cannot tell what a number really is.\n\n## Two lists, two kinds of number\n\nThe Forecast model tab ranks every land square of the GFS model, which is about 25 kilometers wide. The number is the model's estimate of air temperature for that whole square, valid at the hour shown on the map. It is not a thermometer reading. A real thermometer in the same square can read a few degrees higher or lower, depending on the ground, the shade and the local wind.\n\nThe Stations tab ranks real reports. We read the airport weather reports (METARs) that arrived in the last 100 minutes, about 5,000 stations worldwide, and list the hottest. These are measured values, but they only exist where someone put a station.\n\n## How the top 10 is built\n\nWe rebuild the lists every hour. Each list holds at most ten entries, and no two of them may be within a few hundred kilometers of each other. Without that rule, a single heat wave would fill all ten spots with neighboring grid squares. With it, you see ten different regions.\n\nPlace names come from the GeoNames database, with a short list of famous spots such as Furnace Creek. Where the nearest town is far away, the name reads like \"120 km NE of\" a place, which is honest about how remote many of these spots are.\n\n## Why some places get so hot\n\nExtreme heat needs sun, dry air and low ground. Under a clear, dry sky, almost all the sunlight reaches the surface, and there is little moisture in the soil to spend that energy on evaporation. Bare, dark rock and sand then heat the air above them. Being below sea level helps too, because air that sinks gets compressed and warmer.\n\nThat is the recipe for Death Valley in California, where Furnace Creek recorded 134 degrees Fahrenheit (56.7 degrees Celsius) on July 10, 1913. That reading is accepted as the highest air temperature ever measured. The Lut Desert in Iran and the Sahara, the Arabian Peninsula and central Australia also reach extreme heat, and in the Northern Hemisphere summer they often fill the top of this list.\n\n## Surface heat is not air temperature\n\nSatellites have measured ground surface temperatures above 70 degrees Celsius in the Lut Desert. Those numbers describe the skin of the rock, not the air. Weather stations measure air temperature in a shaded, ventilated box about 1.5 to 2 meters above the ground, and that is the number records use. Our lists are air temperatures, so they will never show a number as high as a satellite's hot sand.\n\n## What the list cannot tell you\n\nOfficial records are a separate matter. The World Meteorological Organization keeps an archive of verified extremes, and it investigates a claimed record before accepting it. A reading on this page is a live snapshot, not a record claim.\n\nStations are also sparse in the places that get hottest. The Sahara, the Lut and much of the interior of Arabia have few reporting airports. That is why the model list matters here: it covers the empty places, while the station list gives you ground truth where it exists.\n\n## Using the page\n\nCompare the two tabs. When the top model place and a station agree within a few degrees, the number is probably solid. When the model shows a spot with no station near it, treat it as an estimate. Add the Temperature or Heat extras to see the full pattern under the top ten, and check the dew point on a station detail to judge how the heat will feel. Times are shown in your own time zone.\n\n## Heat and people\n\nHeat above 40 degrees Celsius is a health risk in itself, but humidity is what makes it deadly. Dry heat in a desert lets sweat evaporate, while a hot, humid day can be harder on the body at a lower temperature. That is why the station detail shows the dew point beside the temperature. If you travel to a hot region, read both numbers, carry more water than you think you need, and avoid the middle of the afternoon.",
+ "faq": [
+  [
+   "What is the hottest place on Earth right now?",
+   "Open the page and look at rank 1. It is usually a desert, such as the Sahara, Arabia, the Lut or central Australia, depending on the season. We show the model's top place and the station with the highest reading as two separate lists."
+  ],
+  [
+   "Is the temperature shown a real thermometer reading?",
+   "Only on the Stations tab. On the Forecast model tab it is the weather model's estimate for a square of about 25 kilometers, which can differ from a thermometer by a few degrees."
+  ],
+  [
+   "How often does it update?",
+   "The lists are rebuilt every hour. The station list uses reports from the last 100 minutes, and the model list shows the hour printed on the map."
+  ],
+  [
+   "What is the highest temperature ever recorded?",
+   "134 degrees Fahrenheit (56.7 degrees Celsius) at Furnace Creek in Death Valley, California, on July 10, 1913. It is the figure the World Meteorological Organization accepts as the highest air temperature measured."
+  ],
+  [
+   "Why does the list show places that are not in a famous desert?",
+   "A weather model has no preference for famous places. It ranks every land square, so a hot plain, a basin or a heat wave region can win. We also keep the ten places spread out, so one heat wave cannot take every spot."
+  ],
+  [
+   "Why are there so few stations in the hottest areas?",
+   "Reporting weather stations sit mostly at airports and towns. Big deserts have few of them, which is why the model list covers places that no thermometer reports."
+  ],
+  [
+   "Does the page show ground temperature?",
+   "No. It shows air temperature, the same thing weather stations report. Ground surface temperatures seen by satellites can be much higher, over 70 degrees Celsius in some deserts."
+  ],
+  [
+   "Can I see temperatures in Fahrenheit?",
+   "Yes. Use the Units control to switch between metric and US. The detail card of each place shows both."
+  ]
+ ]
+}

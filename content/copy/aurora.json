@@ -1,0 +1,33 @@
+{
+  "about": "The glowing band on this map shows where the northern lights or southern lights are most likely to be visible over roughly the next half hour to an hour and a half. It is drawn as a smooth oval around each magnetic pole. Blue means a low chance, then green and yellow, then red where the display should be strongest. A bar above the map gives the planetary Kp index, the usual number for how disturbed Earth's magnetic field is right now.\n\nMost aurora sites just paste in NOAA's picture. Ours is an interactive globe. You can flip between the north and south poles, zoom to your town, and step through the Kp forecast for the next three days to see where the oval is expected to sit. Add the Day and Night layer or the Cloud Cover layer and you can check your own sky at the same time.\n\n## What you are looking at\n\nThe aurora happens when charged particles from the Sun, carried by the solar wind, are funneled by Earth's magnetic field toward the poles. They hit oxygen and nitrogen in the upper atmosphere and make it glow. Oxygen gives the common green and the rarer red. Nitrogen adds blue and purple at the edges.\n\nThe glow sits in a ring called the auroral oval, centered on the geomagnetic pole, which is not the same as the geographic one. That is why the oval looks lopsided on a normal map and why northern Canada, Alaska and Scandinavia see so much more aurora than places at the same latitude elsewhere.\n\n## The forecast behind the colors\n\nThe glow is NOAA's OVATION model, run by the Space Weather Prediction Center. It uses the speed of the solar wind and the direction of the magnetic field carried with it, measured by a spacecraft about 1.6 million kilometers upstream of Earth. The delay between that spacecraft and Earth is the forecast lead time, so the map is a short-range nowcast, not a long forecast. We reload it every 5 minutes.\n\nEarthdar draws the 1 degree forecast grid as one smooth glow. The color does not mean brightness to your eyes. It means the chance of seeing the aurora overhead on a dark, clear night.\n\n## Understanding Kp\n\nKp runs from 0 to 9. At 0 to 2 the aurora stays near the poles, mostly over northern Canada, Alaska and Scandinavia. At Kp 5, NOAA's G1 storm level, it can be seen from northern states such as Michigan and Maine or from Scotland's far north. Each step up pushes the oval roughly 2 degrees of latitude toward the equator. The strongest storms, Kp 8 and 9, have brought lights into the southern United States, Mexico and southern Europe.\n\nWhen you drag the time slider past the 90 minutes that OVATION covers, the oval on the map is an estimate built from NOAA's forecast of Kp for that time. The bar tells you so. It places the oval's position, but it does not forecast how bright the glow will be.\n\n## Time, place and the second oval\n\nThe oval is fixed to Earth’s magnetic field, not to the map, so it keeps roughly the same shape while the planet turns beneath it. Only the part on the night side can be seen, which is why the Day and Night layer is worth adding. In summer near the Arctic Circle the sky may never get dark enough. The southern oval sits mostly over the Southern Ocean and Antarctica, so the easiest places to see it are Tasmania, southern New Zealand, southern Chile and Argentina. The hemisphere buttons fly you to either pole, and they switch by themselves when you pan across the equator.\n\n## Tips for catching the lights\n\nGet away from city lights and give your eyes about 20 minutes to adjust. Look toward the pole, north in the northern hemisphere and south in the southern. A high Kp and a strong glow mean nothing under cloud, so add the Cloud Cover layer. Moonlight washes out faint displays, and the lights are often best between about 10 pm and 2 am local time. Cameras collect more light than eyes, so a phone photo with night mode may show color you cannot yet see.\n\n## What the map cannot tell you\n\nSpace weather is hard to predict. A solar storm can arrive earlier or later than expected, and the field direction can flip within minutes. Treat any forecast, ours included, as odds. A quiet map can still produce a surprise, and a red band can stay dim.",
+  "faq": [
+    [
+      "How far ahead is the aurora forecast?",
+      "The glow on the map covers about 30 to 90 minutes ahead. The time slider reaches further using NOAA's three-day Kp forecast, where the oval is only an estimate."
+    ],
+    [
+      "What Kp do I need to see the aurora?",
+      "It depends on how far from the pole you are. Near the Arctic Circle, Kp 1 or 2 can be enough. In places like the northern US it takes about Kp 5 or higher."
+    ],
+    [
+      "Can I see the southern lights here too?",
+      "Yes. Use the hemisphere buttons to fly to the south pole, or pan the map. The same model covers both ovals."
+    ],
+    [
+      "What do the colors on the map mean?",
+      "They show the chance of seeing the aurora, from low (blue) through green and yellow to high (red). They are not what you will see with your eyes."
+    ],
+    [
+      "Why can I see nothing even when the map is red?",
+      "Cloud, moonlight and city lights block the view. The aurora is also often quite faint to the naked eye, and a camera can see more than you can."
+    ],
+    [
+      "How often does the map refresh?",
+      "Every 5 minutes."
+    ],
+    [
+      "What time is best?",
+      "Around local midnight, between about 10 pm and 2 am, is the best window. Activity tends to run higher around the equinoxes, and long dark nights help in the Arctic."
+    ]
+  ]
+}

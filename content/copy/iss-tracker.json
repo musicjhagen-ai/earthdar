@@ -1,0 +1,33 @@
+{
+  "about": "The yellow dot on this map is the International Space Station, placed where it is above the Earth at this moment. The dashed line ahead of it is the path it will follow over its next lap. It moves fast enough that you can watch it creep across the map in real time, covering roughly the width of a small country every minute.\n\nOther sites show a dot and nothing more. Here you can click the station and read its height, speed, orbital period and tilt, switch on night shading to see whether it is in sunlight, and swap to other groups of satellites such as weather satellites, GPS or Starlink. The page opens with the ISS already selected and its details open.\n\n## What you are looking at\n\nThe dot marks the point on the ground directly beneath the station, which is called its sub-satellite point. When the dot is over your house, the station is straight overhead, about 400 kilometers above you. When the dot is a couple of thousand kilometers away, the station sits near your horizon, and farther than that it is below it. Names appear next to the dots on the Stations group. The side list can sort the satellites with the stations first, by name, by altitude or by speed.\n\nThe positions update every two seconds. The station moves at about 7.7 kilometers per second, which is more than 27,000 kilometers per hour, so it goes around the whole Earth in a little over 90 minutes. Astronauts on board see about 16 sunrises and sunsets every day.\n\n## An orbit that never repeats\n\nThe ISS flies in a circle tilted 51.6 degrees to the equator. That is why its track on the flat map is a wavy line that goes no farther north or south than 51.6 degrees. It never passes over the poles, and places like northern Canada or Scandinavia never lie beneath it. While the station circles, the Earth turns underneath, about 23 degrees of longitude each lap. So each orbit crosses the map to the west of the one before it, and the tracks make a lattice that slowly shifts. Over a couple of days it covers every place between its latitude limits. Watch the dashed line for a few laps and the pattern comes clear.\n\n## How the position is computed\n\nNobody is looking at the station from a camera. The position comes from a model of the orbit. The US Space Force tracks objects in orbit, and the public elements describing each orbit are distributed by CelesTrak. We fetch them through our own server, keep a copy for up to two hours, which is how often CelesTrak asks to be polled, and compute the position in your browser using the standard SGP4 method in the satellite.js library. That means the map does not wait on a live feed and it stays smooth.\n\nThe model stays useful for days after a set of elements is made. The station fires its engines now and then to raise its orbit, or to dodge debris, and the next set of elements includes it. Between those updates the dot can drift slightly, which is hard to see on a world map.\n\n## What the panel tells you\n\nClick any satellite for its latitude and longitude, its altitude in kilometers and miles, its speed in kilometers per second, its period in minutes and its inclination in degrees. The inclination is that tilt to the equator. There is a link to a third-party page, N2YO, for more about the satellite. The dashed orbit line you see is that satellite's own path for one full lap from now. On the Stations group you will also find China's Tiangong station, which flies at a different tilt and so crosses the map on a different lattice.\n\n## Seeing the station with your own eyes\n\nYou can only see the ISS from the ground when two things line up. It must be in sunlight, and you must be in darkness, which is true in the hour or two after sunset and before sunrise. Turn on the Day and Night extra to see this on the map. When the dot is in the dark part of the map, the station itself is in the Earth's shadow and nobody sees it. A bright pass can last up to six minutes, crossing the sky from the western side to the eastern with a steady light that does not blink, brighter than most stars. To find out when it flies over your place, use our Sat Passes page, which lists the next ten nights.\n\n## The other groups\n\nThe group menu holds more than the stations. Weather lists the satellites that watch clouds and storms, GPS the navigation constellation, and Starlink the thousands of communication satellites. Click a GPS satellite and you will see an orbit about 20,000 kilometers up, and a lap that takes about half a day. A Starlink satellite sits at a few hundred kilometers.",
+  "faq": [
+    [
+      "Where is the ISS right now?",
+      "The yellow dot on the map. It is placed from the station's orbital elements, redrawn every two seconds, so it follows the station across the Earth."
+    ],
+    [
+      "How fast does the ISS travel?",
+      "About 7.7 kilometers per second, more than 27,000 kilometers per hour. One lap of the Earth takes a little over 90 minutes."
+    ],
+    [
+      "How high does the ISS fly?",
+      "Around 400 kilometers above the surface. Click the dot to see the altitude for this moment, in kilometers and miles."
+    ],
+    [
+      "Why does the ISS never fly over the poles?",
+      "Its orbit is tilted 51.6 degrees to the equator, so it only goes that far north and south."
+    ],
+    [
+      "Can I see the ISS from my home?",
+      "Often, at dusk or dawn, when it is in sunlight and your sky is dark. Our Sat Passes page lists the times for your place."
+    ],
+    [
+      "Where does the orbit data come from?",
+      "From CelesTrak, which publishes the public orbital elements. The position is computed in your browser from those elements."
+    ],
+    [
+      "What is the dashed line?",
+      "The path the selected satellite will follow for one full lap from now."
+    ]
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "about": "This map shows the Earth the way weather satellites see it: swirling clouds, hurricane eyes, thunderstorm clusters, dust plumes and the dark ground and sea between them. A new picture arrives about every 10 minutes, and a 2-hour loop lets you watch the clouds move.\n\nWhat sets it apart is how little you have to do. Open the page and you are already looking at the live images, with the Americas, the Pacific and Asia as three source tabs. Radar, lightning, storm tracks and the infrared view can be added on top for the same area.\n\n## Three satellites, three views\n\nThe picture comes from two American and one Japanese satellite. GOES-East sits above the equator at 75 degrees west and covers the Americas and the Atlantic. GOES-West, at 137 degrees west, covers the eastern Pacific. Himawari, at 140.7 degrees east, covers East Asia, Australia and the western Pacific. They are geostationary, which means they orbit once a day at the same speed the Earth turns, about 35,800 kilometers up, so each one hangs over the same spot and watches the same part of the planet all the time.\n\nThe Americas and Pacific tabs use the GOES GeoColor product, a natural color picture that blends a visible image by day with an infrared one at night. The Asia tab uses a single visible band from Himawari, which looks more like a black-and-white photograph and goes dark when the sun sets there. For round-the-clock cloud views of Asia, use the Infrared page.\n\n## How fresh is it\n\nEach satellite makes a full picture of its disc about every 10 minutes. The images are processed and published through NASA GIBS, and that adds a delay. Expect the newest frame to be roughly an hour behind real time. The loop holds 12 frames in 10-minute steps, about 2 hours in total. This is a good tool for seeing what clouds did earlier today. It is not good for a minute-by-minute view of a storm on top of you. For that, use the radar and the lightning extra.\n\n## What the picture shows\n\nThick, bright white clouds are tall, thick clouds, such as thunderstorms and the walls around a tropical cyclone. Thin, gray-white sheets are lower or more delicate cloud, such as stratus or fog banks. Cirrus, the high thin ice cloud, is wispy and see-through, so you can see the ground below it. A spiral with a dark center means a tropical storm or hurricane. Brown or tan haze over land or sea may be dust, and smoke from big fires can look like a gray veil.\n\n## What a satellite can and cannot tell you\n\nA satellite sees cloud tops. It cannot tell if rain reaches the ground, how hard the wind is blowing or how cold the air is beside you. Clouds that look thick from above can be dry, and a clear sky can still be a bad one, because fog and low cloud sometimes hide beneath thin high cloud or look just like snow on the ground. Near the edge of each disc, toward the poles, the view gets stretched and blurry because the satellite looks at the surface at a low angle.\n\n## Ways people use it\n\nSailors and pilots check the position of fronts and storms. Photographers watch for clear skies. Teachers use the loop to show how weather systems turn. During hurricane season, the satellite loop is the quickest way to see whether a system is organizing: a tightening spiral and a clear eye are signs of a stronger storm. Pair it with the Storms extra for official positions and with Lightning to see which clouds are electrical.\n\n## A short history\n\nWeather satellites changed forecasting almost overnight. The first, TIROS-1, launched in 1960 and sent back crude television pictures of clouds. Before that, a hurricane far out at sea could go unseen until a ship met it. The GOES-R series, whose newest member GOES-19 became GOES-East in April 2025, has a 16-band camera, and Himawari-9 has the same number of bands. That is why the pictures are now sharp enough to see the eye of a storm and the plume of an eruption.\n\n## Tips for the controls\n\nChoose Americas, Pacific or Asia from the source tabs, then press play. Zoom in for finer detail. Turn on Radar to see where rain is falling under the clouds, or open the Infrared page for the cloud-top temperature version of the same picture.",
+ "faq": [
+  [
+   "Is this a live view of the Earth?",
+   "It is close to live. The satellites take a new picture about every 10 minutes, and publishing adds a delay of roughly an hour. The loop shows the last 2 hours."
+  ],
+  [
+   "Why is the Asia side black at night?",
+   "The Asia tab shows a visible-light band from Himawari, and visible light needs sunlight. The Americas and Pacific tabs mix in infrared at night, and the Infrared page works day and night."
+  ],
+  [
+   "Which satellites do the images come from?",
+   "GOES-East and GOES-West from NOAA cover the Americas and the Pacific, and Himawari from the Japan Meteorological Agency covers Asia and the western Pacific."
+  ],
+  [
+   "Why does the picture blur near the poles?",
+   "The satellites hover over the equator, so toward the poles they see the surface at a low angle. Detail gets stretched and fades."
+  ],
+  [
+   "How can I tell a thunderstorm from ordinary cloud?",
+   "Thunderstorms look very bright, thick and lumpy, often with a flat anvil spreading downwind. Add the Lightning extra to confirm which clouds are active."
+  ],
+  [
+   "Can I see the picture for yesterday or last week?",
+   "This map keeps the last 2 hours only. For earlier days, the true color Earth map holds a day slider."
+  ],
+  [
+   "Is the satellite map free?",
+   "Yes. The imagery is public data from NOAA, JMA and NASA, and the map is free without an account."
+  ]
+ ]
+}

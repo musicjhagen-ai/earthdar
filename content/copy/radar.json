@@ -1,0 +1,33 @@
+{
+ "about": "Radar shows where rain and snow are falling right now. Here it covers the whole planet on one globe, and you can spin it, tilt it or flatten it into a regular map. Press play and the last 2 hours of weather moves across the screen, followed by a 30-minute forecast that is clearly marked as a forecast.\n\nMost radar sites stop at one country's border. This one stitches together the radar that countries share with the world and fills the empty places with a satellite estimate, so you can follow a storm from the Gulf of Mexico to Europe without switching tabs or sites. In the United States, official warning outlines sit right on top of the rain.\n\n## Reading the colors\n\nLight green means light rain or drizzle. Darker green is steady rain. Yellow and orange mark heavy rain, red is very heavy rain, and the deep reds, pinks and purples show downpours that can flood a street or carry hail. Snow has its own scale, in blues, from pale blue for light snow to dark navy for heavy snow. The legend at the bottom runs from Light to Heavy and Snow, so you can always check a shade against it.\n\nReal radar measures reflectivity, the share of its beam that bounces back off raindrops, hail and snowflakes. Meteorologists give it in dBZ: roughly 20 dBZ is light rain, 40 dBZ is heavy rain, and 55 dBZ or more usually means hail is possible. We turn those readings into rain-style colors and smooth them so they are easy to read, so treat a color as a strength, not a lab measurement.\n\n## Where the picture comes from\n\nThe tiles come from LibreWXR, an open-source service that merges national radar networks: NOAA's MRMS mosaic for the United States, Environment and Climate Change Canada, the EUMETNET OPERA composite for Europe, plus Japan, Taiwan, Malaysia, the Philippines and other agencies. Where a country does not share radar, LibreWXR falls back on a satellite rain-rate estimate and a model layer. That fallback is much blurrier than a real radar, and it can miss light rain or show rain that never reaches the ground.\n\nA new set of frames arrives about every 10 minutes, and the map reloads itself on that schedule. The loop holds up to 16 frames: the recent past plus the forecast frames. The time on the timeline is shown in your local time.\n\n## The 30-minute forecast\n\nThe last frames are a nowcast. Software looks at how the rain patterns moved in recent frames and pushes them forward in time. It works well for a line of storms or a steady band of rain that keeps moving the same way. It does not work for storms that are just forming, falling apart or changing speed. If the radar says a shower reaches you in 20 minutes, plan on it, but do not be shocked when it veers off.\n\n## What radar cannot show\n\nRadar beams travel in a straight line while the Earth curves away below them, so far from a radar site the beam passes over low rain and sees only the high part of a storm. Mountains block the beam. Very light snow and drizzle are often too small to register at all. Moving, flying things can show up as rain too: swarms of insects, flocks of birds and smoke plumes sometimes produce faint blobs on a clear day.\n\n## Ways people use it\n\nHikers and cyclists watch the leading edge of a rain band to decide when to head back. Event planners watch the loop before an outdoor wedding. Pilots, farmers and sailors use it to find the gaps between cells. For a US storm day, turn on Storm Warnings to see tornado warnings outlined in red, severe thunderstorm warnings in orange and flash flood warnings in green, then click a warning to read its text. The Severe Outlook extra adds the Storm Prediction Center risk areas, from marginal to high.\n\n## Tips for the controls\n\nDrag the timeline to scrub through the loop, or press play and let it run. Zoom in to see more detail, since the finest radar detail only appears when you are close. Under Extras you can add lightning, a point forecast for any spot you click, and official weather warnings from many countries. Radar tells you what is happening now. For what will come tomorrow, switch to the rain forecast map.",
+ "faq": [
+  [
+   "How far back does the radar loop go?",
+   "The loop covers the last 2 hours, then 30 more minutes of forecast. Forecast frames are labeled so you never mistake them for observations."
+  ],
+  [
+   "Why is there no radar over part of the ocean or a country?",
+   "Radar only exists where someone has built and shared a radar station. Over open oceans and some countries we show a satellite rain estimate instead, which is blurrier and less sensitive."
+  ],
+  [
+   "What do the blue colors mean?",
+   "Blues are snow. They run from pale blue for light snow to dark navy for heavy snow, while green through purple is rain."
+  ],
+  [
+   "Why does the radar show rain but I see none outside?",
+   "Rain can evaporate before it reaches the ground, especially in dry air, and radar often sees the sky above you rather than the street. Sometimes the signal is birds, insects or smoke instead of rain."
+  ],
+  [
+   "Can I see tornado warnings on the radar?",
+   "In the United States, yes. Official National Weather Service warnings are outlined on the radar and a click opens the full text."
+  ],
+  [
+   "How accurate is the 30-minute forecast?",
+   "It is a simple extrapolation of recent motion. It does well for steady lines of rain and poorly for storms that are starting, dying or changing direction."
+  ],
+  [
+   "Is the radar a live video?",
+   "No. It is a set of pictures, a new one about every 10 minutes, played as a loop. Each frame is a snapshot a few minutes old when it arrives."
+  ]
+ ]
+}

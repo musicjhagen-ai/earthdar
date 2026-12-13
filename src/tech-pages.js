@@ -21,7 +21,8 @@ function load() {
     must(Array.isArray(a.body) && a.body.length, f + ": body must be a list of paragraphs");
     a.layers = a.layers || []; a.pages = a.pages || []; a.credits = a.credits || []; a.people = a.people || []; a.sources = a.sources || [];
     for (const id of a.layers) must(LAYERS[id], f + ": unknown layer " + id);
-    for (const s of a.pages) must(PAGES.find((p) => p.slug === s), f + ": unknown page " + s);
+    a.pages = a.pages.filter((s) => PAGES.find((p) => p.slug === s));   // src/keep.js: a page that is cut drops out of the list; an article that no kept page names is cut too
+    if (!a.pages.length) continue;
     out.push(a);
   }
   return out;

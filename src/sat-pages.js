@@ -6,6 +6,8 @@
 // browser (public/js/sat-engine.js + satellite.js) from the small orbit file /api/orbits (pipeline/sats/build-orbits.mjs, GitHub Actions, CelesTrak). What the HTML does
 // carry, for the search engines and for a browser without scripts, is true and specific to the city: its coordinates, time zone, and how high the ISS, Tiangong
 // and Hubble can ever climb in its sky (worked out here from the orbit tilt).
+import { aboutHtml as copyParas } from "./copy-load.js";
+import { FAMILIES as FAM } from "./keep.js";
 import { SAT_CITIES, SAT_GROUPS, SAT_INDEX, SAT_TZ_GUESS, nearest } from "./sat-cities.js";
 import { PAGES } from "./catalog.js";
 import { fitText } from "./events.js";
@@ -109,7 +111,7 @@ function config(mode, place, extra) {
   return JSON.stringify(Object.assign({ mode, place: place || null, days: DAYS, trainDays: TRAIN_DAYS, cities: SAT_INDEX, guess: SAT_TZ_GUESS, sites: SITES }, extra || {})).replace(/</g, "\\u003c");
 }
 const gearHtml = '<section class="part gear" data-gear="sky" hidden><h2>Gear <span class="paid">Paid links</span></h2><div class="tiles"></div></section><script src="/js/gear.js" defer></script>';
-const aboutHtml = (h, about, faq) => '<section class="about" id="about"><details><summary><h2>About this page</h2></summary><div class="about-in">' + about.map((t) => "<p>" + h.esc(t) + "</p>").join("") +
+const aboutHtml = (h, about, faq) => '<section class="about" id="about"><details' + (about.join("").length > 900 ? " open" : "") + '><summary><h2>About this page</h2></summary><div class="about-in">' + copyParas(about, h.esc) +
   '<p class="data">Data from ' + CREDIT.map(([t, l]) => '<a href="' + l + '" rel="noopener">' + h.esc(t) + "</a>").join(", ") + ".</p>" +
   '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + h.esc(q) + "</dt><dd>" + h.esc(a) + "</dd>").join("") + "</dl></div></details></section>";
 const tilesOf = (h, list) => '<div class="tiles">' + list.map((q) => h.linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
@@ -135,12 +137,12 @@ export function satPage(p, h) {
   const u = h.url("/" + p.slug), train = p.tool === "train", cat = h.CATEGORIES.find((c) => c.slug === p.cat);
   const about = train ? TRAIN_ABOUT : HUB_ABOUT, faq = train ? TRAIN_FAQ : HUB_FAQ;
   const noscript = NOSCRIPT(h, p.title, p.description, [["/satellite-passes", "Satellite passes"], ["/starlink-train", "Starlink train"], ["/iss-tracker", "ISS tracker"]]);
-  const groups = SAT_GROUPS.map((g) => sec("cities-" + g.toLowerCase().replace(/[^a-z]+/g, "-"), h.esc(g) + " <span class=\"ct\">" + SAT_CITIES.filter((c) => c.group === g).length + "</span>", tilesOf(h, SAT_CITIES.filter((c) => c.group === g).map(cityTile)))).join("");
+  const groups = !FAM.satCities ? "" : SAT_GROUPS.map((g) => sec("cities-" + g.toLowerCase().replace(/[^a-z]+/g, "-"), h.esc(g) + " <span class=\"ct\">" + SAT_CITIES.filter((c) => c.group === g).length + "</span>", tilesOf(h, SAT_CITIES.filter((c) => c.group === g).map(cityTile)))).join("");
   const below = '<div class="below" id="below">' + (train ? "" : groups) + gearHtml + aboutHtml(h, about, faq) + (train ? sec("cities", "Passes by city", tilesOf(h, SAT_CITIES.slice().sort((a, b) => b.pop - a.pop).slice(0, 24).map(cityTile))) : "") + relatedHtml(h, p.slug) + backNav + "</div>";
   const graph = [
     webPage(h, u, p.title, p.description, { mainEntity: { "@id": u + "#app" } }), app(u, p.title),
     h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], [cat.name, h.url("/" + cat.slug)], [p.title, u]]), h.faqLd(u, faq),
-    train ? null : { "@type": "ItemList", "@id": u + "#cities", name: "Cities with visible-pass pages", itemListElement: SAT_CITIES.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: h.url("/satellite-passes/" + c.slug), name: "ISS and Starlink passes in " + c.name })) },
+    train || !FAM.satCities ? null : { "@type": "ItemList", "@id": u + "#cities", name: "Cities with visible-pass pages", itemListElement: SAT_CITIES.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: h.url("/satellite-passes/" + c.slug), name: "ISS and Starlink passes in " + c.name })) },
   ].filter(Boolean);
   return frame(h, { seoTitle: p.seoTitle, description: p.description, path: "/" + p.slug, title: p.title, graph, main: mainHtml(h, train ? "train" : "hub", null, noscript), below, config: config(train ? "train" : "hub", null), og: train ? "satellites" : "iss-tracker" });
 }

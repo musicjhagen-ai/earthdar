@@ -1,0 +1,37 @@
+{
+ "about": "This page shows the jet stream as it is forecast right now: thousands of moving particles drawn along the wind at 250 hPa, which is about 10 kilometers above the ground. The particles flow with the air, so you can see a river of fast wind curving around the planet. The timeline steps through the next days.\n\nWhat is special here is that it is a live animated map of the whole globe, not a still picture. You can zoom to your own region, switch between a flat map and a globe, and read the speed in kilometers per hour, miles per hour, knots or meters per second. The map is built from the NOAA GFS forecast and refreshed about every six hours.\n\n## What you are looking at\n\nColor tells you speed. Purple and blue-violet mean slower air, and the color moves toward red as the wind gets faster. The scale tops out at 100 meters per second, which is 360 kilometers per hour. Most of the planet at this height is a purple background. The jet shows up as a bright ribbon.\n\nThe jet stream is a narrow band of fast west to east wind near the top of the troposphere. Meteorologists call a wind a jet when it reaches at least 30 meters per second, about 108 kilometers per hour. In winter, speeds over 300 kilometers per hour happen, though only in a small part of the stream.\n\n## Why it exists\n\nThe air is warm at the equator and cold at the poles. Where warm and cold air sit close together, the pressure difference aloft is large, and the Earth's rotation turns the resulting wind into a strong flow from west to east. The sharper the temperature contrast, the faster the jet. That is why the jet is stronger in winter, when the poles are colder.\n\nEach hemisphere has two main jets. The polar jet runs between the cold polar air and the milder air to its south. The subtropical jet is higher and farther south, near 30 degrees latitude.\n\n## How the jet steers weather\n\nThe jet stream marks the boundary between air masses and guides storms along it. Low pressure systems usually form under the jet and follow it. When the jet is mostly straight and fast, weather moves quickly from west to east. When it develops big north and south waves, called troughs and ridges, a trough brings cool, unsettled weather and a ridge brings warm and dry weather. A wavy jet can stall, which is when long spells of heat, cold or rain occur.\n\n## Flights\n\nPlanes cruise at the height of the jet. Flying east with the jet saves time, and flights from North America to Europe are often an hour or more shorter than the trip back, because the jet blows from west to east. Pilots plan routes to ride a tailwind and avoid the strongest headwind. A fast jet also brings clear-air turbulence on its edges.\n\n## Tips for the controls\n\nUse the time bar to play the forecast and watch ridges and troughs move. Add the Pressure extra to see where the highs and lows sit under the jet. Add Thickness to see the cold and warm air masses the jet separates. Compare it with the Wind page, which shows wind near the ground, to see how different the two levels can be.\n\n## Seasons and the shape of the jet\n\nIn the Northern Hemisphere winter the polar jet slides south and often runs across the United States, the North Atlantic and into Europe. In summer it retreats north and weakens, which is one reason big storms are less frequent there in summer. When you open the map, look at how far south the red ribbon reaches. A jet far south over your region usually means colder air has spread out toward you. A jet far north means warmer air covers your region.\n\nThe jet is also not one smooth stream. It breaks into segments, with fast cores called jet streaks. Air speeds up as it enters a streak and slows as it leaves, and that change helps lift the air below and lets storms deepen. On the map a streak is a short, brighter stretch of the ribbon.",
+ "faq": [
+  [
+   "What is the jet stream?",
+   "A narrow band of very fast west to east wind high in the atmosphere, near the top of the lower layer called the troposphere. It forms where warm and cold air meet."
+  ],
+  [
+   "What height is 250 hPa?",
+   "About 10 kilometers above the surface, roughly the cruising level of airliners. The exact height changes a little with the weather."
+  ],
+  [
+   "How fast is the jet stream?",
+   "Meteorologists call a wind a jet when it reaches at least 30 meters per second, about 108 kilometers per hour. In winter, speeds over 300 kilometers per hour happen in the core."
+  ],
+  [
+   "Why is the jet stronger in winter?",
+   "Because the temperature contrast between the equator and the pole is larger in winter, and a bigger contrast drives faster wind aloft."
+  ],
+  [
+   "Why are flights faster going east?",
+   "A west to east jet gives eastbound planes a tailwind and westbound planes a headwind. Across the North Atlantic that can shorten a flight by an hour or more."
+  ],
+  [
+   "How does the jet stream affect my weather?",
+   "It steers storms and separates warm air from cold air. When it dips south over you, expect cooler, unsettled weather, and when it bulges north, warmer and drier."
+  ],
+  [
+   "How far ahead does the map look?",
+   "It steps through the forecast days using the time bar. Each frame is a number of hours after the model run, and the data is rebuilt about every 6 hours."
+  ],
+  [
+   "Where does the data come from?",
+   "The NOAA GFS weather model. The map shows its forecast of wind at 250 hPa."
+  ]
+ ]
+}
