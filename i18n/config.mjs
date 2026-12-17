@@ -44,7 +44,10 @@ export const LANGUAGES = [
  * the aurora and satellite-pass city pages ("northern-lights/*", "southern-lights/*", "satellite-passes/*"). The Worker-made hurricane, earthquake and
  * Today pages are not made by this build, so they need their own step.
  */
-export const SCOPE = ["@home", "@categories", "@catalog", "radar/*"];
+// 2026-12-16 (Joe: make a site that is sure to be approved for ads, then build it out): NO translated copies for now. The page scan never translates prose
+// (MAX_TEXT below), so every /<lang>/ page carried the English text under a translated title and menu, a mixed-language page. To bring the languages back, restore
+// the list  ["@home", "@categories", "@catalog", "radar/*"]  and run npm run build (the translation files in i18n/ are kept).
+export const SCOPE = [];
 
 /** patterns (same syntax) taken out of SCOPE again */
 export const SCOPE_EXCLUDE = [];

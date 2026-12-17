@@ -3,8 +3,9 @@ name: Traffic cameras
 # file and uploads it to the R2 bucket earthdar-gfs as cams/cams.json (served at /data/cams/cams.json). The pictures are never copied: the browser
 # loads them from the agencies. Takes about 1 minute (23 s of work). The new file is only published when it has at least 3000 cameras.
 on:
-  schedule:
-    - cron: "17 3 * * *"
+  # schedule paused 2026-12-16: the page this feeds is cut (src/keep.js). Remove the three # to run it on its schedule again.
+  # schedule:
+  #   - cron: "17 3 * * *"
   workflow_dispatch: {}
 concurrency: { group: cams, cancel-in-progress: false }
 jobs:

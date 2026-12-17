@@ -202,7 +202,7 @@ function landing() {
   return fill(tpl("landing.html"), {
     MARK, HEAD: head({ title: SITE.seoTitle, description, path: "/", jsonld, og: "index", ogAlt: "Earthdar: a live weather radar on a 3D globe" }),
     GLOBE: globeSvg(), CATS: catTabs(null), MENU: menu(null, null, true), FOOT: FOOT_TOP, BRAND: BRAND_LANDING, HOMES: JSON.stringify(homes),
-    SUMMARY: esc(SITE.tagline + ": weather radar, wind, satellite, hazards, space, ocean, air, radio, transport and terrain."), TAIL: tail(true),
+    SUMMARY: esc(SITE.tagline + ": weather radar, wind, satellite, hazards, space, ocean, air and radio."), TAIL: tail(true),
   });
 }
 function categoryPage(c) {
@@ -567,12 +567,12 @@ function sitemaps() {
     .concat(CATEGORIES.filter((c) => pagesIn(c.slug).length).map((c) => item("/" + c.slug, c.slug + ".html", "0.7")))
     .concat(PAGES.filter((p) => !p.hidden).map((p) => item("/" + p.slug, p.slug + ".html", p.slug === "radar" ? "0.9" : p.cat === "weather-radar" ? "0.8" : "0.8")))
     .concat(FAM.extremesHub ? [item("/" + HUB.slug, HUB.slug + ".html", "0.8")] : [])
-    .concat([item("/radar/cities", "radar/cities.html", "0.6")])
-    .concat([item("/meteor-showers/calendar", "meteor-showers/calendar.html", "0.6"), item("/solar-eclipses/upcoming", "solar-eclipses/upcoming.html", "0.6")])
-    .concat(METEOR_EVENTS.map((ev) => item("/meteor-showers/" + ev.slug, "meteor-showers/" + ev.slug + ".html", "0.6")))
-    .concat(SOLAR_EVENTS.map((ev) => item("/solar-eclipses/" + ev.id, "solar-eclipses/" + ev.id + ".html", "0.6")))
+    .concat(FAM.cityRadar ? [item("/radar/cities", "radar/cities.html", "0.6")] : [])   // 2026-12-16: a sitemap lists only pages that are built (the flags of src/keep.js)
+    .concat(FAM.skyEvents ? [item("/meteor-showers/calendar", "meteor-showers/calendar.html", "0.6"), item("/solar-eclipses/upcoming", "solar-eclipses/upcoming.html", "0.6")] : [])
+    .concat((FAM.skyEvents ? METEOR_EVENTS : []).map((ev) => item("/meteor-showers/" + ev.slug, "meteor-showers/" + ev.slug + ".html", "0.6")))
+    .concat((FAM.skyEvents ? SOLAR_EVENTS : []).map((ev) => item("/solar-eclipses/" + ev.id, "solar-eclipses/" + ev.id + ".html", "0.6")))
     .concat((FAM.eclipseCities ? ECLIPSE2027_ADDRESSES : []).map((p) => item(p, p.slice(1) + ".html", p.endsWith("/cities") ? "0.7" : "0.6")))
-    .concat(LUNAR_EVENTS.map((ev) => item("/lunar-eclipses/" + ev.id, "lunar-eclipses/" + ev.id + ".html", "0.6")))
+    .concat((FAM.skyEvents ? LUNAR_EVENTS : []).map((ev) => item("/lunar-eclipses/" + ev.id, "lunar-eclipses/" + ev.id + ".html", "0.6")))
     .concat(AURORA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(WATER_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(CAMERA_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
@@ -580,7 +580,7 @@ function sitemaps() {
     .concat(ASTRO_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(GARDEN_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
     .concat(TECH_SITEMAP.map(([loc, rel, pri]) => item(loc, rel, pri)))
-    .concat(satSitemapItems(item));   // satellite passes; the aurora hubs and city pages (src/aurora-pages.js)
+    .concat(FAM.satCities ? satSitemapItems(item) : []);   // satellite passes; the aurora hubs and city pages (src/aurora-pages.js)
   const cities = (FAM.cityRadar ? CITIES : []).map((c) => item("/radar/" + c.slug, "radar/" + c.slug + ".html", "0.5"));
   const out = {};
   // the translated copies of the pages in scope (i18n/): their own sitemap file, so sitemap.xml turns into an index

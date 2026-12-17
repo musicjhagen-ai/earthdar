@@ -33,18 +33,18 @@ export const SITE = {
   origin: "https://earthdar.com",
   tagline: "Live maps of the Earth",
   seoTitle: "Earthdar: Live Earth Map, Weather Radar and Satellite",
-  seoDescription: "Free live Earth map: weather radar for the whole world, plus wind, satellite, earthquake, hurricane, aurora and flight maps on one 3D globe. No sign-up.",
+  seoDescription: "Free live Earth map: weather radar for the whole world, plus wind, satellite, earthquake, hurricane, aurora and wave maps on one 3D globe. No sign-up.",
   summary: "Live maps of weather, hazards, space, the ocean and radio conditions, on a 3D globe or a flat map. Free, no account.",
 };
 
 export const CATEGORIES = [
   { slug: "weather-radar", name: "Radar", h1: "Weather Radar by Country and City", seoTitle: "Weather Radar by Country and City: Live Maps | Earthdar", description: "Weather radar maps by country: the US, Canada, the UK, Europe, Japan, Australia, India and more, with a radar page for 300 cities." },
-  { slug: "weather", name: "Weather", h1: "Weather Maps", seoTitle: "Weather Maps: Radar, Wind, Satellite, Forecasts | Earthdar", description: "Radar, satellite, wind, temperature, rain and snow maps for the whole world, and live weather stations." },
-  { slug: "hazards", name: "Hazards", h1: "Hazard Maps", seoTitle: "Hazard Maps: Earthquakes, Hurricanes, Wildfires | Earthdar", description: "Earthquakes, hurricanes, wildfires, volcanoes, tsunamis, floods, droughts, the severe weather outlook and official weather warnings worldwide." },
-  { slug: "space", name: "Space", h1: "Space Maps", seoTitle: "Space Maps: ISS Tracker, Star Map, Moon Phase | Earthdar", description: "ISS and satellite tracker, live star map, solar system, moon phase, aurora forecast, rocket launches, eclipses, meteor showers and stargazing forecast." },
-  { slug: "ocean", name: "Ocean", h1: "Ocean Maps", seoTitle: "Ocean Maps: Waves, Tides, Buoys, Sea Temperature | Earthdar", description: "Waves, swell, surf, tides, buoys, sea temperature, sea ice and plankton." },
-  { slug: "air", name: "Air", h1: "Air Quality Maps", seoTitle: "Air Quality Maps: Smoke, Dust and Haze | Earthdar", description: "Air quality stations, citizen sensors, wildfire smoke, dust, haze and nitrogen dioxide from monitoring networks and satellites." },
-  { slug: "radio", name: "Radio", h1: "Radio Maps", seoTitle: "Radio Maps: HF Propagation, Ham Radio, Tropo | Earthdar", description: "HF propagation map and band conditions, live ham radio spots from PSK Reporter, tropospheric ducting forecast and SatNOGS satellite ground stations." },
+  { slug: "weather", name: "Weather", h1: "Weather Maps", seoTitle: "Weather Maps: Radar, Wind, Satellite, Forecasts | Earthdar", description: "Radar, satellite, wind, temperature, pressure, jet stream and fog maps for the world, plus its hottest, coldest and windiest places right now." },
+  { slug: "hazards", name: "Hazards", h1: "Hazard Maps", seoTitle: "Hazard Maps: Earthquakes, Hurricanes, Wildfires | Earthdar", description: "Live earthquakes, hurricanes and wildfires worldwide." },
+  { slug: "space", name: "Space", h1: "Space Maps", seoTitle: "Space Maps: ISS Tracker, Star Map, Moon Phase | Earthdar", description: "ISS tracker, visible satellite passes, the Starlink train, a live star map, the moon phase and the aurora forecast." },
+  { slug: "ocean", name: "Ocean", h1: "Ocean Maps", seoTitle: "Ocean Maps: Live Ocean Wave Forecast | Earthdar", description: "The ocean wave forecast for the whole world." },
+  { slug: "air", name: "Air", h1: "Air Quality Maps", seoTitle: "Air Quality Map: Live Air Quality Worldwide | Earthdar", description: "Live air quality from monitoring stations around the world." },
+  { slug: "radio", name: "Radio", h1: "Radio Maps", seoTitle: "Radio Maps: Tropospheric Ducting Forecast | Earthdar", description: "The tropospheric ducting forecast, for VHF and UHF radio range." },
   { slug: "transport", name: "Transport", h1: "Transport Maps", seoTitle: "Transport Maps: Flight Tracker, Ships, Cameras | Earthdar", description: "Live flight tracker, ships, trains, traffic cameras, speed camera and license plate camera maps, road incidents and airport weather (METAR)." },
   { slug: "earth", name: "Earth", h1: "Earth Maps", seoTitle: "Earth Maps: Topographic, Elevation, 3D Terrain | Earthdar", description: "Topographic map with contour lines, elevation map, 3D terrain, true color Earth, Earth at night, growing zones, frost dates, time zones and plates." },
 ];

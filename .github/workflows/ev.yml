@@ -2,8 +2,9 @@ name: EV charging stations
 # Open Charge Map needs a free API key: create one at openchargemap.org and save it as the repository secret OCM_API_KEY. Until then this job
 # stops at once with "OCM_API_KEY is not set" (exit 2) and the EV Chargers layer says the data is not published yet.
 on:
-  schedule:
-    - cron: "23 4 * * 0"
+  # schedule paused 2026-12-16: the page this feeds is cut (src/keep.js). Remove the three # to run it on its schedule again.
+  # schedule:
+  #   - cron: "23 4 * * 0"
   workflow_dispatch: {}
 jobs:
   build:

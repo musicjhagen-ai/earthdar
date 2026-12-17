@@ -27,10 +27,6 @@
   </table>
   <p>GeoJSON FeatureCollection. Each feature has <code>mag</code>, <code>place</code>, <code>time</code> (ms), <code>depth</code> (km), <code>tsunami</code> and <code>url</code>. Cached 60 s.</p>
 
-  <h2>Flights</h2>
-  <pre>GET /api/flights?lat=34.05&amp;lon=-118.25&amp;dist=100</pre>
-  <p>Aircraft within <code>dist</code> nautical miles (1 to 250) of the point. Returns <code>{ now, count, aircraft: [ { hex, flight, type, reg, lat, lon, alt, gs, track } ] }</code> with altitude in feet and speed in knots. Cached 10 s.</p>
-
   <h2>Weather radar</h2>
   <pre>GET /api/radar/maps
 GET /api/radar/tile/v2/radar/{time}/256/{z}/{x}/{y}/2/1_1.png</pre>

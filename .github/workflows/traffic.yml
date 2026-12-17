@@ -4,8 +4,9 @@ name: Traffic data
 # from Digitraffic directly. About 1 minute per run. Every 30 minutes keeps a private repository inside the free 2000 minutes a month; on a
 # public repository the minutes are unlimited and the cron can be "*/10 * * * *".
 on:
-  schedule:
-    - cron: "7,37 * * * *"
+  # schedule paused 2026-12-16: the page this feeds is cut (src/keep.js). Remove the three # to run it on its schedule again.
+  # schedule:
+  #   - cron: "7,37 * * * *"
   workflow_dispatch: {}
 concurrency: { group: traffic, cancel-in-progress: true }
 jobs:

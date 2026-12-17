@@ -4,8 +4,9 @@ name: Tap water and PFAS (EPA)
 # The city pages /tap-water/<city> are static files made by `npm run build` from that JSON: the job commits the JSON when it changed, and the pages follow with the next deploy.
 # All sources are US federal data (public domain); no key or secret is needed besides the Cloudflare ones every R2 job uses. See pipeline/water/build-water.mjs for the sources and terms.
 on:
-  schedule:
-    - cron: "17 5 20 * *"
+  # schedule paused 2026-12-16: the page this feeds is cut (src/keep.js). Remove the three # to run it on its schedule again.
+  # schedule:
+  #   - cron: "17 5 20 * *"
   workflow_dispatch: {}
 permissions:
   contents: write

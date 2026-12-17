@@ -32,15 +32,30 @@ export const CUT = new Set([
   "gas-prices-by-state", "minimum-wage-by-state", "cost-of-living-by-state", "property-tax-rates-by-state", "rent-by-state", "growing-zones", "frost-dates",
   // Joe, 2026-12-13 (second pass): only maps with complete worldwide data, no duplicates
   "tornado-history-map", "speed-cameras", "ski-resorts-map", "wind-farms-map", "air-quality-sensors", "surf", "snowfall-forecast",
+  // Joe, 2026-12-16 (third pass): "remove the flights page ... remove any redundant pages. Let us make a site that is guaranteed to get approved for ads, then we can build it out."
+  // Rule: a page stays only when it has its own written text of about 1,000 words (content/copy/<slug>.json), or is a tool with 500 or more words of its own, and it
+  // shows real data today. Every other page (30 to 270 words of text) comes back in a batch once its text is written. flights: the live aircraft feed (adsb.lol) is free only
+  // up to 500 requests a day and asks for a paid key beyond that, so the page and its /api/flights route are gone (the site must cost nothing).
+  "infrared-satellite", "rain-forecast", "snow", "clouds", "humidity", "thunderstorm-risk", "feels-like", "snow-level", "wind-gusts",
+  "weather-forecast", "upper-air", "weather-stations", "volcanoes", "natural-events", "disaster-alerts", "floods", "heat-stress", "fire-weather",
+  "drought-map", "tsunami-alerts", "weather-warnings", "lightning-map", "satellites", "day-night", "stargazing", "rocket-launches",
+  "sunrise-sunset-moon", "solar-system", "solar-eclipses", "meteor-showers", "sea-temperature", "swell", "countries-map", "continents-and-oceans",
+  "latitude-longitude-finder", "distance-between-cities", "antipodes-map", "true-size-of-countries", "flight-path-map", "flight-duration-map",
+  "power-plants-map", "nuclear-power-plants-map", "climate-zones-map", "airports-of-the-world-map", "currency-map", "cost-of-living-by-country",
+  "travel-advisories", "world-tides", "buoys", "sea-ice", "chlorophyll", "salinity", "coral-bleaching", "marine-heatwaves", "seafloor-depth",
+  "seafloor-surveys", "volcanic-so2", "landslide-risk", "glaciers", "aquifers", "ozone-layer", "stratosphere", "smoke-and-dust", "wildfire-smoke",
+  "no2-map", "air-quality-forecast", "radio-propagation", "ham-radio-spots", "ground-stations", "flights", "airport-weather", "true-color-earth",
+  "night-lights", "terrain", "topographic-map", "elevation", "tectonic-plates", "time-zones", "land-cover", "rainiest-place-on-earth",
+  "snowiest-place-on-earth", "highest-waves-right-now", "biggest-earthquake-this-week",
 ]);
 /** a page is cut when it is in CUT or is one of the country radar pages */
 export const isCut = (p) => CUT.has(p.slug) || p.cat === "weather-radar";
 
 export const FAMILIES = {
-  extremesHub: true,       // /extremes (links the seven extremes pages)
+  extremesHub: false,      // /extremes (links the seven extremes pages): 2026-12-16 off, only three of them are kept and the hub has about 40 words
   cityRadar: false,        // /radar/<city> (325) and /radar/cities
   eclipseCities: false,    // /solar-eclipses/2027-08-02/<city> (118) and its hub
-  skyEvents: true,         // /meteor-showers/<shower>-<year>, /solar-eclipses/<date>, /lunar-eclipses/<date> and their hubs
+  skyEvents: false,        // /meteor-showers/<shower>-<year>, /solar-eclipses/<date>, /lunar-eclipses/<date> and their hubs: 2026-12-16 off, 43 pages of about 70 words each
   auroraCities: false,     // /northern-lights/<city>, /southern-lights/<city>
   water: false,            // /tap-water/...
   cameras: false,          // /speed-cameras/..., /license-plate/...

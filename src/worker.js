@@ -14,7 +14,6 @@ import { orbitsRoute, issRoute } from "./orbits.js";
 import { fx, advisories } from "./worldstats.js";   // /api/fx (ECB rates) and /api/advisories (US State Department), cached 6 h
 import { gdacsRoute, refreshGdacs } from "./gdacs.js";   // /api/gdacs: GDACS alerts kept in R2, refreshed by the cron, served stale-while-revalidate
 import { cwfisProxy } from "./proxy-cwfis.js";   // /api/cwfis?<WMS params>: Canadian fire polygons (CWFIS WMS) relayed with CORS and a stale copy
-import { countUpstream, ADSB } from "./quota.js";   // counts our real requests to adsb.lol per day; one email to the owner at 400
 import { jmaRoute } from "./jma.js";   // /api/jma/warnings: Japan Meteorological Agency warnings, cached 5 minutes
 import { deaRoute } from "./dea.js";   // /api/dea/hotspots, /api/dea/waves: Geoscience Australia hotspots and Queensland wave buoys
 import { handleEurope } from "./europe.js";   // /api/eu/*: Meteosat and MTG pictures, avalanche bulletins, gauges
@@ -25,7 +24,6 @@ import { serveNoaaServices } from "./noaa-services.js";   // /api/faa-delays, /a
 //   /api/geo                             the visitor's approximate position {lat, lon} in whole degrees, private to the browser (the landing page logo)
 //   /api/push                            POST / DELETE: save or remove one browser's push alerts (src/push.js; the sending runs in a GitHub Action)
 //   /api/quakes?range=hour|day|week|month&min=all|1.0|2.5|4.5|significant     USGS earthquakes (public domain)
-//   /api/flights?lat=&lon=&dist=         aircraft near a point, max 250 nautical miles (adsb.lol, ODbL)
 //   /api/fx                              euro reference rates (European Central Bank), cached 6 h; /api/advisories: US travel advisories (State Department), cached 6 h (src/worldstats.js)
 //   /api/gdacs                           GDACS orange/red alerts (GeoJSON), stored in R2, refreshed every 30 min (src/gdacs.js)
 //   /api/cwfis?<WMS params>              Canadian fire polygons, CWFIS WMS relayed (src/proxy-cwfis.js)
@@ -114,32 +112,6 @@ async function quakes(url) {
   return json({ type: "FeatureCollection", generated: data.metadata && data.metadata.generated, count: features.length, features }, 200, 60);
 }
 
-// ---------- flights ----------
-async function flights(url, env, ctx) {
-  const lat = Number(url.searchParams.get("lat"));
-  const lon = Number(url.searchParams.get("lon"));
-  const dist = Math.min(250, Math.max(1, Number(url.searchParams.get("dist")) || 100));
-  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return bad("lat and lon are required");
-  const res = await upstream(`https://api.adsb.lol/v2/point/${lat.toFixed(2)}/${lon.toFixed(2)}/${Math.round(dist)}`);
-  if (res.headers.get("cf-cache-status") !== "HIT") ctx.waitUntil(countUpstream(env, ADSB));   // only requests that reached adsb.lol
-  if (!res.ok) return bad("flight source unavailable", 502);
-  const data = await res.json();
-  const aircraft = (data.ac || [])
-    .filter((a) => typeof a.lat === "number" && typeof a.lon === "number")
-    .map((a) => ({
-      hex: a.hex,
-      flight: (a.flight || "").trim(),
-      type: a.t || "",
-      reg: a.r || "",
-      lat: a.lat,
-      lon: a.lon,
-      alt: a.alt_baro === "ground" ? 0 : a.alt_baro ?? null,
-      gs: a.gs ?? null,
-      track: a.track ?? a.true_heading ?? 0,
-    }));
-  return json({ now: data.now, count: aircraft.length, aircraft }, 200, 10);
-}
-
 // ---------- weather radar ----------
 async function radarMaps(url, env) {
   const origin = env.RADAR_ORIGIN || RADAR_ORIGIN_DEFAULT;
@@ -214,7 +186,6 @@ function status() {
       layers: [
         { id: "weather", source: "LibreWXR radar and NOAA satellite precipitation", license: "per-source; see /sources" },
         { id: "quakes", source: "USGS Earthquake Hazards Program", license: "public domain" },
-        { id: "flights", source: "adsb.lol", license: "ODbL 1.0, attribution required" },
         { id: "satellites", source: "CelesTrak", license: "free, cached" },
       ],
       basemap: { source: "OpenFreeMap / OpenStreetMap", license: "ODbL, attribution required" },
@@ -254,7 +225,6 @@ const inner = {
         case "/api/status": return status();
         case "/api/geo": return geo(request);
         case "/api/quakes": return await cached(request, ctx, 60, () => quakes(url));
-        case "/api/flights": return await cached(request, ctx, 10, () => flights(url, env, ctx));
         case "/api/radar/maps": return await cached(request, ctx, 120, () => radarMaps(url, env));
         case "/api/sats": return await cached(request, ctx, 7200, () => sats(url));
         case "/api/orbits": return await orbitsRoute(request, env, ctx);   // the visible-pass pages' orbit file (src/orbits.js)

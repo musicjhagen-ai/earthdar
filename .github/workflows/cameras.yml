@@ -5,8 +5,9 @@ name: Speed and license plate cameras
 # Overpass API). Nothing is published when an answer is far smaller than expected (exit 3). No secret beyond the Cloudflare token the other jobs use.
 # The counts of the city pages (src/cameras-pages.js) come from src/cameras-cities.json: the job rewrites it and commits it when it changed, so the next deploy has fresh numbers.
 on:
-  schedule:
-    - cron: "41 2 * * 0"
+  # schedule paused 2026-12-16: the page this feeds is cut (src/keep.js). Remove the three # to run it on its schedule again.
+  # schedule:
+  #   - cron: "41 2 * * 0"
   workflow_dispatch: {}
 concurrency: { group: cameras, cancel-in-progress: false }
 permissions:

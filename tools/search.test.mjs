@@ -31,11 +31,11 @@ const first = (q) => (S.find(q, 5)[0] || {}).u;
 check(first("earthquake") === "/earthquakes", "earthquake opens the earthquake map, not Australia Radar");
 check(first("earthquak") === "/earthquakes", "a typo still finds it");
 check(first("hurricain") === "/hurricanes", "hurricain finds the hurricane tracker");
-check(first("wildfire smoke") === "/wildfire-smoke", "wildfire smoke before wildfires");
-check(first("sunrise london") === "/sunrise-sunset/london", "a city page by kind and city");
-check(first("time in tokyo") === "/time/tokyo", "stop words are ignored");
-check(first("meeting planner") === "/meeting-planner", "tools are found");
-check(S.find("london", 40).filter((r) => r.full).length >= 5, "a city finds its pages");
+check(first("wildfires") === "/wildfires", "wildfires find the wildfire map");   // 2026-12-16: the site is cut to 22 maps (src/keep.js); the checks below name pages that stay
+check(first("tropospheric ducting") === "/tropo-ducting", "a map by its two-word name");
+check(first("the aurora map") === "/aurora", "stop words are ignored");
+check(first("star map") === "/star-map", "tools are found");
+check(S.find("hurricane", 5).length >= 1, "a word finds its pages");
 check(S.find("xqzvj", 5).length === 0, "nonsense finds nothing");
 
 console.log(failed ? failed + " FAILED" : "all passed");

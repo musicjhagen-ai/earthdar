@@ -305,7 +305,7 @@ test("flow: the ads rule holds through the API; /data/site.json and /ads.txt ser
   try {
     await signIn(t);
     const d = (await t.call("GET", "/api/owner/site")).json;
-    assert.ok(d.pages.length >= 50 && d.fallback === false);
+    assert.ok(d.pages.length >= 20 && d.fallback === false);
     const no = d.pages.find((p) => !p.ads), ok = d.pages.find((p) => p.ads);
     assert.ok(no.blockedBy.length > 0, "a page that cannot have ads says which data blocks it");
     const body = (pages, over = {}) => ({ ads: { on: true, pub: "ca-pub-1234567890123456", slots: { "landing-top": "1111111111", "landing-bottom": "3333333333", category: "4444444444", "map-corner": "2222222222" }, pages, ...over }, stats: { token: "c".repeat(32), tag: "d".repeat(32) } });
