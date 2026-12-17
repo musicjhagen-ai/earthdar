@@ -128,7 +128,7 @@ import { createSearch } from "./search.js";
 
   /* ---------- Ads and settings ---------- */
   let site = null, pages = [], placements = [], on = new Set(), adsOn = false, fallback = false;
-  const SLOT_NAMES = { "landing-top": "Landing top", "landing-bottom": "Landing bottom", category: "Category", "map-corner": "Map corner", "map-strip": "Map strip (phone)" };
+  const SLOT_NAMES = { "landing-top": "Landing top", "landing-bottom": "Landing bottom", category: "Category", "map-corner": "Map", "map-strip": "Map (override)" };   // both feed the strip under the map (public/js/ads.js); "map-strip" wins when set
   const dirty = (yes) => { $("ads-note").textContent = yes ? "Unsaved" : ""; $("conn-note").textContent = yes ? "Unsaved" : ""; };
   function paintOn() { $("ads-on").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.on === "true") === adsOn))); }
   function paintPages() {

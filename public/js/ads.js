@@ -2,10 +2,11 @@
    ads on for this page. Loaded with defer. Without placeholders it does nothing at all, not even a request.
      landing page   landing-top, landing-bottom   a clean full-width slot between sections
      category page  category                      the same
-     tool page      category                      (Moon Phase) a full-width slot between two sections; tool pages with a sky stage use map-corner
-     map page       map-corner                    a small square collapsible box at the bottom-left of the map above the bar (a tab at the top-left on a phone), never over the map's own controls
-     map page       map-strip                     phones only (up to 640 px wide): a 320x50 banner in a fixed strip under the map and its bar, like Zoom Earth; the map is shortened by the strip,
-                                                  so nothing is covered. It needs its own ad unit ID (Ads tab, "Map strip (phone)"); without one the phone keeps the corner tab.
+     tool page      category                      (Moon Phase) a full-width slot between two sections
+     map page       the map strip                 a banner in its own strip right under the map and its bar, like Zoom Earth: 728x90 from 800 px wide, 320x50 below that. The map is
+                                                  shortened by the strip, so the ad never covers the map or its controls (2026-12-17: it used to be a box over the map's corner,
+                                                  an ad-placement risk for the AdSense review). The page's <aside data-slot="map-corner"> only says that the page takes a map ad;
+                                                  the unit is the "map-strip" ID when the owner set one, otherwise the "map-corner" ID, shown at a fixed size.
    Rules enforced here (the Worker enforces them too, in /data/site.json):
      - ads must be On globally, with a publisher ID and a slot ID for this placement
      - a map page shows ads only if its catalog flag (page.ads in <script id="earthdar-page">) is true AND the owner listed its slug
@@ -28,16 +29,17 @@
     const ads = c && c.ads;
     if (!ads || ads.on !== true || !/^ca-pub-\d{10,20}$/.test(ads.pub || "")) return;
     if (isMap && (ads.pages || []).indexOf(page.slug) < 0) return;
+    const id = (n) => (/^\d{6,20}$/.test((ads.slots || {})[n] || "") ? ads.slots[n] : "");
     const mine = asides.filter((a) => {
       const n = a.getAttribute("data-slot");
-      return (isMap ? n === "map-corner" || (page.tool && n === "category") : n !== "map-corner") &&/^\d{6,20}$/.test((ads.slots || {})[n] || "");
+      return n !== "map-corner" && (!isMap || (page.tool && n === "category")) && !!id(n);
     });
-    const phone = !!(window.matchMedia && window.matchMedia("(max-width: 640px)").matches);
-    const strip = isMap && phone && /^\d{6,20}$/.test((ads.slots || {})["map-strip"] || "") && !!document.querySelector(".stage");
-    if (strip || mine.length) start(ads, strip ? [] : mine, strip);
+    const wantsMapAd = asides.some((a) => a.getAttribute("data-slot") === "map-corner");
+    const stripId = isMap && wantsMapAd && document.querySelector(".stage") ? id("map-strip") || id("map-corner") : "";
+    if (stripId || mine.length) start(ads, mine, stripId);
   });
 
-  function start(ads, mine, strip) {
+  function start(ads, mine, stripId) {
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/css/ads.css"; document.head.appendChild(css);
     let loaded = false;
     function loadScript() {
@@ -48,13 +50,11 @@
       s.async = true; s.crossOrigin = "anonymous"; s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ads.pub);
       document.head.appendChild(s);
     }
-    const stored = (k) => { try { return localStorage.getItem("earthdar." + k); } catch (e) { return null; } };
-    const keep = (k, v) => { try { localStorage.setItem("earthdar." + k, v); } catch (e) { /* private mode */ } };
-
-    /* the phone strip: its own box after the map (the map is shortened by its height through html.has-adstrip), a fixed 320x50 unit, no collapse; it goes away when
+    /* the map strip: its own box after the map (the map is shortened by its height through html.has-adstrip), a fixed-size unit, no collapse; it goes away when
        Google has no ad, and while a layer whose data does not allow ads is on */
-    if (strip) {
+    if (stripId) {
       const stage = document.querySelector(".stage"), root = document.documentElement;
+      const wide = !!(window.matchMedia && window.matchMedia("(min-width: 800px)").matches);
       const aside = document.createElement("aside"); aside.className = "ad-slot"; aside.setAttribute("data-slot", "map-strip");
       const label = document.createElement("span"); label.className = "ad-tag"; label.textContent = "Ad"; aside.appendChild(label);
       stage.insertAdjacentElement("afterend", aside);
@@ -64,8 +64,8 @@
       const request = () => {
         if (requested) return; requested = true;
         const ins = document.createElement("ins");
-        ins.className = "adsbygoogle"; ins.style.cssText = "display:inline-block;width:320px;height:50px";
-        ins.setAttribute("data-ad-client", ads.pub); ins.setAttribute("data-ad-slot", ads.slots["map-strip"]);
+        ins.className = "adsbygoogle"; ins.style.cssText = wide ? "display:inline-block;width:728px;height:90px" : "display:inline-block;width:320px;height:50px";
+        ins.setAttribute("data-ad-client", ads.pub); ins.setAttribute("data-ad-slot", stripId);
         aside.appendChild(ins);
         new MutationObserver(() => {
           const st = ins.getAttribute("data-ad-status");
@@ -84,28 +84,25 @@
       };
       if (layers && Object.keys(bad).length) new MutationObserver(check).observe(layers, { childList: true, subtree: true, attributes: true });
       reserve(true); check();
-      return;
     }
 
     mine.forEach((aside) => {
-      const name = aside.getAttribute("data-slot"), corner = name === "map-corner";
+      const name = aside.getAttribute("data-slot");
       aside.hidden = false; aside.textContent = "";
       const bar = document.createElement("div"); bar.className = "ad-bar";
       const label = document.createElement("span"); label.textContent = "Ad"; bar.appendChild(label);
       const box = document.createElement("div"); box.className = "ad-box";
       aside.appendChild(bar); aside.appendChild(box);
       let requested = false;
-      const blocked = () => aside.classList.contains("blocked");
-      const wanted = () => !blocked() && !aside.classList.contains("collapsed");
       function request() {
-        if (requested || !wanted()) return;
+        if (requested) return;
         requested = true;
         const ins = document.createElement("ins");
         ins.className = "adsbygoogle";
         ins.setAttribute("data-ad-client", ads.pub);
         ins.setAttribute("data-ad-slot", ads.slots[name]);
-        ins.setAttribute("data-ad-format", corner ? "rectangle" : "auto");
-        ins.setAttribute("data-full-width-responsive", corner ? "false" : "true");
+        ins.setAttribute("data-ad-format", "auto");
+        ins.setAttribute("data-full-width-responsive", "true");
         box.appendChild(ins);
         // an empty answer removes the whole slot; a filled one reveals it
         new MutationObserver(() => {
@@ -119,35 +116,7 @@
         else { const ro = new ResizeObserver(() => { if (box.clientWidth > 0) { ro.disconnect(); go(); } }); ro.observe(box); }
       }
 
-      if (corner) {
-        const stage = document.querySelector(".stage");
-        if (stage && !stage.contains(aside)) stage.appendChild(aside);
-        // collapsible; remembered; on a phone it starts collapsed and asks Google for nothing until it is opened
-        const phone = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
-        const was = stored("ad.map");
-        const collapsed = was === null ? phone : was === "1";
-        const btn = document.createElement("button"); btn.type = "button";
-        const paint = () => {
-          const c = aside.classList.contains("collapsed");
-          btn.textContent = c ? "+" : "−"; btn.setAttribute("aria-expanded", String(!c)); btn.title = c ? "Show ad" : "Hide ad"; btn.setAttribute("aria-label", btn.title);
-        };
-        btn.addEventListener("click", () => { aside.classList.toggle("collapsed"); keep("ad.map", aside.classList.contains("collapsed") ? "1" : "0"); paint(); request(); });
-        bar.appendChild(btn);
-        if (collapsed) aside.classList.add("collapsed"); else aside.classList.add("pending");
-        paint();
-        // hide while a layer whose data does not allow ads is on
-        const bad = {}; (ads.block || []).forEach((id) => { if (page.defs && page.defs[id]) bad[page.defs[id].label] = 1; });
-        const strip = document.getElementById("layers");
-        if (strip && Object.keys(bad).length) {
-          const check = () => {
-            const hit = Array.prototype.some.call(strip.querySelectorAll('button[aria-pressed="true"]'), (b) => bad[b.textContent]);
-            aside.classList.toggle("blocked", hit);
-            if (!hit) request();
-          };
-          new MutationObserver(check).observe(strip, { childList: true, subtree: true, attributes: true });
-          check();
-        }
-      } else aside.classList.add("pending");
+      aside.classList.add("pending");
       request();
     });
   }

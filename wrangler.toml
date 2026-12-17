@@ -32,9 +32,8 @@ VAPID_PUBLIC = "BM29y9pZIiRt8emEbiiDnxKEx66UT02V13BL5EhZLMa_54xs3M87SOwUzzEL4BJ4
 pattern = "earthdar.com"
 custom_domain = true
 
-[[routes]]
-pattern = "www.earthdar.com"
-custom_domain = true
+# www.earthdar.com belongs to the small Worker in www-redirect/ (a 301 to earthdar.com, same path), not to this one (2026-12-17). Do not add it back here:
+# a deploy would move the hostname back to this Worker and www would serve a full second copy of the site again.
 
 [[r2_buckets]]
 binding = "GFS"
