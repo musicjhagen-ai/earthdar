@@ -709,3 +709,13 @@ html:not([lang="en"]) .head h1 { overflow-wrap: anywhere; hyphens: auto; }
 /* Devanagari, Thai and Arabic stack marks above and below the line: the narrow title needs more line height (Hindi added 2026-12-06) */
 html[lang="hi"] .page-title, html[lang="th"] .page-title, html[lang="ar"] .page-title { line-height: 1.3; }
 html[lang="hi"] .page-title span, html[lang="th"] .page-title span, html[lang="ar"] .page-title span { line-height: 1.3; }
+
+/* ---------- the text of the hub pages and the home page (content/hubs/*.json, src/hub-copy.js): plain reading text under the list of maps ---------- */
+.hub-text { background: var(--sky); border-top: 1px solid var(--ink); margin-top: 26px; }
+.hub-in { max-width: 1240px; margin: 0 auto; padding: 8px 24px 44px; }
+.hub-in > * { max-width: 78ch; }
+.hub-in h2 { margin: 30px 0 10px; font: 700 1.15rem/1.3 var(--font-head); letter-spacing: .16em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.hub-in p { margin: 10px 0 0; overflow-wrap: anywhere; }
+.hub-in a { text-underline-offset: .18em; }
+.hub-in .faq dd + dt { margin-top: 14px; }
+@media (max-width: 640px) { .hub-in { padding: 4px 16px 32px; } .hub-in h2 { margin-top: 24px; font-size: 1.05rem; letter-spacing: .12em; } }

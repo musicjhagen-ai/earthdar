@@ -1,0 +1,21 @@
+{
+  "about": "## What Earthdar is\n\nEarthdar is a free set of live maps of the Earth. Each one opens on a globe in your browser: drag it to turn it, zoom to your town, and use the time bar, where a map has one, to watch the weather and the quakes change. There is nothing to install and no account to make, and it also installs on a phone like an app.\n\n## Four groups of maps\n\n[Weather](/weather) holds the maps you check before you leave the house: radar, satellite, wind, temperature, snow cover, clouds, pressure, the jet stream and fog, plus rankings of the hottest, coldest and windiest places right now. [Hazards](/hazards) follows earthquakes, hurricanes, wildfires and floods as they happen, with a history of United States tornadoes. [Space](/space) tracks the Space Station and the satellites that cross your sky, and maps day and night, the Moon, the planets, the stars, meteor showers and the aurora. [Earth](/earth) covers ocean waves, the depth of the seafloor, the height of the land, air quality and a radio ducting forecast.\n\n## Where the data comes from\n\nEarthdar does not make measurements of its own. Each map shows data from public agencies, universities and open data projects, such as NOAA, NASA and the U.S. Geological Survey, and credits them on the map. The [Sources page](/sources) lists every layer with its provider, and the [technology notes](/technology/) explain how the data reaches the map.\n\n## How current is it\n\nIt depends on the map, and each page says so. Radar frames arrive about every ten minutes, earthquake pages check for new events every minute, and the forecast maps are rebuilt about every six hours as each new model run comes out. Live maps are only as current as their providers, so if a provider has an outage, its map can be slow or empty until it returns.\n\n## Free to use\n\nUsing Earthdar costs nothing. The [About page](/about) explains how the site is paid for, and the [Privacy Policy](/privacy) says exactly what is collected and why. If you find a map that is empty, wrong or out of date, please tell us.",
+  "faq": [
+    [
+      "Is Earthdar free?",
+      "Yes. There are no accounts and no paywall. The About page explains how the site is paid for."
+    ],
+    [
+      "Which map should I start with?",
+      "For rain in the next couple of hours, start with weather radar. For what the sky will do tomorrow, try wind, clouds or pressure. For something that just shook or burned, open earthquakes, hurricanes or wildfires."
+    ],
+    [
+      "How often does the data update?",
+      "It depends on the map. Radar refreshes about every ten minutes, earthquakes are checked every minute, and forecast maps are rebuilt about every six hours."
+    ],
+    [
+      "Does it work on a phone?",
+      "Yes. It runs in a phone browser and can be added to your home screen so it opens like an app."
+    ]
+  ]
+}

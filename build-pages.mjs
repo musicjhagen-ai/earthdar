@@ -25,6 +25,7 @@ import { fileURLToPath } from "node:url";
 import { SITE, CATEGORIES, LAYERS, LAYER_FILES, PAGES, ALL_PAGES, pagesIn, homeOf, boxesOf } from "./src/catalog.js";
 import { CITIES } from "./src/cities.js";
 import { FAMILIES as FAM, WORKER_PAGES } from "./src/keep.js";
+import { loadHubCopy } from "./src/hub-copy.js";   // content/hubs/*.json: the text of the hub pages and the home page
 import { applyCopy, aboutHtml as copyParas, OWN } from "./src/copy-load.js";   // content/copy/<slug>.json: the text written for one page   // which page families are built (src/keep.js)
 import { REGIONS, radarOf, regionBySlug } from "./src/radar-regions.js";
 import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
@@ -71,16 +72,18 @@ const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "hazards",
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa", "japan", "australia"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-// The news ticker (home and hubs) reads /feeds/events.xml, which only exists while the /today pages are on (WORKER_PAGES.todayPages). With them off the strip could never show
-// and its request answered 404 on every home and hub view, so the strip, its stylesheet and its script are left out. Turn todayPages on and they come back (public/js/ticker.js, css/ticker.css).
+// The live strip (public/js/ticker.js: the newest earthquakes, read from USGS by the visitor's browser, so it costs nothing) is on the home page and the four hubs only: tpl(name, true).
+// Every other page (the technology notes and so on) is built without it: its markup, stylesheet and script are cut out of the template.
 const noTicker = (s) => s.replace(/^[^\n]*<div class="ticker" id="ticker"[^\n]*\n/m, "").replace(/<link rel="stylesheet" href="\/css\/ticker\.css">\n?/, "").replace(/<script src="\/js\/ticker\.js" defer><\/script>\n?/, "");
-const tpl = (name) => { const s = fs.readFileSync(path.join(root, "templates", name), "utf8"); return WORKER_PAGES.todayPages ? s : noTicker(s); };
-const fill = (t, vars) => t.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in vars)) throw new Error("template variable missing: " + k); return vars[k]; });
+const tpl = (name, live) => { const s = fs.readFileSync(path.join(root, "templates", name), "utf8"); return live ? s : noTicker(s); };
+const fill = (t, vars) => t.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in vars)) { if (k === "TEXT") return ""; throw new Error("template variable missing: " + k); } return vars[k]; });   // TEXT (the hub text) is optional
 const url = (p) => SITE.origin + p;
 const exists = (rel) => fs.existsSync(path.join(OUT, rel));
 const must = (ok, msg) => { if (!ok) throw new Error(msg); };
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
+const HUB_PATHS = new Set(["/about", "/sources", "/privacy", "/terms", "/contact", "/technology/"].concat(PAGES.map((p) => "/" + p.slug), CATEGORIES.filter((c) => PAGES.some((p) => p.cat === c.slug)).map((c) => "/" + c.slug)));
+const HUB_COPY = loadHubCopy((href) => HUB_PATHS.has(href), esc);   // checked: every link in the hub text is a page that is built
 applyCopy(ABOUT, FAQ);   // the text written for one page (content/copy/*.json) replaces the shared text of src/seo.js
 const written = new Set();
 const hashes = {};
@@ -201,10 +204,11 @@ function landing() {
     { "@type": "WebApplication", name: SITE.name, url: SITE.origin + "/", applicationCategory: "WeatherApplication", operatingSystem: "Any", browserRequirements: "Requires WebGL",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "ItemList", name: "Earthdar maps", itemListElement: PAGES.filter((p) => p.cat !== "weather-radar" && !p.hidden).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: url("/" + p.slug), name: p.title })) },
-  ] };
-  return fill(tpl("landing.html"), {
+    faqLd(SITE.origin + "/", HUB_COPY.home && HUB_COPY.home.faq),
+  ].filter(Boolean) };
+  return fill(tpl("landing.html", true), {
     MARK, HEAD: head({ title: SITE.seoTitle, description, path: "/", jsonld, og: "index", ogAlt: "Earthdar: a live weather radar on a 3D globe" }),
-    GLOBE: globeSvg(), CATS: catTabs(null), MENU: menu(null, null, true), FOOT: FOOT_TOP, BRAND: BRAND_LANDING, HOMES: JSON.stringify(homes),
+    GLOBE: globeSvg(), CATS: catTabs(null), MENU: menu(null, null, true), TEXT: HUB_COPY.home ? HUB_COPY.home.html : "", FOOT: FOOT_TOP, BRAND: BRAND_LANDING, HOMES: JSON.stringify(homes),
     SUMMARY: esc(SITE.tagline + ": weather radar, wind, satellite, hazards, space and Earth maps."), TAIL: tail(true),
   });
 }
@@ -215,16 +219,17 @@ function categoryPage(c) {
     { "@type": "CollectionPage", "@id": u + "#page", url: u, name: c.h1 || c.name + " maps", description: c.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
       mainEntity: { "@type": "ItemList", itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: url("/" + p.slug), name: p.title })) } },
     crumbsLd(u, [["Earthdar", SITE.origin + "/"], [c.name, u]]),
-  ] };
+    faqLd(u, HUB_COPY[c.slug] && HUB_COPY[c.slug].faq),
+  ].filter(Boolean) };
   const links = isRadar && FAM.cityRadar ? '      <nav class="tabs" aria-label="Radar"><a href="/radar">World radar</a><a href="/radar/cities">All ' + CITIES.length + " cities</a></nav>" : "";
   const spaceLinks = c.slug === "space" && FAM.auroraCities ? '      <nav class="tabs" aria-label="Aurora">' + AURORA_LINKS.map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the aurora city pages
   const earthLinks = c.slug === "earth" && FAM.garden ? '      <nav class="tabs" aria-label="Growing zones">' + GARDEN_LINKS.map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the growing zone city pages
   const hazardLinks = c.slug === "hazards" ? '      <nav class="tabs" aria-label="Severe weather">' + [["/weather-warnings", "World weather warnings"], ["/radar", "Radar with warnings"]].filter(([h]) => PAGES.some((q) => "/" + q.slug === h)).map(([href, t]) => '<a href="' + href + '">' + esc(t) + "</a>").join("") + "</nav>" : "";   // the severe weather pages, first on the Hazards hub
   const first = ps.slice(0, 1).map((p) => p.slug)[0];
-  return fill(tpl("category.html"), {
+  return fill(tpl("category.html", true), {
     MARK, HEAD: head({ title, description: c.description, path: "/" + c.slug, jsonld, og: ps.some((p) => p.slug === "radar") ? "radar" : first, ogAlt: (c.h1 || c.name) + " on Earthdar" }),
     BRAND, CATS: catTabs(c.slug), NAME: esc(c.h1 || c.name), DESC: esc(c.description), LINKS: links + spaceLinks + earthLinks + hazardLinks,
-    MENU: menu(null, c.slug, true), EXTRA: "", FOOT: FOOT_TOP, TAIL: tail(true),
+    MENU: menu(null, c.slug, true), TEXT: HUB_COPY[c.slug] ? HUB_COPY[c.slug].html : "", EXTRA: "", FOOT: FOOT_TOP, TAIL: tail(true),
   });
 }
 function notFound() {
