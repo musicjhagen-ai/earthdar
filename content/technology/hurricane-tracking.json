@@ -1,17 +1,33 @@
 {
   "slug": "hurricane-tracking",
-  "title": "Hurricane and Typhoon Tracking",
-  "seoTitle": "Hurricane and Typhoon Tracking Explained | Earthdar",
-  "description": "Who tracks tropical cyclones: NOAA's National Hurricane Center, the Joint Typhoon Warning Center, and the IBTrACS best-track archive.",
-  "summary": "Tropical cyclones are tracked by regional forecast centers, then merged into one long-term global record.",
+  "title": "How Hurricanes and Typhoons Are Tracked",
+  "seoTitle": "How Hurricanes and Typhoons Are Tracked | Earthdar",
+  "description": "How forecasters follow tropical cyclones: aircraft, satellites, the Saffir-Simpson scale, NHC, JTWC and the IBTrACS best-track archive.",
+  "summary": "Forecast centers split the oceans between them, then revise each storm's path into one long-term global record.",
   "body": [
-    "Different oceans have different forecasters. The National Hurricane Center (NHC), part of NOAA's National Weather Service and based in Miami, tracks and predicts tropical weather systems. It is also the World Meteorological Organization's designated regional center for the North Atlantic, eastern Pacific, and central Pacific, and it issues watches and warnings when tropical storm or hurricane conditions are expected within 48 hours.",
-    "In the western Pacific and Indian Ocean, the Joint Typhoon Warning Center in Pearl Harbor, Hawaii issues warnings. It is a joint U.S. Navy and Air Force command founded in 1959, and its warnings mainly protect U.S. military ships, aircraft, and installations. Other regional centers, such as Japan's JMA and India's IMD, cover their own waters.",
-    "After a storm, forecasters revise its track into a cleaned-up best track. NOAA's National Centers for Environmental Information maintains IBTrACS, the International Best Track Archive for Climate Stewardship, which NOAA calls the most complete global collection of tropical cyclones. It merges tracks from the world's forecast centers, and its records reach back to 1842.",
-    "Earthdar's Hurricane Tracker credits NHC, IBTrACS, and JTWC, and also reads GDACS cyclone data."
+    "Tracking a hurricane means answering three questions again and again: where is the center, how strong are the winds, and where is the storm going. Out over open water nobody can stand beside it, so the answers come from aircraft, satellites, radar and computer models, combined by forecasters at a handful of official centers.",
+    "Hurricanes, typhoons and cyclones are the same kind of storm under different regional names, and each ocean has its own forecasters. After the season, those live forecasts are revised into a cleaned-up record that climate researchers use later. The two stages, live advisories and the final archive, are why a storm's numbers can change after it is gone.",
+    "## How it works",
+    "The National Hurricane Center in Miami is a component of NOAA's National Centers for Environmental Prediction. Its Hurricane Specialist Unit watches the North Atlantic and eastern North Pacific, writes the text and graphic advisories, and issues coastal watches and warnings for the United States and its Caribbean territories. Another branch supplies position and intensity estimates based on the Dvorak technique, and a storm surge unit forecasts surge with a computer model called SLOSH. A unit named CARCAH coordinates reconnaissance requirements and is a remote location of the 53rd Weather Reconnaissance Squadron, the Hurricane Hunters.",
+    "Where no aircraft can go, satellites do the work. In the Dvorak technique an analyst studies enhanced infrared or visible imagery, matches the cloud pattern to a T-number, converts that to a current intensity number, and reads an estimated maximum sustained wind from a standard table. One T-number step stands for a typical one-day change in intensity. NOAA's own example turns a T3.5 storm into about 55 knots. A 2006 review reported that about half of the estimates land within 5 knots of best-track values built with aircraft data, and called the method the primary way of monitoring tropical systems for more than three decades.",
+    "Strength is reported on the Saffir-Simpson Hurricane Wind Scale, a 1 to 5 rating based only on maximum sustained wind. Category 1 begins at 74 mph (64 knots), category 3 at 111 mph (96 knots) and category 5 at 157 mph (137 knots). Categories 3 and up are major hurricanes. In the western North Pacific, super typhoon means sustained winds above 150 mph. The scale leaves out storm surge, rainfall flooding and tornadoes, any of which can be deadly at every category.",
+    "Responsibility is split by ocean. The Joint Typhoon Warning Center in Pearl Harbor serves Department of Defense assets across the Pacific and Indian Oceans, an area it says holds 89 percent of the world's tropical cyclones. Other regional centers add their own analyses. The IBTrACS archive, for example, lists among its sources the Australian Bureau of Meteorology, the Hong Kong Observatory, Korea's weather agency, and the regional specialized meteorological centers in Honolulu, La Reunion, Miami, Nadi, New Delhi and Tokyo.",
+    "IBTrACS, the International Best Track Archive for Climate Stewardship, is the long-term record. NOAA's National Centers for Environmental Information calls it the most complete global collection of tropical cyclones available. It merges tracks from agencies around the world with older historical datasets and is distributed as netCDF, CSV and shapefiles. Its first version came out in December 2008, a 2010 paper led by K. R. Knapp described the project in the Bulletin of the American Meteorological Society, and the current release, version 4, dates from June 2024.",
+    "## A short history",
+    "In July 1943, Army Air Forces Colonel Joseph Duckworth and Lieutenant Ralph O'Hair made what NOAA calls the first known weather observations of a hurricane from an aircraft. About a year later the U.S. military formed a squadron whose main mission was flying into hurricanes. Airplanes mattered because satellites and weather radar did not yet exist.",
+    "The 1954 season sent Carol, Edna and Hazel across the populous Middle Atlantic and New England states, and in 1955 Congress gave the Weather Bureau more money for a radar network, a better warning network and hurricane research. That year the Weather Bureau's Miami office was designated the primary national hurricane center. A WSR-57 radar was installed there on June 26, 1959, and in 1966 the office was officially designated the National Hurricane Center with forecast responsibility for the whole Atlantic basin.",
+    "On the Pacific side, the Joint Typhoon Warning Center was founded in 1959 on Guam by merging Air Force and Navy meteorology centers, and it moved to Pearl Harbor in 1999.",
+    "Space changed the picture. TIROS-1 launched on April 1, 1960, worked for 78 days and returned more than 19,000 usable pictures, including one of a typhoon about 1,000 miles east of Australia. SMS-1, the first prototype geostationary satellite, followed in 1974, and GOES-1 in 1975. At NOAA's predecessor agency, scientist Vernon Dvorak turned cloud patterns into intensity estimates; the earliest internal reference to his work dates from 1972, and the method was documented in papers of 1975 and 1984.",
+    "The rating scale came from engineering. Miami engineer Herbert Saffir developed a scale of building damage in 1969. Robert Simpson, who directed the Hurricane Center from 1967 through 1973, added wind speed and storm surge ranges in the early 1970s, and the two men published accounts in 1973 and 1974. In 2010 the surge ranges were removed, because surge in storms such as Charley in 2004 and Ike in 2008 fell well outside them, leaving a scale that depends on peak winds alone.",
+    "## What you see on the map",
+    "Earthdar's Hurricane Tracker draws each active storm as a dot with a dashed line showing where it has been. Dot color follows the highest sustained wind: blue for a depression (under 34 knots), green for a tropical storm (34 to 63 knots), then the Saffir-Simpson categories from 64 knots up. A legend control switches the wind unit between knots, miles per hour and kilometers per hour. Tracks come from IBTrACS together with NHC and JTWC advisories, and the page checks for changes every 30 minutes. Clicking a storm shows its class, wind, pressure, basin and last position.",
+    "A separate NHC layer adds the official forecast cone, wind fields, arrival time of tropical-storm winds, storm surge and the 7-day outlook. GOES satellite pictures refresh about every 10 minutes, and a disaster alerts layer adds orange and red cyclone alerts from the UN and EU alert system. A storm with no new position for 10 days is dropped from the map.",
+    "## Limits and quirks",
+    "Positions on the map are the last official fix, which can be several hours old, and an agency may revise a position or wind speed afterward. The map shows strength from the latest value, not a forecast. For where a storm is going, use the cones and the agencies' own text advisories.",
+    "The cone shows where the center of the storm is likely to go. It says nothing about the storm's size, so damaging wind, rain and surge reach well outside it. Satellite intensity estimates carry real scatter, as the Dvorak figure above shows, and archives have gaps: IBTrACS warns that some storms from before 1950 were not correctly matched across its sources, which inflates the storm count. Old totals deserve care. If a storm threatens you, your national weather service and local emergency managers decide what you should do, not a map."
   ],
   "operator": "NOAA National Hurricane Center; U.S. Navy and Air Force (JTWC); NOAA NCEI (IBTrACS)",
-  "started": "1956",
+  "started": "2008 (IBTrACS first release)",
   "website": {
     "title": "National Hurricane Center",
     "url": "https://www.nhc.noaa.gov/"
@@ -24,14 +40,29 @@
   ],
   "people": [
     {
-      "name": "Mike Brennan",
-      "role": "Director of the National Hurricane Center since 2023",
-      "source": "https://en.wikipedia.org/wiki/National_Hurricane_Center"
+      "name": "Joseph Duckworth",
+      "role": "Army Air Forces colonel who flew into a hurricane in July 1943",
+      "source": "NOAA"
+    },
+    {
+      "name": "Herbert Saffir",
+      "role": "Miami engineer who drafted the original damage scale in 1969",
+      "source": "NOAA NHC"
+    },
+    {
+      "name": "Robert Simpson",
+      "role": "Hurricane Center director 1967-1973; added wind and surge ranges to the scale",
+      "source": "NOAA NHC"
+    },
+    {
+      "name": "Vernon Dvorak",
+      "role": "Developed the satellite intensity-estimation technique at NOAA's predecessor",
+      "source": "BAMS 2006"
     },
     {
       "name": "K. R. Knapp",
       "role": "First author of the 2010 paper describing IBTrACS",
-      "source": "https://www.ncei.noaa.gov/products/international-best-track-archive"
+      "source": "NOAA NCEI"
     }
   ],
   "layers": [
@@ -42,16 +73,60 @@
   ],
   "sources": [
     {
-      "title": "National Hurricane Center (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/National_Hurricane_Center"
+      "title": "NHC: Saffir-Simpson Hurricane Wind Scale",
+      "url": "https://www.nhc.noaa.gov/aboutsshws.php"
     },
     {
-      "title": "Joint Typhoon Warning Center (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Joint_Typhoon_Warning_Center"
+      "title": "NHC: About the National Hurricane Center",
+      "url": "https://www.nhc.noaa.gov/aboutintro.shtml"
     },
     {
-      "title": "IBTrACS (NOAA NCEI)",
+      "title": "NHC: Saffir-Simpson scale history notes",
+      "url": "https://www.nhc.noaa.gov/pdf/ssnew.txt"
+    },
+    {
+      "title": "NOAA NCEI: IBTrACS",
       "url": "https://www.ncei.noaa.gov/products/international-best-track-archive"
+    },
+    {
+      "title": "NWS Miami: South Florida and NHC history page",
+      "url": "https://www.weather.gov/mfl/floridahistorypage"
+    },
+    {
+      "title": "NOAA: A history of observing the weather",
+      "url": "https://vos.noaa.gov/MWL/dec_07/history.shtml"
+    },
+    {
+      "title": "NOAA NESDIS: Celebrating 65 years of the world's first weather satellite",
+      "url": "https://www.nesdis.noaa.gov/news/celebrating-65-years-of-the-worlds-first-weather-satellite"
+    },
+    {
+      "title": "NOAA OSPO: The Dvorak technique explained",
+      "url": "https://ospo.noaa.gov/products/ocean/tropical/dvorak.html"
+    },
+    {
+      "title": "Velden et al. (2006), The Dvorak tropical cyclone intensity estimation technique, BAMS",
+      "url": "https://www.nhc.noaa.gov/pdf/06velden.pdf"
+    },
+    {
+      "title": "DVIDS: Joint Typhoon Warning Center celebrates 60th anniversary",
+      "url": "https://www.dvidshub.net/news/printable/323292"
+    },
+    {
+      "title": "NASA: TIROS, the nation's first weather satellite",
+      "url": "https://www.nasa.gov/image-article/tiros-nations-first-weather-satellite/"
+    },
+    {
+      "title": "The Weather Network: Hunting hurricanes with airplanes began on a whim in 1943",
+      "url": "https://www.theweathernetwork.com/en/news/weather/severe/hunting-hurricanes-with-airplanes-began-on-a-whim-in-july-27-1943"
+    },
+    {
+      "title": "History.com: Why are hurricanes classified by category?",
+      "url": "https://www.history.com/news/why-are-hurricanes-classified-by-category"
+    },
+    {
+      "title": "NHC: Storm surge and the Saffir-Simpson scale (2012 notice)",
+      "url": "https://www.nhc.noaa.gov/news/20120910_pa_surgeScale.pdf"
     }
   ]
 }

@@ -1,18 +1,34 @@
 {
   "slug": "air-quality-monitoring-networks",
-  "title": "Official Air Quality Monitoring Networks",
-  "seoTitle": "Air Quality Monitoring Networks | Earthdar",
-  "description": "Where the air quality stations on Earthdar come from: AirNow in the US, UK-AIR in Britain and Canada's Air Quality Health Index.",
-  "summary": "Government agencies run networks of monitoring stations and publish their readings as indexes that tell people how the air is today.",
+  "title": "How Official Air Quality Is Measured and Reported",
+  "seoTitle": "How Air Quality Is Measured: AirNow, UK-AIR, AQHI | Earthdar",
+  "description": "How official air quality networks work: the US Air Quality Index and AirNow, UK-AIR and Canada's AQHI, and how PM2.5 rules changed.",
+  "summary": "Agencies in three countries measure pollutants at fixed stations, then convert them to color-coded scores that are not directly comparable.",
   "body": [
-    "Air quality maps start on the ground, at monitoring stations run by public agencies. Earthdar's air station layer shows official readings for the United States, Canada and the United Kingdom.",
-    "In the US the hub is AirNow. It is a partnership: the Environmental Protection Agency, NOAA, the National Park Service, NASA, the Centers for Disease Control, and tribal, state and local air quality agencies. Those agencies send monitoring data to AirNow, which presents it through the official U.S. Air Quality Index, a color-coded scale. AirNow also shows fire locations and smoke plumes, with fire and smoke data from the U.S. Forest Service and NOAA.",
-    "In the UK, UK-AIR is the Air Information Resource. The Environment Agency manages the national monitoring sites on behalf of Defra and the devolved governments, about 300 sites that are grouped into networks by purpose and method.",
-    "Canada uses the Air Quality Health Index, a scale from 1 to 10 and above that rates the health risk of local air. It is coordinated by Health Canada and Environment Canada, with provinces, municipalities and non-profits doing much of the local work. It began as a pilot in the British Columbia Interior in 2005. It combines three-hour averages of ground-level ozone, nitrogen dioxide and fine particles, and during wildfires it uses only fine particles.",
-    "Readings are shown as the agencies report them, so treat a value as a snapshot that may be revised later."
+    "Air quality maps start at the ground, in monitoring stations run by public agencies. Each station measures pollutants in the air and reports them as concentrations. Agencies then convert those concentrations into an index with a color, so that one number can answer the everyday question of whether it is a good day to be outside.",
+    "No single international system exists. The United States, Canada and the United Kingdom each built their own networks and their own scales, and Earthdar's station layer shows official readings from all three. Knowing how the scales differ helps you read a dot correctly.",
+    "## How it works",
+    "The U.S. Air Quality Index covers five pollutants regulated under the Clean Air Act: ground-level ozone, particle pollution (PM2.5 and PM10), carbon monoxide, sulfur dioxide and nitrogen dioxide. EPA converts each pollutant's concentration to an index value, which keeps the categories consistent across pollutants, and a value of 100 generally matches the short-term national standard for that pollutant. The scale runs from 0 to 500, where 500 corresponds to the significant harm level. The bands are Good (0 to 50), Moderate (51 to 100), Unhealthy for Sensitive Groups (101 to 150), Unhealthy (151 to 200), Very Unhealthy (201 to 300) and Hazardous (301 and higher).",
+    "Fine particles get special attention. PM2.5 means particles 2.5 micrometers across or smaller, while PM10 covers particles up to 10 micrometers. A human hair is about 70 micrometers wide, so even the largest fine particle is roughly 30 times smaller. Some particles come straight from fires, smokestacks, fields or unpaved roads, but most form in the air from sulfur dioxide and nitrogen oxides released by power plants, industry and vehicles. Particles under 10 micrometers can reach deep into the lungs and some may enter the bloodstream, and PM2.5 poses the greatest health risk.",
+    "Since May 6, 2024, the PM2.5 breakpoints are these, in micrograms per cubic meter: Good up to 9.0, Moderate 9.1 to 35.4, Unhealthy for Sensitive Groups 35.5 to 55.4, Unhealthy 55.5 to 125.4, Very Unhealthy 125.5 to 225.4, and Hazardous from 225.5 up.",
+    "AirNow is the American hub. Agencies across the country send their monitoring data to it, and it is run as a partnership of the EPA, NOAA, the National Park Service, NASA, the Centers for Disease Control and tribal, state and local air agencies. It shows current and forecast air quality for more than 500 U.S. cities, includes data for Canada and Mexico, and offers a Fire and Smoke map built with the U.S. Forest Service that also draws on low-cost sensors.",
+    "In the UK, the Environment Agency manages the national monitoring sites on behalf of Defra and the devolved governments, around 300 in all. They fall into automatic and non-automatic networks, and what each network measures, and how, depends on why it was set up. The main automatic network, the AURN, measures nitrogen oxides, sulfur dioxide, ozone, carbon monoxide and particles (PM10 and PM2.5), with hourly readings shared quickly with the public.",
+    "Canada uses the Air Quality Health Index, which runs from 1 to 10 and above in four bands: low (1 to 3), moderate (4 to 6), high (7 to 10) and very high (above 10). Where the U.S. index scores each pollutant separately, the AQHI combines the relative health risks of three pollutants, ozone, fine and coarse particles, and nitrogen dioxide, into a single number. During wildfire smoke events it uses only PM2.5, calculated hourly, and in most communities the value averages several local stations.",
+    "## A short history",
+    "Britain started first. In 1961 its National Survey, described as the world's first coordinated national air pollution monitoring network, tracked smoke and sulfur dioxide at around 1,200 sites. In 1987 an automatic urban network was set up to check compliance with emerging European limit values, and in 1992 the Department of the Environment created an Enhanced Urban Network. In 1995 the statutory and other urban monitoring was consolidated into one program, and over the following five years more than 50 local authority sites, 14 of them in the London network, were brought in.",
+    "In 1998 the separate urban and rural automatic networks merged into the AURN. Instruments changed too: from 2006, Filter Dynamic Measurement System monitors reported the volatile and non-volatile parts of particles, until they were retired in 2020.",
+    "In the United States, EPA set up a nationally uniform index in 1976, called the Pollutant Standards Index, for voluntary use by state and local agencies, replacing a confusing mix of local indices. In 1997 EPA issued new standards for fine particles, and in 1998 it developed a Federal Reference Method for measuring PM2.5. The index was renamed the Air Quality Index effective October 4, 1999, with a new PM2.5 sub-index and the Unhealthy for Sensitive Groups category. In 2004 EPA and NOAA launched the first national air quality forecasting capability, which supported AirNow.",
+    "Canada's index took shape later. Health Canada and Environment Canada began working together on it in 2001. Canada began using the AQHI on June 24, 2007, replacing the older AQI.",
+    "The U.S. limits have tightened since. On December 14, 2012, EPA lowered the annual PM2.5 standard from 15 to 12 micrograms per cubic meter while keeping the 24-hour standard at 35. On February 7, 2024, it set the annual level at 9.0, and the AQI breakpoints were updated to match, with the 24-hour standard of 35 retained.",
+    "## What you see on the map",
+    "Earthdar's air quality map draws each official station as a dot colored from green (good) through yellow, orange, red and purple to maroon (hazardous), and zooming in prints the number on the dot. It covers the United States, Canada and the United Kingdom. A unit button switches between the U.S. index and the raw concentration of fine particles in micrograms per cubic meter, and Canadian stations appear in index mode only. Filters pick PM2.5, PM10, ozone or nitrogen dioxide, and a minimum level hides the green dots.",
+    "U.S. readings come from AirNow and UK readings from UK-AIR, while Canada uses its own AQHI with data from Environment and Climate Change Canada. The data are rebuilt about every hour and your browser checks every 15 minutes. Optional layers add NOAA's smoke plumes in light, medium and heavy density, satellite maps of nitrogen dioxide and haze, active fire hotspots, and a layer of low-cost citizen sensors that is strongest in Europe. For Singapore you can add the PSI layer from the National Environment Agency.",
+    "## Limits and quirks",
+    "Every reading is a snapshot that an agency may revise later. The rules also move: before May 6, 2024, a fine-particle reading of 10 micrograms per cubic meter fell in the Good band, and today it falls in Moderate, so scores from before and after that date are not strictly comparable.",
+    "Stations measure what you breathe, but only at the places where an agency runs one. Satellites see the whole column of air, so a thick plume overhead may not reach ground level, and a clear satellite picture does not prove a station is clean. Citizen sensors fill gaps but are not checked the way official stations are. The U.S. index (0 to 500) and the Canadian AQHI (1 to 10 and above) use different scales, so compare numbers only within one system. For health decisions, follow your local air agency and health department."
   ],
   "operator": "US EPA and partners (AirNow); Defra and the Environment Agency (UK-AIR); Health Canada and Environment Canada (AQHI)",
-  "started": "2005 (Canada AQHI pilot)",
+  "started": "1999 (U.S. Air Quality Index)",
   "website": {
     "name": "AirNow",
     "url": "https://www.airnow.gov"
@@ -37,16 +53,56 @@
   ],
   "sources": [
     {
-      "title": "About AirNow",
+      "title": "AirNow: About AirNow",
       "url": "https://www.airnow.gov/about-airnow/"
     },
     {
-      "title": "UK-AIR monitoring networks",
+      "title": "AirNow: AQI basics",
+      "url": "https://www.airnow.gov/aqi/aqi-basics/"
+    },
+    {
+      "title": "Federal Register, August 4, 1999: Revisions to the Air Quality Index",
+      "url": "https://www.govinfo.gov/content/pkg/FR-1999-08-04/html/99-19433.htm"
+    },
+    {
+      "title": "EPA: Final updates to the AQI for particulate matter (2024 fact sheet)",
+      "url": "https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf"
+    },
+    {
+      "title": "EPA: Revised air quality standards for particle pollution and AQI updates (2012 fact sheet)",
+      "url": "https://19january2021snapshot.epa.gov/sites/static/files/2016-04/documents/2012_aqi_factsheet.pdf"
+    },
+    {
+      "title": "EPA: Final reconsideration of the particulate matter NAAQS (2024)",
+      "url": "https://www.epa.gov/pm-pollution/final-reconsideration-national-ambient-air-quality-standards-particulate-matter-pm"
+    },
+    {
+      "title": "EPA: Particulate matter (PM) basics",
+      "url": "https://www.epa.gov/pm-pollution/particulate-matter-pm-basics"
+    },
+    {
+      "title": "EPA: Milestones in EPA's air quality research history",
+      "url": "https://19january2021snapshot.epa.gov/research/milestones-epas-air-quality-research-history_.html"
+    },
+    {
+      "title": "UK-AIR: Monitoring networks",
       "url": "https://uk-air.defra.gov.uk/networks/"
     },
     {
-      "title": "Air Quality Health Index, Canada (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Air_Quality_Health_Index_(Canada)"
+      "title": "UK-AIR: Brief history of the networks",
+      "url": "https://uk-air.defra.gov.uk/networks/brief-history"
+    },
+    {
+      "title": "UK-AIR: Automatic Urban and Rural Network (AURN)",
+      "url": "https://uk-air.defra.gov.uk/networks/network-info?view=aurn"
+    },
+    {
+      "title": "Government of Canada: About the Air Quality Health Index",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/air-quality-health-index/about.html"
+    },
+    {
+      "title": "Environmental Health Perspectives (2012): AQHI study, via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3546347"
     }
   ]
 }

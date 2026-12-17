@@ -1,17 +1,32 @@
 {
   "slug": "terrain-elevation-data",
-  "title": "Terrain and Elevation Data",
-  "seoTitle": "Terrain and Elevation Data: Copernicus DEM | Earthdar",
-  "description": "Where Earthdar's 3D terrain, contour lines and elevation maps come from: the Copernicus DEM, built from TanDEM-X radar.",
-  "summary": "Earthdar's terrain comes from a global height model measured by a pair of radar satellites flying in formation.",
+  "title": "How Global Terrain and Elevation Data Is Made",
+  "seoTitle": "How Terrain and Elevation Data Is Made | Earthdar",
+  "description": "How a 30 m global elevation model is made: radar from SRTM and TanDEM-X, the Copernicus DEM, and how Earthdar draws terrain from it.",
+  "summary": "A pair of radar satellites flying in formation measured the land from 2011 to 2015, and that data became the free Copernicus DEM.",
   "body": [
-    "A digital elevation model (DEM) is a grid of heights. Hillshade, contour lines, and 3D terrain are all drawn from one. Earthdar reads its heights from terrain tiles made by Mapterhorn, which builds them from open datasets, including the Copernicus DEM and national lidar surveys.",
-    "The Copernicus DEM GLO-30 covers the whole world at 30 meter resolution. It is a surface model, so it shows buildings and vegetation as well as bare ground, and water bodies are flattened. It is derived from WorldDEM, built from data collected by the TanDEM-X mission between 2011 and 2015.",
-    "TanDEM-X is a pair of identical radar satellites, TerraSAR-X and TanDEM-X, flying close together in formation, typically 250 to 500 meters apart. Using radar interferometry, the two satellites see the same ground from slightly different angles, and the difference reveals height. The mission launched on 21 June 2010 and was developed by the German Aerospace Center (DLR) and EADS Astrium, now Airbus Defence and Space, in a public-private partnership.",
-    "The Copernicus datasets were made available in 2019 under a free worldwide license, provided under Copernicus by the European Union and the European Space Agency."
+    "A digital elevation model, or DEM, is a grid of heights: one number for each small square of ground. Hillshade, contour lines and 3D terrain are all calculated from it, which is why they always agree with one another.",
+    "Earthdar reads its heights from terrain tiles made by Mapterhorn, which builds them from open datasets, including the Copernicus DEM across the world and national lidar surveys in some countries. How those grids were measured, from orbit, is a story about radar rather than cameras.",
+    "## How it works",
+    "The Copernicus DEM comes in three versions. GLO-90 and GLO-30 cover the whole world at 90 and 30 meters, while EEA-10 covers 39 European countries at 10 meters and has restricted access. GLO-30 has a grid spacing of one arc second. It is a surface model: it records the top reflective surface of the Earth, including buildings, infrastructure and vegetation, not bare ground. Editors flattened water bodies and made river flow consistent, and gaps were filled locally from other elevation models.",
+    "The measurements came from TanDEM-X, a German mission built around two radar satellites, TerraSAR-X and TanDEM-X. They orbit at about 514 kilometers and fly in close formation, typically 250 to 500 meters apart. DLR describes the pair as the first configurable radar interferometer in space. Because both satellites image the same ground at the same moment, the single-pass design avoids the accuracy limits of repeat-pass interferometry, where the same area is imaged at different times. The two views differ slightly in geometry, and that difference encodes height. Global coverage needed multiple data takes with different baselines, and mountain areas were covered up to six times.",
+    "The Copernicus product states its own accuracy: absolute vertical error under 4 meters at 90 percent confidence, relative vertical error under 2 meters on slopes of 20 percent or less (and under 4 meters on steeper slopes), and absolute horizontal error under 6 meters. Heights use the EGM2008 vertical reference.",
+    "DLR's own model is finer than the free product. It has a 12-meter grid, and its vertical accuracy is mostly better than 2 meters. The completed model was built from more than 500,000 raw elevation models produced by multibaseline interferometry, and eoPortal reports an absolute height error of 0.9 meters for ice-free, non-forested ground.",
+    "## A short history",
+    "Radar mapping of most of the world's land started on February 11, 2000, when Space Shuttle Endeavour launched on an 11-day mission. Its Shuttle Radar Topography Mission instrument was a modified version of earlier Shuttle Imaging Radar, with a second antenna added so it could measure heights by a method comparable to stereo photography. The mission produced the first near-global topographic map of Earth and covered nearly 80 percent of the land surface.",
+    "The public got a coarser version first. Lower-resolution 90-meter SRTM data were released in 2003 for many parts of the world, while the 30-meter data had been available only for the United States. On September 23, 2014, the White House announced the release of 30-meter data, starting with most of Africa, with the other continents due within a year. NASA's chief scientist said the agency was proud to have helped create data that would benefit society through open sharing.",
+    "Optical satellites contributed too. On June 29, 2009, NASA and Japan's Ministry of Economy, Trade and Industry released the ASTER Global DEM to the public. It has 30-meter postings, covers land between 83 degrees north and 83 degrees south, and was made by stereo-correlating an archive of 1.3 million optical scenes.",
+    "The radar successor launched on June 21, 2010, when TanDEM-X went up from Baikonur on a Dnepr-1 rocket, a public-private partnership between DLR and Airbus (formerly Astrium). DLR's stated aim was a worldwide, consistent, high-precision elevation model, with a posting better than 12 meters and a height accuracy better than 2 meters.",
+    "From 2011 to 2015 the two satellites surveyed the entire land surface several times over. DLR completed production of its global model in September 2016 and began a further survey for a Change DEM in September 2017. The Copernicus DEM, derived from the edited WorldDEM version of that data, was made available in 2019, and registered users can access the 30- and 90-meter versions free of charge.",
+    "## What you see on the map",
+    "The Elevation map paints land by height. Dark green starts at the shoreline, yellow arrives near 400 meters, orange near 800, copper near 1,500, deep brown at 2,500, gray-brown at 3,500, pale gray at 4,500 and white at 6,000 meters, with the sea left clear. Every height above 6,000 meters is the same white. Click anywhere to read the height in meters and feet; ground below sea level gets no number, only a note that it is below sea level.",
+    "The Topographic Map page draws contour lines from the same tiles. The gap between lines shrinks as you zoom in: 500 meters apart at zoom level 7, then 200, 100, 50, 20 and 10, and 5 meters from level 13 on. Your browser calculates the lines as you move, so they are a calculation from a model of the ground, not a survey. A 3D Terrain extra tilts the map and offers 1x, 1.5x or 2x exaggeration.",
+    "## Limits and quirks",
+    "A surface model describes the top of whatever stands there. A forest canopy, a stadium and a skyscraper count as ground, and a lake is a flat sheet at one height. Anything smaller than a 30-meter cell is smoothed together, such as a cliff band, a gully or a railway embankment.",
+    "The radar data were collected between 2011 and 2015, so a quarry dug since then, a landslide scar or a thinned glacier still shows its old shape. The stated error of several meters means the number from a click is good for comparing places, but on a knife-edge summit or inside a narrow gorge it can differ from the published figure for that spot. Where a few meters matter, such as building, flood planning or flying, use official survey data."
   ],
   "operator": "Copernicus (EU and ESA); DLR and Airbus (data); Mapterhorn (tiles)",
-  "started": "2010",
+  "started": "2019 (Copernicus DEM release)",
   "website": {
     "title": "Mapterhorn",
     "url": "https://mapterhorn.com/attribution"
@@ -40,8 +55,28 @@
       "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
     },
     {
-      "title": "TanDEM-X (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/TanDEM-X"
+      "title": "DLR: TanDEM-X, 3D elevation model of Earth's surface",
+      "url": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/tandem-x"
+    },
+    {
+      "title": "DLR: TanDEM-X mission goal",
+      "url": "https://www.dlr.de/en/hr/research-transfer/projects/tandem-x/misson-goal"
+    },
+    {
+      "title": "eoPortal: TanDEM-X mission",
+      "url": "https://www.eoportal.org/satellite-missions/tandem-x"
+    },
+    {
+      "title": "NASA JPL: Shuttle Radar Topography Mission (SRTM)",
+      "url": "https://www.jpl.nasa.gov/missions/shuttle-radar-topography-mission-srtm/"
+    },
+    {
+      "title": "NASA JPL: U.S. releases enhanced shuttle land elevation data",
+      "url": "https://www.jpl.nasa.gov/news/us-releases-enhanced-shuttle-land-elevation-data/"
+    },
+    {
+      "title": "NASA JPL: ASTER Global Digital Elevation Model (GDEM)",
+      "url": "https://www.jpl.nasa.gov/images/pia12090-asters-global-digital-elevation-model-gdem/"
     },
     {
       "title": "Mapterhorn attribution",

@@ -1,13 +1,28 @@
 {
   "slug": "ovation-aurora-forecast",
   "title": "OVATION: how the aurora forecast is made",
-  "seoTitle": "OVATION Aurora Forecast Model Explained | Earthdar",
-  "description": "How NOAA's OVATION model turns solar wind measurements into a 30 to 90 minute aurora forecast, and where the Kp index fits in.",
-  "summary": "OVATION is an empirical model that turns solar wind measurements into a short-range map of where the aurora is likely to be seen.",
+  "seoTitle": "OVATION Aurora Forecast: How It Works | Earthdar",
+  "description": "How NOAA's OVATION model turns solar wind data into a 30 to 90 minute aurora map, with the history of the auroral oval and the Kp index.",
+  "summary": "Solar wind readings, a statistical fit and the Kp index explain where the northern and southern lights glow.",
   "body": [
-    "The aurora layer on Earthdar shows where the northern or southern lights are likely over the next 30 to 90 minutes. It is drawn from NOAA's OVATION model, whose name stands for Oval Variation, Assessment, Tracking, Intensity, and Online Nowcasting. The map shows the aurora as a green oval around the magnetic pole that turns red where the forecast intensity is higher.",
-    "OVATION is an empirical model, which means it is built from past observations rather than from first principles. It takes the speed of the solar wind and the direction of the interplanetary magnetic field, both measured at the L1 point about 1.6 million kilometers upstream from Earth. From those inputs it calculates three kinds of electron precipitation and proton precipitation, which correlate strongly with aurora. Viewing probability is then estimated from the aurora intensity, a relationship that was checked against the UVI instrument on NASA's Polar satellite. The forecast lead time is simply how long the solar wind takes to travel from L1 to Earth. When the solar wind data are bad or missing, the model falls back on the current Kp index and there is no lead time.",
-    "The model was developed at the Johns Hopkins University Applied Physics Laboratory by Patrick Newell and colleagues, in 2009. NOAA's National Centers for Environmental Information and its Space Weather Prediction Center built a real-time version in 2011. Machol and Redmon at NCEI developed the real-time model, and Viereck at SWPC implemented it and built the graphics. A 2013 upgrade by Newell added NASA TIMED GUVI data so the model could handle large storms, and a new version called OVATION 2020 went into operations in 2020. In 2016 SWPC also shared its code with the UK Met Office, which converted it to Python."
+    "The aurora is not random. Charged particles from the Sun are steered by Earth's magnetic field into a ring around each magnetic pole, where they strike the upper atmosphere and make it glow. The forecast question is how big that ring is right now and how strongly it is lit. NOAA answers it with a model called OVATION, short for Oval Variation, Assessment, Tracking, Intensity, and Online Nowcasting.",
+    "The result is a map of where the lights are likely over the next 30 to 90 minutes, drawn as an oval that is green and turns red where the display should be stronger. It is a short-range nowcast, which suits conditions that can change quickly.",
+    "## How it works",
+    "OVATION is an empirical model: instead of simulating the physics from first principles, it was built by fitting statistics to satellite measurements of particles raining into the atmosphere. NOAA says it calculates three types of electron precipitation and proton precipitation that correlate with aurora. A 2010 presentation by the Johns Hopkins team splits electrons into monoenergetic, broadband and diffuse types, each with its own link to the solar wind and its own seasonal pattern, and adds the ion aurora as a fourth.",
+    "The inputs come from a spacecraft at L1, about 1.6 million kilometers upstream of Earth, which measures the speed of the solar wind and the direction of the magnetic field it carries. The fit uses a coupling quantity built from the solar wind speed raised to the 4/3 power, a measure of the field's strength raised to the 2/3 power, and the sine of half an angle describing the field's direction, raised to the 8/3 power.",
+    "In the 2010 version the map was divided into 96 bins of magnetic local time and 120 of magnetic latitude, and each of four aurora types in each bin got its own regression equation, 46,080 for energy flux alone, driven by the last three hours of solar wind data.",
+    "The lead time is simply how long the solar wind takes to travel from L1 to Earth, which is why the forecast runs 30 to 90 minutes. If the solar wind data are bad or missing, the model falls back to the current Kp index and there is no lead time. NOAA derives viewing probability by assuming it is linearly related to aurora intensity. When the display is bright and the conditions are right, it can be seen from as much as 1,000 kilometers away.",
+    "The same presentation gave total energy flux, from quiet to active conditions, of 6.8 to 20.2 gigawatts for diffuse electrons, 1.1 to 5.8 for monoenergetic aurora, 0.6 to 4.8 for broadband and 2.3 to 4.9 for ions.",
+    "## A short history",
+    "People knew the aurora was concentrated in a band long before they understood it. In 1881 Fritz estimated that, where it was most frequent, clear skies would show it about 100 nights a year. The particles themselves were identified directly as electrons in 1954 by a University of Iowa rocket. Feldstein's 1963 paper was among the first to describe the auroral oval, a fixed pattern around the magnetic pole with the Earth turning beneath it. Canada's Isis 2 spacecraft, launched on April 1, 1971, returned the earliest images of the oval from space, and Dynamics Explorer 1, launched on August 3, 1981, carried a particularly successful imager.",
+    "The Kp index has its own history. Julius Bartels introduced the K-index in 1938, according to NOAA, and GFZ Potsdam dates the three-hour planetary Kp to 1949, with a series extending back to 1932. It averages scaled readings from 13 observatories, four of which, Lerwick, Eskdalemuir, Meanook and Sitka, have run since 1932.",
+    "OVATION started in 2009, when Patrick Newell and colleagues at the Johns Hopkins University Applied Physics Laboratory developed it. In 2011 NOAA's National Centers for Environmental Information and Space Weather Prediction Center built a real-time version. A 2013 upgrade added NASA TIMED GUVI data, because the original was reliable only to Kp 7, and extended it to Kp 8 and 9. In 2016 the code was shared with the UK Met Office, which converted it to Python. On October 28, 2020, SWPC released version 2.0, rewritten in Python, covering storms up to Kp 9 and using an improved geomagnetic field model.",
+    "## What you see on the map",
+    "Earthdar draws the 1-degree forecast grid as one smooth glow around each pole, reloaded every 5 minutes, with a bar showing the current planetary Kp. Blue means a low chance of seeing the aurora overhead, then green and yellow, then red. The color is a chance, not a brightness.",
+    "The time slider reaches three days ahead. Past the 90 minutes OVATION covers, the oval is an estimate built from NOAA's forecast Kp, and the bar tells you so. It places the oval but says nothing about brightness. By NOAA's scale, Kp 5 is a G1 storm and aurora is commonly seen in northern Michigan and Maine, and the most extreme level, G5 at Kp 9, can reach Florida and southern Texas. Flip between the poles, and add the Day and Night or Cloud Cover layers.",
+    "## Limits and quirks",
+    "Space weather is hard to predict. The magnetic field carried by the solar wind can reverse within minutes, and a storm can arrive earlier or later than expected, so the oval is odds rather than a promise. A bright forecast does nothing under cloud or in the summer twilight of high latitudes, and the oval is fixed to Earth's magnetic field, so only its night-side part can be seen.",
+    "The Kp scale itself is coarse: each value covers a three-hour period and rests on a limited network of observatories. NOAA's own estimated Kp uses eight magnetometers. The upstream data come from spacecraft at L1: ACE has supplied it since February 1998 and DSCOVR since July 2016, and NOAA's page lists two newer missions, SOLAR-1 and IMAP, that will replace them."
   ],
   "operator": "NOAA Space Weather Prediction Center",
   "started": "2009",
@@ -25,18 +40,23 @@
   "people": [
     {
       "name": "Patrick Newell",
-      "role": "Developed the OVATION model at Johns Hopkins University Applied Physics Laboratory",
-      "source": "https://www.spaceweather.gov/products/aurora-30-minute-forecast"
+      "role": "Developed OVATION at the Johns Hopkins University Applied Physics Laboratory (2009)",
+      "source": "NOAA SWPC"
     },
     {
-      "name": "Machol and Redmon",
-      "role": "Developed the real-time model at NOAA NCEI (first names not given on the source page)",
-      "source": "https://www.spaceweather.gov/products/aurora-30-minute-forecast"
+      "name": "Julius Bartels",
+      "role": "Introduced the K-index (1938) and the three-hour planetary Kp index",
+      "source": "NOAA SWPC and GFZ Potsdam"
     },
     {
-      "name": "Viereck",
-      "role": "Implemented the real-time model and built the graphical products at NOAA SWPC (first name not given on the source page)",
-      "source": "https://www.spaceweather.gov/products/aurora-30-minute-forecast"
+      "name": "J. L. Machol and R. J. Redmon",
+      "role": "Developed the real-time model at NOAA NCEI (2011)",
+      "source": "NOAA SWPC"
+    },
+    {
+      "name": "R. A. Viereck",
+      "role": "Implemented the real-time model at NOAA SWPC",
+      "source": "NOAA SWPC"
     }
   ],
   "layers": [
@@ -53,6 +73,38 @@
     {
       "title": "NOAA SWPC: Planetary K-index",
       "url": "https://www.spaceweather.gov/products/planetary-k-index"
+    },
+    {
+      "title": "NOAA SWPC: Improved Aurora Forecasts at the Space Weather Prediction Center",
+      "url": "https://www.spaceweather.gov/news/improved-aurora-forecasts-at-the-space-weather-prediction-center"
+    },
+    {
+      "title": "NWS Service Change Notice 20-98: Improved Aurora Forecasts",
+      "url": "https://www.weather.gov/media/notification/pdf2/scn20-98ovation_2020.pdf"
+    },
+    {
+      "title": "Sotirelis, Newell and Wing (JHU APL, 2010): OVATION Prime presentation",
+      "url": "https://www.swpc.noaa.gov/sites/default/files/images/u33/SOTIRELIS%20SWW%202010.pdf"
+    },
+    {
+      "title": "NOAA SWPC: NOAA Space Weather Scales",
+      "url": "https://www.spaceweather.gov/noaa-scales-explanation"
+    },
+    {
+      "title": "NOAA SWPC: Real-time solar wind",
+      "url": "https://www.spaceweather.gov/products/real-time-solar-wind"
+    },
+    {
+      "title": "GFZ Potsdam: About the Kp index",
+      "url": "https://kp.gfz.de/en/about-kp"
+    },
+    {
+      "title": "GFZ Potsdam: Julius Bartels",
+      "url": "https://isdc.gfz.de/kp-index/explanation/julius-bartels/"
+    },
+    {
+      "title": "Stern (1996), NASA GSFC: A Brief History of Magnetospheric Physics, The Polar Aurora",
+      "url": "https://pwg.gsfc.nasa.gov/Education/bh2_6.html"
     }
   ]
 }

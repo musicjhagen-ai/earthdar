@@ -4,6 +4,7 @@
 .tc-facts th[scope="row"] { width: 34%; text-align: left; vertical-align: top; }
 .tc-facts td { overflow-wrap: anywhere; }
 .tc-body p { line-height: 1.65; margin: 0 0 14px; }
+.tc-body h2 { margin: 30px 0 10px; font: 700 1.15rem/1.3 var(--font-head); letter-spacing: .16em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
 .tc .part { margin-top: 26px; }
 .tc-list { margin: 8px 0 0; padding-left: 22px; line-height: 1.7; }
 .tc-list li { overflow-wrap: anywhere; }
@@ -13,3 +14,7 @@
 .tc-sum { margin-top: 10px; font-size: .88rem; line-height: 1.4; text-transform: none; }
 @media (max-width: 640px) { .tc { padding: 0 12px 32px; } .tc-facts th[scope="row"] { width: 38%; } }
 @media (max-width: 640px) { .head .tabs[aria-label="Technology"] > a { padding: 0 10px; font-size: .85rem; } }
+@media (max-width: 640px) {
+  .tc .part .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: solid var(--ink); border-width: 1px 0 0 1px; }
+  .tc .part .tabs > a { min-width: 0; min-height: 44px; margin: 0; padding: 0 10px; border-left: 0; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: .9rem; text-align: center; }
+}

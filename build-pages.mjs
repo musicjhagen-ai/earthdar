@@ -35,7 +35,7 @@ import { linksHtml } from "./src/events.js";
 import { yearsNow, meteorEvents, meteorPage, solarEvents, solarPage, lunarEvents, lunarPage, meteorHub, eclipseHub } from "./src/sky-events.js";
 import { feedLinks } from "./src/today.js";   // Today on Earth: the Atom feed links in the <head> of the pages that have a feed (the page shell is in shells() below)
 import { skyPage } from "./src/sky-pages.js";   // the Space tool pages that are not maps (a catalog page with `tool`): Solar System, Moon Phase
-import { techPages, techLinksFor, TECH_DIRS } from "./src/tech-pages.js";   // /technology and /technology/<slug>: About the technology articles
+import { techPages, techLinksFor, TECH_DIRS, ARTICLES } from "./src/tech-pages.js";   // /technology and /technology/<slug>: About the technology articles
 import { waterPages, WATER_DIRS, WATER_LINKS } from "./src/water-pages.js";   // /tap-water/<city>-<st> and their hub
 import { auroraPages, AURORA_DIRS, AURORA_LINKS } from "./src/aurora-pages.js";   // /northern-lights/<city>, /southern-lights/<city> and their hubs
 import { gardenPages, GARDEN_DIRS, GARDEN_LINKS } from "./src/garden-pages.js";   // /growing-zone/<city> and its hub (the maps: src/garden.js)
@@ -82,7 +82,9 @@ const exists = (rel) => fs.existsSync(path.join(OUT, rel));
 const must = (ok, msg) => { if (!ok) throw new Error(msg); };
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 
-const HUB_PATHS = new Set(["/about", "/sources", "/privacy", "/terms", "/contact", "/technology/"].concat(PAGES.map((p) => "/" + p.slug), CATEGORIES.filter((c) => PAGES.some((p) => p.cat === c.slug)).map((c) => "/" + c.slug)));
+const LAYER_OWNERS = new Map();   // layer id -> the built pages that list it as one of their own layers, in catalog order
+for (const p of PAGES) for (const id of p.layers || []) { if (!LAYER_OWNERS.has(id)) LAYER_OWNERS.set(id, []); LAYER_OWNERS.get(id).push(p.slug); }
+const HUB_PATHS = new Set(["/about", "/sources", "/privacy", "/terms", "/contact", "/technology/"].concat(FAM.tech ? ARTICLES.map((a) => "/technology/" + a.slug) : [], PAGES.map((p) => "/" + p.slug), CATEGORIES.filter((c) => PAGES.some((p) => p.cat === c.slug)).map((c) => "/" + c.slug)));
 const HUB_COPY = loadHubCopy((href) => HUB_PATHS.has(href), esc);   // checked: every link in the hub text is a page that is built
 applyCopy(ABOUT, FAQ);   // the text written for one page (content/copy/*.json) replaces the shared text of src/seo.js
 const written = new Set();
@@ -98,7 +100,7 @@ function write(rel, content) {
 const BRAND = '<a class="brand" href="/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>';
 // the landing page's mark: the same icon, wrapped so that public/js/logo.js can put the animated radar globe in its place (the SVG stays for no-JS)
 const BRAND_LANDING = BRAND.replace(/<svg /, '<span class="rl" data-radar-logo><svg ').replace("</svg>", "</svg></span>");
-const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/technology/">Technology</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
+const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/technology/">Tech &amp; history</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
 // the home page and the category pages also link About and Contact (every other page keeps FOOT as it is, so their last-modified dates do not all move)
 const FOOT_TOP = FOOT.replace('<nav class="tabs" aria-label="More">', '<nav class="tabs" aria-label="More"><a href="/about">About</a><a href="/contact">Contact</a>');
 // scripts at the end of every page: stats on all pages; the ad script only where the catalog says every data source allows ads
@@ -305,7 +307,10 @@ function renderMap(s) {
   const cardHtml = (id) => { const i = LAYER_INFO[id];
     return '<article class="li" data-layer="' + id + '"><h3>' + esc(LAYERS[id].title) + "</h3><dl>" +
       '<div><dt>What it shows</dt><dd>' + esc(i.what) + "</dd></div><div><dt>Where it is from</dt><dd>" + esc(i.from) + "</dd></div><div><dt>How it works</dt><dd>" + esc(i.how) + "</dd></div></dl></article>"; };
-  const ownInfo = infoIds.filter((id) => s.layers.includes(id)), moreInfo = infoIds.filter((id) => !s.layers.includes(id));
+  // A layer that several pages own (hottest, coldest and windiest place all own "extremes") prints its card as page text on the FIRST of them only; on the others the card sits in the inert
+  // <template> with the extras (2026-12-17, AdSense check: the same card was visible text on three pages).
+  const sharedCard = (id) => { const o = LAYER_OWNERS.get(id); return !!o && o.length > 1 && o.includes(s.slug) && o[0] !== s.slug; };
+  const ownInfo = infoIds.filter((id) => s.layers.includes(id) && !sharedCard(id)), moreInfo = infoIds.filter((id) => !s.layers.includes(id) || sharedCard(id));
   const infoHtml = infoIds.length ? '<section class="part layerinfo" id="layerinfo"' + (ownInfo.length ? "" : " hidden") + '><h2>What you are looking at</h2><div class="li-list">' + ownInfo.map(cardHtml).join("") + "</div>" +
     (moreInfo.length ? '<template id="li-more">' + moreInfo.map(cardHtml).join("") + "</template>" : "") + "</section>" : "";
   const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
@@ -654,7 +659,7 @@ if (FAM.time) { const tp = timezonePages({ renderMap, head, tpl, fill, catTabs, 
 if (FAM.time) { const dp = timediffPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of dp.files) put(rel, html); TIME_SITEMAP = TIME_SITEMAP.concat(dp.sitemap); }   // src/timediff-pages.js
 if (FAM.astro) { const ap = astroPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }, OUT); for (const [rel, html] of ap.files) put(rel, html); ASTRO_SITEMAP = ap.sitemap; }   // src/astro-pages.js
 if (FAM.garden) { const gp = gardenPages({ renderMap, head, tpl, fill, catTabs, pageBySlugLocal, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of gp.files) put(rel, html); GARDEN_SITEMAP = gp.sitemap; }   // src/garden-pages.js
-if (FAM.tech) { const tp = techPages({ tpl, fill, catTabs, head, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of tp.files) put(rel, html); TECH_SITEMAP = tp.sitemap; }   // src/tech-pages.js
+if (FAM.tech) { const tp = techPages({ tpl, fill, catTabs, head, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, HUB_COPY }); for (const [rel, html] of tp.files) put(rel, html); TECH_SITEMAP = tp.sitemap; }   // src/tech-pages.js
 // the visible-pass city pages (src/sat-pages.js), and the removal of one whose city left the list
 if (FAM.satCities) for (const [rel, html] of satCityPages({ head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, menu, SITE, CATEGORIES, crumbsLd, faqLd, linkTile })) put(rel, html);
 { const dir = path.join(OUT, "satellite-passes"); for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) { const rel = "satellite-passes/" + f; if (f.endsWith(".html") && !written.has(rel) && fs.readFileSync(path.join(OUT, rel), "utf8").includes(MARK)) { fs.unlinkSync(path.join(OUT, rel)); console.log("removed", rel); changed++; } } }

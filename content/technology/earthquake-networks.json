@@ -1,14 +1,32 @@
 {
   "slug": "earthquake-networks",
-  "title": "How Earthquakes Are Located",
-  "seoTitle": "How Earthquakes Are Located: USGS and EMSC | Earthdar",
-  "description": "Where Earthdar's earthquake data comes from: regional seismic networks, the USGS NEIC in Colorado, and Europe's EMSC. Learn how it works.",
-  "summary": "Earthquake maps rest on networks of seismometers run by universities and agencies, which share results through national and regional centers.",
+  "title": "How Earthquakes Are Located and Measured",
+  "seoTitle": "How Earthquakes Are Located and Sized | Earthdar",
+  "description": "How seismometers, the USGS NEIC and Europe's EMSC locate and size earthquakes, and how magnitude scales grew from Richter's 1935 scale.",
+  "summary": "Seismometer networks, national centers and several magnitude scales turn ground shaking into the dots on an earthquake map.",
   "body": [
-    "A seismometer records ground motion. When an earthquake happens, many stations record the waves at slightly different times, and scientists work back from those timings to estimate where the quake started and how big it was. Early numbers can change, because waves take time to travel around the globe and more data keeps arriving.",
-    "In the United States, the Advanced National Seismic System (ANSS) is a collaboration of the U.S. Geological Survey with regional, state, and academic partners. As of 2023 it includes eleven regional networks, such as the Alaska Earthquake Center, the California Integrated Seismic Network, and the Pacific Northwest Seismic Network, plus a national backbone of dedicated stations. The regional networks are the authority on location and magnitude in their regions. Their results flow into the ANSS Comprehensive Catalog, and the USGS National Earthquake Information Center (NEIC) in Golden, Colorado covers the world, drawing on data from about 3,000 stations.",
-    "Europe has its own center. The European-Mediterranean Seismological Centre (EMSC) became operational on 1 January 1975 at the Institut de Physique du Globe de Strasbourg, at the request of the European Seismological Commission, and is now based in Bruyeres-le-Chatel, France. It receives data from more than 65 national agencies and also gathers felt reports from ordinary people.",
-    "Earthdar's Earthquakes map can show either the USGS feed or the EMSC feed, so you can compare them. Regional maps for the UK, Australia, and New Zealand use their national surveys."
+    "An earthquake map is really a map of arrival times. Seismometers, instruments that record how the ground moves, catch the waves a quake sends out, and software converts the moments those waves reach many different stations into a location, a depth and a size.",
+    "The numbers keep changing for a while afterward. A first estimate has to be fast, so it uses whichever stations have reported; later versions add more stations and better methods. Knowing who produces the figures, and how magnitude is defined, explains why two agencies can list the same quake a little differently.",
+    "## How it works",
+    "A seismometer relies on differential motion: a mass tends to stay put while the ground, and the frame anchored to it, moves. The gap between the two is what gets recorded. Modern stations use three sensors, two for horizontal motion (north-south and east-west) and one for vertical motion.",
+    "The simplest way to find an epicenter uses the time between the arrivals of the faster P waves and the slower S waves. Travel-time tables turn that interval into a distance from each station, and arcs drawn on a globe with those distances as radii should meet at a single point. Real centers go further. They guess a location, depth and origin time, then adjust all three by least squares until the predicted arrival times match the observed ones.",
+    "Magnitude is a separate calculation. The local magnitude, ML, that Charles Richter and Beno Gutenberg defined in 1935 was based on the largest swing recorded by a Wood-Anderson seismograph. The scale is logarithmic: a tenfold drop in recorded amplitude lowers the magnitude by one. USGS puts the energy at about 32 times more for each whole step up.",
+    "Richter's method was valid only for certain frequencies and distances, so body-wave (mb) and surface-wave (Ms) magnitudes followed as stations spread across the world. Each one saturates. USGS says mb tends to level off near magnitude 6.5 and Ms20 near 8.3, so very large quakes all look alike to them.",
+    "Moment magnitude, Mw, avoids this because it is built from the seismic moment, which depends on how much fault area slipped and by how much, and which relates to the total energy released. The USGS formula is Mw = 2/3 x (log10 M0 - 9.1), with M0 in newton-meters. For quakes of about magnitude 5.0 and larger, the authoritative USGS value is Mww, computed from the W-phase; below that, a regional method called Mwr is used.",
+    "In the United States, the Advanced National Seismic System ties together a national backbone network, the National Earthquake Information Center, the National Strong Motion Project and regional networks run by USGS and its partners. Together they operate over 3,000 stations.",
+    "The NEIC, in Golden, Colorado, locates and publishes about 30,000 earthquakes a year. For events that call for a response it targets a release within 20 minutes, for quakes of at least magnitude 3.0 in the eastern U.S., 4.0 in the western U.S., Hawaii, Puerto Rico, the Virgin Islands and populated Alaska, and 5.0 elsewhere. Catalog entries can take up to 10 weeks to finalize, though most are done within 6.",
+    "A third layer is global. The Global Seismographic Network is roughly 150 modern stations spread around the planet, operated by the USGS Albuquerque Seismological Laboratory, EarthScope and other partners, with its data archived at the IRIS Data Management Center. Its recordings support rapid response at the NEIC. Europe's EMSC takes a different route. It does not operate seismic stations; it merges parametric data from agencies and networks worldwide and collects observations from eyewitnesses.",
+    "## A short history",
+    "The instruments came first. Harry Wood and John Anderson developed their torsion seismometer in the 1920s, partly to record local earthquakes in southern California, and in 1935 Richter and Gutenberg defined local magnitude from the amplitude it recorded. In the 1960s the World-Wide Standardized Seismograph Network was developed, partly to meet a growing demand for monitoring nuclear explosions.",
+    "A quake in Chile on May 22, 1960 tops the USGS list of the 20 largest since 1900, at magnitude 9.5. One network station, in Fairbanks, Alaska, was installed in 1964, just before the magnitude 9.2 Great Alaska earthquake. In the 1970s the network evolved into the Global Digital Seismograph Network, and in 1988 IRIS proposed the GSN as a community facility with a data center and an instrument pool.",
+    "Centers and programs followed. The NEIC was established in 1966 in Rockville, Maryland, moved to Boulder, Colorado in 1972, became part of the USGS in 1973, and has been in Golden since 1974. In 1973 NOAA's earthquake programs also moved to the USGS, and in 1977 Congress created the National Earthquake Hazards Reduction Program to coordinate federal work. In Europe, the EMSC was founded in 1975 on the European Seismological Commission's recommendation, and it began operating in 1976 at the Institut de physique du globe de Strasbourg, and in 1993 its headquarters moved to Bruyeres-le-Chatel, France.",
+    "Magnitude was reworked in between. On May 10, 1979, Thomas Hanks and Hiroo Kanamori published A Moment Magnitude Scale in the Journal of Geophysical Research. They showed that moment relates to the local and surface-wave magnitudes in nearly the same way, which supported one scale that is valid from about magnitude 3 up past 7.5. Later the public joined in: the EMSC released its LastQuake smartphone app in 2014, a way to collect eyewitness reports, and a new version followed in 2024.",
+    "## What you see on the map",
+    "Every dot on Earthdar's Earthquakes map is one quake. Circle size follows magnitude and color follows depth, from yellow for shallow quakes (under 70 kilometers) to dark red near 700 kilometers, about as deep as quakes get. The default feed is the USGS catalog, and a Source tab switches to the EMSC feed so the two can be compared. The page checks for new quakes every minute, and the year and 1900-and-later views draw on the USGS archive.",
+    "You can choose a time range from the last hour to a year, a minimum magnitude and a depth class. The year view shows magnitude 4.5 and up, and the 1900 view shows magnitude 6 and up. Extras add plate boundaries, tsunami alerts with the DART buoys, volcanoes, and national catalogs for Australia, New Zealand and the UK.",
+    "## Limits and quirks",
+    "Early numbers are provisional. A first magnitude is a fast estimate and is often revised by a tenth or two when more stations report, and sometimes by more. USGS notes that several slightly different magnitudes are often reported for one earthquake, because each method reads a different part of the signal. Magnitude describes the source, not the place where it was measured. The EMSC and USGS feeds can differ in how soon a quake appears and how it is first sized, so compare them rather than treating either as final.",
+    "Coverage is uneven. Where seismometers are dense, small quakes are caught; in the United States the catalog is fairly complete down to about magnitude 2.5, while across much of the world it is complete only to about 4.5. A blank stretch of ocean or continent usually means few instruments, not quiet ground. And no map can predict when or where the next big earthquake will strike."
   ],
   "operator": "USGS (ANSS and NEIC); EMSC",
   "started": "1975 (EMSC)",
@@ -22,7 +40,33 @@
     "Advanced National Seismic System partners",
     "European-Mediterranean Seismological Centre"
   ],
-  "people": [],
+  "people": [
+    {
+      "name": "Charles Richter",
+      "role": "Developed the first logarithmic magnitude scale in the 1930s for southern California earthquakes",
+      "source": "USGS"
+    },
+    {
+      "name": "Beno Gutenberg",
+      "role": "Co-defined the 1935 local magnitude (ML) relationship with Richter",
+      "source": "USGS"
+    },
+    {
+      "name": "Thomas C. Hanks",
+      "role": "Co-author of the 1979 paper A Moment Magnitude Scale",
+      "source": "Caltech / J. Geophys. Res."
+    },
+    {
+      "name": "Hiroo Kanamori",
+      "role": "Co-author of the 1979 paper A Moment Magnitude Scale",
+      "source": "Caltech / J. Geophys. Res."
+    },
+    {
+      "name": "Harry Wood and John Anderson",
+      "role": "Developed the Wood-Anderson seismometer in the 1920s",
+      "source": "USGS"
+    }
+  ],
   "layers": [
     "quakes"
   ],
@@ -31,16 +75,64 @@
   ],
   "sources": [
     {
-      "title": "Advanced National Seismic System (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Advanced_National_Seismic_System"
+      "title": "USGS: Magnitude types",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/magnitude-types"
     },
     {
-      "title": "National Earthquake Information Center (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/National_Earthquake_Information_Center"
+      "title": "USGS: What are the different magnitude scales and why are there so many?",
+      "url": "https://www.usgs.gov/faqs/moment-magnitude-richter-scale-what-are-different-magnitude-scales-and-why-are-there-so-many"
     },
     {
-      "title": "European-Mediterranean Seismological Centre (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/European-Mediterranean_Seismological_Centre"
+      "title": "USGS: Earthquake magnitude, energy release, and shaking intensity",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"
+    },
+    {
+      "title": "USGS: Seismographs - Keeping track of earthquakes",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/seismographs-keeping-track-earthquakes"
+    },
+    {
+      "title": "USGS: How do seismologists locate an earthquake?",
+      "url": "https://www.usgs.gov/faqs/how-do-seismologists-locate-earthquake"
+    },
+    {
+      "title": "USGS: National Earthquake Information Center (NEIC)",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/national-earthquake-information-center-neic"
+    },
+    {
+      "title": "USGS: Advanced National Seismic System (ANSS)",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/anss-advanced-national-seismic-system"
+    },
+    {
+      "title": "USGS: Global Seismographic Network (GSN)",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/gsn-global-seismographic-network"
+    },
+    {
+      "title": "USGS: Earthquake Hazards Program history",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/history"
+    },
+    {
+      "title": "USGS: 20 largest earthquakes in the world since 1900",
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/science/20-largest-earthquakes-world-1900"
+    },
+    {
+      "title": "EMSC: The EMSC history (timeline)",
+      "url": "https://emsc-csem.org/about_us/timeline/"
+    },
+    {
+      "title": "Seismica: History and activities of the European-Mediterranean Seismological Centre",
+      "url": "https://seismica.library.mcgill.ca/article/view/981"
+    },
+    {
+      "title": "Seismological Society of America: Global seismology, taking the pulse of the planet",
+      "url": "https://www.seismosoc.org/news/global-seismology-taking-the-pulse-of-the-planet/"
+    },
+    {
+      "title": "Hanks and Kanamori (1979), A Moment Magnitude Scale (Caltech)",
+      "url": "https://authors.library.caltech.edu/58146"
+    },
+    {
+      "title": "EarthScope: Global Seismographic Network",
+      "url": "https://www.earthscope.org/gsn"
     }
   ]
 }

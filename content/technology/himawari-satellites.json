@@ -1,13 +1,27 @@
 {
   "title": "Himawari Weather Satellites",
-  "seoTitle": "Himawari Weather Satellites: Asia-Pacific | Earthdar",
-  "description": "Japan's Himawari-9 watches Asia and the Pacific from 140.7 degrees east, imaging the full disk every 10 minutes in 16 bands.",
-  "summary": "Himawari-8 and 9 are Japanese weather satellites that watch East Asia, Australia and the Pacific.",
+  "seoTitle": "Himawari-8 and 9: Japan's Weather Satellites | Earthdar",
+  "description": "Japan's Himawari-8 and 9 watch Asia and the Pacific from 140.7 degrees east. See how the 16-band imager works and how the series began in 1977.",
+  "summary": "Identical Japanese twins have kept East Asia and the western Pacific in constant view since 2015.",
   "body": [
-    "Himawari is the name of Japan's geostationary weather satellites, run by the Japan Meteorological Agency. They sit above the equator at 140.7 degrees east, which gives a constant view of East Asia, Australia and the western Pacific.",
-    "Each carries the Advanced Himawari Imager. JMA documents 16 bands, with a resolution at the sub-satellite point of 0.5 km for band 3, 1 km for bands 1, 2 and 4, and 2 km for bands 5 to 16. A full-disk scan is made every 10 minutes, 144 per day, and images of Japan are captured every 2.5 minutes. As with other geostationary imagers, the infrared bands show clouds at night as well as day.",
-    "Himawari-8 launched on October 7, 2014 on an H-IIA rocket from Tanegashima and entered service on July 7, 2015. Its identical sister, Himawari-9, launched on November 2, 2016, waited in standby orbit, and took over on December 13, 2022. Mitsubishi Electric built the spacecraft with help from Boeing.",
-    "Earthdar's Satellite and Infrared layers use Himawari imagery for the Asia-Pacific side of the globe, alongside GOES over the Americas."
+    "Himawari, the Japanese word for sunflower, is the nickname of Japan's geostationary weather satellites, operated by the Japan Meteorological Agency (JMA). The current pair, Himawari-8 and Himawari-9, are identical twins parked above the equator near 140.7 degrees east, a spot with a steady view of East Asia, Australia and the western Pacific.",
+    "Their pictures help JMA produce cloud imagery and feed its numerical weather prediction. On a live cloud map they also close a gap: GOES-West watches the eastern Pacific, and Himawari takes over the western side, so the Asia-Pacific region has its own constantly refreshed source.",
+    "## How it works",
+    "The instrument is the Advanced Himawari Imager (AHI), a payload designed for a purely meteorological job that improves on the imagers of JMA's earlier MTSAT satellites. It has 16 bands: three visible, three near-infrared and ten infrared, from 0.47 to 13.3 micrometers. The first three are blue, green and red, and JMA merges them to make color pictures. Sharpness depends on the band: 0.5 kilometer at the point directly below the satellite for the red band, 1 kilometer for bands 1, 2 and 4, and 2 kilometers for the remaining twelve.",
+    "In the sharpest band a full-disk image holds 22,000 by 22,000 pixels. The imager gets there with a two-mirror scanner that scans continuously along the east-west axis and steps across the disc, while a cryocooler keeps the detectors cold. Every 10-minute timeline has fixed jobs: one full disk, four scans of an area around Japan, four of a movable target area, and 20 scans each of two small landmark areas. That adds up to 144 full disks a day, a Japan scan every 2.5 minutes and landmark scans every 30 seconds. JMA says landmark data serves the satellite's own navigation.",
+    "Mitsubishi Electric built each spacecraft as prime contractor, on its DS-2000 platform. Launch weight is about 3,500 kilograms, and the design life is 15 years for the spacecraft bus and 8 years for the imager, counting in-orbit testing. Ground stations and operations are handled by a company that was set up in August 2010 under JMA's private finance initiative. L3Harris, a maker of the GOES imager, counts two instruments of the same class among those flying for Japan.",
+    "## A short history",
+    "Japan's weather satellite story starts in 1977, with a new agency office. JMA's Meteorological Satellite Center was established on April 1 of that year, and the first Geostationary Meteorological Satellite (GMS) launched on July 14. It was nicknamed Himawari on July 18, took its first picture of Earth on September 8, and entered full operation on April 6, 1978, more than eight months after launch.",
+    "That first spacecraft rode a U.S. Delta rocket and weighed 325 kilograms once in position. Four more GMS satellites followed from Tanegashima: GMS-2 on August 11, 1981 (full operation December 21, 1981), GMS-3 on August 3, 1984, GMS-4 on September 6, 1989 and GMS-5 on March 18, 1995, which weighed 747 kilograms at launch and entered full operation on June 21, 1995. A first MTSAT, launched on November 15, 1999, was destroyed after a launch failure. The MTSAT series, which succeeded GMS, also carried an aviation control function for Japan's Civil Aviation Bureau.",
+    "MTSAT-1R (Himawari-6) launched on February 26, 2005 and entered full operation on June 28, 2005, and MTSAT-2 (Himawari-7) launched on February 18, 2006, began as a backup on September 4, 2006 and entered full operation on July 1, 2010. JMA ended the meteorological service of MTSAT-1R on December 23, 2015 and of MTSAT-2 on March 10, 2017.",
+    "The current generation began with Himawari-8, launched on an H-IIA rocket from Tanegashima on October 7, 2014. The operating company for the ground segment had been set up four years earlier, in August 2010. Its first images in all 16 bands came on December 18, 2014, and it entered full operation on July 7, 2015. Himawari-9 launched on November 2, 2016 and began backup duty on March 10, 2017. The twins swapped jobs at 05:00 UTC on December 13, 2022, when Himawari-9 took over full operation and Himawari-8 became the backup.",
+    "## What you see on the map",
+    "On the Satellite page, the Asia tab shows a single visible band from Himawari. It looks more like a black-and-white photograph than the color pictures of the Americas and Pacific tabs, and it goes dark when the sun sets over Asia. For round-the-clock cloud views of the same region, the Infrared page uses the heat-sensing bands instead.",
+    "Like the GOES views, the Himawari frames come through NASA GIBS, so the newest one is roughly an hour behind real time. The map steps through 10-minute frames, and a loop of 12 frames covers about two hours. It works well for seeing what clouds did earlier today.",
+    "## Limits and quirks",
+    "A visible-light image needs daylight, which is why the Asia tab is blank after dark. Infrared fixes that, but with coarser pixels: 2 kilometers, against 0.5 kilometer for the red visible band. The view also stretches and blurs toward the edge of the disc, where the satellite looks at the surface at a low angle.",
+    "The satellite sees cloud tops, so it cannot say whether rain reaches the ground or how strong the wind is. The extra scans that make Himawari special for forecasters, such as the 2.5-minute Japan scans, are not what the map's 10-minute loop shows.",
+    "Finally, the roles of the twins are not permanent. JMA planned to run two satellites together until its fiscal year 2030, and it can change which one is primary, as it did in December 2022. The name of the satellite behind a given frame can therefore differ from year to year even though the orbit stays the same."
   ],
   "operator": "Japan Meteorological Agency",
   "started": "2015",
@@ -31,12 +45,40 @@
   ],
   "sources": [
     {
-      "title": "JMA: Himawari-8/9 AHI",
+      "title": "JMA: Advanced Himawari Imager (AHI)",
       "url": "https://www.data.jma.go.jp/mscweb/en/himawari89/space_segment/spsg_ahi.html"
     },
     {
-      "title": "Himawari 8 (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Himawari_8"
+      "title": "JMA: Outline of Himawari-8/9",
+      "url": "https://www.jma.go.jp/jma/jma-eng/satellite/himawari89.html"
+    },
+    {
+      "title": "JMA: Meteorological Satellite Center history",
+      "url": "https://www.data.jma.go.jp/mscweb/en/general/history.html"
+    },
+    {
+      "title": "JMA: Japan's meteorological satellites, timeline",
+      "url": "https://www.jma.go.jp/jma/jma-eng/satellite/introduction/history.html"
+    },
+    {
+      "title": "JMA: Switchover of the operational satellite",
+      "url": "https://www.data.jma.go.jp/mscweb/en/oper/switchover.html"
+    },
+    {
+      "title": "eoPortal: Himawari-8 and 9",
+      "url": "https://www.eoportal.org/satellite-missions/himawari-8-9"
+    },
+    {
+      "title": "Mitsubishi Electric: Himawari-8 and 9",
+      "url": "https://www.mitsubishielectric.com/bu/space/satellite/observation/himawari_8_9.html"
+    },
+    {
+      "title": "JAXA: Geostationary Meteorological Satellite Himawari (GMS)",
+      "url": "https://global.jaxa.jp/projects/sat/gms"
+    },
+    {
+      "title": "L3Harris: Advanced Weather Imager Captures First GOES-19 Image",
+      "url": "https://www.l3harris.com/newsroom/press-release/2024/09/l3harris-advanced-weather-imager-captures-first-goes-19-image"
     }
   ],
   "slug": "himawari-satellites",

@@ -263,7 +263,11 @@ const inner = {
 const OK_ORIGIN = /^https?:\/\/(?:(?:www\.)?earthdar\.com|localhost(?::\d+)?|127\.0\.0\.1(?::\d+)?)$/;
 export default {
   async fetch(request, env, ctx) {
-    const path = new URL(request.url).pathname;
+    const here = new URL(request.url), path = here.pathname;
+    // one address per page (2026-12-17, AdSense check: www served a full second copy of the site, only the canonical tag pointed at earthdar.com): www goes to the main address, same path and query.
+    // This only runs for the run_worker_first routes in wrangler.toml (/api, /data, /feeds ...). The pages are static files that Cloudflare serves without the Worker, so
+    // www page addresses need a Cloudflare Redirect Rule (www.earthdar.com -> https://earthdar.com + same path, 301) or a separate redirect-only Worker on that hostname.
+    if (here.hostname === "www.earthdar.com") { here.hostname = "earthdar.com"; return Response.redirect(here.toString(), 301); }
     // pages taken down (Joe, 2026-12-08): their address goes to the page that does the job better
     const gone = /^((?:\/[a-z]{2})?)\/rain-next-2-hours\/?$/.exec(path);
     if (gone) return Response.redirect(new URL(gone[1] + "/radar", request.url).toString(), 301);

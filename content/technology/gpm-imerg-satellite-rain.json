@@ -1,14 +1,28 @@
 {
-  "title": "GPM IMERG Satellite Rain",
-  "seoTitle": "GPM IMERG: Satellite Rain Estimates | Earthdar",
-  "description": "NASA's IMERG combines many satellites to estimate rain and snow over most of Earth, even oceans with no radar. Learn how it works.",
-  "summary": "IMERG is NASA's combined satellite estimate of rain and snow, filling in places where no ground radar exists.",
+  "title": "IMERG: NASA's Satellite Rain Estimates Explained",
+  "seoTitle": "IMERG: NASA Satellite Rain Estimates | Earthdar",
+  "description": "IMERG blends microwave and infrared satellite data into half-hourly rain and snow estimates over most of Earth. How it works, its TRMM and GPM roots.",
+  "summary": "NASA's blend of many satellites estimates rain every 30 minutes on a 0.1 degree grid, including over oceans where radar does not reach.",
   "body": [
-    "Radar covers land well, but most of the planet is ocean or remote terrain. IMERG, NASA's Integrated Multi-satellitE Retrievals for GPM, estimates precipitation over most of Earth's surface by combining data from many satellites.",
-    "The core is passive microwave estimates from several satellites. Because each satellite passes over a spot only now and then, morphing and a Kalman filter interpolate between those snapshots. Geostationary infrared estimates fill the remaining gaps, although the goal is to limit their use because they are lower quality. Estimates come every half hour in millimeters per hour. In Version 07, all runs cover 90 degrees north to south, though infrared is used only within 60 degrees.",
-    "IMERG comes in three runs: Early, about 4 hours after observation; Late, nominally 14 hours; and Final, which is calibrated against monthly gauge data and arrives months later.",
-    "The anchor is the GPM Core Observatory, launched on February 27, 2014. NASA Goddard developed it, and the Japan Aerospace Exploration Agency was a mission partner. It carries a microwave imager and a Dual-frequency Precipitation Radar that measures rain and snow in three dimensions, and it serves as a calibration standard for the other satellites in the constellation. IMERG joins TRMM data from 1998 to 2015 with GPM data to form a record of more than two decades.",
-    "Earthdar's Satellite Rain layer is based on IMERG."
+    "Ground radar is built on land, near people, but most of Earth's surface is ocean, desert, ice or mountains. For those places, the best view of rainfall comes from above. IMERG, NASA's Integrated Multi-satellitE Retrievals for GPM, merges rain and snow estimates from a whole fleet of satellites into one gridded product covering most of the globe.",
+    "It is especially valuable over open water and remote land with no instruments underneath. The records run from 1998 to the present, so the same product serves a quick look at last night's storm and studies of how rainfall patterns change over decades.",
+    "## How it works",
+    "IMERG starts with passive microwave sensors, which sense the glow of the atmosphere at several frequencies; raindrops and ice change that glow in ways a retrieval program can decode. Inputs include the GPM Microwave Imager, the earlier TRMM Microwave Imager, and sensors on satellites from NOAA, EUMETSAT and the DMSP series, along with AMSR2 and SAPHIR. Each reading is turned into a rain rate with a Bayesian method called GPROF, then adjusted to agree with a reference estimate made by combining a space radar and a radiometer, on a rolling 45-day window.",
+    "The trouble is timing. Microwave satellites pass over a given place only now and then, so the half-hours in between are filled by a technique called morphing: a Kalman filter carries each rain patch forward and backward using motion vectors computed on the same grid every half hour. Infrared imagery from geostationary satellites adds a second, rougher estimate, recalibrated with microwave data using a neural-network method. Infrared is used only between 60 degrees north and south.",
+    "The output is a grid with cells of 0.1 degrees, roughly 10 kilometers, with an estimate every 30 minutes, in millimeters per hour. IMERG also estimates the chance that precipitation is liquid, using a diagnostic scheme based on surface wet-bulb temperature, and since Version 07 all runs reach 90 degrees north and south.",
+    "There are three runs, trading speed for accuracy. The Early run arrives roughly 4 hours after observation, the Late run nominally after 14 hours, and the Final run, which is calibrated against monthly gauge analyses, after a few months. The 2023 algorithm document, with George Huffman of NASA Goddard as lead author, explains that IMERG pooled the strengths of several U.S. groups: Goddard handled intercalibration and gauge corrections, NOAA's Climate Prediction Center brought Kalman-filter morphing and merged infrared data, and a University of California, Irvine group brought infrared rain estimation.",
+    "## A short history",
+    "The story begins with the Tropical Rainfall Measuring Mission, TRMM, a joint effort of NASA and Japan's space agency. It launched on November 27, 1997 from Tanegashima Space Center in Japan on an H-II rocket. Japan supplied its Precipitation Radar, which could look through a storm's rain column, and NASA built the spacecraft at Goddard.",
+    "TRMM was designed to last three years and operated for 17. In August 2001 its orbit was raised from 350 to 402 kilometers to stretch its fuel. NASA lists the end of the mission as April 2015, and the spacecraft later re-entered the atmosphere over the South Indian Ocean. Its data remain a calibration anchor for modern products.",
+    "The successor, the Global Precipitation Measurement mission, put a larger Core Observatory into orbit on February 27, 2014, again from Tanegashima. It carries the first space-borne Ku/Ka-band dual-frequency precipitation radar, at 13.6 and 35.5 gigahertz, plus a 13-channel microwave imager. It flies at a 65-degree inclination, about 408 kilometers up, so it sees more of the higher latitudes than TRMM did, and it detects light rain and snow.",
+    "In May 2018 the Ka-band radar swath was widened to 245 kilometers, matching the Ku band. IMERG combines the estimates from both eras into a single record running from 1998. Version 07, documented in July 2023, extended coverage to high latitudes and added a climatological gauge adjustment to the Late run.",
+    "GPM is a partnership: NASA and JAXA lead, and agencies such as CNES, ISRO, NOAA and EUMETSAT take part in the constellation.",
+    "## What you see on the map",
+    "Earthdar's Satellite Rain layer is based on IMERG, delivered through NASA's GIBS imagery service. It shows rain rate worldwide at about 10 km detail, with pictures every 30 minutes and about 6 hours behind real time, as the layer's own notes say. A time bar loops the last 6 hours, and a color bar on the map gives the scale.",
+    "It is meant for places where ground radar is unavailable. Where radar exists, the world Radar layer is sharper and newer, so use IMERG for open ocean, remote regions and large-scale patterns such as the bands of a tropical storm.",
+    "## Limits and quirks",
+    "Satellite estimates are coarser and older than radar. Only the Final run is calibrated against monthly gauge analyses, so near-real-time totals can differ from what a rain gauge catches, and the team's own document says uncertainty estimates at half-hourly, 0.1-degree detail remain a research topic. Between satellite passes, rain patches are interpolated rather than observed, and beyond 60 degrees latitude the estimates rely on microwave data alone.",
+    "Snow and ice are harder ground: Version 06 left microwave data out over snow and ice surfaces, and earlier versions left them out entirely beyond 60 degrees latitude, which Version 07 improved. Treat the layer as a guide to where and roughly how hard it is raining, not a street-level forecast."
   ],
   "operator": "NASA Goddard Space Flight Center, with JAXA as GPM mission partner",
   "started": "2014",
@@ -33,10 +47,32 @@
       "url": "https://gpm.nasa.gov/data/imerg"
     },
     {
+      "title": "IMERG V07 Algorithm Theoretical Basis Document",
+      "url": "https://gpm.nasa.gov/sites/default/files/2023-07/IMERG_V07_ATBD_final_230712.pdf"
+    },
+    {
       "title": "NASA GPM Core Observatory",
       "url": "https://gpm.nasa.gov/missions/GPM/core-observatory"
+    },
+    {
+      "title": "NASA GPM mission overview",
+      "url": "https://gpm.nasa.gov/missions/GPM"
+    },
+    {
+      "title": "NASA GPM: TRMM",
+      "url": "https://gpm.nasa.gov/missions/trmm"
+    },
+    {
+      "title": "NASA Science: TRMM mission page",
+      "url": "https://science.nasa.gov/mission/trmm/"
     }
   ],
   "slug": "gpm-imerg-satellite-rain",
-  "people": []
+  "people": [
+    {
+      "name": "George J. Huffman",
+      "role": "Lead author of the IMERG Version 07 algorithm document, NASA Goddard",
+      "source": "NASA GPM"
+    }
+  ]
 }

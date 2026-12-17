@@ -1,14 +1,27 @@
 {
   "slug": "tropospheric-ducting-forecast",
-  "title": "Tropospheric ducting: when VHF radio travels beyond the horizon",
-  "seoTitle": "Tropospheric Ducting Forecast Explained | Earthdar",
-  "description": "How a layer of warm air over cool air can bend VHF and UHF radio around the Earth, and how Earthdar estimates it from the GFS weather model.",
-  "summary": "Under the right weather, the lower atmosphere carries radio waves far past the horizon, and a weather model can show where that is likely.",
+  "title": "Tropospheric ducting: when radio follows the Earth",
+  "seoTitle": "Tropospheric Ducting: Radio Beyond the Horizon | Earthdar",
+  "description": "Why layers of air can carry VHF and UHF radio far past the horizon, the history from 1944 radar to ham records, and how Earthdar maps it.",
+  "summary": "Refractivity, 157 units per kilometer and a Pacific radio duct explain why distant stations sometimes arrive loud and clear.",
   "body": [
-    "Normally, VHF and UHF radio signals that reach the horizon continue off into space. During a temperature inversion, a warm layer of air sits above cooler, denser air. The higher refractive index near the ground slows the wavefront there more than above, and the signal curves back down. This is called tropospheric ducting, and ducted signals typically reach about 1,300 kilometers.",
-    "Ducting is most favorable in settled, high-pressure weather with clear skies and little wind. Inversions often form around sunset and sunrise, and they are most common in coastal areas where cool, humid air moves onshore. Flat land and sea paths work best, and mountains block the signal.",
-    "The Tropo Ducting layer on Earthdar estimates where this is likely. Radio engineers describe the bending with radio refractivity, which can be calculated from temperature, pressure and humidity. The International Telecommunication Union publishes the method as Recommendation ITU-R P.453, managed by ITU-R Study Group 3. Earthdar applies that kind of calculation to forecasts from NOAA's Global Forecast System, the weather model run by the National Centers for Environmental Prediction four times a day out to 16 days, and maps where refractivity drops quickly with height.",
-    "There is a limit to what the model can show. Forecast levels are spaced about 200 to 250 meters apart, so thin ducts close to the sea surface are not resolved. Treat the map as a guide to where ducting is likely, not a promise that a specific path will open."
+    "Most VHF and UHF radio stops at the horizon. The signal travels in nearly straight lines, and the curve of the Earth falls away beneath it. Now and then the lower atmosphere behaves like a pipe instead, and a handheld radio in one city hears a repeater hundreds of kilometers away, or a distant FM station arrives as clean as a local one.",
+    "This is tropospheric ducting. It matters to amateur radio operators chasing distant contacts, to people who tune FM and TV stations from far off, and to radar operators, who see false echoes when it happens. It also causes trouble when a faraway transmitter on your channel breaks into a local radio system.",
+    "## How it works",
+    "Radio waves bend toward air where they travel more slowly, and the speed depends on the air's refractive index, which is only slightly more than 1. Engineers therefore work with refractivity, N, the amount by which the index exceeds 1, counted in millionths. The International Telecommunication Union's Recommendation ITU-R P.453 gives the formula: N equals 77.6 divided by the temperature in kelvin, multiplied by the sum of the air pressure in hectopascals and 4810 times the water vapor pressure divided by the temperature. The 2003 edition of the ITU recommendation said the formula is accurate to within 0.5 percent up to 100 GHz.",
+    "In an ordinary atmosphere N falls with height by about 39 units per kilometer, which curves a signal gently toward the ground. NTIA engineers describe the effect by pretending the Earth's radius is 4/3 of its true size. Ducting needs a faster drop. Earth's radius is about 6,370 kilometers, so the planet's curvature is roughly 1/6,370 per kilometer, which is the same as 157 millionths. If N falls by more than 157 units per kilometer, a low-angle ray curves down faster than the ground curves away, and it can be trapped.",
+    "To make that easier to see, engineers add 157 times the height in kilometers to N, a quantity called modified refractivity, M. A duct exists wherever M decreases with height. Strong ducting layers are often only about ten meters thick, but NTIA reports that they can stretch for tens to hundreds of kilometers. The 2003 edition of the ITU recommendation lists statistics on surface and elevated ducts from 20 years of radiosonde observations at 661 sites.",
+    "The air needs to stratify first. NTIA lists subsidence, advection, surface heating and radiative cooling as causes. In practice that means calm, settled weather: a high-pressure system sinks and warms air from above while the surface stays cool and damp, a pattern that often sets up around sunset and dawn. Coasts help because warm dry land air slides over cool sea. Mountains in the path block the signal, and NTIA notes that sea-surface ducts are the more prevalent and extensive kind.",
+    "## A short history",
+    "Folklore came first. Before World War II there were reports of VHF transmissions reaching more than 2,000 miles, which were later explained by layers in the troposphere. In 1944, VHF radar near Bombay, India, drew the Arabian coast from the Strait of Hormuz up the Persian Gulf, more than 1,700 miles away. Radar users call such effects anomalous propagation, and NTIA notes that range extensions, and sudden losses, over water were observed from World War II onward. Prediction charts have existed since 1944.",
+    "Theory followed. Booker and Walkinshaw published a mode theory of guided radio waves in 1946. Then on July 8, 1957, John Chambers, W6NLZ, in California and Ralph Thomas, KH6UK, in Hawaii made the first two-meter contact between California and Hawaii, about 2,540 miles, well beyond the previous record of 1,400 miles. QST reported that a very stable inversion had been building for several days.",
+    "In 1966 Bean and colleagues published A World Atlas of Atmospheric Radio Refractivity, and Bean and Dutton's Radio Meteorology appeared from Dover in 1968. In 1976 and 1981 U.S. Commerce Department telecommunications offices published detailed reports on anomalous propagation and elevated ducts. Paul Lieb, KH6HME, built beacons on Mauna Loa from 1979 onward; he found that the Pacific duct is usually higher at the Hawaiian end, around 8,000 feet. On August 21, 1999 he and Clint Walker, W1LP, made a two-way contact on 144.170 MHz over 2,954 miles, a world tropo record for two meters at the time. The ITU's current P.453-14 dates from August 2019.",
+    "## What you see on the map",
+    "Earthdar's Tropo Ducting page uses NOAA's GFS at its finest grid, 0.25 degrees. At each point it reads temperature, humidity and pressure at the surface and at the pressure levels from 1000 to 850 hPa, roughly the lowest one and a half kilometers, where most ducts live. It computes refractivity at each level and finds the steepest drop between neighboring levels.",
+    "The color shows that steepest drop. A fall of 79 units per kilometer or more is labeled extended range, shown in yellow and orange, and 157 or more is labeled ducting, shown in red. There are nine frames: the present, then every six hours out to 48 hours. Hovering gives the value and a word, and a Go to a region menu jumps to the UK, Europe, the Gulf of Mexico, Australia or Japan. The Radio Spots extra is separate: it plots amateur contacts heard in the last hour, mostly shortwave signals that bounce off the ionosphere rather than ride a duct.",
+    "## Limits and quirks",
+    "The GFS has layers about 200 to 250 meters apart, so thin ducts hugging the sea surface, called evaporation ducts, do not show. A duct also has to be deep enough for the wavelength: a thin one can carry 70 centimeters and let 2 meters pass. Forecasts can be off by a few hours or a few hundred kilometers.",
+    "Treat red as a good chance of unusual propagation, not a guarantee for your path. Terrain, antenna height and where the duct sits all matter. NTIA's reports point out that if a station is outside the duct, the effect can even hurt the link. The same bending that carries a signal can send a radar beam into the ground and produce echoes of cars and trains, which NOAA calls anomalous propagation."
   ],
   "operator": "NOAA National Centers for Environmental Prediction (GFS weather model)",
   "started": "",
@@ -20,7 +33,18 @@
     "NOAA National Centers for Environmental Prediction",
     "International Telecommunication Union, ITU-R Study Group 3"
   ],
-  "people": [],
+  "people": [
+    {
+      "name": "Paul Lieb (KH6HME)",
+      "role": "Amateur radio pioneer; built Mauna Loa beacons and set a 2-meter tropo distance record in 1999",
+      "source": "ARRL"
+    },
+    {
+      "name": "Ralph Thomas (KH6UK) and John Chambers (W6NLZ)",
+      "role": "Made the first two-meter California-Hawaii contact in 1957",
+      "source": "QST (reproduced by OK2KKW)"
+    }
+  ],
   "layers": [
     "radio-duct"
   ],
@@ -29,15 +53,39 @@
   ],
   "sources": [
     {
-      "title": "Wikipedia: Tropospheric propagation",
-      "url": "https://en.wikipedia.org/wiki/Tropospheric_propagation"
-    },
-    {
-      "title": "ITU-R P.453",
+      "title": "ITU-R P.453: The radio refractive index, its formula and refractivity data",
       "url": "https://www.itu.int/rec/R-REC-P.453/en"
     },
     {
-      "title": "NOAA EMC: GFS",
+      "title": "ITU-R P.453-9 (2003) full text",
+      "url": "https://itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.453-9-200304-S!!PDF-E.pdf"
+    },
+    {
+      "title": "NTIA Report 81-69: The Role of Elevated Ducting for Radio Service and Interference Fields",
+      "url": "https://its.ntia.gov/publications/download/81-69_ocr-1.pdf"
+    },
+    {
+      "title": "NTIA/OT Report 76-107: Anomalous Propagation and Interference Fields",
+      "url": "https://www.its.ntia.gov/publications/download/76-107.pdf"
+    },
+    {
+      "title": "Johns Hopkins APL Technical Digest: Refractive effects on radio waves (Ko)",
+      "url": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V04-N01/04-01-Ko.pdf"
+    },
+    {
+      "title": "NOAA JetStream: Radar beams",
+      "url": "https://www.noaa.gov/jetstream/radar-beams"
+    },
+    {
+      "title": "ARRL: VHF pioneer Paul Lieb, KH6HME, SK",
+      "url": "https://www.arrl.org/news/vhf-pioneer-paul-lieb-kh6hme-sk"
+    },
+    {
+      "title": "OK2KKW: The first VHF contact between W and KH6 in 1957 (QST excerpts)",
+      "url": "https://www.ok2kkw.com/kh6ku/ok1vr58eng.htm"
+    },
+    {
+      "title": "NOAA EMC: Global Forecast System",
       "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
     }
   ]

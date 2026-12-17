@@ -1,16 +1,30 @@
 {
   "slug": "wavewatch-iii-ocean-waves",
   "title": "WAVEWATCH III: forecasting the sea state",
-  "seoTitle": "WAVEWATCH III Wave Forecast Model Explained | Earthdar",
-  "description": "How NOAA's WAVEWATCH III model forecasts wave height, period and swell for every sea, and how Earthdar turns it into maps.",
-  "summary": "WAVEWATCH III is the wave model behind NOAA's global wave forecasts, driven by winds from the GFS weather model.",
+  "seoTitle": "WAVEWATCH III Wave Model: How It Works | Earthdar",
+  "description": "How NOAA's WAVEWATCH III forecasts wave height, period and swell, its history from 1944 to today, and how Earthdar maps it.",
+  "summary": "NOAA's spectral wave model tracks energy rather than single waves, and has been operational at NCEP since 2000.",
   "body": [
-    "The Waves, Swell and Surf layers on Earthdar show the height, period and direction of ocean waves for the coming days. They come from NOAA's GFS-Wave forecast, which is run with a model called WAVEWATCH III.",
-    "WAVEWATCH III is a third-generation wave model. Instead of following single waves, it solves an equation for the spectrum of the sea, meaning how much wave energy there is at each wavelength and direction. That lets it describe wind waves growing and decaying, waves bending around changes in depth and currents, and islands too small for the grid to resolve. Wind comes from the GFS weather model's data assimilation system, and the wave model is one-way coupled with the atmospheric forecast model. The spectral view is also how Earthdar can show several swell trains and local wind waves separately.",
-    "The model was developed at NOAA's National Centers for Environmental Prediction, in the spirit of an earlier model called WAM. It descends from the Delft WAVEWATCH model of the late 1980s and early 1990s and from WAVEWATCH II at NASA Goddard. Hendrik Tolman is the main author of its manuals, written in 1997, 1999 and 2009. In late 1999 it replaced the older NOAA version of WAM as NCEP's operational global wave model. Today it is a community effort, with developers from several organizations, including the US Naval Research Laboratory at Stennis, SHOM and the UK Met Office, and releases since version 6.07 in 2019 are on GitHub."
+    "Look at the open sea and you see a tangle: short, choppy ripples riding on long, slow rollers that left their storms days ago. A wave forecast has to keep all of that apart. WAVEWATCH III is the model NOAA uses for the job, and it produces the wave heights, periods and directions behind Earthdar's Waves and Swell pages.",
+    "The forecast is useful far from any shore. There are no buoys in the middle of the Southern Ocean, but a model can still tell a sailor or paddler where calm windows are likely, or tell a surfer when long-period swell is heading for a coast.",
+    "## How it works",
+    "WAVEWATCH III does not follow individual waves. It follows the wave energy spectrum, a table of how much energy the sea holds at each frequency and each direction of travel. From that table the model can recover the number most people quote: significant wave height, which NOAA's papers define as the average height of the highest third of the waves and which comes out as four times the square root of the spectrum's total energy.",
+    "The spectrum changes according to an energy-balance equation. Each component of it travels with its own speed and direction, and sources and sinks add or remove energy along the way. In WAVEWATCH III these include wind input, whitecapping and other breaking, friction against the seabed, and nonlinear interactions between components, which move energy around within the spectrum. The model can also include bending of waves by changing depth and by currents.",
+    "Its first operational version used a grid of 1 degree of latitude by 1.25 degrees of longitude, a spectrum of 25 frequencies from 0.041 to 0.42 hertz in steps of 10 percent, and 24 directions 15 degrees apart. It advanced in one-hour global time steps. The grid forced a numerical problem called the garden sprinkler effect: on a discrete spectrum, a smooth swell field falls apart into separate streaks, like the spray from a lawn sprinkler. The model uses a correction to prevent it.",
+    "Wind is the engine. In the original system, winds adjusted to a height of 10 meters came from NCEP's global analysis and forecast at 3-hour intervals. The authors of NCEP's account stress that even the best wave model cannot do well with poor winds. Since the GFS version 16 upgrade of March 22, 2021, the wave model has been coupled to the atmospheric model, with winds passing one way from the atmosphere to the waves.",
+    "## A short history",
+    "Systematic wave forecasting began with war. The first operational wave forecasts were made in 1944 to prepare for the Normandy invasion, building on work that Sverdrup and Munk published in 1946 and 1947. Their approach described the sea with a few parameters and used empirical laws for wind sea and swell. In 1956 and 1957 Gelci and colleagues pioneered the spectral method, and in July 1956 the National Weather Service received its first computer-made wave forecasts.",
+    "The next leap was in the 1980s. The NOAA Operational Wave Model, a second-generation design, went into service in 1985. The same year, a comparison called SWAMP tested nine models on simple cases, and for a hurricane wind field their maximum wave height ranged from 8 to 25 meters, exposing how little was understood. An international group, the WAM group, formed at the end of 1984 to build a third-generation model that calculated every source term directly. Its model was described in 1988, and an NCEP version replaced the older model in 1994.",
+    "NCEP began developing WAVEWATCH III in 1993, building on the Delft WAVEWATCH model and on WAVEWATCH II from NASA's Goddard center. Hendrik Tolman led its development at NCEP. It became NCEP's operational global wave model on March 9, 2000, replacing WAM. A bulletin written earlier had planned for late fall 1999, so the schedule slipped by a few months. Version 3.14 turned the code into a general framework, and development later moved to a community on GitHub, with partners including NRL Stennis, SHOM and the UK Met Office. Version 6.07, released March 21, 2019, is the latest listed on NOAA's page.",
+    "## What you see on the map",
+    "Earthdar's wave pages show NOAA's GFS-Wave forecast. A new run starts four times a day, at 00, 06, 12 and 18 UTC, and each gives a map every 3 hours out to 72 hours. The source grid is 0.25 degrees, about 28 kilometers at the equator, and we thin it to 0.5 degrees for the web.",
+    "The main map colors significant wave height from pale blue to dark red, with small lines showing direction. The wave period layer lets you tell choppy wind waves, usually 4 to 7 seconds, from swell of 12 seconds or more. The Swell layer separates the three strongest swell trains and the local wind waves, a view that is only possible because the model keeps a full spectrum. The Buoys layer adds live readings from NOAA's National Data Buoy Center, updated every 10 minutes, so you can compare the forecast with a nearby buoy.",
+    "## Limits and quirks",
+    "Significant wave height is an average. On Earthdar's own explanation, about one wave in a hundred will be nearly twice that height, and rogue waves can be larger. Near coasts the model is weakest: bays, harbors and islands smaller than a grid cell are not resolved, and our thinning to 0.5 degrees smooths narrow features such as the edge of a storm.",
+    "The model also inherits the wind forecast's mistakes, and those grow with lead time. In NCEP's 2002 comparison against buoys and satellite altimeters, WAVEWATCH III did better than WAM in the Tropics and the Southern Hemisphere and similarly at northern high latitudes, but no model is exact. Use the map for the big picture at sea and an official marine forecast for the shore."
   ],
   "operator": "NOAA National Centers for Environmental Prediction",
-  "started": "1999",
+  "started": "2000 (operational)",
   "website": {
     "name": "NOAA/NCEP: WAVEWATCH III",
     "url": "https://polar.ncep.noaa.gov/waves/wavewatch/"
@@ -26,8 +40,13 @@
   "people": [
     {
       "name": "Hendrik Tolman",
-      "role": "Main author of the WAVEWATCH III model manuals",
-      "source": "https://en.wikipedia.org/wiki/Wind_wave_model"
+      "role": "Led development of the WAVEWATCH III model and wrote its manuals",
+      "source": "NOAA/NCEP"
+    },
+    {
+      "name": "Sverdrup and Munk",
+      "role": "Authors of the 1946 and 1947 work behind the first operational wave forecasts (1944)",
+      "source": "NOAA (Tolman et al., 2002)"
     }
   ],
   "layers": [
@@ -42,16 +61,32 @@
   ],
   "sources": [
     {
-      "title": "NOAA/NCEP: WAVEWATCH III",
+      "title": "NOAA/NCEP: WAVEWATCH III model description",
       "url": "https://polar.ncep.noaa.gov/waves/wavewatch/"
     },
     {
-      "title": "Wikipedia: Wind wave model",
-      "url": "https://en.wikipedia.org/wiki/Wind_wave_model"
+      "title": "Tolman et al. (2002): Development and implementation of wind-generated ocean surface wave models at NCEP",
+      "url": "https://polar.ncep.noaa.gov/mmab/papers/tn208/OMB208.pdf"
     },
     {
-      "title": "Web search results on the NCEP WAVEWATCH III model description",
-      "url": "https://polar.ncep.noaa.gov/waves/Model_Description.pdf"
+      "title": "NCEP Technical Procedures Bulletin: NOAA WAVEWATCH III (NWW3)",
+      "url": "https://polar.ncep.noaa.gov/mmab/tpbs/obsolete.tpbs/nww3tpb/nww3tpb.html"
+    },
+    {
+      "title": "NOAA EMC: GFS implementations",
+      "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs/implementations.php"
+    },
+    {
+      "title": "NOAA EMC: Global Forecast System",
+      "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
+    },
+    {
+      "title": "Janssen (2007), ECMWF Technical Memorandum 529: Progress in ocean wave forecasting",
+      "url": "https://www.ecmwf.int/sites/default/files/elibrary/2007/10244-progress-ocean-wave-forecasting.pdf"
+    },
+    {
+      "title": "Wikipedia: Wind wave model (pointer to primary sources)",
+      "url": "https://en.wikipedia.org/wiki/Wind_wave_model"
     }
   ]
 }

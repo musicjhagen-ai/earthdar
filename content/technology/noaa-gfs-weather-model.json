@@ -1,14 +1,27 @@
 {
-  "title": "NOAA GFS Weather Model",
-  "seoTitle": "NOAA GFS Weather Model Explained | Earthdar",
-  "description": "The Global Forecast System is NOAA's free global weather model. It drives Earthdar's wind, temperature, rain and pressure forecast maps.",
-  "summary": "The GFS is NOAA's global weather model, run four times a day with forecasts up to 16 days ahead.",
+  "title": "NOAA GFS: the global weather model behind the forecast maps",
+  "seoTitle": "NOAA GFS Weather Model: How It Works | Earthdar",
+  "description": "How NOAA's Global Forecast System predicts wind, temperature, pressure and rain, its history since 1922, and how Earthdar uses it.",
+  "summary": "A look inside NOAA's global weather model, from Richardson's hand calculation to today's 127-layer forecasts.",
   "body": [
-    "A weather model is a computer simulation of the atmosphere. The Global Forecast System, or GFS, is the main American one, run by NOAA's National Centers for Environmental Prediction, with the Environmental Modeling Center maintaining it.",
-    "It starts from a picture of today's atmosphere, built by the Global Data Assimilation System, which blends observations into a 4D hybrid ensemble-variational analysis. It then calculates how winds, temperature, moisture and pressure will change. NOAA says it runs four times a day with 127 vertical layers, forecasts up to 16 days, and gives hourly output for the first 120 hours and 3-hourly after that. NOAA's page gives a grid spacing of about 13 km.",
-    "On June 12, 2019, the model moved to the FV3 dynamical core from the Geophysical Fluid Dynamics Laboratory (GFS v15), and GFS v16 followed on March 22, 2021, coupled with a global wave model. The GFS also seeds other NCEP regional, ocean and wave systems.",
-    "Because GFS data is in the public domain, many companies and agencies around the world build forecasts from it. It is also the basis of the ensemble system GEFS, which runs many slightly different versions of the forecast to show uncertainty.",
-    "Earthdar's forecast layers, such as wind, temperature, pressure, cloud cover and rain, are drawn from GFS output."
+    "Every forecast map starts as the answer to a very large arithmetic problem. The Global Forecast System, or GFS, is the American global weather model: a program that takes a snapshot of the whole atmosphere and steps it forward in time to predict wind, temperature, pressure, cloud and rain over the entire planet. NOAA's National Centers for Environmental Prediction runs it, and its Environmental Modeling Center documents the model.",
+    "It matters well beyond its own charts. NOAA says the GFS supplies starting and boundary conditions to other NCEP regional, ocean and wave forecast systems, and an AMS history of the model notes that most of NCEP's other forecast systems depend on its fields. Several of Earthdar's forecast layers are drawn from it.",
+    "## How it works",
+    "A forecast has two halves. The first is the analysis, because nobody can measure the air at every point. NOAA's Global Data Assimilation System blends observations into a best estimate of the present atmosphere, using a method called 4D hybrid ensemble-variational assimilation. NCEP moved to that four-dimensional scheme on May 11, 2016, replacing a three-dimensional one. The resulting analysis becomes the starting state for the forecast.",
+    "The second half is the forecast model, which cuts the atmosphere into a three-dimensional lattice and calculates how each cell changes as time advances. Today's GFS has horizontal spacing of roughly 13 kilometers. Since March 22, 2021 it has used 127 vertical layers, up from 64, and its top reaches about 80 kilometers, the mesopause. It runs four times a day and looks up to 16 days ahead, with output every hour for the first 120 hours and every 3 hours for days 5 to 16.",
+    "The part of the code that moves air, heat and moisture around is called the dynamical core. The GFS uses FV3, short for Finite-Volume Cubed-Sphere, developed at NOAA's Geophysical Fluid Dynamics Laboratory in Princeton, New Jersey. It replaced the older spectral core in June 2019. When it adopted FV3, the first version kept the physics of its predecessor, apart from swapping in the GFDL microphysics scheme for the Zhao-Carr one. The 2021 version also added coupling to the WAVEWATCH III ocean wave model.",
+    "Finer grids are costly. NOAA's page shows a test of a coupled system at about 3 kilometers with 127 layers, which used 233 compute nodes and took about 40,000 seconds to produce each 24 hours of forecast.",
+    "## A short history",
+    "The idea is older than computers. In 1904 Vilhelm Bjerknes proposed that the weather could be forecast by solving the equations of physics. Lewis Fry Richardson tried it by hand and published the attempt in 1922 as Weather Prediction by Numerical Process. It took him more than six weeks to compute a six-hour forecast for central Europe, and the result was absurd: a pressure change of 145 hPa in six hours. Peter Lynch later traced the error to imbalance in the starting winds. Richardson also pictured a hall with 64,000 human calculators.",
+    "Electronic computers made it practical. In Peter Lynch's account of the ENIAC runs, five meteorologists, Jule Charney, Ragnar Fjørtoft, John Freeman, George Platzman and Joseph Smagorinsky, arrived at Aberdeen, Maryland, on March 5, 1950, to use the ENIAC. Over 33 days and nights they produced four 24-hour forecasts, working with a grid of 270 points about 700 kilometers apart. A 24-hour forecast took about 24 hours of computing. The Joint Numerical Weather Prediction Unit, set up by the Weather Bureau, Air Force and Navy on July 1, 1954, was issuing forecasts twice a day on an IBM 701 by mid-1955.",
+    "The first global model at NMC, NCEP's predecessor, became operational in 1974. Joseph Sela began spectral modeling there in 1975, and a global spectral model with 12 layers and a resolution equal to about 375 kilometers entered use in August 1980. In 2002 the model that had run as AVN was renamed the Global Forecast System. On January 14, 2015 its resolution rose from about 27 to about 13 kilometers.",
+    "NOAA announced on July 27, 2016 that FV3 would power its next global model. The FV3-based GFS version 15 went operational on June 12, 2019, and version 16 followed on March 22, 2021.",
+    "## What you see on the map",
+    "Earthdar's forecast pages are built from GFS output, rebuilt about every 6 hours as each new run arrives. The wind map follows the wind at 10 meters above ground, drawn as moving particles, in 3-hour steps for the next 72 hours on a grid of about 1 degree. The temperature map shows air at 2 meters on a half-degree grid of around 55 kilometers, and corrects the value you click for the height of the ground at that spot.",
+    "The pressure map shows sea-level pressure with isobars every 4 hPa and marks highs and lows. The cloud map shows the percent of sky the model expects to be covered. It reads the 0.25-degree output and keeps every other point, so each cell is about 55 kilometers wide. Because clouds are computed rather than photographed, the layer also works at night. Rain forecasts come from the same model, and the wind and cloud pages let you switch the source to ECMWF or the German ICON model when their files are available.",
+    "## Limits and quirks",
+    "A model sees each grid cell as one averaged place. Earthdar's own pages note that sea breezes, valley winds, mountain funnels and thunderstorm gusts get smoothed out, that cities are warmer at night than the model knows, and that cold air pooling in a valley can make the floor many degrees colder than the forecast. Our maps are also coarser than the native 13-kilometer model, which makes narrow features look softer.",
+    "Accuracy falls with time. NOAA's education pages put a five-day forecast at about 90 percent accuracy, a seven-day at about 80 percent, and a ten-day or longer forecast at about half. Richardson's failure still holds a lesson: small errors in the starting state spoil what follows. NOAA also notes that averaging many slightly different forecasts, the ensemble approach, can extend useful skill to about two weeks and shows how uncertain a forecast is. Treat the maps as a pattern guide, and use official warnings for decisions."
   ],
   "operator": "NOAA National Centers for Environmental Prediction",
   "started": "2019 (FV3 version)",
@@ -39,14 +52,75 @@
   ],
   "sources": [
     {
-      "title": "NOAA EMC: GFS",
+      "title": "NOAA EMC: Global Forecast System",
       "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
     },
     {
-      "title": "Global Forecast System (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Global_Forecast_System"
+      "title": "NOAA EMC: GFS implementations",
+      "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs/implementations.php"
+    },
+    {
+      "title": "NOAA EMC: Global model history table",
+      "url": "https://www.emc.ncep.noaa.gov/emc/pages/model_history/modeltables/globalModels.php"
+    },
+    {
+      "title": "NOAA EMC: GFS/GDAS changes since 1991",
+      "url": "https://www.emc.ncep.noaa.gov/gmb/STATS/html/model_changes.html"
+    },
+    {
+      "title": "NOAA EMC: GFS documentation and version dashboard",
+      "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs/documentation.php"
+    },
+    {
+      "title": "NOAA: NOAA to develop new global weather model",
+      "url": "https://www.noaa.gov/noaa-develop-new-global-weather-model"
+    },
+    {
+      "title": "NOAA Voluntary Observing Ships: The History of Numerical Weather Prediction",
+      "url": "https://vos.noaa.gov/MWL/dec_07/weatherprediction.shtml"
+    },
+    {
+      "title": "AMS (2019): A history of the NCEP Global Forecast System",
+      "url": "https://ams.confex.com/ams/2019Annual/webprogram/Manuscript/Paper350196/technotegfsh.pdf"
+    },
+    {
+      "title": "Lynch (2008), BAMS: The ENIAC Forecasts, a Recreation",
+      "url": "https://maths.ucd.ie/~plynch/Publications/BAMS-ENIAC.pdf"
+    },
+    {
+      "title": "Lynch (2007), Journal of Computational Physics: The origins of computer weather prediction and climate modeling",
+      "url": "https://maths.ucd.ie/~plynch/Publications/JCP.pdf"
+    },
+    {
+      "title": "Met Office: Celebrating Lewis Fry Richardson and his legacy",
+      "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/celebrating-100-years-of-scientific-forecasting"
+    },
+    {
+      "title": "NOAA NESDIS: How reliable are weather forecasts?",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/weather-forecasting/how-reliable-are-weather-forecasts"
     }
   ],
   "slug": "noaa-gfs-weather-model",
-  "people": []
+  "people": [
+    {
+      "name": "Lewis Fry Richardson",
+      "role": "Computed a six-hour forecast by hand and published it in 1922",
+      "source": "Met Office"
+    },
+    {
+      "name": "Vilhelm Bjerknes",
+      "role": "Proposed in 1904 that the weather could be forecast by solving physical equations",
+      "source": "NOAA"
+    },
+    {
+      "name": "Jule Charney",
+      "role": "Led the group that made the first ENIAC computer forecasts in 1950",
+      "source": "AMS (Lynch)"
+    },
+    {
+      "name": "Joseph Sela",
+      "role": "Began spectral modeling at NMC in 1975, leading to the 1980 global spectral model",
+      "source": "AMS"
+    }
+  ]
 }

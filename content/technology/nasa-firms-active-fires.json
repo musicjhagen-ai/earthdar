@@ -1,14 +1,29 @@
 {
   "slug": "nasa-firms-active-fires",
   "title": "Satellite Fire Detection (NASA FIRMS)",
-  "seoTitle": "Satellite Fire Detection: NASA FIRMS | Earthdar",
-  "description": "How satellites spot wildfires as heat anomalies, what MODIS and VIIRS see, and how NASA FIRMS delivers the data. Plain-English guide for curious readers.",
-  "summary": "Orbiting sensors flag unusually hot pixels, and NASA's FIRMS passes them on within hours.",
+  "seoTitle": "NASA FIRMS: How Satellites Detect Wildfires | Earthdar",
+  "description": "How satellites spot fires as heat anomalies, what MODIS and VIIRS see, how NASA FIRMS delivers hotspots, and where the method falls short.",
+  "summary": "FIRMS turns thermal readings from polar-orbiting satellites into a global hotspot feed, usually within hours.",
   "body": [
-    "Fire shows up from orbit as heat. Satellite sensors look in thermal infrared for what scientists call thermal anomalies: any sufficiently intense heat source inside a pixel. Most are vegetation fires, but some are volcanoes, gas flares, or industrial sites, and the near-real-time MODIS and VIIRS data do not tell these apart.",
-    "Two instruments do most of the work. MODIS, on NASA's Terra and Aqua satellites, sees in 1 km pixels. VIIRS, on Suomi NPP, NOAA-20, and NOAA-21, sees in 375 m pixels, so it can find smaller fires and place them more precisely. A dot on the map marks the center of a pixel that contains at least one hotspot, not the exact flames.",
-    "NASA's Fire Information for Resource Management System (FIRMS) distributes these detections through maps, downloads, web services, and email alerts. NASA says global data arrive within 3 hours of the satellite observation, and in real time for the U.S. and Canada. FIRMS was originally developed at the University of Maryland with funding from NASA's Applied Sciences Program and the UN Food and Agriculture Organization, and it moved to NASA's LANCE near-real-time system in 2012.",
-    "Earthdar's fire maps use FIRMS hotspots and NASA GIBS imagery, and the Fire Perimeters page adds official boundaries for large U.S. fires."
+    "From orbit, a fire is a pixel that is unusually hot. Sensors that look in the thermal infrared compare each pixel with its neighbors and flag any pixel holding a heat source far above its surroundings, which scientists call a thermal anomaly. Most flagged pixels are vegetation fires, but volcanoes, gas flares and industrial sites send the same signal, and the near-real-time MODIS and VIIRS data do not tell them apart.",
+    "NASA's Fire Information for Resource Management System (FIRMS) collects these detections and distributes them as maps, email alerts, downloads and web services. NASA says global detections arrive within 3 hours of the satellite observation, and in real time for the U.S. and Canada. A 2019 NASA paper counted users in over 160 countries.",
+    "## How it works",
+    "MODIS fire detection rests on a contextual algorithm that exploits how strongly fires radiate mid-infrared light. It sorts every pixel into one of six classes: missing data, cloud, water, non-fire, fire or unknown. For each candidate land pixel it estimates how the pixel would look without fire, using valid neighbors in a surrounding window. Then it checks whether the 4-micrometer brightness temperature, and the gap between the 4- and 11-micrometer temperatures, stand well above that background. Extra tests reject look-alikes from sun glint, desert edges, water-mask errors and small forest clearings.",
+    "The MODIS team says the instrument routinely detects flaming and smoldering fires of about 1,000 square meters inside its 1 kilometer pixels. In very good conditions it can find fires a tenth of that size, and in rare pristine conditions even flaming fires near 50 square meters. Each detection also carries a confidence from 0 to 100 percent, grouped as low (under 30), nominal (30 to 80) or high (80 and above).",
+    "VIIRS, flown on Suomi NPP, NOAA-20 and NOAA-21, adds a sharper product. Its 375 meter fire algorithm uses five 375 meter channels plus one 750 meter thermal channel called M13, and follows the MODIS method with extra tests for the finer pixels. NASA's VIIRS land team says it responds to smaller fires than 1 kilometer products do and maps the outlines of large fires better. A companion 750 meter product copies the MODIS Collection 6 algorithm so the long record stays continuous.",
+    "Orbits set the rhythm. Suomi NPP crosses near 1:30 a.m. and p.m., so the VIIRS fire record covers the globe roughly every 12 hours or less. NOAA-21 flies half an orbit, about 50 minutes, ahead of NOAA-20, with Suomi NPP between them, and together the three give complete global coverage twice a day. Geostationary imagers fill in the time dimension: NOAA's GOES imager has a 3.9 micrometer band that NOAA calls particularly useful for fire, and FIRMS announced geostationary fire detections on June 25, 2024.",
+    "## A short history",
+    "The story starts with MODIS. NASA's Terra satellite launched on December 18, 1999, and its MODIS instrument began collecting data in February 2000, though crosstalk and calibration problems lasted until early November 2000, which is why some fire products begin then. Aqua, with a second MODIS, launched on May 4, 2002. NASA sources differ on whether it was 2006 or 2007, but the University of Maryland developed FIRMS, funded by the UN Food and Agriculture Organization and NASA's Applied Sciences Program.",
+    "VIIRS arrived next. Suomi NPP launched on October 28, 2011, and the VIIRS fire collection is available from January 19, 2012. That same year FIRMS was folded into NASA's LANCE system for near-real-time data. In 2014, Wilfrid Schroeder and colleagues published the algorithm for the 375 meter VIIRS fire product. NOAA-20, then called JPSS-1, launched on a Delta II from Vandenberg on November 18, 2017. NOAA funds and manages that satellite program, while NASA builds the instruments and spacecraft and launches them, and JPSS-1 carried five instruments.",
+    "Hardware has had its bad days. On August 16, 2020, a failure of Aqua's formatter-multiplexer unit interrupted regular science data for about two weeks, and ground stations around the world used direct-broadcast signals to rebuild a limited set of Aqua products. FIRMS US/Canada, a joint effort with the USDA Forest Service, announced a prototype on January 9, 2021. NOAA-21 launched on November 10, 2022 and was declared fully operational in a NOAA article dated November 8, 2023, and FIRMS announced its VIIRS fire data on February 8, 2024.",
+    "Other additions followed, each announced on the FIRMS news pages: geostationary fire detections on June 25, 2024, and on February 28, 2025 a layer of static thermal anomalies to help separate vegetation fires from other heat sources. On November 17, 2026, NASA announced that Terra's science data collection was to end on December 1, 2026, ending Terra's part of the MODIS record.",
+    "## What you see on the map",
+    "Earthdar's wildfire map draws its dots from FIRMS, using the VIIRS sensors on NOAA-20 and NOAA-21, with pixels about 375 meters across. A dot marks the center of a pixel that holds at least one hotspot, not the exact flames. Color shows fire radiative power in megawatts: yellow is small, red is stronger, and the darkest red marks fires of 300 megawatts or more. The legend starts at 5 megawatts, and values above 80 usually mean flames running through a lot of fuel. Clicking a dot shows its power, when it was seen and which satellite saw it.",
+    "By default the map shows the last 24 hours of detections, and you can narrow it to 3 or 12 hours. Earthdar rebuilds the dot data every hour, and your browser checks again every 15 minutes. Switching the source to GOES East or GOES West gives a fire temperature picture that refreshes about every 10 minutes, roughly an hour behind real time. In the United States, the Fire Perimeters layer adds boundaries for fires of 10 acres or more, checked every 15 minutes.",
+    "## Limits and quirks",
+    "A polar-orbiting satellite sees any given spot only a couple of times a day, so a fire that starts and burns out between passes can be missed. Cloud, thick smoke and tree canopy can hide a fire completely, and the MODIS team judges that burning under a canopy is probably detected very rarely. Fires in unexposed coal seams generally cannot be detected at all.",
+    "A hotspot is a heat detection, not a measurement of the fire's size, and one large fire often produces many dots. The satellites cannot separate a wildfire from a prescribed burn, a gas flare or an industrial furnace, so a steady dot in the same place every day may well be a factory. Early MODIS data also produced false alarms in small rainforest clearings in the Amazon, which later versions reduced with an extra test.",
+    "Finally, speed has a cost. The Google Earth Engine catalog notes that near-real-time data are not considered science quality. Instruments age, too: NASA cites aging systems and a drifting orbit as reasons Terra's science collection was to end on December 1, 2026. For evacuation orders and smoke advice, follow your local fire service, not a satellite map."
   ],
   "operator": "NASA (LANCE)",
   "started": "2012 (at NASA LANCE)",
@@ -23,7 +38,28 @@
     "UN Food and Agriculture Organization",
     "NOAA"
   ],
-  "people": [],
+  "people": [
+    {
+      "name": "Louis Giglio",
+      "role": "University of Maryland scientist and lead author of the MODIS active fire user guide",
+      "source": "NASA LP DAAC"
+    },
+    {
+      "name": "Wilfrid Schroeder",
+      "role": "NOAA scientist; first author of the VIIRS 375 m fire algorithm paper and contact for MODIS fire validation",
+      "source": "NASA LP DAAC"
+    },
+    {
+      "name": "Christopher Justice",
+      "role": "University of Maryland scientist and co-author of the MODIS active fire user guide",
+      "source": "NASA LP DAAC"
+    },
+    {
+      "name": "Diane Davies",
+      "role": "First author of the 2019 NASA paper on FIRMS",
+      "source": "NASA NTRS"
+    }
+  ],
   "layers": [
     "fires",
     "fire-detections",
@@ -34,16 +70,52 @@
   ],
   "sources": [
     {
-      "title": "FIRMS (NASA)",
+      "title": "NASA FIRMS",
       "url": "https://firms.modaps.eosdis.nasa.gov/"
     },
     {
-      "title": "Fire Information for Resource Management System (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Fire_Information_for_Resource_Management_System"
+      "title": "MODIS Collection 6 and 6.1 Active Fire Product User Guide",
+      "url": "https://lpdaac.usgs.gov/documents/1005/MOD14_User_Guide_V61.pdf"
     },
     {
-      "title": "Visible Infrared Imaging Radiometer Suite (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Visible_Infrared_Imaging_Radiometer_Suite"
+      "title": "NASA NTRS: FIRMS Near Real-Time Global Fire Monitoring Using MODIS and VIIRS",
+      "url": "https://ntrs.nasa.gov/citations/20190032007"
+    },
+    {
+      "title": "NASA Earthdata Wiki: FIRMS",
+      "url": "https://wiki.earthdata.nasa.gov/spaces/FIRMS/pages/32079892/Fire+Information+for+Resource+Management+System+FIRMS"
+    },
+    {
+      "title": "NASA VIIRS Land Team: Active Fire Products",
+      "url": "https://viirsland.gsfc.nasa.gov/Products/NASA/FireESDR.html"
+    },
+    {
+      "title": "NASA: NASA Launches NOAA Weather Satellite (JPSS-1)",
+      "url": "https://www.nasa.gov/news-release/nasa-launches-noaa-weather-satellite-aboard-united-launch-alliance-rocket-to-improve-forecasts/"
+    },
+    {
+      "title": "NASA Science: Suomi NPP",
+      "url": "https://science.nasa.gov/mission/suomi-npp"
+    },
+    {
+      "title": "NESDIS: NOAA-21 Operational",
+      "url": "https://www.nesdis.noaa.gov/news/noaa-21-operational"
+    },
+    {
+      "title": "NASA Science: NASA's Terra Mission to End",
+      "url": "https://science.nasa.gov/blogs/science-news/2026/11/17/nasas-terra-mission-to-end/"
+    },
+    {
+      "title": "NESDIS: Advanced Baseline Imager (ABI)",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/advanced-baseline-imager-abi"
+    },
+    {
+      "title": "Google Earth Engine: FIRMS dataset",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/FIRMS"
+    },
+    {
+      "title": "UMD: The New VIIRS 375 m Active Fire Detection Data Product (Schroeder et al. 2014)",
+      "url": "https://geog.umd.edu/node/10891"
     }
   ]
 }

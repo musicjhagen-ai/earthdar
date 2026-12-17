@@ -1,13 +1,29 @@
 {
   "title": "GOES-R Weather Satellites",
-  "seoTitle": "GOES-R Weather Satellites: GOES-19 and 18 | Earthdar",
-  "description": "The GOES-R series gives the Americas a new weather picture every 10 minutes, plus lightning mapping. Learn how GOES-19 and GOES-18 work.",
-  "summary": "The GOES-R satellites hover over the Americas and photograph the weather every few minutes, with a lightning mapper on board.",
+  "seoTitle": "GOES-R Satellites: History and How They Work | Earthdar",
+  "description": "A deep dive into NOAA's GOES-R satellites: the 16-band imager, the lightning mapper, 50 years of GOES history, and how Earthdar uses them.",
+  "summary": "Four NOAA satellites turned a weather picture every 10 minutes into routine for the Americas.",
   "body": [
-    "The GOES-R series are NOAA weather satellites in geostationary orbit, which means they stay fixed above one spot on the equator while watching the same part of Earth. GOES-19 sits at 75 degrees west as GOES-East, and GOES-18 at 137 degrees west as GOES-West.",
-    "The main camera is the Advanced Baseline Imager, with 16 bands: 2 visible, 4 near-infrared and 10 infrared. NESDIS says it captures a full-disk image every 10 minutes, the continental U.S. every 5 minutes, and smaller areas every 30 to 60 seconds. Infrared bands show cloud-top temperatures day and night. The Geostationary Lightning Mapper is a single-channel near-infrared detector at 777.4 nm with a 2 millisecond frame rate. It sees flashes from in-cloud, cloud-to-cloud and cloud-to-ground lightning, at about 8 km resolution at nadir.",
-    "NOAA operates the system through NESDIS, while NASA oversees procurement, design and manufacture. Lockheed Martin built the satellites. GOES-16, launched on November 19, 2016, was the first. GOES-19, the last of the series, launched on June 25, 2024 and became GOES-East on April 7, 2025, replacing GOES-16.",
-    "Earthdar's Satellite and Infrared layers use GOES imagery over the Americas, and its lightning data is decoded from GLM files that NOAA publishes openly."
+    "The GOES-R series is a set of four NOAA weather satellites that fly in geostationary orbit, about 22,236 miles above the equator. At that height a satellite circles the planet once a day, matching Earth's spin, so it seems to hang over one spot and can stare at the same hemisphere without a break. Today GOES-19 works as GOES-East at about 75 degrees west, and GOES-18 works as GOES-West at about 137 degrees west.",
+    "Forecasters lean on them for the first signs of thunderstorm growth, for hurricanes taking shape, and for wildfires, fog and volcanic eruptions. NOAA says GOES-19 will help keep the roughly one billion people of the Americas safe into the 2030s. The constant, repeating view is the point: one image shows where the clouds are, but a sequence every few minutes shows where they are heading.",
+    "## How it works",
+    "The main camera is the Advanced Baseline Imager (ABI). It records 16 bands of light: two visible, four near-infrared and ten infrared. The visible bands give the familiar daytime photograph. The infrared bands sense heat, so they keep working through the night and show cloud-top temperatures. NOAA calls the 3.9 micrometer band particularly useful for finding fire, because it responds to the hottest part of a pixel, and notes that the bands can tell dust, ash, cloud and smoke apart, which older aerosol products blended together.",
+    "Timing is the other big change. The imager delivers a full-disk picture every 10 minutes, the continental United States every 5 minutes, and one or two smaller zones every 30 to 60 seconds. NOAA describes the ABI, compared with the instruments on earlier GOES satellites, as having three times the channels, four times the resolution and a scan five times faster.",
+    "The Geostationary Lightning Mapper (GLM) is a different kind of instrument. It is a single-channel near-infrared camera tuned to 777.4 nanometers, with a 1372 by 1300 pixel detector that takes a frame every 2 milliseconds, about 500 a second. A pixel is about 8 kilometers wide directly below the satellite and 14 kilometers at the edge of its view. NOAA says it sees in-cloud, cloud-to-cloud and cloud-to-ground flashes, catches 70 to 90 percent of them day and night, and refreshes its lightning maps every 20 to 60 seconds.",
+    "GOES-19 also carries space weather instruments, including CCOR-1, a coronagraph that blocks the Sun's glare so the faint outer atmosphere can be seen. NOAA calls it the first coronagraph designed for operational space weather forecasts, able to deliver images of coronal mass ejections in as little as 15 minutes. The work is shared: NOAA operates the satellites through an office it shares with NASA, NASA's Goddard center oversaw buying the spacecraft and instruments, Lockheed Martin designs and builds the satellites, and L3Harris built the ABI.",
+    "## A short history",
+    "Geostationary weather watching began as an experiment. From December 7, 1966 to May 30, 1974, NASA launched six Applications Technology Satellites to test the idea, and a spin-scan camera developed by Verner Suomi and colleagues produced full-disk pictures of Earth from that high orbit.",
+    "SMS-1, launched in 1974, became the first operational weather satellite to work from geostationary orbit, and SMS-2 followed in 1975. The first satellite with the GOES name launched on October 16, 1975, and returned its first image on October 25. Those early spinning spacecraft saw Earth only about 10 percent of the time. GOES-8, launched on April 13, 1994, was the first three-axis stabilized model, which allowed continuous viewing, and GOES-13, launched on May 24, 2006, opened the N-P generation.",
+    "The R series began with GOES-R on November 19, 2016. It was renamed GOES-16 after reaching geostationary orbit on November 29, and NOAA declared it GOES-East at 75.2 degrees west on December 18, 2017. On September 20, 2017, its 30-second data helped track Hurricane Maria's landfall in Puerto Rico after the local radar failed.",
+    "GOES-17, launched as GOES-S on March 1, 2018, became GOES-West on February 12, 2019. In 2018, during testing, scientists found that its loop heat pipes, which carry heat from the imager's electronics to a radiator, were not working as designed. The detectors could not stay at their target temperatures under some orbital conditions, and some infrared imagery was lost. Investigators most likely traced it to debris blocking coolant flow. GOES-18, launched on March 1, 2022, uses a simpler design without the debris-prone filters, and it began supplying GOES-West imagery on August 1, 2022, during an interleaved test period. NOAA declared it the operational GOES-West on January 4, 2023.",
+    "The last satellite, GOES-U, lifted off on a Falcon Heavy from Florida on June 25, 2024. It reached geostationary orbit on July 7, 2024, when it was renamed GOES-19, and on April 7, 2025 it replaced GOES-16 as the operational GOES-East. GOES-16 now serves as the primary backup.",
+    "## What you see on the map",
+    "On the Satellite page, the Americas and Pacific tabs show GOES GeoColor, a natural-color picture that blends visible light by day with infrared at night. GOES-East feeds the Americas and the Atlantic, and GOES-West feeds the eastern Pacific. A new frame arrives about every 10 minutes, and a loop of 12 frames covers roughly two hours.",
+    "The images reach the map through NASA GIBS, which adds delay, so the newest frame is typically about an hour old. The Infrared page shows the cloud-top temperature version of the same scene. Lightning on the map is decoded from GLM files that NOAA publishes openly, and the wildfire page can switch its source to GOES East or GOES West for a fire temperature picture that refreshes about every 10 minutes, also roughly an hour behind real time.",
+    "## Limits and quirks",
+    "A geostationary satellite sees cloud tops. It cannot tell whether rain reaches the ground, how hard the wind blows, or how cold the air is beside you, and a clear-looking sky can still hide fog or low cloud under thin high cloud. Near the edge of each disc, toward the poles, the view is stretched and blurry because the satellite looks at the surface at a low angle.",
+    "The lightning mapper has limits of its own. Each pixel spans 8 to 14 kilometers, so a flash is placed within a cell instead of at a point, coverage reaches only to 52 degrees north, and NOAA puts detection at 70 to 90 percent of flashes. For fire, the pixels are far larger than those of polar-orbiting sensors, so a small fire may not show even though a large one can be watched growing through an afternoon.",
+    "Hardware and roles also change. GOES-17's cooling fault shows that an instrument can lose part of its spectrum after launch, and GOES-16 went from GOES-East to primary backup in 2025, so the same orbital slot can be held by different spacecraft over the years."
   ],
   "operator": "NOAA (NESDIS), with NASA",
   "started": "2016",
@@ -31,18 +47,52 @@
   ],
   "sources": [
     {
-      "title": "Geostationary Operational Environmental Satellite (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Geostationary_Operational_Environmental_Satellite"
-    },
-    {
-      "title": "NESDIS: Advanced Baseline Imager",
+      "title": "NESDIS: Advanced Baseline Imager (ABI)",
       "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/advanced-baseline-imager-abi"
     },
     {
-      "title": "NESDIS: Geostationary Lightning Mapper",
+      "title": "NESDIS: Geostationary Lightning Mapper (GLM)",
       "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/geostationary-lightning-mapper-glm"
+    },
+    {
+      "title": "NESDIS: GOES-R Series Transition to Operations",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/goes-r-series-transition-operations"
+    },
+    {
+      "title": "NESDIS: Celebrating 50 Years of GOES",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/celebrating-50-years-of-goes"
+    },
+    {
+      "title": "NESDIS: History of GOES",
+      "url": "https://www.nesdis.noaa.gov/our-satellites/related-information/history-of-noaa-satellites/goes-history"
+    },
+    {
+      "title": "NASA: Sentinels in the Sky, 50 Years of GOES",
+      "url": "https://science.nasa.gov/science-research/earth-science/sentinels-in-the-sky-50-years-of-goes-satellite-observations/"
+    },
+    {
+      "title": "NESDIS: NOAA's GOES-U Satellite One Year Later",
+      "url": "https://www.nesdis.noaa.gov/news/noaas-goes-u-satellite-one-year-later"
+    },
+    {
+      "title": "NASA: NASA, SpaceX Launch NOAA's Latest Weather Satellite",
+      "url": "https://www.nasa.gov/news-release/nasa-spacex-launch-noaas-latest-weather-satellite/"
+    },
+    {
+      "title": "NESDIS: GOES-18 Mission Overview",
+      "url": "https://www.nesdis.noaa.gov/current-satellite-missions/goes-18/goes-18-mission-overview"
+    },
+    {
+      "title": "CIMSS Satellite Blog: GOES-18 is serving as GOES-West",
+      "url": "https://cimss.ssec.wisc.edu/satellite-blog/archives/47422"
     }
   ],
   "slug": "goes-r-satellites",
-  "people": []
+  "people": [
+    {
+      "name": "Verner Suomi",
+      "role": "Developed, with colleagues, the spin-scan camera behind early full-disk Earth images from geosynchronous orbit",
+      "source": "NASA"
+    }
+  ]
 }

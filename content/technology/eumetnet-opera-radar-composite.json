@@ -1,13 +1,29 @@
 {
-  "title": "OPERA European Radar Composite",
-  "seoTitle": "OPERA: The European Radar Composite | Earthdar",
-  "description": "OPERA, run by EUMETNET, merges national weather radars across Europe into shared composites of reflectivity and rain rate. Here is how it works.",
-  "summary": "OPERA joins the weather radars of many European countries into common maps of reflectivity and rain rate.",
+  "title": "OPERA: Europe's Shared Weather Radar Composite",
+  "seoTitle": "OPERA: Europe's Shared Radar Composite | Earthdar",
+  "description": "OPERA pools the weather radars of about 30 European weather services into shared maps of reflectivity and rain rate. Its history, methods and limits.",
+  "summary": "Europe's national weather services pool about 200 radars of mixed age and type into continent-wide rain maps.",
   "body": [
-    "Weather does not stop at borders, so Europe's weather services share their radar data. The programme that organizes this is OPERA, part of the observations work of EUMETNET, the network of European meteorological services.",
-    "Each country runs its own radars, and OPERA brings their data together on a common footing. Its data format, called ODIM, is documented in versions from 2.01 onward, with 2.42 the latest listed on the EUMETNET page. From the shared data OPERA builds composite products. CIRRUS is a 5-minute composite of maximum reflectivity on a 1 km grid, meant for current weather, severe weather alerts and aviation. NIMBUS provides instantaneous rain rate and 1-hour accumulation, plus quality-controlled volume data for weather models. CUMULUS and STRATUS form the real-time data hub that delivers incoming data to members.",
-    "The programme has gone through phases, from OPERA 3 (2007 to 2012) through OPERA 6 (2024 to 2028). Its data center, called ODYSSEY, was gradually upgraded between 2019 and 2023. According to EUMETNET, CUMULUS and STRATUS became operational in mid-2021, CIRRUS in early 2024 and NIMBUS in mid-2024.",
-    "On Earthdar, the European part of the radar map comes from the OPERA composite, passed along by the LibreWXR service, which lists EUMETNET OPERA among its radar sources."
+    "A storm crossing Europe passes through many countries in a few hours, and each country runs its own weather radars. OPERA, the Operational Program for Exchange of Weather Radar Information, is the project through which the continent's weather services pool those radars. It belongs to the observations work of EUMETNET, the network of European meteorological services.",
+    "A 2014 overview by Asko Huuskonen, Elena Saltikoff and Iwan Holleman put the European network at more than 200 radars in over 30 countries, with a density roughly double that of the U.S. NEXRAD network, and stressed that the radars differ in hardware, frequency and scanning strategy. The pooled data have practical uses. The OPERA team's own 2019 paper lists them as input for forecast models at centers such as ECMWF and Météo-France, for flood-hazard assessment with the European Flood Awareness System, and even for mapping bird migration across the continent.",
+    "## How it works",
+    "The raw material is a very mixed fleet. In January 2019 OPERA had 30 members and its database listed 200 operational radars, of which 164 in 25 countries were exchanged regularly. Of the 200, 163 work in C-band, 29 in S-band and 8 in X-band, 71 date from the 20th century, and the oldest and newest are more than 40 years apart. That diversity is why a shared data format matters. Members trade files in ODIM, a format built on HDF5, and its versions run from 2.01 up to 2.42 in 2025.",
+    "Turning many radars into one picture takes quality control. The 2019 paper describes three checks: a filter that removes anomalous echoes, a clutter filter that accumulates how often a pixel shows an echo, and a correction for beam blockage. Blockage up to 70 percent is corrected and given less weight; beyond that the pixel is marked as having no data. A satellite precipitation probability filter was added in late 2015. The composite keeps a careful difference between pixels that are dry and pixels that are unknown.",
+    "Radars in Europe sit close together, a mean distance of 126 km apart according to a 2017 OPERA conference paper, so several often see the same shower. That overlap lets one radar cover for another when heavy rain weakens a beam. OPERA also watches the radars themselves: by finding the sun in routine scan data, it can detect an antenna pointing off target; one published example showed a bias of almost 2 degrees.",
+    "For rain rate, reflectivity is converted with the Marshall-Palmer relation, using the same constants (200 and 1.6) in every weather situation, and overlapping radars are combined with quality weights. For maximum reflectivity the composite simply takes the highest value.",
+    "The current production lines were built in stages. CUMULUS and STRATUS form a real-time data hub that has run since mid-2021. CIRRUS makes a composite of maximum reflectivity every 5 minutes on a 1 km grid, replacing an older 15-minute product. NIMBUS produces quality-controlled instantaneous rain rate in millimeters per hour, 1-hour accumulations, and volume data for weather models. Radar data are openly available through MeteoGate under a CC BY 4.0 license.",
+    "## A short history",
+    "OPERA was established in 1999 under EUMETNET. Its first phase settled on the WMO's BUFR format for exchanging radar data. A second phase, from 2004 to 2006, produced a newer information model based on HDF5, which was put into use in 2009.",
+    "In 2006 the OPERA Pilot Data Hub began combining single-site products and national composites into a pan-European composite with 4 km pixels. Input quality varied widely, and the pilot composite showed artificial seams along national borders because countries processed their data differently. That led to a central data center in 2011, later known as ODYSSEY, that takes in polar scans from member radars and produces its own composites on a 2 km grid every 15 minutes.",
+    "EUMETNET numbers its program phases: OPERA 3 ran from 2007 to 2012, OPERA 4 from 2013 to 2018, and OPERA 5 from 2019 to 2023. OPERA was already working to harmonize radars when the 2014 overview appeared. Since 2013 members have also exchanged single-site polar data directly. The data model reached version 2.2 in 2014 and 2.3 in 2019, the year ODYSSEY began its upgrade that lasted until 2023.",
+    "That upgrade delivered the present system: the data hub in mid-2021, the CIRRUS composite in early 2024 and NIMBUS in mid-2024. OPERA 6 covers 2024 to 2028.",
+    "## What you see on the map",
+    "On Earthdar, the European part of the Radar layer comes from the OPERA composite, passed along by the LibreWXR service. LibreWXR's own page counts 184 radars in 27 countries through MeteoGate, a different tally than OPERA's 200 because radar counts depend on the source and the date. Its notes also say that Italy's national composite takes precedence over OPERA in Italy.",
+    "The colors match the rest of the world radar, so a storm leaving France and entering Germany does not change appearance. New frames arrive about every 10 minutes, the loop covers the last 2 hours, and a 30-minute forecast is marked as such.",
+    "## Limits and quirks",
+    "A composite built from this many different radars has uneven quality. Wind turbines and radio interference create false echoes, and the OPERA paper notes that transmitters sharing a radar's frequency cause trouble in places such as southern Spain. Many dual-polarization filters are proprietary and run inside each radar's own processor.",
+    "Gaps are mostly mundane: maintenance surveys traced missing data mainly to electricity and telecommunications failures rather than radar faults. Even so, data availability exceeded 98 percent across most of Europe in 2018.",
+    "The paper points out that one rain-rate formula is used in all weather situations, which is a simplification. As with every radar, the beam rises with distance and mountains block it, so a color on the map is a strength guide rather than a measured rainfall."
   ],
   "operator": "EUMETNET",
   "started": "2007 (OPERA 3 phase)",
@@ -31,10 +47,42 @@
       "url": "https://www.eumetnet.eu/activities/observations-programme/current-activities/opera/"
     },
     {
+      "title": "Saltikoff et al., OPERA the Radar Project (Atmosphere, 2019)",
+      "url": "https://www.mdpi.com/2073-4433/10/6/320"
+    },
+    {
       "title": "LibreWXR",
       "url": "https://librewxr.net"
+    },
+    {
+      "title": "LibreWXR on GitHub (README)",
+      "url": "https://github.com/JoshuaKimsey/LibreWXR"
+    },
+    {
+      "title": "Peura et al., OPERA: Harmonizing the European Weather Radar Network (AMS Radar Conference, 2017)",
+      "url": "https://studio.m-anage.com/ams/38RADAR/webprogram/Manuscript/Paper320437/AMS_OPERA_Peura_etal_2017_extended.pdf"
+    },
+    {
+      "title": "Huuskonen, Saltikoff and Holleman, The Operational Weather Radar Network in Europe (BAMS, 2014)",
+      "url": "https://bibliotheque.meteo.fr/pub/DOC00031419-the-operational-weather-radar-network-europe.html"
     }
   ],
   "slug": "eumetnet-opera-radar-composite",
-  "people": []
+  "people": [
+    {
+      "name": "Asko Huuskonen",
+      "role": "Co-author of the 2014 overview of the European radar network",
+      "source": "BAMS 2014"
+    },
+    {
+      "name": "Elena Saltikoff",
+      "role": "Co-author of the 2014 overview and a 2019 paper on OPERA",
+      "source": "BAMS 2014"
+    },
+    {
+      "name": "Iwan Holleman",
+      "role": "Co-author of the 2014 overview of the European radar network",
+      "source": "BAMS 2014"
+    }
+  ]
 }

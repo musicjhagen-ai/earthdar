@@ -1,4 +1,5 @@
-// "About the technology": one article per technology or data source behind the maps, at /technology/<slug>, and their hub /technology.
+// "Technology and history": one article per technology or data source behind the maps, at /technology/<slug>, and their hub /technology/ (renamed 2026-12-17: every article is a deep dive with a dated history).
+// In an article, a body string that starts with "## " is a section heading; every other string is a paragraph. The hub's own text is content/hubs/technology.json (src/hub-copy.js).
 // The articles are JSON files in content/technology/<slug>.json (files that start with "_" are ignored; see the README of that folder for the fields).
 // To add an article: put <slug>.json there and run `npm run build`. build-pages.mjs calls techPages(helpers) and techLinksFor(slug) (the "How it works" list
 // on every map page that an article names in its "pages"). The pages are English only for now: /technology is not in the i18n SCOPE (i18n/config.mjs).
@@ -53,7 +54,7 @@ function articleHtml(a, h) {
   const cr = a.credits.map((c) => "<li>" + esc(c) + "</li>").concat(a.people.map((p) => "<li>" + esc(p.name) + (p.role ? ", " + esc(p.role) : "") + (p.source ? ' <span class="tc-src">(' + esc(p.source) + ")</span>" : "") + "</li>"));
   const maps = a.pages.map(page).filter(Boolean);
   const body = '<link rel="stylesheet" href="/css/tech.css">\n<div class="tc">' +
-    factsHtml + '<div class="tc-body">' + a.body.map((t) => "<p>" + esc(t) + "</p>").join("") + "</div>" +
+    factsHtml + '<div class="tc-body">' + a.body.map((t) => (t.startsWith("## ") ? "<h2>" + esc(t.slice(3)) + "</h2>" : "<p>" + esc(t) + "</p>")).join("") + "</div>" +
     (cr.length ? '<section class="part"><h2>Credits</h2><ul class="tc-list">' + cr.join("") + "</ul></section>" : "") +
     (maps.length ? '<section class="part"><h2>See it on the map</h2><nav class="tabs" aria-label="See it on the map">' + maps.map((p) => '<a href="/' + esc(p.slug) + '">' + esc(p.menu || p.title) + "</a>").join("") + "</nav></section>" : "") +
     (a.sources.length ? '<section class="part"><h2>Sources</h2><ol class="tc-list">' + a.sources.map((s) => "<li>" + link(s.url, s.title) + "</li>").join("") + "</ol></section>" : "") + "</div>";
@@ -62,11 +63,11 @@ function articleHtml(a, h) {
       about: { "@type": "Thing", name: a.title, url: a.website && a.website.url ? a.website.url : undefined },
       author: { "@type": "Organization", name: h.SITE.name, url: h.SITE.origin + "/" }, publisher: { "@type": "Organization", name: h.SITE.name, url: h.SITE.origin + "/" },
       citation: a.sources.length ? a.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })) : undefined },
-    h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], ["About the technology", h.url("/technology/")], [a.title, u]]),
+    h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], ["Technology and history", h.url("/technology/")], [a.title, u]]),
   ] };
   return h.fill(h.tpl("category.html"), {
     MARK: h.MARK, HEAD: h.head({ title: a.seoTitle, description: a.description, path: "/technology/" + a.slug, type: "article", jsonld }), BRAND: h.BRAND, CATS: h.catTabs(null),
-    NAME: esc(a.title), DESC: esc(a.summary), LINKS: '      <nav class="tabs" aria-label="Technology"><a href="/technology/">About the technology</a></nav>', MENU: body, EXTRA: "", FOOT: h.FOOT, TAIL: h.tail(false),
+    NAME: esc(a.title), DESC: esc(a.summary), LINKS: '      <nav class="tabs" aria-label="Technology"><a href="/technology/">Technology and history</a></nav>', MENU: body, EXTRA: "", FOOT: h.FOOT, TAIL: h.tail(false),
   });
 }
 
@@ -74,17 +75,17 @@ function hubHtml(h) {
   const u = h.url("/technology/"), groups = new Map();
   for (const a of ARTICLES) { const c = categoryOf(a); if (!groups.has(c)) groups.set(c, []); groups.get(c).push(a); }
   const order = CATEGORIES.map((c) => c.name).concat(["More"]).filter((n) => groups.has(n));
-  const card = (a) => '<a class="tile" href="/technology/' + esc(a.slug) + '" title="' + esc(a.summary) + '"><span class="name">' + esc(a.title) + '</span><span class="tc-sum">' + esc(a.summary) + "</span></a>";
+  const card = (a) => '<a class="tile" href="/technology/' + esc(a.slug) + '" title="' + esc(a.summary) + '"><span class="name">' + esc(a.title) + '</span><span class="tc-sum">' + esc(a.operator || "") + (a.started ? " · since " + esc(a.started) : "") + "</span></a>";
   const html = '<link rel="stylesheet" href="/css/tech.css">\n' + order.map((n) => '<section class="group"><h2>' + esc(n) + "<span>" + groups.get(n).length + '</span></h2><div class="tiles tc-tiles">' + groups.get(n).sort((x, y) => x.title.localeCompare(y.title)).map(card).join("") + "</div></section>").join("\n");
-  const description = "How Earthdar's maps work: the satellites, networks and open data behind them, who runs each one, and where to read more.";
+  const description = "The satellites, models and networks behind Earthdar's maps: how each one works, who runs it, and the history of how it came to be.";
   const jsonld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "CollectionPage", "@id": u + "#page", url: u, name: "About the technology", description, isPartOf: { "@type": "WebSite", name: h.SITE.name, url: h.SITE.origin + "/" },
+    { "@type": "CollectionPage", "@id": u + "#page", url: u, name: "Technology and history", description, isPartOf: { "@type": "WebSite", name: h.SITE.name, url: h.SITE.origin + "/" },
       mainEntity: { "@type": "ItemList", itemListElement: ARTICLES.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: h.url("/technology/" + a.slug), name: a.title })) } },
-    h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], ["About the technology", u]]),
+    h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], ["Technology and history", u]]),
   ] };
   return h.fill(h.tpl("category.html"), {
-    MARK: h.MARK, HEAD: h.head({ title: "About the Technology Behind the Maps | Earthdar", description, path: "/technology/", jsonld }), BRAND: h.BRAND, CATS: h.catTabs(null),
-    NAME: "About the technology", DESC: esc(description), LINKS: "", MENU: html, EXTRA: "", FOOT: h.FOOT, TAIL: h.tail(false),
+    MARK: h.MARK, HEAD: h.head({ title: "Technology and History Behind the Maps | Earthdar", description, path: "/technology/", jsonld }), BRAND: h.BRAND, CATS: h.catTabs(null),
+    NAME: "Technology and history", DESC: esc(description), LINKS: "", MENU: html, TEXT: h.HUB_COPY && h.HUB_COPY.technology ? h.HUB_COPY.technology.html : "", EXTRA: "", FOOT: h.FOOT, TAIL: h.tail(false),
   });
 }
 
