@@ -62,16 +62,16 @@ function articleHtml(a, h) {
       about: { "@type": "Thing", name: a.title, url: a.website && a.website.url ? a.website.url : undefined },
       author: { "@type": "Organization", name: h.SITE.name, url: h.SITE.origin + "/" }, publisher: { "@type": "Organization", name: h.SITE.name, url: h.SITE.origin + "/" },
       citation: a.sources.length ? a.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })) : undefined },
-    h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], ["About the technology", h.url("/technology")], [a.title, u]]),
+    h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], ["About the technology", h.url("/technology/")], [a.title, u]]),
   ] };
   return h.fill(h.tpl("category.html"), {
     MARK: h.MARK, HEAD: h.head({ title: a.seoTitle, description: a.description, path: "/technology/" + a.slug, type: "article", jsonld }), BRAND: h.BRAND, CATS: h.catTabs(null),
-    NAME: esc(a.title), DESC: esc(a.summary), LINKS: '      <nav class="tabs" aria-label="Technology"><a href="/technology">About the technology</a></nav>', MENU: body, EXTRA: "", FOOT: h.FOOT, TAIL: h.tail(false),
+    NAME: esc(a.title), DESC: esc(a.summary), LINKS: '      <nav class="tabs" aria-label="Technology"><a href="/technology/">About the technology</a></nav>', MENU: body, EXTRA: "", FOOT: h.FOOT, TAIL: h.tail(false),
   });
 }
 
 function hubHtml(h) {
-  const u = h.url("/technology"), groups = new Map();
+  const u = h.url("/technology/"), groups = new Map();
   for (const a of ARTICLES) { const c = categoryOf(a); if (!groups.has(c)) groups.set(c, []); groups.get(c).push(a); }
   const order = CATEGORIES.map((c) => c.name).concat(["More"]).filter((n) => groups.has(n));
   const card = (a) => '<a class="tile" href="/technology/' + esc(a.slug) + '" title="' + esc(a.summary) + '"><span class="name">' + esc(a.title) + '</span><span class="tc-sum">' + esc(a.summary) + "</span></a>";
@@ -83,7 +83,7 @@ function hubHtml(h) {
     h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], ["About the technology", u]]),
   ] };
   return h.fill(h.tpl("category.html"), {
-    MARK: h.MARK, HEAD: h.head({ title: "About the Technology Behind the Maps | Earthdar", description, path: "/technology", jsonld }), BRAND: h.BRAND, CATS: h.catTabs(null),
+    MARK: h.MARK, HEAD: h.head({ title: "About the Technology Behind the Maps | Earthdar", description, path: "/technology/", jsonld }), BRAND: h.BRAND, CATS: h.catTabs(null),
     NAME: "About the technology", DESC: esc(description), LINKS: "", MENU: html, EXTRA: "", FOOT: h.FOOT, TAIL: h.tail(false),
   });
 }
@@ -92,7 +92,7 @@ function hubHtml(h) {
 export function techPages(h) {
   const files = [], sitemap = [];
   if (!ARTICLES.length) return { files, sitemap };
-  files.push(["technology/index.html", hubHtml(h)]); sitemap.push(["/technology", "technology/index.html", "0.6"]);
+  files.push(["technology/index.html", hubHtml(h)]); sitemap.push(["/technology/", "technology/index.html", "0.6"]);
   for (const a of ARTICLES) { const rel = "technology/" + a.slug + ".html"; files.push([rel, articleHtml(a, h)]); sitemap.push(["/technology/" + a.slug, rel, "0.6"]); }
   return { files, sitemap };
 }

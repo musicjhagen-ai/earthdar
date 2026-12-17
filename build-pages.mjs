@@ -71,7 +71,10 @@ const ORDER = ["radar", "hdradar", "gibs", "air", "fire", "forecast", "hazards",
 const REGIONAL_FILES = new Set(["uk", "oceania", "asia-english", "africa", "japan", "australia"]);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const tpl = (name) => fs.readFileSync(path.join(root, "templates", name), "utf8");
+// The news ticker (home and hubs) reads /feeds/events.xml, which only exists while the /today pages are on (WORKER_PAGES.todayPages). With them off the strip could never show
+// and its request answered 404 on every home and hub view, so the strip, its stylesheet and its script are left out. Turn todayPages on and they come back (public/js/ticker.js, css/ticker.css).
+const noTicker = (s) => s.replace(/^[^\n]*<div class="ticker" id="ticker"[^\n]*\n/m, "").replace(/<link rel="stylesheet" href="\/css\/ticker\.css">\n?/, "").replace(/<script src="\/js\/ticker\.js" defer><\/script>\n?/, "");
+const tpl = (name) => { const s = fs.readFileSync(path.join(root, "templates", name), "utf8"); return WORKER_PAGES.todayPages ? s : noTicker(s); };
 const fill = (t, vars) => t.replace(/\{\{(\w+)\}\}/g, (m, k) => { if (!(k in vars)) throw new Error("template variable missing: " + k); return vars[k]; });
 const url = (p) => SITE.origin + p;
 const exists = (rel) => fs.existsSync(path.join(OUT, rel));
@@ -92,7 +95,7 @@ function write(rel, content) {
 const BRAND = '<a class="brand" href="/" aria-label="Earthdar home"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/></svg><span>Earthdar</span></a>';
 // the landing page's mark: the same icon, wrapped so that public/js/logo.js can put the animated radar globe in its place (the SVG stays for no-JS)
 const BRAND_LANDING = BRAND.replace(/<svg /, '<span class="rl" data-radar-logo><svg ').replace("</svg>", "</svg></span>");
-const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/technology">Technology</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
+const FOOT = '<footer class="foot"><nav class="tabs" aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/technology/">Technology</a><a href="/sources">Sources</a><a href="/api" rel="nofollow">API</a></nav></footer>';
 // the home page and the category pages also link About and Contact (every other page keeps FOOT as it is, so their last-modified dates do not all move)
 const FOOT_TOP = FOOT.replace('<nav class="tabs" aria-label="More">', '<nav class="tabs" aria-label="More"><a href="/about">About</a><a href="/contact">Contact</a>');
 // scripts at the end of every page: stats on all pages; the ad script only where the catalog says every data source allows ads

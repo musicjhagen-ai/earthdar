@@ -34,9 +34,11 @@ export const CUT = new Set([
   "speed-cameras", "ski-resorts-map", "wind-farms-map", "air-quality-sensors", "surf", "snowfall-forecast",
   // Joe, 2026-12-16 (third pass): "remove the flights page ... remove any redundant pages. Let us make a site that is guaranteed to get approved for ads, then we can build it out."
   // 2026-12-16 later, Joe: "restore our top pages that are actually unique information". Search Console (research/audit/SEARCH-CLICKS-2026-12-14.md) ranks them by Google clicks:
-  // snow, meteor-showers, clouds, solar-system, tsunami-alerts, floods, elevation, day-night, seafloor-depth, tornado-history-map are back (batch 2), each with its own ~1,000-word text.
+  // snow, meteor-showers, clouds, solar-system, floods, elevation, day-night, seafloor-depth, tornado-history-map are back (batch 2), each with its own ~1,000-word text.
   // Banked (text written, almost no clicks yet; time-zones also has wrong winter offsets in public/data/static/timezones.json, fix first):
-  "sea-temperature", "volcanoes", "world-tides", "weather-warnings", "rocket-launches", "time-zones", "topographic-map", "sea-ice", "thunderstorm-risk", "true-size-of-countries",
+  // tsunami-alerts (2026-12-16, Joe: "remove any failed pages"): its history list comes from NOAA NGDC (www.ngdc.noaa.gov/hazel), which answered 503 for hours and left the page showing
+  // "Tsunami history unavailable". Bring it back when that service answers again (curl .../hazel/hazard-service/api/v1/tsunamis/events?minYear=2016&page=1 must give 200).
+  "tsunami-alerts", "sea-temperature", "volcanoes", "world-tides", "weather-warnings", "rocket-launches", "time-zones", "topographic-map", "sea-ice", "thunderstorm-risk", "true-size-of-countries",
   // Rule: a page stays only when it has its own written text of about 1,000 words (content/copy/<slug>.json), or is a tool with 500 or more words of its own, and it
   // shows real data today. Every other page (30 to 270 words of text) comes back in a batch once its text is written. flights: the live aircraft feed (adsb.lol) is free only
   // up to 500 requests a day and asks for a paid key beyond that, so the page and its /api/flights route are gone (the site must cost nothing).
