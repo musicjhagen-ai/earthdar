@@ -22,6 +22,22 @@ test("sun: the sub-solar point at the December solstice and the March equinox", 
   assert.ok(Math.abs(a.lon) < 8, "the Sun is near longitude 0 at noon UTC in December: " + a.lon);
 });
 
+test("nightPolygon: near the equinox every band is still drawn (the night pole is not dark enough for the 12 and 18 degree bands)", () => {
+  const rad = Math.PI / 180;
+  for (const iso of ["2026-03-20T12:00:00Z", "2026-03-20T00:00:00Z", "2026-09-23T18:00:00Z", "2026-04-20T06:00:00Z", "2026-10-25T21:00:00Z"]) {
+    const n = S.nightPolygon(new Date(iso)), sd = Math.sin(n.sun.dec), cd = Math.cos(n.sun.dec);
+    const alt = (lat, lon) => Math.asin(Math.sin(lat * rad) * sd + Math.cos(lat * rad) * cd * Math.cos((lon - n.sun.lon) * rad)) / rad;
+    assert.equal(n.polys.length, 4, iso);
+    for (const p of n.polys) {
+      const h = p.properties.h, rings = p.geometry.type === "Polygon" ? [p.geometry.coordinates[0]] : p.geometry.coordinates.map((c) => c[0]);
+      assert.ok(rings[0].length > 20, iso + " band " + h + " has a real outline");
+      if (Math.abs(n.sun.lat) <= -h && h < 0) for (const ring of rings) for (const [lo, la] of ring) assert.ok(Math.abs(alt(la, lo) - h) < 0.6, iso + " band " + h + " vertex altitude " + alt(la, lo).toFixed(2));
+    }
+    const dark = (lat, lon) => alt(lat, lon);   // the point opposite the Sun is darker than every limit
+    assert.ok(dark(-n.sun.lat, n.sun.lon + 180) < -18 + 0.01 || Math.abs(n.sun.lat) > 0, iso);
+  }
+});
+
 test("nightPolygon: four nested bands, each darker than the one before, Sun side lit", () => {
   const date = new Date("2026-12-10T12:00:00Z"), n = S.nightPolygon(date);
   assert.equal(n.polys.length, 4);

@@ -1,0 +1,37 @@
+{
+  "about": "This page follows the frozen surface of the polar seas. It opens over the Arctic, and the Arctic and Antarctic buttons in the bar fly you to either pole. Sea ice is seawater that has frozen and floats where it formed, and it grows and shrinks with the seasons. Three tabs give three pictures of it, and the slider steps through the last 14 days. Land is covered in dark gray, so every color you see sits on the sea.\n\n## Three ways to look at the ice\n\nConcentration is the first tab. It shows how much of each spot is covered by ice, from 0 to 100 percent, with open water making up the rest. Extent is a plainer picture from the VIIRS instrument on the NOAA-20 satellite. It marks where the instrument found ice, drawn in pinkish red, and leaves everything else clear. The third tab, Satellite photo, is the MODIS instrument on NASA's Aqua satellite, and it draws ice the same way.\n\nUse Concentration to judge how packed the ice is, and Extent to see exactly where the edge sits. Flipping between Extent and Satellite photo gives you a second look from a different satellite.\n\n## Reading the concentration colors\n\nThe bar runs from 0 to 100 percent. Near zero the color is almost black, then it moves through purple and magenta to violet and blue. Cyan and green sit around the halfway mark, yellow is near 75 percent, orange and red cover 80 to 90, and the last stretch goes through pink to white at 100. Loose, broken ice near the edge tends to show in the purples, blues and greens, and solid pack shows in the reds and white.\n\nScientists who publish ice extent numbers usually count any area with at least 15 percent ice, which is about where the bar turns magenta. That is a different measurement from the Extent tab here, which shows where a satellite detected ice at all.\n\n## When part of the map goes blank\n\nVIIRS and MODIS find ice by its reflected sunlight. Snow-covered ice is very bright in visible light and dark in shortwave infrared light, and the instruments compare the two to pick it out. That brings two limits. Near a pole in its winter the sun stays below the horizon for months, so the Extent and Satellite photo tabs can be nearly empty there. Clouds hide the surface too. These tabs draw only ice, so a place they cannot see is simply left clear, and clear does not mean open water.\n\nConcentration avoids the problem. The ice data behind it are measured in a way that works through cloud and darkness, so it keeps filling the pack all winter. When the other two tabs look empty, switch to Concentration.\n\n## The ice through the year\n\nThe Arctic has the least ice around September and the most around March. The Antarctic runs the other way, with the least in February and the most in September. The Arctic Ocean is mostly ringed by land, and some of its ice survives the summer. Antarctic ice grows outward from a continent into open ocean, and most of it melts each summer. Press play to watch the edge advance or pull back, and use the globe, because a flat map stretches the polar regions and cannot reach the poles themselves.\n\nSatellites have tracked sea ice since 1979. The National Snow and Ice Data Center reports that the Arctic summer minimum has shrunk by about 13 percent per decade, while the Antarctic showed little long-term trend until 2014 and has had a run of below-average years since 2016, including record lows. This page keeps only the latest 14 days, so for charts and the full record, go to NSIDC's Sea Ice Today.\n\n## The satellites behind each tab\n\nAll three tabs reach the map through NASA's GIBS image service. Concentration comes from MUR, the same daily analysis from NASA's Jet Propulsion Laboratory that supplies the sea temperature map. MUR takes its ice concentration from the EUMETSAT Ocean and Sea Ice Satellite Application Facility, and the picture is drawn on a grid of about 1 kilometer. The Extent tab is VIIRS on NOAA-20, whose sensor sees down to 375 meters, shown at 1 kilometer. The Satellite photo tab is MODIS on Aqua at 1 kilometer. Each tab has one picture a day. The newest Concentration picture is usually two days old and the other two about one day old, and the page checks for newer ones every six hours.\n\n## What the pictures leave out\n\nConcentration is drawn on a 1 kilometer grid, but the ice measurements behind it cover much larger patches, so the fine edges and narrow cracks in the picture are smoother than real ice. Concentration is also coverage, not thickness. A spot at 100 percent can be thin new ice or floes a few meters thick. Icebergs are a different thing, since they break off glaciers and ice shelves, and this map does not track them. It is not a tool for steering a ship either, because crews rely on ice charts and warnings from national ice services.\n\n## Finding your way around\n\nThe Source tabs switch between Concentration, Extent and Satellite photo. The Arctic and Antarctic buttons fly to each pole. Play, back, forward, the slider and Now sit on the same bar, and on a keyboard Space plays, the arrows step and Home jumps to the newest day. In the layer list, the Sea Surface row also has tabs for Temperature, Anomaly and Plankton, which show the water instead of the ice. The Waves row adds NOAA's wave forecast for the open water.",
+  "faq": [
+    [
+      "What is the difference between Concentration and Extent?",
+      "Concentration shows how much of each spot is ice, from 0 to 100 percent. Extent shows only where a satellite detected ice, with no percentages."
+    ],
+    [
+      "Why is part of the map blank in winter?",
+      "VIIRS and MODIS need sunlight, so near a pole in its dark months the Extent and Satellite photo tabs have little to show, and clouds hide the surface as well. Switch to Concentration, which does not depend on sunlight."
+    ],
+    [
+      "How old is the newest picture?",
+      "Usually about two days for Concentration and about one day for Extent and Satellite photo. The bar shows the date, and the page checks for newer pictures every six hours."
+    ],
+    [
+      "When does the Arctic have the least sea ice?",
+      "Around September, with the most around March. The Antarctic is the reverse, with the least in February and the most in September."
+    ],
+    [
+      "Is sea ice the same as an iceberg or a glacier?",
+      "No. Sea ice is frozen seawater that floats where it formed. Glaciers and icebergs come from ice on land. Melting floating ice adds little to sea level, while melting land ice raises it."
+    ],
+    [
+      "Does 100 percent concentration mean the ice is thick?",
+      "No. It means the whole spot is covered. The ice could be thin and new or a few meters thick."
+    ],
+    [
+      "Can I see how the ice has changed over the years?",
+      "Not on this page, which keeps the last 14 days. Satellite tracking of sea ice began in 1979, and the National Snow and Ice Data Center's Sea Ice Today has the long-term charts."
+    ],
+    [
+      "How do I get to the Antarctic?",
+      "Press Antarctic in the bar at the bottom. Arctic takes you back to the north."
+    ]
+  ]
+}

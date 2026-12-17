@@ -96,7 +96,7 @@ export default {
   },
   "snow": {
     what: "Where snow lies on the ground, seen by a satellite. The color bar on the map gives the scale.",
-    from: "MODIS on the Terra satellite, through NASA GIBS. One new picture per day, about a day behind.",
+    from: "VIIRS on the NOAA-20 satellite, or MODIS on the Aqua satellite, through NASA GIBS. One new picture per day, about a day behind.",
     how: "The time bar steps through the last 14 days."
   },
   "snowdepth": {

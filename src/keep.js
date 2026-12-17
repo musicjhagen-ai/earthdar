@@ -31,21 +31,25 @@ export const CUT = new Set([
   "wastewater-virus-levels-by-state", "lyme-disease-map", "california-reservoir-levels", "us-lake-levels-map", "sea-level-rise-map", "us-national-parks-map", "national-parks-checklist",
   "gas-prices-by-state", "minimum-wage-by-state", "cost-of-living-by-state", "property-tax-rates-by-state", "rent-by-state", "growing-zones", "frost-dates",
   // Joe, 2026-12-13 (second pass): only maps with complete worldwide data, no duplicates
-  "tornado-history-map", "speed-cameras", "ski-resorts-map", "wind-farms-map", "air-quality-sensors", "surf", "snowfall-forecast",
+  "speed-cameras", "ski-resorts-map", "wind-farms-map", "air-quality-sensors", "surf", "snowfall-forecast",
   // Joe, 2026-12-16 (third pass): "remove the flights page ... remove any redundant pages. Let us make a site that is guaranteed to get approved for ads, then we can build it out."
+  // 2026-12-16 later, Joe: "restore our top pages that are actually unique information". Search Console (research/audit/SEARCH-CLICKS-2026-12-14.md) ranks them by Google clicks:
+  // snow, meteor-showers, clouds, solar-system, tsunami-alerts, floods, elevation, day-night, seafloor-depth, tornado-history-map are back (batch 2), each with its own ~1,000-word text.
+  // Banked (text written, almost no clicks yet; time-zones also has wrong winter offsets in public/data/static/timezones.json, fix first):
+  "sea-temperature", "volcanoes", "world-tides", "weather-warnings", "rocket-launches", "time-zones", "topographic-map", "sea-ice", "thunderstorm-risk", "true-size-of-countries",
   // Rule: a page stays only when it has its own written text of about 1,000 words (content/copy/<slug>.json), or is a tool with 500 or more words of its own, and it
   // shows real data today. Every other page (30 to 270 words of text) comes back in a batch once its text is written. flights: the live aircraft feed (adsb.lol) is free only
   // up to 500 requests a day and asks for a paid key beyond that, so the page and its /api/flights route are gone (the site must cost nothing).
-  "infrared-satellite", "rain-forecast", "snow", "clouds", "humidity", "thunderstorm-risk", "feels-like", "snow-level", "wind-gusts",
-  "weather-forecast", "upper-air", "weather-stations", "volcanoes", "natural-events", "disaster-alerts", "floods", "heat-stress", "fire-weather",
-  "drought-map", "tsunami-alerts", "weather-warnings", "lightning-map", "satellites", "day-night", "stargazing", "rocket-launches",
-  "sunrise-sunset-moon", "solar-system", "solar-eclipses", "meteor-showers", "sea-temperature", "swell", "countries-map", "continents-and-oceans",
-  "latitude-longitude-finder", "distance-between-cities", "antipodes-map", "true-size-of-countries", "flight-path-map", "flight-duration-map",
+  "infrared-satellite", "rain-forecast", "humidity", "feels-like", "snow-level", "wind-gusts",
+  "weather-forecast", "upper-air", "weather-stations", "natural-events", "disaster-alerts", "heat-stress", "fire-weather",
+  "drought-map", "lightning-map", "satellites", "stargazing", 
+  "sunrise-sunset-moon", "solar-eclipses", "swell", "countries-map", "continents-and-oceans",
+  "latitude-longitude-finder", "distance-between-cities", "antipodes-map", "flight-path-map", "flight-duration-map",
   "power-plants-map", "nuclear-power-plants-map", "climate-zones-map", "airports-of-the-world-map", "currency-map", "cost-of-living-by-country",
-  "travel-advisories", "world-tides", "buoys", "sea-ice", "chlorophyll", "salinity", "coral-bleaching", "marine-heatwaves", "seafloor-depth",
+  "travel-advisories", "buoys", "chlorophyll", "salinity", "coral-bleaching", "marine-heatwaves", 
   "seafloor-surveys", "volcanic-so2", "landslide-risk", "glaciers", "aquifers", "ozone-layer", "stratosphere", "smoke-and-dust", "wildfire-smoke",
   "no2-map", "air-quality-forecast", "radio-propagation", "ham-radio-spots", "ground-stations", "flights", "airport-weather", "true-color-earth",
-  "night-lights", "terrain", "topographic-map", "elevation", "tectonic-plates", "time-zones", "land-cover", "rainiest-place-on-earth",
+  "night-lights", "terrain", "tectonic-plates", "land-cover", "rainiest-place-on-earth",
   "snowiest-place-on-earth", "highest-waves-right-now", "biggest-earthquake-this-week",
 ]);
 /** a page is cut when it is in CUT or is one of the country radar pages */
@@ -70,4 +74,4 @@ export const FAMILIES = {
 /** Worker-made pages (src/events-route.js, src/today-route.js). 2026-12-16: the 838 quake and storm pages (/earthquakes/<quake>, /hurricanes/<year>/<storm>, their year
  *  hubs, /earthquakes/significant, /sitemap-events.xml and /feeds/events.xml) are off: about 57 words each, the same sentence frame for every quake. /today stays.
  *  To bring them back: set eventPages to true, deploy, and write real text for them first. */
-export const WORKER_PAGES = { eventPages: false };
+export const WORKER_PAGES = { eventPages: false, todayPages: false };   // todayPages: /today, /today/<date>, /today/archive, /feeds/today.xml and /sitemap-today.xml (2026-12-16, Joe: no repeated data on more than one page: the digests restate the quake and storm data of the maps). true = back on (src/today-route.js)

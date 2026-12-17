@@ -1,0 +1,37 @@
+{
+  "about": "This map paints the world in pastel patches, each printed with its distance from UTC. Click a patch and a clock starts running for that zone, with its date, its offset and, where clocks change with the seasons, whether it is on summer or winter time. A second clock in the bar shows UTC to the second.\n\n## Reading the patches\n\nThe number on a patch is the zone's offset from UTC right now. A +1 means one hour ahead of UTC and a -5 means five hours behind. A zone with no offset reads UTC, and some read in half hours or quarter hours, such as +5:30. Five pastel colors repeat across the map only to keep neighbors apart, so a shade means nothing in itself. More labels appear as you zoom in and there is room for them.\n\nBecause the offsets are worked out for the moment you open the page, they move with the seasons. New York reads -5 in winter and -4 in summer. Sydney reads +11 in December and +10 in June.\n\n## What a click shows\n\nClick a patch and a panel opens with a clock ticking in 24-hour format. Under it are the zone's date, which may be a day off from yours, its offset written like UTC-5, and, for zones that change their clocks, a Clocks line that says Summer time or Winter time. The title is the zone's name from the time zone database, such as America/New York or Asia/Kolkata. The UTC clock in the bar gives you a fixed point to compare it with.\n\n## Daylight saving\n\nThe Daylight saving time control in the bar has two settings, All zones and Observes DST. The second hides every zone whose clocks stay put and leaves the ones that change. The page decides by comparing a zone's offset on January 1 with its offset on July 1 of the current year, and if they differ the zone has a summer time. What remains is mostly Europe, much of North America, Chile, parts of Australia and New Zealand, and several countries around the eastern Mediterranean. Most of Asia and Africa and much of South America drop out.\n\nSummer time depends on the hemisphere. In the north it runs through the warm months and in the south the other way around, so in December Sydney is on summer time while London is on winter time. Countries pick their own dates and change the rules from time to time, and devices receive those changes through ordinary system and browser updates.\n\n## Where the shapes and clocks come from\n\nThe outlines come from timezone-boundary-builder, a project by Evan Siroky that builds time zone borders from OpenStreetMap. The file here is its 2026f release. It carries only a zone name for each outline. The offsets, dates and clocks are not stored in the map. They come from the time zone data inside your own browser and from your device's clock, so they follow the rules in force today and not the ones from the day the map was drawn. If your computer's clock is wrong, the clocks here are wrong too.\n\nThat data is the IANA time zone database, kept up to date by a community of volunteers. Each name in it, such as Europe/Paris, stands for a region whose clocks have agreed since 1970, which is why the database holds hundreds of names and many of them keep the same time today.\n\n## Where the map simplifies\n\nThis map draws 63 areas rather than the hundreds of names in the database. Neighbors that keep the same time are drawn as one patch and named for one place inside it, so the patch over Beijing is titled Asia/Manila: both are UTC+8 and neither changes its clocks. Madrid sits under the same patch as Paris, even though it lies west of Greenwich, because Spain keeps Central European Time. The lines follow governments, not longitude. Open water is shaded in bands too, though no country sets the clock there.\n\nEdges are simplified, so do not use the map to decide which side of a border a particular street falls on. For a flight or a meeting, look up the exact time for that city as well as reading the patch.\n\n## Odd offsets and the extremes\n\nNot every zone is a whole hour from UTC. India keeps UTC+5:30, Nepal +5:45, Afghanistan +4:30, Iran +3:30 and Myanmar +6:30. Adelaide and Darwin are at +9:30 in standard time, and the small Eucla zone in Western Australia is at +8:45. The label on each patch shows these exactly. China spans enough longitude for several zones but keeps one time, UTC+8.\n\nThe extremes are in the Pacific. Kiritimati, in Kiribati, runs at UTC+14, further ahead of UTC than any other zone. On the far side of the date line, a band of open sea that includes uninhabited Baker Island is at UTC-12. The two are 26 hours apart: when it is noon on Monday on Kiritimati, it is 10 a.m. on Sunday at Baker Island.\n\n## Combining it with other layers\n\nAdd Day & Night to put the dark half of the Earth over the zones. The edge of the shading is sunrise or sunset, and the yellow dot is where the Sun stands straight overhead, so you can see which patches are at midday right now. Night Lights adds a NASA satellite picture of the Earth after dark, a couple of days old, which shows where people actually live, often more clearly than a border does.\n\nTo convert a time yourself, take UTC from the bar and add the offset on the patch. At 17:00 UTC, a patch labeled -5 reads 12:00 and one labeled +9 reads 02:00 the next day.",
+  "faq": [
+    [
+      "What does the number on a time zone mean?",
+      "It is the zone's offset from UTC right now. A +1 means one hour ahead of UTC, a -5 means five hours behind, and some zones use half or quarter hours, such as +5:30."
+    ],
+    [
+      "Is UTC the same as GMT?",
+      "For everyday use, yes. UTC is the world's reference time. GMT is the time zone the United Kingdom uses in winter, and some countries use it all year. The map writes UTC."
+    ],
+    [
+      "How does the map know the time in each zone?",
+      "It does not download any clocks. It combines your device's clock with the time zone data in your browser, so the times follow today's rules, and a wrong device clock means wrong times here."
+    ],
+    [
+      "Which zones use daylight saving time?",
+      "Switch the control in the bar to Observes DST. It keeps the zones whose offset in January differs from their offset in July, mostly Europe, much of North America, parts of Australia and New Zealand, Chile and the eastern Mediterranean."
+    ],
+    [
+      "Why does the panel name a city far from where I clicked?",
+      "The map draws 63 areas, and each carries the name of one place in it. Places that keep the same time share an area, so Beijing is under Asia/Manila. Both are UTC+8 and neither changes its clocks."
+    ],
+    [
+      "Why are some offsets not whole hours?",
+      "Governments choose their own offsets. India uses UTC+5:30, Nepal +5:45, Afghanistan +4:30, Iran +3:30 and Myanmar +6:30. The labels on the map show them exactly."
+    ],
+    [
+      "Which places have the earliest and latest time?",
+      "Kiritimati in Kiribati is at UTC+14. The band of sea around uninhabited Baker Island is at UTC-12. That is a gap of 26 hours."
+    ],
+    [
+      "Can two places have different dates at the same moment?",
+      "Yes, at every moment. Offsets run from UTC-12 to UTC+14, a span of 26 hours, so two calendar dates always exist somewhere on Earth. The panel shows the date in the zone you clicked."
+    ]
+  ]
+}

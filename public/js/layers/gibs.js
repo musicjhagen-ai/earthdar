@@ -146,8 +146,12 @@
     ] });
   make({ id: "satrain", cat: "weather", label: "Satellite Rain", title: "Satellite Rain Rate (IMERG)", kind: "overlay", help: "Satellite rain rate worldwide, about 10 km (NASA IMERG)", stepMin: 30, lagMin: 360, count: 12, opacity: 0.85,
     sources: [{ name: "IMERG", layer: "IMERG_Precipitation_Rate_30min", cm: "GPM_Precipitation_Rate", level: 6 }] });
-  make({ id: "snow", cat: "weather", label: "Snow Cover", title: "Snow Cover from Satellite", kind: "overlay", help: "Snow cover from the MODIS satellite, daily", lagDays: 1, depth: 10, count: 14, opacity: 0.85,
-    sources: [{ name: "MODIS", layer: "MODIS_Terra_NDSI_Snow_Cover", cm: "MODIS_NDSI_Snow_Cover", level: 8, legend: { name: "Snow cover", unit: "%", range: [0, 100] } }] });
+  make({ id: "snow", cat: "weather", label: "Snow Cover", title: "Snow Cover from Satellite", kind: "overlay", help: "Snow cover from the VIIRS and MODIS satellites, daily", lagDays: 1, depth: 10, count: 14, opacity: 0.85,
+    // NOAA-20 VIIRS first, Aqua MODIS second. The Terra MODIS snow product stopped publishing in early December 2026 (tiles end after about Dec 2), which left this map blank.
+    sources: [
+      { name: "VIIRS", sat: "NOAA-20", layer: "VIIRS_NOAA20_NDSI_Snow_Cover", cm: "MODIS_NDSI_Snow_Cover", level: 8, legend: { name: "Snow cover", unit: "%", range: [0, 100] } },
+      { name: "MODIS", sat: "Aqua", layer: "MODIS_Aqua_NDSI_Snow_Cover", cm: "MODIS_NDSI_Snow_Cover", level: 8, legend: { name: "Snow cover", unit: "%", range: [0, 100] } },
+    ] });
   make({ id: "clouds", cat: "weather", label: "Observed Clouds", title: "Observed Cloud Cover from Satellite", kind: "overlay", help: "Cloud fraction the satellites measured, daily", lagDays: 1, depth: 4, count: 14, opacity: 0.8,
     sources: [{ name: "AIRS", layer: "AIRS_L2_Total_Cloud_Fraction_Day", cm: "AIRS_Total_Cloud_Fraction", level: 6 }, { name: "MODIS night", layer: "MODIS_Terra_Cloud_Fraction_Night", cm: "MODIS_Cloud_Fraction", level: 6 }] });
 

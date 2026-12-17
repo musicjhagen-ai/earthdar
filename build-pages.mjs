@@ -202,7 +202,7 @@ function landing() {
   return fill(tpl("landing.html"), {
     MARK, HEAD: head({ title: SITE.seoTitle, description, path: "/", jsonld, og: "index", ogAlt: "Earthdar: a live weather radar on a 3D globe" }),
     GLOBE: globeSvg(), CATS: catTabs(null), MENU: menu(null, null, true), FOOT: FOOT_TOP, BRAND: BRAND_LANDING, HOMES: JSON.stringify(homes),
-    SUMMARY: esc(SITE.tagline + ": weather radar, wind, satellite, hazards, space, ocean, air and radio."), TAIL: tail(true),
+    SUMMARY: esc(SITE.tagline + ": weather radar, wind, satellite, hazards, space and Earth maps."), TAIL: tail(true),
   });
 }
 function categoryPage(c) {
@@ -292,11 +292,14 @@ function renderMap(s) {
   const cred = credits(s.layers.concat(s.extras));
   // "What you are looking at": one card per layer of this page (its rows, views and sources too); the cards of the layers that are on are shown, js/layer-info.js follows the buttons
   const infoIds = [...new Set(s.layers.concat(s.extras, ...Object.values(pro.products).map(layersOf)))].filter((id) => LAYER_INFO[id] && LAYERS[id]);
-  const infoHtml = infoIds.length ? '<section class="part layerinfo" id="layerinfo"><h2>What you are looking at</h2><div class="li-list">' + infoIds.map((id) => {
-    const i = LAYER_INFO[id];
-    return '<article class="li" data-layer="' + id + '"' + (s.layers.includes(id) ? "" : " hidden") + "><h3>" + esc(LAYERS[id].title) + "</h3><dl>" +
-      '<div><dt>What it shows</dt><dd>' + esc(i.what) + "</dd></div><div><dt>Where it is from</dt><dd>" + esc(i.from) + "</dd></div><div><dt>How it works</dt><dd>" + esc(i.how) + "</dd></div></dl></article>";
-  }).join("") + "</div></section>" : "";
+  // 2026-12-16 (Joe: no repeated text on more than one page): the page prints the cards of its OWN layers; the cards of the extras (which other pages print as their own) sit in an inert <template>
+  // that js/layer-info.js copies into the list when the extra is switched on, so the same sentences are not page text on several pages
+  const cardHtml = (id) => { const i = LAYER_INFO[id];
+    return '<article class="li" data-layer="' + id + '"><h3>' + esc(LAYERS[id].title) + "</h3><dl>" +
+      '<div><dt>What it shows</dt><dd>' + esc(i.what) + "</dd></div><div><dt>Where it is from</dt><dd>" + esc(i.from) + "</dd></div><div><dt>How it works</dt><dd>" + esc(i.how) + "</dd></div></dl></article>"; };
+  const ownInfo = infoIds.filter((id) => s.layers.includes(id)), moreInfo = infoIds.filter((id) => !s.layers.includes(id));
+  const infoHtml = infoIds.length ? '<section class="part layerinfo" id="layerinfo"' + (ownInfo.length ? "" : " hidden") + '><h2>What you are looking at</h2><div class="li-list">' + ownInfo.map(cardHtml).join("") + "</div>" +
+    (moreInfo.length ? '<template id="li-more">' + moreInfo.map(cardHtml).join("") + "</template>" : "") + "</section>" : "";
   const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
   const sec = (id, h, body) => '<section class="part" id="' + id + '"><h2>' + esc(h) + "</h2>" + body + "</section>";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => q.html || linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
@@ -370,7 +373,11 @@ const EVENT_LINKS = {
   "tap-water": WATER_LINKS, "pfas-map": WATER_LINKS,   // the tap water city pages (src/water-pages.js)
   "growing-zones": GARDEN_LINKS, "frost-dates": GARDEN_LINKS,   // the growing zone city pages (src/garden-pages.js)
 };
-if (!WORKER_PAGES.eventPages) { EVENT_LINKS.hurricanes = [["/today", "Today on Earth"]]; EVENT_LINKS.earthquakes = [["/today", "Today on Earth"]]; }   // the quake and storm pages are off (src/keep.js)
+const TODAY_LINK = WORKER_PAGES.todayPages ? [["/today", "Today on Earth"]] : [];
+if (!WORKER_PAGES.eventPages) { EVENT_LINKS.hurricanes = TODAY_LINK; EVENT_LINKS.earthquakes = TODAY_LINK; }
+else if (!WORKER_PAGES.todayPages) for (const k of ["hurricanes", "earthquakes"]) EVENT_LINKS[k] = EVENT_LINKS[k].filter(([h]) => h !== "/today");
+for (const k of ["hurricanes", "earthquakes"]) if (!EVENT_LINKS[k] || !EVENT_LINKS[k].length) delete EVENT_LINKS[k];   // no empty strip of links   // the quake and storm pages are off (src/keep.js)
+if (!FAM.skyEvents) delete EVENT_LINKS["meteor-showers"];   // the calendar hub and the shower pages are off (src/keep.js)
 if (!FAM.auroraCities) delete EVENT_LINKS.aurora;   // the city pages of these families are cut (src/keep.js): no strip of links to them
 if (!FAM.water) { delete EVENT_LINKS["tap-water"]; delete EVENT_LINKS["pfas-map"]; }
 if (!FAM.garden) { delete EVENT_LINKS["growing-zones"]; delete EVENT_LINKS["frost-dates"]; }
@@ -598,7 +605,7 @@ function sitemaps() {
   return out;
 }
 // sitemap-events.xml is served by the Worker (src/events-route.js): the storm and earthquake pages, which change without a deploy
-const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nAllow: /api/orbits\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml" + (WORKER_PAGES.eventPages ? "\nSitemap: " + SITE.origin + "/sitemap-events.xml" : "") + "\nSitemap: " + SITE.origin + "/sitemap-today.xml\n";   // sitemap-today.xml: the Worker (src/today-route.js)
+const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nAllow: /api/orbits\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml" + (WORKER_PAGES.eventPages ? "\nSitemap: " + SITE.origin + "/sitemap-events.xml" : "") + (WORKER_PAGES.todayPages ? "\nSitemap: " + SITE.origin + "/sitemap-today.xml" : "") + "\n";   // sitemap-today.xml: the Worker (src/today-route.js)
 
 /* ---------- run ---------- */
 let changed = 0;

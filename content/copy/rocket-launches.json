@@ -1,0 +1,37 @@
+{
+ "about": "This map shows where the next rockets are due to lift off. Every circle sits on a launch pad, such as the ones at Cape Canaveral, and the side list gives each upcoming launch with its rocket, mission and local date and time. A bar at the bottom counts down, second by second, to the very next one. Click a circle or a list row to open the details.\n\nThe schedule moves. Launch teams choose a target time and then adjust it for weather, hardware checks and other reasons, so treat every time on this page as a plan rather than a promise.\n\n## Reading the circles\n\nColor gives the status of the launch. Green means Go, yellow means To Be Confirmed, gray means To Be Determined and red means Hold. Go is the most settled of the four. Once a rocket has left the pad, its outcome takes over, green for Success and red for Failure, and the launch stays on the list for up to 12 hours.\n\nA soft glow around a circle marks a pad with a launch due within the next day, or one that lifted off in the last 12 hours. Size counts launches. A pad with several coming up is drawn larger and wears the color of the earliest one, and clicking it opens those launches as a short list.\n\n## The countdown, the list and the detail card\n\nThe bar shows the next launch with a live clock in the usual launch format. T-02:10:00 means two hours and ten minutes to go, and a clock that has passed zero switches to T-plus. When a launch is more than a day away, the number of days comes first.\n\nThe side list can be sorted by Soonest or Latest. Soonest puts upcoming launches first and moves anything that lifted off more than an hour ago to the end, while Latest turns the order around with the farthest launch on top. Each row has a status badge, the launch name, which usually reads rocket first and mission second, the time remaining, and the date and time in your device's time zone. Because of that, a launch in the evening at one pad can fall on the next calendar day for you, so check the date as well as the hour.\n\nOpen a row for the detail card. It lists the provider, rocket, countdown, launch time, full status, pad and location, and where they add something, the orbit and the mission. Pad and location are separate rows, for example a launch complex and the site around it. When only an approximate time is known, a short tag in parentheses follows it. A Launch page link opens that launch on spacelaunchnow.me.\n\n## Dates are plans, not promises\n\nThe time shown is the earliest the launch is planned for, which launch teams call no earlier than, or NET. A launch can go later, by minutes or by much longer. Launches far in the future are the most likely to move, and the yellow and gray badges say so. A Go badge means the target time is on track. Yellow To Be Confirmed means the time is not yet confirmed, and gray To Be Determined means no firm time has been set. Red Hold means the launch is paused for now.\n\nThe page asks the schedule service again about every 30 minutes, so a last-minute delay can take a while to appear here. On launch day, follow the provider's own announcements and webcast.\n\n## Who supplies the schedule\n\nThe data is Launch Library 2, a free launch database from The Space Devs. It lists orbital launches and some well-known suborbital ones, generally those headed for space and livestreamed. The same database also tracks launch providers, rocket types and pads, which is where the names in the detail card come from. The page requests the next 30 upcoming launches, and only a launch with a known pad position gets a circle and a list row.\n\nThe service gives each visitor a limited number of free requests per hour, so the page asks at most about every 30 minutes and keeps the answer in your browser. If the service is busy, a note says the saved launch list is showing.\n\n## What the map does not show\n\nA circle marks the pad, not the path of the rocket. There are no flight tracks, no live video and no history beyond the last 12 hours. The map also cannot tell you whether a launch will be visible from where you live, because it knows the pad and the time but not the direction the rocket will fly.\n\n## Filters and extras\n\nThe provider buttons in the bottom bar narrow both the map and the list: All, SpaceX, NASA, Rocket Lab, ULA (United Launch Alliance), China, Europe and Other. The page builds these groups from the provider name in the data. China covers several Chinese agencies and companies. Europe covers Arianespace, the European Space Agency and some European launch companies. Everyone else lands in Other, so a small company may be found there.\n\nAdd the Satellites extra to see satellites such as the space station at their positions right now, updated every 2 seconds. Click one to draw a lap of its orbit. Add Sun & Moon and choose its Day & night view to shade the dark side of the Earth and see which pads are in darkness at the moment. People use the map to plan a trip near a pad, to see which company has launches coming, to follow one mission, or just to watch the next countdown.",
+ "faq": [
+  [
+   "How often does the launch list update?",
+   "The page asks for fresh data about every 30 minutes and keeps the last answer in your browser. A change in the schedule can take a little while to show up."
+  ],
+  [
+   "Why did a launch time change?",
+   "The listed time is a target, the earliest the launch is planned for. Weather, hardware checks and other issues can push it later, and the list follows when the data changes."
+  ],
+  [
+   "What do the circle colors mean?",
+   "Green is Go, yellow is To Be Confirmed, gray is To Be Determined and red is Hold. After a launch, green means Success and red means Failure."
+  ],
+  [
+   "What does the glow around a pad mean?",
+   "A launch there is due within the next day, or it lifted off in the last 12 hours."
+  ],
+  [
+   "What does T-minus mean?",
+   "It is the time left before liftoff. T-02:10:00 is two hours and ten minutes before the target, and a T-plus time means the target has passed."
+  ],
+  [
+   "Which launches are included?",
+   "The next 30 upcoming launches from Launch Library 2, which covers orbital launches and some well-known suborbital ones. A launch without a pad position in the data does not appear."
+  ],
+  [
+   "Can I see the path of the rocket or watch it live?",
+   "No. A circle marks the pad, and the page has no flight tracks or video. The Launch page link in a detail card opens that launch on spacelaunchnow.me."
+  ],
+  [
+   "Which time zone are the times in?",
+   "Your device's own time zone. The same launch will show a different clock time for a visitor in another part of the world."
+  ]
+ ]
+}

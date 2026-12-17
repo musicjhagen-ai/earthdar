@@ -60,7 +60,7 @@ test("day page: fills the shell, no leftover tokens, title and description withi
     const ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
     assert.ok(Array.isArray(ld["@graph"]) && ld["@graph"].length === 2);
     assert.equal((html.match(/<h1>/g) || []).length, 1);
-    assert.match(html, /<link rel="alternate" type="application\/atom\+xml" title="Today on Earth" href="https:\/\/earthdar\.com\/feeds\/today\.xml">/);
+    if (WORKER_PAGES.todayPages) assert.match(html, /<link rel="alternate" type="application\/atom\+xml" title="Today on Earth" href="https:\/\/earthdar\.com\/feeds\/today\.xml">/);   // 2026-12-16: the Today pages and their feed are off (src/keep.js)
     assert.match(html, /href="\/css\/today\.css"/);
     assert.match(html, new RegExp('<link rel="canonical" href="https://earthdar.com/' + v.PATH + '">'));
   }
@@ -108,7 +108,7 @@ test("events feed: the newest pages of both kinds, escapes & < > and odd charact
 test("sitemap and feed links", () => {
   const x = todaySitemap(index()); xmlOk(x);
   assert.match(x, /<loc>https:\/\/earthdar\.com\/today<\/loc>/); assert.match(x, /today\/archive\/2025/); assert.match(x, /today\/2026-12-03/);
-  for (const p of ["/", "/hurricanes", "/hurricanes/2026/bertrand", "/earthquakes", "/earthquakes/significant", "/today", "/today/2026-12-03", "/@@PATH@@"]) assert.equal(feedLinks(p).length, WORKER_PAGES.eventPages ? 2 : 1, p);   // 2026-12-16: the feed of the quake and storm pages is off with them (src/keep.js)
+  for (const p of ["/", "/hurricanes", "/hurricanes/2026/bertrand", "/earthquakes", "/earthquakes/significant", "/today", "/today/2026-12-03", "/@@PATH@@"]) assert.equal(feedLinks(p).length, WORKER_PAGES.todayPages ? (WORKER_PAGES.eventPages ? 2 : 1) : 0, p);   // 2026-12-16: the feed of the quake and storm pages is off with them (src/keep.js)
   for (const p of ["/radar", "/meteor-showers/perseids-2027", "/aurora"]) assert.equal(feedLinks(p).length, 0, p);
 });
 

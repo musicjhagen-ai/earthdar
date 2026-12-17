@@ -39,14 +39,14 @@ export const SITE = {
 
 export const CATEGORIES = [
   { slug: "weather-radar", name: "Radar", h1: "Weather Radar by Country and City", seoTitle: "Weather Radar by Country and City: Live Maps | Earthdar", description: "Weather radar maps by country: the US, Canada, the UK, Europe, Japan, Australia, India and more, with a radar page for 300 cities." },
-  { slug: "weather", name: "Weather", h1: "Weather Maps", seoTitle: "Weather Maps: Radar, Wind, Satellite, Forecasts | Earthdar", description: "Radar, satellite, wind, temperature, pressure, jet stream and fog maps for the world, plus its hottest, coldest and windiest places right now." },
-  { slug: "hazards", name: "Hazards", h1: "Hazard Maps", seoTitle: "Hazard Maps: Earthquakes, Hurricanes, Wildfires | Earthdar", description: "Live earthquakes, hurricanes and wildfires worldwide." },
-  { slug: "space", name: "Space", h1: "Space Maps", seoTitle: "Space Maps: ISS Tracker, Star Map, Moon Phase | Earthdar", description: "ISS tracker, visible satellite passes, the Starlink train, a live star map, the moon phase and the aurora forecast." },
+  { slug: "weather", name: "Weather", h1: "Weather Maps", seoTitle: "Weather Maps: Radar, Wind, Satellite, Forecasts | Earthdar", description: "Radar, satellite, wind, temperature, snow, cloud, pressure, jet stream and fog maps, plus the hottest, coldest and windiest places right now." },
+  { slug: "hazards", name: "Hazards", h1: "Hazard Maps", seoTitle: "Hazard Maps: Earthquakes, Hurricanes, Floods | Earthdar", description: "Live earthquakes, hurricanes, wildfires, floods and tsunami alerts worldwide, plus the history of US tornadoes." },
+  { slug: "space", name: "Space", h1: "Space Maps", seoTitle: "Space Maps: ISS Tracker, Star Map, Moon Phase | Earthdar", description: "ISS tracker, satellite passes, the Starlink train, a star map, day and night, the solar system, meteor showers, the moon phase and aurora forecast." },
   { slug: "ocean", name: "Ocean", h1: "Ocean Maps", seoTitle: "Ocean Maps: Live Ocean Wave Forecast | Earthdar", description: "The ocean wave forecast for the whole world." },
   { slug: "air", name: "Air", h1: "Air Quality Maps", seoTitle: "Air Quality Map: Live Air Quality Worldwide | Earthdar", description: "Live air quality from monitoring stations around the world." },
   { slug: "radio", name: "Radio", h1: "Radio Maps", seoTitle: "Radio Maps: Tropospheric Ducting Forecast | Earthdar", description: "The tropospheric ducting forecast, for VHF and UHF radio range." },
   { slug: "transport", name: "Transport", h1: "Transport Maps", seoTitle: "Transport Maps: Flight Tracker, Ships, Cameras | Earthdar", description: "Live flight tracker, ships, trains, traffic cameras, speed camera and license plate camera maps, road incidents and airport weather (METAR)." },
-  { slug: "earth", name: "Earth", h1: "Earth Maps", seoTitle: "Earth Maps: Topographic, Elevation, 3D Terrain | Earthdar", description: "Topographic map with contour lines, elevation map, 3D terrain, true color Earth, Earth at night, growing zones, frost dates, time zones and plates." },
+  { slug: "earth", name: "Earth", h1: "Earth Maps", seoTitle: "Earth Maps: Ocean Waves, Elevation, Air Quality | Earthdar", description: "Ocean wave forecasts, seafloor depth, elevation, air quality and the tropospheric ducting forecast, mapped for the whole world." },
 ];
 
 // regional boxes: [west, south, east, north]
@@ -442,7 +442,7 @@ const PAGE_DEFS = [
     layers: ["rain"], extras: ["snow", "radar", "snowfall", "us-precip-totals", "ca-hrdps"], view: { center: [10, 30], zoom: 1.9 },
     keywords: "precipitation rainfall snowfall mixed freezing rain total forecast map will it snow world worldwide live today" },
   { slug: "snow", title: "Snow Cover Map", seoTitle: "Snow Map: World Snow Cover Today | Earthdar", menu: "Snow Map", cat: "weather", tag: "Daily",
-    description: "Snow map of the world: daily snow cover from the MODIS satellite, plus the snow depth and snow level forecast. Free snow cover map.",
+    description: "Snow map of the world: daily snow cover from the VIIRS and MODIS satellites, plus the snow depth and snow level forecast. Free snow cover map.",
     layers: ["snow"], extras: ["snowdepth", "snowlevel", "rain", "us-snow-depth", "us-winter-severity"], view: { center: [30, 55], zoom: 1.9 },
     keywords: "winter snowfall ice modis snow map cover world depth today current" },
   { slug: "clouds", title: "Cloud Cover Map", seoTitle: "Cloud Cover Map: Live Clouds and Forecast | Earthdar", menu: "Clouds", cat: "weather", tag: "Forecast",
@@ -729,7 +729,7 @@ const PAGE_DEFS = [
     description: "Sea surface temperature map: daily ocean temperature of every sea at 1 km, with an anomaly view of warm and cold water against normal.",
     layers: ["sst"], extras: ["storms", "mheatwave", "coralheat", "buoys"], view: { center: [-40, 15], zoom: 1.9 },
     keywords: "ocean water temperature el nino anomaly ghrsst mur marine heatwave sea surface map today live" },
-  { slug: "waves", title: "Live Ocean Wave Height Map", seoTitle: "Wave Height Map: Live Ocean Wave Forecast | Earthdar", menu: "Waves", cat: "ocean", tag: "Forecast",
+  { slug: "waves", title: "Live Ocean Wave Height Map", seoTitle: "Wave Height Map: Live Ocean Wave Forecast | Earthdar", menu: "Waves", cat: "earth", tag: "Forecast",
     description: "Ocean wave height map: wave height, period and direction for every sea from the NOAA WaveWatch III model, with a 3-day wave forecast timeline.",
     layers: ["waves"], extras: ["swell", "waveperiod", "buoys", "wind", "storms"], view: { center: [-40, 30], zoom: 1.9 },
     keywords: "sea state significant wave height swell ocean noaa wavewatch gfs-wave surf marine forecast map" },
@@ -861,7 +861,7 @@ const PAGE_DEFS = [
     description: "Map of 1,656 thermal springs in the western US, Alaska and Hawaii with their temperatures: filter hot or warm, find a spring by name or state.",
     layers: ["hot-springs"], extras: [], view: { center: [-115, 42], zoom: 3.4 },
     keywords: "hot springs map us hot springs near me natural hot springs map thermal springs map hot springs by state hot springs list geothermal springs map" },
-  { slug: "tornado-history-map", title: "Tornado History Map", seoTitle: "Tornado History Map: Every US Tornado Since 1950 | Earthdar", menu: "Tornado History", cat: "earth", tag: "Static",
+  { slug: "tornado-history-map", title: "Tornado History Map", seoTitle: "Tornado History Map: Every US Tornado Since 1950 | Earthdar", menu: "Tornado History", cat: "hazards", tag: "Static",
     description: "Map of every US tornado since 1950: filter by decade and EF rating, zoom in for the tracks, click one for its date, length, deaths and injuries.",
     layers: ["tornado-history"], extras: [], view: { center: [-96, 38], zoom: 3.6 },
     keywords: "tornado history map tornado map by state tornado history by year tornado tracks map tornado map since 1950 ef5 tornadoes map deadliest tornadoes historical tornado map tornado alley map" },
@@ -981,7 +981,7 @@ const PAGE_DEFS = [
     description: "Marine heatwave map: where the ocean is unusually hot, by category from moderate to extreme, updated daily from NOAA Coral Reef Watch.",
     layers: ["mheatwave"], extras: ["coralheat", "sst", "seaice"], view: { center: [-40, 10], zoom: 1.9 },
     keywords: "ocean heatwave marine heat wave category moderate strong severe extreme blob el nino sst anomaly noaa map" },
-  { slug: "seafloor-depth", title: "Seafloor Depth Map", seoTitle: "Seafloor Depth Map: Ocean Floor and Bathymetry | Earthdar", menu: "Seafloor Depth", cat: "ocean", tag: "Static",
+  { slug: "seafloor-depth", title: "Seafloor Depth Map", seoTitle: "Seafloor Depth Map: Ocean Floor and Bathymetry | Earthdar", menu: "Seafloor Depth", cat: "earth", tag: "Static",
     description: "Seafloor depth map of the whole ocean floor from the GEBCO grid: trenches, ridges and shelves in color, with land height on the same scale.",
     layers: ["seafloor"], extras: ["seasurvey", "plates", "quakes"], view: { center: [-30, 20], zoom: 1.9 },
     keywords: "bathymetry ocean floor sea floor depth gebco trench mariana ridge abyssal plain continental shelf deepest ocean map" },
@@ -1022,7 +1022,7 @@ const PAGE_DEFS = [
     keywords: "polar vortex sudden stratospheric warming mls aura 46 hpa upper atmosphere temperature ozone cold nasa map today" },
 
   // ================= Air
-  { slug: "air-quality", title: "Air Quality Map: Live AQI and PM2.5", seoTitle: "Air Quality Map: Live AQI and PM2.5 Worldwide | Earthdar", menu: "Air Quality", cat: "air", tag: "Live",
+  { slug: "air-quality", title: "Air Quality Map: Live AQI and PM2.5", seoTitle: "Air Quality Map: Live AQI and PM2.5 Worldwide | Earthdar", menu: "Air Quality", cat: "earth", tag: "Live",
     description: "Live air quality map: AQI and PM2.5 from thousands of official stations in the US, Canada and the UK, plus wildfire smoke, satellite NO2 and sensors.",
     layers: ["aq-stations"], extras: ["aq-sensors", "smoke", "no2", "aerosol", "fire-detections", "sg-air"], view: { center: [-30, 42], zoom: 2.2 }, view: { center: [-96, 40], zoom: 3 },
     keywords: "aqi pm2.5 pm10 pollution smog ozone airnow us aqi uk-air defra aqhi canada haze air quality index near me map world" },
@@ -1066,7 +1066,7 @@ const PAGE_DEFS = [
     description: "Ham radio map of live spots from PSK Reporter: FT8 and other signals heard in the last hour, by band, drawn as great-circle paths between stations.",
     layers: ["radio-spots"], extras: ["radio-iono"], view: { center: [-20, 30], zoom: 1.9 },
     keywords: "psk reporter ft8 ft4 amateur radio 20m 40m 10m dx map ham radio map ft8 map pskreporter map ft8 spots map live" },
-  { slug: "tropo-ducting", title: "Tropospheric Ducting Forecast", seoTitle: "Tropospheric Ducting Map: Tropo Forecast, VHF UHF | Earthdar", menu: "Tropo Ducting", cat: "radio", tag: "Forecast",
+  { slug: "tropo-ducting", title: "Tropospheric Ducting Forecast", seoTitle: "Tropospheric Ducting Map: Tropo Forecast, VHF UHF | Earthdar", menu: "Tropo Ducting", cat: "earth", tag: "Forecast",
     description: "Atmospheric ducting map and tropo forecast: where the lower atmosphere can carry VHF and UHF radio far beyond the horizon, from the NOAA GFS model.",
     layers: ["radio-duct"], extras: ["radio-spots"], view: { center: [-10, 40], zoom: 1.9 },
     keywords: "vhf uhf 2m 70cm dx refractivity inversion fm tropo forecast tropospheric ducting map atmospheric ducting map tropospheric ducting forecast tropo ducting map" },

@@ -59,6 +59,7 @@ export async function todayRoute(request, env, ctx) {
   const url = new URL(request.url);
   let path = url.pathname;
   if (!(path === "/today" || path.startsWith("/today/") || path.startsWith("/feeds/") || path === "/sitemap-today.xml")) return null;
+  if (!WORKER_PAGES.todayPages) return notFound(request, env);   // src/keep.js: the Today on Earth pages and feeds are off
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("GET only", { status: 405 });
   if (path.length > 1 && path.endsWith("/")) return Response.redirect(new URL(path.replace(/\/+$/, "") + url.search, url).toString(), 301);
   const cache = caches.default, key = new Request(url.origin + path + "?v=" + ((env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "0"), { method: "GET" });   // a new deploy starts a fresh cache

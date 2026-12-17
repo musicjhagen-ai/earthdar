@@ -6,8 +6,15 @@
   const sec = document.getElementById("layerinfo");
   if (!sec) return;
   const cards = Array.prototype.slice.call(sec.querySelectorAll("article[data-layer]"));
+  const more = sec.querySelector("template#li-more"), list = sec.querySelector(".li-list");   // the cards of the extras wait in the template until the extra is switched on
+  function pull(id) {
+    if (!more || cards.some((c) => c.getAttribute("data-layer") === id)) return;
+    const a = more.content.querySelector('article[data-layer="' + id + '"]');
+    if (a) { const c = a.cloneNode(true); c.hidden = true; list.appendChild(c); cards.push(c); }
+  }
   function show(on) {
     const set = new Set(on || []);
+    set.forEach(pull);
     let n = 0;
     cards.forEach((c) => { const yes = set.has(c.getAttribute("data-layer")); c.hidden = !yes; if (yes) n++; });
     sec.hidden = n === 0;

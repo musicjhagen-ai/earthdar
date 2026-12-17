@@ -152,14 +152,21 @@
   Earthdar.register({
     id: "floodmap", cat: "hazards", label: "Flood Map", title: "Flood Map from Satellite", kind: "overlay", help: "Flood water seen by the VIIRS and MODIS satellites over the last 3 days, last 10 days as a loop (clouds hide floods)",
     on(ctx) {
-      const s = ctx.state, days = [];
+      const s = ctx.state, days = []; s.dead = false; s.gen = 0;
       addFloodProtocol();
       const t = new Date(); t.setUTCHours(0, 0, 0, 0);
       for (let i = 9; i >= 0; i--) { const d = new Date(t.getTime() - i * 864e5); days.push(d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate())); }
-      const build = (src) => {
-        if (s.tl) s.tl.destroy();
+      /** does NASA have tiles for this day? (a small low-zoom tile, loaded as an image; a day that is not published yet answers 404) */
+      const probe = (layer, d) => new Promise((ok) => { const im = new Image(), tm = setTimeout(() => { im.src = ""; ok(false); }, 7000); im.onload = () => { clearTimeout(tm); ok(true); }; im.onerror = () => { clearTimeout(tm); ok(false); }; im.src = GIBS + layer + "/default/" + d + "/GoogleMapsCompatible_Level9/3/2/5.png"; });
+      const build = async (src) => {
+        const my = ++s.gen;
+        if (s.tl) { s.tl.destroy(); s.tl = null; }
         const layer = src + "_Combined_Flood_3-Day";
-        const frames = days.map((d) => ({ time: Date.parse(d + "T00:00:00Z") / 1000, label: src, tiles: [floodProtocol ? "gibsflood://" + layer + "/" + d + "/{z}/{y}/{x}" : GIBS + layer + "/default/" + d + "/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png"] }));
+        // today (UTC) is not published until later in the day: open on the newest of the last three days that has tiles (it was a blank map before)
+        let n = days.length;
+        for (let k = 0; k < 3 && n > 1; k++) { if (await probe(layer, days[n - 1])) break; n--; }
+        if (my !== s.gen || s.dead || !ctx.isOn()) return;
+        const frames = days.slice(0, n).map((d) => ({ time: Date.parse(d + "T00:00:00Z") / 1000, label: src, tiles: [floodProtocol ? "gibsflood://" + layer + "/" + d + "/{z}/{y}/{x}" : GIBS + layer + "/default/" + d + "/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png"] }));
         // the satellite also marks open water: the flood pictures go under the map's own water, so that only water on land (floods) shows
         s.tl = ctx.timeline("t", frames, { maxzoom: 9, opacity: 0.95, before: ctx.map.getLayer("water") ? "water" : undefined, attribution: 'Flood detections: <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA LANCE / GIBS</a>',
           fmt: (sec) => "3 days to " + new Date(sec * 1000).toLocaleDateString([], { month: "short", day: "numeric", timeZone: "UTC" }) });
@@ -169,7 +176,7 @@
       s.filters = ctx.filters([{ key: "src", label: "Satellite", value: src, options: [["VIIRS", "VIIRS"], ["MODIS", "MODIS"]], onChange: (v) => { ctx.store.set("flood.src", v); build(v); } }]);
       build(src);
     },
-    off(ctx) { const s = ctx.state; if (s.tl) s.tl.destroy(); s.tl = null; if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); },
+    off(ctx) { const s = ctx.state; s.dead = true; if (s.tl) s.tl.destroy(); s.tl = null; if (s.filters) s.filters.remove(); if (s.legend) s.legend.remove(); },
   });
 
   /* ---------- volcanoes: NOAA NCEI significant eruptions + USGS alert levels (US) ---------- */

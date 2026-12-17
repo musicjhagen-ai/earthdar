@@ -1,0 +1,37 @@
+{
+  "about": "Brown contour lines, soft shading and a pale base map: this page is built for reading the shape of the land. It opens on the Yosemite area of California's Sierra Nevada, where steep canyon walls and flat valley floors sit side by side, so the pattern of the lines is easy to see. Zoom in and more lines appear. Zoom out past level 7 and they disappear, leaving only the shading.\n\nThe lines, the shading and the optional 3D view all come from the same grid of heights, so they always agree with each other.\n\n## How to read the lines\n\nEach line joins places at the same height above sea level. Walk along one and you neither climb nor descend. Lines packed close together mean steep ground, and lines far apart mean a gentle slope. A closed ring marks a hilltop or a pit. Where lines cross a valley they bend into a V that points uphill, toward the head of the stream, and across a ridge the bend points downhill.\n\nEvery fifth line is thicker and carries its height as a number, in meters or feet. Count the thin lines between two numbered ones to read the rest.\n\n## The gap between lines follows the zoom\n\nThe height difference between neighboring thin lines is the contour interval, and on this page it changes with the zoom. The bar at the bottom shows it, for example \"every 100 m\" at the opening view. At level 7 the lines are 500 m apart. Each step closer tightens them to 200, 100, 50, 20 and 10 m, and from level 13 on they are 5 m apart. There is no setting for the interval itself. Switch the unit to feet and the page does not convert the meter lines. It uses its own round numbers: at level 10 it draws a line every 100 ft, where the meter setting draws one every 50 m.\n\nKnowing the interval lets you measure a climb. A trail that crosses twelve thin lines at level 11, where they are 20 m apart, rises about 240 m (790 ft). Count the lines on every uphill stretch, since a route that goes up and down gains more in total than the difference between its start and its end.\n\n## The shading behind the lines\n\nUnder the lines sits shaded relief. It lights the land as if the sun were shining on it from more than one direction, so ridges, spurs and valleys show up as light and dark patches, whichever way they run. It has no numbers. Its only job is to make the shape of the ground obvious at a glance, and it stays visible when you zoom out past the point where the lines vanish. The page starts on the Light base map, which lets the brown lines and bluish shadows stand out. On the Dark base map the lines turn white and the shading changes to match.\n\n## Where the heights come from\n\nThe heights come from elevation tiles made by Mapterhorn, which builds them from open datasets. Across the world the base is the Copernicus DEM, a grid with a point every 30 m (about 100 ft). It was made from radar measurements by the TanDEM-X mission, two satellites that flew in formation, typically 250 to 500 m apart, and saw the same ground from slightly different angles. The difference reveals height. The data were collected between 2011 and 2015. In some countries the tiles also draw on national lidar surveys, which are much finer. Mapterhorn's attribution page lists every source.\n\nThe lines themselves are not stored anywhere. Your browser calculates them from the height tiles as you pan and zoom, so they are a calculation from a model of the ground, not a survey.\n\n## What the lines cannot tell you\n\nA 30 m grid smooths away anything smaller than a grid cell: a cliff face, a narrow gully, a road cut. The heights describe the surface, so tree canopy and buildings count as ground, and lakes and other water are flattened. Because the radar data are from 2011 to 2015, a new quarry, a landslide or a shrinking glacier since then will not appear. At the closest zoom, where lines are 5 m apart, places covered only by the 30 m grid may get lines finer than the data can really support.\n\nThe lines will not match, line for line, the contours printed on an official national topographic map, and the page marks no trails beyond what the base map underneath shows. Use it to study the terrain of a route. For backcountry navigation, carry an official map and check current conditions with local authorities.\n\n## Controls worth knowing\n\nThe unit tabs in the bar switch the lines and their labels between meters and feet. The choice is remembered on your device and carries over to the Elevation extra. Switch on Elevation for height colors that run from green for low land through yellow, orange and brown to white at 6,000 m (about 20,000 ft), with the sea left clear. Every peak above 6,000 m shows white. Click any point while it is on and you get its height in meters and feet. The 3D Terrain extra tilts the map to show the land in relief. Drag with the right mouse button or two fingers to change the angle, and choose 1x, 1.5x or 2x height exaggeration. The base map control also offers Map, Bright, Dark and Satellite looks, and the lines and shading carry over to whichever you pick. For ocean depths, which this page does not show, open the Seafloor Depth map.",
+  "faq": [
+    [
+      "What do the numbers on the contour lines mean?",
+      "A number on a thick line is its height above sea level, in meters or feet depending on the unit you chose. The thin lines between two numbered ones are steps of the contour interval, which the bar at the bottom shows, for example every 100 m."
+    ],
+    [
+      "Why are there no contour lines when I zoom out?",
+      "The lines start at zoom level 7. Zoom out further and the bar says Zoom in, and only the shading and the base map remain."
+    ],
+    [
+      "Can I change the distance between the lines?",
+      "Not directly. The interval follows the zoom, from 500 m at level 7 down to 5 m from level 13 on, and the bar shows the current one. Zoom in for finer lines or out for coarser ones. The unit tabs switch between meters and feet."
+    ],
+    [
+      "Where do the heights come from?",
+      "From elevation tiles made by Mapterhorn out of open datasets. The world base is the 30 m Copernicus DEM, built from TanDEM-X radar satellite data collected between 2011 and 2015, with national lidar surveys added in some countries."
+    ],
+    [
+      "How accurate are the contour lines?",
+      "They follow large shapes well and miss small ones. Where only the 30 m grid is available, cliffs and narrow gullies are smoothed away, tree canopy and buildings count as ground, and recent changes are missing. Expect differences from the contours on an official survey map."
+    ],
+    [
+      "Can I use this map to navigate on a hike?",
+      "It is good for judging how steep a route is and how much it climbs. It is not a navigation map. Take an official map or a GPS track with you, and check conditions with local authorities."
+    ],
+    [
+      "How do I find the height of one spot?",
+      "Switch on the Elevation extra and click the point. The reading gives meters and feet. You can also read the nearest numbered line and count the thin lines between it and your spot."
+    ],
+    [
+      "Does the map show the sea floor?",
+      "No. The Elevation extra leaves the sea clear, and the lines follow land. The Seafloor Depth map shows ocean depth from the GEBCO grid."
+    ]
+  ]
+}

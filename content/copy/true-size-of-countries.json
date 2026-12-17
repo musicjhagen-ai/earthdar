@@ -1,0 +1,37 @@
+{
+ "about": "Pick up a country, drag it somewhere else, and see how big it is next to its new neighbors. The page starts with Australia already in the side panel, listed at about 7.7 million square kilometers (about 3 million square miles). Click any other country and a copy of it appears on top of the original. Grab the copy and drag it across the map. The panel keeps the name and area of every copy you have made.\n\nA flat map cannot show a round planet without bending something, and the usual web map bends sizes. Countries near the poles look much bigger than they are and countries near the equator look smaller. On the flat map you can see it in a few seconds: drag a copy north and watch it swell, then drag it back toward the equator and watch it shrink.\n\n## What happens while you drag\n\nEach copy is kept as a shape on the globe. When you drag it, the page turns that shape around the center of the Earth, the way you would slide a paper cutout over a ball, so its true size and shape never change. Then the map draws the result. The area in the panel stays the same the whole time. The drawing changes and the country does not.\n\nBecause the copy follows the curve of the Earth, it can also tilt as it travels, and the farther you carry it, the more the tilt shows. A copy that has crossed an ocean may no longer point the way the original does.\n\n## Why the flat map stretches\n\nThe flat map uses the Mercator projection. Gerardus Mercator introduced it in 1569 for sailing, and its great strength is that a line of constant compass heading comes out straight, so a navigator could lay out a course with a ruler. The price is that the map has to stretch everything more and more as you leave the equator. Lengths grow by one divided by the cosine of the latitude, and areas by that number squared.\n\nAt 45 degrees of latitude a shape is drawn twice as large in area as the same shape at the equator. At 60 degrees it is drawn four times as large. Toward the poles the stretch has no limit, so web maps stop at about 85 degrees north and south. The version used on the web is called Web Mercator, and it is the one this page draws.\n\n## Globe or flat\n\nThe page opens on the globe unless you chose the flat map on an earlier visit. The Globe and Flat buttons are in the column of map controls on the right. On the globe a dragged copy keeps the same look wherever you leave it, because a globe has no stretching to show. Press Flat and the same copy changes with its latitude. Leave one copy far to the north, then press Globe and Flat in turn, and you will see it jump between its true size and its stretched one.\n\n## Shapes worth dragging\n\nGreenland is the classic. On a flat map it looks about as big as Africa. Click it, then click the Democratic Republic of the Congo, which the page lists as Dem. Rep. Congo, and drag Greenland down onto it. The panel gives Greenland about 2.15 million square kilometers (about 830,000 square miles) and Congo about 2.33 million (about 900,000). Greenland is a little smaller than a single African country.\n\nRussia and Canada sit far to the north, which is why they look so large on a flat map. Russia comes out at about 16.9 million square kilometers (about 6.5 million square miles), still the largest country on the page, and Canada at about 9.7 million (about 3.8 million). Drag either one toward the equator and see how much smaller it looks there. Australia, at 7.7 million, and Brazil, at about 8.5 million, make a good pair at the other extreme. Australia is the one you start with, so drag it far north and see what a swollen copy looks like.\n\n## Where the area numbers come from\n\nThe outlines come from Natural Earth, in a simplified form. Areas are worked out in your browser by treating the Earth as a sphere with a mean radius of about 6,371 kilometers (3,959 miles). The result is close to official figures but not the same. The outlines are simplified, the sphere is a little rounder than the real planet, and official numbers count lakes and coastal water in different ways. Use the figures to compare countries, not to quote in a report.\n\n## Adding, moving and removing copies\n\nClick a country to add a copy. It takes the next of eight colors, and the swatch in the panel lets you pick another. The copy you grab goes on top of the others, and the shapes are partly see-through, so an overlap shows both. The pale outlines underneath are the real borders, and they stay put. Use the cross beside a copy to remove it, or Clear to remove all of them.\n\nThere is no limit on copies. Zoom in before you click a small country so the click lands on it. On a phone, one finger drags a copy and two fingers still zoom and pan the map. Near a pole, the flat map holds a copy inside its edge at about 85 degrees, so a shape there is only roughly drawn. No flat map shows the whole Earth without some distortion. The page suits a classroom, a trivia night, or settling an argument about which country is bigger.",
+ "faq": [
+  [
+   "Why does Greenland look so big on a map?",
+   "The Mercator map stretches shapes more and more toward the poles, and Greenland is far to the north. Its real area is about 2.15 million square kilometers, a little less than the Democratic Republic of the Congo."
+  ],
+  [
+   "Does the country really change size when I drag it?",
+   "No. The copy is turned around the center of the Earth, so its true size and shape stay the same. Only the way the flat map draws it changes, and the area in the panel stays the same."
+  ],
+  [
+   "What is the Mercator projection?",
+   "It is a flat map made in 1569 by Gerardus Mercator for sailors. A steady compass heading is a straight line on it, but sizes grow larger the farther you are from the equator."
+  ],
+  [
+   "Why does the copy not change size on the globe?",
+   "A globe shows the Earth without stretching. Press the Flat button in the map controls to see a copy swell or shrink with its latitude."
+  ],
+  [
+   "How accurate are the areas shown?",
+   "They are close to official figures but not exact. The outlines are simplified, the Earth is treated as a sphere, and official numbers count water in different ways."
+  ],
+  [
+   "Can I compare more than two countries?",
+   "Yes. Click as many countries as you like. Each copy gets its own color and its own line in the panel, and you can drag them all next to one another."
+  ],
+  [
+   "How do I remove a country or start over?",
+   "Click the cross beside a copy in the panel to remove it, or press Clear to remove every copy."
+  ],
+  [
+   "Is there a flat map with no distortion?",
+   "No flat map of the whole Earth can keep every size, shape and distance right at once. Each projection keeps some of them and bends the others."
+  ]
+ ]
+}

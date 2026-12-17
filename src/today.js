@@ -28,6 +28,7 @@ const G_WORD = { 1: "minor", 2: "moderate", 3: "strong", 4: "severe", 5: "extrem
 
 /** the Atom <link rel="alternate"> lines for the pages that have a feed (build-pages.mjs head() adds them) */
 export function feedLinks(p) {
+  if (!WORKER_PAGES.todayPages) return [];   // src/keep.js
   if (!(p === "/" || p === "/@@PATH@@" || p.startsWith("/today") || p === "/hurricanes" || p.startsWith("/hurricanes/") || p === "/earthquakes" || p.startsWith("/earthquakes/"))) return [];
   return [['Today on Earth', FEED_TODAY]].concat(WORKER_PAGES.eventPages ? [['New event pages', FEED_EVENTS]] : []).map(([t, h]) => '<link rel="alternate" type="application/atom+xml" title="' + esc(t) + '" href="' + ORIGIN + h + '">');
 }

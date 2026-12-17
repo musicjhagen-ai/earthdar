@@ -126,6 +126,20 @@
     const s = sun(date), sd = Math.sin(s.dec), cd = Math.cos(s.dec), pole = s.dec > 0 ? -90 : 90, step = s.dec > 0 ? 0.5 : -0.5;
     const alt = (lat, lon) => Math.asin(Math.max(-1, Math.min(1, Math.sin(lat * rad) * sd + Math.cos(lat * rad) * cd * Math.cos((lon - s.lon) * rad)))) / rad;
     const feats = TWILIGHT.map((h0) => {
+      // 2026-12-16: when the Sun is within |h0| degrees of the equator (declination), the night pole is not dark enough for this band and walking from the pole finds nothing: the band is then a
+      // closed circle, everything within 90 + h0 degrees of the point opposite the Sun, and it touches neither pole. Drawn as a ring (copies shifted by 360 degrees where it crosses the date line).
+      if (h0 < 0 && Math.abs(s.lat) <= -h0) {
+        const r = (90 + h0) * rad, pc = -s.dec, lc = ((s.lon + 180 + 540) % 360) - 180, ring = [];
+        for (let b = 0; b <= 360; b += 3) {
+          const br = b * rad, la = Math.asin(Math.sin(pc) * Math.cos(r) + Math.cos(pc) * Math.sin(r) * Math.cos(br));
+          const dl = Math.atan2(Math.sin(br) * Math.sin(r) * Math.cos(pc), Math.cos(r) - Math.sin(pc) * Math.sin(la)) / rad;
+          ring.push([lc + dl, la / rad]);
+        }
+        ring[ring.length - 1] = ring[0].slice();
+        const lo = Math.min(...ring.map((p) => p[0])), hi = Math.max(...ring.map((p) => p[0]));
+        const copies = [ring].concat(lo < -180 ? [ring.map((p) => [p[0] + 360, p[1]])] : [], hi > 180 ? [ring.map((p) => [p[0] - 360, p[1]])] : []);
+        return { type: "Feature", geometry: copies.length === 1 ? { type: "Polygon", coordinates: [ring] } : { type: "MultiPolygon", coordinates: copies.map((c) => [c]) }, properties: { h: h0 } };
+      }
       const pts = [];
       for (let lon = -180; lon <= 180; lon += 2) {
         let lat = pole, prev = alt(pole, lon), end = -pole;
