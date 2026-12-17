@@ -66,3 +66,8 @@ export const FAMILIES = {
   tech: true,              // /technology explainers (hand-checked; the 8 that match the kept pages are expanded)
 };
 
+
+/** Worker-made pages (src/events-route.js, src/today-route.js). 2026-12-16: the 838 quake and storm pages (/earthquakes/<quake>, /hurricanes/<year>/<storm>, their year
+ *  hubs, /earthquakes/significant, /sitemap-events.xml and /feeds/events.xml) are off: about 57 words each, the same sentence frame for every quake. /today stays.
+ *  To bring them back: set eventPages to true, deploy, and write real text for them first. */
+export const WORKER_PAGES = { eventPages: false };

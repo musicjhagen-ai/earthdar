@@ -9,6 +9,7 @@
 // filled by src/events.js fillShell with the variables of src/today.js, then kept in the Cloudflare cache: one Worker request per view, and at most a few
 // small R2 reads per uncached view (10 minutes for today, 6 hours for a finished day). Nothing here writes. No data yet (or a day that does not exist): the 404 page.
 import { SHELLS } from "./generated/shells.js";
+import { WORKER_PAGES } from "./keep.js";
 import { fillShell } from "./events.js";
 import { dayPage, archivePage, todayFeed, eventsFeed, todaySitemap } from "./today.js";
 
@@ -25,6 +26,7 @@ async function notFound(request, env) {
 async function build(path, request, env) {
   let m;
   if (path === "/feeds/events.xml") {
+    if (!WORKER_PAGES.eventPages) return null;   // src/keep.js: the feed of the quake and storm pages is off with them
     const [s, q] = await Promise.all([r2json(env, "events/storms/index.json"), r2json(env, "events/quakes/index.json")]);
     return feed(eventsFeed((s && s.storms) || [], (q && q.quakes) || []), 900);
   }

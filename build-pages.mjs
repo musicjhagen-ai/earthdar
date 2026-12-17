@@ -24,7 +24,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { SITE, CATEGORIES, LAYERS, LAYER_FILES, PAGES, ALL_PAGES, pagesIn, homeOf, boxesOf } from "./src/catalog.js";
 import { CITIES } from "./src/cities.js";
-import { FAMILIES as FAM } from "./src/keep.js";
+import { FAMILIES as FAM, WORKER_PAGES } from "./src/keep.js";
 import { applyCopy, aboutHtml as copyParas, OWN } from "./src/copy-load.js";   // content/copy/<slug>.json: the text written for one page   // which page families are built (src/keep.js)
 import { REGIONS, radarOf, regionBySlug } from "./src/radar-regions.js";
 import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
@@ -370,6 +370,7 @@ const EVENT_LINKS = {
   "tap-water": WATER_LINKS, "pfas-map": WATER_LINKS,   // the tap water city pages (src/water-pages.js)
   "growing-zones": GARDEN_LINKS, "frost-dates": GARDEN_LINKS,   // the growing zone city pages (src/garden-pages.js)
 };
+if (!WORKER_PAGES.eventPages) { EVENT_LINKS.hurricanes = [["/today", "Today on Earth"]]; EVENT_LINKS.earthquakes = [["/today", "Today on Earth"]]; }   // the quake and storm pages are off (src/keep.js)
 if (!FAM.auroraCities) delete EVENT_LINKS.aurora;   // the city pages of these families are cut (src/keep.js): no strip of links to them
 if (!FAM.water) { delete EVENT_LINKS["tap-water"]; delete EVENT_LINKS["pfas-map"]; }
 if (!FAM.garden) { delete EVENT_LINKS["growing-zones"]; delete EVENT_LINKS["frost-dates"]; }
@@ -597,7 +598,7 @@ function sitemaps() {
   return out;
 }
 // sitemap-events.xml is served by the Worker (src/events-route.js): the storm and earthquake pages, which change without a deploy
-const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nAllow: /api/orbits\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml\nSitemap: " + SITE.origin + "/sitemap-events.xml\nSitemap: " + SITE.origin + "/sitemap-today.xml\n";   // sitemap-today.xml: the Worker (src/today-route.js)
+const robots = () => "User-agent: *\nDisallow: /api\nDisallow: /api/\nAllow: /api/orbits\nDisallow: /data/\nDisallow: /owner\nAllow: /\n\nSitemap: " + SITE.origin + "/sitemap.xml" + (WORKER_PAGES.eventPages ? "\nSitemap: " + SITE.origin + "/sitemap-events.xml" : "") + "\nSitemap: " + SITE.origin + "/sitemap-today.xml\n";   // sitemap-today.xml: the Worker (src/today-route.js)
 
 /* ---------- run ---------- */
 let changed = 0;

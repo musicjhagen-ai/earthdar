@@ -3,6 +3,7 @@
 // (never twice, caps).  Part 4 the collector.  Part 5 the whole bot (pipeline/social/post.mjs) against mock Bluesky and Mastodon servers on this computer:
 // nothing leaves this machine, no account, no secret.
 import test from "node:test";
+import { WORKER_PAGES } from "../src/keep.js";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { execFile } from "node:child_process";
@@ -107,7 +108,7 @@ test("events feed: the newest pages of both kinds, escapes & < > and odd charact
 test("sitemap and feed links", () => {
   const x = todaySitemap(index()); xmlOk(x);
   assert.match(x, /<loc>https:\/\/earthdar\.com\/today<\/loc>/); assert.match(x, /today\/archive\/2025/); assert.match(x, /today\/2026-12-03/);
-  for (const p of ["/", "/hurricanes", "/hurricanes/2026/bertrand", "/earthquakes", "/earthquakes/significant", "/today", "/today/2026-12-03", "/@@PATH@@"]) assert.equal(feedLinks(p).length, 2, p);
+  for (const p of ["/", "/hurricanes", "/hurricanes/2026/bertrand", "/earthquakes", "/earthquakes/significant", "/today", "/today/2026-12-03", "/@@PATH@@"]) assert.equal(feedLinks(p).length, WORKER_PAGES.eventPages ? 2 : 1, p);   // 2026-12-16: the feed of the quake and storm pages is off with them (src/keep.js)
   for (const p of ["/radar", "/meteor-showers/perseids-2027", "/aurora"]) assert.equal(feedLinks(p).length, 0, p);
 });
 

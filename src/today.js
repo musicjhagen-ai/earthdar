@@ -14,6 +14,7 @@
 //   launches?: [{ name, t, by, pad }]   aurora?: { kp, g, state, url }   extremes?: [{ label, value, place, url? }]    (the last three only when their inputs exist)
 // Rules as src/events.js: facts only (the data shows them), short, American English, times in UTC.
 import { ORIGIN, esc, fitText, fmtDate, fmtLong, fmtShort, fmtTime, latLon, quakePlace, magText, quakePath, stormPath, stormTerm, classOf, tileHtml, groupHtml, linksHtml } from "./events.js";
+import { WORKER_PAGES } from "./keep.js";
 
 export const TODAY_PATH = "/today", FEED_TODAY = "/feeds/today.xml", FEED_EVENTS = "/feeds/events.xml";
 const noon = (d) => d + "T12:00:00Z";
@@ -28,7 +29,7 @@ const G_WORD = { 1: "minor", 2: "moderate", 3: "strong", 4: "severe", 5: "extrem
 /** the Atom <link rel="alternate"> lines for the pages that have a feed (build-pages.mjs head() adds them) */
 export function feedLinks(p) {
   if (!(p === "/" || p === "/@@PATH@@" || p.startsWith("/today") || p === "/hurricanes" || p.startsWith("/hurricanes/") || p === "/earthquakes" || p.startsWith("/earthquakes/"))) return [];
-  return [['Today on Earth', FEED_TODAY], ['New event pages', FEED_EVENTS]].map(([t, h]) => '<link rel="alternate" type="application/atom+xml" title="' + esc(t) + '" href="' + ORIGIN + h + '">');
+  return [['Today on Earth', FEED_TODAY]].concat(WORKER_PAGES.eventPages ? [['New event pages', FEED_EVENTS]] : []).map(([t, h]) => '<link rel="alternate" type="application/atom+xml" title="' + esc(t) + '" href="' + ORIGIN + h + '">');
 }
 
 /* ======================================================================== SENTENCES (built from the facts of one digest) */
