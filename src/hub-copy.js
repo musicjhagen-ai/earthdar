@@ -19,9 +19,11 @@ export function loadHubCopy(isTarget, esc) {
       if (!isTarget(href)) throw new Error("content/hubs/" + f + ": link to a page that is not built: " + href);
       return '<a href="' + href + '">' + label + "</a>";
     });
-    const body = c.about.split(/\n\s*\n/).map((b) => (b.startsWith("## ") ? "<h2>" + esc(b.slice(3)) + "</h2>" : "<p>" + link(b) + "</p>")).join("");
+    // class "txb": a paragraph with links is translated as ONE string, links and all (i18n/build.mjs); its pieces alone would be broken sentences
+    const txb = (s) => (/\[[^\]]+\]\(\//.test(s) ? ' class="txb"' : "");
+    const body = c.about.split(/\n\s*\n/).map((b) => (b.startsWith("## ") ? "<h2>" + esc(b.slice(3)) + "</h2>" : "<p" + txb(b) + ">" + link(b) + "</p>")).join("");
     const faq = Array.isArray(c.faq) ? c.faq : [];
-    const faqHtml = faq.length ? "<h2>Common questions</h2><dl class=\"faq\">" + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + link(a) + "</dd>").join("") + "</dl>" : "";
+    const faqHtml = faq.length ? "<h2>Common questions</h2><dl class=\"faq\">" + faq.map(([q, a]) => '<dt class="tx">' + esc(q) + '</dt><dd class="tx' + (txb(a) ? " txb" : "") + '">' + link(a) + "</dd>").join("") + "</dl>" : "";
     out[slug] = { html: '<section class="hub-text"><div class="hub-in">' + body + faqHtml + "</div></section>", faq };
   }
   return out;

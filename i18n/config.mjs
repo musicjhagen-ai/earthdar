@@ -44,8 +44,8 @@ export const LANGUAGES = [
  * the aurora and satellite-pass city pages ("northern-lights/*", "southern-lights/*", "satellite-passes/*"). The Worker-made hurricane, earthquake and
  * Today pages are not made by this build, so they need their own step.
  */
-// 2026-12-16: switched off for a few hours and back on the same day (Joe: translated copies earned 55% of Google clicks). The page scan never translates prose
-// (MAX_TEXT below), so the long text under each map is English on every /<lang>/ page; if an AdSense review ever objects to that, this list is the one to empty.
+// 2026-12-16: switched off for a few hours and back on the same day (Joe: translated copies earned 55% of Google clicks).
+// 2026-12-18: the page text is translated too (Joe: "translate all of it"): MAX_TEXT was 200, which left every paragraph, FAQ and hub text in English on the /<lang>/ pages.
 export const SCOPE = ["@home", "@categories", "@catalog", "radar/*"];
 
 /** patterns (same syntax) taken out of SCOPE again */
@@ -60,5 +60,7 @@ export const STALE = "use";
 /** a language gets pages (and a place in the language menu) only when at least this share of the page strings is translated; below it the pages would be English under another address */
 export const MIN_COVERAGE = 0.6;
 
-/** text longer than this (characters) is prose and is never translated by the page scan (meta descriptions are at most 155) */
-export const MAX_TEXT = 200;
+/** text longer than this (characters) is never translated by the page scan. Was 200 until 2026-12-18 (prose stayed English); now whole paragraphs are strings.
+ *  The work files keep the two apart: strings over PROSE characters get their own files and the rules for article text (tools/i18n-engines.mjs). */
+export const MAX_TEXT = 8000;
+export const PROSE = 200;

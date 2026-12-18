@@ -134,7 +134,7 @@ export function skyPage(p, h) {
   ].filter(Boolean);
   const noscript = "<h2>" + esc(p.title) + "</h2><p>" + esc(p.description) + "</p><p>This page needs JavaScript. Related maps: " + related.slice(0, 8).map((q) => '<a href="' + q.href + '">' + esc(q.name) + "</a>").join(", ") + ".</p>";
   const cred = tool.credit.map(([t, link]) => '<a href="' + link + '" rel="noopener">' + esc(t) + "</a>");
-  const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
+  const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt class=\"tx\">" + esc(q) + "</dt><dd class=\"tx\">" + esc(a) + "</dd>").join("") + "</dl>" : "";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => h.linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
   const below = '<div class="below" id="below">' +
     '<section class="about" id="about"><details' + (about.join("").length > 900 ? " open" : "") + '><summary><h2>About this page</h2></summary><div class="about-in">' + copyParas(about, esc) + '<p class="data">Data from ' + cred.join(", ") + ".</p>" + faqHtml + "</div></details></section>" + (h.techLinksFor ? h.techLinksFor(p.slug) : "") +

@@ -18,6 +18,7 @@ proto2/
 # translations: the string scan and the work files of ill --engine file (i18n/)
 i18n/.scan.json
 i18n/work/
+i18n/work-prose*/
 
 # screenshots and data of the page-by-page checks (tools/page-data-check.mjs): evidence kept local
 research/audit/pages-*/

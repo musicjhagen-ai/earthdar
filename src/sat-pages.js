@@ -113,7 +113,7 @@ function config(mode, place, extra) {
 const gearHtml = '<section class="part gear" data-gear="sky" hidden><h2>Gear <span class="paid">Paid links</span></h2><div class="tiles"></div></section><script src="/js/gear.js" defer></script>';
 const aboutHtml = (h, about, faq) => '<section class="about" id="about"><details' + (about.join("").length > 900 ? " open" : "") + '><summary><h2>About this page</h2></summary><div class="about-in">' + copyParas(about, h.esc) +
   '<p class="data">Data from ' + CREDIT.map(([t, l]) => '<a href="' + l + '" rel="noopener">' + h.esc(t) + "</a>").join(", ") + ".</p>" +
-  '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + h.esc(q) + "</dt><dd>" + h.esc(a) + "</dd>").join("") + "</dl></div></details></section>";
+  '<dl class="faq">' + faq.map(([q, a]) => "<dt class=\"tx\">" + h.esc(q) + "</dt><dd class=\"tx\">" + h.esc(a) + "</dd>").join("") + "</dl></div></details></section>";
 const tilesOf = (h, list) => '<div class="tiles">' + list.map((q) => h.linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
 const sec = (id, title, body) => '<section class="part" id="' + id + '"><h2>' + title + "</h2>" + body + "</section>";
 const pageTile = (slug) => { const q = PAGES.find((x) => x.slug === slug); return q ? { href: "/" + slug, name: q.menu, tag: q.tag, title: q.description } : null; };

@@ -116,10 +116,10 @@ export function memoryStatus(en, mem, { fake = false } = {}) {
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 const TEXT_ATTRS = new Set(["title", "placeholder", "aria-label"]);       // alt is left alone: tile pictures and og:image:alt are made of the page title
 const META_KEYS = new Set(["description", "og:title", "og:description", "twitter:title", "twitter:description"]);
-const SKIP_CLASSES = new Set(["about-in", "faq"]);                          // About prose and the FAQ stay English
+const SKIP_CLASSES = new Set([]);                                          // until 2026-12-18 "about-in" and "faq": the About prose and the FAQ stayed English
 const JSON_BLOCKS = { "earthdar-page": 1, "earthdar-products": 1 };         // inlined JSON the browser reads: layer labels, titles, tips
 const JSON_KEYS = new Set(["label", "title", "tip", "name", "noun"]);
-const LD_KEYS = new Set(["name", "description"]);
+const LD_KEYS = new Set(["name", "description", "text"]);           // "text": a FAQ answer in the structured data (translated only when the visible FAQ is)
 const ATTR_RE = /([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
 
 function attrsOf(s) {

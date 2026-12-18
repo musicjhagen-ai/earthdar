@@ -313,7 +313,7 @@ function renderMap(s) {
   const ownInfo = infoIds.filter((id) => s.layers.includes(id) && !sharedCard(id)), moreInfo = infoIds.filter((id) => !s.layers.includes(id) || sharedCard(id));
   const infoHtml = infoIds.length ? '<section class="part layerinfo" id="layerinfo"' + (ownInfo.length ? "" : " hidden") + '><h2>What you are looking at</h2><div class="li-list">' + ownInfo.map(cardHtml).join("") + "</div>" +
     (moreInfo.length ? '<template id="li-more">' + moreInfo.map(cardHtml).join("") + "</template>" : "") + "</section>" : "";
-  const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt>" + esc(q) + "</dt><dd>" + esc(a) + "</dd>").join("") + "</dl>" : "";
+  const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt class=\"tx\">" + esc(q) + "</dt><dd class=\"tx\">" + esc(a) + "</dd>").join("") + "</dl>" : "";
   const sec = (id, h, body) => '<section class="part" id="' + id + '"><h2>' + esc(h) + "</h2>" + body + "</section>";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => q.html || linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
   const below = '<div class="below" id="below">' +   // topHtml: an event page's facts and links, or a catalog page's strip of event links

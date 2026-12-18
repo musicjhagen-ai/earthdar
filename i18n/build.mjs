@@ -8,8 +8,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { SOURCE, LANGUAGES, SCOPE, SCOPE_EXCLUDE, ON_MISSING, STALE, MAX_TEXT, MIN_COVERAGE } from "./config.mjs";
-import { ROOT, I18N_DIR, loadEn, loadMem, loadGlossary, memoryStatus, normalize, fillNums, translatable, transformHtml, describe, writeJson, esc, sha } from "./core.mjs";
+import { SOURCE, LANGUAGES, SCOPE, SCOPE_EXCLUDE, ON_MISSING, STALE, MAX_TEXT, PROSE, MIN_COVERAGE } from "./config.mjs";
+import { ROOT, I18N_DIR, loadEn, loadMem, loadGlossary, memoryStatus, normalize, fillNums, translatable, transformHtml, describe, writeJson, esc, sha, decode } from "./core.mjs";
 import { namedStrings, CHROME } from "./names.mjs";
 
 /** every language in use: the real ones, plus a test language when I18N_TEST_LANG=xx is set (see tools/i18n.mjs, engine "pseudo") */
@@ -75,7 +75,20 @@ export function createI18n({ SITE, CATEGORIES, PAGES, LAYERS, pagesIn, extract =
   // (A city or state in a tile, a link or a table cell; the question of a FAQ in the structured data; the tooltip of a tile that is not a catalog map.)
   const DATA_TAGS = new Set(["a", "td", "li", "dt", "dd"]);
   const protectedTerms = new Set(loadGlossary().protected);
-  const eligible = (norm, info) => !protectedTerms.has(norm) && (named.has(norm) || !(info.kind === "ld" || /\{n3\}/.test(norm) || (info.kind === "text" && (DATA_TAGS.has(info.tag) || /(^|\s)(tag|name)(\s|$)/.test(info.cls || ""))) || (info.kind === "attr" && info.tag === "a")));
+  // class "tx" on a data tag (the <dt>/<dd> of a FAQ) says: this is page text, translate it. {n3} (four numbers or more) only marks data in short strings.
+  const isTx = (info) => /(^|\s)tx(\s|$)/.test(info.cls || "");
+  const eligible = (norm, info) => !protectedTerms.has(norm) && (named.has(norm) || !(info.kind === "ld" || (/\{n3\}/.test(norm) && norm.length <= PROSE && !isTx(info)) || (info.kind === "text" && ((DATA_TAGS.has(info.tag) && !isTx(info)) || /(^|\s)(tag|name)(\s|$)/.test(info.cls || ""))) || (info.kind === "attr" && info.tag === "a")));
+
+  // A paragraph with links inside (hub text, class "txb", src/hub-copy.js) is ONE string, tags and all. The block is marked data-i18n="no" afterwards, so the
+  // text-node walker leaves its pieces alone. fn(text) gets the English with entities decoded and returns the text to put in (tags kept), or undefined.
+  const BLOCK_RE = /<(p|dd)( class="[^"]*\btxb\b[^"]*")>([\s\S]*?)<\/\1>/g;
+  const escText = (s) => s.split(/(<\/?a\b[^>]*>)/).map((p, i) => (i % 2 ? p : esc(p))).join("");
+  const blocks = (html, fn, hrefs = null) => html.replace(BLOCK_RE, (m, tag, attrs, inner) => {
+    const r = fn(decode(inner));
+    let out = r == null ? inner : escText(r);
+    if (hrefs) out = out.replace(/<a href="([^"]*)"/g, (x, h) => '<a href="' + (hrefs(h) || h) + '"');
+    return "<" + tag + attrs + ' data-i18n="no">' + out + "</" + tag + ">";
+  });
 
   function scanStr(rel) {
     return (text, info) => {
@@ -133,7 +146,8 @@ export function createI18n({ SITE, CATEGORIES, PAGES, LAYERS, pagesIn, extract =
   }
   function translate(html, L, rel) {
     const p = pathOfRel(rel);
-    return head(transformHtml(html, { str: strFor(L, rel), href: hrefFor(L), url: urlFor(L) }), L, p)
+    const str = strFor(L, rel);
+    return head(transformHtml(blocks(html, (t) => str(t), hrefFor(L)), { str, href: hrefFor(L), url: urlFor(L) }), L, p)
       .replace(/(<a class="tile[^"]*"[^>]*?)data-k="([^"]*)"([^>]*>)([\s\S]*?)<\/a>/g, (m, a, k, b, inner) => {     // the menu filter also finds a map by its translated name
         const words = (inner.match(/<span class="name">([^<]*)<\/span>/) || [])[1];
         return words ? a + 'data-k="' + k + " " + esc(words.toLowerCase().replace(/&[#\w]+;/g, " ").replace(/[^\p{L}\p{N}.]+/gu, " ").trim()) + '"' + b + inner + "</a>" : m;
@@ -143,8 +157,10 @@ export function createI18n({ SITE, CATEGORIES, PAGES, LAYERS, pagesIn, extract =
   /** the pages to write for one generated page: [[rel, html], ...] (the English page first) */
   function pages(rel, html) {
     if (!inScope(rel)) return [[rel, html]];
-    if (extract) { transformHtml(html, { str: scanStr(rel) }); return [[rel, html]]; }
-    transformHtml(html, { str: (t, info) => { const { norm } = normalize(t); if (translatable(norm, MAX_TEXT) && eligible(norm, info) && !index.has(norm)) unregistered.set(norm, relName(rel)); return undefined; } });
+    const BLOCK = { kind: "text", tag: "p", cls: "txb" };
+    if (extract) { const s = scanStr(rel); transformHtml(blocks(html, (t) => s(t, BLOCK)), { str: s }); return [[rel, html]]; }
+    const reg = (t, info) => { const { norm } = normalize(t); if (translatable(norm, MAX_TEXT) && eligible(norm, info) && !index.has(norm)) unregistered.set(norm, relName(rel)); return undefined; };
+    transformHtml(blocks(html, (t) => reg(t, BLOCK)), { str: reg });
     if (!active.length) return [[rel, html]];
     return [[rel, head(html, SOURCE, pathOfRel(rel))]].concat(active.map((L) => [L.code + "/" + rel, translate(html, L, rel)]));
   }

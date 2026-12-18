@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { I18N_DIR, mask, unmask, writeJson } from "../i18n/core.mjs";
+import { PROSE } from "../i18n/config.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -49,19 +50,36 @@ export const RULES = [
   "Keep it short: about the same length as the English or shorter. No explanations, no added punctuation, no quotation marks around the result. Plain text only, one line.",
   "Do not translate or change the keys. Answer with ONE JSON object: { \"lang\": \"<code>\", \"strings\": { \"<key>\": \"<translation>\", ... } } with every key of the input.",
 ];
+/** the rules for article text (strings longer than PROSE: the paragraphs and FAQ under the maps and on the hubs, since 2026-12-18) */
+export const PROSE_RULES = [
+  "Translate the English text of every entry in `strings` into the language named in `language`. These are paragraphs of article text, and the questions and answers of a FAQ, on the pages of Earthdar, a free website of live maps of the Earth (weather, hazards, space, oceans).",
+  "Translate every sentence completely and faithfully. Do not shorten, summarize, skip, merge or add anything. Write natural, fluent text a native speaker would write for a good science website, in a friendly, plain tone.",
+  "Keep every fact exactly: numbers, units, dates, names of places, agencies, satellites and instruments. Keep every {placeholder} (like {n}, {n1}, {n2}) exactly as written, each one once, where its number belongs in the sentence.",
+  "Keep HTML tags exactly as written (for example <a href=\"/radar\"> and </a>): translate only the words between them.",
+  "Keep the protected terms (listed in `protected_terms`) exactly as written, in Latin letters: brand, product and data-source names are not translated.",
+  "One entry = one line: no line breaks, no notes, no quotation marks around the result. Inside the text use the typographic quotes of the language, never the straight double quote (\").",
+  "Do not translate or change the keys. Answer with ONE JSON object: { \"lang\": \"<code>\", \"strings\": { \"<key>\": \"<translation>\", ... } } with every key of the input.",
+];
 const file = {
   name: "file",
   needs: "nothing: it writes files for another translator",
   available: () => true,
   async run({ L, items, glossary, opts, log }) {
     const dir = path.resolve(opts.out || path.join(I18N_DIR, "work")), chunk = Math.max(1, Number(opts.chunk) || 150);
+    const prosechunk = Math.max(1, Number(opts.prosechunk) || 20);
     fs.mkdirSync(dir, { recursive: true });
     const files = [];
-    for (let i = 0, n = 1; i < items.length; i += chunk, n++) {
-      const part = items.slice(i, i + chunk), name = L.code + "-" + String(n).padStart(3, "0") + ".todo.json";
+    // short interface strings and article text go to separate files, each with its own rules (L-001... and L-p001...)
+    const parts = [];
+    const short = items.filter((it) => it.en.length <= PROSE), long = items.filter((it) => it.en.length > PROSE);
+    for (let i = 0; i < short.length; i += chunk) parts.push({ list: short.slice(i, i + chunk), rules: RULES, tag: "" });
+    for (let i = 0; i < long.length; i += prosechunk) parts.push({ list: long.slice(i, i + prosechunk), rules: PROSE_RULES, tag: "p" });
+    const count = { "": 0, p: 0 };
+    for (const part of parts) {
+      const name = L.code + "-" + part.tag + String(++count[part.tag]).padStart(3, "0") + ".todo.json";
       const strings = {}, notes = {};
-      for (const it of part) { strings[it.key] = it.en; if (it.note) notes[it.key] = it.note; }
-      fs.writeFileSync(path.join(dir, name), JSON.stringify({ lang: L.code, language: L.english, protected_terms: glossary.protected || [], instructions: RULES, strings, notes }, null, 2) + "\n");
+      for (const it of part.list) { strings[it.key] = it.en; if (it.note) notes[it.key] = it.note; }
+      fs.writeFileSync(path.join(dir, name), JSON.stringify({ lang: L.code, language: L.english, protected_terms: glossary.protected || [], instructions: part.rules, strings, notes }, null, 2) + "\n");
       files.push(name);
     }
     log("  wrote " + files.length + " file(s) in " + path.relative(process.cwd(), dir) + ": " + (files[0] || "") + (files.length > 1 ? " ... " + files[files.length - 1] : ""));
