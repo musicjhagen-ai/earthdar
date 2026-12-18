@@ -9,12 +9,18 @@ import { PRODUCTS, buildRun, runId, runDate } from "./gfs-core.mjs";
 import { dewpointC, feelsC, wetbulbC, cloudBaseM, fogIndex, hdwIndex, wbgtC, stargazeQuality, satVapour } from "./derive.mjs";
 
 export const BUCKET = "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com";
-const base = (id) => `${BUCKET}/${id.slice(0, 8)}/${id.slice(8, 10)}z/ifs/0p25/oper/${id.slice(0, 8)}${id.slice(8, 10)}0000-`;
-const fileUrl = (id, fh) => `${base(id)}${fh}h-oper-fc.grib2`;
+export const ORIGIN = "https://data.ecmwf.int/forecasts";   // ECMWF's own server: the same files at the same paths, byte for byte
+const HOSTS = [BUCKET, ORIGIN];
+const base = (id, host = BUCKET) => `${host}/${id.slice(0, 8)}/${id.slice(8, 10)}z/ifs/0p25/oper/${id.slice(0, 8)}${id.slice(8, 10)}0000-`;
+const fileUrl = (id, fh, host) => `${base(id, host)}${fh}h-oper-fc.grib2`;
 
-async function retry(fn, tries = 6) {
+/** fn(host) is tried on the mirror and ECMWF's own server in turn, waiting 2, 4, 8, 16, then 30 s between tries (about 2 minutes in all with 8 tries).
+    The S3 mirror answers 503 "slow down" now and then, sometimes for a minute: two runs on 2026-12-17 failed after the old 21 s of retries on one host. */
+async function retry(fn, tries = 8) {
   let err;
-  for (let i = 0; i < tries; i++) { try { return await fn(); } catch (e) { err = e; await new Promise((r) => setTimeout(r, 1000 * (i + 1))); } }   // the S3 mirror answers 503 "slow down" now and then
+  for (let i = 0; i < tries; i++) {
+    try { return await fn(HOSTS[i % HOSTS.length]); } catch (e) { err = e; if (i < tries - 1) await new Promise((r) => setTimeout(r, Math.min(30000, 2000 * 2 ** i))); }
+  }
   throw err;
 }
 
@@ -25,7 +31,11 @@ export async function findRun(fetchFn, lastHour, now = new Date(), force = null,
   for (let i = 0; i < 6; i++) {
     const id = runId(new Date(b - i * 21600000));
     try {
-      const r = await retry(() => fetchFn(fileUrl(id, lastHour).replace(/grib2$/, "index"), { method: "HEAD" }), 2);
+      const r = await retry(async (host) => {
+        const r = await fetchFn(fileUrl(id, lastHour, host).replace(/grib2$/, "index"), { method: "HEAD" });
+        if (r.status >= 500) throw new Error("head " + r.status);   // a busy server is not "not published": ask the other host
+        return r;
+      }, 2);
       if (r.ok) return id;
     } catch (e) { /* try the previous run */ }
     log(`run ${id}: f${lastHour} not published yet`);
@@ -48,8 +58,8 @@ function toWorking(v) {
 
 /** Download and decode some fields of one forecast hour (want = entries of WANT). Returns { key: Float32Array 720 x 361 } in the units of the file. */
 export async function fetchFields(fetchFn, id, fh, want = WANT) {
-  const url = fileUrl(id, fh);
-  const txt = await retry(async () => { const r = await fetchFn(url.replace(/grib2$/, "index")); if (!r.ok) throw new Error("index " + r.status); return r.text(); });
+  const url = (host) => fileUrl(id, fh, host);
+  const txt = await retry(async (host) => { const r = await fetchFn(url(host).replace(/grib2$/, "index")); if (!r.ok) throw new Error("index " + r.status); return r.text(); });
   const idx = txt.split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const picks = [];
   for (const w of want) {
@@ -62,8 +72,8 @@ export async function fetchFields(fetchFn, id, fh, want = WANT) {
   for (const p of picks) { const g = groups[groups.length - 1]; if (g && p.start === g.end + 1) { g.end = p.end; g.keys.push(p.key); } else groups.push({ start: p.start, end: p.end, keys: [p.key] }); }
   const values = {};
   for (const g of groups) {
-    const buf = new Uint8Array(await retry(async () => {
-      const r = await fetchFn(url, { headers: { Range: `bytes=${g.start}-${g.end}` } });
+    const buf = new Uint8Array(await retry(async (host) => {
+      const r = await fetchFn(url(host), { headers: { Range: `bytes=${g.start}-${g.end}` } });
       if (r.status !== 206 && r.status !== 200) throw new Error("range " + r.status);
       return r.arrayBuffer();
     }));
