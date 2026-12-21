@@ -1,0 +1,121 @@
+{
+ "headline": "How the May 2024 Storm Pushed the Aurora Beyond Forecast Models",
+ "dek": "A May 2024 storm pushed the aurora far past where models expected. Here is how the forecast works, how Kp is built, and where its edges are least certain.",
+ "about": "On the night of May 10, 2024, the planetary Kp index hit its ceiling of 9. It did so in three separate three-hour periods [3]. Provisional readings of the Dst index, which tracks the ring of current circling the planet, bottomed out at −412 nanotesla at 2 UT on May 11 [5]. The auroral oval, normally a ring hugging the poles, swelled. Its visible edge was reconstructed at roughly 29.8 degrees invariant latitude, and naked-eye reports came from magnetic latitudes near 23 to 31 degrees [5]. A survey gathered nearly 700 reports from more than 30 countries. It placed most sightings between 40 and 60 degrees geomagnetic latitude, with green light photographed as far equatorward as about 35 degrees [3]. The same survey found that the glow reached significantly farther toward the equator than oval models had predicted [3].\n\nThat night put the aurora forecast to a test. This map shows a model of where charged particles strike the upper atmosphere, tuned for ordinary nights. May 2024 was an extraordinary one.\n\n## Light made at 100 kilometers and above\n\nAn aurora is the glow of atoms and molecules in the thin upper air after electrons and protons from space strike them. Aurora forms above about 100 kilometers (62 miles) [8]. Each color has a different cause. Excited atomic oxygen emits green light after an average delay of about 0.7 seconds. Below roughly 95 kilometers, collisions with other molecules drain that energy before the light can escape. This sets the lower edge of green curtains [8]. Red light from oxygen takes far longer, with a mean lifetime of about 100 seconds. It therefore appears only around 200 to 300 kilometers (120 to 180 miles), where the air is thin enough for an excited atom to survive that long [8]. Molecular nitrogen radiates promptly in deep blue and red. The mix reads as purple at the base of green curtains [8].\n\nColor therefore says something about the particles. In the May 2024 survey, red and pink glows that many observers saw with the naked eye pointed to large fluxes of low-energy electrons, under 1 keV [3]. The authors note that pink can also come from sunlit high-altitude scattering [3]. High-energy electrons dive deep and make green. Softer ones deposit their energy higher up, where red can survive.\n\n## An upstream sentinel and a head start of an hour\n\nThe Sun does not point at Earth on a schedule. The solar wind, a stream of charged particles, carries a magnetic field with it. When that field turns southward, it connects with Earth’s own field and opens the door for energy to flow in. NOAA’s Space Weather Prediction Center measures the speed of the solar wind and the direction of its embedded magnetic field at the L1 point, about 1.6 million kilometers (1 million miles) sunward of Earth. It feeds them to the OVATION model [1]. The forecast lead time equals the time the solar wind needs to travel from L1 to Earth. The product therefore speaks of 30 to 90 minutes [1].\n\nThe model computes three types of electron precipitation plus proton precipitation, all of which correlate strongly with visible aurora [1]. It began in 2009 as a model built on DMSP satellite data. A real-time version followed in 2011. NASA’s TIMED GUVI instrument was added in 2013 to extend it to Kp 8 and 9, and NOAA put “OVATION 2020” into operation in 2020 [1]. The probability of seeing aurora is estimated by assuming a linear relationship to its intensity, validated against ultraviolet images from NASA’s Polar satellite [1]. If the upstream data are contaminated or missing, the model falls back to an estimate from the current Kp and gives no lead time [1].\n\nThe sentinel itself is changing. NOAA’s SWFO-L1 observatory, renamed SOLAR-1, launched on September 24, 2025. It reached its final position at L1 on January 23, 2026, and operational service is expected to begin in spring 2026 [10]. Which spacecraft feeds a given reading is a detail of NOAA’s pipeline. This map loads NOAA’s gridded file and does not choose the source.\n\n## How the glow on this map is built\n\nNOAA publishes the forecast as a global grid at one-degree spacing, with a value from 0 to 100 at each point. This map smooths that grid into a single picture. The color you see is a probability. Green marks a low value, then come lime, yellow and orange, with red at the top of the scale. Values below a few percent are left transparent. The ring therefore fades out and has no hard edge. The picture reloads every five minutes.\n\nBoth hemispheres are in the same grid. The southern oval is a mirror ring around the south geomagnetic pole and mostly lies over the Southern Ocean and Antarctica. Few people ever see it. The oval follows the planet’s magnetic field, whatever the map’s latitude lines show. In the dipole approximation used for this map’s own estimate, the geomagnetic north pole sits near 80.65 degrees north, 72.68 degrees west. That is a long way from the geographic pole. The offset makes the oval look lopsided on a flat chart.\n\nThe time bar adds a second kind of frame. NOAA’s Kp forecast runs in three-hour steps up to three days ahead, but OVATION only reaches 90 minutes. The later frames therefore show no forecast aurora. They draw an estimated oval centered on a band of geomagnetic latitude. The band starts at about 68.5 degrees at Kp 0 and moves about 2 degrees toward the equator for each Kp step. It grows wider and stronger as Kp rises. That rule is an approximation made for this map. It shows where the ring is likely to sit if the Kp forecast is right. It says nothing about brightness or substorm timing.\n\n## Kp, a three-hour index with a long record\n\nKp is the planetary index behind the readout above this map. It is a three-hour index made by averaging standardized values from 13 geomagnetic observatories, among them Eskdalemuir in Scotland, Canberra, Ottawa and Sitka [9]. Julius Bartels developed it in 1949, and the series goes back to 1932. Today the official values come from GFZ in Potsdam, endorsed by the International Association of Geomagnetism and Aeronomy. They appear first as a near-real-time nowcast and later as monthly definitive values [9]. Each value covers three hours, so Kp is a coarse clock next to the minutes over which a display can change.\n\nNOAA turns Kp into storm categories. G1 is Kp 5, with aurora commonly seen at high latitudes such as northern Michigan and Maine. G2 (Kp 6) lowers the visible limit to about 55 degrees geomagnetic latitude, as far south as New York and Idaho. G3 (Kp 7) reaches about 50 degrees, Illinois and Oregon. G4 (Kp 8, including 9 minus) reaches about 45 degrees, Alabama and northern California. G5 (Kp 9) reaches about 40 degrees, southern Florida and Texas [2]. NOAA counts about 1,700 G1 events per 11-year solar cycle, spread over roughly 900 days, but only 4 G5 events, about 4 days in all [2]. Extreme nights are rare. A map that lights up red over a mid-latitude city deserves attention.\n\nThose visibility limits move about 5 degrees of latitude per Kp step, while this map’s estimated oval moves only about 2. The two numbers answer different questions. The oval’s center is the brightest part of the ring. NOAA’s thresholds describe how far from the center a distant observer can still see a glow low on the horizon.\n\n## Where the model falls short\n\nA 2024 evaluation compared OVATION Prime 2013, as run at the UK Met Office, against auroral boundaries from the IMAGE satellite’s far-ultraviolet imager. It found that the equatorward edge was predicted well, especially when that edge moved to lower latitudes at higher Kp [4]. The poleward edge was a weaker point, particularly on the nightside, because the model does not capture how the polar cap expands and contracts as the magnetosphere’s open magnetic flux changes [4]. At Kp 3 and above, performance declined further. The poleward edge was usually observed at lower latitudes than forecast [4]. For a reader, that means the inner boundary of the glow, the side toward the pole, is the less trustworthy edge on active nights.\n\nThe extreme end is a different problem. OVATION Prime was fitted only for driving conditions up to about Kp 8 plus, and the May 2024 reports reached farther toward the equator than oval models indicated [3]. Citizen-science data carry biases. The survey authors point to a collaborator network, an English-only questionnaire, population density and the lack of darkness near the solstice at high latitudes. They also corrected many times, time zones and locations by hand [3]. Forecast ovals are good guides on typical nights and least certain just when interest is highest.\n\nSightings can also differ from the sky as a camera records it. Hayakawa and colleagues compared naked-eye visibility with camera-based visibility for the May 2024 storm and found differences between them [5].\n\n## Not everything purple is an aurora\n\nIn 2015 and 2016, amateur aurora photographers recorded a narrow, usually mauve arc running east to west equatorward of the main oval, in hundreds of images on at least 30 dates [6]. They nicknamed it Steve. A 2018 paper in Science Advances tied it to a subauroral ion drift, a fast flow of ions. The Swarm A satellite measured westward flow of about 5.5 kilometers per second in a channel under half a degree of latitude wide, with electron temperatures of about 6,000 kelvin [6]. The authors called it a previously undescribed optical phenomenon and noted that the cause of its purple color was unexplained [6]. The OVATION precipitation model describes electron and proton precipitation, so a mauve arc south of the glow on the map is not necessarily a failure of the forecast.\n\n## Solar activity and the years ahead\n\nNASA and NOAA announced on October 15, 2024, that the Sun had reached the maximum phase of Solar Cycle 25. They expected it to last about another year before a decline [7]. The strongest flare of the cycle to that point, an X9.0 event, came on October 3, 2024. The preceding May had produced the strongest geomagnetic storm at Earth in two decades [7]. The exact month of solar maximum will not be known for months or years, because it can only be recognized after a sustained decline [7]. That year has now passed, so the cycle is presumably on its way down. This map shows today’s conditions, so it stays worth checking in a quieter year.\n\n## Using this map on a real night\n\nCheck three things in order. First, whether the glow reaches your latitude, using the color as a probability. Second, the Kp readout, against NOAA’s thresholds above for your geomagnetic latitude. Third, whether your sky is dark and clear, since a red band over a cloud deck produces nothing. The Day and Night and Cloud Cover layers show both.\n\nTreat the lead time as a warning. The 30 to 90 minutes comes from solar wind travel, and the field direction can change within that time [1]. If the glow is already at your latitude and the sky is clear, go outside now. Look toward the pole and give your eyes time to adjust; a camera may show more than the eye does [5].\n\nFor power and radio users, NOAA’s scale lists the effects by category. At G4, widespread voltage control problems are possible. At G5, some grid systems may collapse and transformers may be damaged, and HF radio propagation may be impossible in many areas for one to two days [2]. For most readers a strong night affects only the sky. The same number that promises a spectacle tells the people who run networks to pay attention.",
+ "numbers": [
+  [
+   "1.6 million km",
+   "distance upstream at L1 where the solar wind is measured before it reaches Earth",
+   1
+  ],
+  [
+   "30 to 90 min",
+   "lead time of NOAA's OVATION aurora forecast, set by solar wind travel time",
+   1
+  ],
+  [
+   "13",
+   "geomagnetic observatories averaged to make each 3-hour Kp value",
+   9
+  ],
+  [
+   "3 periods at Kp 9",
+   "three-hour intervals at the top of the scale in the May 2024 storm",
+   3
+  ],
+  [
+   "−412 nT",
+   "provisional Dst minimum on May 11, 2024, sixth largest since 1957",
+   5
+  ],
+  [
+   "0.7 s vs 100 s",
+   "excited-state lifetimes behind green and red oxygen aurora",
+   8
+  ]
+ ],
+ "faq": [
+  [
+   "Is Kp 9 the strongest storm possible?",
+   "Kp tops out at 9, but storms can be stronger than the scale can show. The index is a capped three-hour average, and NOAA's top category, G5, begins at Kp 9."
+  ],
+  [
+   "Why do photos show more color than my eyes?",
+   "A camera collects light over seconds, while your eye adapts slowly in the dark and sees faint aurora as gray. Research on the 2024 storm also found differences between naked-eye and camera visibility."
+  ],
+  [
+   "What is the purple arc that is not part of the glow?",
+   "It is probably STEVE, a narrow mauve arc south of the oval linked to a fast subauroral ion flow. It was first catalogued by amateur photographers, and its color is still unexplained."
+  ],
+  [
+   "Can a geomagnetic storm affect electricity and radio?",
+   "Yes, at higher levels. NOAA lists possible voltage control problems on power grids from G4. At G5 it lists possible grid collapse, transformer damage and HF radio that may be impossible in many areas for one to two days."
+  ],
+  [
+   "Is the Sun still active enough for good aurora?",
+   "NASA and NOAA said in October 2024 that the Sun had reached the maximum phase of its cycle, which was expected to last about a year. Activity declines afterward, but strong storms remain possible."
+  ],
+  [
+   "Why do the later frames look smoother and less detailed?",
+   "Beyond about 90 minutes there is no aurora grid, so this map draws an estimated oval from the forecast Kp alone. It shows position and no brightness."
+  ]
+ ],
+ "sources": [
+  {
+   "title": "Aurora - 30 Minute Forecast",
+   "publisher": "NOAA Space Weather Prediction Center",
+   "url": "https://www.spaceweather.gov/products/aurora-30-minute-forecast"
+  },
+  {
+   "title": "NOAA Space Weather Scales",
+   "publisher": "NOAA Space Weather Prediction Center",
+   "url": "https://www.spaceweather.gov/noaa-scales-explanation"
+  },
+  {
+   "title": "The Gannon Storm: citizen science observations during the geomagnetic superstorm of 10 May 2024",
+   "publisher": "Grandin et al., Geoscience Communication 7, 297",
+   "year": 2024,
+   "url": "https://gc.copernicus.org/articles/7/297/2024/"
+  },
+  {
+   "title": "Evaluating Auroral Forecasts Against Satellite Observations Under Different Levels of Geomagnetic Activity",
+   "publisher": "Mooney et al., Journal of Geophysical Research: Space Physics 129(8)",
+   "year": 2024,
+   "url": "https://doi.org/10.1029/2023JA031478"
+  },
+  {
+   "title": "The Solar and Geomagnetic Storms in 2024 May: A Flash Data Report",
+   "publisher": "Hayakawa et al., The Astrophysical Journal 979, 49",
+   "year": 2025,
+   "url": "https://doi.org/10.3847/1538-4357/ad9335"
+  },
+  {
+   "title": "New science in plain sight: Citizen scientists lead to the discovery of optical structure in the upper atmosphere",
+   "publisher": "MacDonald et al., Science Advances 4(3)",
+   "year": 2018,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5851661/"
+  },
+  {
+   "title": "NASA, NOAA: Sun Reaches Maximum Phase in 11-Year Solar Cycle",
+   "publisher": "NASA",
+   "year": 2024,
+   "url": "https://science.nasa.gov/science-research/heliophysics/nasa-noaa-sun-reaches-maximum-phase-in-11-year-solar-cycle/"
+  },
+  {
+   "title": "The Colors of the Aurora",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/-articles-aps-v8-i1-c9.htm"
+  },
+  {
+   "title": "About the Kp index",
+   "publisher": "GFZ Helmholtz Centre for Geosciences",
+   "url": "https://kp.gfz.de/en/about-kp"
+  },
+  {
+   "title": "SWFO-L1, renamed SOLAR-1, reaches its final destination",
+   "publisher": "NOAA NESDIS",
+   "year": 2026,
+   "url": "https://www.nesdis.noaa.gov/news/swfo-l1-renamed-solar-1-reaches-final-destination-one-million-miles-earth"
+  }
+ ]
+}

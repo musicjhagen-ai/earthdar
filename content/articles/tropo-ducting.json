@@ -1,0 +1,122 @@
+{
+ "headline": "How a Layer of Warm Air Lets Radio Cross an Ocean",
+ "dek": "Warm, dry air lying over cool, damp air can trap VHF and UHF signals and carry them thousands of kilometers. This article covers the physics of a duct, where and when it forms, and how far a forecast of it can be trusted.",
+ "about": "On August 21, 1999, Paul Lieb in Hawaii and Clint Walker, on a maritime mobile station south of Cabo San Lucas, finished a two-way single-sideband contact on 144.170 MHz. The path was 4,754 kilometers (2,954 miles) of open Pacific. The American Radio Relay League says it set a world tropo ducting distance record on 2 meters [1]. A duct carried it: a layer of the lower atmosphere that held the signal against the curve of the Earth. Lieb had learned that the Pacific duct is usually much higher at the Hawaiian end, around 8,000 feet (2,400 meters). He put his beacons at 8,200 feet on Mauna Loa [1]. An earlier trans-Pacific tropo contact on 2 meters took place in 1957, between Ralph Thomas in Hawaii and John Chambers on the mainland. Thomas was close to sea level [1].\n\nThis map shows where a weather model puts air of that shape, now and for the next two days. The sections below explain the number under the cursor, the conditions that produce it and the structures the model cannot see.\n\n## Air as a lens\n\nRadio waves travel slightly more slowly in dense, humid air. The quantity that captures this is radio refractivity, N, which rises with pressure and with water vapor and falls with temperature. The International Telecommunication Union gives the working formula as N = (77.6/T)(P + 4810 e/T), with pressure P and vapor pressure e in hectopascals and temperature T in kelvin. The formula stays within 0.02 percent of the full expression between minus 50 and plus 40 degrees Celsius [2].\n\nWhat matters for travel is how fast N changes with height. In a standard atmosphere it falls by about 40 N-units per kilometer [4]. Earth’s curvature sets the benchmark. When refractivity falls faster than 157 N-units per kilometer, a wave launched at a shallow angle bends downward more sharply than the ground curves away. It is then guided along the surface instead of leaving it [3][4]. A fall of 79 N-units per kilometer or more is super-refraction, where the signal still escapes but reaches farther than usual [3].\n\nEven the ordinary case stretches the horizon. The effective-Earth-radius factor used in ITU path models is 157 divided by (157 minus the gradient) [4]. At 40 N-units per kilometer that is about 1.34, close to the familiar four-thirds Earth. Radio horizon distance grows with the square root of that radius, so the radio horizon lies roughly 15 percent beyond the optical one. That figure follows from the square-root relation and is not printed in the source. At a gradient of 157 the denominator reaches zero and the formula is undefined, so the ITU model cannot describe conditions inside a duct at all [4].\n\n## The recipe for a duct\n\nSince humidity enters refractivity strongly, a duct needs either a temperature that rises with height or moisture that drops sharply with height, or both. ECMWF researcher Philippe Lopez lists the common situations [3]. They are nocturnal radiative cooling over land, subsidence above a moist boundary layer in trade-wind regions and dry air blowing over sea or wet ground. Cool moist sea air moving inland and cold outflow from thunderstorms also qualify [3]. The signal needs only the lowest few kilometers of air. For ground-based radars, Lopez notes that the ducts that matter are always confined to the lowest 3,000 meters [3].\n\nTheir shape varies. A surface duct reaches down to the ground, an elevated duct floats above it, and an S-shaped profile combines both [3]. NOAA’s weather radar guidance describes the same physics from the other side, as superrefraction. It is more likely with a strong low-level inversion, moist air below it and very dry air above [9].\n\n## Where the world ducts, and when\n\nA five-year climatology from ECMWF analyses, 2000 to 2005, shows where ducts occur [3]. Storm-swept ocean seldom ducts. The North Atlantic, North Pacific and Southern Ocean are mixed too vigorously, and the North Atlantic is described as virtually duct-free [3]. The opposite holds over cool water east of the subtropical deserts, off South Africa, South America, Mexico, West Africa and Australia. Ducts are present more than half the time there, and their base climbs from under 200 meters near the coast to around 1,200 meters in mid-ocean, following the height of the trade-wind inversion [3]. The Arabian Sea, the Red Sea and the Persian Gulf duct nearly all year [3].\n\nSeasons matter on enclosed seas. Over the Mediterranean, duct frequency nears 100 percent in summer and drops well below 15 percent in winter [3]. Within Europe, the Po Valley has the highest duct probability all year, while Scandinavia and the British Isles are only marginally affected [3]. In the United States the southeast is the most affected region in summer, helped by heavy rainfall and the Mississippi, Missouri and Ohio rivers [3]. California and Arizona reach 55 to 60 percent at night [3].\n\nThe time of day is as important as the place. Over European land, ducts are almost absent at 1200 UTC because strong heating and convection mix the lower air, and they become likelier from evening through early morning as the ground cools [3]. The same daytime gap appears across the United States [3]. For this map, the most useful habit is to step the frames and notice when each region crosses its local night.\n\n## What the map computes\n\nThis layer is built from NOAA’s Global Forecast System, which runs four times a day and forecasts up to 16 days ahead [5]. For each grid point the 0.25 degree GFS fields are used. These are 2 meter temperature and humidity, surface pressure, and the 1000, 975, 950, 925, 900 and 850 hectopascal levels that lie above the ground there. Refractivity is computed at each level with the formula above. Any layer thinner than 80 meters is dropped as model noise. The steepest fall between neighboring levels, in N-units per kilometer, is kept. The result is stored on a 0.5 degree grid, which is every second point of the source. There are nine frames: the model’s starting time and then every six hours out to 48.\n\nValues from 79 up appear as yellow, deepening to orange as the value approaches 157. From 158 the color is red, darkening toward a maximum near 400. Anything under 79 has no color. Hovering gives the number and a word for it: normal, extended range or ducting.\n\nTwo limits follow. The value is the maximum over the lowest stretch of the profile. It shows that a steep layer exists below roughly the 850 hectopascal level, without its height or thickness. The levels are tens of hectopascals apart, which is a couple of hundred meters of height or more. Anything shallower is blended into a single layer.\n\n## Thin ducts the model cannot see\n\nThe most common ducts over the ocean are evaporation ducts [6]. The air touching the sea is saturated, so humidity falls steeply over the first meters. In the South China Sea, measurements over five winter days found duct heights between 0 and 15 meters, a mean of 10.62 meters and a duct present 89.3 percent of the time [7]. The paper cites a global mean near 13 meters, with a range from about a meter at northern latitudes on winter nights to almost 40 meters in equatorial latitudes [7]. A GFS profile with a first layer running from 2 meters to the first pressure level cannot place a feature that thin. Whether it matters depends on the wavelength. The minimum depth a layer needs in order to trap a wave falls as the wavelength shortens [3]. A thinner duct can therefore trap a short wavelength that a longer one passes through.\n\nFor thicker ducts the problem is vertical detail. A 2024 test of a regional forecast model over the South China Sea, with 45 layers, hit surface ducts in 24-hour forecasts at 26, 100 and 20 percent at three stations. Elevated ducts were hit at 2, 31 and 7 percent. Predicted ducts were lower, thinner and weaker than observed ones [8]. The test covered one month on a 12 kilometer grid with no data assimilation, and it did not use GFS. It shows the type of error, not the size of the error here. The Murchison study points the same way. The finer vertical grid of the ERA5 reanalysis did not help, while its coarser 31 kilometer horizontal grid gave an inferior match [4].\n\n## How good is a forecast of this kind\n\nOne useful test used seven years of radio monitoring at the Murchison observatory in Western Australia, where distant transmitters leak in during ducting. A predictor built from GFS refractivity profiles reached a median score of 0.724 across 25 channels, on a scale where 0.5 is chance and 1 is perfect [4]. Averaged over the channels where it had skill, the score held at 0.74 through three days of lead. It then slid to 0.71 on days four and five, 0.69 on day six and 0.67 on day seven [4]. FM channels in the same study scored lower, between about 0.6 and 0.65 [4]. A duct forecast is a good indicator and falls short of certainty.\n\nThe same study shows why a red patch on the ocean is not enough. Ship transmissions heard at the site traveled over paths with a land-segment duct fraction of 0.259, against 0.155 on matched control paths [4]. A continuous duct bridged the coastline on 87.4 percent of those paths, against 75.4 percent [4]. The sea portions were near saturation with ducts in season, at 0.979 against 0.938 [4]. A duct over the water was nearly always there. Reception depended on whether the duct reached across the coast. Both ends of a path must sit inside the red, or be coupled to it.\n\n## Putting the map to use\n\nFor radio operators, the practical reading is a ranking of days and places. Look for broad red or orange corridors along a coast or across a sea. Check the frame closest to your local evening or early morning. Then watch how the pattern moves over the 48 hours. A mountain range in the path still blocks the signal, since a duct shapes only the lowest atmosphere.\n\nThe same physics has costs. The Murchison study summarizes earlier monitoring in which ducting events carried digital television from Perth transmitters some 600 kilometers away into the site on almost 20 percent of analyzed nights, with a summer maximum [4]. Weather radar suffers too. NOAA says superrefraction can hide real precipitation far away, and ducted false echoes can look entirely realistic [9]. Forecasters therefore compare neighboring radars and satellite images before trusting a distant echo [9].\n\nThis site also offers a separate layer of live reception reports from PSK Reporter. It draws lines between stations that heard each other in the last 15 minutes or hour, one band at a time from 160 to 6 meters. Nearly all those bands are shortwave, which the ionosphere carries. Only 6 meters sits in the VHF range. Blank spots on that layer say nothing about the troposphere, and a red ducting area does not make HF contacts appear.",
+ "numbers": [
+  [
+   "4,754 km",
+   "Two-way 2 meter contact, Hawaii to near Cabo San Lucas, August 21, 1999",
+   1
+  ],
+  [
+   "157 N/km",
+   "Steepest refractivity fall that traps a signal; about 40 in a standard atmosphere",
+   4
+  ],
+  [
+   "79 N/km",
+   "Where super-refraction begins; the yellow on the map",
+   3
+  ],
+  [
+   "over 50%",
+   "Share of time ducts occur over cool ocean east of subtropical deserts",
+   3
+  ],
+  [
+   "0.74",
+   "Mean skill of a GFS duct predictor through three days of lead (0.5 is chance)",
+   4
+  ],
+  [
+   "10.62 m",
+   "Mean measured evaporation duct height, South China Sea winter",
+   7
+  ]
+ ],
+ "faq": [
+  [
+   "How far can a ducted signal travel?",
+   "Ducts can carry signals far beyond the normal horizon. The ARRL reports a 2 meter contact of 4,754 kilometers across the Pacific in 1999. Mountains and the shape of the duct set the limit."
+  ],
+  [
+   "Why are signals better at night and in the morning?",
+   "Daytime heating stirs the lower air, which erases the sharp changes in temperature and moisture a duct needs. After sunset the ground cools and a stable layer can form."
+  ],
+  [
+   "Does ducting affect FM radio and television?",
+   "It can. In earlier monitoring in Western Australia, ducting events carried digital television from Perth, some 600 kilometers away, to a radio astronomy site on almost 20 percent of nights [4]."
+  ],
+  [
+   "Is ducting the same as sporadic E?",
+   "No. Sporadic E bounces signals off patches of ionization high in the atmosphere. Ducting happens in the lowest kilometer or two and works by bending signals in the air near the ground."
+  ],
+  [
+   "Why do weather radars show echoes that are not rain?",
+   "A strong inversion bends the radar beam toward the ground, so the radar picks up echoes that are not precipitation. NOAA advises checking neighboring radars and satellite images."
+  ],
+  [
+   "Why can a duct over the sea be missed by the map?",
+   "The evaporation duct sits within a few meters of the surface, thinner than the first layer of the profile this map uses. The minimum depth for trapping falls as the wavelength shortens, so shorter wavelengths feel it most."
+  ],
+  [
+   "Is red on this map a guarantee of a contact?",
+   "No. It is a forecast of a favorable layer in a grid square. The terrain, the antennas and whether both stations are inside the layer decide whether a signal arrives."
+  ]
+ ],
+ "sources": [
+  {
+   "title": "ARRL: VHF pioneer Paul Lieb, KH6HME, SK",
+   "publisher": "American Radio Relay League",
+   "year": 2012,
+   "url": "https://www.arrl.org/news/vhf-pioneer-paul-lieb-kh6hme-sk"
+  },
+  {
+   "title": "Recommendation ITU-R P.453-14: The radio refractive index, its formula and refractivity data",
+   "publisher": "International Telecommunication Union",
+   "year": 2019,
+   "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.453-14-201908-I!!PDF-E.pdf"
+  },
+  {
+   "title": "A 5-year 40-km resolution global climatology of super-refraction for ground-based radar meteorology (Technical Memorandum 549)",
+   "publisher": "ECMWF (P. Lopez)",
+   "year": 2008,
+   "url": "https://www.ecmwf.int/sites/default/files/elibrary/2008/10803-5-year-40km-resolution-global-climatology-super-refraction-ground-based-radar-meteorology.pdf"
+  },
+  {
+   "title": "Tropospheric ducting prediction based on GFS model data at the CSIRO Murchison Radio-astronomy Observatory",
+   "publisher": "arXiv preprint (B. Indermuehle, H. Suzuki)",
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2608.12861"
+  },
+  {
+   "title": "Global Forecast System",
+   "publisher": "NOAA NCEP Environmental Modeling Center",
+   "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
+  },
+  {
+   "title": "A new model of the oceanic evaporation duct",
+   "publisher": "Journal of Applied Meteorology (S. Babin, G. Young, J. Carton)",
+   "year": 1997,
+   "url": "https://personal.ems.psu.edu/~young/hp/abstract/jam1997a.htm"
+  },
+  {
+   "title": "Application of the PJ and NPS evaporation duct models over the South China Sea in winter",
+   "publisher": "PLoS One (S. Yang, X. Li, C. Wu, X. He, Y. Zhong)",
+   "year": 2017,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5342192/"
+  },
+  {
+   "title": "Development of a numerical prediction model for marine lower atmospheric ducts and its evaluation across the South China Sea",
+   "publisher": "Journal of Marine Science and Engineering (Q. Liu et al.)",
+   "year": 2024,
+   "url": "https://mdpi.com/2077-1312/12/1/141"
+  },
+  {
+   "title": "Anomalous propagation",
+   "publisher": "NOAA JetStream",
+   "year": 2023,
+   "url": "https://www.noaa.gov/jetstream/anomalous-propagation"
+  }
+ ]
+}

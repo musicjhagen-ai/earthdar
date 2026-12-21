@@ -1,0 +1,141 @@
+{
+  "headline": "Why Fog Still Fools the Best Weather Models",
+  "dek": "How fog forms, why forecast models miss it, and how to read visibility, fog risk and cloud base together before a drive, a flight or a sunrise shoot.",
+  "about": "Satellites have watched California's Central Valley for 33 winters. They show that the number of winter fog events there fell by 46 percent on average over 32 of those winters, with large swings from one year to the next [1]. The loss mattered for an odd reason. Fruit and nut trees need a certain number of cold hours in winter to rest properly. The authors link less fog to warmer air and less chill accumulation for the buds [1]. A phenomenon that most people treat as a nuisance turns out to be woven into agriculture, aviation, shipping and road safety. This map gives three readings from one forecast: how far you can see, how likely fog is, and how high the lowest cloud sits.\n\n## What counts as fog, and who is counting\n\nFog is cloud in contact with the ground. The line between fog, mist and haze is set by visibility. On this map the click panel uses these cut-offs. Under 1,000 meters is fog, up to 4,000 meters is mist, up to 10,000 meters is haze, and anything beyond that reads as clear. These labels are specific to this map. The National Weather Service uses a stricter number for warnings. It issues a Dense Fog Advisory when widespread fog takes visibility down to one quarter of a mile (about 400 meters) or less [2].\n\nAviation sorts the same air by ceiling and visibility together. The Aviation Weather Center's ceiling and visibility pages use these categories. Low instrument flight rules (LIFR) means a ceiling below 500 feet (about 150 m) and/or visibility under 1 mile. Ordinary IFR means 500 to below 1,000 feet and/or 1 to under 3 miles. Marginal VFR begins at 1,000 to 3,000 feet and/or 3 to 5 miles. Clear conditions need a ceiling above 3,000 feet and visibility above 5 miles [3]. A fog bank labeled \"fog\" on this map can still be severe by those standards, because anything under 1 mile is already in the LIFR band.\n\n## Three ways to fill the air with cloud\n\nRadiation fog is the kind most people know. It forms overnight as air near the ground cools and becomes saturated. It starts at or near the surface and deepens as the air above cools too [4]. The NWS says it is most common in fall and winter and favors sheltered valleys with little wind and places near water. It usually clears the next day once sunlight burns it off [4]. Wind disrupts its formation [4]. The Central Valley variety is called tule fog. A cool, moist layer of Pacific air near the surface, clear skies above and light winds produce exceptionally thick fog on many nights from late October through February [4].\n\nAdvection fog comes from the opposite situation. It forms when warmer, moist air moves over cold ground, so the chilled surface cools the air above it until it saturates [5]. The cooling keeps the lowest air stable. Advection fog can therefore form even with overcast skies and moderate or strong wind, and it can last several days. In the United States it is most common on the West Coast [5]. This is the type to watch over cold ocean water or snow. A calm night is not required for fog everywhere.\n\nA third type, marine fog, has its own field research. In 2018 the C-FOG project put instruments on four land sites in Newfoundland and Nova Scotia, plus a research vessel on the adjacent coast. The aim was to follow how coastal fog forms, persists and dissipates under the combined influence of land, sea and air [6]. Another aim was finding and fixing weaknesses in weather models [6].\n\n## Where this map's visibility number comes from\n\nThe visibility layer takes the surface visibility that NOAA's Global Forecast System (GFS) produces. GFS is a coupled atmosphere, ocean, land and sea-ice model with about 28 kilometers between grid points. It runs four times a day and extends to 16 days [7]. This map uses its first 72 hours in steps of three hours, thinned to a half-degree grid, roughly 55 km across. NCEP's documentation for GFS visibility guidance says it uses a version of the Stoelinga and Warner algorithm. The algorithm computes visibility from the extinction coefficients of the water and ice particles in the air [8]. That document dates from 2004, so the details of today's post-processing may differ, but its stated limits remain a useful warning. The guidance does not account for obstructions unrelated to moisture, such as smoke, dust and smog. It does not show developing advection fog or arctic sea smoke well. Its quality depends on the model output it is fed [8].\n\nTwo consequences follow. A model that cannot represent smoke will show clear air over a wildfire haze. Check air quality and smoke maps when the sky looks brown. And a half-degree cell cannot hold one river valley. The model will usually smear a valley fog into the surrounding clear air or miss it.\n\n## A fog-risk score, taken apart\n\nThe fog-risk view is a score from 0 to 100, computed from three forecast fields. The steps are listed here so you can see exactly how it is built. The first term looks at the gap between air temperature and dew point. It counts fully when the gap is 0.5 degrees Celsius or less and falls to zero at 3 degrees. The second looks at the 10-meter wind: full credit at 2 meters per second or less, none at 6 meters per second or more. The third looks at relative humidity: nothing at 90 percent, full credit at 98 percent. The three terms are multiplied. The humidity term enters as a square root, which softens its effect. The click panel labels 0 to 15 as low, 15 to 40 as moderate, 40 to 70 as high and above 70 as very high.\n\nThree details are worth knowing before you use it. The dew point here is computed from the same temperature and humidity. The first and third tests therefore partly measure the same thing. A high score means \"nearly saturated and calm\" more than it means three independent signs. The formula makes no distinction between night and day. It can flag cold, damp land in the afternoon, when fog is far less likely than before dawn. It is an index that ranks places by how favorable conditions are. It cannot be read as the probability of seeing fog. The same warning applies to any such score, because fog onset is hard to model. One case study of radiation fog found that the transition from thin fog to thick, well-mixed fog depends on aerosol particles activating into droplets. An operational-style weather model that treated this step poorly struggled to simulate the transition. It improved once its droplet-number assumptions were corrected [9].\n\n## Counting the height of the cloud\n\nThe cloud-base view uses a rule of thumb: multiply the gap between temperature and dew point by 125 meters. The physics is that a rising parcel cools faster than its dew point falls, so the two meet higher up. NOAA's shipboard weather observers use almost the same constant, 126.3 meters per degree Celsius. They add a caveat: the formula only works for cumuliform clouds [10]. That caveat applies here. Fog and layered stratus do not come from a rising parcel, so for them the number simply says how close the air is to saturation at the surface. The exact expression for the lifting condensation level, derived in 2017, is accurate to about 5 meters. The same paper notes that popular approximations can be off by hundreds or thousands of meters [11]. In the map's popup a base above 7,000 meters is reported as no low cloud, which is the dry-air case.\n\nA cloud base is also not an aviation ceiling. A ceiling is the height of the lowest broken or overcast layer, while this map's value is a calculation for a lifted parcel. Treat it as a hint about where low cloud is likely, and use observations for the measured height.\n\n## Putting the three views together\n\nSome patterns are worth looking for. Fog risk and visibility should rise and fall together. Where visibility is under 1,000 meters while fog risk is low, the model is probably seeing drizzle, snow or rain rather than fog. Where fog risk is high and the model's visibility is still clear, the air is damp and calm. The model has not put condensed water into the lowest layer, so this map may underplay a real fog there. A cloud base near zero over a wide region tells you the air at ground level is almost saturated across that whole area.\n\nTiming matters as much as place. Step through the 3-hour frames and watch the early-morning hours. Radiation fog tends to build before dawn and fade by midmorning. A risk band over an inland plain in the frames just before local sunrise deserves the most attention. Advection fog behaves differently. Look for risk spreading inland from a cold sea surface or growing over several frames in a row, and expect it to persist [5].\n\n## What is still uncertain\n\nForecasting fog stays hard because small things decide it: aerosols, droplets, a few tenths of a degree of cooling, turbulence on a calm night. The aerosol study shows that even a good model can fail at the transition between thin and thick fog [9]. The C-FOG researchers designed an entire field program because coastal fog models still have deficiencies to remedy [6].\n\nTrends are also unsettled. The Central Valley record shows a clear decline in winter fog [1]. For marine fog, a climate model study found that changes in fog occurrence follow changes in horizontal temperature advection near the surface in a warmer climate. Fog liquid water content rises for a given advection. The direction of change therefore depends on how the circulation shifts [12]. That is a model result for marine fog, not a forecast for your harbor.\n\n## Using it to decide\n\nFor a drive, look at fog risk and visibility the evening before an early trip across plains, river valleys or coasts. Then check the dense fog advisories your NWS office issues once conditions form [2]. For aviation, the flight categories above are what airports and dispatchers use. The NWS advises pilots to check the latest forecasts, advisories and observations from the Aviation Weather Center. It also advises considering rescheduling or avoiding flights in fog, and watching for freezing fog, which can coat an aircraft in ice [13]. This map is a planning aid and not a flight briefing. For photography, a night with high risk, calm wind and a lake or valley nearby is a good candidate for a sunrise, since radiation fog favors sheltered, damp spots [4].\n\nLast, trust local observations over any forecast. If the map shows clear air and your window shows white, the window is right. The model cannot resolve your valley.",
+  "numbers": [
+    [
+      "46%",
+      "Average drop in Central Valley winter fog events over 32 winters of satellite data",
+      1
+    ],
+    [
+      "1/4 mile",
+      "Visibility at or below which the NWS issues a Dense Fog Advisory (about 400 m)",
+      2
+    ],
+    [
+      "500 ft / 1 mile",
+      "Ceiling and visibility below which the Aviation Weather Center class is LIFR",
+      3
+    ],
+    [
+      "28 km",
+      "Grid spacing of the NOAA GFS forecast model behind the map",
+      7
+    ],
+    [
+      "126.3 m per degree C",
+      "NOAA observers' cloud-base rule from the temperature and dew point gap",
+      10
+    ],
+    [
+      "about 5 m",
+      "Accuracy of the exact lifting condensation level formula",
+      11
+    ]
+  ],
+  "faq": [
+    [
+      "How far can you see in fog?",
+      "On this map anything under 1,000 meters is called fog. The National Weather Service issues dense fog advisories when widespread fog cuts visibility to a quarter mile (about 400 meters) or less."
+    ],
+    [
+      "Why does fog form at night and burn off in the morning?",
+      "Radiation fog forms as the ground and the air touching it cool overnight until they are saturated. Sunlight warms the surface the next day and the fog usually clears."
+    ],
+    [
+      "What is the difference between radiation and advection fog?",
+      "Radiation fog forms by cooling the air in place on calm, clear nights. Advection fog forms when warm moist air moves over a cold surface, and it can persist for days even with some wind."
+    ],
+    [
+      "What does cloud base mean on the map?",
+      "It is the estimated height of the lowest cloud above the ground, calculated from the gap between air temperature and dew point. It is not the official ceiling pilots receive."
+    ],
+    [
+      "Does the map show smoke or dust?",
+      "No. The visibility forecast is built from water and ice in the air. NOAA's documentation for the GFS visibility guidance says smoke, dust and smog are not accounted for."
+    ],
+    [
+      "Is fog getting rarer?",
+      "In California's Central Valley, satellite records show winter fog events fell by about 46 percent over 32 winters. Other regions differ, and the picture for marine fog under climate change is still based on model studies."
+    ],
+    [
+      "What flight category does 2 miles of visibility fall in?",
+      "By the Aviation Weather Center table, visibility from 1 mile to under 3 miles is IFR, and 3 to 5 miles is marginal VFR. A low ceiling can push the category lower."
+    ]
+  ],
+  "sources": [
+    {
+      "title": "Winter fog is decreasing in the fruit growing region of the Central Valley of California (Baldocchi, Waller)",
+      "publisher": "Geophysical Research Letters",
+      "year": 2014,
+      "url": "https://doi.org/10.1002/2014GL060018"
+    },
+    {
+      "title": "Dense Fog Advisory",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/fog-ww"
+    },
+    {
+      "title": "Ceiling and Visibility Dashboard help",
+      "publisher": "NOAA Aviation Weather Center",
+      "url": "https://aviationweather.gov/cigvis/help.html"
+    },
+    {
+      "title": "Radiation Fog",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/fog-radiation"
+    },
+    {
+      "title": "Advection Fog",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/fog-advection"
+    },
+    {
+      "title": "C-FOG: Life of Coastal Fog (Fernando et al.)",
+      "publisher": "Bulletin of the American Meteorological Society",
+      "year": 2020,
+      "url": "https://doi.org/10.1175/bams-d-19-0070.1"
+    },
+    {
+      "title": "Global Forecast System (GFS)",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast"
+    },
+    {
+      "title": "GFS Global Visibility Guidance, Technical Procedures Bulletin MMAB/2004-02 (Burroughs)",
+      "publisher": "NOAA NCEP Environmental Modeling Center",
+      "year": 2004,
+      "url": "https://polar.ncep.noaa.gov/mmab/tpbs/operational.tpbs/gvistpb/gvistpb.htm"
+    },
+    {
+      "title": "Aerosol-fog interaction and the transition to well-mixed radiation fog (Boutle et al.)",
+      "publisher": "Atmospheric Chemistry and Physics",
+      "year": 2018,
+      "url": "https://doi.org/10.5194/acp-18-7827-2018"
+    },
+    {
+      "title": "From the PMO Desk: Measuring Cumulus Cloud Heights While Underway",
+      "publisher": "NOAA Voluntary Observing Ship Program",
+      "year": 2007,
+      "url": "https://www.vos.noaa.gov/MWL/apr_07/pmodesk.shtml"
+    },
+    {
+      "title": "Exact expression for the lifting condensation level (Romps)",
+      "publisher": "Journal of the Atmospheric Sciences",
+      "year": 2017,
+      "url": "https://doi.org/10.1175/JAS-D-17-0102.1"
+    },
+    {
+      "title": "Changes in marine fog in a warmer climate (Kawai et al.)",
+      "publisher": "Atmospheric Science Letters",
+      "year": 2016,
+      "url": "https://doi.org/10.1002/asl.691"
+    },
+    {
+      "title": "Fog and Aviation Safety",
+      "publisher": "National Weather Service",
+      "url": "https://weather.gov/safety/fog-flying"
+    }
+  ]
+}

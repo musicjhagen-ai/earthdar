@@ -27,7 +27,7 @@
   const EARTH = byId.earth;
 
   /* ---------- state ---------- */
-  const SPEEDS = [[1, "1D", "1 day per second"], [7, "1W", "1 week per second"], [30.4375, "1M", "1 month per second"], [365.25, "1Y", "1 year per second"], [3652.5, "10Y", "10 years per second"]];
+  const SPEEDS = [[1, "1 day", "1 day per second"], [7, "1 week", "1 week per second"], [30.4375, "1 month", "1 month per second"], [365.25, "1 year", "1 year per second"], [3652.5, "10 years", "10 years per second"]];
   const T_MIN = Date.UTC(1000, 0, 1), T_MAX = Date.UTC(3000, 0, 1);
   const st = { t: Date.now(), live: true, dir: 0, speed: Number(S.store.get("sky.speed", "7")) || 7, scale: S.store.get("sky.scale", "log") === "true" ? "true" : "log", zoom: 1, panX: 0, panY: 0, sel: null, hits: [] };
   if (!SPEEDS.some((x) => x[0] === st.speed)) st.speed = 7;
@@ -67,7 +67,7 @@
   const I = { play: S.icon("M6 3.5v13l11-6.5z"), back: S.icon("M14 3.5v13L3 10z"), pause: S.icon("M5 3.5h4v13H5zM11 3.5h4v13h-4z") };
   const btnBack = $("t-back"), btnPlay = $("t-play"), btnNow = $("t-now");
   const speedTabs = $("t-speed");
-  speedTabs.innerHTML = SPEEDS.map((s) => '<button type="button" data-v="' + s[0] + '" title="' + s[2] + '" aria-pressed="' + (s[0] === st.speed) + '">' + s[1] + "</button>").join("");
+  speedTabs.innerHTML = SPEEDS.map((s) => '<button type="button" data-v="' + s[0] + '" title="' + s[2] + '" aria-pressed="' + (s[0] === st.speed) + '">' + (window.Intl && Intl.NumberFormat ? (() => { const [n, u] = s[1].split(" "); try { return new Intl.NumberFormat(document.documentElement.lang || "en", { style: "unit", unit: ({ min: "minute" })[u] || u.replace(/s$/, ""), unitDisplay: u === "min" ? "short" : "long" }).format(Number(n)); } catch (e) { return s[1]; } })() : s[1]) + "</button>").join("");
   function paintBar() {
     btnBack.innerHTML = st.dir < 0 ? I.pause : I.back; btnPlay.innerHTML = st.dir > 0 ? I.pause : I.play;
     btnBack.setAttribute("aria-pressed", String(st.dir < 0)); btnPlay.setAttribute("aria-pressed", String(st.dir > 0));
@@ -88,7 +88,7 @@
   btnPlay.addEventListener("click", () => play(1));
   btnNow.addEventListener("click", () => { st.live = true; st.dir = 0; st.t = Date.now(); paintBar(); render(true); });
   speedTabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.speed = Number(b.dataset.v); S.store.set("sky.speed", String(st.speed)); paintBar(); });
-  bar.querySelectorAll("[data-j]").forEach((b) => b.addEventListener("click", () => { const j = b.dataset.j; jump(j.slice(-1), Number(j.slice(0, -1))); }));
+  stage.querySelectorAll("[data-j]").forEach((b) => b.addEventListener("click", () => { const j = b.dataset.j; jump(j.slice(-1), Number(j.slice(0, -1))); }));
   when.addEventListener("change", () => { const ms = new Date(when.value).getTime(); if (isFinite(ms)) { st.t = clampT(ms); st.live = false; st.dir = 0; paintBar(); render(true); } });
 
   /* ---------- scale and zoom ---------- */

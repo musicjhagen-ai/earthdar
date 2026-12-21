@@ -666,7 +666,7 @@ const PAGE_DEFS = [
     layers: ["satellites"], extras: [], view: { center: [0, 20], zoom: 1.9 },
     keywords: "starlink gps orbit tle celestrak tiangong satellite tracker satellite tracker live map live satellite map starlink map satellite map real time satellite live" },
   { slug: "iss-tracker", title: "ISS Tracker: Where Is the ISS?", seoTitle: "ISS Tracker: Where Is the ISS Right Now? Live Map | Earthdar", menu: "ISS Tracker", cat: "space", tag: "Live",
-    description: "Where is the ISS right now? Live ISS tracker map of the International Space Station's position and its path for the next 110 minutes, from CelesTrak data.",
+    description: "Where is the ISS right now? Live ISS tracker map of the International Space Station's position and its path for the next 92 minutes, from CelesTrak data.",
     layers: ["satellites"], extras: ["daynight"], view: { center: [0, 20], zoom: 1.9 }, params: { satellites: { group: "stations" } },
     keywords: "international space station iss tiangong orbit overhead where is the right now iss tracker live iss live map iss live location space station live map iss location" },
   // `tool: "passes" | "train"`: built by src/sat-pages.js (templates/passes.html, public/js/sat-engine.js + sat-view.js); the 100+ city pages /satellite-passes/<city> are made there too
@@ -706,7 +706,7 @@ const PAGE_DEFS = [
     layers: [], extras: [], view: { center: [0, 0], zoom: 0 },
     keywords: "lunar phase full moon new moon calendar tonight illumination age waxing waning crescent gibbous quarter moonrise moonset moon phase today moon tonight moon phase calendar next full moon moon phases 2026 2027" },
   { slug: "solar-system", title: "Solar System Live", seoTitle: "Solar System Live Map: Planet Positions Today | Earthdar", menu: "Solar System", cat: "space", tag: "Live", tool: "orrery",
-    description: "Live solar system map: the Sun and the eight planets at their real positions today, with the Moon, any date, and what rises and sets for your place.",
+    description: "Live solar system map: the Sun and the eight planets at their positions today, with the Moon, any date, and what rises and sets for your place.",
     layers: [], extras: [], view: { center: [0, 0], zoom: 0 },
     keywords: "orrery planets mercury venus earth mars jupiter saturn uranus neptune sun orbits positions where are the planets tonight alignment solar system live solar system map planet positions today where are the planets right now" },
   { slug: "star-map", title: "Star Map Live", seoTitle: "Star Map Live: Night Sky and Planets Tonight | Earthdar", menu: "Star Map", cat: "space", tag: "Live", tool: "stars",

@@ -7,6 +7,7 @@
 // carry, for the search engines and for a browser without scripts, is true and specific to the city: its coordinates, time zone, and how high the ISS, Tiangong
 // and Hubble can ever climb in its sky (worked out here from the orbit tilt).
 import { aboutHtml as copyParas } from "./copy-load.js";
+import { articleHtml, articleOf } from "./article.js";
 import { FAMILIES as FAM } from "./keep.js";
 import { SAT_CITIES, SAT_GROUPS, SAT_INDEX, SAT_TZ_GUESS, nearest } from "./sat-cities.js";
 import { PAGES } from "./catalog.js";
@@ -41,7 +42,7 @@ function reachText(k, name, lat, who) {
 function cityAbout(c) {
   const where = sub(c), lat = c.lat, ns = lat >= 0 ? "northern" : "southern", t = [];
   t.push(c.name + " (" + where + ") is at " + fmtLat(lat) + ", " + fmtLon(c.lon) + ", in the " + c.tz.replace(/_/g, " ") + " time zone. This page works out when the International Space Station (ISS), China's Tiangong station, the Hubble Space Telescope and Starlink satellites can be seen from " + c.name + " over the next " + DAYS + " nights. Everything is computed in your browser from orbit data that CelesTrak publishes and that Earthdar refreshes several times a day.");
-  t.push("A pass counts as visible when the satellite is in sunlight, the sky is dark (the Sun is more than 6° below the horizon) and the satellite is above the horizon; passes that never climb higher than 15° are left out. From " + c.name + " (" + ns + " hemisphere, " + fmtLat(lat) + "): " + reachText("iss", c.name, lat, "the ISS") + "; " + reachText("tiangong", c.name, lat, "Tiangong") + "; " + reachText("hubble", c.name, lat, "the Hubble Space Telescope") + ".");
+  t.push("A pass counts as visible when the satellite is in sunlight, the sky is dark (the Sun is more than 6° below the horizon) and the satellite is at least 10° above the horizon; passes that never climb higher than 15° are left out, unless fewer than three passes reach that height, and then the limit is 10°. From " + c.name + " (" + ns + " hemisphere, " + fmtLat(lat) + "): " + reachText("iss", c.name, lat, "the ISS") + "; " + reachText("tiangong", c.name, lat, "Tiangong") + "; " + reachText("hubble", c.name, lat, "the Hubble Space Telescope") + ".");
   t.push("Heights are degrees above the horizon (90° is straight overhead) and directions are compass points. The small drawing of each pass shows its path across the sky as seen looking up, with north at the top and east on the left. Brightness is a magnitude: smaller numbers are brighter, −4 outshines every star and planet except Venus, and +4 is a faint star. Starlink brightness is a rough estimate.");
   return t;
 }
@@ -58,7 +59,7 @@ function cityFaq(c) {
 }
 const HUB_ABOUT = [
   "Find out when the International Space Station (ISS), China's Tiangong station, the Hubble Space Telescope and Starlink satellites can be seen from where you are. Pick one of " + SAT_CITIES.length + " cities or press Locate: the page works out the passes for the next " + DAYS + " nights in your browser, from orbit data that CelesTrak publishes and that Earthdar refreshes several times a day. Your position is not saved or sent anywhere.",
-  "A pass counts as visible when the satellite is in sunlight, the sky is dark (the Sun is more than 6° below the horizon) and the satellite is above the horizon; passes that never climb higher than 15° are left out. Heights are degrees above the horizon (90° is straight overhead) and directions are compass points. The small drawing of each pass shows its path across the sky as seen looking up, with north at the top and east on the left.",
+  "A pass counts as visible when the satellite is in sunlight, the sky is dark (the Sun is more than 6° below the horizon) and the satellite is at least 10° above the horizon; passes that never climb higher than 15° are left out, unless fewer than three passes reach that height, and then the limit is 10°. Heights are degrees above the horizon (90° is straight overhead) and directions are compass points. The small drawing of each pass shows its path across the sky as seen looking up, with north at the top and east on the left.",
   "Brightness is a magnitude: smaller numbers are brighter, −4 outshines every star and planet except Venus, and +4 is a faint star. The ISS and Tiangong are the brightest; Hubble is fainter; Starlink figures are rough estimates.",
 ];
 const HUB_FAQ = [
@@ -72,7 +73,7 @@ const HUB_FAQ = [
 const TRAIN_ABOUT = [
   "A straight line of evenly spaced lights moving steadily across the sky, without blinking and without sound, is a train of Starlink satellites that were launched together. SpaceX releases dozens of them at once at about 300 to 350 km. For a few days to a few weeks they stay close together in a line, then spread out and climb to their working orbit near 550 km. While they are low they reflect enough sunlight to be seen with the naked eye shortly after sunset or before sunrise.",
   "This page shows which Starlink launches can be seen from your place in the next three nights, and the launch each one came from. Pick a city or press Locate. A train is a launch whose satellites are still packed in a line; a string is a launch whose satellites have spread out and cross the sky one after another. Your position is not saved or sent anywhere.",
-  "The table of launches lists the newest Starlink launches with their date, launch site, number of satellites and height. Brightness figures for Starlink are rough estimates: satellites just launched shine near magnitude 3 to 4 and fade within two weeks as they turn edge-on to the Sun.",
+  "The table of launches lists the newest Starlink launches with their date, launch site, number of satellites and height. Brightness figures for Starlink are rough estimates: the estimate for a batch just launched is about magnitude 3 when it passes high in the sky and 5 to 6 near the horizon, and it fades by about 1.3 magnitudes within two weeks as the satellites turn edge-on to the Sun.",
 ];
 const TRAIN_FAQ = [
   ["What is the line of lights in the sky?", "Most likely a train of Starlink satellites, launched together by SpaceX and still flying in a line a few days or weeks after launch. They look like a string of bright stars moving steadily across the sky, all in the same direction, taking a few minutes from one horizon to the other."],
@@ -135,10 +136,10 @@ const app = (u, name) => ({ "@type": "WebApplication", "@id": u + "#app", name, 
 /* ---------- the hub (/satellite-passes) and the Starlink train page (/starlink-train): catalog tool pages ---------- */
 export function satPage(p, h) {
   const u = h.url("/" + p.slug), train = p.tool === "train", cat = h.CATEGORIES.find((c) => c.slug === p.cat);
-  const about = train ? TRAIN_ABOUT : HUB_ABOUT, faq = train ? TRAIN_FAQ : HUB_FAQ;
+  const art = articleOf(p.slug), about = train ? TRAIN_ABOUT : HUB_ABOUT, faq = art ? art.faq : train ? TRAIN_FAQ : HUB_FAQ;
   const noscript = NOSCRIPT(h, p.title, p.description, [["/satellite-passes", "Satellite passes"], ["/starlink-train", "Starlink train"], ["/iss-tracker", "ISS tracker"]]);
   const groups = !FAM.satCities ? "" : SAT_GROUPS.map((g) => sec("cities-" + g.toLowerCase().replace(/[^a-z]+/g, "-"), h.esc(g) + " <span class=\"ct\">" + SAT_CITIES.filter((c) => c.group === g).length + "</span>", tilesOf(h, SAT_CITIES.filter((c) => c.group === g).map(cityTile)))).join("");
-  const below = '<div class="below" id="below">' + (train ? "" : groups) + gearHtml + aboutHtml(h, about, faq) + (train ? sec("cities", "Passes by city", tilesOf(h, SAT_CITIES.slice().sort((a, b) => b.pop - a.pop).slice(0, 24).map(cityTile))) : "") + relatedHtml(h, p.slug) + backNav + "</div>";
+  const below = '<div class="below" id="below">' + (train ? "" : groups) + (art ? articleHtml(p.slug, h.esc, '<p class="data">Data from ' + CREDIT.map(([t, l]) => '<a href="' + l + '" rel="noopener">' + h.esc(t) + "</a>").join(", ") + ".</p>") + gearHtml : gearHtml + aboutHtml(h, about, faq)) + (train ? sec("cities", "Passes by city", tilesOf(h, SAT_CITIES.slice().sort((a, b) => b.pop - a.pop).slice(0, 24).map(cityTile))) : "") + relatedHtml(h, p.slug) + backNav + "</div>";
   const graph = [
     webPage(h, u, p.title, p.description, { mainEntity: { "@id": u + "#app" } }), app(u, p.title),
     h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], [cat.name, h.url("/" + cat.slug)], [p.title, u]]), h.faqLd(u, faq),

@@ -95,6 +95,8 @@
       document.addEventListener("click", (e) => { if (menu && !menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu && !menu.hidden) close(); });
     }
+    const inPanel = btn.closest("#options");   // the Options panel (js/mapui.js): the choices open under the button
+    if (inPanel) { btn.closest(".ctrl-alerts").after(menu); menu.classList.add("inline"); menu.hidden = false; btn.setAttribute("aria-expanded", "true"); paint(); sync(); return; }
     const a = btn.getBoundingClientRect(), s = stage.getBoundingClientRect();
     menu.style.right = (s.right - a.left + 6) + "px"; menu.style.top = (a.top - s.top) + "px";
     menu.hidden = false; btn.setAttribute("aria-expanded", "true");

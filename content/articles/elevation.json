@@ -1,0 +1,120 @@
+{
+  "headline": "Radar, Lasers and a Lumpy Sea Level Set Every Height on the Map",
+  "dek": "Every color on this elevation map comes from a measurement against a defined zero. This article traces where the heights come from, where they err and how to use them.",
+  "about": "On December 8, 2020, Nepal and China announced a new height for Mount Everest: 8,848.86 meters (29,031.69 feet) [8]. That is more than two feet above the altitude Nepal had recognized before. It is about three feet below the 29,035 feet found by a 1999 GPS survey sponsored by the National Geographic Society [8]. A Nepalese team carried a GPS receiver and ground-penetrating radar to the summit in May 2019 to find how deep the snow lay on the rock. Surveyors at eight sites aimed laser theodolites at the peak at sunrise. Chinese surveyors measured from the north side with the Beidou satellite network [8]. Whoever measures, the answer to how high a place is depends on what is counted as its top and where zero is. The same questions sit behind every color on this map.\n\n## Zero is a surface\n\nElevation means height above sea level, but the sea has no level surface to measure from. Tides and currents keep moving the water, so surveyors use the geoid, a model of the shape the ocean would take under gravity alone, extended across the continents with gravity measurements [6]. It is lumpy because mountains hold more mass than valleys and pull harder. The planet's rotation also flattens it [6]. A NASA visualization of a satellite-based gravity model, GOCO06s, shows the geoid standing 85 meters above its smooth reference shape near Iceland and 106 meters below it near southern India [7]. The elevations in the Copernicus dataset beneath this map are given against one such model, EGM2008 [1]. A height printed on this map is therefore a distance above a mathematically defined surface that the ocean only approximates.\n\n## Two radars flying in formation\n\nThe land layer of this page rests on the Copernicus DEM, a global grid with one height value for each 30 meters (100 feet) of ground, published under the European Union's Copernicus program [1]. Its raw material is radar data from the TanDEM-X mission, collected between late 2010 and early 2015 [1]. Two satellites flew close together and compared how the same patch of ground looked from slightly different angles. Earlier, in February 2000, the Space Shuttle Endeavour had flown a similar radar for the Shuttle Radar Topography Mission [5]. Its authors call the result the most complete, highest-resolution digital elevation model of the Earth, processed to one arc second [5]. The Copernicus handbook states the global product is designed to be better than 4 meters in absolute height error at 90 percent confidence [1]. Its own check against satellite laser altimetry gave a mean 90 percent error of about 2.6 meters [1]. Relative error, the difference between neighboring points, is specified at under 2 meters on gentle slopes and under 4 meters on slopes steeper than 20 percent [1]. The grid covers about 148.5 million square kilometers of land [1].\n\nThose numbers describe a typical cell. An exact summit is another matter. Each value stands for a whole 30 meter cell, so a narrow summit or a sharp ridge is averaged with the ground around it.\n\n## Sharper where governments have flown lidar\n\nThe elevation tiles are not made from radar alone. The tile source, Mapterhorn, publishes the list of data sets behind its tiles. At the time of reading it names 151 sources, with ground resolutions from 0.25 meters to 30 meters. Of these, 106 are 2 meters or finer. The worldwide 30 meter base is the Copernicus GLO-30 model. The finer sources are national and regional terrain models that cover only some countries. Austria's, for example, is a 1 meter model from airborne laser scanning [2]. Detail on this map can therefore change abruptly at a national border. A valley in one country can look crisply carved while its neighbor looks smoothed. What you see is a patchwork of data sets from many surveys.\n\n## Reading the color ramp\n\nThe colors run from dark green near sea level to white at 6,000 meters. The ramp has fixed stops. Green sits at about 1 meter and a lighter green at 150 meters. Yellow comes at 400, orange at 800 and copper at 1,500. Deep brown sits at 2,500, gray-brown at 3,500, pale gray at 4,500 and white at 6,000. Colors blend between the stops. Ground at or below sea level is left clear, so the oceans keep the base map's look. A soft shaded relief underlies the colors. Ridges therefore read as ridges.\n\nThe scale ends at 6,000 meters, which is 19,685 feet. The legend prints that limit in feet as a rounded 19,700. Every higher place is the same white. The Himalaya and the Tibetan Plateau fill with gray and white. The highest peaks cannot be told apart by color, so the number a click returns is the only way to rank them. A click reports height in meters and feet from the same elevation tiles at a single fixed zoom. That is fine for comparing places. It is less reliable on a knife-edge summit or inside a narrow gorge, where a 30 meter cell cannot follow the terrain.\n\n## Tree canopy, rooftops and the coast\n\nThe Copernicus data are a surface model. They record the top of whatever the radar hit first, which means forest canopy, buildings and bridges rather than bare ground [1]. Researchers trained a machine-learning model on laser-scanned bare-earth data from 12 countries to subtract that height [3]. They reported that the mean absolute error fell from 5.15 to 2.88 meters in forests and from 1.61 to 1.12 meters in built-up areas [3]. A forest therefore shows up on this map a few meters higher than the ground beneath it.\n\nThe consequences are largest at the coast, where a few meters decide who is flooded. A 2019 analysis in Nature Communications found that the older SRTM data carried a positive vertical bias comparable in size to this century's projected sea level rise [4]. The authors built a model corrected for that bias. It puts 190 million people (150 to 250 million at 90 percent confidence) on land below projected 2100 high tide lines under low emissions [4]. That is up from 110 million today and about three times the SRTM-based values [4]. They also estimated that about one billion people live on land less than 10 meters above the current high tide line, 230 million of them below 1 meter [4]. For a map reader, the lesson is that low coastal ground is where height errors of a few meters matter most, so local survey data are needed before any decision about flooding.\n\n## Frozen in time, and fooled by snow\n\nThe Copernicus grid is a snapshot of 2010 to 2015 [1]. Anything that has changed since is missing, such as a new quarry, a landslide scar, a reservoir level or a glacier surface. Ice is a particular problem. The handbook notes that the radar signal of TerraSAR-X and TanDEM-X penetrates into dry firn snow [1]. The elevation it records over snowfields therefore differs from the top surface measured by a laser [1]. Everest's snow cap shows what is at stake. The 2020 survey measured the snow-covered summit and used radar to learn how much of the height is snow [8]. The mapped height of a glaciated peak is a radar surface. It may sit well below or above the number printed in a climbing guide.\n\n## Lakes flattened, rivers made to flow\n\nThe raw radar surface is not what reaches this map. Before release, the data were edited [1]. Water bodies were flattened, and rivers were adjusted so that water flows consistently downhill. Shorelines and coastlines were corrected. Special features such as airports and implausible terrain structures were edited too [1]. The handbook also carries a mask that labels each cell as ocean, lake or river [1]. The edits explain why a lake on this page is a perfectly level sheet at a single height. They also explain why a river course never seems to run uphill. The grid is a product made by people from measurements, with choices made along the way.\n\n## Using relief as a second reader\n\nColor shows height, but shape shows process. Contour lines, which can be drawn over the same data, connect places of equal height, and lines packed close together mean steep ground. The shaded relief under the colors lights the land from one side so that ridges and valleys stand out. A tilted three-dimensional view with the relief exaggerated up to twice its true height makes an escarpment or a drainage divide easy to see. A practical habit is to follow a river from the coast upstream and watch the colors change. The dark green of the plain gives way to yellow where the valley narrows, then to browns where it enters the mountains. A river that cuts straight across a ridge instead of going around it is worth a closer look on the shaded relief.\n\n## Heights that matter for the body\n\nElevation is also a health variable. The Centers for Disease Control and Prevention's Yellow Book advises that any unacclimatized traveler sleeping at 2,450 meters (8,000 feet) or higher, and sometimes lower, is at risk of altitude illness [9]. The risk is graded by the first night's sleeping altitude: low below 2,750 meters (9,000 feet), medium from 2,750 to 3,400 meters, and high above 3,400 meters (11,150 feet) [9]. Above 3,000 meters (9,800 feet) the advice is to raise sleeping altitude by no more than 500 meters (1,650 feet) per day and to add a rest day for every 1,000 meters gained [9]. On this map, the deep brown begins near 2,500 meters, and 3,400 meters sits just under the gray-brown at 3,500. The colors therefore give a rough picture of where precautions start. Acute mountain sickness usually begins 2 to 12 hours after arrival, with headache and at least one of loss of appetite, dizziness, fatigue or nausea [9]. It improves with descent of at least 300 meters (1,000 feet) [9]. Those thresholds apply to the sleeping altitude. A pass crossed in a day is a different case.\n\n## When to trust the map and when to survey\n\nThis elevation map is good for comparing places, tracing how a river valley opens onto a coastal plain, planning a day on the trail, and seeing the large structure of mountain ranges. It is not meant for engineering, flood-insurance mapping, aviation obstacles or boundary disputes. For those, use official survey data, which carry their own datum, date and stated accuracy. Two national survey teams worked in parallel on a single mountain. Nepal's chief survey officer described the aim as the most probable value, since every survey carries some margin of error [8]. The color on a world map carries more uncertainty than that. It should be read as a guide to the shape of the land.",
+  "numbers": [
+    [
+      "8,848.86 m",
+      "Everest's height as jointly announced by Nepal and China, December 2020",
+      8
+    ],
+    [
+      "30 m",
+      "ground spacing of the Copernicus DEM that forms the global base",
+      1
+    ],
+    [
+      "< 4 m",
+      "design limit of absolute height error in the Copernicus DEM, 90% confidence",
+      1
+    ],
+    [
+      "2010 to 2015",
+      "when the TanDEM-X radar data behind the grid were collected",
+      1
+    ],
+    [
+      "+85 m / -106 m",
+      "geoid extremes near Iceland and southern India versus a smooth reference",
+      7
+    ],
+    [
+      "2,450 m (8,000 ft)",
+      "sleeping altitude from which unacclimatized travelers are at risk",
+      9
+    ]
+  ],
+  "faq": [
+    [
+      "Why does elevation depend on a reference surface?",
+      "The sea is not flat, so surveyors measure from the geoid, a gravity-based model of mean sea level extended over land. Against a smooth reference shape, NASA's GOCO06s model spans about 190 meters, from +85 to -106."
+    ],
+    [
+      "Is a satellite elevation map accurate enough to build from?",
+      "No. A global grid has cells 30 meters wide and errors of a few meters. It records trees and buildings as ground. Use official survey or lidar data for engineering or legal decisions."
+    ],
+    [
+      "Why can't I tell Everest from K2 by color?",
+      "The color scale reaches white at 6,000 meters, and every higher place is the same white. Click the summit for a number instead."
+    ],
+    [
+      "How old is the data behind the global elevation layer?",
+      "The base Copernicus grid was collected between late 2010 and early 2015. Newer national lidar surveys replace it in some countries, but glaciers, quarries and landslide scars may have changed since."
+    ],
+    [
+      "Why might a map height differ from the sign at a summit?",
+      "Signs use a survey with its own datum and date, while this grid records a 30 meter cell from 2010 to 2015, including snow and trees. Everest's official height was revised upward by more than two feet in 2020."
+    ],
+    [
+      "At what height do I need to worry about altitude sickness?",
+      "The CDC says unacclimatized travelers sleeping at 2,450 meters (8,000 feet) or higher are at risk, and sometimes lower. Above 3,000 meters, raise your sleeping altitude by no more than 500 meters per day."
+    ],
+    [
+      "Why does a forest look higher than the ground beneath it?",
+      "Radar elevation data are surface models that stop at the canopy or roof. In forests, one correction study found the mean absolute error of the Copernicus data to be 5.15 meters before bare-earth adjustment."
+    ]
+  ],
+  "sources": [
+    {
+      "title": "Copernicus Digital Elevation Model: Product Handbook, version 5.0",
+      "publisher": "European Space Agency / Copernicus Space Component",
+      "year": 2022,
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2024-06/geo1988-copernicusdem-spe-002_producthandbook_i5.0.pdf"
+    },
+    {
+      "title": "Mapterhorn terrain data sources (attribution list)",
+      "publisher": "Mapterhorn",
+      "url": "https://download.mapterhorn.com/attribution.json"
+    },
+    {
+      "title": "A 30 m global map of elevation with forests and buildings removed",
+      "publisher": "Hawker et al., Environmental Research Letters 17",
+      "year": 2022,
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/ac4d4f"
+    },
+    {
+      "title": "New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding",
+      "publisher": "Kulp and Strauss, Nature Communications 10",
+      "year": 2019,
+      "url": "https://doi.org/10.1038/s41467-019-12808-z"
+    },
+    {
+      "title": "The Shuttle Radar Topography Mission",
+      "publisher": "Farr et al., Reviews of Geophysics 45",
+      "year": 2007,
+      "url": "https://elib.dlr.de/48131/"
+    },
+    {
+      "title": "What is the geoid?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/geoid.html"
+    },
+    {
+      "title": "The Geoid (GOCO06s model)",
+      "publisher": "NASA Scientific Visualization Studio",
+      "url": "https://science.nasa.gov/svs/the-geoid"
+    },
+    {
+      "title": "New height of Mount Everest announced by China and Nepal",
+      "publisher": "National Geographic",
+      "year": 2020,
+      "url": "https://www.nationalgeographic.com/science/article/new-height-of-mount-everest-announced-by-china-and-nepal"
+    },
+    {
+      "title": "High-Altitude Travel and Altitude Illness, CDC Yellow Book",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "year": 2025,
+      "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+ "headline": "Twenty Thousand Earthquakes a Year, Drawn One Dot at a Time",
+ "dek": "How magnitude, depth and intensity differ, what a catalog misses, and what USGS and NOAA say to do when the ground moves.",
+ "about": "On March 11, 2011, the seafloor off northeastern Japan slipped along the boundary where the Pacific plate dives beneath the North American plate. The first USGS estimate was magnitude 9.0, and the agency later put it at 9.1 [9]. Early modeling had the rupture about 400 kilometers (250 miles) long and 150 kilometers wide, with tens of meters of slip, and the focus lay roughly 24 kilometers down, which counts as shallow [9]. On a map like this one, that event is a single circle, like the thousands of tiny ones around it. A dot holds a place, a time, a depth and one number for size. Each of those values carries some uncertainty, and each can be misread.\n\nOn this map every quake in the chosen window is a circle that grows with magnitude and darkens with depth, from yellow near the surface to deep red around 700 kilometers. The USGS feed is the default and refreshes every minute [3]. The European-Mediterranean Seismological Centre can replace it. Windows run from the last hour to a full year of magnitude 4.5 and larger quakes, or every magnitude 6 and larger event since 1900. The sections below cover what those circles can say and where they stop.\n\n## One earthquake, two kinds of number\n\nMagnitude describes the source. Each whole step up the scale means a tenfold increase in the amplitude of the wiggle on a seismogram and about 32 times more energy released [1]. Two steps therefore mean roughly a thousand times the energy. A magnitude 6 and a magnitude 4 differ enormously, although their circles differ by only a few pixels. The Tohoku quake, at 9.1, released on the order of 1,400 times the energy of a magnitude 7. That figure follows from the 32-fold rule.\n\nMoment magnitude is built from the physical size of the rupture: the rigidity of the rock, the area of the fault that moved, and how far it slipped [1]. Hanks and Kanamori proposed the scale in 1979. They showed that seismic moment relates in nearly the same way to the older local and surface-wave magnitudes, so one scale could cover a wide range of earthquake sizes [2]. Richter introduced his scale in 1935, and his original definition held only for California earthquakes within 600 kilometers of a particular type of seismograph [1].\n\nIntensity is a different quantity. A quake has one magnitude but many intensities, because shaking depends mostly on distance from the fault rupture [1]. The Modified Mercalli scale, developed by Harry Wood and Frank Neumann in 1931, ranks shaking by what people feel and what is damaged, in Roman numerals [10]. The scale has no mathematical basis. Its lower levels describe how people feel the shaking, and structural engineers usually contribute to values of VIII and above [10]. This map shows magnitude. Whether a particular town was shaken hard is a question about intensity, and a circle cannot answer it.\n\n## What the colors say about depth\n\nCircle colors follow depth. Shallow quakes under 70 kilometers are yellow, and mid-depth ones from 70 to 300 kilometers are orange. Those from 300 kilometers down are red, and the deepest, near 700 kilometers, are the darkest red. Depth matters for people on the surface. USGS compares two earthquakes of nearly the same size: Northridge, California, at magnitude 6.7, and Nisqually, Washington, at 6.8. Northridge was 3 to 11 miles (about 5 to 18 kilometers) deep and produced stronger, more widespread shaking. Nisqually was 30 to 36 miles (about 48 to 58 kilometers) deep [1]. A larger magnitude with deeper rock between the source and the street can bring gentler shaking than a smaller one directly beneath a city.\n\nDepth also reveals structure. In a subduction zone the sinking plate carries its earthquakes downward, so dots usually shift from yellow toward orange and red moving inland from a trench. The Japan Trench, where the Pacific plate descends beneath the North American plate at about 80 millimeters (3 inches) a year [9], is a good place to see this. Zooming to that region and filtering by depth shows the slab as a tilted sheet of dots seen from above.\n\n## Where the dots collect\n\nEarthquakes are not scattered evenly. Bird's 2003 digital model of plate boundaries divides the surface into 52 plates, 14 large and 38 small [6]. Most dots fall along those boundaries, and the plates layer can be switched on to check this against the circles. Some regions do not follow clean lines. Bird made no attempt to divide the Alps-Persia-Tibet mountain belt, the Philippine Islands, the Peruvian Andes, the Sierras Pampeanas or the California-Nevada zone into plates. He designated them “orogens,” where the plate model is not expected to be accurate [6]. On this map such regions tend to show as broad, diffuse smears of circles instead of the thin lines along many ocean ridges and trenches.\n\nThe long record puts the geography in perspective. Long-term records, kept since about 1900, lead USGS to expect about 16 major earthquakes in a given year, 15 in the magnitude 7 range and one of magnitude 8 or larger. The busiest year was 2010, with 23 [5]. The 1900-and-later window shows only magnitude 6 and larger quakes from the archive. It therefore reads as an outline of the planet's plate boundaries instead of a flicker of daily activity. A single year of magnitude 4.5 and larger events is a snapshot of that same geography, with a few more dots.\n\n## What a catalog counts, and what it leaves out\n\nThe USGS locates about 20,000 earthquakes worldwide each year, around 55 a day [5]. The feeds behind this map are cut by magnitude, with thresholds at 1.0, 2.5 and 4.5, plus a separate list of significant events [3]. The magnitude filter on the map offers 2.5, 4.5 and 6. A feed that updates every minute sounds like a live view of the Earth. It is also a view of the instruments. USGS says its catalog shows more earthquakes in recent years because there are more seismic instruments, and the planet has not become more active [5]. A blank patch of ocean or continent can mean quiet ground, or it can mean that no one is listening closely.\n\nEven where listening is good, the catalog misses events. In 2019, Ross and colleagues applied a template-matching algorithm to Southern California. They found almost two million tiny earthquakes that other earthquake-logging techniques had missed [7]. A standard catalog of that region is therefore a sample. More sensitive searches turn up more small quakes.\n\nNumbers also change after the fact. The Tohoku quake was first reported as 9.0 and later raised to 9.1 [9]. A dot that appears soon after shaking begins carries a first estimate of magnitude. Differences between the USGS and EMSC lists can reflect measurement uncertainty and say nothing about the ground.\n\n## Reading a day, a month and a year\n\nA one-hour or one-day window is mostly small quakes. It is a good way to see how many ordinary events occur in places like Alaska, Japan and Indonesia. After a large event, tsunami.gov advises people to expect aftershocks [13]. The following days will usually show a dense knot of circles around the large one. The week, month and year windows add a date slider for stepping through the days and watching a cluster develop.\n\nAn event's detail panel gives magnitude, depth, location and time. It also notes when USGS issued a tsunami message for the event. Sorting by size instead of time puts the biggest events first. That shows quickly whether the activity is one large event with small followers or many unrelated moderate ones. Depth filtering is the other useful tool. A swarm of deep, dark circles tells a different story from a swarm of shallow yellow ones in the same region.\n\n## Quakes that people cause\n\nNot every dot comes from plate motion. A 2013 review in Science by Ellsworth describes how human activity can induce earthquakes [8]. Notable examples include the injection of wastewater into deep formations and technologies used in oil and gas recovery, including hydraulic fracturing [8]. This map does not separate natural from induced events, and the colors carry no information about cause. A cluster of shallow dots far from any plate boundary and near an industrial site raises a question and does not answer it. Local geological surveys and state agencies usually publish the analysis that settles it.\n\n## What the map cannot tell you\n\nA map like this invites the question of where the next big one will be. The USGS answer is short. A prediction must state when, where and how large, and neither the USGS nor any other scientists have ever predicted a major earthquake [4]. Scientists can calculate only the probability that a significant earthquake will strike an area within a set number of years [4]. Claimed precursors, such as swarms of small quakes or unusual animal behavior, most often occur without being followed by an earthquake [4].\n\nEarly warning is the nearest thing to advance notice. It works by speed and offers no foresight. ShakeAlert on the US West Coast detects an earthquake that has already started [11]. Fast P-waves travel about 3.7 miles (6 kilometers) per second. The slower surface waves travel about 2.5 miles (4 kilometers) per second [11]. An alert sent from the first detections can therefore arrive ahead of strong shaking, which gives more time to people farther from the source. The network is planned to reach nearly 1,700 sensors [11]. Phone alerts go out for earthquakes of magnitude 4.5 and larger to people who could feel weak shaking, intensity III or greater [11]. Android uses more urgent wording for stronger expected shaking [11]. People near the epicenter get little or no lead time. The physics sets that limit.\n\n## When the ground starts to move\n\nThe USGS advice is consistent. Indoors, stay where you are. Drop under a sturdy desk or table and hold on. Stay away from windows, fireplaces and heavy furniture, and get out of the kitchen. Do not run outside or downstairs while the building is shaking [12]. Outdoors, move into an open area away from buildings, power lines and anything else that could fall on you [12]. In a car, pull over as far from traffic as you can, avoid stopping on or under bridges, overpasses, trees, light posts, power lines or signs, and stay inside until the shaking stops [12]. In mountain terrain, watch for falling rock and landslides [12].\n\nOn a coast, a strong or long earthquake is itself a tsunami warning, along with a loud roar from the ocean and unusual ocean behavior such as a sudden pullback that exposes the seafloor [13]. NOAA says not to wait for an official warning. Once the shaking stops and it is safe to move, go to high ground or inland, ideally at least 100 feet (30 meters) above sea level or a mile (1.6 kilometers) inland [13]. A tsunami is a series of waves, and the first wave may not be the last or the largest. Dangerous currents can continue for hours or days [13]. A canceled warning does not mean the area is safe. Local and state emergency officials make that decision [13]. For a US coast, the two National Weather Service tsunami warning centers, in Palmer, Alaska, and Honolulu, issue the messages [13].\n\nThis map shows what seismic networks recorded. It does not work as a warning system, and a quake that has just happened will not appear in time to act on. Practice the drop, cover and hold on routine where you live, and follow your own emergency management agency.",
+ "numbers": [
+  [
+   "16 a year",
+   "Major quakes expected in a year, from records since 1900: 15 near 7, one of 8 or more",
+   5
+  ],
+  [
+   "32 times",
+   "Energy released for each whole step of magnitude",
+   1
+  ],
+  [
+   "52 plates",
+   "In Bird's 2003 plate model: 14 large and 38 small",
+   6
+  ],
+  [
+   "20,000",
+   "Quakes the USGS locates worldwide each year, about 55 a day",
+   5
+  ],
+  [
+   "2 million",
+   "Tiny Southern California quakes missed by earlier catalogs, found by template matching",
+   7
+  ],
+  [
+   "23",
+   "Magnitude 7+ earthquakes in 2010, the busiest year in the long record",
+   5
+  ]
+ ],
+ "faq": [
+  [
+   "What is the difference between magnitude and intensity?",
+   "Magnitude measures the size of the rupture and is one number per quake. Intensity measures shaking at a place and varies with distance, ground and buildings, so one quake has many intensity values."
+  ],
+  [
+   "Why does a quake's magnitude change after it appears?",
+   "The first number is an early estimate. More data and longer analysis can revise it, as happened with Tohoku, first reported as 9.0 and later set at 9.1."
+  ],
+  [
+   "Are earthquakes becoming more frequent?",
+   "USGS says the catalog shows more quakes in recent years because there are more seismic instruments, and the number of earthquakes has not risen. Long-term records give about 16 major quakes a year."
+  ],
+  [
+   "Can a deep earthquake be dangerous?",
+   "It can be, but depth changes the pattern. USGS compares Northridge, a shallow magnitude 6.7, with the deeper Nisqually quake at 6.8: the shallow one produced stronger and wider shaking."
+  ],
+  [
+   "What should I do if I am near the coast when a quake hits?",
+   "Drop, cover and hold on until shaking stops, then move to high ground or inland without waiting for an official warning, because strong or long shaking is itself a natural tsunami warning."
+  ],
+  [
+   "Does the map show earthquakes caused by human activity?",
+   "It shows every recorded event without labeling a cause. Research reviews link some clusters to deep wastewater injection and other industrial fluid use, which local agencies analyze."
+  ]
+ ],
+ "sources": [
+  {
+   "title": "Earthquake Magnitude, Energy Release, and Shaking Intensity",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"
+  },
+  {
+   "title": "A moment magnitude scale",
+   "publisher": "Hanks, T. C. and Kanamori, H., Journal of Geophysical Research",
+   "year": 1979,
+   "url": "https://doi.org/10.1029/JB084iB05p02348"
+  },
+  {
+   "title": "GeoJSON Summary Feed documentation",
+   "publisher": "U.S. Geological Survey Earthquake Hazards Program",
+   "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+  },
+  {
+   "title": "Can you predict earthquakes?",
+   "publisher": "U.S. Geological Survey FAQ",
+   "url": "https://www.usgs.gov/faqs/can-you-predict-earthquakes"
+  },
+  {
+   "title": "Why are we having so many earthquakes? Has naturally occurring earthquake activity been increasing?",
+   "publisher": "U.S. Geological Survey FAQ",
+   "url": "https://www.usgs.gov/faqs/why-are-we-having-so-many-earthquakes-has-naturally-occurring-earthquake-activity-been"
+  },
+  {
+   "title": "An updated digital model of plate boundaries",
+   "publisher": "Bird, P., Geochemistry, Geophysics, Geosystems",
+   "year": 2003,
+   "url": "https://doi.org/10.1029/2001GC000252"
+  },
+  {
+   "title": "Searching for hidden earthquakes in Southern California",
+   "publisher": "Ross, Z. E., Trugman, D. T., Hauksson, E., Shearer, P. M., Science",
+   "year": 2019,
+   "url": "https://doi.org/10.1126/science.aaw6888"
+  },
+  {
+   "title": "Injection-induced earthquakes",
+   "publisher": "Ellsworth, W. L., Science",
+   "year": 2013,
+   "url": "https://doi.org/10.1126/science.1225942"
+  },
+  {
+   "title": "Japan Lashed by Powerful Earthquake, Devastating Tsunami",
+   "publisher": "U.S. Geological Survey, Pacific Coastal and Marine Science Center",
+   "year": 2011,
+   "url": "https://www.usgs.gov/centers/pcmsc/news/japan-lashed-powerful-earthquake-devastating-tsunami"
+  },
+  {
+   "title": "The Modified Mercalli Intensity Scale",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/modified-mercalli-intensity-scale"
+  },
+  {
+   "title": "Earthquake Early Warning Overview",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-early-warning-overview"
+  },
+  {
+   "title": "What should I do DURING an earthquake?",
+   "publisher": "U.S. Geological Survey FAQ",
+   "url": "https://www.usgs.gov/faqs/what-should-i-do-during-earthquake"
+  },
+  {
+   "title": "U.S. Tsunami Warning Centers: FAQ",
+   "publisher": "NOAA National Weather Service, tsunami.gov",
+   "url": "https://www.tsunami.gov/?page=tsunamiFAQ"
+  }
+ ]
+}

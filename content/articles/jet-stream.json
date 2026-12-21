@@ -1,0 +1,143 @@
+{
+  "headline": "The Wind Ribbon That Shortens Flights and Steers Storms",
+  "dek": "A narrow band of fast wind ten kilometers up reaches speeds above 400 km/h. This article covers what sets its speed, how forecasters read it, and where climate change may show first in aviation.",
+  "about": "On 8 and 9 February 2020 a British Airways Boeing 747 flew from New York to London Heathrow in 4 hours 56 minutes. That was a record at the time, 17 minutes inside the old mark of 5 hours 13 minutes [1]. The usual flight takes about 6 hours 13 minutes. Nothing was wrong with the aircraft. It had ridden a stretch of the North Atlantic jet stream where winds topped 200 miles per hour (320 km/h). Some planes passed 800 mph over the ground [1]. This map shows that ribbon of wind. With some practice, you can see why it behaves as it does.\n\n## A river of air with no banks\n\nA jet stream is a long, narrow band of strong wind in the upper troposphere. NOAA describes the typical core as sitting near 30,000 feet (9,100 m), with the strongest winds reaching more than 275 mph (442 km/h) [2]. The FAA gives a slightly different working range for pilots. Jets vary from flight level 200 to flight level 450, roughly 6 to 14 kilometers, and can exceed 240 knots [3]. Neither agency draws a hard speed line that separates a jet from ordinary strong wind. The National Weather Service glossary simply calls it relatively strong wind concentrated in a narrow stream [4].\n\nTwo jets matter most in each hemisphere. The polar jet runs between about 50 and 60 degrees of latitude and the subtropical jet sits near 30 degrees [3]. Both blow from west to east, but neither holds a straight line. They meander, split, form eddies and sometimes vanish in one place and appear in another [3]. Imagine a river whose bed is shaped by the weather instead of the ground.\n\n## Why a temperature contrast turns into a gale\n\nThe engine is the temperature difference between the tropics and the poles. Researchers state it plainly: the equator-to-pole temperature gradient drives the westerly mid-latitude jets through thermal wind balance [5]. That balance ties a horizontal temperature contrast to wind that strengthens with height. A sharp boundary between warm and cold air therefore produces a fast current above it. NOAA notes that jets are strongest in winter in both hemispheres, when the hot-cold boundaries are most pronounced [2].\n\nThe seasonal shift is visible on the map if you step through the year. In spring the average position of the jet moves poleward as the Sun climbs. By summer the Northern Hemisphere polar jet commonly sits near the border between the United States and Canada. In autumn it slides back toward the equator [2]. A jet that sits farther south over your region in winter is part of why cold outbreaks reach lower latitudes.\n\n## What the 250 hPa map is made from\n\nThis layer shows wind at the 250 hectopascal pressure level, near 10 kilometers up, drawn as particles that stream along the forecast flow. The data come from NOAA's Global Forecast System. NOAA's data center describes it as a coupled atmosphere, ocean, land and sea-ice model with about 28 km between grid points. It runs four times a day (00, 06, 12 and 18 UTC) and extends out to 16 days [6]. This map uses the first 72 hours in 3-hour steps. For this layer the wind is stored at 1-degree spacing, roughly 110 km at the equator. The color scale runs from 0 to 100 meters per second, which is 360 km/h. An ECMWF forecast can be chosen as an alternative source for the same layer.\n\nTwo features of that design shape how you should read it. First, 250 hPa is a surface of constant pressure, not constant height. A jet that peaks near 200 or 300 hPa, which happens, will look slightly weaker here than its true core. Second, the grid is coarse next to the thing it is trying to resolve. The FAA describes turbulent patches along a jet as 100 to 300 miles long and only 50 to 100 miles wide [3]. Features like these fall between grid points. Peak speeds on the map can therefore run lower than the fastest winds an aircraft would feel.\n\n## Reading the ribbon\n\nStart with the shape. A mostly straight, fast jet moves weather quickly from west to east. When the ribbon bends into a deep southward dip, forecasters call it a trough, and the northward bulge is a ridge [3]. Troughs usually bring cooler, unsettled conditions and ridges warmer, drier ones. The amplitude of those bends is the thing to watch from one frame to the next.\n\nNext, look along the ribbon for short, brighter segments. These are jet streaks, stretches where the wind is stronger than elsewhere along the jet. NWS forecasters in Louisville explain that winds accelerate as air enters a streak and slow as it leaves. Divergence of the upper-level wind usually forms along and to the right of the core in the entrance region, which can lower pressure and lift air beneath it [7]. The same page warns that the neat box diagram, with lift directly under the divergence, is invalid. The strongest rising air often lies south and east of the divergence maximum, fed by a low-level jet [7]. In practice, a streak sliding toward a region is a reason to check the pressure map and the rain forecast, not a prediction by itself.\n\nThe common misreadings are simple. A pale or purple area does not mean calm air at the ground, because this level is far above it. A ribbon far from you can still affect your weather, because its dips drive weather over a thousand kilometers away. And speed is only half the story for aviation.\n\n## Speed is not what shakes an airplane\n\nFor aircraft, the FAA says wind shear causes clear-air turbulence. Shear is the change in speed from one level or point to another, and wind speed alone does not produce it [3]. Moderate turbulence is considered likely when vertical shear reaches 5 knots per 1,000 feet or horizontal shear reaches 40 knots per 150 miles [3]. The agency does treat 110 knots (about 57 m/s) at the core as the usual threshold for jets that become significant turbulence generators [3]. On this map that falls near the middle of the color scale.\n\nWhere the shear concentrates follows the geometry. The FAA places most jet-related clear-air turbulence near the tropopause and on the poleward side of the jet. It also occurs around stretches of stronger wind and in curving jets, especially around a deep trough [3]. The collision of two jets, as when the polar jet dips beneath the subtropical one, is another common source [3]. This map shows speed, not shear. You can spot candidate regions, but you cannot confirm turbulence. For that, pilots use official turbulence forecasts and pilot reports.\n\n## A faster highway, and a bumpier one\n\nTailwinds were the story in 2020, and climate models suggest the effect may grow. Williams fed simulated winds into a flight-planning algorithm. With carbon dioxide doubled, eastbound crossings between London and New York shorten and westbound ones lengthen in every season. In winter, crossings under 5 hours 20 minutes and over 7 hours become about twice as likely [8]. The gain and the loss do not cancel, so round trips take longer. Extrapolated to all transatlantic traffic, that adds roughly 2,000 hours in the air per year and about 70 million kilograms of extra carbon dioxide [8].\n\nTurbulence is the other side of that trade. Climate simulations by Williams and Joshi found that clear-air turbulence changes significantly in the transatlantic corridor when carbon dioxide is doubled. They concluded that flights there will likely be bumpier by the middle of this century [9]. Observations point the same way. Lee and colleagues analyzed three reanalysis datasets. The speed of the North Atlantic jet at 250 hPa has not changed since 1979, but its vertical shear has increased by 15 percent, with a range of 11 to 17 percent [5]. They attribute this to a stronger temperature contrast in the upper atmosphere, where the polar lower stratosphere is cooling and the tropical upper troposphere is warming [5]. That is a notable detail for map readers: the quantity that changed is not visible as color on a speed map.\n\n## Is the jet getting wavier? The argument is unsettled\n\nThe most discussed climate question about the jet is whether a warming Arctic makes it wander more and stall weather in place. A review in Nature Geoscience laid out three possible routes: storm tracks, the jet itself and planetary waves. It concluded that large uncertainties remain because records are short and models imperfect [10]. A later review focused on summer. It found that a weakened equator-to-pole contrast has gone along with weaker mid-latitude circulation and might favor more persistent hot, dry spells. The authors state that the exact interactions are not well quantified [11]. Another team proposed that stuck wave patterns with 6 to 8 crests around the hemisphere, trapped between latitudes, are characteristic of extremes such as the 2003 European and 2010 Russian heat waves [12].\n\nThe observational support is weaker than the headlines suggest. A 2020 analysis in Science Advances found that a trend toward a wavier autumn and winter circulation, seen from the mid-1980s, reversed in recent years despite continued Arctic amplification. That left negligible long-term trends. Its model experiments did not reproduce a forced increase in wave amplitude [13]. The wiggles you see on this map are real, and the jet does shape persistent heat and cold. Whether global warming is making those wiggles bigger is still being tested.\n\n## Using the map well\n\nCompare the position of the ribbon with where you are. A jet axis to your north generally means the milder air side, and one to your south means the colder side. Troughs and ridges can reverse that within a day. Step the timeline and look at whether the bends are growing or flattening. Pair it with the pressure and thickness extras to see which air mass sits on each side.\n\nFor travel, a fast ribbon along your route means a faster eastbound flight. Airlines choose routes with flight-planning software, and they set your gate time. For safety questions, follow the pilot-facing sources: official aviation forecasts, a briefing, and pilot reports. This map is a model forecast, refreshed as new runs arrive. It is best used to learn how the large-scale pattern is changing over the next three days.",
+  "numbers": [
+    [
+      "4 h 56 min",
+      "British Airways flight, New York to London, 8-9 February 2020",
+      1
+    ],
+    [
+      "275+ mph",
+      "Peak speed NOAA says jet streams can reach (442 km/h)",
+      2
+    ],
+    [
+      "110 knots",
+      "Core speed above which jets become significant turbulence generators (FAA)",
+      3
+    ],
+    [
+      "28 km",
+      "Grid spacing of NOAA's GFS forecast model that feeds this map",
+      6
+    ],
+    [
+      "+15%",
+      "Increase in vertical shear of the North Atlantic jet since 1979",
+      5
+    ],
+    [
+      "2,000 h",
+      "Extra yearly flying time projected for transatlantic traffic with doubled CO2",
+      8
+    ]
+  ],
+  "faq": [
+    [
+      "Why do eastbound flights arrive earlier than westbound ones?",
+      "Jets blow from west to east, so a plane heading east can ride a tailwind and one heading west fights a headwind. Flight-planning software picks routes that use or avoid the jet each day, so the size of the gap changes with the weather."
+    ],
+    [
+      "How high is the jet stream compared with airliner cruising altitude?",
+      "NOAA puts the typical core near 9,100 meters, and the FAA gives a range of flight level 200 to 450. Long-haul jets cruise in or just below that band, which is why they feel it."
+    ],
+    [
+      "Does the jet stream move south in winter?",
+      "Yes. In autumn and winter its average position shifts toward the equator, and in spring and summer toward the pole. In winter it also strengthens because the warm-cold contrast sharpens."
+    ],
+    [
+      "What is a jet streak?",
+      "A segment of the jet where the wind is stronger than elsewhere along the ribbon. Air speeds up entering it and slows leaving it, and the changes can help lift air below, which can deepen storms."
+    ],
+    [
+      "Can the map tell me if a flight will be turbulent?",
+      "No. Clear-air turbulence depends on wind shear, the change in wind with height or distance, not on speed alone, and the map's grid is too coarse to resolve it. Pilots rely on official turbulence forecasts and reports."
+    ],
+    [
+      "Is a wavier jet stream proven to be caused by climate change?",
+      "No. Several studies suggest links between Arctic warming and a wavier jet, but a 2020 analysis found that the trend toward more waviness reversed despite continued warming. Scientists still disagree on the strength of the connection."
+    ],
+    [
+      "Why does the map use 250 hPa?",
+      "It is a standard pressure level near the usual height of the jet core, so forecasters compare it across models. A jet that peaks at a different level will look somewhat weaker on it."
+    ]
+  ],
+  "sources": [
+    {
+      "title": "Weather.com report on the record British Airways flight",
+      "publisher": "The Weather Company (Chris Dolce)",
+      "year": 2020,
+      "url": "https://weather.com/news/news/2020-02-09-jet-stream-north-atlantic-flights-record-time"
+    },
+    {
+      "title": "The Jet Stream",
+      "publisher": "NOAA JetStream",
+      "url": "https://www.noaa.gov/jetstream/global/jet-stream"
+    },
+    {
+      "title": "Advisory Circular 00-30C, Clear Air Turbulence Avoidance",
+      "publisher": "Federal Aviation Administration",
+      "year": 2016,
+      "url": "https://www.faa.gov/documentlibrary/media/advisory_circular/ac_00-30c.pdf"
+    },
+    {
+      "title": "Glossary: Jet Stream",
+      "publisher": "National Weather Service",
+      "url": "https://forecast.weather.gov/glossary.php?word=jet+stream"
+    },
+    {
+      "title": "Increased shear in the North Atlantic upper-level jet stream over the past four decades (Lee, Williams, Frame)",
+      "publisher": "Nature",
+      "year": 2019,
+      "url": "https://doi.org/10.1038/s41586-019-1465-z"
+    },
+    {
+      "title": "Global Forecast System (GFS)",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast"
+    },
+    {
+      "title": "Jet Streaks",
+      "publisher": "National Weather Service Louisville",
+      "url": "https://www.weather.gov/lmk/jet_streaks"
+    },
+    {
+      "title": "Transatlantic flight times and climate change (Williams)",
+      "publisher": "Environmental Research Letters",
+      "year": 2016,
+      "url": "https://doi.org/10.1088/1748-9326/11/2/024008"
+    },
+    {
+      "title": "Intensification of winter transatlantic aviation turbulence in response to climate change (Williams, Joshi)",
+      "publisher": "Nature Climate Change",
+      "year": 2013,
+      "url": "https://doi.org/10.1038/nclimate1866"
+    },
+    {
+      "title": "Recent Arctic amplification and extreme mid-latitude weather (Cohen et al.)",
+      "publisher": "Nature Geoscience",
+      "year": 2014,
+      "url": "https://doi.org/10.1038/ngeo2234"
+    },
+    {
+      "title": "The influence of Arctic amplification on mid-latitude summer circulation (Coumou et al.)",
+      "publisher": "Nature Communications",
+      "year": 2018,
+      "url": "https://doi.org/10.1038/s41467-018-05256-8"
+    },
+    {
+      "title": "Quasiresonant amplification of planetary waves and recent Northern Hemisphere weather extremes (Petoukhov et al.)",
+      "publisher": "Proceedings of the National Academy of Sciences",
+      "year": 2013,
+      "url": "https://doi.org/10.1073/pnas.1222000110"
+    },
+    {
+      "title": "Insignificant effect of Arctic amplification on the amplitude of midlatitude atmospheric waves (Blackport, Screen)",
+      "publisher": "Science Advances",
+      "year": 2020,
+      "url": "https://doi.org/10.1126/sciadv.aay2880"
+    }
+  ]
+}

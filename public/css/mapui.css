@@ -1,0 +1,134 @@
+/* Map pages: the map fills the window; one Options panel; the About sheet (js/mapui.js). Loaded after earthdar.css. */
+html:has(body.is-map), body.is-map { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body.is-map { height: 100dvh; --tab: 30px; display: flex; flex-direction: column; }
+body.is-map > .bar { flex: none; }
+body.is-map > .stage { flex: 1 1 auto; height: auto !important; min-height: 0 !important; }
+
+/* ---------- right edge: zoom and my location only ---------- */
+.maplibregl-ctrl-top-right > .ctrl-proj, .maplibregl-ctrl-top-right > .ctrl-basebtn, .maplibregl-ctrl-top-right > .ctrl-alerts, .maplibregl-ctrl-top-right > .ctrl-fade { display: none; }
+
+/* ---------- the button ---------- */
+#opt-btn { position: absolute; left: 8px; top: 8px; z-index: 5; display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px 0 11px; border: 1px solid var(--ink); background: var(--sky); color: var(--ink); cursor: pointer; font: 700 .92rem/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
+#opt-btn svg { width: 20px; height: 20px; } #opt-btn circle { fill: var(--sky); stroke: currentColor; stroke-width: 1.8; }
+#opt-btn:hover { background: var(--paper); }
+body.has-options #opt-btn { visibility: hidden; }
+
+/* ---------- the panel ---------- */
+#options { position: absolute; left: 8px; top: 8px; z-index: 7; width: 304px; max-width: calc(100% - 16px); max-height: calc(100% - var(--dock-h, 48px) - 16px); display: flex; flex-direction: column; background: var(--sky); border: 1px solid var(--ink); }
+#options[hidden], #options [hidden] { display: none !important; }
+#options .oh, #sheet .sh-head { flex: none; display: flex; align-items: center; height: 40px; padding-inline-start: 14px; background: var(--sky-2); border-bottom: 1px solid var(--ink); }
+#options .oh h2 { margin: 0; font: 700 .92rem/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
+#options .x, #sheet .x { margin-inline-start: auto; width: 44px; height: 100%; border: 0; border-inline-start: 1px solid var(--ink); background: none; color: var(--ink); font: 400 1.5rem/1 var(--font); cursor: pointer; }
+#options .x:hover, #sheet .x:hover { background: var(--paper); }
+#options .ob { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 8px; }
+#options section { padding: 12px 14px 4px; }
+#options section:has(> #layers[hidden]) { display: none; }
+#options section + section { border-top: 1px solid rgba(0, 0, 0, .22); margin-top: 8px; }
+#options h3, #options summary { margin: 0 0 6px; font: 700 .95rem/1.2 var(--font-head); letter-spacing: .04em; }
+#options .fl { margin: 8px 0 5px; font: 400 .84rem/1.25 var(--font); }
+
+/* layers: a dot = one of these, a switch = add or remove */
+#options #layers { position: static; width: auto; max-height: none; overflow: visible; display: flex; flex-direction: column; border: 0; background: none; }
+#options #layers button { height: auto; min-height: 38px; margin: 0 -14px; padding: 4px 14px; border: 0 !important; background: none; font: 400 .98rem/1.2 var(--font); letter-spacing: 0; text-transform: none; text-align: left; }
+#options #layers button:hover { background: var(--paper); }
+#options #layers button[aria-pressed="true"] { background: none; font-weight: 700; } #options #layers button[aria-pressed="true"]:hover { background: var(--paper); }
+#options #layers .xhead { margin: 8px 0 2px; font: 400 .84rem/1.25 var(--font); }
+#options .ra-row i { flex: none; order: -1; width: 18px; height: 18px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--paper); box-sizing: border-box; }
+#options .ra-row span { flex: 1; } #options .ra-row { gap: 11px !important; }
+#options .ra-row[aria-pressed="true"] i { border: 5.5px solid var(--ink); background: var(--green); }
+#options .sw-row i { flex: none; position: relative; width: 38px; height: 22px; border: 1.5px solid var(--ink); border-radius: 11px; background: var(--paper); box-sizing: border-box; }
+#options .sw-row i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); transition: transform .14s; }
+#options .sw-row[aria-pressed="true"] i { background: var(--green); } #options .sw-row[aria-pressed="true"] i::after { transform: translateX(16px); }
+
+/* filters and map style: rows of joined choices, wrapping */
+#options .slot-ctl { display: block; } #options .dock-part { display: block; border: 0; }
+#options .slot-ctl.many .dock-part.first::before { content: attr(data-title); display: block; margin: 10px 0 0; font: 700 .86rem/1.2 var(--font); }
+#options .tabs, #options .ctrl-proj { display: flex !important; flex-wrap: wrap; gap: 0; margin: 0 0 4px; padding: 0 0 0 1px; border: 0 !important; background: none !important; float: none; }
+#options .tabs > button, #options .ctrl-proj > button { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 7px; width: auto; min-width: 0; height: auto; min-height: 36px; margin: 0 0 -1px -1px; padding: 5px 11px; border: 1px solid var(--ink) !important; background: var(--sky-2) !important; color: var(--ink); font: 400 .88rem/1.15 var(--font); letter-spacing: 0; text-transform: none; white-space: normal; cursor: pointer; }
+#options .tabs > button:hover, #options .ctrl-proj > button:hover { background: var(--paper) !important; }
+#options .tabs > button[aria-pressed="true"], #options .ctrl-proj > button[aria-pressed="true"] { background: var(--green) !important; font-weight: 700; }
+#options .ctrl-proj svg { width: 18px; height: 18px; }
+#options .tabs .sw { flex: none; width: 11px; height: 11px; border: 1px solid var(--ink); }
+#options select { width: 100%; min-height: 36px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); font: 400 .9rem/1 var(--font); }
+#options .mrow { margin-bottom: 6px; }
+#options .al .fl { display: none; }
+#options .ctrl-alerts { display: block; margin: 8px 0 0; border: 0 !important; float: none; background: none !important; }
+#options .ctrl-alerts > button { display: flex; align-items: center; gap: 9px; width: 100%; height: 38px; padding: 0 11px; border: 1px solid var(--ink) !important; background: var(--sky-2); font: 400 .92rem/1 var(--font); cursor: pointer; }
+#options .ctrl-alerts svg { flex: none; width: 20px; height: 20px; }
+#alerts-menu.inline { position: static !important; width: auto; max-width: none; margin-top: -1px; }
+#options summary { cursor: pointer; padding: 4px 0; } #options details { padding-bottom: 4px; }
+#options .ctrl-fade { display: block; margin: 0 -14px; border: 0 !important; border-top: 1px solid var(--ink) !important; float: none; background: none !important; }
+#options .lay-pop { position: static; width: auto; max-height: none; margin: 0; border: 0; }
+
+/* ---------- the bottom: the legend floats, the time bar is one slim row, the About tab ends the window ---------- */
+#bottom { bottom: 0; }
+#legend { align-self: flex-start; margin: 0 8px 8px; max-width: min(560px, calc(100% - 60px)); border: 1px solid var(--ink) !important; }
+#legend.groups .dock-part[data-group]::before { padding: 0 0 0 12px; font: 700 .82rem/1 var(--font); letter-spacing: 0; text-transform: none; }
+#legend .dock-part[data-name="status"] { order: 90; } #legend .dock-part[data-name="status"] .readout { min-height: 34px; padding: 5px 12px; }
+#about-tab { flex: none; position: relative; z-index: 9; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: calc(var(--tab) + env(safe-area-inset-bottom, 0px)); padding: 0 0 env(safe-area-inset-bottom, 0px); border: 0; border-top: 1px solid var(--ink); background: var(--sky-2); color: var(--ink); font: 700 .86rem/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; touch-action: none; }
+#about-tab:hover { background: var(--paper); }
+.grip { width: 34px; height: 4px; border-radius: 2px; background: var(--ink); opacity: .55; }
+
+/* ---------- the sheet ---------- */
+html:not(.has-sheet) #sheet { display: block; }
+#sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: calc(100dvh - var(--bar) - 44px); display: flex; flex-direction: column; background: var(--sky); border-top: 1px solid var(--ink); transform: translateY(101%); transition: transform .28s cubic-bezier(.2, .8, .3, 1); }
+#sheet.open { transform: none; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .28); }
+#sheet .sh-head { touch-action: none; cursor: grab; gap: 12px; font: 700 .92rem/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; }
+#sheet .sh-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; outline: 0; }
+#sheet .below { border-top: 0; }
+@media (prefers-reduced-motion: reduce) { #sheet, #options i::after { transition: none !important; } }
+@media (scripting: none) { html:has(body.is-map), body.is-map { overflow: auto; height: auto; } #sheet { position: static; height: auto; transform: none; } #about-tab, #opt-btn { display: none; } }
+
+.ad-slot.in-sheet[data-slot="map-strip"] { width: auto; max-width: 760px; margin: 22px auto; border: 1px solid var(--ink); }
+
+@media (max-width: 640px) {
+  #opt-btn { height: 44px; }
+  .maplibregl-ctrl-top-right .maplibregl-ctrl { margin: 8px 8px 0 0; }
+  .maplibregl-ctrl-top-right .maplibregl-ctrl-group button { width: 42px; height: 42px; }
+  #options { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 68%; border-width: 1px 0 0; }
+  #options .tabs > button, #options .ctrl-proj > button { min-height: 42px; } #options #layers button { min-height: 44px; }
+  #legend { align-self: flex-start; margin: 0 8px 8px; max-width: calc(100% - 56px); }
+  #legend .readout .grad, #legend .readout canvas { flex: none; width: 92px; }
+  #legend .dock-part { flex: 0 1 auto; }
+  #bar .slot-time { border-top: 0 !important; }
+}
+
+/* ---------- fixes of 2026-12-21: icon rows, the legend's own height, the phone's time bar ---------- */
+#options .ctrl-proj svg, #options .ctrl-alerts svg { margin: 0; } #options .ctrl-proj > button span, #options .ctrl-alerts > button span { display: inline; width: auto; background: none; }
+#legend { flex: none; height: auto; overflow: visible; }
+@media (max-width: 640px) { #bar .slot-time { flex: 1 1 100%; } #bar .slot-time .readout { max-width: 44vw; } }
+#layerinfo .li-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+
+/* ---------- the article ---------- */
+.article { max-width: 760px; margin: 0 auto; border: 0 !important; background: none !important; }
+.article > h2 { margin: 10px 0 14px; padding: 0; border: 0; background: none; font: 700 clamp(1.8rem, 4.6vw, 2.9rem)/1.12 var(--font); letter-spacing: -.01em; text-transform: none; text-wrap: balance; }
+.article .dek { margin: 0 0 26px; font: 400 clamp(1.08rem, 2.4vw, 1.3rem)/1.45 var(--font); }
+.article .about-in { padding: 0; border: 0; background: none; max-width: none; }
+.article .about-in > p { max-width: none; margin: 0 0 1.05em; font-size: 1.06rem; line-height: 1.68; }
+.article .about-in > h3 { margin: 2em 0 .6em; font: 700 1.36rem/1.25 var(--font); letter-spacing: 0; text-transform: none; }
+.article sup { font-size: .68em; line-height: 0; } .article sup a { padding: 0 2px; text-decoration: none; font-weight: 700; color: inherit; } .article sup a:hover { background: var(--green); } .article sup + sup a { padding-left: 4px; }
+.article .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px 28px; margin: 30px 0; padding: 20px 0; border: solid var(--ink); border-width: 2px 0 1px; }
+.article .nums dt { font: 700 1.55rem/1.15 var(--font); } .article .nums dd { margin: 5px 0 0; font-size: .92rem; line-height: 1.4; }
+.article .faq dt { margin-top: 1.1em; } .article .srcs { padding-left: 1.7em; font-size: .9rem; line-height: 1.5; } .article .srcs li { margin-bottom: .55em; overflow-wrap: anywhere; } .article li:target { background: var(--paper); outline: 5px solid var(--paper); }
+body.is-map .below { padding-top: 26px; }
+.article .nums { grid-template-columns: repeat(3, 1fr); } @media (max-width: 640px) { .article .nums { grid-template-columns: 1fr 1fr; gap: 18px 16px; } .article .nums dt { font-size: 1.25rem; } }
+#legend.groups .dock-part[data-group]::before { min-height: 30px; }
+@media (max-width: 640px) { #bar .slot-time .readout { max-width: 54vw; } #bar .slot-time .readout b { font-size: .76rem; } }
+
+/* ---------- star map and solar system: the same panel ---------- */
+#options .bodies { position: static; width: auto; height: auto; max-height: none; overflow: visible; display: flex; flex-direction: row; flex-wrap: wrap; border: 0; background: none; padding-left: 1px; }
+#options .bodies button { flex: 1 1 30%; display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: auto; height: auto; min-height: 36px; margin: 0 0 -1px -1px; padding: 5px 10px; border: 1px solid var(--ink) !important; background: var(--sky-2); font: 400 .88rem/1.15 var(--font); letter-spacing: 0; text-transform: none; }
+#options .bodies button:hover { background: var(--paper); } #options .bodies button[aria-pressed="true"] { background: var(--green); font-weight: 700; }
+#options .tabs.jumps, #options .cb-back, #options .cb-fwd { flex-wrap: nowrap; } #options .jumps > button, #options .cb-back > button, #options .cb-fwd > button { flex: 1 1 0; gap: 3px; }
+.is-sky .sky-stage { min-height: 0 !important; }
+.sky-stage .view-ctl { top: 8px !important; }
+.sky-stage .sky-bar, .sky-stage .chart-bar { display: flex; flex-wrap: nowrap; } .sky-stage .sky-bar > *, .sky-stage .chart-bar > * { border-top: 0 !important; } .sky-bar .when { flex: 1 1 auto; } .sky-bar .when input { width: 100%; }
+@media (max-width: 640px) {
+  .chart-bar { flex-wrap: wrap !important; } .chart-bar .cb-scrub { order: 9; flex: 1 1 100%; min-height: 34px; border-top: 1px solid var(--ink) !important; } .chart-bar .cb-when { flex: 1 1 0; }
+  .chart-place { top: 60px !important; }
+}
+@media (max-width: 640px) { body.has-options #bottom, body.has-options #time-bar { visibility: hidden; } #notice, .sky-notice { top: 62px !important; } }
+#notice, .sky-notice { z-index: 6; }
+@media (min-width: 1000px) { #legend { max-width: min(820px, calc(100% - var(--panel-w, 0px) - 80px)); } }
+#legend .dock-part[data-name="list"] { order: 99 !important; } #legend .dock-part[data-name="list"] .tabs > button { min-height: 34px; font: 700 .82rem/1 var(--font); letter-spacing: 0; text-transform: none; }
+#panel .sorts > button { padding: 0 6px; min-width: 0; flex: 1 1 auto; }

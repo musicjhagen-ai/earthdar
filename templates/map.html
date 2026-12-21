@@ -5,6 +5,7 @@
 {{HEAD}}
 {{MLCSS}}
 <link rel="stylesheet" href="/css/earthdar.css">
+<link rel="stylesheet" href="/css/mapui.css">
 </head>
 <body class="is-map">
 <header class="bar">
@@ -21,10 +22,19 @@
 <main class="stage">
   <div id="map" role="application" aria-label="{{TITLE}}"></div>
   <div class="notice" id="notice" role="status" hidden></div>
-  <nav id="layers" aria-label="Layers" hidden></nav>
+  <button type="button" id="opt-btn" aria-expanded="false" aria-controls="options"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="6" r="2.3"/><circle cx="13" cy="14" r="2.3"/></svg><span>Options</span></button>
+  <aside id="options" aria-label="Options" hidden>
+    <div class="oh"><h2>Options</h2><button type="button" class="x" aria-label="Close">&times;</button></div>
+    <div class="ob">
+      <section data-s="layers"><h3>Layers</h3><nav id="layers" aria-label="Layers" hidden></nav></section>
+      <section data-s="filters"><h3>Filters</h3><div class="slot slot-ctl"></div></section>
+      <section data-s="map"><h3>Map style</h3><div class="map-opts"></div></section>
+      <section data-s="more"><details><summary>Layer settings</summary><div class="more-opts"></div></details></section>
+    </div>
+  </aside>
   <div id="bottom">
     <div id="legend" hidden></div>
-    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div><div class="slot slot-ctl"></div></div>
+    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div></div>
   </div>
   <aside id="panel" aria-label="Details" hidden>
     <div class="ph"><button type="button" class="back" aria-label="Back" title="Back (Esc)" hidden>&#9664;</button><h2></h2><button type="button" class="x" aria-label="Close" title="Close (Esc)">&times;</button></div>
@@ -35,8 +45,14 @@
   <noscript><div class="noscript">{{NOSCRIPT}}</div></noscript>
 </main>
 
+<button type="button" id="about-tab" aria-expanded="false" aria-controls="sheet"><i class="grip" aria-hidden="true"></i><span>About</span></button>
+<div id="sheet" role="region" aria-label="About">
+  <div class="sh-head"><i class="grip" aria-hidden="true"></i><span>About</span><button type="button" class="x" aria-label="Close">&times;</button></div>
+  <div class="sh-body">
 {{BELOW}}
 {{FOOT}}
+  </div>
+</div>
 
 <div class="maps-menu" id="maps-menu" role="dialog" aria-label="Maps" hidden>
   <div class="maps-top">
@@ -57,6 +73,7 @@
 <script src="/js/search.js"></script>
 <script src="/js/finder.js"></script>
 <script src="/js/cues.js" defer></script>
+<script src="/js/mapui.js" defer></script>
 {{TAIL}}
 </body>
 </html>

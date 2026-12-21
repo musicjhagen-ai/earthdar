@@ -26,6 +26,7 @@ import { SITE, CATEGORIES, LAYERS, LAYER_FILES, PAGES, ALL_PAGES, pagesIn, homeO
 import { CITIES } from "./src/cities.js";
 import { FAMILIES as FAM, WORKER_PAGES } from "./src/keep.js";
 import { loadHubCopy } from "./src/hub-copy.js";   // content/hubs/*.json: the text of the hub pages and the home page
+import { articleHtml, articleOf, waits, withoutArticles } from "./src/article.js";   // content/articles/<slug>.json: the researched article of a page
 import { applyCopy, aboutHtml as copyParas, OWN } from "./src/copy-load.js";   // content/copy/<slug>.json: the text written for one page   // which page families are built (src/keep.js)
 import { REGIONS, radarOf, regionBySlug } from "./src/radar-regions.js";
 import { CREDITS, ABOUT, FAQ, KIND_TEXT } from "./src/seo.js";
@@ -287,7 +288,7 @@ function renderMap(s) {
   const pro = pageProducts({ slug: s.slug, layers: s.layers, extras: s.extras, on: s.on, params: s.params || {}, ads: s.ads });
   for (const [k, o] of Object.entries(s.open || {})) if (pro.products[k]) pro.open[k] = o;   // an event page opens a product on a fixed source (a quake page: USGS)
   if (s.ads) for (const [k, P] of Object.entries(pro.products)) for (const x of [...(P.views || []), ...(P.sources || []), ...(P.views || []).flatMap((v) => v.sources || [])]) must(x.ads !== false, s.slug + ": " + k + " offers " + x.key + " (ads: false) on a page with ads");
-  const cat = CATEGORIES.find((c) => c.slug === s.cat), faq = s.faq && s.faq.length ? s.faq : null;
+  const cat = CATEGORIES.find((c) => c.slug === s.cat), art = articleOf(s.slug), faq = art ? art.faq : s.faq && s.faq.length ? s.faq : null;
   const graph = [
     { "@type": "WebPage", "@id": u + "#page", url: u, name: s.title, description: s.description, isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.origin + "/" },
       breadcrumb: { "@id": u + "#crumbs" }, mainEntity: { "@id": u + "#map" }, primaryImageOfPage: ogImage(s.og) ? { "@type": "ImageObject", url: url(ogImage(s.og)), width: 1200, height: 630 } : undefined,
@@ -317,9 +318,9 @@ function renderMap(s) {
   const sec = (id, h, body) => '<section class="part" id="' + id + '"><h2>' + esc(h) + "</h2>" + body + "</section>";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => q.html || linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
   const below = '<div class="below" id="below">' +   // topHtml: an event page's facts and links, or a catalog page's strip of event links
-    (s.topHtml || "") + (s.forecastHtml || "") + (s.gear ? gearPart(s.gear, s.layers.concat(s.extras)) : "") + infoHtml +
-    '<section class="about" id="about"><details' + (OWN.has(s.slug) ? " open" : "") + '><summary><h2>About this map</h2></summary><div class="about-in">' + copyParas(s.about, esc) +
-      (cred.length ? '<p class="data">Data from ' + cred.join(", ") + ".</p>" : "") + faqHtml + "</div></details></section>" + techLinksFor(s.slug) +
+    (s.topHtml || "") + (s.forecastHtml || "") + (art ? "" : (s.gear ? gearPart(s.gear, s.layers.concat(s.extras)) : "") + infoHtml) +
+    (art ? articleHtml(s.slug, esc, cred.length ? '<p class="data">Data from ' + cred.join(", ") + ".</p>" : "") + infoHtml + (s.gear ? gearPart(s.gear, s.layers.concat(s.extras)) : "") : '<section class="about" id="about"><details' + (OWN.has(s.slug) ? " open" : "") + '><summary><h2>About this map</h2></summary><div class="about-in">' + copyParas(s.about, esc) +
+      (cred.length ? '<p class="data">Data from ' + cred.join(", ") + ".</p>" : "") + faqHtml + "</div></details></section>") + techLinksFor(s.slug) +
     (s.lists || []).map((l) => sec(l.id, l.title, tiles(l.items))).join("") +
     sec("related", "Related maps", tiles(s.related.slice(0, 12))) +
     '<nav class="tabs back" aria-label="Back"><a href="#" data-top>Back to the map</a></nav></div>';
@@ -633,10 +634,10 @@ function dropDead(html) {
   return html.replace(/<a\s[^>]*?href="(\/[^"]*)"[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>/g, (m, h) => (dead(h) ? "" : m))
     .replace(/<section class="group[^"]*"[^>]*><h2>[\s\S]*?<\/h2><div class="tiles[^"]*"><\/div><\/section>/g, "");
 }
-const put = (rel, c) => { if (rel.endsWith(".html")) c = dropDead(c); if (rel.endsWith(".html")) SEARCH_PAGES.push([rel, c.slice(0, c.indexOf("</head>") + 1 || 12000)]); for (const [r, h] of I18N.pages(rel, c)) if (write(r, h)) changed++; };   // a page in scope also writes its translated copies
+const put = (rel, c, forTranslation) => { if (rel.endsWith(".html")) c = dropDead(c); if (rel.endsWith(".html")) SEARCH_PAGES.push([rel, c.slice(0, c.indexOf("</head>") + 1 || 12000)]); for (const [r, h] of forTranslation ? [...I18N.pages(rel, c).filter((x) => x[0] === rel), ...I18N.pages(rel, dropDead(forTranslation)).filter((x) => x[0] !== rel)] : I18N.pages(rel, c)) if (write(r, h)) changed++; };   // a page in scope also writes its translated copies
 put("index.html", landing());
 for (const c of CATEGORIES) if (pagesIn(c.slug).length) put(c.slug + ".html", categoryPage(c));
-for (const p of PAGES) put(p.slug + ".html", mapPage(p));
+for (const p of PAGES) put(p.slug + ".html", mapPage(p), waits(p.slug) ? withoutArticles(() => mapPage(p)) : undefined);
 if (FAM.cityRadar) { for (const c of CITIES) put("radar/" + c.slug + ".html", cityPage(c)); put("radar/cities.html", cityIndex()); }
 if (FAM.extremesHub) put(HUB.slug + ".html", extremesHub({ head, tpl, fill, esc, url, MARK, BRAND, FOOT, tail, SITE, crumbsLd, catTabs, ogImage }));
 if (FAM.skyEvents) for (const [ev, pg] of meteorPages()) put(pg.slug + ".html", eventPage("meteor-showers", pg, ["meteors"], ["stargaze", "cloudcover", "daynight"], "sky"));

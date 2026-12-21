@@ -3,9 +3,9 @@
 (function () {
   "use strict";
   const tr = window.t || ((key, en) => en);
-  const about = document.getElementById("about"), det = about && about.querySelector("details");
+  const about = document.getElementById("about"), det = about && (about.querySelector("details") || about);
   if (!det) return;
-  function open() { det.open = true; about.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  function open() { det.open = true; if (window.EarthdarSheet) window.EarthdarSheet.open(); about.scrollIntoView({ behavior: "smooth", block: "start" }); }
   function link() {
     const box = document.querySelector(".maplibregl-ctrl-attrib-inner");
     if (!box || box.querySelector("[data-about]")) return;

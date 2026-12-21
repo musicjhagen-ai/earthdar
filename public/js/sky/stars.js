@@ -18,7 +18,7 @@
 
   /* ---------- state ---------- */
   const flag = (k, d) => S.store.get("sky.chart." + k, d ? "1" : "0") === "1";
-  const SPEEDS = [[60, "1M", "1 minute per second"], [600, "10M", "10 minutes per second"], [3600, "1H", "1 hour per second"]];
+  const SPEEDS = [[60, "1 min", "1 minute per second"], [600, "10 min", "10 minutes per second"], [3600, "1 hour", "1 hour per second"]];
   const st = {
     t: Date.now(), live: true, playing: false, speed: Number(S.store.get("sky.chart.speed", "600")) || 600,
     az: Math.PI, alt: 0.6, fov: 100 * RAD, lines: flag("lines", true), names: flag("names", true), grid: flag("grid", false), day: flag("day", true),
@@ -407,7 +407,7 @@
 
   /* ---------- the time bar ---------- */
   const I = { play: S.icon("M6 3.5v13l11-6.5z"), pause: S.icon("M5 3.5h4v13H5zM11 3.5h4v13h-4z") };
-  speedTabs.innerHTML = SPEEDS.map((x) => '<button type="button" data-v="' + x[0] + '" title="' + x[2] + '" aria-pressed="' + (x[0] === st.speed) + '">' + x[1] + "</button>").join("");
+  speedTabs.innerHTML = SPEEDS.map((x) => '<button type="button" data-v="' + x[0] + '" title="' + x[2] + '" aria-pressed="' + (x[0] === st.speed) + '">' + (window.Intl && Intl.NumberFormat ? (() => { const [n, u] = x[1].split(" "); try { return new Intl.NumberFormat(document.documentElement.lang || "en", { style: "unit", unit: ({ min: "minute" })[u] || u.replace(/s$/, ""), unitDisplay: u === "min" ? "short" : "long" }).format(Number(n)); } catch (e) { return x[1]; } })() : x[1]) + "</button>").join("");
   function paintBar() {
     playBtn.innerHTML = st.playing ? I.pause : I.play; playBtn.setAttribute("aria-pressed", String(st.playing)); playBtn.title = st.playing ? "Pause" : "Play"; playBtn.setAttribute("aria-label", playBtn.title);
     nowBtn.setAttribute("aria-pressed", String(st.live && !st.playing));
@@ -423,7 +423,7 @@
   playBtn.addEventListener("click", () => { st.playing = !st.playing; if (st.playing) st.live = false; paintBar(); schedule(); });
   nowBtn.addEventListener("click", () => { st.live = true; st.playing = false; setTime(Date.now(), true); });
   speedTabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.speed = Number(b.dataset.v); S.store.set("sky.chart.speed", String(st.speed)); paintBar(); });
-  bar.querySelectorAll("[data-j]").forEach((b) => b.addEventListener("click", () => { const j = b.dataset.j; jump(j.slice(-1), Number(j.slice(0, -1))); }));
+  $("sky").querySelectorAll("[data-j]").forEach((b) => b.addEventListener("click", () => { const j = b.dataset.j; jump(j.slice(-1), Number(j.slice(0, -1))); }));
   when.addEventListener("change", () => { const ms = fromInput(when.value); if (ms != null && isFinite(ms)) { st.playing = false; setTime(ms); } });
   scrub.addEventListener("input", () => { const v = Number(scrub.value), p = S.partsIn(tzOf(), st.t); st.playing = false; setTime(S.dayStart(tzOf(), p.y, p.m, p.d) + v * 60000); });
 

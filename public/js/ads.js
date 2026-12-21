@@ -57,9 +57,10 @@
       const wide = !!(window.matchMedia && window.matchMedia("(min-width: 800px)").matches);
       const aside = document.createElement("aside"); aside.className = "ad-slot"; aside.setAttribute("data-slot", "map-strip");
       const label = document.createElement("span"); label.className = "ad-tag"; label.textContent = "Ad"; aside.appendChild(label);
-      stage.insertAdjacentElement("afterend", aside);
+      const sheet = document.getElementById("sheet"), art = sheet && sheet.querySelector(".about");   // 2026-12-21 (Joe: the map gets the whole window): the ad sits in the About sheet, after the article, and is requested when the sheet opens
+      if (sheet) { aside.classList.add("in-sheet"); if (art) art.insertAdjacentElement("afterend", aside); else sheet.querySelector(".sh-body").prepend(aside); } else stage.insertAdjacentElement("afterend", aside);
       const resize = () => { const fire = () => { try { const m = window.Earthdar && window.Earthdar.map; if (m && m.resize) m.resize(); else window.dispatchEvent(new Event("resize")); } catch (e) { /* old browser */ } }; requestAnimationFrame(fire); setTimeout(fire, 400); };   // the map sizes itself on a window resize
-      const reserve = (yes) => { if (root.classList.contains("has-adstrip") === yes) return; root.classList.toggle("has-adstrip", yes); resize(); };
+      const reserve = (yes) => { if (sheet) return; if (root.classList.contains("has-adstrip") === yes) return; root.classList.toggle("has-adstrip", yes); resize(); };
       let requested = false;
       const request = () => {
         if (requested) return; requested = true;
@@ -80,7 +81,8 @@
       const check = () => {
         const hit = !!layers && Object.keys(bad).length > 0 && Array.prototype.some.call(layers.querySelectorAll('button[aria-pressed="true"]'), (b) => bad[b.textContent]);
         aside.classList.toggle("blocked", hit); reserve(!hit && !aside.hidden);
-        if (!hit) request();
+        if (hit) return;
+        if (!sheet || sheet.classList.contains("open")) request(); else window.addEventListener("earthdar:sheet", check, { once: true });
       };
       if (layers && Object.keys(bad).length) new MutationObserver(check).observe(layers, { childList: true, subtree: true, attributes: true });
       reserve(true); check();

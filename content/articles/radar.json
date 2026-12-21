@@ -1,0 +1,119 @@
+{
+ "headline": "How Weather Radar Turns Echoes Into Rain Estimates",
+ "dek": "How weather radar turns echoes into rain, where the beam misses storms, and how far the forecast frames at the end of the loop can be trusted.",
+ "about": "During Hurricane Ida, some places in the storm's path took 10 to 15 inches (250 to 380 mm) of rain while the radar showed reflectivity mostly between 35 and 45 dBZ [2]. On a map, that is the color of moderate rain. The mismatch is the best single lesson in reading radar. The picture records returned power, and the rain amount is worked out from it.\n\n## What a radar beam measures\n\nA weather radar sends out pulses of microwave energy and listens for the part that bounces back. The strength of the return, called reflectivity and written in dBZ, grows with the number and especially the size of the targets in the beam. Raindrop size matters a great deal. Tropical rain made of many small drops can fall hard at modest dBZ. A storm with a few large raindrops or hail can look fierce and deliver less water [2].\n\nNOAA's reference table pairs the scale with typical rain rates. Around 20 dBZ is a trace of precipitation. At 30 dBZ the table shows light rain near 3 mm (0.1 in) an hour. At 40 dBZ it shows moderate rain near 12 mm (0.45 in) an hour. At 50 dBZ the rate is about 47 mm (1.9 in) an hour, and the table adds that some hail may be present. At 55 dBZ the table shows about 100 mm (4 in) an hour. Above 65 dBZ it describes extremely heavy precipitation with water-coated hail [2]. These figures describe hourly rates only. NOAA also warns that reflectivity does not measure rain directly [2].\n\nThe conversion from dBZ to millimeters per hour uses a fitted curve that reacts strongly to small errors. For the standard US curve, a change of 4 dBZ doubles or halves the computed rain rate. A calibration error of just 1 dB shifts it by about 17 percent. A review of the US radar network reported that adjacent radars differed by an average of 3 dB for the same storm. It also found that radar rain rates typically vary from the true rate by a factor of two, sometimes more [6].\n\n## From 200 radars to one picture\n\nNo single radar covers a continent. This map shows a mosaic stitched from national networks. The networks differ in resolution, update rate and radar type.\n\nIn the United States, NOAA's Multi-Radar Multi-Sensor system merges the WSR-88D network with Canadian, commercial and airport radars onto a 1 km grid, rebuilt every 2 minutes, with 31 vertical levels [3]. Europe's counterpart is OPERA, run inside EUMETNET. In January 2019 its database listed 200 operational radars, of which 164 from 25 countries were exchanged regularly. Most are C-band radars (163), with 29 at S-band and 8 at X-band. Of the 200, 71 date from the twentieth century [4]. The European composites in that paper had 2 km pixels and came every 15 minutes [4]. EUMETNET now lists a 5-minute, 1 km maximum-reflectivity composite among OPERA's products [10].\n\nLibreWXR, the service behind this map, takes national composites including MRMS, Environment and Climate Change Canada, OPERA and the Japan Meteorological Agency. Its radar picture refreshes every 10 minutes [8]. Sharpness therefore depends on the weakest link behind a given country, and the newest frame is already minutes old when it arrives.\n\n## The fill where no radar exists\n\nRadar needs a dish, a power supply, a data link and a government willing to share. Many regions, and nearly all of the open ocean, have no radar whose data reaches a global map. LibreWXR gives finer radar regions priority, then fills remaining pixels with NOAA's RRQPE observed precipitation product, and in the far north and any leftover gaps with a forecast from ECMWF's global model [8].\n\nYou can read the difference on this map. Real radar echoes tend to have sharp edges and tight cores. Filled regions tend to look smoother and broader, because they come from coarser inputs. Where this map shows a soft blob in a country with no network, the blob estimates where rain probably is. Treat its timing and its edges with caution.\n\n## How the colors are built\n\nThis map does not use the data provider's stock palette. Its code requests the radar tile in a raw form. In that form each pixel's gray level encodes reflectivity, and the value in dBZ is half the byte minus 32. A second tile, used only to tell snow from rain, decides which palette applies. The raw field is smoothed to remove the blocky look of the source pixels and colored from a continuous ramp. The ramp has 15 rain colors. Each is centered on a band 5 dBZ wide, from near 12 dBZ at the palest green to above 80 dBZ at purple. The colors are blended, so no banded edges appear. Light echoes are drawn partly see-through. Drizzle therefore fades into the background without a hard outline.\n\nRain runs from pale green through yellow, orange and red to magenta and purple. Snow is drawn separately in blues that deepen from pale blue to dark navy. A color marks a strength class. Translate it with the dBZ table above. The greens sit in the light range. The yellows and oranges climb through the 30s and 40s. The reds and magentas sit at the 50s and above, where NOAA's table mentions heavy precipitation or some hail [2].\n\n## Why the beam misses things\n\nThe radar beam travels in a straight line, and the Earth curves away beneath it. The lowest scan is tilted 0.5 degrees above the horizon, and the beam is about 1 degree wide. It spreads about 1,000 feet (300 m) for every 10 miles (16 km) it travels [1]. In NOAA's examples, the beam is about 1,300 feet (400 m) above the ground at 20 miles (32 km) from the radar. At 98 miles (158 km) it is about 11,600 feet (3.5 km) up and nearly 2 miles (3 km) wide [1]. The farther you are from a radar, the less of the storm it sees. Rain falling from low cloud can pass entirely beneath the beam.\n\nIn a review of the US network's rainfall estimates, the probability of detecting precipitation drops beyond about 60 nautical miles. It falls to about 0.4 at 124 nautical miles, and to about 0.3 in winter [6]. The European composites show the same pattern: precipitation is underestimated at network borders because the beam overshoots it, most clearly at northern latitudes and, in the south, in winter [4].\n\nOther errors are local. Mountains block beams, and the European network corrects partial blockage up to 70 percent but excludes sectors with more [4]. Beams that bend abnormally toward the ground, a process called ducting, can echo off the surface and create false rain [1][9]. Radars can also be disturbed by wind turbines and by transmitters on the same frequency [4].\n\n## Echoes that are not rain\n\nBirds and insects return signals too. NWS Binghamton documented rings of echo that appear at sunrise on clear, calm mornings, first as a point and then spreading outward as roosting blackbirds take off. They show only on the lowest scan and arrive between mid-August and October during migration [7]. Their reflectivity was weaker than their size suggests, because a thin layer of flying birds fills only a small part of the wide beam [7]. If a ring of faint color blooms on a cloudless dawn, that is the likely explanation.\n\nMelting snow creates a different artifact. Where falling snow melts into water coated flakes, reflectivity can jump by 5 to 10 dB. Rain rates computed from that layer can be as much as five times too high [6]. Overshooting a shallow snowstorm causes the opposite problem. A radar that samples only the snow layer above the melting level can seriously underestimate the amount reaching the ground [6].\n\n## The forecast at the end of the loop\n\nThe last frames of the animation are forecasts. They come from tracking how echoes moved in recent frames and pushing them forward. The underlying idea is called Lagrangian persistence: over a short time, rain areas keep drifting along a smooth motion field while their intensity stays roughly the same [5]. LibreWXR describes its version as experimental, built on optical-flow extrapolation, with options to blend the result with model forecasts [8].\n\nResearch on this family of methods gives a realistic sense of how far to trust it. In MeteoSwiss tests with the open pySTEPS system, forecasts of light rain (0.1 mm an hour) stayed reliable for about 2 hours. For heavier rain (5 mm an hour), reliability began to depart from ideal after about 45 minutes. The method misses sudden convective initiation, because a storm that has not yet formed cannot be moved forward [5]. Clutter can also damage the result, since permanent false echoes carry zero movement and so distort the motion estimate that drives the extrapolation [4].\n\nThe practical reading is that a line of storms moving in a steady direction can be trusted for the next half hour or so. A pop-up cell, a stalling front or a storm that is dying should not be.\n\n## Reading this map for a decision\n\nA few habits help. First, check the age of the frame. The time label gives the age of the picture, and ten minutes is a long time in a squall line. Second, scrub backward to read the motion of the system, and judge speed from how far an echo moved between frames. Third, ask whether you are near a radar. Between roughly 30 and 60 nautical miles (55 to 110 km) of a ground radar, the review above found the smallest errors, and detection falls off beyond 60 [6]. Far beyond that, or in mountains, a weak echo might be a strong one seen from above, and a missing echo might be rain that fell beneath the beam.\n\nFor safety decisions, radar is a supplement to official products. In the United States the warnings come from the National Weather Service, and a public mosaic should not replace them. Four numbers help. Below 20 dBZ, expect little or none. At 35 to 45 dBZ, expect steady or heavy rain depending on drop size. At 50 dBZ and above, expect heavy rain or possibly some hail. Anything far from a radar is less certain than it looks.",
+ "numbers": [
+  [
+   "2 minutes",
+   "How often NOAA's MRMS rebuilds its 1 km radar mosaic of the United States",
+   3
+  ],
+  [
+   "200 radars",
+   "Listed in the OPERA European database in 2019; 164 shared data regularly",
+   4
+  ],
+  [
+   "11,600 ft (3.5 km)",
+   "Height of the lowest US radar beam at 98 miles (158 km) from the radar",
+   1
+  ],
+  [
+   "17 percent",
+   "Change in computed rain rate caused by a 1 dB calibration error",
+   6
+  ],
+  [
+   "45 minutes",
+   "Lead time after which nowcasts of 5 mm per hour rain lose reliability",
+   5
+  ],
+  [
+   "10 minutes",
+   "How often LibreWXR refreshes the radar picture used here",
+   8
+  ]
+ ],
+ "faq": [
+  [
+   "Why does radar show rain when it is dry where I am?",
+   "The beam samples the air hundreds or thousands of feet up, and rain can evaporate before it lands. Birds, insects, and distant ground clutter can also make faint echoes."
+  ],
+  [
+   "What dBZ means heavy rain?",
+   "NOAA's table puts about 40 dBZ at moderate rain near 12 mm an hour and 50 to 55 dBZ at 47 to 100 mm an hour, with some hail possible. Drop size changes this, so the figures are rough."
+  ],
+  [
+   "Why is there a smooth blob of rain over a country with no radar?",
+   "Where no radar is shared, this map fills in with NOAA's RRQPE precipitation product and a global model forecast. Those are coarser than real radar echoes and can place rain wrongly."
+  ],
+  [
+   "Does radar work in snow?",
+   "It does, but less well. Snow is often shallow and far below the beam, and melting layers can inflate returns. Expect snow amounts and boundaries to be less certain than rain."
+  ],
+  [
+   "Why do some radar images show rings that spread out at sunrise?",
+   "Roosting birds taking off at dawn can produce expanding rings on the lowest scan, mostly on clear, calm mornings from late summer into October."
+  ],
+  [
+   "How many radars feed a map like this?",
+   "Europe alone lists about 200 radars, and the United States network is combined into one mosaic. The exact total on a world map changes as countries share or stop sharing data."
+  ]
+ ],
+ "sources": [
+  {
+   "title": "Radar beams",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/radar-beams"
+  },
+  {
+   "title": "Reflectivity",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/reflectivity"
+  },
+  {
+   "title": "Multi-Radar/Multi-Sensor System (MRMS)",
+   "publisher": "NOAA National Severe Storms Laboratory",
+   "url": "https://nssl.noaa.gov/projects/mrms/"
+  },
+  {
+   "title": "OPERA the Radar Project",
+   "publisher": "Saltikoff, Haase, Delobbe et al., Atmosphere 10(6), 320",
+   "year": 2019,
+   "url": "https://www.mdpi.com/2073-4433/10/6/320"
+  },
+  {
+   "title": "Pysteps: an open-source Python library for probabilistic precipitation nowcasting (v1.0)",
+   "publisher": "Pulkkinen et al., Geoscientific Model Development 12, 4185",
+   "year": 2019,
+   "url": "https://gmd.copernicus.org/articles/12/4185/2019/"
+  },
+  {
+   "title": "WSR-88D Radar Rainfall Estimation: Capabilities, Limitations and Potential Improvements",
+   "publisher": "S. M. Hunter, NWS Morristown",
+   "year": 1996,
+   "url": "https://www.weather.gov/mrx/radarrainfallestimates"
+  },
+  {
+   "title": "An Investigation of Bird Radar Echoes Detected by the WSR-88D Doppler Radar at WFO Binghamton, NY",
+   "publisher": "Sporer, Lombardy and Conklin, NWS Binghamton",
+   "year": 1997,
+   "url": "https://www.weather.gov/bgm/researchRadarandBirds1997"
+  },
+  {
+   "title": "LibreWXR documentation",
+   "publisher": "LibreWXR",
+   "url": "https://librewxr.net"
+  },
+  {
+   "title": "About NWS radar: shortcomings",
+   "publisher": "NOAA National Weather Service Birmingham",
+   "url": "https://www.weather.gov/bmx/radar_aboutnwsradar_shortcomings"
+  },
+  {
+   "title": "OPERA (radar data exchange programme)",
+   "publisher": "EUMETNET",
+   "url": "https://www.eumetnet.eu/activities/observations-programme/current-activities/opera/"
+  }
+ ]
+}

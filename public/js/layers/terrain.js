@@ -191,7 +191,7 @@
       const color = ["interpolate", ["linear"], ["elevation"], -1, "rgba(0,0,0,0)"].concat(RAMP.flat());
       if (!map.getLayer("ed-relief")) map.addLayer({ id: "ed-relief", type: "color-relief", source: "ed-dem-cr", paint: { "color-relief-color": color, "color-relief-opacity": 0.95 } }, slot(ctx, "ed-relief"));
       const grad = "linear-gradient(90deg," + RAMP.map((r, i) => r[1] + " " + Math.round((i / (RAMP.length - 1)) * 100) + "%").join(",") + ")";
-      const legendSpec = () => { const ft = units() === "ft"; return { lo: "0", hi: ft ? "20,000" : "6,000", unit: ft ? "ft" : "m", grad }; };
+      const legendSpec = () => { const ft = units() === "ft"; return { lo: "0", hi: ft ? "19,700" : "6,000", unit: ft ? "ft" : "m", grad }; };
       s.leg = ctx.legend(Object.assign(legendSpec(), { onUnit: () => { store().set("terrain.units", units() === "ft" ? "m" : "ft"); s.leg.update(legendSpec()); } }));
       s.un = (() => {
         const h = async (e) => {

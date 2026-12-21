@@ -22,7 +22,7 @@
       if (!map.getSource("glofas")) map.addSource("glofas", src);
       if (!map.getLayer("glofas")) map.addLayer({ id: "glofas", type: "raster", source: "glofas", paint: { "raster-opacity": 0.95, "raster-fade-duration": 0, "raster-resampling": "nearest" } }, ctx.firstSymbol());
       R.show(map, ["glofas"], true);
-      ctx.state.legend = ctx.legend(R.alertLegend());   // yellow, orange, red: the same colors as the warning layers
+      ctx.state.legend = ctx.legend({ key: "glofas-level", lo: "2-year", hi: "20-year", grad: "linear-gradient(90deg,#ffff66 0 33.4%,#ff0000 33.4% 66.7%,#cc08ff 66.7%)" });   // the colors the GloFAS reporting points really use: yellow 2-year, red 5-year, purple 20-year flood level (ECMWF documentation, WMS tiles)
     },
     off(ctx) { if (ctx.state.legend) ctx.state.legend.remove(); R.show(ctx.map, ["glofas"], false); },
   });

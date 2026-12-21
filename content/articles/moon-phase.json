@@ -1,0 +1,131 @@
+{
+ "headline": "Why the Moon Is Always Half Lit and Where You Stand Decides the Rest",
+ "dek": "Phases, age, rise times and tides all follow from one piece of geometry. This article covers how the lit fraction is defined, why a month varies in length, and what the Moon may do to sleep.",
+ "about": "The time from one new moon to the next averages 29.53059 days. In the catalog of lunations that NASA's eclipse team computed over 5,000 years, the shortest lasted 29.26574 days and the longest 29.84089 days. That is a spread of almost 14 hours between two cycles that both count as a month [3]. No calendar rule with a fixed number of days can track the Moon. For that reason this page computes each phase from the positions of the Sun and Moon instead of reading it from a table.\n\n## A month that is never the same length twice\n\nThe Moon circles the Earth in 27.32166 days, measured against the stars [3]. The phases take longer, 29.5 days. The Earth moves along its own orbit in the meantime, so the Moon has to travel farther to line up with the Sun again [2]. The length of any one lunation depends on where the Moon is in its orbit when the new moon happens. It comes out shorter than average when the new moon falls near perigee and longer when it falls near apogee. The Earth's elliptical orbit around the Sun adds a smaller effect [3].\n\nThis page times each phase with the astronomy-engine library, which is designed to be accurate to within one arcminute [6]. The Moon gains on the Sun at about 12.2 degrees a day, or about half a degree an hour. An error of one arcminute would therefore move a phase by roughly two minutes. That figure comes from simple division and is not a published error bar. Phase times appear in your time zone. Two readers a continent apart can see the next full moon fall on different dates.\n\n## What \"percent lit\" and \"age\" mean\n\nThe United States Naval Observatory defines the four primary phases by the Moon's ecliptic longitude minus the Sun's. The difference is 0 degrees at new moon, 90 at first quarter, 180 at full moon and 270 at last quarter [1]. The illuminated percentage is the lit area of the disk divided by its total area. It is 0 at new moon, 50 at both quarters and 100 at full moon [1].\n\nA quarter moon looks half lit because the Moon is a quarter of the way around its orbit, and the lit fraction follows from the geometry as seen from here. The Moon itself is always half lit by the Sun [2]. Only the share of that bright half facing us changes.\n\nAge is the number of days since the last new moon [1]. Because the month varies, age and percent lit do not line up one to one. A full moon arrives at an age near 14.8 days on average, which is half the mean lunation. Any single full moon can arrive earlier or later. This page names each of the four primary phases for a span of 12 degrees on either side of the exact moment, roughly one day. A moon can therefore be called full on a day when it is a little short of 100 percent.\n\n## The picture at the top\n\nThe Moon in the picture is drawn from NASA's CGI Moon Kit. Its color map was adapted from a mosaic built from more than 100,000 wide-angle images taken by the Lunar Reconnaissance Orbiter. The mosaic uses three color bands, at 643, 566 and 415 nanometers [4]. NASA says the image is optimized for aesthetics, not science [4].\n\nThe source data covers latitudes from 70 degrees north to 70 degrees south. The polar caps are filled from a lower-resolution albedo map. That patch makes up more than 20 percent of the map's pixels but only about 6 percent of the Moon's surface [4]. The lighting on the picture does not come from that data. This page computes it for the moment you choose, from the directions of the Sun and the Earth and from the Moon's libration.\n\nLibration is a slow rocking of the Moon as seen from Earth. Its orbit is elliptical, so its speed changes while its spin stays steady. Over a month we see slightly different edges of the face. NASA says we see about 59 percent of the lunar surface over the course of an orbit, even though only half is lit at any time [5]. The drawing rocks a little from one day to the next, so features near the edge change shape and position.\n\nThe dark part of a crescent is not painted black. NASA describes the faint glow as earthshine, sunlight reflected from the Earth onto the Moon. The glow is bright enough to show the shaded surface because the Earth looks nearly full from the Moon [2].\n\nAstronomers put that glow to work. The Big Bear Solar Observatory measures it to track the Earth's global albedo, the fraction of sunlight the planet reflects, which is about 0.3 in visible light [8]. The two stations behind the project cover almost the whole Earth except the polar regions [8].\n\n## The 50-minute slide\n\nThe Moon moves eastward against the stars through 360 degrees in 27.32 days, about 13.2 degrees a day [3]. The Earth turns 15 degrees an hour, so the Moon rises about 53 minutes later each day on average. That figure comes from dividing NASA's orbital period, and the real gap changes with the season and the latitude. This page works out rise and set from your place for a week. You will sometimes see a day with no moonrise. The Moon rose just after midnight on the day before, and it is not due again until just after midnight on the day after.\n\nThe phase works like a clock. A full moon stands opposite the Sun, so it rises around sunset and sets around sunrise [2]. A first quarter moon is high in the south at sunset and sets near midnight. A last quarter moon rises near midnight and is high at dawn. A thin crescent never strays far from the Sun. It is visible only in twilight, low in the west after a waxing phase and low in the east before sunrise after a waning phase. These rules follow from geometry and hold anywhere on Earth, though the angle of the path changes with latitude.\n\nThe small world map on this page shows the same relationship across the globe. It marks the points on the Earth where the Sun and the Moon stand overhead. It also draws the circle 90 degrees from the Moon's point. Inside that circle the Moon is above the horizon, and outside it the Moon is below. The Moon's point falls about 13 degrees further behind the Sun's point each day, which is the quickest way to see where the 53 minutes come from.\n\n## Near and far\n\nThe Moon's distance changes continuously. The mean is 384,400 kilometers [11]. Over a 5,000-year span the closest perigee was 356,355 kilometers and the most distant apogee 406,725 kilometers [3]. NASA notes that the apparent size differs by more than 10 percent between apogee and perigee [5]. This page shows the distance for the moment you pick. You can check whether a given full moon is a close one without any special name for it.\n\n## Tides ride on the same geometry\n\nThe Moon's pull raises ocean bulges on the near and far sides of the Earth. As the planet turns, most shorelines pass through both bulges. That gives two high tides a day, a little over 12 hours apart [12]. NOAA explains that new and full moons occur when the Earth, Sun and Moon are nearly in alignment, and average tidal ranges are slightly larger then. These are called spring tides, a name that has nothing to do with the season. They occur twice each lunar month [7].\n\nAt first and third quarter the Sun and Moon pull at right angles. The tides are then moderate, and these are called neap tides, seven days after a spring tide [7]. The calendar on this page marks the four primary phases, so it also marks when the tidal range is about to be at its largest or smallest. A local tide still needs a local prediction for its exact timing.\n\n## Does the Moon change how we sleep?\n\nThe most contested claim about the phases is that they affect people. In 2013 a research team reported a retrospective analysis of laboratory sleep records collected under tightly controlled conditions. Around full moon, EEG delta activity in deep sleep fell by 30 percent, and it took 5 minutes longer to fall asleep. Total sleep was 20 minutes shorter, and melatonin was lower [9].\n\nA field study in 2021 used wrist-worn sleep monitors in Toba/Qom communities, from villages without electric light to a city with full access. It also analyzed recordings from 463 college students in Seattle. Sleep started later and was shorter in the nights before a full moon, when moonlight is available in the early evening [10]. The differences were largest where there was no electric light, with sleep starting 22 minutes later and lasting 25 minutes less. In the city they were smaller, 9 and 11 minutes [10].\n\nThe two studies differ on timing. The laboratory effect was reported around full moon. The field effect peaked 3 to 5 days before it [9][10]. The field authors point out that their study is observational and cannot establish cause [10]. A lunar influence on sleep has been measured in two settings, but it is modest and the mechanism is unsettled. The field authors favor evening moonlight. The laboratory authors suggested a circalunar rhythm in humans [9][10].\n\n## Using the page well\n\nFor night photography or stargazing, the useful numbers are the percent lit and the rise and set times. The sky is darkest when the Moon is below the horizon, and a thin crescent leaves most of the night dark. For anything tied to a date, remember that the calendar assigns each day the Moon's look at local noon. The exact instant of a phase can fall on either side of midnight depending on your time zone.\n\nYou can also flip the drawing to the southern view. From the Southern Hemisphere the Moon appears turned half a revolution compared with the view from the north. The lit edge of a waxing crescent is then on the left instead of the right. The same geometry lets two people on different sides of the Earth look at the same Moon, one in daylight and one at night.",
+ "numbers": [
+  [
+   "29.53059 days",
+   "Mean time from new moon to new moon; individual lunations range 29.27 to 29.84",
+   3
+  ],
+  [
+   "27.32166 days",
+   "The Moon's orbit measured against the stars",
+   3
+  ],
+  [
+   "59%",
+   "Share of the Moon's surface we see over a full orbit, thanks to libration",
+   5
+  ],
+  [
+   "356,355 to 406,725 km",
+   "Range of the Moon's distance over a 5,000-year span",
+   3
+  ],
+  [
+   "30%",
+   "Drop in deep-sleep EEG delta activity around full moon in one 2013 lab analysis",
+   9
+  ],
+  [
+   "22 min",
+   "Later sleep start before a full moon, in a community with no electric light",
+   10
+  ]
+ ],
+ "faq": [
+  [
+   "Why is the full moon sometimes a day earlier than the table says?",
+   "Phases are instants, and the time of each depends on your time zone. A full moon at 11 p.m. in one place is already the next date in another."
+  ],
+  [
+   "Is a half moon half lit?",
+   "Yes. A quarter moon is lit 50 percent when seen from Earth. The word quarter refers to how far around its orbit the Moon has gone."
+  ],
+  [
+   "Why does the Moon look upside down in Australia?",
+   "An observer in the Southern Hemisphere stands on the other side of the equator, so the north-south direction on the sky is reversed compared with Europe or North America."
+  ],
+  [
+   "How can I tell a waxing moon from a waning one?",
+   "A waxing moon is growing toward full and is up in the evening. A waning moon is shrinking toward new and is up late at night and in the morning."
+  ],
+  [
+   "Why can I see the Moon in daylight?",
+   "The Moon is up for roughly half of every day. Unless it is a thin crescent near the Sun, it is bright enough to be seen against the blue sky."
+  ],
+  [
+   "How much does the Moon's distance change?",
+   "Over thousands of years the nearest perigee is about 356,000 kilometers and the farthest apogee about 407,000, so its apparent size varies by more than 10 percent."
+  ],
+  [
+   "Does a full moon affect people?",
+   "Some studies found a small effect on sleep, such as falling asleep a little later. The evidence is limited, and the field authors favor moonlight in the early evening as the cause."
+  ]
+ ],
+ "sources": [
+  {
+   "title": "Moon phases: frequently asked questions",
+   "publisher": "U.S. Naval Observatory",
+   "url": "https://aa.usno.navy.mil/faq/moon_phases"
+  },
+  {
+   "title": "Moon phases",
+   "publisher": "NASA Science",
+   "url": "https://science.nasa.gov/moon/moon-phases/"
+  },
+  {
+   "title": "Orbit of the Moon",
+   "publisher": "NASA Eclipse Web Site (F. Espenak)",
+   "url": "https://eclipse.gsfc.nasa.gov/SEhelp/moonorbit.html"
+  },
+  {
+   "title": "CGI Moon Kit",
+   "publisher": "NASA Scientific Visualization Studio (visualization 4720)",
+   "url": "https://science.nasa.gov/svs/cgi-moon-kit"
+  },
+  {
+   "title": "Moon wobble",
+   "publisher": "NASA Scientific Visualization Studio",
+   "url": "https://science.nasa.gov/svs/moon-wobble"
+  },
+  {
+   "title": "Astronomy Engine: astronomy calculation library",
+   "publisher": "GitHub, D. Cross (MIT license)",
+   "url": "https://github.com/cosinekitty/astronomy"
+  },
+  {
+   "title": "What are spring tides and neap tides?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+   "title": "The Earthshine Project",
+   "publisher": "Big Bear Solar Observatory, New Jersey Institute of Technology",
+   "url": "https://www.bbso.njit.edu/es.html"
+  },
+  {
+   "title": "Evidence that the lunar cycle influences human sleep",
+   "publisher": "Current Biology (C. Cajochen et al.)",
+   "year": 2013,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23891110/"
+  },
+  {
+   "title": "Moonstruck sleep: synchronization of human sleep with the moon cycle under field conditions",
+   "publisher": "Science Advances (L. Casiraghi et al.)",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7840136"
+  },
+  {
+   "title": "Moon facts",
+   "publisher": "NASA Science",
+   "url": "https://science.nasa.gov/moon/facts/"
+  },
+  {
+   "title": "Moon and tides",
+   "publisher": "NASA Science",
+   "url": "https://science.nasa.gov/moon/tides"
+  }
+ ]
+}

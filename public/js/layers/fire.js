@@ -1,5 +1,5 @@
 /* Wildfire layers (cat "hazards"):
-   fire-detections  Active fires: NASA FIRMS VIIRS hotspots of the last 24 h worldwide (NOAA-20 and NOAA-21, 8 bytes each, built hourly by
+   fire-detections  Active fires: NASA FIRMS VIIRS hotspots of the last 24 h worldwide (NOAA-20, NOAA-21 and Suomi NPP, 8 bytes each, built hourly by
                     pipeline/air/build-air.mjs into /data/air/fires.bin), colored by fire radiative power; and the GOES fire temperature picture of
                     NASA GIBS, every 10 minutes (GOES-East: Americas and Atlantic; GOES-West: Pacific and the west coast), straight from GIBS.
    fire-perimeters  Current wildfire perimeters: US incidents (NIFC WFIGS, ArcGIS service, polygons, CORS open), Canada (CWFIS M3 satellite fire polygons,
@@ -96,7 +96,7 @@
       load(); s.refresh = setInterval(() => { load(); if (s.mode !== "viirs") sync(); }, 900000);
       s.un = ctx.pointer(FD, (e) => {
         const p = e.features[0].properties, c = e.features[0].geometry.coordinates, t = s.built * 1000 - p.age * 6e4, frp = Number(p.frp);
-        ctx.detail({ lngLat: c, title: "Fire hotspot", sub: "VIIRS satellite", rows: [["Power", Math.round(frp) + " MW"], ["Seen", when(t) + " (" + ago(t) + ")"], ["Satellite", "NOAA-20 / NOAA-21"], ["Location", where(c)]], link: { href: "https://firms.modaps.eosdis.nasa.gov/map/", label: "NASA FIRMS" } });
+        ctx.detail({ lngLat: c, title: "Fire hotspot", sub: "VIIRS satellite", rows: [["Power", Math.round(frp) + " MW"], ["Seen", when(t) + " (" + ago(t) + ")"], ["Satellite", "NOAA-20, NOAA-21 or Suomi NPP"], ["Location", where(c)]], link: { href: "https://firms.modaps.eosdis.nasa.gov/map/", label: "NASA FIRMS" } });
       });
     },
     off(ctx) {

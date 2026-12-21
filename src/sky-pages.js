@@ -3,6 +3,7 @@
 // visitor's browser with astronomy-engine (the same pinned copy as the Sun and Moon map, public/js/layers/space2.js); the Moon picture is public/img/moon-lroc-2k.webp.
 // build-pages.mjs calls skyPage(page, helpers); the helpers are its own head(), menu(), footer and so on, so these pages share every part of the site's frame.
 import { aboutHtml as copyParas } from "./copy-load.js";
+import { articleHtml, articleOf } from "./article.js";
 import { CITIES } from "./cities.js";
 import { satPage } from "./sat-pages.js";   // the visible-pass pages (tool "passes" and "train") have their own template and script
 
@@ -17,13 +18,20 @@ const TZ_GUESS = (() => {
 
 const ico = (d) => '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + d + '"/></svg>';
 
+/** the one Options button of a sky map and its panel (public/js/mapui.js opens it; public/css/mapui.css) */
+const JUMP = (list) => list.map(([j, n, f]) => '<button type="button" data-j="' + j + '" title="' + (f ? "Forward one " : "Back one ") + n.toLowerCase() + '"><span>' + (f ? "+1 " : "\u22121 ") + "</span><span>" + n + "</span></button>").join("");
+const skyOptions = (rows) => '  <button type="button" id="opt-btn" aria-expanded="false" aria-controls="options"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="6" r="2.3"/><circle cx="13" cy="14" r="2.3"/></svg><span>Options</span></button>\n' +
+  '  <aside id="options" aria-label="Options" hidden><div class="oh"><h2>Options</h2><button type="button" class="x" aria-label="Close">&times;</button></div><div class="ob">' + rows.map(([h, b]) => "<section><h3>" + h + "</h3>" + b + "</section>").join("") + "</div></aside>\n";
+
 /** the Solar System stage: the canvas, the list of bodies, the scale and zoom controls, the panel and the time bar */
 function orreryMain(noscript) {
   return '<main class="stage sky-stage" id="sky" data-tool="orrery">\n' +
     '  <canvas id="orrery" role="img" aria-label="The solar system seen from above: the Sun and the planets at the date shown in the bar"></canvas>\n' +
-    '  <nav class="bodies" id="bodies" aria-label="Bodies"></nav>\n' +
+    skyOptions([["Go to", '<nav class="bodies" id="bodies" aria-label="Bodies"></nav>'],
+      ["Scale", '<div class="tabs" id="scale" role="group" aria-label="Scale"><button type="button" data-s="log" aria-pressed="true" title="Every planet fits on the screen">Even spacing</button><button type="button" data-s="true" aria-pressed="false" title="Real distances (zoom in for the inner planets)">True distances</button></div>'],
+      ["Speed per second", '<div class="tabs" id="t-speed" role="group" aria-label="Speed"></div>'],
+      ["Jump in time", '<div class="tabs jumps">' + JUMP([["-1y", "Year", 0], ["-1m", "Month", 0], ["-1d", "Day", 0]]) + '</div><div class="tabs jumps">' + JUMP([["1y", "Year", 1], ["1m", "Month", 1], ["1d", "Day", 1]]) + "</div>"]]) +
     '  <div class="view-ctl" id="view-ctl">\n' +
-    '    <div class="tabs" id="scale" role="group" aria-label="Scale"><button type="button" data-s="log" aria-pressed="true" title="Log scale: every planet fits on the screen">Log</button><button type="button" data-s="true" aria-pressed="false" title="True scale: real distances (zoom in for the inner planets)">True</button></div>\n' +
     '    <div class="tabs zoom" role="group" aria-label="Zoom"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button>' +
       '<button type="button" id="zreset" aria-label="Reset the view" title="Reset the view"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 1.5v4M10 14.5v4M1.5 10h4M14.5 10h4"/></svg></button></div>\n' +
     '  </div>\n' +
@@ -34,10 +42,7 @@ function orreryMain(noscript) {
     '  </aside>\n' +
     '  <div class="sky-bar" id="time-bar">\n' +
     '    <div class="tabs" role="group" aria-label="Play"><button type="button" id="t-back" aria-pressed="false" title="Play backward"></button><button type="button" id="t-play" class="play" aria-pressed="false" title="Play"></button></div>\n' +
-    '    <div class="tabs" id="t-speed" role="group" aria-label="Speed"></div>\n' +
-    '    <div class="tabs jumps" role="group" aria-label="Jump back"><button type="button" data-j="-1y" title="Back a year">&minus;1Y</button><button type="button" data-j="-1m" title="Back a month">&minus;1M</button><button type="button" data-j="-1d" title="Back a day">&minus;1D</button></div>\n' +
     '    <label class="when"><span class="sr-only">Date and time</span><input type="datetime-local" id="when" min="1000-01-01T00:00" max="2999-12-31T23:59"></label>\n' +
-    '    <div class="tabs jumps" role="group" aria-label="Jump forward"><button type="button" data-j="1d" title="Forward a day">+1D</button><button type="button" data-j="1m" title="Forward a month">+1M</button><button type="button" data-j="1y" title="Forward a year">+1Y</button></div>\n' +
     '    <div class="tabs" role="group" aria-label="Now"><button type="button" id="t-now" aria-pressed="true" title="Back to the present">Now</button></div>\n' +
     '  </div>\n' +
     '  <aside class="ad-slot" data-slot="map-corner" hidden></aside>\n' +
@@ -85,8 +90,9 @@ function moonMain(noscript) {
 function starsMain(noscript) {
   return '<main class="stage sky-stage" id="sky" data-tool="stars">\n' +
     '  <canvas id="chart" role="img" aria-label="The sky above you: stars, constellations, planets and the Moon at the date and place shown"></canvas>\n' +
-    '  <nav class="bodies" id="chart-show" aria-label="Show"></nav>\n' +
     '  <div class="chart-place" id="chart-place"></div>\n' +
+    skyOptions([["Show", '<nav class="bodies" id="chart-show" aria-label="Show"></nav>'], ["Speed per second", '<div class="tabs cb-speed" id="c-speed" role="group" aria-label="Speed"></div>'],
+      ["Jump in time", '<div class="tabs cb-back">' + JUMP([["-1d", "Day", 0], ["-1h", "Hour", 0]]) + '</div><div class="tabs cb-fwd">' + JUMP([["1d", "Day", 1], ["1h", "Hour", 1]]) + "</div>"]]) +
     '  <div class="view-ctl" id="view-ctl">\n' +
     '    <div class="tabs zoom" role="group" aria-label="Zoom"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button>' +
       '<button type="button" id="zreset" aria-label="Reset the view" title="Reset the view"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="5.5"/><path d="M10 1.5v4M10 14.5v4M1.5 10h4M14.5 10h4"/></svg></button></div>\n' +
@@ -98,11 +104,8 @@ function starsMain(noscript) {
     '  </aside>\n' +
     '  <div class="chart-bar" id="time-bar">\n' +
     '    <div class="tabs cb-play" role="group" aria-label="Play"><button type="button" id="c-play" class="play" aria-pressed="false" title="Play"></button></div>\n' +
-    '    <div class="tabs cb-speed" id="c-speed" role="group" aria-label="Speed"></div>\n' +
-    '    <div class="tabs cb-back" role="group" aria-label="Back"><button type="button" data-j="-1d" title="Back a day">&minus;1D</button><button type="button" data-j="-1h" title="Back an hour">&minus;1H</button></div>\n' +
     '    <div class="scrub cb-scrub"><input type="range" id="c-scrub" min="0" max="1439" step="5" value="0" aria-label="Time of day"><i class="now-mark"></i></div>\n' +
     '    <label class="when cb-when"><span class="sr-only">Date and time</span><input type="datetime-local" id="c-when" min="1900-01-01T00:00" max="2100-12-31T23:59"></label>\n' +
-    '    <div class="tabs cb-fwd" role="group" aria-label="Forward"><button type="button" data-j="1h" title="Forward an hour">+1H</button><button type="button" data-j="1d" title="Forward a day">+1D</button></div>\n' +
     '    <div class="tabs cb-now" role="group" aria-label="Now"><button type="button" id="c-now" aria-pressed="true" title="Back to the present (Home)">Now</button></div>\n' +
     '  </div>\n' +
     '  <aside class="ad-slot" data-slot="map-corner" hidden></aside>\n' +
@@ -119,10 +122,12 @@ export const SKY_TOOLS = {
 };
 
 /** the whole page of a tool entry of the catalog */
+const SHEET_A = '<button type="button" id="about-tab" aria-expanded="false" aria-controls="sheet"><i class="grip" aria-hidden="true"></i><span>About</span></button>\n<div id="sheet" role="region" aria-label="About">\n  <div class="sh-head"><i class="grip" aria-hidden="true"></i><span>About</span><button type="button" class="x" aria-label="Close">&times;</button></div>\n  <div class="sh-body">';
+const SHEET_B = '  </div>\n</div>\n<script src="/js/mapui.js" defer></script>';
 export function skyPage(p, h) {
   if (p.tool === "passes" || p.tool === "train") return satPage(p, h);
   const tool = SKY_TOOLS[p.tool]; if (!tool) throw new Error(p.slug + ": unknown tool " + p.tool);
-  const { esc, url } = h, u = url("/" + p.slug), cat = h.CATEGORIES.find((c) => c.slug === p.cat), faq = (h.FAQ[p.slug] || []).length ? h.FAQ[p.slug] : null;
+  const { esc, url } = h, u = url("/" + p.slug), cat = h.CATEGORIES.find((c) => c.slug === p.cat), art = articleOf(p.slug), faq = art ? art.faq : (h.FAQ[p.slug] || []).length ? h.FAQ[p.slug] : null, sheet = tool.body.includes("is-map");
   const about = [h.ABOUT[p.slug] || p.description];
   const related = h.relatedTiles(p).map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description }));
   const graph = [
@@ -137,13 +142,13 @@ export function skyPage(p, h) {
   const faqHtml = faq ? '<dl class="faq">' + faq.map(([q, a]) => "<dt class=\"tx\">" + esc(q) + "</dt><dd class=\"tx\">" + esc(a) + "</dd>").join("") + "</dl>" : "";
   const tiles = (list) => '<div class="tiles">' + list.map((q) => h.linkTile(q.href, q.name, q.tag, q.title)).join("") + "</div>";
   const below = '<div class="below" id="below">' +
-    '<section class="about" id="about"><details' + (about.join("").length > 900 ? " open" : "") + '><summary><h2>About this page</h2></summary><div class="about-in">' + copyParas(about, esc) + '<p class="data">Data from ' + cred.join(", ") + ".</p>" + faqHtml + "</div></details></section>" + (h.techLinksFor ? h.techLinksFor(p.slug) : "") +
+    (art ? articleHtml(p.slug, esc, '<p class="data">Data from ' + cred.join(", ") + ".</p>") : '<section class="about" id="about"><details' + (about.join("").length > 900 ? " open" : "") + '><summary><h2>About this page</h2></summary><div class="about-in">' + copyParas(about, esc) + '<p class="data">Data from ' + cred.join(", ") + ".</p>" + faqHtml + "</div></details></section>") + (h.techLinksFor ? h.techLinksFor(p.slug) : "") +
     '<section class="part" id="related"><h2>Related maps</h2>' + tiles(related.slice(0, 12)) + "</section>" +
     '<nav class="tabs back" aria-label="Back"><a href="#" data-top>Back to the top</a></nav></div>';
   const cfg = { slug: p.slug, title: p.title, cat: p.cat, layers: [], extras: [], view: { center: [0, 0], zoom: 0 }, params: {}, ads: p.ads, tool: p.tool, defs: {} };
   return h.fill(h.tpl("sky.html"), {
     MARK: h.MARK, HEAD: h.head({ title: p.seoTitle, description: p.description, path: "/" + p.slug, robots: p.hidden ? "noindex" : undefined, jsonld: { "@context": "https://schema.org", "@graph": graph }, og: p.slug, ogAlt: p.title + " on Earthdar", extra: ['<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>'].concat(tool.css ? ['<link rel="stylesheet" href="/css/' + tool.css + '.css">'] : []) }),
-    BODYCLASS: tool.body, BRAND: h.BRAND, TITLE: esc(p.title), MAIN: tool.main(noscript), BELOW: below, FOOT: h.FOOT, MENU: h.menu(p.slug, null, false),
+    BODYCLASS: tool.body, BRAND: h.BRAND, TITLE: esc(p.title), MAIN: tool.main(noscript), SHEET_A: sheet ? SHEET_A : "", SHEET_B: sheet ? SHEET_B : "", BELOW: below, FOOT: h.FOOT, MENU: h.menu(p.slug, null, false),
     CONFIG: JSON.stringify(cfg).replace(/</g, "\\u003c"), TZ: JSON.stringify(TZ_GUESS).replace(/</g, "\\u003c"), ASTRO_URL: ASTRO.url, ASTRO_SRI: ASTRO.sri, TOOLJS: tool.js, TAIL: h.tail(p.ads),
   });
 }

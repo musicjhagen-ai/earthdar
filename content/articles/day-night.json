@@ -1,0 +1,119 @@
+{
+  "headline": "Where the Sun Is Overhead and How Twilight Spreads Across Earth",
+  "dek": "This article explains how the Sun's position is calculated, what the twilight shades mean and what satellite pictures of night lights add.",
+  "about": "At 12:00 UTC on December 21, 2026, the December solstice, a standard solar position formula puts the Sun directly overhead at 23.4 degrees south, about half a degree west of the Greenwich meridian. This map uses a close variant of the formula the US Naval Observatory publishes for approximate solar coordinates. The published formula is accurate to about 1 arcminute within two centuries of the year 2000 [2]. This map draws that spot as the yellow dot. The shaded region on the far side of the planet is the part of the world that sunlight has not reached. Both the dot and the shading are geometry run against your device's clock. That makes them precise. It also makes them easy to misread if you do not know what they leave out.\n\n## A turning ball with a tilt\n\nTwo facts of the Earth's motion set the whole picture. It turns once relative to the Sun in 24 hours, which is 15 degrees of longitude per hour, so the dot slides west across the map at that rate. NASA's planetary fact sheet lists the solar day as 24 hours and the rotation relative to the stars as 23.9345 hours, the difference being the Earth's travel along its orbit [3]. The second fact is the tilt of the axis against the orbit, 23.44 degrees [3]. That tilt limits how far north and south the dot can go. The Sun is overhead at most 23.4 degrees from the equator, at the latitudes of the tropics.\n\nThe tilt makes the seasons. The orbit is nearly circular, with the Earth 147.1 million kilometers from the Sun at its closest and 152.1 million at its farthest [3]. A geometric consequence of 23.44 degrees is that places poleward of about 66.6 degrees are lit all day at one solstice. They are dark for the whole day at the other. The latitude is 90 minus 23.44, or 66.56. On this map, around the June solstice the dark shading leaves the Arctic completely and creeps over the Antarctic. In December the picture flips.\n\n## Why the Sun is never where the clock says\n\nThe dot is not parked at longitude 0 at 12:00 UTC. It wanders from that line by several degrees through the year. The reason is the equation of time, the difference between apparent solar time and mean clock time [2]. The standard explanation has two parts. The orbit is slightly oval, with an eccentricity of 0.0167. The axis is tilted by 23.44 degrees. Together they make the Sun's apparent path uneven in speed and slanted against the equator [3]. The USNO formula builds the equation of time directly as the Sun's mean longitude, converted to hours, minus its right ascension [2]. Run for noon UTC, this page's calculation puts the dot about 3.5 degrees east of Greenwich on February 11 and about 4.1 degrees west on November 3. Since 15 degrees of longitude is an hour, those offsets correspond to about 14 and 16 minutes. These are the largest gaps between the clock and the Sun. A sundial and a watch are both correct, yet they differ by a quarter of an hour at those times.\n\n## A formula in place of a feed\n\nThis page does not download a position. It counts days since the J2000 epoch and finds the Sun's mean anomaly and mean longitude. It then adds small corrections for the slightly oval orbit: 1.915 degrees times the sine of the anomaly plus 0.020 times the sine of twice the anomaly [2]. The axis tilt gives the declination, the latitude of the dot. Sidereal time turns right ascension into a longitude on the ground. The published accuracy of about 1 arcminute within two centuries of 2000 is far finer than any pixel on a world map [2]. NOAA's solar calculator uses the more elaborate Meeus algorithms. It describes its sunrise and sunset times as theoretically accurate to within a minute for latitudes up to 72 degrees north and south, and within 10 minutes beyond them [4]. That is a useful reminder that accuracy limits sit at the high latitudes. If a device clock is wrong, the dot and the shading are wrong by the same amount. Nothing else checks them.\n\n## Four shades of dusk\n\nNight does not begin at once. The shading is four transparent layers of one deep blue, stacked, so that the dark side grows darker toward its center. Each layer stands for a stage defined by how far the center of the Sun is below the horizon. The edge of the first layer is the terminator, the line where the Sun's center sits on the horizon. The Naval Observatory defines civil twilight as ending when the Sun's center is 6 degrees down, after which artificial light is normally needed for ordinary outdoor activity [1]. Nautical twilight ends at 12 degrees, when the horizon can no longer be used for star sights [1]. Astronomical twilight ends at 18 degrees. Past that point, scattered sunlight in the sky is less than starlight and the other natural sources [1].\n\nThose bands have a geometry worth noticing. Near an equinox the Sun is close to the equator, so the astronomical night band does not reach either pole. It closes into a ring, which is how this page draws it. Around the June solstice the Sun's declination is about 23.4 degrees north. Any place north of about 48.6 degrees never gets deeper than 18 degrees below the horizon at midnight. The latitude is 90 minus 23.44 minus 18, or 48.56. High-latitude summers have long twilights. A stargazer in Scotland or Alaska in June sees only part of the dark that a stargazer in Texas sees.\n\n## Sunrise and the terminator differ\n\nThe terminator on this map is geometric. It marks where the center of the Sun is exactly on the horizon. Almanacs use another rule: sunrise and sunset occur when the Sun's upper edge touches the horizon, which is 90.8333 degrees from the zenith. That figure adds the Sun's average apparent radius, 16 arcminutes, to the bending of light by the air at the horizon, 34 arcminutes, for a total of 50 arcminutes [1]. NOAA's calculator uses the same 0.833 degrees [4]. On the ground, then, the Sun rises a few minutes before the line reaches you and sets a few minutes after it passes. How many minutes depends on how steeply the Sun descends. This map includes no hills, clouds or fog. The line also ignores time zone borders and daylight saving time.\n\n## Seeing the dark side from orbit\n\nThis page can put satellite pictures under the calculated shading. The true-color extra shows the day side as satellites saw it about a day ago, from VIIRS or from MODIS on Terra or Aqua. The night lights extra shows the dark side as a satellite saw it about two days ago, from NASA's imagery service. The sensor is the VIIRS Day/Night Band, which its authors say offers the first quantitative measurements of visible and near-infrared light at night [5]. It sees ground features about 750 meters across and can detect light from a single isolated street lamp. It responds to wavelengths of roughly 500 to 900 nanometers, which leaves out the bluest part of the visible range [5]. A moonlit scene is five to six orders of magnitude dimmer than a sunlit one. Usable moonlight lasts about two weeks of the 29.5-day lunar cycle [5]. The same instrument records nightglow, fires, gas flares, ship lights and aurora [5].\n\nThis layer shows at-sensor radiance, the measurement before the corrections that NASA's research-grade Black Marble product adds for moonlight, the atmosphere, snow and stray light [6]. Bright patches may therefore include moonlit clouds or snow as well as cities. Treat a glow in a remote area with some doubt. Treat a missing glow under clouds as unknown.\n\nNight lights are useful because they track people. When Hurricane Maria hit Puerto Rico in 2017, total nighttime lights fell by about 80 percent immediately afterward. Researchers used the data to follow the recovery. They found that outages longer than 120 days hit 41 percent of rural municipalities against 29 percent of urban ones [9].\n\n## Is the night shrinking?\n\nCompare the night lights with the shading and the pattern is clear: much of the dark half of the planet has lights in it. A 2016 atlas of artificial sky brightness calculated that more than 80 percent of the world and more than 99 percent of the US and European populations live under light-polluted skies [7]. It also found that the Milky Way is hidden from more than a third of humanity [7]. A study of the calibrated VIIRS record found that from 2012 to 2016 the area lit outdoors grew by 2.2 percent a year [8]. Total radiance grew by 1.8 percent a year [8]. The authors said these figures do not fit a global fall in energy use from lighting [8]. The satellite record has limits of its own. The Day/Night Band responds to roughly 500 to 900 nanometers [5], so it sees little of the bluest light. A change in lamp color can therefore look like a change in brightness. The national trends differ widely. In a few countries lighting stayed stable or fell [8].\n\n## What to take from the map\n\nThis map is good for questions about timing and geometry. Which cities are in twilight at this minute? Is a chosen place in civil, nautical or astronomical darkness? Where is it noon? What will the terminator look like in 12 hours? It is a poor tool for the exact minute of sunrise at your own address, because refraction, hills and weather move that number. Use an almanac or the NOAA calculator for planning a shoot or a sailing departure.\n\nFor stargazing, the stage that matters is astronomical night. By the Naval Observatory's definition, that is when scattered sunlight in the sky falls below the combined light of the stars and the other natural sources [1]. The darkest shade on this map is therefore necessary for deep-sky viewing, but it is not enough alone. Moonlight, clouds and city skyglow all remain. The night lights layer helps with the last of those.",
+  "numbers": [
+    [
+      "23.44 degrees",
+      "tilt of Earth's axis, which caps how far north or south the Sun can be overhead",
+      3
+    ],
+    [
+      "15 degrees/hour",
+      "how fast the Sun's overhead point travels west (360 degrees in 24 hours)",
+      3
+    ],
+    [
+      "18 degrees",
+      "Sun depth below the horizon at which astronomical night begins",
+      1
+    ],
+    [
+      "50 arcminutes",
+      "Sun's radius plus refraction: why sunrise comes before the geometric line",
+      1
+    ],
+    [
+      "1 arcminute",
+      "stated accuracy of the Sun position formula within two centuries of 2000",
+      2
+    ],
+    [
+      "2.2% per year",
+      "growth of Earth's artificially lit outdoor area, 2012 to 2016",
+      8
+    ]
+  ],
+  "faq": [
+    [
+      "How is the day and night line calculated?",
+      "From the date and time alone. This map finds the Sun's declination and longitude from a short astronomical formula, then shades the points where the Sun is below the horizon. No satellite data is needed for the line."
+    ],
+    [
+      "What do the shades of dusk on the map stand for?",
+      "The Sun's center at 0 to 6, 6 to 12 and 12 to 18 degrees below the horizon: civil, nautical and astronomical twilight. Beyond 18 degrees the sky is as dark as sunlight allows."
+    ],
+    [
+      "Why is solar noon not at 12:00 on my clock?",
+      "Time zones are wide, and the Sun's apparent motion speeds up and slows down through the year. The equation of time moves the Sun's position by up to about 16 minutes."
+    ],
+    [
+      "Why does the map's sunrise differ from my almanac?",
+      "Almanacs use the upper edge of the Sun and allow for refraction in the air, which together lower the Sun's center by 50 arcminutes. This map's line is where the center touches the horizon."
+    ],
+    [
+      "Why do the poles stay lit in summer?",
+      "The axis is tilted 23.44 degrees, so beyond about 66.6 degrees of latitude the Sun stays above the horizon around one solstice and below it around the other."
+    ],
+    [
+      "Does the map account for clouds or mountains?",
+      "No. It shows where the Sun is above or below the geometric horizon of a smooth planet. Weather and terrain change when light reaches a place."
+    ],
+    [
+      "How old are the pictures I can place under the shading?",
+      "The night lights picture comes about two days behind, and the true color picture about a day behind, both from NASA's imagery service."
+    ]
+  ],
+  "sources": [
+    {
+      "title": "Rise, Set, and Twilight Definitions",
+      "publisher": "US Naval Observatory, Astronomical Applications Department",
+      "url": "https://aa.usno.navy.mil/faq/RST_defs"
+    },
+    {
+      "title": "Approximate Solar Coordinates",
+      "publisher": "US Naval Observatory, Astronomical Applications Department",
+      "url": "https://aa.usno.navy.mil/faq/sun_approx"
+    },
+    {
+      "title": "Earth Fact Sheet",
+      "publisher": "NASA Goddard Space Flight Center, NSSDCA",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    {
+      "title": "Solar Calculation Details",
+      "publisher": "NOAA Global Monitoring Laboratory",
+      "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+    },
+    {
+      "title": "Illuminating the capabilities of the Suomi National Polar-Orbiting Partnership (NPP) VIIRS Day/Night Band",
+      "publisher": "Miller et al., Remote Sensing 5(12)",
+      "year": 2013,
+      "url": "https://www.mdpi.com/2072-4292/5/12/6717"
+    },
+    {
+      "title": "NASA's Black Marble nighttime lights product suite",
+      "publisher": "Roman et al., Remote Sensing of Environment 210",
+      "year": 2018,
+      "url": "https://doi.org/10.1016/j.rse.2018.03.017"
+    },
+    {
+      "title": "The new world atlas of artificial night sky brightness",
+      "publisher": "Falchi et al., Science Advances 2",
+      "year": 2016,
+      "url": "https://doi.org/10.1126/sciadv.1600377"
+    },
+    {
+      "title": "Artificially lit surface of Earth at night increasing in radiance and extent",
+      "publisher": "Kyba et al., Science Advances 3",
+      "year": 2017,
+      "url": "https://doi.org/10.1126/sciadv.1701528"
+    },
+    {
+      "title": "Satellite-based assessment of electricity restoration efforts in Puerto Rico after Hurricane Maria",
+      "publisher": "Roman et al., PLoS ONE 14",
+      "year": 2019,
+      "url": "https://doi.org/10.1371/journal.pone.0218883"
+    }
+  ]
+}

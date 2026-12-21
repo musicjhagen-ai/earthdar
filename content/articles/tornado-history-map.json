@@ -1,0 +1,117 @@
+{
+ "headline": "How Rating Rules and Radar Shaped 73,458 Tornado Tracks",
+ "dek": "This map holds every US tornado since 1950, but radar, spotters and rating rules changed along the way. This article covers how to read the record and which trends are weather and which are paperwork.",
+ "about": "At 6:03 p.m. local time on May 31, 2013, a tornado formed near El Reno, Oklahoma. For about 40 minutes it grew into the widest ever documented, 2.6 miles (4.2 kilometers) across at its peak, along a path of about 16 miles. Eight people died, all of them in vehicles [5]. Mobile Doppler radar measured winds of at least 295 miles per hour very close to the ground. The National Weather Service still rated the tornado EF3, because the violent sub-vortices passed over open country and no damaged structure supported a higher number [5]. In this archive that event is a single row, with a width of 4,576 yards and a rating of 3.\n\nThat row shows the pattern of the whole page. A tornado record documents what was reported and what was damaged, filtered through the rules of the moment. Read with that in mind, 73,458 tracks tell you a great deal. Read without it, they mislead.\n\n## How a tornado becomes a row\n\nLocal National Weather Service offices collect the reports, and the National Centers for Environmental Information compile them in county segments. The Storm Prediction Center then joins the segments into whole paths [2]. It publishes the result as a database that reaches back to 1950. A separate file holds whole tornado tracks only. It leaves out the individual state segments of a storm that crossed borders [9]. This map uses that second kind of file. A tornado that crossed a state line is therefore one row, filed under the state of its start.\n\nThe archive holds 73,458 rows, with 6,341 deaths and 99,311 injuries, spread over the 50 states, Washington, DC, Puerto Rico and the US Virgin Islands. Nothing before 1950 is in it. That is why the 1925 Tri-State tornado, the deadliest on record at 695 deaths, does not appear [6]. This map does not update during a season. It is a fixed archive of 1950 through 2025.\n\n## Rated after the fact\n\nA gauge rarely survives inside a tornado, so each one is rated from the damage it left. The Enhanced Fujita scale, in force since February 1, 2007, matches 28 types of damage indicators against 8 degrees of damage. The rating reflects the highest wind speed found anywhere along the path [4]. Estimated three-second gusts run from 65 to 85 miles per hour (105 to 137 kilometers per hour) for EF0 to over 200 miles per hour (322 kilometers per hour) for EF5. NWS describes these as estimates, not measurements [4].\n\nThe older Fujita scale covers the records from 1950 to January 2007. Its winds are estimates derived from damage, with F5 running from 260 to 318 miles per hour [4]. The Weather Service adopted it gradually in the mid-1970s. That included rating the tornadoes of 1950 onward after the fact, mainly from photographs, news accounts and descriptions in Storm Data [2]. A violent tornado across open ground can therefore be rated low. A 1953 rating and a 2023 rating are also not quite the same kind of statement.\n\nThis map labels a tornado F before the switch and EF after it. Gray dots are unrated tornadoes, and every one in the archive dates from 2007 or later.\n\n## The count that doubled\n\nThe yearly total climbs from 201 in 1950 to 1,817 in 2004 and 1,805 in 2024. A 2006 analysis of the database found that reported tornadoes had doubled from about 600 a year in the 1950s to around 1,200 in the 2000s. The authors judged that this was likely not due to meteorology alone. They listed report discrepancies, public awareness, Doppler radar and National Weather Service vigilance as contributors [1]. Tornadoes of F1 and above stayed fairly consistent at around 500 reports a year over the same 50 years [1]. The increase therefore came mostly from weak tornadoes.\n\nThe data on this map repeats the pattern. Rows rated 1 or higher number roughly 460 to 610 a year in each decade from the 1960s to the 2010s. The total for each decade rises from 6,811 in the 1960s to 12,779 in the 2000s. The share rated 2 or higher falls from 39 percent in the 1950s to 10 percent in the 2000s and 11 percent in the 2010s and 2020s. Strong tornadoes are therefore the fairer series when comparing decades, since they leave wreckage that is found.\n\nEven then there are caveats. A study cited in the 2021 width analysis documented apparent inflation of F2 ratings at the expense of F1 in the retroactive-rating era [2]. The number of rows rated 4 or 5 is 120 in the 1950s, 127 in the 1970s and 47 in the 2000s. This map cannot show how much of that decline is weather and how much is the way old storms were scored.\n\n## When a trend is paperwork\n\nWidth is the cleanest example. Researchers compared 1995 to 2006 with 2007 to 2018. They found that recorded path widths jumped essentially stepwise when the EF scale arrived, with the mean rising from 89 to 151 meters [2]. Widths for 2016 to 2018 were more than double those of 1995 to 1997 at every percentile studied [2]. The authors described such shifts as “contrary to the intent” of EF implementation [2]. The data on this map shows the same step. Among rows with a recorded width, the mean stays between 77 and 108 yards in every decade from the 1950s through 2006. It is 168 yards from 2007 on. Tornadoes did not double in width overnight. Compare widths only within one era.\n\n## Dots, lines and what a straight line hides\n\nA dot marks where a tornado started. A straight line joins start and end where an end point was recorded. 33,720 rows have one and 39,738 do not, so most tornadoes appear as dots. The line shows direction and length, without the bends of a real path. Stronger tornadoes get their lines at a lower zoom than weak ones. Colors run from yellow for rating 0 through amber, orange, red and dark crimson to violet for 5.\n\nTrack length deserves the same caution as width. The longest row in the archive is a March 22, 1953 tornado that crosses Louisiana and Mississippi at 234.7 miles. That is longer than the 219-mile path of the Tri-State storm [6]. Reanalysis of the 1925 event could not conclusively decide whether it was one tornado or a family of tornadoes [6]. It also found breaks in the damage track near the beginning and the end [6]. Very long tracks in older records can be read the same way: a long-lived storm, perhaps with several tornadoes joined on paper.\n\n## Where and when\n\nTexas has the most rows, 9,610, ahead of Kansas with 4,582, Oklahoma with 4,484, Florida with 3,761 and Nebraska with 3,203. A high count does not mean high danger. Only 11 percent of Florida’s rows are rated 2 or higher, against 22 percent in Oklahoma. Oklahoma also has the most rows rated 4 or 5, with 61. Alabama has the most deaths in the archive, 679. April, May and June hold 54.5 percent of all rows, with May alone at 16,070.\n\nWhether the favored places are moving is one of the open questions. A 2018 study used the significant tornado parameter, an environmental index, to add confidence to the trends in tornado reports from 1979 to 2017 [3]. Annual counts across the country were roughly constant. There were significant declines in parts of the central and southern Great Plains and robust increases in parts of the Midwest and Southeast [3]. The study describes the trends as regional in nature [3]. To look for the pattern, compare a recent period with an earlier one. Any shift will be gradual.\n\n## Concentrated deaths\n\nDeaths are heavily concentrated in few tornadoes. Only 1,648 of the 73,458 rows record a death. The 656 rated 4 or 5, under 1 percent of the rows, account for 3,892 of the 6,341 deaths. The deadliest row is May 22, 2011, a rated-5 tornado in Missouri, with 158 deaths and 1,150 injured. June 8, 1953 in Michigan follows with 116 deaths, then May 11, 1953 in Texas with 114. Whole days are concentrated too. April 27, 2011 has 210 rows, 319 deaths and 15 rated 4 or 5. April 3, 1974 has 128 rows, 308 deaths and 30 rated 4 or 5. Deaths per decade fell from 1,420 in the 1950s to 560 in the 2000s while the number of rows grew 2.7 times. This map holds no information about why.\n\n## Using the archive, and what to do on the day\n\nThe archive is for studying the past. Pick a place and a rating, widen the years, and see how often violent tornadoes have crossed it. It cannot tell you that a place is safe because the dots are sparse, since sparse dots can be a thinly populated area where tornadoes went unreported.\n\nA useful routine is to show only ratings 4 and 5 for one decade, note where the dots cluster, and then repeat for the next decade. Clusters that persist from decade to decade are more likely to reflect climate. A cluster that appears in only one decade is usually a single outbreak day, such as April 27, 2011, which alone put 15 violent tornadoes on the map. Running the same exercise on rating 0 shows reporting density. The yellow dots follow where people live, drive and watch the sky, which the 2006 analysis lists among the reasons for the rise in counts [1]. A thin scatter in empty country is a gap in observation as much as in weather.\n\nFor a live storm, NWS guidance is direct. A watch means tornadoes are possible in and near the watch area, so it is time to prepare [8]. A warning means a tornado has been sighted or indicated by weather radar. Move to an interior room on the lowest floor of a sturdy building and avoid windows [8]. Sheds, mobile homes and tents are not safe [7]. In a vehicle, the best course is to drive to the closest shelter. If you cannot reach one, get down in the car and cover your head, or abandon the car and seek a low-lying area such as a ditch [7]. At El Reno, all eight deaths were in vehicles [5].",
+ "numbers": [
+  [
+   "73,458",
+   "Tornadoes in the map’s 1950 to 2025 archive, with 6,341 deaths",
+   9
+  ],
+  [
+   "2.6 miles",
+   "Peak width of the El Reno tornado, May 31, 2013, the widest known",
+   5
+  ],
+  [
+   "600 to 1,200",
+   "Reported tornadoes per year, 1950s to 2000s, while F1+ stayed near 500",
+   1
+  ],
+  [
+   "89 to 151 m",
+   "Mean recorded path width before and after the 2007 switch to the EF scale",
+   2
+  ],
+  [
+   "695",
+   "Deaths in the 1925 Tri-State tornado, before this archive begins",
+   6
+  ],
+  [
+   "200 mph",
+   "EF5 begins above this three-second gust estimate (322 km/h)",
+   4
+  ]
+ ],
+ "faq": [
+  [
+   "Why can radar measure 295 mph but the tornado be rated EF3?",
+   "Ratings come from damage, not from radar. The El Reno tornado of 2013 passed over open country, so no damaged structure supported a rating above EF3 even though radar measured far higher winds."
+  ],
+  [
+   "Are more tornadoes reported now than in the 1950s?",
+   "Yes. Reports doubled between the 1950s and the 2000s. A 2006 analysis judged this was likely not due to meteorology alone, since reports of F1 and stronger stayed near 500 a year."
+  ],
+  [
+   "Can I compare tornado width across all the years?",
+   "Not safely. Recorded widths jumped when the Enhanced Fujita scale began in 2007 and have kept growing, so compare widths only inside one period."
+  ],
+  [
+   "Why is the Tri-State tornado of 1925 missing?",
+   "The archive begins in 1950. That tornado killed 695 people, the most of any single US tornado on record."
+  ],
+  [
+   "Does a dot with no line mean a short tornado?",
+   "Not necessarily. It means no end point is recorded for it, or none that fits. Most rows are dots."
+  ],
+  [
+   "What should I do if a tornado warning is issued?",
+   "Move to an interior room on the lowest floor of a sturdy building, away from windows. Mobile homes, sheds and tents are not safe."
+  ],
+  [
+   "Is Tornado Alley moving east?",
+   "A 2018 study of tornado reports and an environmental index found declines in parts of the central and southern Plains and increases in parts of the Midwest and Southeast. It describes the trends as regional."
+  ]
+ ],
+ "sources": [
+  {
+   "title": "Evolution of the U.S. tornado database: 1954-2003",
+   "publisher": "Weather and Forecasting (S. Verbout, H. Brooks, L. Leslie, D. Schultz)",
+   "year": 2006,
+   "url": "https://www.nssl.noaa.gov/users/brooks/public_html/papers/verboutetal2006.pdf"
+  },
+  {
+   "title": "Changes in tornado climatology accompanying the Enhanced Fujita scale",
+   "publisher": "Journal of Applied Meteorology and Climatology (R. Edwards, H. Brooks, H. Cohn)",
+   "year": 2021,
+   "url": "https://doi.org/10.1175/JAMC-D-21-0058.1"
+  },
+  {
+   "title": "Spatial trends in United States tornado frequency",
+   "publisher": "npj Climate and Atmospheric Science (V. Gensini, H. Brooks)",
+   "year": 2018,
+   "url": "https://doi.org/10.1038/s41612-018-0048-2"
+  },
+  {
+   "title": "The Enhanced Fujita Scale (EF Scale)",
+   "publisher": "NOAA National Weather Service, Norman",
+   "url": "https://www.weather.gov/oun/efscale"
+  },
+  {
+   "title": "The May 31, 2013 El Reno, Oklahoma tornado",
+   "publisher": "NOAA National Weather Service, Norman",
+   "url": "https://www.weather.gov/oun/events-20130531"
+  },
+  {
+   "title": "The Tri-State Tornado of March 18, 1925",
+   "publisher": "NOAA National Weather Service, Paducah",
+   "url": "https://www.weather.gov/pah/1925Tornado"
+  },
+  {
+   "title": "Tornado safety: during a tornado",
+   "publisher": "NOAA National Weather Service",
+   "url": "https://www.weather.gov/safety/tornado-during"
+  },
+  {
+   "title": "Tornado safety: watches and warnings",
+   "publisher": "NOAA National Weather Service",
+   "url": "https://www.weather.gov/safety/tornado-ww"
+  },
+  {
+   "title": "Storm Prediction Center maps, graphics and data: severe weather database files, 1950-2025",
+   "publisher": "NOAA Storm Prediction Center",
+   "url": "https://www.spc.noaa.gov/wcm/"
+  }
+ ]
+}

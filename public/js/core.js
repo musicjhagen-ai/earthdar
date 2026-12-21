@@ -91,7 +91,9 @@
   let proj = store.get("proj", CFG.proj === "flat" ? "flat" : "globe") === "flat" ? "mercator" : "globe";   // a page may open flat (CFG.proj) until the visitor has picked
   const box = $("map"), W = box.clientWidth || window.innerWidth, H = box.clientHeight || window.innerHeight;
   // a whole-Earth view is scaled to the free part of the screen (the bottom bar takes about 70 px)
-  const startZoom = CFG.view.zoom < 3 ? CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.7, Math.min(W, H - 70) / 740))) : CFG.view.zoom < 5 ? CFG.view.zoom + Math.log2(Math.max(0.3, Math.min(1, W / 1000))) : CFG.view.zoom;   // a country or region view (3 to 5) is also scaled down on a narrow screen
+  // on an upright phone a globe view opens as wide as the screen (2026-12-21): a small ball in a black window wasted most of it
+  const wide = W < 641 && H > W ? Math.log2(1.06 * W * Math.PI * Math.cos(CFG.view.center[1] * Math.PI / 180) / 512) : -9;
+  const startZoom = CFG.view.zoom < 3 ? Math.max(wide, CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.7, Math.min(W, H - 70) / 740)))) : CFG.view.zoom < 5 ? CFG.view.zoom + Math.log2(Math.max(0.3, Math.min(1, W / 1000))) : CFG.view.zoom;   // a country or region view (3 to 5) is also scaled down on a narrow screen
   const minZ = () => (proj === "globe" ? 0.4 : 1);
   const map = new maplibregl.Map({
     container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
@@ -156,7 +158,7 @@
     const has = (el) => [...el.children].some((c) => !c.hidden);
     if (groupLegend) groupLegend();
     legendEl.hidden = !has(legendEl);
-    barEl.hidden = !(has(slot.time) || has(slot.ctl) || (!slot.chip.hidden && phone()));
+    barEl.hidden = !has(slot.time);   // the filters live in the Options panel (js/mapui.js) since 2026-12-21; the bar carries the time only
     rootStyle.setProperty("--barh", (barEl.hidden ? 0 : barEl.offsetHeight) + "px");
     rootStyle.setProperty("--dock-h", bottomEl.offsetHeight + "px");   // also here: the observer below can miss the first size, and the phone panel sits above the dock
   };
@@ -322,11 +324,11 @@
     if (!listBtn) {
       const w = document.createElement("div"); w.className = "dock-part list-tab";
       w.innerHTML = '<div class="tabs"><button type="button" title="' + esc(tr("ui.list", "List")) + '">' + esc(tr("ui.list", "List")) + "</button></div>";
-      slot.ctl.insertBefore(w, slot.ctl.firstChild); listBtn = w.querySelector("button"); sync();
+      w.dataset.name = "list"; legendEl.appendChild(w); listBtn = w.querySelector("button"); sync();
       listBtn.onclick = () => { if (panelOpen() && P.mode === "list") closePanel(); else { store.set("list.closed", "0"); showList(); } };
     }
     if (P.mode === "list") showList(true);
-    else if (!P.mode && !phone() && !(opts && opts.quiet) && store.get("list.closed", "0") !== "1") showList();
+    else if (!P.mode && !phone() && !(opts && opts.quiet) && store.get("list.closed", "1") !== "1") showList();   // closed until the visitor opens it: the map has the window (2026-12-21)
     syncListBtn();
   }
   function dropItems(owner) {
@@ -561,12 +563,16 @@
   // groups: [{ key, label (tooltip), options: [[value, text, { color, title }?]], value (a multi group: an array of values), multi, phone (false = hidden on a phone), onChange }]
   // a single group calls onChange(value, all), a multi group (every option a toggle) calls onChange(value, isOn, all) with all = { key: value | [values] }
   function filters(ctx, groups, opts) {
-    const el = ctx.dock("filters"), val = {};
+    const el = ctx.dock("filters"), val = {}, status = opts && opts.readout ? ctx.dock("status") : null;   // the readout ("214 quakes, 3 min ago") stays on the map, beside the legend
+    const short = (s) => { const t = String(s || "").split(":")[0]; return t; };
+    if (!groups.length) el.hidden = true;
     const snap = () => { const o = {}; Object.keys(val).forEach((k) => { o[k] = val[k] instanceof Set ? [...val[k]] : val[k]; }); return o; };
     groups.forEach((g) => { val[g.key] = g.multi ? new Set((g.value || []).map(String)) : g.value; });
-    el.innerHTML = groups.map((g) => '<div class="tabs' + (g.multi ? " multi" : "") + (g.phone === false ? " no-phone" : "") + '" data-g="' + esc(g.key) + '" role="group" aria-label="' + esc(g.label || "") + '" title="' + esc(g.label || "") + '">' +
+    el.innerHTML = groups.map((g) => (g.label ? '<div class="fl">' + esc(short(g.label)) + "</div>" : "") + '<div class="tabs' + (g.multi ? " multi" : "") + (g.phone === false ? " no-phone" : "") + '" data-g="' + esc(g.key) + '" role="group" aria-label="' + esc(g.label || "") + '" title="' + esc(g.label || "") + '">' +
       g.options.map((o) => { const m = o[2] || {}; return '<button type="button" data-v="' + esc(o[0]) + '" aria-pressed="false"' + (m.title ? ' title="' + esc(m.title) + '"' : "") + ">" + (m.color ? '<i class="sw" style="background:' + esc(m.color) + '"></i>' : "") + "<span>" + esc(o[1]) + "</span></button>"; }).join("") + "</div>").join("") +
-      (opts && opts.readout ? '<div class="readout"></div>' : "");
+"";
+    if (status) { status.innerHTML = '<div class="readout"></div>'; status.hidden = true; }
+    sync();
     const paint = () => el.querySelectorAll(".tabs").forEach((t) => { const v = val[t.dataset.g]; t.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(v instanceof Set ? v.has(b.dataset.v) : b.dataset.v === String(v)))); });
     el.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-v]"); if (!b) return;
@@ -580,10 +586,10 @@
       set(k, v) { const g = groups.find((x) => x.key === k); val[k] = g && g.multi ? new Set([].concat(v).map(String)) : v; paint(); },
       get(k) { return val[k] instanceof Set ? [...val[k]] : val[k]; },
       readout(html, title) {   // the text sits in one span, so it can wrap as a whole; only the " · " between the parts is breakable (a number stays with its label)
-        const r = el.querySelector(".readout");
-        if (r) { r.innerHTML = '<span class="rd">' + String(html).replace(/&nbsp;·&nbsp;| · /g, " · ") + "</span>"; if (title !== undefined) r.title = title || ""; }
+        const r = status && status.firstChild;
+        if (r) { status.hidden = !html; sync(); r.innerHTML = '<span class="rd">' + String(html).replace(/&nbsp;·&nbsp;| · /g, " · ") + "</span>"; if (title !== undefined) r.title = title || ""; }
       },
-      remove() { el.remove(); sync(); },
+      remove() { el.remove(); if (status) status.remove(); sync(); },
     };
   }
 
@@ -623,8 +629,8 @@
       panel: { open: (o) => openPanel(id, o), close: () => { if (panelOpen()) closePanel(); }, isOpen: () => panelOpen(), key: () => (P.mode === "detail" && P.detail ? P.detail.key || null : null) },
       dock(name) {
         const el = document.createElement("div");
-        el.className = "dock-part"; el.dataset.name = name; el.dataset.layer = id;
-        const target = /^tl/.test(name) ? slot.time : /^(legend|units)$/.test(name) ? legendEl : slot.ctl;
+        el.className = "dock-part"; el.dataset.name = name; el.dataset.layer = id; el.dataset.title = (PRO && PRO.fwd[id] && PRO.products[PRO.fwd[id][0]] ? PRO.products[PRO.fwd[id][0]].label : info(id).label);
+        const target = /^tl/.test(name) ? slot.time : /^(legend|units|status)$/.test(name) ? legendEl : slot.ctl;
         target.appendChild(el); parts.push(el);
         if (name === "units") cycleUnits(el);
         sync(); return el;
@@ -791,9 +797,9 @@
     const P = PRO.products[key], st = pst[key], vs = viewsOf(P);
     if (st.viewsEl) { st.viewsEl.remove(); st.viewsEl = null; }
     if (P.noTabs || vs.length < 2) return;   // noTabs: each page of the product is one view; the others have their own pages (Joe, 2026-12-08)
-    const el = st.viewsEl = st.pctx.dock("legend"); el.dataset.name = "views";
+    const el = st.viewsEl = st.pctx.dock("views"); slot.ctl.prepend(el); el.dataset.title = P.label;
     const pressed = (v) => (P.multi ? st.views.includes(v.key) : v.key === st.view);
-    el.innerHTML = '<div class="tabs" role="group" aria-label="' + esc(tr("ui.view_of", "{name} view", { name: P.label })) + '">' + vs.map((v) => '<button type="button" data-v="' + esc(v.key) + '" aria-pressed="' + pressed(v) + '" title="' + esc(v.tip) + '"><span>' + esc(v.label) + "</span></button>").join("") + "</div>";
+    el.innerHTML = '<div class="fl">' + esc(tr("ui.view", "View")) + '</div><div class="tabs' + (P.multi ? " multi" : "") + '" role="group" aria-label="' + esc(tr("ui.view_of", "{name} view", { name: P.label })) + '">' + vs.map((v) => '<button type="button" data-v="' + esc(v.key) + '" aria-pressed="' + pressed(v) + '" title="' + esc(v.tip) + '"><span>' + esc(v.label) + "</span></button>").join("") + "</div>";
     el.onclick = (e) => {
       const b = e.target.closest("button[data-v]"); if (!b) return;
       const k = "p." + CFG.slug + "." + key;
@@ -845,23 +851,18 @@
     if (sig === proSig && nav.children.length) return;
     proSig = sig; nav.innerHTML = "";
     const rows = PRO.std.length + (PRO.extras.length ? 1 : 0);
-    nav.hidden = rows < 2; slot.chip.hidden = rows < 2;
+    nav.hidden = rows < 2; slot.chip.hidden = true;
     const row = (key, overlay) => {
       const P = PRO.products[key], b = document.createElement("button");
       b.type = "button"; b.setAttribute("aria-pressed", String(!!(pst[key] && pst[key].on))); b.title = P.tip;
-      b.innerHTML = "<span>" + esc(P.label) + "</span>" + (overlay ? '<i class="ck"></i>' : "");
+      b.className = overlay ? "sw-row" : "ra-row"; b.innerHTML = "<span>" + esc(P.label) + "</span><i></i>";
       b.onclick = () => { const was = !!(pst[key] && pst[key].on); was ? stopProduct(key) : startProduct(key, null, true); if (isSoft(key)) softMark(key, was); if (phone()) nav.classList.remove("open"); };
       return b;
     };
     PRO.std.forEach((k) => nav.appendChild(row(k, multi)));   // combined layers: every row is a check box (it adds to the map instead of replacing it)
     if (PRO.extras.length) {
-      const anyOn = PRO.extras.some((k) => pst[k] && pst[k].on && !isSoft(k)), open = extrasOpen || (anyOn && !extrasTouched);   // opens by itself while an extra is on (not one the page itself switched on), until you close it
-      const h = document.createElement("button");
-      h.type = "button"; h.className = "xhead"; h.setAttribute("aria-expanded", String(open)); h.title = tr("ui.extras_tip", "Layers that are not part of the standard set, in one place");
-      h.innerHTML = "<span>" + esc(tr("ui.extras", "Extras")) + "</span><b class=\"n\">" + PRO.extras.length + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="' + (open ? "M2 4l4 4 4-4z" : "M4 2l4 4-4 4z") + '"/></svg>';
-      h.onclick = (e) => { e.stopPropagation(); extrasTouched = true; extrasOpen = !open; store.set("extras." + CFG.slug, extrasOpen ? "1" : "0"); renderProducts(); };
-      nav.appendChild(h);
-      if (open) PRO.extras.forEach((k) => nav.appendChild(row(k, true)));
+      const h = document.createElement("div"); h.className = "xhead"; h.textContent = tr("ui.add_to_map", "Add to the map"); h.title = tr("ui.extras_tip", "Layers that are not part of the standard set, in one place");
+      nav.appendChild(h); PRO.extras.forEach((k) => nav.appendChild(row(k, true)));
     }
     const act = PRO.std.concat(PRO.extras).find((k) => pst[k] && pst[k].on);
     slot.chip.innerHTML = '<button type="button" class="chip" aria-haspopup="true" title="' + esc(tr("chrome.layers", "Layers")) + '"><span>' + esc(act ? PRO.products[act].label : tr("chrome.layers", "Layers")) + '</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4z"/></svg></button>';
@@ -889,13 +890,13 @@
     const s = ids.map((id) => id + (on.has(id) ? "1" : "0")).join(",") + multi;
     if (s === sig && !force) return;
     sig = s; nav.innerHTML = "";
-    nav.hidden = ids.length < 2; slot.chip.hidden = ids.length < 2;
+    nav.hidden = ids.length < 2; slot.chip.hidden = true;
     // one exclusive group first (the maps of this page), then the overlays you can add (check boxes)
     const first = ids.filter((id) => info(id).kind === "field" || CFG.layers.includes(id)), rest = ids.filter((id) => !first.includes(id));
     const mk = (id, overlay) => {
       const i = info(id), b = document.createElement("button");
       b.type = "button"; b.setAttribute("aria-pressed", String(on.has(id))); b.title = i.help ? i.title + ": " + i.help : i.title;
-      b.innerHTML = "<span>" + esc(i.label) + "</span>" + (overlay ? '<i class="ck"></i>' : "");
+      b.className = overlay ? "sw-row" : "ra-row"; b.innerHTML = "<span>" + esc(i.label) + "</span><i></i>";
       b.onclick = () => { toggle(id); if (phone()) nav.classList.remove("open"); };
       return b;
     };
@@ -967,8 +968,7 @@
     const vis = kids.filter((c) => !c.hidden && c.dataset.layer), keyOf = (c) => (/^product:/.test(c.dataset.layer) ? c.dataset.layer.slice(8) : keyOfLayer(c.dataset.layer));
     const items = stackItems(), order = items.map((it) => it.key), at = (k) => (order.indexOf(k) < 0 ? 99 : order.indexOf(k)), keys = [];
     vis.forEach((c) => { const k = keyOf(c); if (!keys.includes(k)) keys.push(k); });
-    legendEl.classList.toggle("groups", keys.length > 1);
-    if (keys.length < 2) return;
+    legendEl.classList.toggle("groups", keys.length > 0);   // always named: a color bar without a name says nothing
     const base = (c) => ({ units: 2, views: 4, source: 5 })[c.dataset.name] || 0;
     keys.sort((a, b) => at(a) - at(b)).forEach((k, gi) => {
       const mine = vis.filter((c) => keyOf(c) === k).sort((a, b) => base(a) - base(b)), it = items[at(k)];

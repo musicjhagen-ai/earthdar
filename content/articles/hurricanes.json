@@ -1,0 +1,146 @@
+{
+ "headline": "Hurricane Categories Rate Only the Wind",
+ "dek": "How the colors on a storm map are decided, how far to trust a dot or a cone, and what research says about stronger and slower hurricanes.",
+ "about": "Hurricane Harvey in August 2017 began as a weak tropical storm, fell apart in the Caribbean, and re-formed over the Bay of Campeche. Late on 23 August it began to intensify rapidly in an environment of light shear, very warm water and high mid-level moisture. By 0000 UTC on 26 August it was a Category 4 hurricane. It came ashore on the Texas coast with sustained winds of 115 knots and a central pressure of 937 millibars [7]. A map dot colored by wind would have run from the blue of a depression to the crimson of Category 4 in about two and a half days. The color would not have shown what followed. Harvey stalled with its center over or near the Texas coast for four days. It dropped more than 60 inches (1.5 meters) of rain over southeastern Texas, with a peak report of 60.58 inches near Nederland [7]. At least 68 people died from its direct effects in Texas, and NOAA's latest damage estimate is 125 billion dollars [7]. The dot barely moved, and the color said nothing about the rain.\n\nThis map plots tropical cyclones that are active now in every ocean basin. Each is a dot colored by strength, with a dashed trail of where the storm has been. Filters narrow the view by strength and basin, and wind can be shown in knots, miles per hour or kilometers per hour. A storm list can be sorted by strength, age, name or basin. Overlays add official forecast cones, wind fields, surge guidance and United Nations and European Union disaster alerts. The sections below cover what the colors measure, how far to trust each dot and which hazards the colors omit.\n\n## Five categories that rate only the wind\n\nThe color ramp follows the Saffir-Simpson Hurricane Wind Scale, which rates a hurricane from 1 to 5 using only its maximum sustained wind. Category 1 begins at 74 miles per hour (64 knots, 119 kilometers per hour), Category 3 at 111 mph (96 knots, 178 km/h), and Category 5 at 157 mph (137 knots, 252 km/h) [1]. Categories 3 and above are called major hurricanes [1]. Below hurricane strength, NHC treats 38 mph (33 knots) or less as a tropical depression and 39 to 73 mph (34 to 63 knots) as a tropical storm [5]. The scale states its limits. It estimates potential property damage from wind and does not take into account storm surge, rainfall flooding or tornadoes. Hurricanes of every category can produce deadly surge, rain-induced floods and tornadoes [1].\n\nNHC adds a regional note: in the western North Pacific, the term super typhoon is used for storms with sustained winds above 150 mph [1]. The same kind of storm carries different names in different places. Hurricane is the term for the Atlantic and eastern Pacific, typhoon for the western North Pacific, and cyclone for the Indian Ocean and South Pacific [5]. This map places all three on one screen.\n\n## One storm, several forecasters\n\nThe World Meteorological Organization lists six regional specialized meteorological centers for tropical cyclones [14]. Miami, the National Hurricane Center, covers the Caribbean, Gulf of Mexico, North Atlantic and eastern North Pacific. Honolulu covers the central North Pacific, and Tokyo covers the western North Pacific and South China Sea. New Delhi covers the Bay of Bengal and Arabian Sea, Nadi the South-West Pacific and La Reunion the South-West Indian Ocean [14]. The responsible agency changes where one basin ends and another begins, and procedures change with it.\n\nThe most important difference is how wind is averaged. NOAA and the Joint Typhoon Warning Center report sustained wind over 1 minute. Much of the rest of the world, including the agencies of Japan and Australia, uses 10 minutes [6]. According to the documentation for IBTrACS, the international archive that compiles the tracks, a 1-minute peak is roughly 12 percent higher than a 10-minute peak [6]. The same document warns that procedures differ by agency and that no simple global conversion exists between their wind speeds, which makes comparisons between basins problematic [6]. A 100-knot typhoon from one center and a 100-knot hurricane from another are not strictly equal. A dot's color is a convenient classification and does not measure wind on one global standard.\n\n## How much to trust a dot\n\nIBTrACS describes itself as a collection of tropical cyclone data from dozens of sources. Its tracks go back to 1841. Positions are reported to 0.1 degree, which sets a lower bound on position error of about 10 kilometers. Most observations are reported every six hours and interpolated to three-hourly points [6]. Position uncertainty depends on the storm. It is roughly 30 to 40 kilometers for a weak system with winds under 60 knots. A moderate system has 20 to 25 kilometers, and a strong one over 100 knots has 10 to 15 kilometers [6]. Weaker storms have circulation centers that are larger and harder to identify than the well-defined eyes of strong systems [6].\n\nIntensity has an error bar too. IBTrACS gives qualitative uncertainty estimates of about 7 knots in the North Atlantic since 2000 and about 10 knots in other basins [6]. Category bands on this map are 13 to 24 knots wide, so a storm near a boundary could reasonably fall on either side. The color shows the storm at its last report and says nothing about what comes next.\n\n## What the cone does and does not say\n\nNHC draws its forecast cone to represent the probable track of the center of the cyclone. Circles are placed along the forecast track at 12, 24, 36, 48, 60, 72, 96 and 120 hours. Each circle is sized so that two-thirds of historical official forecast errors over a five-year sample fall within it [2]. For 2026 in the Atlantic, the radii run from 25 nautical miles at 12 hours to 95 at 72 hours and 200 nautical miles (about 370 kilometers) at 120 hours [2].\n\nThe definition has two consequences. A circle that contains two-thirds of past errors leaves one-third outside, so the center can leave the cone. The cone also describes only the center and carries no information about the size of the storm. The hazards in the next section can therefore reach places outside it. The NHC layer on this map has separate products for the wind field, the arrival time of tropical-storm winds, storm surge and a 7-day outlook for areas where a storm may form. These cover questions the cone cannot.\n\n## Surge, rain and the storms that stall\n\nNHC lists the major hurricane hazards as storm surge and storm tide, heavy rainfall and inland flooding, high winds, rip currents and tornadoes [3]. Surge and large waves pose the greatest threat to life and property along the coast, and flooding is the major threat for people living inland [3]. NHC calls surge currently the leading cause of fatalities from hurricanes and attributes 41 lives lost to surge in Hurricane Ian in 2022 [4]. Surge depends on more than category. It is sensitive to intensity, forward speed, size, angle of approach and the shape of the coastline [4]. A faster storm produces a higher surge at the immediate coastline, while a slower one produces a surge that penetrates farther inland [4].\n\nRain follows different rules. NHC says rainfall amounts relate to the speed and size of the storm and the geography of the area, and are not directly related to the strength of the cyclone. Slower and larger storms produce more rain [3]. Harvey is the example. Rip currents can reach far from the storm. In 2008, Hurricane Bertha was more than 1,000 miles offshore when rip currents killed three people along the New Jersey coast [3]. In 2009, all six US deaths directly attributable to tropical cyclones came from drowning in large waves or strong rip currents [3]. Winds can stay above hurricane strength well inland. In 2004, Hurricane Charley made landfall on the southwest Florida coast and produced major damage across central Florida, with gusts of more than 100 mph [3].\n\n## Is the ocean changing the odds?\n\nResearch here splits into findings that are better supported and findings that are disputed. Kossin and colleagues built a homogenized, satellite-based record for 1979 to 2017. They found statistically significant increases in the exceedance probability and proportion of Category 3 to 5 storms [8]. The probability of a major hurricane rose about 8 percent per decade, with a 95 percent interval of 2 to 15 percent per decade [8]. A separate analysis of 24-hour wind changes from 1982 to 2009 found a detectable increase in Atlantic intensification rates [11]. The authors saw a positive contribution from human influence. They also noted that more reliable data are needed before a robust trend can be detected at the global scale [11]. Rapidly intensifying storms are typically associated with the highest forecast errors and a disproportionate share of human and financial losses [11].\n\nA broader assessment led by Knutson found that data quality and quantity issues make analyses of intensity and frequency harder than analyses of tracks [12]. It found at least low to medium confidence that a poleward shift in the latitude of peak intensity in the western North Pacific is detectable [12]. Its authors were divided on whether any observed change shows a discernible human influence [12].\n\nThe slowdown of storms is the clearest case of dispute. A 2018 paper in Nature reported that the translation speed of tropical cyclones fell by 10 percent worldwide from 1949 to 2016, with larger slowdowns over land in several regions [9]. A comment in the same journal argued that the decline reflects a few abrupt, step-like changes early in the record, both natural and artificial, and not a steady trend [10]. The slowdown remains an open question. NHC's link between slower storms and more rain is not in dispute, and Harvey illustrates it [3].\n\n## The calendar behind the dots\n\nQuiet stretches are normal. The Atlantic season runs from 1 June to 30 November. An average season in the 1991 to 2020 period held 14 named storms, 7 hurricanes and 3 major hurricanes [5]. The first named storm typically forms in mid to late June and the first major hurricane in late August or early September [5]. The eastern Pacific season runs from 15 May to 30 November and averages 15 named storms, 8 hurricanes and 4 major hurricanes [5]. Tropical cyclones that form between 5 and 30 degrees north typically move west, and some curve north or northeast near 30 degrees [5]. A quiet Atlantic in February is expected. Storms with no new position for ten days drop off this map.\n\n## If a storm threatens you\n\nThis map helps with understanding a storm and does not serve as an evacuation tool. NHC notes that emergency managers plan to have evacuations complete and people sheltered before the onset of tropical-storm-force winds, not hurricane-force winds [3]. Ready.gov advises learning your evacuation zone and routes and practicing them with your household and pets. If you are in a mandatory evacuation zone and officials order you out, leave immediately [13]. For high winds, take shelter in a designated storm shelter or an interior room. If floodwater traps you, go to the highest level of the building and avoid a closed attic [13]. Never walk, swim or drive through floodwater. Six inches of fast-moving water can knock you down, and one foot can sweep away a vehicle [13]. Wireless Emergency Alerts need no sign-up, and the FEMA app can send National Weather Service alerts [13]. Follow local emergency management, even when the dot looks far away.",
+ "numbers": [
+  [
+   "74 mph",
+   "Sustained wind where Category 1 begins (64 knots, 119 km/h)",
+   1
+  ],
+  [
+   "2/3",
+   "Share of past forecast errors a cone circle must contain",
+   2
+  ],
+  [
+   "12 percent",
+   "Roughly how much higher a 1-minute peak wind is than a 10-minute one",
+   6
+  ],
+  [
+   "60.58 in",
+   "Peak Hurricane Harvey rainfall, near Nederland, Texas, in 2017",
+   7
+  ],
+  [
+   "8% per decade",
+   "Estimated rise in major hurricane exceedance probability, 1979 to 2017",
+   8
+  ],
+  [
+   "10%",
+   "Reported global slowdown of storm translation speed, 1949 to 2016",
+   9
+  ]
+ ],
+ "faq": [
+  [
+   "What is the difference between a hurricane, a typhoon and a cyclone?",
+   "They are the same kind of storm. Hurricane is used for the Atlantic and eastern Pacific, typhoon for the western North Pacific, and cyclone for the Indian Ocean and South Pacific."
+  ],
+  [
+   "When does a tropical storm count as a major hurricane?",
+   "At Category 3 or higher, meaning sustained winds of 111 mph (96 knots, 178 km/h) or more on the Saffir-Simpson scale."
+  ],
+  [
+   "Does a higher category always mean a more dangerous storm?",
+   "No. The category rates wind only. Surge and inland flooding are separate hazards, and rainfall relates to a storm's size and speed and is not directly related to its category."
+  ],
+  [
+   "Why do forecast cones sometimes miss the storm's path?",
+   "A cone is sized to contain two-thirds of past track errors, so about one in three storm centers can end up outside it."
+  ],
+  [
+   "When is hurricane season?",
+   "The Atlantic season runs 1 June to 30 November, and the eastern Pacific season runs 15 May to 30 November. Other basins have their own calendars."
+  ],
+  [
+   "Why do winds differ between agencies for the same storm?",
+   "Some agencies average wind over 1 minute and others over 10 minutes, and procedures vary, so wind speeds from different centers are not directly interchangeable."
+  ],
+  [
+   "How far inland can a hurricane be dangerous?",
+   "Far inland. Rain-driven flooding is the major inland threat, and in 2004 Charley produced gusts above 100 mph across central Florida."
+  ]
+ ],
+ "sources": [
+  {
+   "title": "Saffir-Simpson Hurricane Wind Scale",
+   "publisher": "NOAA National Hurricane Center",
+   "url": "https://www.nhc.noaa.gov/aboutsshws.php"
+  },
+  {
+   "title": "Definition of the NHC Track Forecast Cone",
+   "publisher": "NOAA National Hurricane Center",
+   "url": "https://www.nhc.noaa.gov/aboutcone.shtml"
+  },
+  {
+   "title": "Hurricane Preparedness: Hazards",
+   "publisher": "NOAA National Hurricane Center",
+   "url": "https://www.nhc.noaa.gov/prepare/hazards.php"
+  },
+  {
+   "title": "Storm Surge Overview",
+   "publisher": "NOAA National Hurricane Center",
+   "url": "https://www.nhc.noaa.gov/surge/"
+  },
+  {
+   "title": "Tropical Cyclone Climatology",
+   "publisher": "NOAA National Hurricane Center",
+   "url": "https://www.nhc.noaa.gov/climo/"
+  },
+  {
+   "title": "IBTrACS version 4r01 Technical Details",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "year": 2025,
+   "url": "https://www.ncei.noaa.gov/sites/default/files/2025-04/IBTrACS_version4r01_Technical_Details.pdf"
+  },
+  {
+   "title": "Tropical Cyclone Report: Hurricane Harvey (AL092017)",
+   "publisher": "Blake, E. S. and Zelinsky, D. A., NOAA National Hurricane Center",
+   "year": 2018,
+   "url": "https://www.nhc.noaa.gov/data/tcr/AL092017_Harvey.pdf"
+  },
+  {
+   "title": "Global increase in major tropical cyclone exceedance probability over the past four decades",
+   "publisher": "Kossin, J. P., Knapp, K. R., Olander, T. L., Velden, C. S., PNAS",
+   "year": 2020,
+   "url": "https://doi.org/10.1073/pnas.1920849117"
+  },
+  {
+   "title": "A global slowdown of tropical-cyclone translation speed",
+   "publisher": "Kossin, J. P., Nature",
+   "year": 2018,
+   "url": "https://doi.org/10.1038/s41586-018-0158-3"
+  },
+  {
+   "title": "Uncertainties in tropical-cyclone translation speed",
+   "publisher": "Lanzante, J. R., Nature",
+   "year": 2019,
+   "url": "https://doi.org/10.1038/s41586-019-1223-2"
+  },
+  {
+   "title": "Recent increases in tropical cyclone intensification rates",
+   "publisher": "Bhatia, K. et al., Nature Communications",
+   "year": 2019,
+   "url": "https://doi.org/10.1038/s41467-019-08471-z"
+  },
+  {
+   "title": "Tropical Cyclones and Climate Change Assessment: Part I: Detection and Attribution",
+   "publisher": "Knutson, T. et al., Bulletin of the American Meteorological Society",
+   "year": 2019,
+   "url": "https://doi.org/10.1175/BAMS-D-18-0189.1"
+  },
+  {
+   "title": "Hurricanes",
+   "publisher": "Ready.gov, FEMA",
+   "url": "https://www.ready.gov/hurricanes"
+  },
+  {
+   "title": "Regional Specialized Meteorological Centres (RSMCs)",
+   "publisher": "World Meteorological Organization, Severe Weather Information Centre",
+   "url": "https://severeweather.wmo.int/rsmcs.html"
+  }
+ ]
+}

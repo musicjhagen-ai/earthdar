@@ -1,0 +1,141 @@
+{
+  "headline": "The Challenger Deep Has Several Depths",
+  "dek": "This article follows how ship sonar, satellite gravity and the GEBCO 2026 grid combine into one ocean-floor picture, and what each color on the depth bar can and cannot tell you.",
+  "about": "In 2023 the research vessel Hakuho-maru crossed the Challenger Deep in the western Pacific with a full-ocean-depth multibeam sonar. The survey ran east-west and north-south lines at vessel speeds of 4 to 15 knots, and it resolved three separate basins deeper than 10,900 meters, with maximum depths of 10,926, 10,912 and 10,927 meters [5]. The authors then reprocessed the same echoes with five different models of how fast sound travels through the water column. The deepest point moved between 10,914 and 10,932 meters [5]. NOAA lists the deepest point of the ocean at 10,935 meters, and a NOAA expedition page gives 10,916 [6][8]. A sonar measures the travel time of a sound pulse. Turning that time into a depth requires the speed of sound all the way down, and part of the spread among published depths comes from how each team models that speed [5].\n\nEvery depth on this map passes through a similar chain of measurement, estimation and blending. The color bar ends at 10,000 meters, so the Challenger Deep lies just beyond the darkest navy.\n\n## From echo to grid cell\n\nThe picture here is drawn from the GEBCO 2026 Grid, released in April 2026. It is a global grid of 43,200 rows and 86,400 columns, with a value every 15 arc-seconds [1]. That spacing is about 460 meters along the equator (my arithmetic: 15 arc-seconds is 1/240 of a degree). The grid covers land and sea, and this map colors both on one scale.\n\nThe sources differ from region to region. The base is SRTM15+ version 2.8, used largely between 50 degrees south and 60 degrees north. This version draws on SWOT satellite gravity data and machine learning [1]. Gridded bathymetry from the four Seabed 2030 regional centers is blended on top of it [1]. A companion grid called the Type Identifier labels the source of each cell. Some codes mark direct measurements, others mark indirect values, and some are unknown [1].\n\nGEBCO provides the grid as is, from many sources of varying quality and coverage [1]. It notes that some shallow-water areas use vertical datums other than mean sea level [1]. It states that the grid should not be used for navigation or for any other purpose involving safety at sea [1].\n\n## Why satellites fill the gaps\n\nShips map the ocean in narrow strips. A single-beam sounder covers a circle roughly 2 kilometers across at 4,000 meters depth. A multibeam swath is typically about four times the water depth [3]. A 2018 analysis found depth control points in only 18 percent of the cells of the 30 arc-second GEBCO 2014 grid [3]. About 9 percent of the seafloor was then covered by high-resolution multibeam data [3].\n\nSatellite altimeters fill much of the rest. They give a general picture of deep-ocean topography between ship tracks [3]. A 2014 global marine gravity model built from CryoSat-2 and Jason-1 data was twice as accurate as earlier models and revealed thousands of previously uncharted seamounts [4]. The method has limits. Its average resolution is roughly 8 kilometers, about twice the mean ocean depth, which is far coarser than echo sounder data [3]. It also cannot be used where sea ice is present [3]. A smooth patch of floor on this map can therefore be a prediction from gravity, with true relief finer than the picture suggests.\n\n## Where the mapping stands\n\nIn April 2026 the Seabed 2030 project announced that 28.7 percent of the ocean floor, about 104 million square kilometers, had been mapped, with almost 5 million square kilometers added in the previous year [2]. Seabed 2030 aims at a complete seabed map by 2030 [3]. The 2018 plan estimated about 350 ship-years of survey time for the 93 percent of the ocean deeper than 200 meters. That estimate assumed a swath of 3.5 times the water depth and a speed of 7.5 knots [3].\n\nThe multibeam coverage layer of this map draws on the archive of the NOAA National Centers for Environmental Information (NCEI). NCEI and the IHO Data Center for Digital Bathymetry archive depth data acquired by hydrographic, oceanographic and industry vessels, and the data are free to the public [12]. A gap in that coverage means that no multibeam survey in the archive covers the spot. Surveys held elsewhere, or not yet submitted, would not appear. NCEI also lists the multibeam data packages that still await processing [12].\n\n## How to read the blues\n\nThe color bar runs from 0 meters at pale blue-green to 10,000 meters at dark navy. Averaged over the whole ocean, depth is 3,682 meters, according to a calculation that gave a lower volume than earlier estimates. Older studies had undersampled seamounts and ocean ridges [7]. NOAA uses the same 3,682 meter figure [6].\n\nMost of the ocean floor sits in a narrow range of that color bar. By one tabulation, 13.7 percent of the world ocean is shallower than 1,500 meters and 11 percent lies between 1,500 and 3,000 meters. Another 72.6 percent lies between 3,000 and 5,750 meters, and only 2.7 percent is deeper than 5,750 meters [3]. The mid-blue to navy band is therefore the typical ocean floor, and the deepest trenches are thin dark threads against it. A depth read from a color is an estimate. Pale areas near the coasts are the continental shelves.\n\n## Ridges, trenches and the plates behind them\n\nThe largest shapes on the map follow plate boundaries. Mid-ocean ridges form where plates pull apart and molten rock rises to build new crust. This ridge system stretches nearly 65,000 kilometers, with more than 90 percent of the mountain range underwater, and it is the longest mountain range on Earth [9]. The Mid-Atlantic Ridge spreads at about 2 to 5 centimeters per year [9].\n\nTrenches form where one plate dives under another. At the Mariana Trench, the Pacific Plate bends downward beneath the Philippine Sea Plate, and the two have been colliding for more than 50 million years [8]. Large old seamounts on the Pacific Plate reach the trench and make it shallower where they collide with it [8]. Fluids released from the descending plate rise through the overlying plate and build serpentinite mud volcanoes up to 50 kilometers wide and 2,000 meters high [8]. A chain of volcanoes forms about 200 kilometers west of the trench, and only nine of them are tall enough to form islands [8].\n\nThis map can overlay the plates and their boundaries from a published model (PB2002) and recent earthquakes from the USGS or the European-Mediterranean Seismological Centre. Each overlay can be compared with the depth picture.\n\n## Patterns worth following across the map\n\nStart at the Mariana Trench and follow its curve. The Ogasawara Plateau in the north and the Caroline Ridge in the south pin its two ends. The Pacific Plate has rolled back over time and pulled the trench eastward [8]. Behind the trench, spreading vents sit in the back-arc basin at depths of 3,000 to 5,000 meters, in the mid-blue part of the color scale [8].\n\nNext, trace a ridge. The Mid-Atlantic Ridge is one part of the connected ridge system that winds through the world’s ocean basins [9].\n\nIsolated pale dots in the deep blue are seamounts. A satellite gravity model found thousands of previously uncharted seamounts [4], so some of those on this map are predictions awaiting a ship.\n\nFinally, compare the grid with the sampling targets of the Seabed 2030 plan. That plan calls for cells of 100 meters in water down to 1,500 meters, 200 meters from 1,500 to 3,000, 400 meters from 3,000 to 5,750 and 800 meters below that [3]. The 15 arc-second grid is about 460 meters on a side at the equator, which is coarser than the target in water shallower than 5,750 meters and finer than the target below that depth [3]. Fine detail at the coast is the main limit of this picture.\n\n## A sea 134 meters lower\n\nThe shapes on this map are modern, but the coastlines they set were not always where they are now. A reconstruction from about 1,000 sea-level observations found that global sea level fell to about 134 meters below today’s between 29,000 and 21,000 years ago [10]. The same reconstruction finds a rapid fall of about 40 meters in less than 2,000 years at the onset of the glacial maximum, around 30,000 years ago [10]. Deglaciation ran mainly from about 16,500 to 8,200 years ago at an average rate of 12 meters per thousand years, with bursts above 40 millimeters per year around 14,500 years ago [10]. Sea level has been nearly constant since about 2,500 years ago, until the recent rise [10].\n\nMuch of the shallowest pale blue on this map was therefore dry land during the last glacial maximum. Local land movement and the changing load of ice mean the exact drop varied from place to place, so the 134 meter figure is a global value, not a rule for any one coast.\n\n## Depth sets the speed of a tsunami\n\nDepth also governs how waves move. Tsunami speed is the square root of the water depth times gravity, and in 15,000 feet (about 4,570 meters) of water that is about 475 miles per hour, or 765 kilometers per hour [11]. NOAA says such waves can cross an entire ocean in less than a day and slow to roughly 20 to 30 miles per hour (32 to 48 kilometers per hour) near shore [11]. The same page gives a trip from the Aleutian Islands to Hawaii of about five hours [11]. Read as a speed map, the color bar shows pale margins that slow a tsunami and dark basins that carry it fast.\n\n## Practical uses and limits\n\nThis picture suits education and exploration: tracing how a shelf drops into a basin, finding ridges and trenches, judging where mapping is thin. It does not suit navigation, and GEBCO says so plainly [1]. This picture is a still image served as map tiles and is not a live feed. For the depth at a point, use a nautical chart or a survey file from the archive. This map shows the overall shape of the ocean floor.",
+  "numbers": [
+    [
+      "28.7%",
+      "Share of the ocean floor mapped by Seabed 2030 as of April 2026",
+      2
+    ],
+    [
+      "3,682 m",
+      "Mean depth of the world ocean",
+      7
+    ],
+    [
+      "10,914 to 10,932 m",
+      "Spread of Challenger Deep maximum depth under five sound-speed models (2023 survey)",
+      5
+    ],
+    [
+      "65,000 km",
+      "Length of the connected mid-ocean ridge system",
+      9
+    ],
+    [
+      "-134 m",
+      "Global sea level at the last glacial maximum, 29,000 to 21,000 years ago",
+      10
+    ],
+    [
+      "765 km/h",
+      "Tsunami speed in about 4,570 m of water",
+      11
+    ]
+  ],
+  "faq": [
+    [
+      "Why do sources give different depths for the Challenger Deep?",
+      "Sonar depth depends on a model of sound speed through the whole water column. A 2023 survey found maximum depths between 10,914 and 10,932 meters just by changing that model, and NOAA pages list 10,916 and 10,935 meters."
+    ],
+    [
+      "How much of the ocean floor has been mapped?",
+      "The Seabed 2030 project announced in April 2026 that 28.7 percent of the ocean floor had been mapped, about 104 million square kilometers. Much of the rest in the GEBCO grid is predicted from satellite gravity or interpolated."
+    ],
+    [
+      "What is the GEBCO grid made of?",
+      "A base grid called SRTM15+ forms the foundation, and Seabed 2030 regional grids built mostly from multibeam data are blended on top. A companion grid labels each cell as measured or predicted."
+    ],
+    [
+      "How big is one grid cell?",
+      "The grid has a value every 15 arc-seconds, about 460 meters along the equator. Cells get narrower east to west toward the poles."
+    ],
+    [
+      "How fast does a tsunami cross the deep ocean?",
+      "Speed equals the square root of depth times gravity. NOAA gives about 475 miles per hour (765 kilometers per hour) in 15,000 feet of water, slowing to 20 to 30 miles per hour near shore."
+    ],
+    [
+      "Was the sea once lower than today?",
+      "Yes. A global reconstruction puts sea level about 134 meters below today’s between 29,000 and 21,000 years ago, and shallow shelves were then dry land."
+    ],
+    [
+      "Does coverage on the multibeam survey layer mean the floor is fully mapped?",
+      "It means a multibeam survey in the NOAA NCEI archive covers that area. Gaps may still be surveyed by data held elsewhere or not yet submitted."
+    ],
+    [
+      "Can I plan a voyage with this map?",
+      "No. GEBCO states that its grid should not be used for navigation or for any other purpose involving safety at sea. Use official nautical charts."
+    ]
+  ],
+  "sources": [
+    {
+      "title": "GEBCO_2026 Grid",
+      "publisher": "GEBCO (IHO and IOC UNESCO), Nippon Foundation-GEBCO Seabed 2030 Project",
+      "year": 2026,
+      "url": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid"
+    },
+    {
+      "title": "Global seabed mapping reaches new milestone as five million square kilometres added in a year",
+      "publisher": "International Hydrographic Organization",
+      "year": 2026,
+      "url": "https://iho.int/en/global-seabed-mapping-reaches-new-milestone-as-five-million-square-kilometres-added-in-a-year"
+    },
+    {
+      "title": "The Nippon Foundation-GEBCO Seabed 2030 Project: The Quest to See the World’s Oceans Completely Mapped by 2030",
+      "publisher": "Mayer L, Jakobsson M, Allen G, et al. Geosciences",
+      "year": 2018,
+      "url": "https://doi.org/10.3390/geosciences8020063"
+    },
+    {
+      "title": "New global marine gravity model from CryoSat-2 and Jason-1 reveals buried tectonic structure",
+      "publisher": "Sandwell DT, Müller RD, Smith WHF, Garcia E, Francis R. Science",
+      "year": 2014,
+      "url": "https://doi.org/10.1126/science.1258213"
+    },
+    {
+      "title": "Full-ocean-depth EM124 mapping of the Challenger Deep by R/V Hakuho-maru and depth-estimate sensitivity tests",
+      "publisher": "Fujii M, Tamura C, Ohara Y, Okino K. Scientific Data",
+      "year": 2026,
+      "url": "https://doi.org/10.1038/s41597-026-08267-z"
+    },
+    {
+      "title": "How deep is the ocean?",
+      "publisher": "NOAA National Ocean Service",
+      "url": "https://oceanservice.noaa.gov/facts/oceandepth.html"
+    },
+    {
+      "title": "The volume of Earth’s ocean",
+      "publisher": "Charette MA, Smith WHF. Oceanography",
+      "year": 2010,
+      "url": "https://doi.org/10.5670/oceanog.2010.51"
+    },
+    {
+      "title": "2016 Deepwater Exploration of the Marianas: the geology of the Mariana convergent plate region",
+      "publisher": "NOAA Office of Ocean Exploration and Research",
+      "year": 2016,
+      "url": "https://archive.oceanexplorer.noaa.gov/okeanos/explorations/ex1605/background/geology/welcome.html"
+    },
+    {
+      "title": "What is a mid-ocean ridge?",
+      "publisher": "NOAA Ocean Exploration",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/"
+    },
+    {
+      "title": "Sea level and global ice volumes from the Last Glacial Maximum to the Holocene",
+      "publisher": "Lambeck K, Rouby H, Purcell A, Sun Y, Sambridge M. PNAS",
+      "year": 2014,
+      "url": "https://doi.org/10.1073/pnas.1411762111"
+    },
+    {
+      "title": "Tsunami frequently asked questions",
+      "publisher": "NOAA National Tsunami Warning Center",
+      "url": "https://www.tsunami.gov/?page=tsunamiFAQ"
+    },
+    {
+      "title": "Seafloor mapping",
+      "publisher": "NOAA National Centers for Environmental Information",
+      "url": "https://www.ncei.noaa.gov/products/seafloor-mapping"
+    }
+  ]
+}
