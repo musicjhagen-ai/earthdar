@@ -1,65 +1,6 @@
 {
- "headline": "Minus 89 °C at Vostok, and Colder Still at the Snow Surface",
- "dek": "The physics of the coldest air on the planet, from a ten-day slide at Vostok to hollows two meters deep, and how to read a live list of the coldest places.",
- "about": "At 02:45 UT on 21 July 1983, a thermometer at Vostok Station on the Antarctic plateau read minus 89.2 °C (minus 128.6 °F). It remains the lowest air temperature ever recorded at the surface of the Earth [2]. The station sits at 3,420 meters above sea level [1]. The reading came at the end of a slide. Turner and colleagues found that the temperature fell by more than 30 kelvin over about ten days along a near-linear path [2]. Cold at this scale builds up over days. This page tracks where that process is running now.\n\n## Ten days of falling at Vostok\n\nThe Vostok study lists five conditions that came together [2]. The core of the midtropospheric vortex was at a near-record low temperature. Its center moved close to the station. An almost circular flow persisted for a week, so very little warm air arrived from lower latitudes. Surface winds were low for the location. No cloud or diamond dust was reported for a week, so heat could escape to space as longwave radiation [2]. The authors estimated that a longer period of isolation could have taken the surface at Vostok to around minus 96 °C. They noted that Dome Argus, a higher site, is typically 5 to 6 kelvin colder than Vostok [2].\n\nThe study is the first detailed analysis of the event, built from reanalysis fields, in situ observations and satellite imagery [2]. Its main lesson is that winter temperatures at Vostok vary widely from day to day and from year to year. They respond strongly to intrusions of maritime air as Rossby wave activity changes around the continent [2]. The record fell after a near-linear cooling that began close to mean July temperatures [2]. A record of this kind therefore needs a run of favorable weather as well as a high, dry site.\n\n## Colder than the record, measured from orbit\n\nSatellites offer a second record. Scambos and colleagues examined wintertime thermal-infrared data from the MODIS instruments, with Landsat 8 for sharper detail [3]. They found sites near the East Antarctic ice divide where clear-sky snow surface temperatures fall below minus 90 °C. About 100 sites reached minimum surface values near minus 98 °C in the winters of 2004 to 2016 [3]. A snow surface is not the air above it. By comparing surface values with nearby weather stations, the authors inferred that a minus 98 °C surface goes with a 2-meter air temperature of about minus 94 °C, plus or minus 4 [3]. That estimate is below the Vostok record. It comes from satellite data and an inference, with no thermometer behind it, so it counts as a surface temperature and not an official air reading.\n\n## Hollows two meters deep\n\nThe coldest sites are small. Scambos and colleagues found them in topographic basins about 2 meters deep and less than 200 square kilometers in area, at elevations above 3,800 meters [3]. Landsat 8 thermal data and elevation data show gradients near these depressions of about 6 °C per kilometer horizontally and about 4 °C per meter vertically [3]. The authors describe a conceptual model of radiative surface cooling that produces an extreme inversion layer. Cold air then pools in the shallow high-elevation basins, and the cooling is moderated by clear-air downwelling radiation and by heat from subsurface snow [3].\n\nUltracold events correlate with a strong polar vortex circulation [3]. That pattern matches the nearly circular flow in the Vostok study [2]. Satellites and thermometers agree on the ingredients: a high plateau, a long polar night, clear and dry air, and calm winds.\n\n## Where the Northern Hemisphere keeps its records\n\nIn the Northern Hemisphere the lowest official reading comes from Greenland. The WMO recognized minus 69.6 °C (minus 93.3 °F) at the Klinck automatic weather station on the ice sheet, at 3,105 meters near the topographic summit, on 22 December 1991 [4]. A WMO evaluation committee of polar science and climate experts from Denmark, Spain, the United Kingdom and the United States traced the original scientists and analyzed the equipment, observation practices and weather situation. It unanimously recommended accepting the reading, and the assessment was published on 23 September 2020 [4]. The station operated for only about two years in the early 1990s [4]. The reading replaced an earlier record of minus 67.8 °C, set at Verkhoyansk in Russia in February 1892 and at Oymyakon, also in Russia, in January 1933 [4]. All three are winter values. The record holder is an automatic station on an ice sheet, which shows how thin direct measurement is where the cold is greatest.\n\nVerkhoyansk also appears at the other end of the scale. It recorded 38 °C on 20 June 2020 during a Siberian heat wave. The WMO said at the time that it was verifying whether the reading would be a new record high north of the Arctic Circle [4]. More than 100 kelvin separate that reading from the town’s minus 67.8 °C.\n\n## Two lists on one page\n\nThis page ranks the ten coldest places in two ways. The model list reads the NOAA GFS forecast field for 2-meter air temperature at the current hour, on a 0.25 degree grid of about 25 km, for land points only. The GFS forecast model itself runs at about 13 km and issues output hourly for the first 120 hours [8]. The lists use the field for the current hour. Each place is listed with the model value and the model’s terrain height. The station list reads airport weather reports (METARs) from the past 100 minutes, from a network of about 5,000 reporting stations. Both lists are rebuilt hourly and hold at most ten entries. Places must lie at least 500 km apart in the model list and 300 km apart in the station list, so that one cold plateau does not fill every row. Station readings below minus 80 °C or above 62 °C are discarded as errors. Place names come from GeoNames. A station entry gives its reading, the dew point, the station identifier, its elevation and how long ago it reported.\n\nThe separation rule shapes the list. Without it, ten adjacent grid cells of the Antarctic plateau could fill all ten rows. With it, the list becomes a short tour of cold places around the world, such as the Antarctic plateau, the Greenland ice sheet, Siberian basins and the Canadian North. The list changes with the seasons, as the winter dates of the records above suggest [2][4].\n\n## Where forecast models run warm\n\nCold and calm conditions are a hard case for forecast models. A technical memorandum from the European Centre for Medium-Range Weather Forecasts found a winter warm bias over Antarctica at the surface, and to a lesser extent at 2 meters [5]. It traces the bias mainly to underestimated strong radiative cooling events, which it attributes to too strong land-atmosphere coupling over glaciers [5]. Reducing the thermally active depth of the snow cooled the continent by about 1 kelvin on average. Lowering the roughness lengths added roughly another 1 kelvin in stand-alone runs [5]. That study concerns a different model from the GFS behind this page, so it gives no measured error for these numbers. The memorandum focuses on polar night conditions [5]. It does suggest where to expect trouble. Sharp, short cold events in hollows and over snow are the situations in which a smooth 25 km cell is likely to read too warm.\n\nThe model list is therefore an estimate, and a real thermometer can read a few degrees above or below it. The station list has the opposite weakness. Its readings come from thermometers, but the network includes none in most of Antarctica or Siberia. Its top ten is usually a list of the coldest places that have an airport.\n\n## From a number to a decision\n\nA reading like minus 40 on this page affects anyone who works or travels there. The National Weather Service gives an example: 0 °F with a 15 mph wind produces a wind chill of minus 19 °F, at which exposed skin can freeze in about 30 minutes [7]. The NWS wind chill is defined only for air at or below 50 °F and winds above 3 mph [7]. Frostbite requires an air temperature below freezing, and bright sunshine may raise the wind chill by 10 to 18 °F [7]. Wind chill applies to people and animals only. Objects cool to the air temperature and no lower [7]. The index assumes no sun, such as a clear night sky, and it describes heat loss from exposed skin due to wind and cold [7].\n\nCold also matters for public health at far milder temperatures. A study of 74,225,200 deaths in 384 locations in 13 countries attributed 7.29 percent of deaths to cold and 0.42 percent to heat. Moderate cold alone accounted for 6.66 percent [6]. Temperatures away from the optimum were responsible for about 7.71 percent of mortality in all, and the authors concluded that most of that burden came from cold [6].\n\n## How to use the page\n\nStart with the station list for measured readings and with the model list to see where the cold is. If the two lists agree in a region, the number is more likely to be sound. If a station is much colder than the model cell around it on a still night, a hollow or a basin is a likely cause. Cold air pools in shallow basins of that kind [3]. If the model is colder than every nearby station, check the terrain height on the readout. A mountaintop and a basin floor are different places. Model values come with the model’s terrain height, and station values come with the station’s elevation. A forecast value, however low, is not an official record. The WMO accepts or rejects extremes through a separate committee and review process [4]. The coldest single model cell is not necessarily where a thermometer would read the lowest.",
- "numbers": [
-  [
-   "-89.2 °C",
-   "Lowest air temperature recorded, Vostok Station, 21 July 1983",
-   2
-  ],
-  [
-   "-69.6 °C",
-   "Northern Hemisphere record, Klinck station, Greenland, 22 Dec 1991",
-   4
-  ],
-  [
-   "-98 °C",
-   "Minimum snow surface temperature seen by satellites in East Antarctica",
-   3
-  ],
-  [
-   "2 m",
-   "Depth of the shallow basins where the coldest surfaces occur",
-   3
-  ],
-  [
-   "3,420 m",
-   "Elevation of Vostok Station, site of the lowest recorded air temperature",
-   1
-  ],
-  [
-   "30 minutes",
-   "Time for exposed skin to freeze at 0 °F with a 15 mph wind",
-   7
-  ]
- ],
- "faq": [
-  [
-   "Why does the page have a model list and a station list?",
-   "The model covers every land point, including ice sheets with no weather stations. The station list shows real thermometer readings but only where airports and networks exist. Comparing them shows where the model may be wrong."
-  ],
-  [
-   "What is the coldest temperature recorded outside Antarctica?",
-   "Minus 69.6 °C at the Klinck station on the Greenland ice sheet on 22 December 1991, recognized by the WMO in 2020 as the Northern Hemisphere record. It replaced minus 67.8 °C, recorded at Verkhoyansk in 1892 and at Oymyakon in 1933."
-  ],
-  [
-   "Is minus 98 °C the coldest temperature ever recorded?",
-   "No. The official air-temperature record is minus 89.2 °C. The minus 98 °C figure is a satellite measurement of the snow surface, which is colder than the air above it."
-  ],
-  [
-   "How cold can it get on Earth?",
-   "The authors of the Vostok study estimated that a longer isolation could have taken its surface to about minus 96 °C. Satellites have measured snow surface temperatures near minus 98 °C, and clear-air downwelling radiation and heat from subsurface snow moderate the cooling."
-  ],
-  [
-   "Why is Antarctica colder than the Arctic?",
-   "Its coldest sites lie above 3,800 meters on the East Antarctic ice plateau. In winter under clear skies, the snow there loses heat by radiation to space, as the Vostok and satellite studies describe."
-  ],
-  [
-   "Can the model list be wrong by several degrees?",
-   "Yes. It is a forecast average for a 25 km cell. Small hollows can be much colder than the cell, and models can run too warm in strong radiative cooling."
-  ]
- ],
+ "headline": "How we find the coldest place on Earth right now",
+ "about": "To get extremely cold air you need a place with very little sunlight, a surface of clean white snow, and a long, still night. The high middle of Antarctica has all of those at once, and its winter night goes on for months. The ice there is about two miles thick, so the surface is as high as a mountain, and the thin, dry air above it lets the warmth escape straight into space.\n\nThat’s where the coldest air temperature ever measured was recorded. In July of 1983, a thermometer at a research station called Vostok read minus 128.6 degrees Fahrenheit, which is minus 89.2 Celsius. Satellites have since spotted small hollows in the ice where the snow itself gets even colder, but they’re measuring the surface, so it doesn’t count as an air temperature record.\n\nThis page looks for the coldest place right now and updates every hour. One list is made from thermometers at weather stations. The other comes from a computer forecast that covers all of the land in the world, including the many places with no station. The two can disagree quite a bit, because very cold air is difficult to forecast and the coldest spots rarely have anyone there to measure them.\n\nYou’ll see the answer move around during the year. In the middle of the year it’s nearly always Antarctica. When summer comes to the south, places such as Greenland and Siberia begin to take over.\n\nWe only allow one spot from each area, since otherwise all ten would be neighbors on the same sheet of ice.\n\nIf you’re somewhere cold yourself, keep an eye on the wind as well as the temperature. Moving air carries heat away from your body much faster than still air does. At zero degrees Fahrenheit with a 15 mile per hour wind, bare skin can freeze in about half an hour.",
  "sources": [
   {
    "title": "World Meteorological Organization Archive of Weather and Climate Extremes: table of records",
@@ -84,18 +25,6 @@
    "publisher": "World Meteorological Organization",
    "year": 2020,
    "url": "https://wmo.int/media/news/wmo-verifies-696degc-greenland-temperature-northern-hemisphere-record"
-  },
-  {
-   "title": "Understanding the ECMWF winter surface temperature biases over Antarctica (Dutra et al.)",
-   "publisher": "ECMWF Technical Memorandum 762",
-   "year": 2015,
-   "url": "https://www.ecmwf.int/node/15262"
-  },
-  {
-   "title": "Mortality risk attributable to high and low ambient temperature: a multicountry observational study (Gasparrini et al.)",
-   "publisher": "The Lancet",
-   "year": 2015,
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4521077"
   },
   {
    "title": "Wind chill chart and frostbite guidance",

@@ -1,75 +1,11 @@
 {
- "headline": "Measuring the Fastest Wind on Earth",
- "dek": "The world gust record, an Antarctic coast with a mean wind near 20 meters per second, and how averaging time changes any ranking of windy places.",
- "about": "On 10 April 1996, a heavy-duty three-cup anemometer mounted 10 meters above the ground on Barrow Island, off the northwest coast of Australia, recorded a three-second gust of 113.2 meters per second. That equals 408 kilometers per hour or 253 miles per hour [1]. The island sits at 64 meters elevation, and the storm passing over it was Tropical Cyclone Olivia [1]. A World Meteorological Organization evaluation committee reviewed the data, and the WMO archive lists the formal review in 2012 [1][2]. The gust displaced the previous extreme of 103.3 meters per second, measured at the Mount Washington Observatory in New Hampshire in 1934 [2].\n\nThe paper that documented the gust adds a caution that applies to any ranking of windy places. The record does not imply that Olivia is the most intense cyclone recorded [2]. A gust is a short, local peak. The wind at a place on a given day depends on which kind of number is compared, where the instrument stands and what the storm does next to it. This page ranks the windiest places on Earth hour by hour, so those distinctions decide how the list should be read.\n\n## A summit, a pitot tube and a layer of ice\n\nThe earlier record came from Mount Washington, where observers measured a wind speed of 231 miles per hour on 12 April 1934 [3]. That is about 372 kilometers per hour, or 103.3 meters per second. The Mount Washington Observatory calls it the fastest wind speed ever recorded by a staffed weather station [3]. The reading came from a custom heated pitot anemometer known as Heated No. 2 [3]. The observatory says no commercially available instrument could survive a Mount Washington winter, and it has kept improving its own heated designs [3].\n\nExtreme wind records are rare because the instrument has to survive the wind it measures and stay in calibration afterward. A WMO evaluation committee judged the Barrow Island data valid [1][2]. A record of this kind belongs to the windiest place anyone happened to measure. A windier place may exist where nothing was recording.\n\n## Three ways of being windy\n\nA reported wind speed depends on its averaging time. The WMO guide to surface wind measurement uses a 10 meter height over open flat ground. It treats 10-minute averages as standard for forecasting and names the 3-second peak as the routine gust [4]. National services differ. The United States codes the wind in an airport report as a 2-minute average and evaluates gusts over the most recent 10 minutes [5]. The National Hurricane Center speaks of a cyclone’s maximum sustained winds, a different quantity again [6].\n\nThe gap can be large. A gust is always at least as high as the average it rides on. A cyclone’s record gust also differs from its intensity. Hurricane Patricia in October 2015 was analyzed at a peak of 185 knots, about 343 kilometers per hour [6]. That made it the strongest hurricane on record in the eastern North Pacific, and in the eastern North Pacific and North Atlantic combined [6]. Aircraft measured 182 knots at the surface with a stepped-frequency microwave radiometer and 192 knots at flight level [6]. Surface radiometer winds of comparable value have been measured only once before, in Supertyphoon Megi in 2010 [6]. The hurricane center notes that records of the most intense eastern North Pacific hurricanes are particularly uncertain before 1988 [6].\n\nThe 185 knots rests on several kinds of evidence. Radiometer data from both flights were reprocessed. The peak on the NOAA flight came out at 180 knots, up from 166 reported operationally [6]. The analyzed peak of 185 knots adds a small step because the satellite signature kept organizing between the two flights [6]. A famous storm’s top speed is an estimate. Here the reprocessing moved the measured peak by about 8 percent [6]. Sustained values like these are lower than the Barrow Island gust and measure a different thing from a three-second peak at a pole.\n\nThe Barrow Island authors draw a practical conclusion: extreme gusts well above the typical gusts quoted on the intensity scale are possible, particularly in category 4 and 5 cyclones [2]. A design number taken from an average will not cover them.\n\nThe lists under this map label what they rank. For the land and sea lists, the speed is the model’s average wind at 10 meters for the current hour, with the model’s gust shown next to it. For the stations list, the speed is a report from an airport weather station, with the gust when the station gave one.\n\n## How the three lists are built\n\nThe land and sea lists come from the NOAA Global Forecast System, a model run four times a day [7]. The builder uses its 0.25-degree grid, about 25 kilometers at the equator. It takes the model’s current-hour wind and ranks the squares. Each square is a model estimate for an area of about 25 by 25 kilometers. One big storm could fill a list with ten neighboring squares, so no two entries on the land list are closer than 500 kilometers. The sea list uses 700 kilometers, and the station list spaces entries by 300 kilometers.\n\nThe stations list uses airport weather reports from about the last 100 minutes. Each carries the average wind and, if the observer reported one, the gust. These reports code speed in whole knots, so a value cannot be finer than about 1.9 kilometers per hour [5]. A report that has only a gust is ranked by the gust. Airports are not spread evenly, so a windy remote island or ridge with no instrument cannot appear. The land list can show a spot that no station covers, while the stations list contains only what an instrument measured. The two lists answer different questions.\n\nEverything rebuilds every hour. A storm that moves can change the number one place within a day.\n\n## The belt where nothing gets in the way\n\nOver the Southern Ocean between about 40 and 60 degrees south, the lines of latitude run around the planet through open water. A 2021 analysis in the Journal of Climate examined Southern Ocean winds [8]. Its leading pattern of wind variability accounts for 72 percent of the total variance. That pattern is highly correlated with the Southern Annular Mode. The authors say this reflects the mode’s role in driving cyclone intensity and, in turn, extreme westerly winds [8].\n\nSouthern Ocean winds are hard to observe, and the wind products disagree. The same study compared four of them over periods between 1978 and 2017. ERA5, a reanalysis, and the MetOp-A satellite scatterometer product have tails that rarely exceed 30 meters per second in the zonal direction [8]. Two others, CCMPv2 and the RSS scatterometer product, show eastward or westward winds above 25 meters per second about 30 to 100 times more often than ERA5 does [8]. The size of the extremes depends on the dataset. The products also cover different periods. ERA5 runs from 1979 to 2017 and CCMPv2 from 1978 to 2017, while the two scatterometer products cover only 2007 to 2016 [8].\n\nSatellite scatterometers are radars that read the centimeter-scale ripples, called capillary waves, which the wind raises on the sea surface [8]. The authors point out that few observations of extreme winds under cyclones, and gaps in knowledge of air-sea coupling under severe conditions, make biases potentially largest where the winds are strongest [8]. These winds matter beyond shipping. Buoy observations suggest that a few episodic wind extremes of roughly 12 meters per second or more each year account for most of the deepening of the ocean’s surface mixed layer there [8]. The strongest sea winds are therefore also the ones the products know least. A forecast model such as the GFS adds its own smoothing. Treat a sea value near 30 meters per second as a sign of a severe storm. The exact speed is uncertain.\n\n## Ice that pours downhill\n\nPersistent wind of a different kind blows at the coast of Adélie Land in East Antarctica, between 140 and 144 degrees east. Hourly records from Douglas Mawson’s expedition at Cape Denison, together with automatic weather stations, show an annual mean wind of approximately 20 meters per second, or about 72 kilometers per hour [9]. The authors describe the intensity of this wind regime as unsurpassed for stations at sea level [9]. The wind blows from nearly the same direction almost constantly. From June to August the mean is about 60 percent stronger than from December to February [9].\n\nThese are katabatic winds. Air above the high ice sheet cools, grows dense and flows downhill. The authors propose that confluent channeling of the drainage flows upwind of Adélie Land concentrates it [9]. Persistence marks this wind: a high average that barely changes direction, with no single peak to point to.\n\n## Reading the list well\n\nLook at the gap between the average and the gust. A small gap, say 22 against 28 meters per second, points to a steady flow, while a large gap points to turbulent air. Look at the elevation on the land list, which tells a summit or an ice plateau from a coast. Then check the time: the sea list at a single hour is a snapshot of where storms sit now.\n\nUse the page as a pointer. If the top of a list is a storm, open the wind map to see its structure. If it is a station, check that station’s own record. If a remote square leads and no station is nearby, treat the number as an estimate.\n\n## The records, side by side\n\nTwo numbers frame this page. The largest gust measured by an instrument is 113.2 meters per second (113.3 in the paper that documented it), held by Barrow Island since 1996 and reviewed by the WMO [1][2]. The strongest sustained wind known at a sea-level station is the coast near Cape Denison, with a yearly mean of about 20 meters per second [9]. A live list is a snapshot of where the wind is strongest this hour. Read its entries against those two benchmarks, and check the station type before comparing any two numbers.",
- "numbers": [
-  [
-   "408 km/h",
-   "World record surface gust: Barrow Island, Australia, 10 April 1996 (113.2 m/s)",
-   1
-  ],
-  [
-   "103.3 m/s",
-   "Mount Washington gust of April 1934, the record until 1996",
-   2
-  ],
-  [
-   "~20 m/s",
-   "Annual mean wind on the Adélie Land coast, Antarctica",
-   9
-  ],
-  [
-   "185 kt",
-   "Peak intensity of Hurricane Patricia, 2015, eastern Pacific record",
-   6
-  ],
-  [
-   "30 to 100x",
-   "How much more often two Southern Ocean wind products show 25 m/s winds than ERA5",
-   8
-  ]
- ],
- "faq": [
-  [
-   "Is the record gust the fastest wind a person ever felt?",
-   "It is the fastest gust measured by a surface weather instrument and reviewed by the WMO. Speeds estimated from radar or damage are a separate kind of evidence."
-  ],
-  [
-   "Why is Antarctica so windy at the coast?",
-   "Cold, dense air flows downhill off the ice sheet and is channeled toward the coast, giving winds that blow from nearly one direction almost all the time."
-  ],
-  [
-   "Why can the sea list show higher winds than the stations list?",
-   "The open sea has few weather stations. The sea list is a model estimate in places where no instrument is present."
-  ],
-  [
-   "Does a hurricane produce the strongest winds?",
-   "Hurricanes produce some of the strongest winds, with Patricia at 185 knots in 2015, but a gust record and a cyclone’s sustained intensity are different measures."
-  ],
-  [
-   "Why are the 10 places so far apart?",
-   "To avoid ten squares of the same storm, the lists keep entries at least 300 to 700 kilometers apart, so each one is a separate region."
-  ],
-  [
-   "What height is the wind measured at?",
-   "The standard is 10 meters above open, flat ground. Wind on a summit or a tall tower can be different."
-  ],
-  [
-   "How quickly does the list change?",
-   "It rebuilds every hour, and storms move, so the top place can change within a day."
-  ]
- ],
+ "headline": "How we find the windiest place on Earth right now",
+ "about": "If you wanted to stand in the windiest place on Earth, you would usually have to get wet. The strongest winds tend to be out at sea, because there are no hills or trees or buildings to slow the air down. The ocean that circles Antarctica is especially rough, since the wind can travel all the way around the world there without running into much land.\n\nThat’s why this page keeps separate lists for land and sea. Both come from a computer forecast that covers the whole planet. There’s a third list made only from weather stations, where an instrument has measured the wind, and it’s a good one to look at if you’d like to know what somebody felt in the past hour or two. All three are refreshed every hour.\n\nIt also helps to know that there are two ways to describe a windy day. One is the steady wind, which is an average over several minutes. The other is the gust, which lasts only a few seconds and can be much stronger. When you hear about a record in the news, it’s nearly always a gust.\n\nThe strongest gust ever measured outside a tornado was 253 miles per hour. It happened on Barrow Island in Australia while a powerful cyclone passed over in 1996. Before that, the record had belonged for more than sixty years to Mount Washington in New Hampshire, where a small crew on the summit measured 231 miles per hour in 1934.\n\nOn land, some of the steadiest strong winds blow along the coast of Antarctica. The air over the high ice gets so cold and heavy that it slides downhill toward the sea, almost like water running off a roof.\n\nThe place at the top of the list will usually change within a few hours as storms move along. If one spot stays there for days, there’s a good chance that a very large storm is parked nearby, and it’s worth opening the wind map to have a look at it.",
  "sources": [
   {
    "title": "Maximum surface wind gust (3-second): 113.2 m/s, Barrow Island, Australia",
    "publisher": "WMO Archive of Weather and Climate Extremes",
    "url": "https://wmo.int/asu-map?map=Wind_028"
-  },
-  {
-   "title": "Documentation and verification of the world extreme wind gust record: 113.3 m/s on Barrow Island, Australia, during passage of Tropical Cyclone Olivia",
-   "publisher": "Courtney et al., Australian Meteorological and Oceanographic Journal 62",
-   "year": 2012,
-   "url": "https://doi.org/10.22499/2.6201.001"
   },
   {
    "title": "The Big Wind, April 12, 1934",
@@ -84,26 +20,9 @@
    "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_5_en_MR_tc.pdf"
   },
   {
-   "title": "Aviation Weather Data (METAR wind coding)",
-   "publisher": "NOAA Aviation Weather Center",
-   "url": "https://www.aviationweather.gov/help/data/"
-  },
-  {
-   "title": "Tropical Cyclone Report: Hurricane Patricia (EP202015)",
-   "publisher": "Kimberlain, Blake and Cangialosi, NOAA National Hurricane Center",
-   "year": 2016,
-   "url": "https://www.nhc.noaa.gov/data/tcr/EP202015_Patricia.pdf"
-  },
-  {
    "title": "Global Forecast System (GFS)",
    "publisher": "NOAA NCEP Environmental Modeling Center",
    "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
-  },
-  {
-   "title": "Time-varying empirical probability densities of Southern Ocean surface winds: linking the leading mode to SAM and quantifying wind product differences",
-   "publisher": "Hell, Cornuelle, Gille and Lutsko, Journal of Climate 34",
-   "year": 2021,
-   "url": "https://doi.org/10.1175/JCLI-D-20-0629.1"
   },
   {
    "title": "A re-examination of the winds of Adélie Land, Antarctica",

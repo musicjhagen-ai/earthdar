@@ -40,7 +40,7 @@
   "d": "2026-12-21"
  },
  "radar.html": {
-  "h": "8de4ae373042",
+  "h": "5921b8f62eea",
   "d": "2026-12-21"
  },
  "hd-radar.html": {
@@ -52,7 +52,7 @@
   "d": "2026-12-08"
  },
  "satellite.html": {
-  "h": "2b44d4bb5407",
+  "h": "c0de2282ef05",
   "d": "2026-12-21"
  },
  "infrared-satellite.html": {
@@ -60,11 +60,11 @@
   "d": "2026-12-13"
  },
  "wind.html": {
-  "h": "023a1f2de05e",
+  "h": "e9b00e599494",
   "d": "2026-12-21"
  },
  "temperature.html": {
-  "h": "4414465e5506",
+  "h": "7468c1d9fcdd",
   "d": "2026-12-21"
  },
  "rain-forecast.html": {
@@ -72,15 +72,15 @@
   "d": "2026-12-13"
  },
  "snow.html": {
-  "h": "23f3ce096be4",
+  "h": "a09104935d6e",
   "d": "2026-12-21"
  },
  "clouds.html": {
-  "h": "2e7897f555bd",
+  "h": "3ef4d2822116",
   "d": "2026-12-21"
  },
  "pressure.html": {
-  "h": "787c6aaffcd4",
+  "h": "8ecb103052c2",
   "d": "2026-12-21"
  },
  "humidity.html": {
@@ -88,7 +88,7 @@
   "d": "2026-12-13"
  },
  "fog-visibility.html": {
-  "h": "b5085931c238",
+  "h": "a9ea0df2a4d3",
   "d": "2026-12-21"
  },
  "thunderstorm-risk.html": {
@@ -100,7 +100,7 @@
   "d": "2026-12-13"
  },
  "jet-stream.html": {
-  "h": "43d7cdd93217",
+  "h": "c8996c0eefcb",
   "d": "2026-12-21"
  },
  "snow-level.html": {
@@ -128,15 +128,15 @@
   "d": "2026-12-10"
  },
  "earthquakes.html": {
-  "h": "9ce4405e346a",
+  "h": "dd69e824a876",
   "d": "2026-12-21"
  },
  "hurricanes.html": {
-  "h": "c507ee09fe4f",
+  "h": "c89e5ef5fd54",
   "d": "2026-12-21"
  },
  "wildfires.html": {
-  "h": "3148c28e4380",
+  "h": "7c780b9a37fc",
   "d": "2026-12-21"
  },
  "volcanoes.html": {
@@ -156,7 +156,7 @@
   "d": "2026-12-10"
  },
  "floods.html": {
-  "h": "e44429f69e4f",
+  "h": "fec3fa4a329c",
   "d": "2026-12-21"
  },
  "heat-stress.html": {
@@ -192,15 +192,15 @@
   "d": "2026-12-13"
  },
  "iss-tracker.html": {
-  "h": "64de798a7c4f",
+  "h": "7e40cb60c8f9",
   "d": "2026-12-21"
  },
  "aurora.html": {
-  "h": "b2791667782a",
+  "h": "0413371bff75",
   "d": "2026-12-21"
  },
  "day-night.html": {
-  "h": "1971554b01bf",
+  "h": "f56adf8a0965",
   "d": "2026-12-21"
  },
  "stargazing.html": {
@@ -212,7 +212,7 @@
   "d": "2026-12-13"
  },
  "air-quality.html": {
-  "h": "b15cacd2f7d8",
+  "h": "ad7740e45e9d",
   "d": "2026-12-21"
  },
  "smoke-and-dust.html": {
@@ -232,7 +232,7 @@
   "d": "2026-12-13"
  },
  "tropo-ducting.html": {
-  "h": "95cbb1ca7500",
+  "h": "762cc80199e3",
   "d": "2026-12-21"
  },
  "ground-stations.html": {
@@ -1692,11 +1692,11 @@
   "d": "2026-12-13"
  },
  "meteor-showers.html": {
-  "h": "9f679b84d836",
+  "h": "4a5a1afd9062",
   "d": "2026-12-21"
  },
  "waves.html": {
-  "h": "82102e21dba4",
+  "h": "c77a1ad3509d",
   "d": "2026-12-21"
  },
  "swell.html": {
@@ -1768,7 +1768,7 @@
   "d": "2026-12-13"
  },
  "elevation.html": {
-  "h": "db976f50c526",
+  "h": "a486de965ad5",
   "d": "2026-12-21"
  },
  "tectonic-plates.html": {
@@ -1956,15 +1956,15 @@
   "d": "2026-12-13"
  },
  "moon-phase.html": {
-  "h": "790655432970",
+  "h": "7a0a5303d236",
   "d": "2026-12-21"
  },
  "solar-system.html": {
-  "h": "5daa5115c47a",
+  "h": "ff90a551f251",
   "d": "2026-12-21"
  },
  "star-map.html": {
-  "h": "ac9ac1d9ea5e",
+  "h": "3524b7daab9e",
   "d": "2026-12-21"
  },
  "northern-lights.html": {
@@ -2700,15 +2700,15 @@
   "d": "2026-12-13"
  },
  "hottest-place-on-earth.html": {
-  "h": "3731e7a31351",
+  "h": "010c7bca4beb",
   "d": "2026-12-21"
  },
  "coldest-place-on-earth.html": {
-  "h": "342f98a755f9",
+  "h": "932e8fcff90a",
   "d": "2026-12-21"
  },
  "windiest-place-on-earth.html": {
-  "h": "10667d4ad83a",
+  "h": "53a81227e8a3",
   "d": "2026-12-21"
  },
  "rainiest-place-on-earth.html": {
@@ -2732,11 +2732,11 @@
   "d": "2026-12-13"
  },
  "satellite-passes.html": {
-  "h": "d33cb33a3d29",
+  "h": "78809c832802",
   "d": "2026-12-21"
  },
  "starlink-train.html": {
-  "h": "29da25d22d7b",
+  "h": "c88ca1fdd6ed",
   "d": "2026-12-21"
  },
  "satellite-passes/new-york-city.html": {
@@ -22164,7 +22164,7 @@
   "d": "2026-12-13"
  },
  "seafloor-depth.html": {
-  "h": "a2f9e0b6c088",
+  "h": "1da7e82dc664",
   "d": "2026-12-21"
  },
  "seafloor-surveys.html": {
@@ -27148,7 +27148,7 @@
   "d": "2026-12-10"
  },
  "tornado-history-map.html": {
-  "h": "380a946990bf",
+  "h": "3da9a83dc0d8",
   "d": "2026-12-21"
  },
  "storm-reports-map.html": {

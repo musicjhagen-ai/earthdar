@@ -1,131 +1,27 @@
 {
-  "headline": "Clouds Cover Two Thirds of the Planet at Any Moment",
-  "dek": "Satellites show clouds covering roughly two thirds of Earth at any moment. This article covers how forecasters predict that coverage, what one percentage leaves out, and why scientists still argue over cloud trends.",
-  "about": "After 12 years of Terra data and nine of Aqua, a team of MODIS scientists reported that about 67 percent of the globe is covered by cloud at any given time [1]. The split is uneven. Over land the figure is about 55 percent, with a pronounced seasonal cycle. Over the ocean it is about 72 percent, with much less seasonal change [1]. A separate international comparison of satellite cloud products, the GEWEX Cloud Assessment, puts the average at about 70 percent [2]. By either measure, open-sky days are the minority. The percentage on this map shows how far a given place is from that average.\n\n## One percentage, many kinds of sky\n\nThe forecast layer shows total cloud cover, which is a single figure for the whole depth of the atmosphere above a point. A thin veil of cirrus and a gray deck of low stratus can both read 100 percent. The first lets most sunlight through and the second blocks it. The model also has to decide how layers at different heights line up. If two layers each cover half the sky, the total could be anywhere from 50 percent, when they sit exactly above one another, to 100 percent, when they are staggered. Models have traditionally assumed that adjacent cloudy layers overlap as much as possible, and that layers separated by clear air overlap at random. A study of 103 months of cloud radar data from tropical, mid-latitude and Arctic sites supported the random assumption for separated layers. It found that vertically continuous layers do not follow the maximal assumption [3]. The authors concluded that models would need to represent that overlap better to avoid biases in diagnosed cloud cover [3]. For that reason, the percentage in a forecast should be read as an estimate with some slack.\n\n## Ten shapes, three altitudes\n\nThe World Meteorological Organization's International Cloud Atlas recognizes ten genera: cirrus, cirrocumulus, cirrostratus, altocumulus, altostratus, nimbostratus, stratocumulus, stratus, cumulus and cumulonimbus [4]. This map cannot tell the genera apart, but they differ in ways that matter for the energy budget. NASA's Earth Observatory summarizes the contrast. Thick low stratocumulus clouds reflect sunlight and cool the climate system. Thin high cirrus clouds tend to enhance heating by passing sunlight and trapping outgoing infrared. Deep cumulonimbus clouds are roughly neutral because the two effects nearly cancel [5]. Overall, clouds reduce heating at the surface, though the balance between cooling and warming is described as very close [5]. In the CERES satellite record, the net cloud radiative effect at the top of the atmosphere is about minus 18 watts per square meter, a cooling [6].\n\n## How the forecast is made\n\nThe default layer is NOAA's Global Forecast System, a coupled atmosphere, ocean, land and sea-ice model. It has about 28 kilometers between grid points and runs four times a day [7]. This map draws the first 72 hours in 3-hour steps. It keeps every other point of the 0.25 degree output, so each cell is roughly 55 kilometers wide at the equator. The ECMWF and the German ICON forecasts can be chosen instead, and all three use the same color scale. That makes disagreement between them informative. Where two of the three agree and one does not, treat the region as uncertain. Where all three agree several days out, the large-scale pattern is probably sound, although the exact edge of a cloud shield will still wander.\n\nClouds in this layer are computed from a model, so the layer works at night and in polar winter. The price is that it can place a cloud shield too far east or west or end it a few hours early. The coarse grid also swallows features smaller than a cell. A field of scattered fair-weather cumulus, a single thunderstorm or a fog bank can sit between points. Frames are instantaneous, so a front that crosses in 2 hours may look like it jumped.\n\n## Reading the picture\n\nStart with the large shapes. According to AIRS cloud maps from 2007 to 2012, cloud is more frequent and colder in the tropics and along the mid-latitude storm tracks. It is less frequent and warmer in the subtropics [8]. On a forecast frame this appears as a bright band near the equator and spiral shields trailing across the North Atlantic, North Pacific and Southern Ocean. Skies are typically open over the Sahara, the Arabian Peninsula and the deserts of the Southern Hemisphere.\n\nThe shading shows a percentage of sky covered. It does not show thickness. Clear sky is transparent, so land and sea show through. The color deepens toward gray-blue as cover rises. A faint tint therefore marks partial cover, not thin cloud. The common misreadings are about meaning. A high percentage is not a rain forecast, since many overcast skies stay dry. A moderate percentage is not necessarily a good sunrise, because thin high cloud lights up and a gray low deck does not. A clear patch on the map does not guarantee clear sky overhead, because small gaps and thin cloud are below what the grid can show.\n\n## Observed cloud from satellites\n\nA separate layer shows cloud fraction that satellites measured, one picture per day, about a day behind, for the last 14 days. The two sources are the Atmospheric Infrared Sounder (AIRS), whose daytime total cloud fraction is plotted, and the MODIS cloud fraction from nighttime passes of the Terra satellite. AIRS is an infrared instrument. Its version 6 cloud products report cloud top temperature, pressure and height, plus an effective cloud fraction. Its cloud heights were checked against the CloudSat radar and the CALIOP lidar [9]. The NASA team that processes it describes it as exceptionally good at detecting and characterizing cirrus [8]. MODIS derives its cloud fraction from a cloud mask, and the 67 percent figure above comes from that mask [1].\n\nTwo cautions apply. The satellites cross each place only at set times of day, so a daily picture is stitched together from strips and can contain gaps. The instruments also differ in what they call a cloud. The GEWEX assessment found that differences between cloud datasets, especially in the amount of high-level cloud, are mostly explained by one factor. That factor is how well each instrument detects optically thin cirrus, particularly when it overlies lower cloud [2]. For this reason the observed and forecast layers will rarely agree on thin high cloud. A long-term cloud record also has to be corrected for sensor changes.\n\n## What the instruments add: time of day and droplet size\n\nThe MODIS record shows the effect of the hour of observation. Over land the afternoon brings somewhat more cloud, and over the ocean somewhat less. The global total barely differs between the morning Terra pass and the afternoon Aqua pass [1]. Aqua also sees higher cloud over land, with cloud top pressures about 100 hectopascals lower, because afternoon deep convection builds towering clouds [1]. The coldest cloud tops, colder than 230 kelvin (about minus 43 degrees Celsius), sit over Antarctica and in the high clouds of the tropics [1]. Even the size of the droplets differs by surface. Liquid-water cloud droplets have a typical effective radius of 12 to 13 micrometers over the ocean and 10 to 11 over land. The authors tie this pattern to the amount of water-attracting aerosol that seeds cloud droplets [1]. A single percentage on a map therefore stands for clouds with very different internals.\n\n## Clouds and the energy budget\n\nAbout 30 percent of the sunlight that reaches Earth is reflected back to space, and clouds are a large part of that mirror [5]. The CERES team estimates the uncertainty in a regional monthly mean of top-of-atmosphere flux, on a 1 degree grid, at about 2.5 to 3 watts per square meter [6]. That is small next to the 18 watts per square meter net cooling by clouds. Small errors still matter when the changes being searched for are subtle, which is why the stability of satellite records gets so much attention.\n\n## Are clouds changing?\n\nOne paper states the problem plainly. Clouds are perhaps the largest uncertainty in understanding climate change, because satellites built for weather monitoring were not stable enough to detect decade-scale cloud changes without correction [10]. Norris and colleagues corrected several independent satellite records. They found patterns of change between the 1980s and the 2000s that resemble model simulations. Storm tracks in the mid-latitudes retreat poleward, subtropical dry zones expand, and the highest cloud tops rise at all latitudes. They name greenhouse gases and recovery from volcanic cooling as the primary drivers [10].\n\nWhat happens next is far less settled. The most recent generation of climate models estimates higher climate sensitivity than earlier ones, a result tied to a stronger amplifying cloud feedback. A 2021 analysis found that models with a more positive cloud feedback also have a stronger cooling effect from aerosol-cloud interactions. The two offset each other in the historical period, which lets either kind of model match observed global warming [11]. In other words, the historical record alone does not yet say which cloud response is right. The authors suggest that the observed pattern of warming between hemispheres favors the lower-sensitivity models [11]. That is one study's reading, not a settled answer.\n\n## Using the map\n\nFor a sunrise shoot, pick a place where the first frame after midnight local time shows scattered or thin cover to the east. Then check satellite and the observed layer for what happened the day before. For a trip, use the forecast to see which of two regions will clear first, and the time bar to watch a front pass. For a long-range event, such as a meteor shower, compare the three models and favor the regions where they agree on clear sky. For anything where thin cloud matters, such as a faint aurora or a deep-sky night, remember that total cloud cover can understate the haze that cirrus brings. A percentage cannot tell a veil from a wall.\n\nThe best habit is the simplest. Compare the first forecast frame with a live satellite loop. If they differ, the model is off for the day, and its next-day cloud edges deserve a little less trust.",
-  "numbers": [
-    [
-      "67%",
-      "Global cloud fraction from MODIS cloud mask over Terra and Aqua records",
-      1
-    ],
-    [
-      "55% / 72%",
-      "Average cloud fraction over land and over ocean (MODIS)",
-      1
-    ],
-    [
-      "about 70%",
-      "Share of Earth's surface covered by cloud in the GEWEX assessment",
-      2
-    ],
-    [
-      "minus 18 W/m2",
-      "Net cloud radiative effect at the top of the atmosphere (CERES EBAF Ed4.0)",
-      6
-    ],
-    [
-      "28 km",
-      "Grid spacing of NOAA's GFS, the default forecast behind the map",
-      7
-    ],
-    [
-      "10 genera",
-      "Cloud types recognized in the WMO International Cloud Atlas",
-      4
-    ]
-  ],
-  "faq": [
-    [
-      "How much of the Earth is covered by clouds?",
-      "Satellite records put it at roughly two thirds. NASA's MODIS cloud mask gives about 67 percent, with 55 percent over land and 72 percent over the ocean."
-    ],
-    [
-      "What does 70 percent cloud cover mean?",
-      "It is the share of the sky the model expects to be covered by cloud at that spot, counting all layers together. It says nothing about thickness, height or rain."
-    ],
-    [
-      "Why can a model show 100 percent cloud when the sun is out?",
-      "Total cloud cover counts any cloud, including thin high cirrus that lets most sunlight through. The grid is also coarse, so gaps smaller than a cell are not represented."
-    ],
-    [
-      "Do clouds warm or cool the planet?",
-      "Both. Thick low clouds reflect sunlight and cool. Thin high cirrus traps heat and warms. Deep storm clouds are roughly neutral. Averaged over the globe, cooling outweighs warming, though NASA describes the balance as close."
-    ],
-    [
-      "Which weather model is best for clouds?",
-      "None is best everywhere. When models disagree, the disagreement itself is the useful signal, and the safest reading is that the forecast for that region is less certain."
-    ],
-    [
-      "What are the observed clouds?",
-      "They are cloud fractions measured by the AIRS instrument in daytime and by the MODIS instrument at night, one picture a day for the last 14 days. They are measurements, not forecasts."
-    ],
-    [
-      "Are clouds changing because of climate change?",
-      "Corrected satellite records from the 1980s to the 2000s show patterns that match model projections: storm tracks shifting toward the poles, subtropical dry zones expanding and the tops of the highest clouds rising. How cloud feedback will change warming is still uncertain."
-    ]
-  ],
-  "sources": [
-    {
-      "title": "Spatial and temporal distribution of clouds observed by MODIS onboard the Terra and Aqua satellites (King et al.)",
-      "publisher": "IEEE Transactions on Geoscience and Remote Sensing",
-      "year": 2013,
-      "url": "https://doi.org/10.1109/TGRS.2012.2227333"
-    },
-    {
-      "title": "Assessment of global cloud datasets from satellites: Project and database initiated by the GEWEX Radiation Panel (Stubenrauch et al.)",
-      "publisher": "Bulletin of the American Meteorological Society",
-      "year": 2013,
-      "url": "https://doi.org/10.1175/BAMS-D-12-00117.1"
-    },
-    {
-      "title": "Cloud-layer overlap characteristics derived from long-term cloud radar data (Mace, Benson-Troth)",
-      "publisher": "Journal of Climate",
-      "year": 2002,
-      "url": "https://doi.org/10.1175/1520-0442(2002)015<2505:CLOCDF>2.0.CO;2"
-    },
-    {
-      "title": "Cloud genera",
-      "publisher": "World Meteorological Organization, International Cloud Atlas",
-      "url": "https://cloudatlas.wmo.int/en/clouds-genera.html"
-    },
-    {
-      "title": "Clouds and Radiation",
-      "publisher": "NASA Earth Observatory",
-      "url": "https://science.nasa.gov/earth/earth-observatory/clouds-and-radiation"
-    },
-    {
-      "title": "Clouds and the Earth's Radiant Energy System (CERES) Energy Balanced and Filled (EBAF) Top-of-Atmosphere (TOA) Edition-4.0 Data Product (Loeb et al.)",
-      "publisher": "Journal of Climate",
-      "year": 2018,
-      "url": "https://doi.org/10.1175/JCLI-D-17-0208.1"
-    },
-    {
-      "title": "Global Forecast System (GFS)",
-      "publisher": "NOAA National Centers for Environmental Information",
-      "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast"
-    },
-    {
-      "title": "Cloud Observations",
-      "publisher": "NASA Jet Propulsion Laboratory, AIRS project",
-      "url": "https://airs.jpl.nasa.gov/sounding-science/climate/clouds/"
-    },
-    {
-      "title": "The Atmospheric Infrared Sounder version 6 cloud products (Kahn et al.)",
-      "publisher": "Atmospheric Chemistry and Physics",
-      "year": 2014,
-      "url": "https://doi.org/10.5194/acp-14-399-2014"
-    },
-    {
-      "title": "Evidence for climate change in the satellite cloud record (Norris et al.)",
-      "publisher": "Nature",
-      "year": 2016,
-      "url": "https://doi.org/10.1038/nature18273"
-    },
-    {
-      "title": "Compensation between cloud feedback and aerosol-cloud interaction in CMIP6 models (Wang et al.)",
-      "publisher": "Geophysical Research Letters",
-      "year": 2021,
-      "url": "https://doi.org/10.1029/2020GL091024"
-    }
-  ]
+ "headline": "How the cloud map works",
+ "about": "A cloud is made of water, in droplets or bits of ice so small that they float. It forms when damp air rises and cools until it can’t hold all of its moisture any longer. The same thing happens on a small scale when you breathe out on a cold morning and see your breath.\n\nAt any given moment about two thirds of the Earth is covered in cloud, which surprises most people. This map shows how much of the sky is covered at each spot, as a percentage. Zero means a clear blue sky and a hundred means there’s no blue to be seen. The color fades toward a gray-blue as the cover gets heavier.\n\nIt helps to remember that the percentage tells you how much cloud there is without telling you what kind. A thin, high veil that barely dims the sun can count for as much as a thick gray blanket that brings drizzle all day. If you’re planning a picnic or an evening of stargazing, it’s worth opening the satellite map as well, so you can see what the clouds look like.\n\nMost of what you see here is a forecast. A computer works out where the air is damp enough to form cloud over the next three days, and since it’s a calculation, it works just as well at night. There’s also a second layer made from satellite measurements, which shows what the clouds did over the past two weeks. The two won’t match perfectly, because thin high cloud is hard for both of them to judge.\n\nClouds change the temperature too. On a summer day they shade the ground and keep it cooler, while on a winter night they act like a blanket and hold the warmth in. If you’ve ever noticed that the coldest nights tend to be the clear, starry ones, that missing blanket is the reason.",
+ "sources": [
+  {
+   "title": "Spatial and temporal distribution of clouds observed by MODIS onboard the Terra and Aqua satellites (King et al.)",
+   "publisher": "IEEE Transactions on Geoscience and Remote Sensing",
+   "year": 2013,
+   "url": "https://doi.org/10.1109/TGRS.2012.2227333"
+  },
+  {
+   "title": "Clouds and Radiation",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/clouds-and-radiation"
+  },
+  {
+   "title": "Global Forecast System (GFS)",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast"
+  },
+  {
+   "title": "Cloud Observations",
+   "publisher": "NASA Jet Propulsion Laboratory, AIRS project",
+   "url": "https://airs.jpl.nasa.gov/sounding-science/climate/clouds/"
+  }
+ ]
 }

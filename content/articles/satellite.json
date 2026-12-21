@@ -1,71 +1,7 @@
 {
- "headline": "Watching Weather From 36,000 Kilometers Up",
- "dek": "Three geostationary satellites image Earth every 10 minutes. This article covers how the pictures are made, what the colors mean and where the view misleads.",
- "about": "On 15 January 2022, the Hunga Tonga-Hunga Ha’apai volcano erupted in the South Pacific. Two geostationary satellites watched it from opposite sides. NOAA’s GOES-17 and Japan’s Himawari-8 each took an infrared picture every 10 minutes. The two views differ, so the height of the plume could be worked out by stereoscopy, the same trick two eyes use. The team checked the result against the length of the shadows the plume cast on the cloud below. The plume reached about 58 kilometers, which is in the mesosphere, and the initial blast got there in roughly 30 minutes [1]. For comparison, Mount Pinatubo sent ash and aerosols up to about 35 kilometers in 1991 [1]. The usual way to estimate a cloud’s height from its infrared temperature assumes that air grows colder with altitude. That assumption does not necessarily hold this high, so the team used geometry instead [1].\n\nThe episode shows what a weather satellite picture is: a measurement of reflected sunlight and heat from a fixed vantage point, repeated on a clock. This map is built the same way. The sections below cover where the satellites sit, what they record, how the colors are built and where a careful reader should be skeptical.\n\n## A parking spot 36,000 kilometers up\n\nA satellite that circles the Earth once a day, above the equator, in the direction the planet turns, appears to hang still in the sky. NOAA puts GOES-19 at 22,236 miles above the equator, which is about 35,800 kilometers, at 75.2 degrees west [2]. It took over as GOES-East on 7 April 2025, replacing GOES-16, which was kept as a backup, and NOAA calls it the last satellite of the GOES-R series [2]. Out over the Pacific, GOES-18 became GOES-West on 4 January 2023, taking over from GOES-17 [3]. On the other side of the ocean, Japan’s Himawari-9 became the main operating satellite on 13 December 2022, with Himawari-8 as its backup [4]. Both sit at 140.7 degrees east [5].\n\nThree satellites cover a large share of the planet: the Americas and the Atlantic, the eastern Pacific, and East Asia, Australia and the western Pacific. This map draws on those three. Much of Africa, Europe and the Indian Ocean lies outside these views.\n\nThe fixed viewpoint is a trade-off. A satellite over the equator sees the same disk continuously, so a loop of its pictures shows motion directly. A satellite in low orbit sweeps past any one place quickly. The first weather satellite, TIROS-1, worked this way. It launched on 1 April 1960 into an orbit about 650 kilometers high and carried two television cameras [6]. Its first images were grainy by today’s standards, but they began a new way of observing the weather [6].\n\n## Sixteen kinds of light\n\nThe American and Japanese imagers are close relatives. The GOES-R series Advanced Baseline Imager and Himawari’s Advanced Himawari Imager each record 16 spectral bands between roughly 0.4 and 14 micrometers [6]. Pixels measure 0.5 to 2 kilometers. Scan times reach 30 seconds over a small region, and brightness is recorded in up to 14 bits [6]. Himawari’s imager has three visible, three near-infrared and ten infrared bands [9]. Visible and near-infrared bands record sunlight bounced off clouds and ground. Infrared bands record heat radiated by the clouds and ground below, which works at night.\n\nThe schedule is regular. NOAA describes a full-disk picture every 10 minutes, the contiguous United States every 5 minutes, and one or two smaller areas every 30 to 60 seconds [8]. JMA lists a full disk about every 10 minutes and Japan and surrounding waters every 2.5 minutes [7][9]. This map uses the full-disk cadence: a new frame every 10 minutes, with 12 frames in a loop that spans about two hours. The faster sectors exist, but this map does not show them.\n\n## How a color photograph is assembled\n\nThe Americas and Pacific views use a product called GeoColor. GeoColor is a constructed picture. The ABI has no true green band, because engineers gave up that channel for others when space on the detector was tight [6]. GeoColor therefore estimates green from the blue, red and near-infrared bands, using a relationship worked out with MODIS data. The paper that documents the method reports that the estimate differs from a real green band by about 5 to 10 percent in relative terms. The largest uncertainty lies over shallow water [6]. A small share of the near-infrared band is also mixed in so that vegetation looks more natural [6].\n\nTwo more corrections help it look right. Air scatters blue light, which would wash out the picture, so the method subtracts a calculated amount of that scattering. High, cold cloud tops sit above most of the air, so the subtraction shrinks there, with the infrared temperature serving as a rough height guide [6]. On the night side, visible light is gone and GeoColor switches to infrared. Clouds appear in shades of white and gray according to their temperature, over a static background of terrain and city lights [6]. The city lights come from a fixed 2015 annual composite from the VIIRS instrument, so they are a stored image and not a live observation. A blacked-out city stays lit on this map [6]. Low clouds are warm and hard to see in plain infrared. The difference between two infrared bands brings them out, because small water droplets emit differently at 3.9 and 10.3 micrometers [6].\n\nThe Asia view is simpler and blunter. It shows a single visible band from Himawari, the red channel, drawn in gray tones. This gives a clean look at cloud brightness by day. The picture goes dark when the sun sets over that part of the map. Round-the-clock cloud coverage for the same region comes from an infrared view instead.\n\n## Reading the picture\n\nBrightness in visible light means reflectivity. Thick clouds reflect most of the sunlight and look bright white. Thin cloud lets the surface show through. Ocean, which absorbs light, looks dark. Snow cover is also highly reflective in visible light, so over land a bright patch can be cloud or snow [6]. Shape and motion then matter more than brightness. Movement across the 2-hour loop is the best tool for separating fog banks that stay put from clouds that drift.\n\nSome shapes carry meaning. A spiral with a clear hole is a tropical cyclone. Flat, bright, lumpy tops that spread out in a plume downwind are thunderstorm anvils. A bright, lumpy cluster that grows from one frame to the next is worth watching.\n\nForecasters read tropical cyclones from space with a method that dates to the early 1970s. Vernon Dvorak and colleagues at NOAA’s satellite service built a pattern-recognition system that relates cloud structure to maximum sustained wind [10]. A tightening spiral and a clearing eye on the loop are therefore a serious sign. They are no substitute for the official estimate, which combines the pattern with other data.\n\n## The view is oblique, and clouds are displaced\n\nGeostationary satellites see the Earth at an angle everywhere except directly below them. A tall cloud appears shifted from its true position, and the shift grows with the cloud’s height and with its distance from the point beneath the satellite. A 2023 study by NOAA and University of Wisconsin researchers measured this shift over the contiguous United States [11]. For a cloud deck 3 kilometers high, it ranges from 1.81 kilometers over Florida to more than 8 kilometers over the Pacific Northwest [11]. For a deck 15 kilometers high, it ranges from 9 kilometers to more than 40 kilometers [11]. This matters for an overlay of radar or lightning on a satellite image: a tall storm top on this map can sit tens of kilometers from the place where the rain falls.\n\nThat same geometry stretches and blurs the picture toward the poles and the edge of each disk, where the satellite looks across a long slant path through the atmosphere. Fine detail is lost there. The view of Alaska, northern Canada, Scandinavia and the Southern Ocean is useful for large systems, not for small features.\n\n## What it can and cannot tell you\n\nA satellite sees the top surface of the cloud. It cannot say whether rain reaches the ground, how hard the wind blows, or how cold it is beside you. For rain, pair the loop with radar. For electrical activity, pair it with lightning. The infrared view gives the cloud-top temperature, which is a clue to how high the top is [1]. It says little about how wet the storm is.\n\nThe delay is also real. This map reads its frames from NASA’s Global Imagery Browse Services and treats the newest frame as roughly an hour old. For judging whether a system has strengthened over the last two hours, the lag does not matter. For a storm over your head, it does.\n\n## Open questions and the next generation\n\nSatellite imagery has become much sharper in a decade, yet interpretation problems remain. A shift of several pixels is easy to see on sharp imagery, so parallax is hard to ignore [11]. Height estimates from one satellite rely on temperature assumptions that fail in very high plumes, which is why the Tonga case used two [1]. Color products also involve choices by their designers. GeoColor’s green is estimated and its night lights are a fixed archive. Its authors describe good imagery as a balance between science and art [6].\n\nThe fleet is changing too. GOES-19 is the final satellite of the GOES-R series [2]. Japan keeps a main and a backup satellite at the same longitude [4][5]. The name of the spacecraft behind a view can change while the view stays the same.\n\n## Using the map well\n\nStart with the loop rather than the single frame, because motion tells you more than any one picture. Check the time of the newest frame before drawing conclusions. In hurricane season, look for the eye clearing and the spiral tightening, then confirm with an official advisory. For thunderstorms, look for the bright anvil and add radar or lightning to see where the heavy rain and electrical activity are. If you need cloud coverage at night over East Asia, switch to infrared. If you are near an edge of a disk, treat small features as uncertain.",
- "numbers": [
-  [
-   "58 km",
-   "Height of the 2022 Tonga eruption plume, measured from two satellites",
-   1
-  ],
-  [
-   "35,800 km",
-   "Altitude above the equator at which GOES-19 holds its position (22,236 miles)",
-   2
-  ],
-  [
-   "16 bands",
-   "Spectral channels on GOES-R and Himawari imagers, 0.5 to 2 km pixels",
-   6
-  ],
-  [
-   "10 min",
-   "Full-disk scan interval for the GOES ABI imager",
-   8
-  ],
-  [
-   "1.81 to 40+ km",
-   "Parallax shift of cloud tops over the contiguous US, by cloud height and place",
-   11
-  ]
- ],
- "faq": [
-  [
-   "Why does a geostationary satellite stay over one spot?",
-   "At about 35,800 kilometers above the equator, one orbit takes a day, the same time the Earth takes to turn once. The satellite then keeps pace with the ground below it."
-  ],
-  [
-   "What do the colors in a GeoColor image mean?",
-   "By day it looks like natural color: white clouds, blue or dark ocean, green or brown land. At night, clouds appear in white and gray from infrared data, over fixed city lights."
-  ],
-  [
-   "Why do cities stay lit when the power is out?",
-   "The night lights in GeoColor come from a fixed annual composite, not a live measurement, so they do not reflect blackouts."
-  ],
-  [
-   "Does a satellite picture show where it is raining?",
-   "Not directly. It shows cloud tops. Bright, thick tops often mean heavy weather, but radar is the tool for rain on the ground."
-  ],
-  [
-   "Can the same satellite see the poles?",
-   "Only poorly. Satellites over the equator look at high latitudes at a steep angle, so detail is stretched and the view near the poles is limited."
-  ],
-  [
-   "How is hurricane strength estimated from a picture?",
-   "Forecasters match cloud patterns to a scale of storm intensity. The method was developed in the early 1970s and is still in wide use, combined with other data."
-  ],
-  [
-   "Which satellite is Himawari, and who runs it?",
-   "Himawari is operated by the Japan Meteorological Agency. Himawari-9 is the main satellite at 140.7 degrees east, with Himawari-8 as its backup."
-  ]
- ],
+ "headline": "How we see clouds from space",
+ "about": "The pictures on this map come from weather satellites parked about 22,000 miles above the equator. At that height a satellite takes one day to go around the Earth, which is the same time the Earth takes to turn. The two move together, so the satellite always looks down at the same side of the planet and can photograph it again and again without ever losing its view.\n\nA satellite that far away sees a little less than half of the globe, so this map uses three of them. Two are American and watch the Americas along with the oceans on either side, while a Japanese one watches Asia and Australia. Each takes a new picture of its whole view every ten minutes. When you press play, you’re looking at about two hours of those pictures in a row, which is enough to see which way the clouds are drifting.\n\nDuring the day the view looks a lot like a photograph, although the green you see on land is partly calculated, because the American cameras don’t record green light directly. At night there’s no sunlight to take a picture with, so the camera switches to infrared, which is a way of measuring heat. High clouds are very cold and low clouds are warmer, so the satellite can still tell them apart in complete darkness.\n\nThe city lights on the night side are a nice touch, but they come from an older picture that is laid underneath the clouds. If a city loses power tonight, it will keep glowing on this map as though nothing had happened.\n\nIt takes a while for each picture to be sent down and prepared, so the newest one is usually about an hour old. You may also find that a tall storm cloud seems to sit slightly away from the rain on the radar map. The satellite is looking at the top of that cloud from an angle, and the taller the cloud is, the more it appears to lean away from its true position.\n\nA good way to use this map is to open it beside the radar. The satellite shows you where the clouds are, and the radar shows you which of them are dropping rain.",
  "sources": [
-  {
-   "title": "Tonga Volcano Plume Reached the Mesosphere",
-   "publisher": "NASA Earth Observatory",
-   "year": 2022,
-   "url": "https://science.nasa.gov/earth/earth-observatory/tonga-volcano-plume-reached-the-mesosphere-149474/"
-  },
   {
    "title": "NOAA’s GOES-19 now operational as GOES East, providing critical new data to forecasters",
    "publisher": "NOAA NESDIS",
@@ -85,37 +21,15 @@
    "url": "https://www.data.jma.go.jp/mscweb/en/oper/switchover.html"
   },
   {
-   "title": "Spacecraft Operation Status",
-   "publisher": "Japan Meteorological Agency, Meteorological Satellite Center",
-   "url": "https://www.data.jma.go.jp/mscweb/en/oper/status.html"
-  },
-  {
    "title": "GeoColor: A Blending Technique for Satellite Imagery",
    "publisher": "Miller, Lindsey, Seaman and Solbrig, Journal of Atmospheric and Oceanic Technology 37",
    "year": 2020,
    "url": "https://doi.org/10.1175/JTECH-D-19-0134.1"
   },
   {
-   "title": "An Introduction to Himawari-8/9: Japan’s New-Generation Geostationary Meteorological Satellites",
-   "publisher": "Bessho et al., Journal of the Meteorological Society of Japan 94",
-   "year": 2016,
-   "url": "https://doi.org/10.2151/jmsj.2016-009"
-  },
-  {
    "title": "Advanced Baseline Imager (ABI)",
    "publisher": "NOAA NESDIS",
    "url": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/goes-east-west/advanced-baseline-imager-abi"
-  },
-  {
-   "title": "Outline of Himawari-8/9",
-   "publisher": "Japan Meteorological Agency",
-   "url": "https://www.jma.go.jp/jma/jma-eng/satellite/himawari89.html"
-  },
-  {
-   "title": "The Dvorak Tropical Cyclone Intensity Estimation Technique: A Satellite-Based Method that Has Endured for over 30 Years",
-   "publisher": "Velden et al., Bulletin of the American Meteorological Society 87",
-   "year": 2006,
-   "url": "https://doi.org/10.1175/BAMS-87-9-1195"
   },
   {
    "title": "Parallax Shift in GOES ABI Data",

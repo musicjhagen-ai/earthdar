@@ -1,81 +1,7 @@
 {
- "headline": "A Sky of 5,044 Stars, Rebuilt for Any Place and Date",
- "dek": "How a catalog of naked-eye stars becomes the sky above you: magnitudes, precession, latitude, constellations and the light pollution that hides them.",
- "about": "Around 130 BC the Greek astronomer Hipparchus compared his own observations of the Sun's position against older ones. He found that the points where the Sun crosses the celestial equator had shifted by about 2 degrees in 169 years [8]. He read the positions from the center of the Earth's shadow during lunar eclipses, which lies exactly opposite the Sun [8]. The drift he found is now called the precession of the equinoxes. It is one reason a star chart has to be computed for a date and cannot be a single fixed picture. This article covers the catalogs behind this chart, the geometry that turns them into the sky above a chosen place, and the limits of what a screen can tell you about a real night.\n\n## From 1,080 stars to 1.8 billion\n\nHipparchus compiled a catalogue of 1,080 stars and described each as simply bright or small [1]. Modern astrometry replaced those adjectives with measurements. The European Space Agency's Hipparcos satellite ran from November 1989 to March 1993. It produced the Hipparcos Catalogue of 118,218 stars charted with the highest precision, plus the Tycho catalogue of 1,058,332 stars at lower precision [1]. The Tycho-2 catalogue of 2000 brought the total to 2,539,913 stars and includes 99 percent of all stars down to magnitude 11 [1].\n\nThe successor mission, Gaia, changed the scale. Its third data release lists positions and brightness for 1.8 billion objects. For 1.5 billion of them it also gives parallaxes, proper motions and color [2]. This chart uses none of that depth. It draws 5,044 stars, every one of magnitude 6 or brighter. These come from the Extended Hipparcos Compilation, a database that cross-references the new reduction of the Hipparcos catalog with spectral types, radial velocities and other data [3]. A few thousand stars is the right number for a sky seen by eye. The rest are invisible without optics.\n\n## What magnitude 6 means\n\nThe magnitude scale runs backward, so a smaller number is a brighter star. ESA puts Sirius, the brightest star, almost 100,000 times brighter than a magnitude 11 star [1]. A difference of 5 magnitudes is a factor of 100 in brightness. Magnitude 6 is the traditional limit of the unaided eye under a dark sky.\n\nThat limit is a soft one. Crumey's 2014 model of human contrast threshold in Monthly Notices of the Royal Astronomical Society predicts the faintest star visible against a given background brightness [10]. The faintest visible star therefore depends on how bright the sky is. This chart dims the faintest visible star as the Sun rises. The settings in its code run from magnitude 6.7 with the Sun 18 degrees below the horizon, to 5.3 at 12 degrees, 3.2 at 6 degrees and 0.8 at 1.5 degrees. These are the chart's own approximations, not measurements.\n\nThe 18-degree entry follows the official boundary of astronomical twilight. The US Naval Observatory defines it as the moment the center of the Sun is 18 degrees below the horizon. After that, scattered sunlight is weaker than starlight and other natural light [11].\n\n## From a catalog to your horizon\n\nThe catalog stores each star as a direction on the sphere in the J2000 frame, a fixed reference tied to the year 2000. To draw the sky for a place and time, the chart rotates that sphere into the local horizon frame. The rotation includes precession and nutation, the slow wobble of the Earth's axis. Positions of the Sun, Moon and planets come from the Astronomy Engine library. It is designed to be accurate to within 1 arcminute and is based on the VSOP87 planetary model and the NOVAS software [5].\n\nThe chart does not move stars by their own motion through space. Their J2000 directions stay fixed from 1900 to 2100, the span of dates the chart accepts. Gaia's catalog records proper motions for 1.5 billion objects [2]. This chart leaves them out, so a few fast-moving nearby stars sit slightly off their true places at the far ends of the date range.\n\nThe view is stereographic. It preserves the shape of small groups of stars, so a constellation looks like itself, at the cost of stretching the edges of a wide field. Zoom ranges from about 150 degrees across down to 10.\n\n## Why the sky changes through the night and the year\n\nThe celestial sphere appears to rotate once a day. Stars rise in the east and set in the west, and half the sphere is always below the horizon [6]. The true rotation period of the Earth is the sidereal day. It is shorter than the 24-hour solar day by 235.9 seconds [6]. A star therefore rises almost 4 minutes earlier each night, and its position at a fixed clock time moves west by about 1 degree a day.\n\nOver a year the effect adds up to a full turn. The Sun circles the sphere once a year along the ecliptic, the same path the planets follow, passing through the 12 zodiac constellations [13]. The constellation behind the Sun is lost in its glare. The one opposite is highest at midnight. This is why Orion dominates winter evenings and Scorpius belongs to summer ones. Stepping this chart forward a month at a time, at the same hour, shows the sky change.\n\n## Reading a star's coordinates\n\nClicking a star opens its right ascension and declination. These are the sky's own latitude and longitude, coordinates on the globe of the heavens in the way latitude and longitude are coordinates on the globe of the Earth [12]. Declination is measured north or south of the celestial equator. Right ascension runs around it. Because stars hold fixed positions relative to each other night after night [6], these two numbers stay almost constant, and the horizon position computed from them changes with the hour. The Sun is the exception. It moves through the pattern along the ecliptic. Its path across the sky is longest in summer, and so are the days [13].\n\n## Latitude decides which stars you can have\n\nA star near a celestial pole traces a small daily circle and never rises or sets [6]. How big that protected zone is depends on where you stand. The angle of the celestial pole above the horizon equals the observer's latitude [7]. At 40 degrees north the north celestial pole sits 40 degrees up. Stars within 40 degrees of it never set. At the equator the pole sits on the horizon, no star is circumpolar, and over a year every star can be seen. At the pole the sky does not rotate through the horizon at all. The chart opens facing south from the northern hemisphere and north from the southern.\n\nPolaris lies within about one degree of the north celestial pole [8], so its altitude gives latitude to about a degree [7]. This is the principle behind navigation by the pole star. The match is not exact, because the pole and the star differ slightly in position. The pole also moves. Precession makes it trace a circle among the stars every 26,000 years or so [8]. Egyptian astronomers used Thuban in Draco as their pole star, and the pole will leave Polaris in the future [8].\n\n## What the lines and names mean\n\nThe 88 constellations shown here come from the International Astronomical Union. At its first General Assembly in Rome in 1922, the IAU agreed a list of 88 constellations covering the whole sky, with three-letter abbreviations [4]. Eugène Delporte then drew new boundaries. The IAU approved them in 1928 and published them in 1930 [4]. In this system a constellation is an area of sky, and a star belongs to it if it lies inside the boundary [4].\n\nThe stick figures are another matter. The IAU defines no line patterns, so the same constellation can be drawn in several ways [4]. Other cultures, such as the Chinese and the Inca, grouped stars in their own ways [4]. The lines on this chart are one common choice among several.\n\n## Planets, the Moon and what to read on the chart\n\nThe Sun, Moon and planets are drawn as computed positions, not as pictures. Planets keep to a narrow strip along the ecliptic [13]. Clicking a planet gives its magnitude, whether it is in the morning or evening sky, and its angular distance from the Sun. A planet far from the Sun in the evening sky is a good target for the first hour after dark. One within a few degrees of the Sun cannot be seen.\n\nEach star also carries a color index that the chart turns into a color word in its panel. The warm and cool tints on the chart follow this index.\n\n## What a screen cannot tell you\n\nThe chart draws a perfectly clear sky. Artificial light changes that picture. A 2016 atlas of artificial sky brightness in Science Advances found that more than 80 percent of the world's people live under light-polluted skies. The Milky Way is hidden from more than one third of humanity, including about 60 percent of Europeans and nearly 80 percent of North Americans [9]. The Milky Way band on this chart marks where the Milky Way lies. Outdoors it will often be invisible.\n\nNatural light sets a floor even under the best sky. The same study lists the Moon, airglow, the stars, the Milky Way and zodiacal light as the natural sources. On a moonless night the clear sky far from the Milky Way is about magnitude 22 per square arcsecond in the V band [9]. The chart dims its stars only for the height of the Sun. It does not model moonlight, airglow, zodiacal light or haze. A star near the chart's limit may therefore be easy on screen and out of reach outdoors.\n\nThe practical rule follows from the twilight figure. Wait until the Sun is 18 degrees below the horizon, let the eyes adapt, and treat the chart's faint stars as a ceiling for what you will see, not a promise. Clouds can lower that ceiling further.",
- "numbers": [
-  [
-   "118,218",
-   "Stars in the Hipparcos Catalogue, charted with the highest precision",
-   1
-  ],
-  [
-   "1.8 billion",
-   "Objects in Gaia Data Release 3",
-   2
-  ],
-  [
-   "5,044",
-   "Stars on this chart, all brighter than magnitude 6 (this chart's data)",
-   3
-  ],
-  [
-   "235.9 s",
-   "Stars on this chart, all of magnitude 6 or brighter (this chart's data)",
-   6
-  ],
-  [
-   "88",
-   "Constellations agreed by the IAU in 1922",
-   4
-  ],
-  [
-   "One third",
-   "Share of humanity from which the Milky Way is hidden by light pollution",
-   9
-  ]
- ],
- "faq": [
-  [
-   "Why do the stars rise earlier each night?",
-   "The sidereal day is 235.9 seconds shorter than the solar day. A star reaches the same spot in the sky almost 4 minutes earlier each night."
-  ],
-  [
-   "How can I find my latitude from the sky?",
-   "In the northern hemisphere, the altitude of the north celestial pole above the horizon equals your latitude, and Polaris sits close to that pole."
-  ],
-  [
-   "Why are there 88 constellations?",
-   "The International Astronomical Union agreed a list of 88 in 1922 to cover the whole sky, and fixed their boundaries in 1928."
-  ],
-  [
-   "Does the chart show the same stars as a telescope would?",
-   "No. It stops at magnitude 6. Catalogs such as Tycho-2 reach magnitude 11 and Gaia reaches far fainter stars."
-  ],
-  [
-   "How accurate are the planet positions?",
-   "The calculation library is designed to be accurate to within 1 arcminute against standard models."
-  ],
-  [
-   "Why can I not see the Milky Way from my city?",
-   "Skyglow hides it. A 2016 atlas found that the Milky Way is hidden from more than one third of humanity."
-  ],
-  [
-   "Which constellations are circumpolar?",
-   "Those close enough to the visible celestial pole. At 50 degrees north, any star within 50 degrees of the pole never sets."
-  ]
- ],
+ "headline": "How to find your way around the night sky",
+ "about": "This page shows you the sky from where you’re standing, as if the clouds and the city lights had been taken away. It has a little over 5,000 stars on it, which is about everything a person with good eyesight could see from a very dark place.\n\nThe easiest way to begin is to turn the chart so it matches the direction you’re facing. The horizon runs along the bottom with the compass points marked on it. Find something bright on the chart, look for the same thing in the sky, and work outward from there. Bigger dots are brighter stars, so you can safely ignore the small ones at first. If it’s still daytime where you are, turn off Daylight in the options and the stars will appear.\n\nIf you press play, you’ll see the whole sky slowly wheel around. The stars themselves aren’t going anywhere. The Earth is turning, and we’re turning with it, which makes everything overhead seem to rise in the east and set in the west. In the north there’s one star that barely moves. That’s Polaris, and it sits almost directly above the North Pole, so for centuries travelers have used it to find their way.\n\nThe lines join the stars into constellations. They’re a human invention, and the stars in a constellation usually have nothing to do with each other, since one may be many times farther away than its neighbor. Different cultures have drawn their own pictures with the same stars.\n\nThe planets are on the chart as well. They look like stars to the naked eye, but they tend to shine more steadily and they slowly change position from week to week. They always stay close to the path that the sun follows across the sky, so that’s the place to look.\n\nWhen you go outside, give your eyes about twenty minutes to get used to the dark and try not to look at your phone during that time. From a city you’ll only see a small part of what’s on this chart. The rest is still up there, and one trip out to the countryside will show you how much you’ve been missing.",
  "sources": [
-  {
-   "title": "Hipparcos overview",
-   "publisher": "European Space Agency",
-   "url": "https://www.esa.int/Science_Exploration/Space_Science/Hipparcos_overview"
-  },
-  {
-   "title": "Gaia Data Release 3: Summary of the content and survey properties",
-   "publisher": "Gaia Collaboration, Astronomy and Astrophysics 674, A1",
-   "year": 2023,
-   "url": "https://doi.org/10.1051/0004-6361/202243940"
-  },
   {
    "title": "XHIP: An Extended Hipparcos Compilation",
    "publisher": "Anderson and Francis, Astronomy Letters 38, 331",
@@ -86,16 +12,6 @@
    "title": "The Constellations",
    "publisher": "International Astronomical Union",
    "url": "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx"
-  },
-  {
-   "title": "Astronomy Engine",
-   "publisher": "Don Cross (software documentation)",
-   "url": "https://github.com/cosinekitty/astronomy"
-  },
-  {
-   "title": "The Sky Above Us: the Celestial Sphere",
-   "publisher": "NASA Goddard Space Flight Center, Stargazers pages",
-   "url": "https://pwg.gsfc.nasa.gov/stargaze/Scelsph.htm"
   },
   {
    "title": "Navigation",
@@ -114,25 +30,9 @@
    "url": "https://doi.org/10.1126/sciadv.1600377"
   },
   {
-   "title": "Human contrast threshold and astronomical visibility",
-   "publisher": "Crumey, Monthly Notices of the Royal Astronomical Society 442, 2600",
-   "year": 2014,
-   "url": "https://arxiv.org/abs/1405.4209"
-  },
-  {
    "title": "Rise, Set, and Twilight Definitions",
    "publisher": "US Naval Observatory, Astronomical Applications Department",
    "url": "https://aa.usno.navy.mil/faq/RST_defs"
-  },
-  {
-   "title": "Coordinates",
-   "publisher": "NASA Goddard Space Flight Center, Stargazers pages",
-   "url": "https://pwg.gsfc.nasa.gov/stargaze/Scelcoor.htm"
-  },
-  {
-   "title": "The Path of the Sun, the Ecliptic",
-   "publisher": "NASA Goddard Space Flight Center, Stargazers pages",
-   "url": "https://pwg.gsfc.nasa.gov/stargaze/Secliptc.htm"
   }
  ]
 }

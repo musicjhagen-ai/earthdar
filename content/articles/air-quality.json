@@ -1,148 +1,50 @@
 {
-  "headline": "The Night New York’s Air Index Climbed Past 480",
-  "dek": "This article explains how the Air Quality Index is calculated, why its Good band shrank in 2024, and how to weigh stations, smoke plumes, satellites and cheap sensors against one another.",
-  "about": "By the evening of June 7, 2023, the air index in New York City had climbed past 480, close to the top of a scale that stops at 500 [1]. That morning readings already sat in the red 151 to 200 band, a level the city had reached only a handful of times in previous decades [1]. An upper-level low near Nova Scotia had steered smoke from Canadian fires toward New York and Washington, and sinking air over the Mid-Atlantic pressed it down to street level [1]. Outdoor after-school activities were canceled for the 1.1 million students of the city’s public schools. At that point New York was described as having the worst air quality in the world [1].\n\nThe number that day came from the same calculation behind every dot on this map. That calculation sets what the colors promise and what they leave out.\n\n## One number, taken from the worst pollutant\n\nThe US Air Quality Index turns a pollutant concentration into a value from 0 to 500. EPA runs the conversion separately for each pollutant it covers, and the number a station reports is the highest of them [2]. A station can therefore read orange because of ozone while its particle reading is green. The pollutant behind a color is worth checking before drawing conclusions. Six categories sit on the scale. Good runs from 0 to 50 (green) and Moderate from 51 to 100 (yellow). Unhealthy for Sensitive Groups covers 101 to 150 (orange), Unhealthy 151 to 200 (red), Very Unhealthy 201 to 300 (purple) and Hazardous 301 and above (maroon) [2].\n\nEach pollutant is averaged over its own period. Ozone uses eight hours, particles use 24 hours, and nitrogen dioxide uses a single hour [2]. A 24-hour average is a poor guide to a smoke plume that arrives at lunchtime, so EPA also publishes the NowCast, a weighted mean of the previous 12 hours of particle readings. When the air is steady the hours count almost equally. When concentrations change fast, the weighting shifts toward the latest hours and the result approaches a three-hour average [2]. A NowCast needs at least two valid hours among the last three, so a station with gaps in its recent hours gets no NowCast [2].\n\nThis map builds its station values once an hour using the EPA breakpoints, with the NowCast for PM2.5 and PM10 and an eight-hour mean for ozone. Two consequences follow. A dot can trail a sharp change, because the weighting smooths the jump. Two stations a few kilometers apart can also sit in different colors, since each is a point measurement of air that is rarely uniform.\n\n## The year the Good band shrank\n\nUntil 2024, a PM2.5 reading up to 12.0 micrograms per cubic meter counted as Good. On February 7, 2024, EPA set the annual health-based PM2.5 standard at 9.0 µg/m³, and the index followed. The Good band now ends at 9.0, and the Moderate band runs from 9.1 to 35.4 [3]. The index changes took effect on May 6, 2024 [3]. EPA kept the 24-hour standard at 35 µg/m³, and Unhealthy for Sensitive Groups still begins at 35.5 [3]. The upper end of the scale moved too. The Unhealthy band now stops at 125.4 (it used to reach 150.4) and Very Unhealthy stops at 225.4 (it used to reach 250.4). Hazardous begins at 225.5, where it once began at 250.5 [3].\n\nA reading of 10 µg/m³, once green, is now yellow. Any screenshot or news graphic from before May 2024 may use different cutoffs from the colors shown here.\n\nThe World Health Organization sets a stricter bar. Its 2021 guidelines call for an annual mean of 5 µg/m³ for PM2.5, down from 10 in 2005, and a 24-hour value of 15, down from 25. For PM10 the figures are 15 and 45, and for nitrogen dioxide 10 annually and 25 over 24 hours. Ozone gets a peak-season guideline of 60 µg/m³ [4]. Two comparisons help on this map. The Good band for PM2.5 ends above the WHO annual guideline, so a green dot follows the US standard and can still sit above the WHO recommendation. The WHO guidelines also include long-term averages, while the AQI is a short-term index. A single day at 12 µg/m³ does not break the WHO annual target the way a full year at that level would. The WHO 24-hour value of 15 µg/m³ falls inside the AQI’s yellow band, and switching the map to concentration units shows it directly.\n\nWHO estimated that in 2019, 99 percent of the world’s people lived in places where its guideline levels were not met. It also estimated that outdoor air pollution caused 4.2 million premature deaths that year [5].\n\n## Wildfire smoke and the fine-particle share\n\nPM2.5 comes from engines, power plants, cooking, farming and dust, and it also forms in the air from gases. Wildfire smoke adds a pulse that can dwarf these sources. A statistical model links satellite smoke data with ground monitors. It attributes up to a quarter of US PM2.5 in recent years to wildfire smoke [6]. In some Western regions the share reaches up to half, compared with under 20 percent a decade earlier [6].\n\nSmoke also crosses borders. In June to September of 2007 to 2014, roughly 11 percent of the smoke in the United States originated outside it, and about 60 percent in the Northeast [6]. Smoke from the western US made up 54 percent of the smoke experienced in the rest of the country [6]. The New York episode was an extreme example of this pattern.\n\nWhether a microgram of smoke harms more than a microgram of traffic dust is an open question. Air quality regulations assume that the toxicity of PM2.5 does not vary by source [7]. A study in Southern California isolated the wildfire share of PM2.5 and compared the two kinds. Respiratory hospital admissions rose by 1.3 to 10 percent for each 10 µg/m³ of wildfire PM2.5, against 0.67 to 1.3 percent for the same increase in other PM2.5 [7]. This is one region and observational data, so it points toward higher toxicity without settling it. Separately, estimates of the lives saved among older adults by a given smoke reduction differ by a factor of three across published response functions [6].\n\n## Reading the smoke plumes next to the stations\n\nThe smoke plumes on the map come from NOAA’s Hazard Mapping System, where analysts outline smoke on satellite imagery by hand. Imagery from the GOES geostationary satellites, refreshed about every 15 minutes, is the main input. Analysts can map smoke hourly in daylight but not overnight [8].\n\nSeveral limits matter when you compare the plumes with stations. Cloud hides smoke, so a missing plume is no proof of clear air. The product has no vertical information, so an outlined plume may be several kilometers up. Small fires are under-reported, and aged smoke is hard to tell from ordinary haze, especially in the Southeast [8]. Analysts also attach rough concentration estimates, with examples such as 5, 16 and 27 µg/m³, and plumes of different density are often nested [8]. When that paper appeared in 2018, no published validation of the plume extent existed [8].\n\nThe practical reading is to treat a heavy plume over a station that reads green as a warning for the next hours, not a contradiction. Smoke aloft can descend, as sinking air brought it down over the Mid-Atlantic in 2023 [1]. The Active Fires layer adds satellite hotspots from the last 24 hours, which locates where the smoke comes from, not where it goes.\n\n## Nitrogen dioxide from space: a column of air\n\nThe nitrogen dioxide layer draws on two instruments. TROPOMI, on the Sentinel-5 Precursor satellite, flies a sun-synchronous polar orbit at 824 kilometers and covers the globe daily at 13:30 local solar time. Its swath is 2,600 kilometers wide, and its resolution reaches 7 by 3.5 kilometers [10]. TEMPO sits in geostationary orbit over North America and scans hourly in daylight, with pixels of roughly 2 by 4.75 kilometers at the center of its field of view [11]. This map labels the TEMPO product provisional.\n\nBoth instruments measure the tropospheric column. That is the total amount of nitrogen dioxide between the ground and the top of the troposphere in each pixel. Values are in molecules per square centimeter, unlike the parts per billion that stations report at nose height. Comparing the picture with a station’s NO2 reading therefore compares two different quantities. The column also depends on assumptions about the vertical profile of the gas. A field campaign over New York City and Long Island Sound in summer 2018 compared an early TROPOMI product with airborne and ground-based spectrometers. After cloud-affected points were excluded, version 1.2 of the TROPOMI product read 19 to 33 percent lower [9]. Part of that low bias came from a coarse model profile used as an input [9]. Processing has changed since, so this figure shows the kind of error to expect and may not describe the current product.\n\nSatellites show well where emissions concentrate. Cities, power plants and shipping lanes appear as bright patches that persist from day to day, while a single day can be blank under clouds. Read one frame as a snapshot at the satellite’s overpass time and use the daily layer to look for places that stay bright.\n\n## Citizen sensors and the humidity correction\n\nThis layer of Citizen Sensors shows outdoor laser particle counters from the Sensor.Community network, using only the readings of the last 30 minutes. The build drops a lone sensor far above its neighbors, because fog can fool these devices into reading hundreds of micrograms. No correction is applied, and the values are unvalidated.\n\nLow-cost sensors typically over-read. For the widely used PurpleAir sensor, a US-wide evaluation compared almost 12,000 paired 24-hour readings with regulatory monitors. Raw data overestimated PM2.5 by about 40 percent in most of the country [12]. A correction that includes relative humidity cut the root-mean-square error from 8 to 3 µg/m³ and put the sensors in the right AQI category 91 percent of the time [12]. That correction was derived for PurpleAir and does not carry over to other sensors without a similar study. In practice, a cluster of sensors that agree with each other and with a nearby official station is informative, and a lone orange dot is not.\n\n## What the agencies advise when the map turns red\n\nAgency advice for smoke is consistent. Fine particles are the biggest health threat, and healthy people are usually not at major risk from short exposures. People with heart or lung disease, older adults and children should talk with a doctor about whether and when to leave the area [14]. Fine particles can cause burning eyes, a runny nose and bronchitis [14].\n\nIndoors, AirNow suggests a clean air room kept cool and a portable air cleaner run continuously with doors and windows closed. For central systems it advises the recirculate setting with the fan on and filters rated MERV-13 or higher [13]. Frying, sweeping, vacuuming and using gas, propane or wood-burning stoves create pollution indoors and are best avoided [13]. AirNow also warns that staying inside with the windows closed may be dangerous in extremely hot weather, and advises seeking alternative shelter when the home cannot be kept cool [14]. Outdoors, it advises avoiding strenuous activity when the air looks or smells smoky. Cloth masks will not protect against smoke, while N95 respirators can [13].\n\nFor daily decisions, the colors are a screening tool. Check the pollutant, compare several nearby stations, look at the time of the last report, and follow your local air agency and health department when they issue an alert.",
-  "numbers": [
-    [
-      "9.0 µg/m³",
-      "Top of the Good band for PM2.5 since May 2024; it was 12.0 before",
-      3
-    ],
-    [
-      "15 µg/m³",
-      "WHO 2021 guideline for 24-hour PM2.5, down from 25 in 2005",
-      4
-    ],
-    [
-      "99%",
-      "Share of the world’s people living where WHO guideline levels were not met in 2019",
-      5
-    ],
-    [
-      "Up to 25%",
-      "Share of US PM2.5 attributed to wildfire smoke in recent years",
-      6
-    ],
-    [
-      "About 40%",
-      "How much raw PurpleAir sensors over-read PM2.5 across most of the US",
-      12
-    ],
-    [
-      "7 × 3.5 km",
-      "Best resolution of the TROPOMI satellite nitrogen dioxide maps",
-      10
-    ]
-  ],
-  "faq": [
-    [
-      "Why can two nearby stations show different colors?",
-      "Each station is a point measurement of air that varies from block to block, and the index is built from the highest pollutant at that site. A monitor beside a road and one in a park can sit in different categories in the same hour."
-    ],
-    [
-      "Is 12 µg/m³ of PM2.5 still counted as good air?",
-      "Not since May 6, 2024. The Good band for PM2.5 now ends at 9.0 µg/m³, so 12 falls in Moderate. Maps and news graphics made earlier may use the older cutoff."
-    ],
-    [
-      "Does the AQI add all the pollutants together?",
-      "No. EPA converts each pollutant separately and reports the highest value. The number you see is the worst pollutant at that station, not a sum."
-    ],
-    [
-      "How does the WHO guideline compare with the AQI colors?",
-      "WHO’s 2021 annual PM2.5 guideline is 5 µg/m³, below the top of the green band at 9.0. Its 24-hour guideline of 15 µg/m³ falls inside the yellow band. The two cover different averaging periods, so a yellow day does not breach the annual guideline on its own."
-    ],
-    [
-      "Is wildfire smoke more harmful than other fine particles?",
-      "Some evidence says yes. A Southern California study found larger respiratory hospital increases per unit of smoke PM2.5 than of other PM2.5, but regulators still treat particles alike and the question is not settled."
-    ],
-    [
-      "Will a cloth mask protect me from smoke?",
-      "AirNow says cloth masks will not protect you from wildfire smoke, while N95 respirators can. AirNow also recommends a cool clean air room with a portable air cleaner."
-    ],
-    [
-      "Why does a satellite show smoke when the station near me reads good?",
-      "The satellite and the plume outlines see the whole column of air, which can include smoke several kilometers up. Sinking air can bring it down later, so check again over the next hours."
-    ]
-  ],
-  "sources": [
-    {
-      "title": "Worst air quality in the world? Wildfire smog smothers New York",
-      "publisher": "Royal Meteorological Society, Met Matters",
-      "year": 2023,
-      "url": "https://rmets.org/metmatters/worst-air-quality-world-wildfire-smog-smothers-new-york"
-    },
-    {
-      "title": "Technical Assistance Document for the Reporting of Daily Air Quality (Air Quality Index)",
-      "publisher": "US EPA, AirNow",
-      "year": 2024,
-      "url": "https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf"
-    },
-    {
-      "title": "Final Updates to the Air Quality Index (AQI) for Particulate Matter: Fact Sheet and Common Questions",
-      "publisher": "US EPA",
-      "year": 2024,
-      "url": "https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf"
-    },
-    {
-      "title": "Air pollution: WHO revises its guideline values for major air pollutants",
-      "publisher": "Santé publique France (summary of WHO Global Air Quality Guidelines 2021)",
-      "year": 2021,
-      "url": "https://www.santepubliquefrance.fr/index.php/en/les-actualites/air-pollution-who-revises-its-guideline-values-major-air-pollutants"
-    },
-    {
-      "title": "Ambient (outdoor) air pollution",
-      "publisher": "World Health Organization, fact sheet",
-      "url": "https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health"
-    },
-    {
-      "title": "The changing risk and burden of wildfire in the United States",
-      "publisher": "Burke M, Driscoll A, Heft-Neal S, Xue J, Burney J, Wara M. PNAS",
-      "year": 2021,
-      "url": "https://doi.org/10.1073/pnas.2011048118"
-    },
-    {
-      "title": "Wildfire smoke impacts respiratory health more than fine particles from other sources: observational evidence from Southern California",
-      "publisher": "Aguilera R, Corringham T, Gershunov A, Benmarhnia T. Nature Communications",
-      "year": 2021,
-      "url": "https://doi.org/10.1038/s41467-021-21708-0"
-    },
-    {
-      "title": "Connecting smoke plumes to sources using Hazard Mapping System (HMS) smoke and fire location data over North America",
-      "publisher": "Brey SJ, Ruminski M, Atwood SA, Fischer EV. Atmospheric Chemistry and Physics",
-      "year": 2018,
-      "url": "https://doi.org/10.5194/acp-18-1745-2018"
-    },
-    {
-      "title": "Evaluating Sentinel-5P TROPOMI tropospheric NO2 column densities with airborne and Pandora spectrometers near New York City and Long Island Sound",
-      "publisher": "Judd LM, Al-Saadi JA, Szykman JJ, et al. Atmospheric Measurement Techniques",
-      "year": 2020,
-      "url": "https://doi.org/10.5194/amt-13-6113-2020"
-    },
-    {
-      "title": "Sentinel-5P: facts and figures",
-      "publisher": "European Space Agency",
-      "url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-5P/Facts_and_figures"
-    },
-    {
-      "title": "TEMPO instrument",
-      "publisher": "Smithsonian Astrophysical Observatory, TEMPO mission",
-      "url": "https://tempo.si.edu/instrument.html"
-    },
-    {
-      "title": "Development and application of a United States-wide correction for PM2.5 data collected with the PurpleAir sensor",
-      "publisher": "Barkjohn KK, Gantt B, Clements AL. Atmospheric Measurement Techniques",
-      "year": 2021,
-      "url": "https://doi.org/10.5194/amt-14-4617-2021"
-    },
-    {
-      "title": "When Smoke is in the Air",
-      "publisher": "AirNow (US EPA and partners)",
-      "url": "https://www.airnow.gov/wildfires/when-smoke-is-in-the-air/"
-    },
-    {
-      "title": "Fires and Your Health",
-      "publisher": "AirNow (US EPA and partners)",
-      "url": "https://www.airnow.gov/air-quality-and-health/fires-and-your-health/"
-    }
-  ]
+ "headline": "What the air quality number means",
+ "about": "The number on an air quality map is a way of turning something complicated into something you can use. Scientists measure several kinds of pollution in the air, compare each one with what’s known about its effect on our health, and then report whichever is worst as a single score. The lower the score, the cleaner the air.\n\nEach dot on this map is a place where that air is being measured. Green means the air is good, and yellow means it’s fine for most people. Orange is the point where children, older adults and anyone with asthma or heart trouble should start taking it easy outside. Once a dot turns red, it’s unhealthy for everybody, and the purple shades beyond that are a sign to stay indoors if you can.\n\nThe pollution that causes the most trouble is made of tiny bits of soot and dust, so small that they can travel deep into your lungs. They come from traffic, factories and especially wildfires. You often can’t see them or smell them, which is why a hazy day and an unhealthy day don’t always match.\n\nThe official stations are carefully looked after, but there are large gaps between them. To help with that, you can turn on a layer of small sensors that ordinary people have put up at home. They’re useful for spotting a problem in your own neighborhood, although damp air can fool this kind of sensor into reading too high. If one of them disagrees with everything around it, I’d ignore it. If a whole group of them agree, there’s probably something going on.\n\nThere’s also a layer made by satellites that shows a gas given off by engines and power plants. The satellite looks down through the whole depth of the air, so it’s better for seeing which cities and highways produce the pollution than for telling you what you’re breathing on the sidewalk.\n\nIf the air is bad where you are, close the windows and run an air filter if you have one. A cloth mask won’t stop particles this small, so if you need to go out in smoke, wear an N95 and make sure it fits snugly.",
+ "sources": [
+  {
+   "title": "Technical Assistance Document for the Reporting of Daily Air Quality (Air Quality Index)",
+   "publisher": "US EPA, AirNow",
+   "year": 2024,
+   "url": "https://document.airnow.gov/technical-assistance-document-for-the-reporting-of-daily-air-quailty.pdf"
+  },
+  {
+   "title": "Final Updates to the Air Quality Index (AQI) for Particulate Matter: Fact Sheet and Common Questions",
+   "publisher": "US EPA",
+   "year": 2024,
+   "url": "https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf"
+  },
+  {
+   "title": "Air pollution: WHO revises its guideline values for major air pollutants",
+   "publisher": "Santé publique France (summary of WHO Global Air Quality Guidelines 2021)",
+   "year": 2021,
+   "url": "https://www.santepubliquefrance.fr/index.php/en/les-actualites/air-pollution-who-revises-its-guideline-values-major-air-pollutants"
+  },
+  {
+   "title": "Sentinel-5P: facts and figures",
+   "publisher": "European Space Agency",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-5P/Facts_and_figures"
+  },
+  {
+   "title": "TEMPO instrument",
+   "publisher": "Smithsonian Astrophysical Observatory, TEMPO mission",
+   "url": "https://tempo.si.edu/instrument.html"
+  },
+  {
+   "title": "Development and application of a United States-wide correction for PM2.5 data collected with the PurpleAir sensor",
+   "publisher": "Barkjohn KK, Gantt B, Clements AL. Atmospheric Measurement Techniques",
+   "year": 2021,
+   "url": "https://doi.org/10.5194/amt-14-4617-2021"
+  },
+  {
+   "title": "When Smoke is in the Air",
+   "publisher": "AirNow (US EPA and partners)",
+   "url": "https://www.airnow.gov/wildfires/when-smoke-is-in-the-air/"
+  },
+  {
+   "title": "Fires and Your Health",
+   "publisher": "AirNow (US EPA and partners)",
+   "url": "https://www.airnow.gov/air-quality-and-health/fires-and-your-health/"
+  }
+ ]
 }

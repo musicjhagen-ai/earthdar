@@ -1,65 +1,6 @@
 {
- "headline": "Where Earth's Air Is Hottest and How Records Get Verified",
- "dek": "Why deserts top the list, how the 56.7 degree record was settled, and why a model and a thermometer can name different winners.",
- "about": "On 10 July 1913, the thermometer at Furnace Creek in Death Valley, California, reached 56.7 degrees Celsius (134 degrees Fahrenheit). It was one day in a run: during that heat wave, five days in a row reached 129 degrees Fahrenheit (54 degrees Celsius) or higher [4]. More than a century later, that reading is still listed by the World Meteorological Organization as the hottest air temperature ever recorded [1]. Every hour, this page answers a simpler question about the present: where on land it is hottest right now.\n\n## How a deep basin traps heat\n\nDeath Valley lies 282 feet (86 meters) below sea level. The National Park Service lists average summer highs at Furnace Creek of 110 degrees Fahrenheit (43 degrees Celsius) in June, 116 (47) in July and 115 (46) in August [4]. The park's explanation has three parts. The valley's depth and shape trap heat. Dry air and sparse plants let sunlight warm bare ground, and the ground radiates that heat back. And air that sinks into the valley is compressed and warmed further [4]. The heat does not leave at night either: summer overnight lows often stay between 85 and 95 degrees Fahrenheit (30 to 35 degrees Celsius) [4].\n\nThe same ingredients appear in other hot places with different details. NASA's Earth Observatory points to dry, barren, dark-colored rocky ground in Iran's Lut Desert, which absorbs most sunlight, reflects little and conducts heat poorly, and adds clear skies, dry soil and light winds [3]. When you see a desert at the top of this list, look for those traits: bare ground, almost no cloud and little moisture to spend on evaporation.\n\nDuration matters as much as the peak. In 2001 Death Valley logged 154 consecutive days at or above 100 degrees Fahrenheit (38 degrees Celsius) [4]. A ranked list of single moments says little about that accumulated load. A hot place on this page therefore deserves a look at the days before as well as the number now.\n\n## A record that took ninety years to settle\n\nFor most of the twentieth century the world record was not in California. A reading of 58 degrees Celsius (136 degrees Fahrenheit) at El Azizia, Libya, on 13 September 1922 was accepted until 2012. That year a WMO investigation raised questions about the validity of the methods used to reach it, and the record was set aside [2]. Death Valley's 1913 reading took its place [1].\n\nThe Libyan case shows why such checking exists. The runners-up show how thin the top of the table is. WMO lists 55.0 degrees Celsius at Kebili, Tunisia, in July 1931 as the highest in the Eastern Hemisphere. It lists 54.0 at Mitribah, Kuwait, on 21 July 2016 and 54.0 at Turbat, Pakistan, on 28 May 2017 [1]. In August 2020 Furnace Creek logged 54.4 degrees Celsius on the 16th. WMO announced it would verify the reading. Preliminary findings said the equipment, maintained by the National Weather Service in Las Vegas, appeared to be working properly. The review covers the instruments, their calibration, observing practices, and how the value compares with surrounding stations. WMO said it would likely take many months [1]. No outcome of that review turned up in the sources consulted, so this article treats the reading as announced and unratified. This page does not meet that standard and does not claim to. A value on this map is a live snapshot with no committee behind it.\n\n## Air temperature and ground temperature\n\nA satellite can see much hotter numbers than any thermometer in a shelter. Researchers used MODIS instruments on NASA's Terra and Aqua satellites. They found a land surface temperature of 70.7 degrees Celsius (159.3 degrees Fahrenheit) in the Lut Desert in 2005, the highest in a 2003 to 2009 analysis [3]. The Lut was the hottest surface in five of those seven years, and the data had a resolution of about 5.6 square kilometers per pixel [3]. That figure is more than 12 degrees Celsius above the El Azizia air record. It measures the radiation from the top of the ground [3].\n\nThe gap between skin and air can be large. NASA cites a June 1915 measurement near Tucson, Arizona, in which soil 0.4 centimeters below the surface was 71.5 degrees Celsius while air four feet up was 42.5 [3]. Death Valley's park service records a ground temperature of 201 degrees Fahrenheit (94 degrees Celsius) on 15 July 1972 [4]. Both are surface numbers. This page ranks air temperature, the quantity stations report, so it will never show anything like the sizzling ground readings.\n\n## Two lists built from two kinds of evidence\n\nThis page keeps two rankings apart because they answer different questions.\n\nThe model list uses NOAA's Global Forecast System, which runs four times a day, with a 0.25 degree grid [9]. At the equator that is about 28 kilometers per side. This page ranks land only. The value is the model's estimate of the air temperature averaged over a whole grid square at the hour shown on this map. No two entries may be within 500 kilometers of each other. One heat wave therefore cannot claim all ten places.\n\nThe station list uses airport weather reports from the last 100 minutes, about 5,000 stations. Entries must be at least 300 kilometers apart. Those reports follow an international format in which the main body gives temperature in whole degrees Celsius, with tenths in a separate group in hourly reports [8]. The National Weather Service notes that five-minute reports are rounded to the nearest whole degree Celsius. A value converted back to Fahrenheit by another website can therefore be off by one or two degrees [8]. Implausible values are filtered out before ranking.\n\nPlace names are attached afterward from a public gazetteer. A remote entry therefore reads as a distance and direction from the nearest named place.\n\nBoth lists are rebuilt hourly. This map reloads them about every ten minutes. The model list is tied to one forecast hour, shown on the map. The station list is a moving window of the last 100 minutes. Two lists with different clocks will not match exactly, so compare their pattern and ignore the decimals.\n\n## Why the model and the stations disagree\n\nExpect the lists to differ, in either direction. A model grid square averages shaded and sunlit ground, a dry wash and a rock face. A thermometer reads one spot. Research on a related problem shows how large the gap can grow. A 2020 study of humid heat compared station reports with a widely used global reanalysis. The reanalysis ran 2 to 4 degrees Celsius too low for extreme values around the Persian Gulf and the Gulf of Oman. The underestimate was largest for the most extreme conditions [5]. Smoothing removes peaks, and this page ranks peaks. That study measured wet-bulb temperature, which differs from the dry-bulb air temperature ranked here. It shows how smoothing behaves and offers no correction to apply.\n\nThe opposite problem affects stations, which exist where people put airports. A big desert, whether the Sahara or the interior of Arabia, can be hundreds of kilometers from the nearest reporting airport. The notes in this page's data pipeline list the Sahara among the places with almost no reporting stations. The model list therefore covers places no thermometer reports. The station list gives ground truth where a thermometer exists. The reliable reading is agreement. When the top model square and a nearby station match within a few degrees, trust it. When the model leads at a spot with no station, treat it as an estimate.\n\n## Reading the colors and the ranks\n\nTwo features of this map invite misreading. First, the color scale comes from the day's own list. The lowest of the ten values gets the palest color and the highest the deepest. A deep color therefore means high for today's list and carries no absolute heat meaning. Always read the value label. Second, each list spaces its places far apart, so ranks 2 to 10 are different regions and sit far from rank 1.\n\nTiming matters too. The hottest air of the day usually comes in the local afternoon, so the leaders shift across longitudes as the day goes on, and the season moves them between hemispheres. Times on this page are shown in your own zone. A station's report age is shown with it, so you can tell a fresh reading from one near the 100 minute cutoff.\n\n## Heat and the body: dry, humid, and what the agencies say\n\nA temperature number does not say how a person will fare. The NWS describes heat index as a measure of how hot it feels when humidity and air temperature combine, calculated for shade and light wind. It cautions that heat index is not the best indicator of heat impacts in low humidity. Full sun can raise it by up to 15 degrees Fahrenheit. The NWS offers Wet Bulb Globe Temperature for people working or exercising in direct sunlight. It also offers an experimental HeatRisk scale that uses temperature data and CDC heat-health thresholds and accounts for local climate and acclimation [7]. The station detail on this map shows the dew point beside the temperature for that reason.\n\nLaboratory work challenges the idea of a single safe line. A theory long treated a wet-bulb temperature of 35 degrees Celsius as the limit of survival. A 2022 study of 24 healthy young adults at very low activity measured when heat stress became uncompensable. In hot, dry air (dry-bulb temperatures of roughly 44 to 51 degrees) that happened at wet-bulb temperatures of about 25.8 to 27.8 degrees Celsius. In warm, humid air it happened at about 30.3 to 31.0. No subject reached 35 [6]. The chamber had no considerable radiant heat and limited airflow, and less heat-tolerant people are likely to have lower limits [6]. Station data from a separate 2020 study show two stations reporting daily maximum wet-bulb values above 35 degrees Celsius more than once. Most such events lasted only an hour or two. The hot spots cluster in South Asia, the coastal Middle East and coastal southwest North America [5]. The research is still in motion. The safe conclusion is that dry heat above 44 degrees Celsius is dangerous even where the humid threshold is far away.\n\nThe National Weather Service names infants and young children, older adults, people with chronic conditions and pregnant women as most at risk. It also warns that a child can die in a hot car in about 10 minutes [10]. For travel into hot regions, use your local weather office's warnings and the official heat tools above. A number from a map cannot replace them.",
- "numbers": [
-  [
-   "56.7 °C (134 °F)",
-   "Highest air temperature on WMO's record, Furnace Creek, 10 July 1913",
-   1
-  ],
-  [
-   "86 m below sea level",
-   "How far Death Valley, home of the 1913 record, lies below sea level",
-   4
-  ],
-  [
-   "70.7 °C",
-   "Highest satellite land surface temperature in a 2003 to 2009 study (Lut Desert, 2005)",
-   3
-  ],
-  [
-   "0.25 degrees",
-   "Grid spacing of the NOAA GFS model file, about 28 km at the equator",
-   9
-  ],
-  [
-   "2 to 4 °C",
-   "How far a reanalysis fell below stations for extreme wet-bulb heat around the Gulf",
-   5
-  ],
-  [
-   "25.8 to 27.8 °C",
-   "Wet-bulb temperature where heat stress became uncompensable in hot, dry air",
-   6
-  ]
- ],
- "faq": [
-  [
-   "Has anyone measured a temperature above 56.7 degrees Celsius?",
-   "Not on WMO's list of verified records. Surface readings from satellites and soil are higher, but they measure the ground and say nothing about the air. A reading of 54.4 degrees Celsius in 2020 was announced for verification."
-  ],
-  [
-   "Why is Death Valley so hot?",
-   "The National Park Service points to its depth below sea level, its dry air and sparse plants, and sinking air that is compressed and warmed. Nights stay warm too, with lows often between 30 and 35 degrees Celsius in summer."
-  ],
-  [
-   "What temperature does a thermometer measure?",
-   "Air temperature in a ventilated shelter, the quantity records use. A satellite reads the radiation from the ground surface, which can be dozens of degrees hotter than the air above it."
-  ],
-  [
-   "Do airport stations report in tenths of a degree?",
-   "Usually in whole degrees Celsius in the main report, with tenths in a remarks group on hourly reports. Five-minute reports are rounded, so a conversion to Fahrenheit can be off by one or two degrees."
-  ],
-  [
-   "Which is worse, dry heat or humid heat?",
-   "Both can be dangerous. In a 2022 laboratory study, heat stress became uncompensable at lower wet-bulb values in hot, dry air than in warm, humid air, so a dry desert day is not safe because it feels bearable."
-  ],
-  [
-   "What should I check before traveling to a very hot region?",
-   "Read the local weather office's warnings and heat tools such as the heat index, wet bulb globe temperature or HeatRisk where they exist. Dry heat can be dangerous even when the heat index looks mild."
-  ]
- ],
+ "headline": "How we find the hottest place on Earth right now",
+ "about": "Somewhere in the world it’s the hottest place on Earth at this very moment, and once an hour this page works out where that is. For most of the year you’ll find it in a desert. Dry ground heats up quickly because there’s hardly any water in it to evaporate, and with no clouds overhead the sun can beat down on it all afternoon.\n\nWe keep two lists, because there are two honest ways to answer the question. The first comes from thermometers at weather stations, so those numbers were measured by an instrument. The trouble is that some of the hottest places have nobody there to look after a station, and much of the Sahara has almost none. The second list fills that gap with a computer forecast, which gives every piece of land a temperature even where nobody is measuring.\n\nWhen you see the same area on both lists, you can be fairly sure about it. If a place shows up only on the forecast list, think of it as a very good estimate.\n\nThe official record is 134 degrees Fahrenheit, or 56.7 Celsius, and it was set in Death Valley, California in 1913. Another record from Libya stood for ninety years until experts looked into it again and threw it out. You may also have seen much higher numbers in the news, sometimes above 150 degrees. Those are temperatures of the ground itself, measured by satellite, and bare ground in strong sun gets far hotter than the air above it.\n\nOne thing to know about the colors is that they only compare the ten places on today’s list with each other. The darkest dot is the hottest of the ten, and it doesn’t mean the heat is record-breaking.\n\nIf it’s very hot where you are, take it seriously even if you’re nowhere near this list. Damp heat can be harder on the body than a higher temperature in dry desert air, because your sweat can’t dry and cool you down.",
  "sources": [
   {
    "title": "WMO will verify temperature of 54.4°C in California, USA",
@@ -85,37 +26,9 @@
    "url": "https://www.nps.gov/deva/learn/nature/weather-and-climate.htm"
   },
   {
-   "title": "The emergence of heat and humidity too severe for human tolerance",
-   "publisher": "Raymond, Matthews and Horton, Science Advances 6(19), eaaw1838",
-   "year": 2020,
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7209987"
-  },
-  {
-   "title": "Evaluating the 35°C wet-bulb temperature adaptability threshold for young, healthy subjects (PSU HEAT Project)",
-   "publisher": "Vecellio, Wolf, Cottle and Kenney, Journal of Applied Physiology 132(2), 340",
-   "year": 2022,
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8799385"
-  },
-  {
-   "title": "NWS Tools to Assess Heat (Heat Tools 2026)",
-   "publisher": "NOAA National Weather Service",
-   "year": 2026,
-   "url": "https://www.weather.gov/media/safety/Heat-Tools-2026.pdf"
-  },
-  {
-   "title": "Weather observations: frequently used terms",
-   "publisher": "NOAA National Weather Service Chicago",
-   "url": "https://www.weather.gov/lot/weather_observations_faq"
-  },
-  {
    "title": "Global Forecast System (GFS) products",
    "publisher": "NOAA NCEP Central Operations",
    "url": "https://www.nco.ncep.noaa.gov/pmb/products/gfs/"
-  },
-  {
-   "title": "Heat safety",
-   "publisher": "NOAA National Weather Service",
-   "url": "https://www.weather.gov/safety/heat"
   }
  ]
 }

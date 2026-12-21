@@ -1,65 +1,6 @@
 {
- "headline": "How Satellites Map Snow Cover and Forecast Snowfall",
- "dek": "Satellites find snow by comparing two kinds of light. Here is what that reveals, what it hides, and how forecast snowfall is estimated from water.",
- "about": "In December 2017, Erie, Pennsylvania received 152 centimeters (60 inches) of lake-effect snow in two days [10]. A satellite passing overhead after such a storm sees a bright, nearly featureless white field. From that single color it has to say how much snow lies below, if any. Snow covers as much as 46 million square kilometers (17.8 million square miles) of the planet in a year, mostly across North America, Greenland, Europe and Russia [10]. Mapping snow takes a trick of light, a model of falling snow and a lot of caveats.\n\n## The light that gives snow away\n\nThe satellite maps on this page rest on a simple property of snow. Snow reflects visible light very strongly and reflects very little shortwave infrared. Most clouds reflect both. NASA's VIIRS snow algorithm turns that contrast into a number called the Normalized Difference Snow Index, or NDSI. The index is the difference between reflectance in band I1 (0.64 micrometers, red light) and band I3 (1.61 micrometers, shortwave infrared), divided by their sum [1]. Snow has an index above zero. The stronger the contrast, the higher the value [1].\n\nOne detail matters for reading the color bar. The product does not report what fraction of a pixel is snow-covered. Earlier versions did, using a relationship calibrated against 30 meter Landsat pixels. NASA dropped that estimate in the Collection 6 MODIS product and the first VIIRS release, because the index describes snow detection more accurately than an empirical fraction does [1]. This map shows the index itself, scaled from 0 to 100, with screens applied to reject likely mistakes [1]. A pixel at 40 shows moderate contrast between visible and infrared light. Its snow share stays unknown. The usual global cutoff for calling a pixel snow is an index of 0.4. Researchers have used values as low as 0.1 for particular regions [1]. Strong colors mean a strong snow signature. Weak colors mean a faint one, from thin snow, a mixed pixel with bare ground showing through, or a sensor limit.\n\nUnder clear skies, studies of the closely related MODIS snow maps report accuracy of 88 to 93 percent [1]. NASA's guide adds that snow is detected well when lighting is near ideal, the sky is clear and several centimeters of snow lie on the ground [1]. Each of those conditions fails somewhere on Earth every day.\n\n## Two satellites, two grids\n\nThis map draws on two sensors. VIIRS on the NOAA-20 satellite is the first choice. Its sibling product from the Suomi NPP satellite is distributed daily at 375 meter resolution [2]. The MODIS instrument on NASA's Aqua satellite is the second source. The related MODIS snow product from the Terra satellite has pixels 500 meters wide [3]. Because both sensors use the same index idea, with adjustments for the instrument [1], the two views should agree on large snowfields and differ at ragged edges.\n\nNASA publishes the pictures through its GIBS image service, one per day. This map treats the newest picture as about a day old. On load it checks which of the last several days has tiles, because a processing delay can leave the newest date empty. It opens on the newest day that exists. The date on the timeline gives the age of the picture you are seeing, so read it before anything else.\n\n## Where the satellite cannot see\n\nSeveral limits cannot be fixed by a better color scale.\n\nCloud comes first. An optical sensor cannot see through it, and the algorithm masks any pixel its cloud test calls confidently cloudy [1]. The cloud test itself is imperfect: it can miss small clouds that fill part of a pixel, and snow and cloud can be confused when different cloud types sit together [1]. Stepping back a day or two usually moves the cloud and fills the gap.\n\nDarkness comes second. The algorithm treats any pixel with a sun angle of 85 degrees or more from overhead as night and does not map it [1]. Weak sunlight is a problem even before that: the guide flags sun angles above 70 degrees, and says low-light and shadowed ground can be mistaken for snow [1]. Cloud shadows over bare land are one known source of false snow near the edges of clouds [1].\n\nWarmth is the third. To stop snow from appearing on hot ground, the algorithm reverses detections on surfaces below 1,300 meters that are estimated to be too warm for snow [1]. The guide notes that the screen can leave a band of one to a few uncertain pixels along the edge of mountain snow. It also reports that an older version of the screen caused omission errors in the Sierra Nevada that rose from about 10 percent to near 90 percent between May and August 2010 [1]. A snow line on a spring mountain is a fuzzy edge.\n\n## From water to snowfall: the 10-to-1 shortcut\n\nThe forecast side of the page begins with rain. The NOAA Global Forecast System is run four times a day and forecasts out to 384 hours [9]. The page's model layers use its output in 3-hour steps out to 72 hours, on a grid thinned to every half degree, about 55 kilometers at the equator. A rule in this site's data pipeline, separate from the model output, sorts rain from snow. The share of precipitation drawn as snow falls from 1 to 0 in three ways. One is as the 2 meter air temperature climbs from 0 to 3 degrees Celsius. Another is as the temperature at 850 hectopascals (about 1.5 kilometers up) climbs from 0 to 2 degrees. The third is as the freezing level rises from 300 to 800 meters above the ground. The smallest of the three decides. If the ground is below freezing and the air at 1.5 kilometers is above, the result is a mixture that stands in for sleet and freezing rain. The snow level on this map is the model's freezing level minus 300 meters.\n\nConverting liquid to snow depth is the weakest step. A convention of 10 centimeters of snow for each centimeter of water dates to the 1870s [6]. A US research team analyzed 30 years of observer reports. It found that a mean ratio of 13 fit much of the country better than 10, with large regional variation. Mean ratios ran from 15 to 18 through Colorado, Wyoming and Montana, 9 to 11 along the West Coast, and about 11 along the East Coast [6]. Cold, dry air makes fluffy snow and warm, moist air makes dense snow [6]. The sensitivity is large. A forecast of 0.25 inch (6 mm) of water gives 2 inches of snow at a ratio of 8 and 5.5 inches at a ratio of 22 [6]. The snowfall figure that this map shows on click assumes 10 to 1. A cold, dry storm will usually beat that number, and a wet, heavy one will fall short.\n\n## What is on the ground, and what it will do to the roads\n\nSatellites say where snow lies. They do not say how much. For depth across the contiguous United States, this page adds NOAA's National Snow Analyses, produced by the National Operational Hydrologic Remote Sensing Center. The analysis models snow water equivalent and depth together with snowpack temperature, melt and sublimation [8]. The NOHRSC page labels its station snow reports unofficial and provisional [8].\n\nThe Winter Storm Severity Index from the Weather Prediction Center asks a different question: what will the snow do to people. It has six components, which are snow load, snow amount, ice accumulation, blowing snow, flash freeze and ground blizzard. Each is scored from 1 to 5 as Limited, Minor, Moderate, Major or Extreme, and the final index is the highest of the six [7]. Forested and urban areas score higher for snow load. Open grassland scores higher for blowing snow. The index is described as a prototype that does not replace official warnings [7]. This map can show each component on its own. That shows which one drives the overall value.\n\n## A shrinking season, and a dispute about where\n\nThe long record complicates a simple story. A 2020 assessment used six Northern Hemisphere snow extent datasets covering 1981 to 2018. It found negative trends in every month. The steepest losses, more than 50,000 square kilometers a year, came in November, December, March and May. Snow mass declined by about 5 gigatonnes per year in each month from December to May [4]. Other analyses disagree on the detail. NSIDC summarizes satellite-era records as showing small gains in autumn and winter months, outweighed by larger losses in spring and summer, with June 2025 extent about half that of six decades earlier [5]. The two accounts use different periods and datasets. NSIDC notes that the January, February and September trends are not statistically significant [5]. A single month's trend carries more uncertainty than the direction of the whole season.\n\nMountain results are more modest. A study of mountain snowpack from 1982 to 2020 found a decline in extent of 3.6 plus or minus 2.7 percent. It also found a loss of 15.1 plus or minus 11.6 days of snow cover duration. Exceptions include a spring increase in High Mountain Asia [5]. A 2024 study of 169 major river basins found clear declines in 82 of them [5]. In cold regions, warming can add moisture to the air and increase snowfall, which offsets part of the loss [5]. Models are also unsettled. CMIP6 climate models show trends about twice as strong as CMIP5 for the period compared. The spread between models remains very large [4].\n\n## Using this map without fooling yourself\n\nBegin with the date. If it is two or three days old and the weather has changed since, treat it as history. Next, look for gaps and ask why: cloud, darkness, or ocean. Where a gap sits over land in winter, step back a day. Third, read the color as a snow signature. It carries no depth. A bright patch in the Alps and a bright patch on the steppe can differ by a meter of snow depth.\n\nFor a trip, use the layers together. The cover picture tells you what fell and survived. The forecast tells you what is coming, within the limits of a 55 kilometer grid and a 10 to 1 ratio. The severity map for the contiguous United States tells you how bad the roads might get, and the local forecast office decides whether to warn. A half-kilometer pixel cannot describe one slope, one road or one trailhead, so use it to decide where to look closely and who to call. The decision to go belongs to local sources.",
- "numbers": [
-  [
-   "152 cm (60 in)",
-   "Lake-effect snow that fell on Erie, Pennsylvania in two days in December 2017",
-   10
-  ],
-  [
-   "46 million km2",
-   "Largest area of Earth covered by snow in a year, mostly in the Northern Hemisphere",
-   10
-  ],
-  [
-   "88 to 93 percent",
-   "Reported accuracy of MODIS-style snow maps under clear skies",
-   1
-  ],
-  [
-   "375 m and 500 m",
-   "Pixel size of the VIIRS and MODIS daily snow products",
-   2
-  ],
-  [
-   "13 to 1",
-   "Mean snow-to-liquid ratio fitting much of the United States better than 10 to 1",
-   6
-  ],
-  [
-   "5 Gt a year",
-   "Approximate snow mass loss in each month from December to May, 1981 to 2018",
-   4
-  ]
- ],
- "faq": [
-  [
-   "Can a satellite measure how deep snow is?",
-   "Not with these optical sensors. They detect whether snow is present and how strong its signature is. Depth comes from ground stations, aircraft surveys and snow models."
-  ],
-  [
-   "Does a value of 80 on the snow cover bar mean 80 percent snow?",
-   "No. The number is a scaled snow index. Higher values mean a stronger snow signal, which is more likely to be snow."
-  ],
-  [
-   "Why can I not see snow in the polar regions in midwinter?",
-   "These sensors need sunlight. Pixels where the sun is 85 degrees or more from overhead are treated as night and left unmapped."
-  ],
-  [
-   "What is snow-to-liquid ratio?",
-   "It is the depth of snow that melts down to a given depth of water. A ratio of 10 to 1 means 10 inches of snow for 1 inch of water. Real values run from about 8 to over 20."
-  ],
-  [
-   "What is the difference between snow cover and snow depth?",
-   "Cover says whether the ground is snowy. Depth says how much snow lies there. A thin dusting and a meter of snowpack can look the same from space."
-  ],
-  [
-   "Is the Winter Storm Severity Index an official warning?",
-   "No. It is a Weather Prediction Center prototype that rates possible disruption. Official warnings come from local National Weather Service offices."
-  ]
- ],
+ "headline": "How we map snow from space",
+ "about": "From space, fresh snow and a bank of cloud look almost exactly alike, since both are bright white. The satellites that make this map get around the problem by looking at a kind of light our eyes can’t see. Snow soaks up most of that light while clouds usually bounce it back, so once you compare the two views, the snow gives itself away.\n\nThe satellites pass over every part of the world once a day, and this map shows you their most recent picture, which is normally about a day old. A strong color means the satellite is confident that it’s looking at snow. A weak color could mean a thin dusting or a patch where bare ground is showing through. The color can’t tell you how deep the snow is, because the satellite only sees the surface.\n\nThere are a few places where it struggles. It can’t see through clouds, so a snowstorm often hides the very snow it’s dropping, and you may have to wait a day or two for the sky to clear. Thick forest can cover the snow as well. Near the poles in the middle of winter there’s no daylight at all, so there’s nothing to photograph.\n\nIf you’d like to know what’s coming, you can switch to the snowfall forecast. A weather computer works out how much water will fall, and we turn that into snow using a common rule of thumb, which says that one inch of water makes about ten inches of snow. In practice the snow can be much fluffier than that, especially in the mountains where it’s very cold, so a storm may pile up more than the number suggests.\n\nFor a trip, I’d look at the satellite picture to see where snow is already lying and then at the forecast to see what’s about to be added. If you’re driving, please check the local road reports too, since neither layer knows whether the plow has been through.",
  "sources": [
   {
    "title": "NASA S-NPP VIIRS Snow Products Collection 1 User Guide, Release 1.0",
@@ -78,41 +19,15 @@
    "url": "https://nsidc.org/data/mod10a1/versions/61"
   },
   {
-   "title": "Historical Northern Hemisphere snow cover trends and projected changes in the CMIP6 multi-model ensemble",
-   "publisher": "Mudryk et al., The Cryosphere 14, 2495",
-   "year": 2020,
-   "url": "https://tc.copernicus.org/articles/14/2495/2020/"
-  },
-  {
-   "title": "How is snow cover changing?",
-   "publisher": "National Snow and Ice Data Center",
-   "url": "https://nsidc.org/learn/ask-scientist/snow-cover-changing"
-  },
-  {
    "title": "A Climatology of Snow-to-Liquid Ratio for the Contiguous United States",
    "publisher": "Baxter, Graves and Moore, Weather and Forecasting 20, 729",
    "year": 2005,
    "url": "https://www.eas.slu.edu/CIPS/PUBLICATIONS/Baxter2005.pdf"
   },
   {
-   "title": "Winter Storm Severity Index (WSSI) tutorial",
-   "publisher": "NOAA National Weather Service Grand Junction",
-   "url": "https://www.weather.gov/gjt/WSSI_Tutorial"
-  },
-  {
-   "title": "National Snow Analyses",
-   "publisher": "NOAA National Operational Hydrologic Remote Sensing Center",
-   "url": "https://www.nohrsc.noaa.gov/nsa/"
-  },
-  {
    "title": "Global Forecast System (GFS) products",
    "publisher": "NOAA NCEP Central Operations",
    "url": "https://www.nco.ncep.noaa.gov/pmb/products/gfs/"
-  },
-  {
-   "title": "Snow (Parts of the Cryosphere)",
-   "publisher": "National Snow and Ice Data Center",
-   "url": "https://nsidc.org/learn/parts-cryosphere/snow"
   }
  ]
 }

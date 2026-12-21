@@ -132,3 +132,4 @@ body.is-map .below { padding-top: 26px; }
 @media (min-width: 1000px) { #legend { max-width: min(820px, calc(100% - var(--panel-w, 0px) - 80px)); } }
 #legend .dock-part[data-name="list"] { order: 99 !important; } #legend .dock-part[data-name="list"] .tabs > button { min-height: 34px; font: 700 .82rem/1 var(--font); letter-spacing: 0; text-transform: none; }
 #panel .sorts > button { padding: 0 6px; min-width: 0; flex: 1 1 auto; }
+.article ul.srcs { list-style: none; padding: 0; } .article .srcs a { font-weight: 400; }

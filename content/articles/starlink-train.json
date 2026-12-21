@@ -1,65 +1,6 @@
 {
- "headline": "A New Starlink Batch Stays Bright for Days, Then Fades",
- "dek": "A fresh Starlink launch flies as a bright, tight chain for days before it fades and spreads. This article covers the chain, how long it lasts and what it costs astronomy.",
- "about": "On 24 May 2019, SpaceX put the first sixty prototype Starlink satellites into a circular orbit 430 kilometers high. Within hours, amateur and professional astronomers expressed surprise at the brightness of the slowly dispersing string, with most reports giving each satellite a magnitude between 1 and 3 [1]. Over the next few days the satellites faded by several magnitudes as they changed the orientation of their solar panels. They lost half a magnitude more when their orbits were raised to the operating height of 550 kilometers [1]. The episode set the template for everything on this page. A fresh batch is bright and bunched. It stays visible for a short time, then fades and spreads around the sky.\n\n## Sixty satellites, one rocket\n\nStarlink satellites are launched in batches of about 60 on a single rocket, according to a photometric study of the VisorSat generation by Anthony Mallama. They are placed in a low orbit and stay there until precession carries them to the plane they need. Then they climb to the final altitude in groups of about 20, spaced five minutes apart, and each completes an orbit in about 95 minutes [3]. This sequence produces the two shapes this page looks for. A train is a batch still flying together at low altitude. A string is a batch that has begun to climb in groups and now crosses the sky as satellites one after another, at intervals.\n\nThe rules on this page come from its code. A launch counts as a train when at least four of its satellites are visible at the same moment, each within 12 degrees of the next on the sky. A launch whose satellites have climbed above 450 kilometers is too faint to list. The orbit file keeps the newest 12 Starlink launches whose satellites are below 700 kilometers, and it refreshes every six hours from CelesTrak data that itself is updated every two hours [10]. The forecast runs three nights ahead, since a batch changes shape within days.\n\n## Why a line, and why it lasts\n\nAll the satellites of a batch leave the rocket on nearly the same orbit, so they travel one behind another along the same ground track. At 430 kilometers the orbital period works out to about 93 minutes, against about 95.6 minutes at 550 kilometers (worked out here from Kepler's third law). A lower orbit is faster, and small differences in height between satellites slowly turn into differences in position along the track, which lengthens the line over days.\n\nThe viewing window is short for a physical reason. A European Southern Observatory study noted that trains of very low satellites are extremely bright because of their altitude and that they fall very quickly into the Earth's shadow after sunset [5]. The practical result is a window shortly after dusk or shortly before dawn, with the train low in the sky.\n\n## How bright, and why the numbers disagree\n\nMeasured brightness depends on the generation. A compilation of 830 visual magnitudes of the original design, scaled to the 550-kilometer operating altitude, gave a mean of 4.63 [2]. By McDowell's working definition of naked-eye visibility, magnitude 6 or brighter, that is visible at a dark site [1]. A flat panel makes the brightness uneven. In flares, some satellites brightened to 10,000 times their normal brightness for a moment. Mallama's paper suggests that these flares come from specular reflection off the flat, Earth-facing side [2]. The VisorSat redesign, which added a Sun shade, averaged 5.92 at the same distance, which Mallama puts at 31 percent of the original's light [3]. A later survey of Generation 2 Mini satellites found a mean of 7.06 in the mode SpaceX uses to reduce brightness. That mode cut luminosity by a factor of 12 relative to unmitigated spacecraft. The surface area of a Mini is more than four times that of a first-generation satellite [4]. A cross-check from a different group, led by J. Anthony Tyson and including SpaceX staff, measured the first prototypes at about magnitude 4.5 in the g band, and the experimental darkened DarkSat at 6.1 [6].\n\nThe brightness figure on this page for a Starlink is a rough guess, as its own code comments say. A batch gets a standard magnitude (the brightness at 1,000 kilometers) of 5.0 for its first four days, fading to 6.3 by day 14, a difference of 1.3 magnitudes. Closer range makes the figure brighter. At 350 kilometers that works out near magnitude 3 high in the sky and between 5 and 6 near the horizon. Real satellites vary with attitude, so fresh batches are the best bet, and a figure on this page can be off by a magnitude or two. Satellites above 1,000 kilometers, such as those of the Chinese Qianfan and Guowang constellations, have mean magnitudes around 6, and the large BlueBird communication satellites averaged 3.4 [11].\n\n## A prediction that chases a moving target\n\nPredicting a train is harder than predicting the ISS. The elements behind the page are mean elements fitted to tracking by the US Space Surveillance Network, and the source advises refreshing data older than two hours [10]. A batch that is climbing, or about to climb, changes its orbit on purpose. An element set for it probably loses value faster than one for the ISS. This is an inference, not a published figure. The engine on this page treats each launch as a group. It looks for moments when enough members are above the horizon, lit and in a chain, and reports the start, the highest point and the end. A batch that began its climb between two element updates may be earlier or later than listed, or already gone from the place where the table puts it.\n\nThe orbit file holds only the newest launches. Older batches have spread out and climbed above the 450-kilometer limit, where this page leaves them out as too faint. The Starlink satellites that do appear as single bright points are those still low.\n\n## The satellites behind a train\n\nBeyond any single train, a large constellation fills the sky with fainter satellites. McDowell calculated that several hundred Starlink-type satellites are above the horizon at all times of night. During winter twilight and all summer night long, most of them are illuminated, preferentially near the horizon [1]. His estimate of 100 satellites above an airmass of 2 (an elevation of 30 degrees) corresponds to about 0.01 per square degree of sky [1]. Those numbers are for his model of a constellation of about 12,000 satellites.\n\nSpaceX has worked on mitigation for the Gen 2 designs. The 2023 Mini study notes that the company developed an improved reflective layer that directs more of the sunlight away from the ground. It also notes that the International Astronomical Union had recently established a center to address satellite interference [4]. A mean of 7.06 in mitigation mode is below the naked-eye limit. Mallama's later summary adds the effect of altitude. Chinese satellites at 1,000 kilometers and above average around magnitude 6. The paper expects them to be 1 to 2 magnitudes brighter if they are lowered to the planned 500 or 300 kilometers without brightness mitigation [11].\n\n## The storm that took 38 satellites\n\nA very low parking orbit carries a risk, as 3 February 2022 showed. SpaceX launched 49 satellites into a very low orbit. A period of prolonged, minor geomagnetic storm conditions raised atmospheric drag, and 38 of the 49 were lost [8][9]. NOAA reported that the high drag reduced the satellites' stability and made orbit raising impossible, which confirmed SpaceX's preliminary analysis [8]. The explanation is not settled. A 2025 paper by Guarnieri and colleagues noted that 32 of the satellites were never tracked by NORAD. The authors argued that none of three published mechanisms explains the immediate loss of those 32. They suggested that scientists use NORAD tracking information to investigate further [9]. A train is a brief stage in a batch's life. This launch shows that the stage carries risk.\n\n## What astronomers lose\n\nFor a casual observer a train is a spectacle. For a survey telescope it is a problem. McDowell's 2020 analysis in The Astrophysical Journal Letters estimated that a constellation of about 12,000 Starlinks would dominate the part of orbit below 600 kilometers [1]. He found that in winter at low latitudes the satellites would not be illuminated for six hours in the middle of the night. At intermediate latitudes of 45 to 55 degrees, which includes much of Europe, hundreds could be visible at once near twilight to a naked-eye observer at a dark site [1].\n\nESO astronomers Hainaut and Williams used a larger count, 18 constellations with over 26,000 satellites. They estimated that at the end of astronomical twilight about 260 would be brighter than magnitude 6 and 110 brighter than magnitude 5, mostly near the horizon. In the first and last hours of the night, trails would ruin fewer than 1 percent of narrow-field exposures, and about 3 percent of wide-field ones. Ultra-wide exposures on a very large survey telescope such as Rubin would be hit far harder, with 30 to 40 percent compromised [5]. A study of Rubin Observatory with the participation of SpaceX staff found that darkening satellites to about magnitude 7 would let image processing remove the artifacts well below the noise. The trails themselves would persist at a signal-to-noise above 100. With 48,000 satellites at magnitude 4.5, about 1 percent of pixels in nautical-twilight images would need masking [6].\n\nBarentine and colleagues in Nature Astronomy looked at the combined effect of all objects in low orbit. They calculated that every log-decade of debris size contributes about the same amount of night-sky radiance, so debris-generating events could raise night-sky brightness rapidly [7]. The paper also discusses what brighter skies mean for other groups that rely on dark skies, including cultural sky traditions [7].\n\n## Reading this page like an observer\n\nA few habits make the list more useful. Face the direction where the pass begins and expect it to last only a few minutes. A line of lights that moves steadily, silently and without blinking, all in the same direction and evenly spaced, is a batch of satellites rather than an aircraft, which blinks and carries sound. If the table shows the same launch several nights in a row, the later nights show a longer, fainter line. If it shows a batch only as a string, the satellites have begun their climb.\n\nThe brightness shown is an estimate, so a pass listed near the naked-eye limit may be missed and a faint-looking entry may turn out better. The first nights after a launch give the best chance, since McDowell's account of the first batch shows the satellites fading by several magnitudes within days [1].",
- "numbers": [
-  [
-   "60",
-   "Prototype satellites in the first Starlink batch, 24 May 2019, at 430 km",
-   1
-  ],
-  [
-   "4.63",
-   "Mean visual magnitude of original Starlinks at 550 km (830 observations)",
-   2
-  ],
-  [
-   "5.92",
-   "Mean magnitude of VisorSat-design satellites, 31 percent as bright",
-   3
-  ],
-  [
-   "12 times",
-   "Luminosity cut of the Gen 2 Mini brightness-mitigation mode",
-   4
-  ],
-  [
-   "38 of 49",
-   "Starlinks lost after the 3 February 2022 launch in a minor geomagnetic storm",
-   8
-  ],
-  [
-   "30 to 40%",
-   "Share of ultra-wide Rubin exposures that could be affected by satellite trails",
-   5
-  ]
- ],
- "faq": [
-  [
-   "Is a Starlink train dangerous or a UFO?",
-   "Neither. It is a batch of communication satellites flying together shortly after launch. They glide silently and steadily in a line, while aircraft blink and carry engine sound."
-  ],
-  [
-   "Why do the satellites spread out?",
-   "They are placed in a low orbit and later raised, in groups, to the working altitude. The climb and small differences in altitude stretch the line into a string and then spread the batch round its orbit."
-  ],
-  [
-   "Do Starlink satellites ever fall back to Earth?",
-   "Yes. In February 2022, 38 of 49 satellites launched on one rocket were lost after a minor geomagnetic storm increased drag in their low parking orbit."
-  ],
-  [
-   "Can I see a train from anywhere?",
-   "The page lists the launches visible from the chosen place over the next three nights. A batch must be in sunlight while you are in darkness, so trains appear around dusk or dawn and not at midnight."
-  ],
-  [
-   "Does the brightness change with newer satellites?",
-   "Yes. Later models reflect much less light: VisorSats averaged 31 percent of the original's brightness, and Gen 2 Mini satellites in their mitigation mode are fainter still."
-  ],
-  [
-   "Do Starlinks ruin astronomy?",
-   "They damage some observations, notably ultra-wide survey images near dusk and dawn, but studies find narrow-field work mostly unaffected. Mitigation such as darkening and sunshades is aimed at the survey case."
-  ]
- ],
+ "headline": "What that line of moving lights was",
+ "about": "If you’ve seen a string of bright dots gliding across the sky in a perfect line, you’ve probably seen a Starlink train. It can be quite startling when nobody has told you about it. What you were looking at was a group of internet satellites that had recently been launched together.\n\nSpaceX sends them up in batches, often more than twenty at a time. When the rocket lets them go they’re all close to each other and fairly low, so for the first few days they travel along the same path like beads on a string. Each satellite then uses its own small engine to climb, and they gradually spread apart until they’re spaced around the whole Earth. By that point there’s no train left to see.\n\nThey’re also at their brightest while they’re low. The light is sunlight bouncing off them, so you’ll only see a train shortly after sunset or before sunrise, when it’s dark on the ground and still sunny up where they are. A few weeks later the satellites are higher and dimmer, and most people wouldn’t notice them.\n\nThis page looks at the newest launches and works out whether one of those groups will pass over you. It gives you a time and a direction, along with a guess at how bright it might be. Please do think of the brightness as a guess, because it depends on the way each satellite happens to be tilted, and nobody publishes that. A train can turn out to be brighter or fainter than we said.\n\nThere won’t always be one coming. It depends on when the last launch was and whether the path happens to cross your part of the world at the right time of evening. If there’s nothing on the list today, try again in a few days.\n\nNot everyone is happy about them, it’s fair to say. Astronomers who take long photographs of the sky often find bright streaks across their pictures, and the company has been working with them to make the satellites darker.",
  "sources": [
   {
    "title": "The Low Earth Orbit Satellite Population and Impacts of the SpaceX Starlink Constellation",
@@ -78,42 +19,6 @@
    "publisher": "Mallama (arXiv)",
    "year": 2021,
    "url": "https://arxiv.org/abs/2101.00374"
-  },
-  {
-   "title": "Starlink Generation 2 Mini Satellites: Photometric Characterization",
-   "publisher": "Mallama et al. (arXiv)",
-   "year": 2023,
-   "url": "https://arxiv.org/abs/2306.06657"
-  },
-  {
-   "title": "Impact of satellite constellations on astronomical observations with ESO telescopes in the visible and infrared domains",
-   "publisher": "Hainaut and Williams, Astronomy and Astrophysics 636, A121",
-   "year": 2020,
-   "url": "https://doi.org/10.1051/0004-6361/202037501"
-  },
-  {
-   "title": "Mitigation of LEO Satellite Brightness and Trail Effects on the Rubin Observatory LSST",
-   "publisher": "Tyson et al., The Astronomical Journal 160, 226",
-   "year": 2020,
-   "url": "https://arxiv.org/abs/2006.12417"
-  },
-  {
-   "title": "Aggregate effects of proliferating low-Earth-orbit objects and implications for astronomical data lost in the noise",
-   "publisher": "Barentine et al., Nature Astronomy 7, 252",
-   "year": 2023,
-   "url": "https://doi.org/10.1038/s41550-023-01904-2"
-  },
-  {
-   "title": "NOAA, satellite industry leaders identify solutions after a geomagnetic storm caused total loss of 38 Starlink satellites in February",
-   "publisher": "NOAA National Weather Service",
-   "year": 2022,
-   "url": "https://www.weather.gov/news/111522-starlink"
-  },
-  {
-   "title": "NORAD tracking of the 2022 February Starlink satellites and the immediate loss of 32 satellites",
-   "publisher": "Guarnieri et al., Nonlinear Processes in Geophysics 32, 75",
-   "year": 2025,
-   "url": "https://doi.org/10.5194/npg-32-75-2025"
   },
   {
    "title": "GP Data Formats Documentation",

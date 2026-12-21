@@ -1,65 +1,6 @@
 {
- "headline": "Fire Dots Are Heat Readings Taken From Orbit",
- "dek": "How fire dots are detected, what megawatts, smoke and fire weather add, and what the research says about who lights fires and where they burn.",
- "about": "On 1 March 2016, satellite passes over the lower Mekong region of Southeast Asia returned very different fire counts. By day, Terra MODIS flagged 606 fire pixels and Aqua MODIS flagged 361, while the 375-meter VIIRS product flagged 9,643. After dark the totals were 58, 22 and 4,608 [1]. The passes came hours apart. NASA's user guide ties the gap to the finer resolution of VIIRS, to MODIS coverage gaps in the tropics and to the way MODIS pixels grow away from nadir [1]. A dot on this map is therefore the output of a detection algorithm applied by one instrument. It does not count flames.\n\nEach dot on this map is one pixel in which a polar-orbiting VIIRS instrument saw heat well above its surroundings. Color shows how many megawatts the fire radiates, from yellow near 5 MW to dark red at 300 MW and above. Detections can be kept for the last 3, 12 or 24 hours. Other views show the GOES weather satellites' fire picture over the Americas, current perimeters from fire agencies, smoke plumes, a forecast of fire-prone weather and several regional feeds. The sections below cover what each can support.\n\n## Why more pixels is not more fire\n\nThe 375-meter VIIRS product was built to see small fires. The user guide reports statistics for the whole globe in 2021. The 375-meter product detected about three times as many daytime fire pixels and about 17 times as many nighttime fire pixels as the coarser 750-meter VIIRS product [1]. At night, 85 percent of the 375-meter detections had no match in the coarser product [1]. The guide notes that the higher resolution generally gives a higher probability of detection in both day and night scenes [1].\n\nThe practical result is that dot density depends on which product is used, the hour of the pass and the size of the fires. A region of many small agricultural burns will fill with dots even if the burned area is modest. A region of one huge fire may show a tight cluster. Counting dots measures detection. The next question is what the dots detected.\n\n## How an instrument turns heat into a pixel\n\nVIIRS was first deployed on the Suomi NPP satellite in October 2011. Sister instruments followed on NOAA-20 in 2017 and NOAA-21 in 2022, and the first active fires were detected on 19 January 2012 [1]. The 375-meter fire product relies on the mid-infrared I4 channel. None of the 375-meter channels were designed for fire detection, and I4 often saturates over fires, which calls for special handling of the data [1]. The guide says the saturation scenarios are believed to have a small or negligible effect on detection [1]. Fire power is another matter, and the product takes it from a coarser 750-meter channel instead [1].\n\nEvery detection also carries a confidence class. Daytime pixels near sun glint or water, or with a mid-infrared temperature anomaly under 15 kelvin, are typically low confidence. Nominal-confidence pixels show a strong anomaly of more than 15 kelvin [1]. The near-real-time stream used for fast displays can have coverage gaps from temporary interruptions in processing [1].\n\n## What the megawatts mean\n\nThe color scale shows fire radiative power, the rate at which a fire radiates energy. In experimental fires, Wooster and colleagues found that radiated energy relates linearly to the fuel consumed, with an r-squared of 0.98 across 29 burns. Power was well related to the combustion rate [2]. A nadir-viewing mid-infrared imager can assess about 14 percent of the heat a fire releases [2]. They also noted that a still-hot fuel bed can add power from areas where combustion has ceased [2].\n\nTwo details matter for reading this map. First, VIIRS power comes from a 750-meter retrieval, and the 375-meter fire pixels inside one coarse pixel share the same value [1]. Neighboring dots with identical power are therefore a feature of the product. Second, a very large, intense fire can saturate the 750-meter channel in rare cases. The pixel is still reported, but its power is set to zero [1]. A dot that looks weak may belong to a very intense fire.\n\n## Gaps between passes, and the satellites that never leave\n\nA VIIRS swath is about 3,060 kilometers wide. That gives full global coverage every 12 hours, and mid-latitudes get three or four looks a day from one satellite [1]. Suomi NPP crosses the equator near 1:30 p.m. and 1:30 a.m. [1]. Fires that start and end between passes, or hide under cloud, never appear. The data on this map come from NOAA-20, NOAA-21 and Suomi NPP, which add more looks. A view of the last three hours can still be empty over a region where no satellite has passed.\n\nGOES East and West sit over fixed points on the equator, so each watches the same disk all the time. This map uses the Fire Temperature RGB, a composite of the 3.9, 2.2 and 1.6 micrometer bands. Small or cool fires show only at 3.9 micrometers and look red. As intensity climbs, the shorter bands contribute more and the color turns yellow, then white. NOAA's guide puts the saturation of the 3.9 micrometer channel near 500 kelvin and the most intense fires near 1,400 kelvin [3]. The guide lists limits too. Cloud blocks the view of fires, and some arid land surfaces are highly emissive at 3.9 micrometers and look red without burning [3]. Frames update about every 10 minutes and trail real time by roughly an hour. A loop therefore shows how a large fire grew through an afternoon better than it shows where the fire is right now.\n\n## When a dot is not a wildfire\n\nThe product labels each fire pixel with a type: presumed vegetation fire, active volcano, other static land source, or offshore detection [1]. A hotspot in the same place every day is a candidate for the third category. The first category carries no record of intent, so wildfires, prescribed burns and crop-residue fires all fall inside it. The US perimeter layer separates planned burns from wildfires using agency records. That helps where it applies.\n\nLarge fires can produce false trails. The user guide documents cases in which a tall, very hot smoke plume was detected along with the surface fire, placing dots outside the true perimeter. The conditions are a night pass, a very large fire in explosive growth and a high scan angle that displaces the plume sideways [1]. If dots trail beyond a fire's edge, check the previous and next passes before concluding that the fire jumped.\n\n## Edges and smoke, the parts a dot cannot give\n\nA hotspot is a point, and the size of a fire comes from perimeters. The US layer is drawn from interagency perimeter data and keeps fires of 10 acres or more. Canada's layer shows fire polygons grouped from satellite hotspots by the national fire information system. Europe's layer shows burnt areas from the European Forest Fire Information System. These three describe different things, so a comparison across borders compares data products as well as fires.\n\nSmoke often reaches more people than flames. On this map, NOAA analysts outline plumes from satellite imagery and grade them light, medium or heavy. A separate worldwide layer shows haze from space once a day. Health effects depend on fine particles at ground level. EPA and the Forest Service produce the AirNow Fire and Smoke Map for PM2.5 during smoke events, and it adds sensor readings to those of permanent monitors [11]. A 2021 study by Burke and colleagues estimated that wildfires have accounted for up to 25 percent of PM2.5 across the United States in recent years and up to half in some western regions [10]. Smoke seen from space shows where smoke is overhead. It cannot show what you are breathing.\n\n## The weather that decides the day\n\nWeather helps decide how a fire behaves. Srock and colleagues defined the Hot-Dry-Windy Index from the dryness and wind of the atmosphere, evaluated at the surface and in a 500-meter layer above it. In their tests it identified dangerous days better than the older Haines Index for four historical fires [4]. The Fire Weather layer on this map is a surface estimate, vapor pressure deficit times wind speed, built from the NOAA GFS forecast. The value appears when you click. High values mean that a fire, if one starts, will have help from the air. They say nothing about whether one will start.\n\nOfficial terms matter here. A Fire Weather Watch means upcoming weather could result in extensive wildland fire or extreme fire behavior, and the advice is to be prepared. A Red Flag Warning means a critical fire weather pattern is happening or imminent. The National Weather Service asks people to be extremely careful with open flames [13].\n\nLonger-term research points the same way. Jolly and colleagues found that fire weather seasons lengthened across 25.3 percent of Earth's vegetated surface between 1979 and 2013, raising the global mean season length by 18.7 percent [5]. A 2022 review by Jones and colleagues found that increases in the frequency and extremity of fire weather were globally pervasive from 1979 to 2019 [6]. Burned area rose by about 50 percent or more in some extratropical forest ecoregions from 2001 to 2019, including the Pacific US and high-latitude forests [6]. The review also notes large year-to-year variability and says that other bioclimatic and human factors can override the link between burned area and fire weather [6]. Abatzoglou and Williams studied western US forests. They attributed more than half of the increase in fuel aridity since the 1970s to human-caused climate change and estimated that it doubled the cumulative forest fire area since 1984 [7].\n\n## Who lights the fires, and where most of them burn\n\nWeather sets the stage, and ignition is often human. Balch and colleagues analyzed two decades of US agency records. Human-started wildfires made up 84 percent of all wildfires and tripled the length of the fire season. They dominated an area seven times greater than that affected by lightning fires and were responsible for nearly half of all area burned [8]. Satellite data tell a different story on the global scale. Andela and colleagues found that global burned area fell by about 25 percent over 18 years [9]. The decline was largest in savannas and grasslands, where agricultural expansion and intensification reduced burning [9]. A falling global total can sit beside rising fire in forests. Dense clusters of dots in savanna regions can reflect farming practice.\n\nExposure is rising. Burke and colleagues estimated that nearly 50 million US homes sit in the wildland-urban interface, a number growing by about a million homes every three years [10].\n\n## If a fire is near you\n\nThis map shows what satellites saw, and the data can be hours old. Ready.gov says to evacuate immediately when authorities tell you to. It also advises learning your evacuation routes and practicing them, and keeping a go bag that holds an N95 mask for smoke [12]. Wireless Emergency Alerts need no sign-up, and the FEMA app can send National Weather Service alerts [12]. During smoke, the AirNow Fire and Smoke Map gives current PM2.5. The standard dial may not reflect smoke when no monitor is nearby [11]. Evacuation orders come from local officials and never from a satellite picture.",
- "numbers": [
-  [
-   "375 m",
-   "Pixel size of the VIIRS fire product behind the dots",
-   1
-  ],
-  [
-   "3x and 17x",
-   "More daytime and nighttime fire pixels than the 750 m VIIRS product, global 2021",
-   1
-  ],
-  [
-   "12 hours",
-   "Time for one VIIRS instrument to cover the whole globe",
-   1
-  ],
-  [
-   "84%",
-   "Share of US wildfires started by people, two decades of agency records",
-   8
-  ],
-  [
-   "-25%",
-   "Change in global burned area over 18 years, led by savanna and grassland",
-   9
-  ],
-  [
-   "50 million",
-   "US homes in the wildland-urban interface, up about 1 million every 3 years",
-   10
-  ]
- ],
- "faq": [
-  [
-   "What is fire radiative power?",
-   "It is the rate at which a fire radiates energy, in megawatts, measured from space. Experiments show the total radiated energy tracks the amount of fuel burned closely, though a single pass is only a snapshot."
-  ],
-  [
-   "Why do neighboring dots share the same megawatt value?",
-   "VIIRS calculates power at a coarser 750 meter scale and gives the same value to the 375 meter fire pixels inside it, so equal numbers can be a product of the method."
-  ],
-  [
-   "Why can a very large fire show a power of zero?",
-   "In rare cases an extremely intense fire saturates the 750 meter channel. The pixel is still reported as a fire, but its power value is set to zero in the product."
-  ],
-  [
-   "Are there fewer fires worldwide than before?",
-   "Satellite records show global burned area fell about 25 percent over 18 years, mostly in savannas and grasslands. Fire weather and burned area have still risen in several forest regions."
-  ],
-  [
-   "What is the difference between a Fire Weather Watch and a Red Flag Warning?",
-   "A watch says upcoming weather could result in extreme fire behavior, so be prepared. A warning says a critical fire weather pattern is happening or about to, so be extremely careful with open flames."
-  ],
-  [
-   "Is the smoke in the sky the same as the smoke I breathe?",
-   "No. Satellites see smoke overhead. Health risk depends on fine particles at ground level, which air monitors and sensors such as those on AirNow measure."
-  ]
- ],
+ "headline": "How satellites spot wildfires",
+ "about": "A fire gives off a lot of heat, and heat is something a satellite can see even from 500 miles up. The satellites behind this map scan the whole world and look for spots that are much hotter than everything around them. Each time they find one, it becomes a dot.\n\nThe color of a dot shows how much heat was pouring out when the satellite passed over. Yellow is a smaller amount and dark red is a great deal. One dot covers a square of ground roughly four football fields long on each side, so it doesn’t mean that the entire square was burning. A big fire will show up as a whole cluster of dots.\n\nThere are more dots than most people expect, and many of them aren’t emergencies. Farmers in some parts of the world burn their fields every year to clear them, and those fires look the same from space. Volcanoes and the flames at oil wells can show up too. If you see a wide scattering of yellow dots across farmland, it’s quite likely to be ordinary farm work.\n\nFires can also be missed. The satellites only pass over a few times a day, and they can’t see through thick cloud. A small fire that starts after one pass and goes out before the next will never appear. The dots cover the last 24 hours, which means that a fire may have moved since the satellite saw it.\n\nYou can turn on other layers for more detail. For the United States, Canada and Europe there are outlines that show the area a fire has burned, and the smoke layer shows where the smoke has drifted. That one can be useful even if you live hundreds of miles from the nearest fire, because smoke travels a long way and can make the air unhealthy to breathe.\n\nIf there’s a fire near you, please don’t use this map to decide whether to leave. Your local fire department and emergency office will know things that a satellite can’t, and if they tell you to go, it’s time to go.",
  "sources": [
   {
    "title": "Collection 2 VIIRS 375-m Active Fire Product User's Guide, version 1.2",
@@ -74,53 +15,6 @@
    "url": "https://doi.org/10.1029/2005JD006318"
   },
   {
-   "title": "Fire Temperature RGB Quick Guide",
-   "publisher": "NOAA GOES-R Program and NASA SPoRT",
-   "url": "https://goes.noaa.gov/documents/QuickGuide_Fire_Temperature_RGB.pdf"
-  },
-  {
-   "title": "The Hot-Dry-Windy Index: A New Fire Weather Index",
-   "publisher": "Srock, A. F., Charney, J. J., Potter, B. E., Goodrick, S. L., Atmosphere",
-   "year": 2018,
-   "url": "https://doi.org/10.3390/atmos9070279"
-  },
-  {
-   "title": "Climate-induced variations in global wildfire danger from 1979 to 2013",
-   "publisher": "Jolly, W. M. et al., Nature Communications",
-   "year": 2015,
-   "url": "https://doi.org/10.1038/ncomms8537"
-  },
-  {
-   "title": "Global and regional trends and drivers of fire under climate change",
-   "publisher": "Jones, M. W. et al., Reviews of Geophysics",
-   "year": 2022,
-   "url": "https://doi.org/10.1029/2020RG000726"
-  },
-  {
-   "title": "Impact of anthropogenic climate change on wildfire across western US forests",
-   "publisher": "Abatzoglou, J. T., Williams, A. P., PNAS",
-   "year": 2016,
-   "url": "https://doi.org/10.1073/pnas.1607171113"
-  },
-  {
-   "title": "Human-started wildfires expand the fire niche across the United States",
-   "publisher": "Balch, J. K. et al., PNAS",
-   "year": 2017,
-   "url": "https://doi.org/10.1073/pnas.1617394114"
-  },
-  {
-   "title": "A human-driven decline in global burned area",
-   "publisher": "Andela, N. et al., Science",
-   "year": 2017,
-   "url": "https://doi.org/10.1126/science.aal4108"
-  },
-  {
-   "title": "The changing risk and burden of wildfire in the United States",
-   "publisher": "Burke, M. et al., PNAS",
-   "year": 2021,
-   "url": "https://doi.org/10.1073/pnas.2011048118"
-  },
-  {
    "title": "Using AirNow During Wildfires",
    "publisher": "AirNow, U.S. EPA and U.S. Forest Service",
    "url": "https://www.airnow.gov/fires/using-airnow-during-wildfires/"
@@ -129,11 +23,6 @@
    "title": "Wildfires: how to prepare and what to do",
    "publisher": "Ready.gov, FEMA",
    "url": "https://www.ready.gov/wildfires"
-  },
-  {
-   "title": "Understanding Wildfire Warnings, Watches and Behavior",
-   "publisher": "NOAA National Weather Service",
-   "url": "https://www.weather.gov/safety/wildfire-ww"
   }
  ]
 }

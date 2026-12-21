@@ -1,122 +1,23 @@
 {
-  "headline": "Two meters above the ground, a planet’s worth of weather",
-  "dek": "This article covers how the air temperature on this map is made, what its colors can and cannot show, and how mild days affect health more than record days.",
-  "about": "On 22 July 2024 the average surface air temperature of the entire planet reached 17.16 °C in the ERA5 reanalysis. That preliminary daily record edged past 17.08 °C from 6 July 2023 [1]. The next day, 17.15 °C, was judged virtually tied with it, because the uncertainty of a daily global mean is larger than the gap [1]. Averaged over a full year the planet is cooler. ERA5 put 2024 at 15.10 °C, which was 0.72 °C above the 1991 to 2020 average and 1.60 °C above the 1850 to 1900 baseline [2]. Behind each of those single numbers sits a spread of roughly a hundred degrees, from polar night to desert afternoon. This map shows that spread instead of its average.\n\n## A thermometer two meters up\n\nEverything on this map is the temperature of the air about 2 meters above the ground. The World Meteorological Organization guidance gives 1.25 to 2 meters as the height range for sensors in a screen [4]. The shield matters as much as the height. It keeps sunlight from heating the sensor, so the reading describes the air rather than the instrument. The forecast model produces the same quantity, a 2-meter value computed for every grid cell. A number on this map is therefore directly comparable with the thermometer in a weather-service shelter. Sunlit pavement, a dark car roof or a snow surface at night can differ from the air by many degrees, and this map does not show them.\n\n## From four model runs to a moving picture\n\nThe temperatures come from NOAA’s Global Forecast System. The system runs four times a day and uses the FV3 dynamical core at about 13 km resolution with 127 vertical levels. Each run starts from an analysis that blends observations with the previous forecast through a four-dimensional hybrid ensemble-variational method [3]. Its forecasts reach 16 days ahead [3]. This map uses a thinner slice of that output. The 2-meter temperature is taken from the 0.25 degree product and thinned to a 0.5 degree grid (about 55 km at the equator). It is stored in steps of 0.1 kelvin and shown in 3-hour steps for up to 72 hours. Each new run replaces the last about every six hours.\n\nThat thinning has a visible cost. A coastline, a lake or a narrow valley smaller than 55 km disappears into the cell around it. The colors on this map are smooth where the real world is not. For the same reason the map is a forecast rather than an observation, even for the first frame. A reanalysis such as ERA5, which produced the daily global record in the opening paragraph, re-runs a model with observations afterward to reconstruct what happened. This map does the opposite. It looks forward, so it gains lead time at the cost of uncertainty that grows with each step.\n\n## Reading the colors without fooling yourself\n\nThe scale runs from minus 40 to 50 °C (minus 40 to 122 °F). Minus 40 is deep purple, minus 25 a saturated blue, minus 10 a lighter blue, and 0 °C a pale cyan. Green begins around 8 °C, yellow-green marks 16 °C, yellow 24 °C, orange 32 °C, red 40 °C and dark maroon 50 °C. The steps between stops are uneven, so the same hue change means different temperature changes in different places. Keep this in mind when comparing a cold-side gradient with a warm-side one.\n\nThree patterns repay attention. First, the freezing line is the pale cyan itself. The boundary between cyan and green lies several degrees above freezing. Second, step through the frames and watch the day side. The warm band follows the sun westward, and the size of the daily swing differs from place to place. A place whose color barely changes from frame to frame has a steady air mass. The model has not stopped. Third, sharp color fronts that persist over many frames mark real air-mass boundaries. Color changes that follow coastlines or mountain ranges exactly are a hint to read the elevation information shown when you click a point.\n\nA scale this wide also explains why one frame cannot show climate change. The colors cover 90 kelvin from end to end, and the next color stop is typically 8 to 15 kelvin away. The 1.60 °C by which 2024 exceeded the pre-industrial baseline [2] would therefore move a typical location by a small fraction of one color band. Warming of that size shows up in anomaly maps and multiyear averages. On a forecast map it is buried under the weather. The same arithmetic shows that a 2 or 3 degree forecast miss is large compared with the signal of a whole century of warming.\n\n## Elevation correction and its limits\n\nA model sees the ground as the average height of a grid cell. A village in a basin may sit hundreds of meters below that average, and the model’s 2-meter air is the air at the model’s ground. When you click the map, it looks up the real terrain height at your point and applies a lapse rate of 6.5 kelvin per kilometer to the difference. A site 400 meters lower than the model terrain is read as 2.6 kelvin warmer; one 400 meters higher, 2.6 kelvin cooler.\n\nThat number is the mean environmental lapse rate of stationary air with an average moisture content. It is a rule of thumb, and hydrologists who test it report that it fails in specific ways [5]. The study area was the western Oregon Cascades, a basin with cold air collecting in valleys and temperature inversions in fall and winter. There a constant 6.5 kelvin per kilometer is likely to understate temperatures at higher elevations during inversions, because the valley air is decoupled from the air above it [5]. The practical lesson for a reader is seasonal. On a cold, clear, calm night a valley floor can be colder than the slope above it, the opposite of what the correction assumes. By day, and in windy or cloudy weather, the correction is far more trustworthy.\n\n## When models run warm in the cold\n\nStable, clear nights over snow are also the hardest conditions for the model itself. A study at the European Centre for Medium-Range Weather Forecasts found a winter warm bias in its operational model. The bias was present at the surface and, to a lesser extent, at 2 meters over Antarctica. The authors traced it mainly to underestimated radiative cooling, caused by land and atmosphere being coupled too strongly over glaciers [6]. Making the snow respond faster to cooling lowered the Antarctic continental average by about 1 kelvin. Shortening the roughness lengths cooled it by roughly another kelvin [6]. That work concerned a different model, and the NOAA model was not part of it. It does not prove a warm bias in this map. It does show that near-surface temperature under clear, still skies depends on details of snow and boundary-layer physics that global models are still tuning. The same caution applies to any snow-covered plain on a calm winter night.\n\n## Checking the forecast against thermometers\n\nThis map can show measured station reports over the forecast. Those thermometers follow the same guidance, a sensor in a screen at 1.25 to 2 meters [4]. A station and a model cell therefore measure the same kind of quantity, one at a point and the other averaged over a box. A mismatch of a degree or two is ordinary. A larger one is informative. On a still, clear winter night, a station that reads several degrees colder than the map points toward cold air draining into a hollow. It may also point to snow cover cooling the surface faster than the model expects [5][6]. A station warmer than the map under thick cloud, or in a wind that keeps the air mixed, points the other way. The model's smooth cell is then simply too cold for a sheltered spot. In both cases the station is the reading to trust for the next hour. This map is the better guide for the next day.\n\n## What the number does to people\n\nMost health damage from temperature comes from the ordinary range, with record days contributing less. A study of 74,225,200 deaths in 384 locations across 13 countries between 1985 and 2012 attributed 7.71 percent of deaths to non-optimal temperature. Cold accounted for 7.29 percent of deaths and heat for 0.42 percent. Moderate cold alone accounted for 6.66 percent, and extreme hot and cold days together for just 0.86 percent [7]. A mild gray-blue day on this map deserves attention for that reason.\n\nHumid heat has a different limit than the thermometer suggests. A theoretical ceiling of 35 °C wet-bulb temperature has long been cited as the point at which humans cannot cool themselves. In laboratory trials of 24 young, healthy adults at low activity, the critical wet-bulb temperature averaged between 30.3 and 31.0 °C in humid conditions. In hot, dry conditions it averaged between 25.8 and 27.8 °C. No subject reached 35 °C [8]. The temperature map shows the dry-bulb air temperature only. The feels-like field applies wind chill when the air is cold and the heat index when it is hot, which makes it the better companion for a hot afternoon. The dew point and humidity fields show how much of the heat is moisture.\n\n## Using it for decisions\n\nFor cold, the National Weather Service defines wind chill only for air at or below 50 °F with wind above 3 mph. It says frostbite requires an air temperature below freezing. At 0 °F with a 15 mph wind, wind chill is minus 19 °F and exposed skin can freeze in 30 minutes [9]. Bright sun can raise the perceived wind chill by 10 to 18 °F [9]. For heat, the heat index assumes shade and light wind, and full sunshine can add up to 15 °F. At 96 °F and 65 percent humidity the index is 121 °F [10]. Treat a band of the map within a few degrees of your threshold as a prompt to compare with measured station readings. It is not a verdict.\n\nA fair routine is to look at the pattern first, meaning the freezing contour and the hot core. Then step toward your date and watch whether the pattern holds across frames. A change that appears in the next 12 hours is closer to the observations the model started from than one three days out. It is the safer one to act on. A feature that flips between runs is a reminder that the model is uncertain about it.",
-  "numbers": [
-    [
-      "17.16 °C",
-      "Highest daily global mean air temperature in ERA5, 22 July 2024 (preliminary)",
-      1
-    ],
-    [
-      "1.60 °C",
-      "How far 2024 sat above the 1850 to 1900 baseline in ERA5",
-      2
-    ],
-    [
-      "13 km",
-      "Native resolution of the NOAA GFS model that feeds this map",
-      3
-    ],
-    [
-      "6.5 K per km",
-      "Mean lapse rate used to adjust a point to its real height",
-      5
-    ],
-    [
-      "7.29 %",
-      "Share of deaths attributed to cold in 384 locations, 13 countries",
-      7
-    ],
-    [
-      "30.3 to 31 °C",
-      "Critical wet-bulb temperature in humid heat trials, below the 35 °C limit",
-      8
-    ]
-  ],
-  "faq": [
-    [
-      "Why does my phone show a different temperature than this map?",
-      "This map shows a model value averaged over a cell about 55 km wide, with a correction for your height. A phone app may use a nearby station or a finer local model, and sun or shade changes what you feel."
-    ],
-    [
-      "What is the best temperature scale for this map, Celsius or Fahrenheit?",
-      "Either. This map can show both, and a click gives the number in both units. The color scale is fixed, so the colors do not change with the unit."
-    ],
-    [
-      "How far ahead can the map be trusted?",
-      "This map steps 72 hours ahead. Errors grow with each step, so the first day is the most reliable. A feature that changes from one model run to the next is uncertain."
-    ],
-    [
-      "What temperature counts as dangerous heat?",
-      "It depends on humidity, sun and effort. The National Weather Service heat index assumes shade and light wind, and sunshine can add up to 15 °F. Use a humidity or feels-like view with the temperature view."
-    ],
-    [
-      "Does this map show ground temperature?",
-      "No. It shows air about 2 meters above the ground. Pavement, snow and rooftops can be many degrees warmer or colder than the air above them."
-    ],
-    [
-      "Is the map a measurement or a forecast?",
-      "It is a forecast from a global weather model, even in the first frame. For measured values, use the station readings."
-    ]
-  ],
-  "sources": [
-    {
-      "title": "New record daily global average temperature reached in July 2024",
-      "publisher": "Copernicus Climate Change Service",
-      "year": 2024,
-      "url": "https://climate.copernicus.eu/new-record-daily-global-average-temperature-reached-july-2024"
-    },
-    {
-      "title": "Global Climate Highlights 2024",
-      "publisher": "Copernicus Climate Change Service",
-      "year": 2025,
-      "url": "https://climate.copernicus.eu/global-climate-highlights-2024"
-    },
-    {
-      "title": "Global Forecast System (GFS)",
-      "publisher": "NOAA Environmental Modeling Center",
-      "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
-    },
-    {
-      "title": "Guide to Instruments and Methods of Observation (WMO-No. 8), Volume I, Chapter 1 (preliminary 2018 edition)",
-      "publisher": "World Meteorological Organization",
-      "year": 2018,
-      "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_1_en_MR_clean.pdf"
-    },
-    {
-      "title": "Influence of spatial temperature estimation method in ecohydrologic modeling in the Western Oregon Cascades (Garcia, Tague, Choate)",
-      "publisher": "Water Resources Research",
-      "year": 2013,
-      "url": "https://doi.org/10.1002/wrcr.20140"
-    },
-    {
-      "title": "Understanding the ECMWF winter surface temperature biases over Antarctica (Dutra et al.)",
-      "publisher": "ECMWF Technical Memorandum 762",
-      "year": 2015,
-      "url": "https://www.ecmwf.int/node/15262"
-    },
-    {
-      "title": "Mortality risk attributable to high and low ambient temperature: a multicountry observational study (Gasparrini et al.)",
-      "publisher": "The Lancet",
-      "year": 2015,
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4521077"
-    },
-    {
-      "title": "Evaluating the 35 °C wet-bulb temperature adaptability threshold for young, healthy subjects (Vecellio et al.)",
-      "publisher": "Journal of Applied Physiology",
-      "year": 2022,
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8799385"
-    },
-    {
-      "title": "Wind chill chart and frostbite guidance",
-      "publisher": "National Weather Service",
-      "url": "https://www.weather.gov/safety/cold-wind-chill-chart"
-    },
-    {
-      "title": "Heat index",
-      "publisher": "National Weather Service",
-      "url": "https://www.weather.gov/safety/heat-index"
-    }
-  ]
+ "headline": "How the temperature map works",
+ "about": "When a weather forecast says it will be 70 degrees, it’s talking about the air at roughly the height of your head, measured in the shade. This map uses the same idea for the whole world. Every color stands for the temperature of the air about six feet above the ground, which means the pavement under your feet or the seat of a parked car can be far hotter than the number you see here.\n\nPurple and dark blue are the coldest air, green is mild, and the colors warm up through yellow and orange to a deep red in the hottest deserts. If you press play, you can watch day and night sweep around the planet, with the land warming quickly in the sun and cooling again after dark. The oceans hardly change at all, because water takes a very long time to heat up or cool down. That’s also the reason towns near the coast tend to have gentler summers and winters than towns far inland.\n\nThe numbers come from a computer forecast that the US weather service runs four times a day. The computer divides the world into squares, and each square on this map is roughly 35 miles across near the equator, so everything inside it gets blended into one temperature. A cool mountaintop and the warm valley below it can easily end up in the same square.\n\nWe try to make up for that when you click. This map looks up the real height of the ground at the spot you chose and adjusts the temperature to match, since air usually gets cooler as you climb, by about 3.5 degrees Fahrenheit for every thousand feet. It helps a lot in hilly places, although it can still miss a frosty hollow on a clear, still night.\n\nYou can also turn on readings from weather stations and compare them with the forecast. A difference of a few degrees is perfectly normal. For the next day or so the forecast is usually very good, and after that it’s wise to think of it as a likely range.",
+ "sources": [
+  {
+   "title": "Global Forecast System (GFS)",
+   "publisher": "NOAA Environmental Modeling Center",
+   "url": "https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gfs.php"
+  },
+  {
+   "title": "Guide to Instruments and Methods of Observation (WMO-No. 8), Volume I, Chapter 1 (preliminary 2018 edition)",
+   "publisher": "World Meteorological Organization",
+   "year": 2018,
+   "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_1_en_MR_clean.pdf"
+  },
+  {
+   "title": "Influence of spatial temperature estimation method in ecohydrologic modeling in the Western Oregon Cascades (Garcia, Tague, Choate)",
+   "publisher": "Water Resources Research",
+   "year": 2013,
+   "url": "https://doi.org/10.1002/wrcr.20140"
+  }
+ ]
 }

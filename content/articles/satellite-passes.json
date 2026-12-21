@@ -1,65 +1,6 @@
 {
- "headline": "The Twilight Window for Seeing a Satellite Pass",
- "dek": "Twilight, the Earth's shadow and distance decide when a satellite can be seen, how bright it looks and how far ahead a forecast holds.",
- "about": "Between 4 and 14 December 2026, the satellite-tracking site Heavens-Above listed 86 visible passes of the International Space Station, Tiangong and the Hubble Space Telescope for six places on Earth. The prediction engine behind this page was fitted to that table. Its brightness figures reproduce the listed magnitudes to 0.09 magnitudes rms, well inside the 0.2 magnitudes that visual observers aim for [7]. Many separate conditions have to line up before a person sees a satellite. The spacecraft must be lit, the observer in the dark, the line of sight clear, and the vehicle of the right size at the right range. This article takes the conditions one at a time.\n\n## The twilight window\n\nSatellites shine by reflecting sunlight. An object at 400 kilometers is still lit by the Sun after the ground beneath it has gone dark. The Heavens-Above FAQ states the rule plainly: a satellite is visible when it is lit and the observer is already in darkness, which usually means a few hours after sunset or before sunrise [2]. Predictions there use a cut-off of 6 degrees of Sun depression, so that passes are listed only when the sky is reasonably dark [2]. That figure matches the formal boundary of civil twilight, the moment the Sun's center is 6 degrees below the horizon, after which, the US Naval Observatory notes, outdoor activity normally needs artificial light [1].\n\nThe other end of the window is set by the Earth's shadow. A satellite directly above the observer at 400 kilometers enters the shadow when the Sun is about 19.8 degrees below the horizon at that spot. This number is worked out here from a 6,378-kilometer Earth and a 400-kilometer orbit, not quoted from a source. Between roughly 6 and 20 degrees of Sun depression, ground dark and overhead station lit, lies the viewing window. At the equator the Sun moves through that range in a little under an hour, and at mid-latitudes it takes longer, because the Sun sinks at a shallower angle. A satellite low in the sky toward the Sun's side stays lit longer, because sunlight reaches it past the edge of the shadow.\n\n## Why midsummer breaks the rule\n\nFar from the equator in summer the Sun may never fall far below the horizon. Heavens-Above points out that at high latitudes in midsummer satellites can be seen all night, because the Sun never goes deep enough to put them in shadow [2]. A high-latitude observer in June can therefore see passes at 2 a.m., while a tropical observer will see them only near dusk and dawn. The same fact explains why a list of passes for one city is bunched in time of day and why its pattern shifts with the seasons.\n\n## Range, phase and the arithmetic of magnitude\n\nBrightness depends on how far away the satellite is, how much of its lit side you see, and how it is oriented. Distance follows the inverse-square law. Mallama's analysis of Starlink magnitudes names the phase of illumination as the second factor. The phase angle is the arc between the Sun and the observer, measured at the satellite. The orientation of flat panels is the third [8].\n\nDistance changes more than people expect. For an orbit 400 kilometers high, the station is 400 kilometers from an observer when directly overhead. At 10 degrees above the horizon it is about 1,440 kilometers away (worked out here from spherical geometry). The ratio of 3.6 in distance is 2.8 magnitudes in brightness, about a factor of 13, before any phase effect. A 70-degree pass of the station is dramatically brighter than a 15-degree one.\n\nThe scale itself is the astronomer's: smaller numbers are brighter. NASA lists Venus at a maximum visual magnitude of minus 4.8 [9], and the station at its best is brighter than Venus and Sirius [12]. The engine behind this page starts from a standard magnitude of minus 1.75 for the ISS at a range of 1,000 kilometers. It adds five times the logarithm of the range ratio. A phase term follows, fitted as a straight line in the cosine of the phase angle with a slope of minus 0.74 magnitudes. The same engine treats Tiangong as 0.05 and Hubble as 2.27 at the same reference range, which is why Hubble is listed so much fainter. For single satellites the estimate is good to about 0.2 magnitudes, according to the engine's own notes; for Starlink it can be off by a magnitude or two.\n\n## What nobody can know: the attitude\n\nHeavens-Above states the limit directly. Size and reflectivity set a spacecraft's intrinsic brightness, while distance and phase angle follow from the orbit. Orientation is usually unknown and may change quickly. The site therefore calls its magnitude estimates a rough guide and says the brightness you see could be considerably more or less [2]. It also notes that many satellites tumble, producing brightness changes that range from several per second to one a minute [2]. Spent rocket bodies are the typical offenders, often because leftover fuel venting started them spinning [2].\n\nFlat-panel satellites show the extreme. Mallama's compilation of 830 Starlink magnitudes, scaled to the 550-kilometer operating altitude, gave a mean of 4.63. Some satellites were seen flaring to 10,000 times their usual brightness for a moment [8]. The paper's geometry suggests that these flares come from specular reflection off the flat, Earth-facing side of the satellite [8]. A brightness number for a Starlink is therefore an expectation with a wide spread. For the ISS, Tiangong and Hubble, the engine's check against Heavens-Above found a spread of about 0.2 magnitudes.\n\n## How long a pass lasts\n\nOrbital speed and height settle how much time a viewer gets. NASA gives the station's speed as about five miles per second, close to 8 kilometers per second [10]. For a circular orbit 400 kilometers high, a pass straight overhead spends about six minutes above 10 degrees of elevation. A low pass spends much less (worked out here). The visible part is often shorter than the full traverse. The station may enter the Earth's shadow before it reaches the opposite horizon, or the sky may not yet be dark.\n\nThe direction is also fixed. The station travels west to east [11], so a viewer sees it appear toward the west and leave toward the east. The pass drawings on this page show each path across a sky chart with north at the top.\n\n## How good is a prediction?\n\nThe answer depends on the age of the orbit data and on the model used. The elements that CelesTrak redistributes come from fitting observations from the US Space Surveillance Network, and the format is meant for use with SGP4 [6]. Kelso explained in 1995 that the mean values for each element are generated with the SGP4 model. Using any other propagator produces errors, typically large time errors in satellite signal or visual acquisition [3]. A 2006 conference paper by Vallado and colleagues reports that the public SGP4 code no longer matched the code the Department of Defense uses. It provides a non-proprietary version with test cases [4].\n\nThe errors grow with the age of the elements. CelesTrak tells users to refresh files more than two hours old and notes that the source fit updates only a few times a day [6]. A paper from NASA Ames by Levit and Marshall frames the underlying limit. Their method fits a high-precision orbit through successive element sets. Its range errors grow by about 100 meters a day, roughly a tenfold gain over elements propagated with SGP4 [5]. That puts plain SGP4 on the order of a kilometer a day for the satellites they tested. This is an inference from the comparison, not a figure the paper states for the station. A kilometer along the track is about 0.13 seconds of satellite motion at the station's speed, so for a bright, high pass the times stay good for days. For a satellite that is maneuvering, such as the ISS during a reboost, an older prediction will be off by far more until the next element set arrives.\n\n## What the engine takes for granted\n\nThis page computes everything in the browser. The Sun's position comes from a series published in Meeus's Astronomical Algorithms, good to about 0.01 degree. The code prefers it because the satellite library's built-in solar position is off by up to a degree. That error would move the Earth's shadow by about 12 seconds of satellite travel. The shadow is modeled as a cylinder with the radius of the Earth's equator, a simplification that the code reports matched Heavens-Above to within 2 seconds. A pass is listed when it rises above 10 degrees, is lit and begins in darkness. The page then leaves out passes that never exceed 15 degrees unless fewer than three reach that height.\n\n## Using the list wisely\n\nA pass whose maximum height is 60 degrees or more is the one to prioritize, because of the distance effect above. Passes that peak only a little above the 15-degree limit are listed, though haze and rooftops often swallow them. Ten nights can show a run of bright passes and then nothing. The cause is the geometry of the orbit relative to the Sun, so a gap does not mean data is missing.\n\nBinoculars help for faint objects but are not needed for the ISS, which is easy to follow by eye. Visual observers who measure brightness use binoculars that show stars to magnitude 8. They compare the satellite with nearby stars of known magnitude, aiming for an accuracy of 0.2 magnitudes [7]. You can borrow the idea without a notebook: pick a star the satellite passes close to and judge whether it is brighter. The observer's location is not stored by this page and the whole calculation runs in the browser, so the list is the same for anyone at your coordinates.\n\nA prediction made today for the tenth night from now rests on elements that will be replaced several times before then. Reboosts and drag that no one has yet observed also affect it. Look again the same afternoon before an important evening.",
- "numbers": [
-  [
-   "6 degrees",
-   "Sun depression at which the sky is counted dark enough for pass predictions",
-   2
-  ],
-  [
-   "~8 km/s",
-   "Speed of the station, about five miles a second",
-   10
-  ],
-  [
-   "2.8 magnitudes",
-   "Brightness lost between overhead (400 km) and 10 degrees up (1,440 km), calculated",
-   8
-  ],
-  [
-   "-4.8",
-   "Maximum visual magnitude of Venus, the yardstick for a bright pass",
-   9
-  ],
-  [
-   "4.63",
-   "Mean magnitude of 830 Starlink observations at 550 km",
-   8
-  ],
-  [
-   "100 m a day",
-   "Range-error growth of an improved orbit fit, about ten times better than SGP4",
-   5
-  ]
- ],
- "faq": [
-  [
-   "Why can I not see the ISS at midnight?",
-   "In the middle of the night the Sun is so far below your horizon that the station, only 400 km up, is in the Earth's shadow too. Only in summer at high latitudes does the Sun stay close enough to the horizon for all-night passes."
-  ],
-  [
-   "Which direction does a visible satellite move?",
-   "The ISS moves west to east, so it enters in the western half of the sky and leaves in the eastern half."
-  ],
-  [
-   "Why is one pass much brighter than another?",
-   "Mainly distance. A pass that goes high overhead puts the satellite as little as 400 km away. One low on the horizon is more than three times farther. The angle of the Sun also changes the brightness."
-  ],
-  [
-   "What does magnitude minus 4 mean?",
-   "Magnitude is a backward scale: lower is brighter, and each 5 steps is a factor of 100. Minus 4 is close to the maximum brightness of Venus, the brightest planet, and brighter than any star."
-  ],
-  [
-   "How far ahead can a pass be predicted?",
-   "Days ahead for a satellite that holds its orbit, with errors growing slowly. A reboost or avoidance maneuver makes older predictions wrong, so it is worth checking again on the day."
-  ],
-  [
-   "Can I use binoculars?",
-   "Yes, though a bright pass does not need them. Binoculars are for faint objects and for checking the brightness against stars. An observing guide by a visual satellite photometrist recommends 50 mm binoculars with 7x magnification at dark sites."
-  ]
- ],
+ "headline": "How to see a satellite with your own eyes",
+ "about": "Satellites don’t have lights that you can see from the ground. When you spot one, you’re looking at sunlight reflecting off it, the same way the moon shines. That one fact explains nearly everything about when you can see them.\n\nYou need the sky to be dark where you’re standing, while the satellite, which is hundreds of miles up, is still in the sunshine. That happens in the hour or two after sunset and again before sunrise. In the middle of the night most of the low satellites are in the Earth’s shadow, so they pass over without anyone noticing. In the middle of the day they’re lost in the bright sky.\n\nThis page works out when the two conditions line up for your location. For each pass it tells you when to go out, which direction to face and how high to look. It helps to know that the horizon is zero degrees and straight up is 90, and that your fist held out at arm’s length covers about 10 degrees. If a pass reaches 40 degrees, that’s about four fists above the horizon.\n\nThe brightness number is a little confusing at first, because it runs backward. A smaller number means a brighter light, and the brightest objects go below zero. The space station on a good pass outshines every star in the sky, and it’s the best one to start with. The Chinese station, Tiangong, is also easy to see. Most of the others are fainter, so save those for a dark night.\n\nPick a pass that climbs high, go outside a few minutes early, and look for a steady light that moves smoothly without blinking. If it blinks, it’s an airplane. Sometimes the light will fade away in the middle of the sky, and that’s the moment the satellite slides into the Earth’s shadow.\n\nOrbits shift slightly from day to day, so the times for tonight are more reliable than the times for next week. Everything is calculated on your own device, and we don’t keep your location.",
  "sources": [
   {
    "title": "Rise, Set, and Twilight Definitions",
@@ -72,33 +13,9 @@
    "url": "https://www.heavens-above.com/FAQ.aspx"
   },
   {
-   "title": "Orbital Propagation: Part II, Satellite Times",
-   "publisher": "T.S. Kelso, CelesTrak",
-   "year": 1995,
-   "url": "https://celestrak.org/columns/v01n04/"
-  },
-  {
-   "title": "Revisiting Spacetrack Report #3 (AIAA 2006-6753)",
-   "publisher": "Vallado, Crawford, Hujsak and Kelso, AIAA/AAS Astrodynamics Specialist Conference",
-   "year": 2006,
-   "url": "https://celestrak.org/publications/AIAA/2006-6753/"
-  },
-  {
-   "title": "Improved orbit predictions using two-line elements",
-   "publisher": "Levit and Marshall, NASA Ames Research Center (arXiv)",
-   "year": 2010,
-   "url": "https://arxiv.org/abs/1002.2277"
-  },
-  {
    "title": "GP Data Formats Documentation",
    "publisher": "CelesTrak",
    "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
-  },
-  {
-   "title": "The Method of Visual Satellite Photometry",
-   "publisher": "Mallama (arXiv)",
-   "year": 2022,
-   "url": "https://arxiv.org/abs/2208.07834"
   },
   {
    "title": "Starlink Satellite Brightness Before VisorSat",
@@ -107,19 +24,9 @@
    "url": "https://arxiv.org/abs/2006.08422"
   },
   {
-   "title": "Venus Fact Sheet",
-   "publisher": "NASA Space Science Data Coordinated Archive",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
-  },
-  {
    "title": "Space Station Facts and Figures",
    "publisher": "NASA",
    "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
-  },
-  {
-   "title": "Orbit Tutorial",
-   "publisher": "NASA Earth Observations, Johnson Space Center",
-   "url": "https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm"
   },
   {
    "title": "How to spot the ISS",

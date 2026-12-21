@@ -1,132 +1,33 @@
 {
-  "headline": "How Satellites, River Forecasts and Gauges Each Show a Flood",
-  "dek": "NASA's daily flood map, a river forecast and ground gauges each see a different part of a flood. Learn what each shows, what fools them, and how to combine them.",
-  "about": "On August 31, 2022, the VIIRS instrument on the NOAA-20 satellite photographed southern Pakistan and found the Indus River no longer inside its banks. Water had spread across the floodplains along the river, wide enough to show in a single image [5]. Monsoon rain had been falling since mid-June. Balochistan and Sindh received five to six times their 30-year average, and Pakistan's disaster authority counted more than 33 million people affected and at least 1,100 people killed [5]. A flood that size is one of the few that satellites record well. It makes a good test of what this page shows and what it leaves out.\n\n## A flood is water in the wrong place\n\nA satellite does not detect floods. It detects water. A rule then decides whether that water belongs there. NASA's flood product for the MODIS instruments is described in the project's user guide. It separates water from land mainly with a ratio between MODIS band 1 (red) and band 2 (near infrared). A shortwave-infrared band adds a check against false alarms [1]. The two main bands are measured at 250 meters (820 feet), so the picture cannot show anything much smaller than a few hundred meters across [1].\n\nThe second step is the rule. The product keeps a reference map of water that is normally there, built from yearly MODIS water maps. A pixel counts as surface water when it was water in three of the previous five years [1]. Anything detected outside that mask is reported as flood. The choice has side effects that NASA states openly. A new reservoir keeps showing as flood for a few years before it joins the reference water. A dried lake that fills briefly is not flagged, because the reference mask still lists it as lake [1]. This page goes one step further. It slides the satellite picture beneath the base map's own water, so seas, lakes and big rivers stay uncolored and cyan marks water on land.\n\n## Three looks to cancel a shadow\n\nWater and shadow look alike to these instruments. A cloud's shadow and a mountain's shadow are both dark in red and near-infrared light, so a single pass produces false floods [1]. The remedy is to pile up observations. A pixel is called water only if enough passes agree. The required count rises with the number of passes available. For the three-day composite, a place seen once or twice needs one detection, a place seen five to seven times needs three, and one seen 24 or more times needs seven [1]. Cloud shadows drift away within days, so they rarely repeat in the same spot, while flood water stays put [1]. Terrain shadow does not move, so it gets its own masks. The older shadow masks removed about 75 to 90 percent of terrain false positives. A newer mask based on height above the nearest drainage also discards detections in places where flooding is physically unlikely [1].\n\nThe three days come from the orbits. MODIS flies on two satellites, Terra and Aqua, which cross the equator in the morning and early afternoon, so a spot is typically imaged twice a day [1]. The product is released within about three hours of observation. A composite holding both satellites is available by late afternoon local time [1]. This page offers a MODIS and a VIIRS version of the picture. The details above are NASA's documentation of the MODIS one. It shows ten pictures in order. Each is labeled with the final day of its three-day window. The newest can lag the calendar by a day or so while NASA finishes producing it.\n\n## What the cyan gets wrong\n\nEven with the filters, the cyan is not a list of disasters. NASA's guide documents several fake or harmless floods. In spring, melting snow leaves shallow water over farm fields in the northern Great Plains of the United States and in Kazakhstan. The product reports this as unusual water on the ground, although it is typically not a flood of concern [1]. Dark lava fields can be read as water [1]. Floods in narrow streams are below what 250 meter pixels can resolve [1].\n\nThe deeper limit is the sky. Optical instruments cannot see ground under cloud. The storms that cause floods fill the picture with cloud. A composite of several days helps only when the cloud moves. A solid deck of cloud over a river basin for the whole window gives an empty map. An empty cell is the absence of a detection, so it should never be read as an all-clear.\n\n## Radar and the clouds\n\nThe workaround used by emergency mappers is radar. A synthetic aperture radar such as Europe's Sentinel-1 supplies images by day and night in all weather, in ESA's description [9]. A German Aerospace Center team published a chain that turns Sentinel-1 data into a flood map with no human step. It delivers the map in under 45 minutes after the data are available. On two test sites at the Greece-Turkey border it reached overall accuracy of 94.0 to 96.1 percent [8]. Radar has weak spots too. The same paper found that under calm wind, one polarization (VV) gave slightly higher accuracy than the other (VH) [8]. Radar maps like this are made for individual disasters. This page offers no daily worldwide radar layer, so it leans on optical composites and adds forecasts and gauges to cover the gaps.\n\n## The river forecast view\n\nThe second view of this page draws GloFAS, the Global Flood Awareness System run by the Copernicus Emergency Management Service. Its engine is a hydrological model called LISFLOOD, fed with runoff from ECMWF's weather and reanalysis systems and run on a 0.1 degree grid, roughly 11 kilometers [2]. Each point on this map stands for a river reach. The documentation describes three return-period thresholds, the flows expected once in 2, 5 and 20 years on average. A point is flagged only when more than 30 percent of the forecast ensemble members exceed a threshold within the 15-day forecast window [7]. Yellow marks the 2-year level, red the 5-year level and purple the 20-year level [7]. Fixed points need at least 150 square kilometers of catchment upstream and dynamic points at least 500, so small streams are outside its reach [7]. This map asks for the run of the previous day, which is always published.\n\nHow good is the model? The 2020 evaluation of the GloFAS reanalysis compared it with 1,801 daily river gauges. The median correlation was 0.61, the model beat a simple mean-flow benchmark in 86 percent of catchments, and it underestimated flow in 64 percent of them, with a median bias ratio of 0.84 [2]. The authors note that dams and reservoirs are represented only roughly, and that coverage of gauges is sparse in large parts of Africa and Asia [2]. A reading like that tells you to treat a point as an early flag and to follow up with local sources. Because the system works on river flow, it can show a river about to rise while the satellite layer still shows dry ground.\n\n## Who is in the water's way, and is it growing\n\nCounting people exposed to floods turns out to depend on what you count. A 2021 study in Nature mapped 913 large floods from 2000 to 2018 using daily 250 meter imagery. The floods covered 2.23 million square kilometers and directly affected 255 to 290 million people [3]. The population living in places with observed inundation grew by 58 to 86 million between 2000 and 2015 [3]. That is a 20 to 24 percent rise in the share of the world's population exposed to floods, about ten times higher than earlier estimates [3]. Exposure counts people and land together, so a rise in it says nothing by itself about whether the rain was heavier.\n\nModeling a hypothetical 1-in-100-year flood gives another number. A study published in Nature Communications in 2022 found 1.81 billion people, 23 percent of the world, directly exposed to a flood of that size [4]. Of these, 1.24 billion live in South and East Asia, with China at 395 million and India at 390 million [4]. Low- and middle-income countries hold 89 percent of those exposed [4]. Of the 170 million exposed people who also live in extreme poverty, 44 percent are in Sub-Saharan Africa [4]. The two studies measure different things, one observed and one modeled, so their numbers should not be compared directly.\n\nClimate change adds a physical push. The IPCC's sixth assessment explains that extreme rainfall intensifies by about 7 percent for each degree Celsius of warming near the surface, because warmer air holds more water vapor [10]. Average rainfall rises only 2 to 3 percent per degree [10]. It finds that heavy precipitation has become more frequent and intense over most land regions [10]. How that translates into river floods varies by basin, because snowmelt, soil, dams and land use all intervene. How much of a single flood such as Pakistan's is due to warming has to be worked out flood by flood.\n\n## The hour before the water arrives\n\nSatellite pictures describe where water was. The decisions that protect people happen in a shorter window. The other tools on this page are built for it. In the United States, the National Weather Service's River Forecast Centers publish flash flood guidance on a grid of 4 by 4 kilometer cells [11]. Each value gives the rainfall in 1, 3 or 6 hours needed to cause flooding on small streams, averaged across a basin [11]. This map's flash flood risk view draws those values. A lower number means flooding starts with less rain. Rain totals show how much rain fell. River gauges show water against flood stage. This page can also draw official warnings from national weather services around the world, including alerts and warnings of England's Environment Agency, each with the agency's own text.\n\nReading these together beats reading any one. A cyan patch with a high-water gauge upstream and a warning on top is a confirmed flood. A cyan patch alone, during spring, in an agricultural region, may be snowmelt. A river forecast dot over a basin with no gauge is a reason to look for local news. Use the satellite picture as a record, the forecast as a heads-up, and the warnings as the instruction.\n\n## Depth and speed decide the danger\n\nThe National Weather Service gives depths worth memorizing. As little as 6 inches (15 centimeters) of fast-moving water can knock an adult off their feet [6]. Twelve inches (30 centimeters) can carry away most cars, and 2 feet (60 centimeters) can carry away SUVs and trucks [6]. Citing the Centers for Disease Control and Prevention, the NWS says more than half of flood drownings happen when someone drives into hazardous water [6]. The next largest share involves walking into or near it [6]. A road under water may have collapsed beneath the surface, so barriers mean turn around [6]. This page is not a warning service. For your own location, follow the flood warnings and instructions of your national weather or flood authority.",
-  "numbers": [
-    [
-      "250 m",
-      "pixel size of NASA's MODIS flood detection; smaller floods are invisible",
-      1
-    ],
-    [
-      "3 hours",
-      "typical delay from satellite pass to published flood product",
-      1
-    ],
-    [
-      "0.1 degree",
-      "grid cell of the GloFAS river model, about 11 km",
-      2
-    ],
-    [
-      "1.81 billion",
-      "people directly exposed to a 1-in-100-year flood, modeled",
-      4
-    ],
-    [
-      "255-290 million",
-      "people affected by 913 large floods, 2000 to 2018",
-      3
-    ],
-    [
-      "6 inches (15 cm)",
-      "fast-moving floodwater that can knock an adult over",
-      6
-    ]
-  ],
-  "faq": [
-    [
-      "Why does the flood map show nothing during a storm?",
-      "Optical satellites cannot see through cloud, and heavy rain brings thick cloud. Where nothing was detected, the ground is simply unknown, so an empty area is not proof that it stayed dry."
-    ],
-    [
-      "What does a three-day flood composite mean?",
-      "Water is flagged only if enough passes in a three-day window agree. This removes cloud shadows, which move on, while flood water stays. The cost is that drained water can linger on the picture."
-    ],
-    [
-      "Why would a farm field in spring show as flooded?",
-      "NASA's guide notes that melting snow leaves shallow water on farmland in places such as the northern Great Plains and Kazakhstan. The detection is water on the ground, but usually not a flood that causes harm."
-    ],
-    [
-      "Can a satellite map flooding in a city?",
-      "At 250 meters per pixel, streets and small streams are far too fine. Radar and aerial images are used for city-scale mapping, so check local warnings and gauges for urban flooding."
-    ],
-    [
-      "How is a river flood forecast made without a gauge?",
-      "GloFAS runs a hydrological model on weather forecasts and compares forecast river flow with flows expected once in 2, 5 and 20 years. It is skilful on average, but its own evaluation shows weaker results where gauges are few."
-    ],
-    [
-      "Are floods increasing worldwide?",
-      "Heavy rain has become more intense over most land, and more people live in flood-prone places. Studies of satellite records find rising exposure. How much of any single flood is due to warming is hard to say."
-    ],
-    [
-      "How deep does floodwater have to be to be dangerous?",
-      "The National Weather Service says 6 inches of fast water can knock you down, 12 inches can carry away most cars and 2 feet can carry away SUVs and trucks."
-    ]
-  ],
-  "sources": [
-    {
-      "title": "LANCE MODIS Flood Product User Guide (MCDWD), Rev D",
-      "publisher": "NASA LANCE / Earthdata",
-      "year": 2024,
-      "url": "https://www.earthdata.nasa.gov/s3fs-public/2024-04/MCDWD_UserGuide_RevD.pdf"
-    },
-    {
-      "title": "GloFAS-ERA5 operational global river discharge reanalysis 1979 to present",
-      "publisher": "Harrigan et al., Earth System Science Data 12",
-      "year": 2020,
-      "url": "https://essd.copernicus.org/articles/12/2043/2020/essd-12-2043-2020.html"
-    },
-    {
-      "title": "Satellite imaging reveals increased proportion of population exposed to floods",
-      "publisher": "Tellman et al., Nature 596",
-      "year": 2021,
-      "url": "https://ntrs.nasa.gov/citations/20210021948"
-    },
-    {
-      "title": "Flood exposure and poverty in 188 countries",
-      "publisher": "Rentschler, Salhab and Jafino, Nature Communications 13",
-      "year": 2022,
-      "url": "https://doi.org/10.1038/s41467-022-30727-4"
-    },
-    {
-      "title": "Devastating Floods in Pakistan",
-      "publisher": "NASA Earth Observatory",
-      "year": 2022,
-      "url": "https://science.nasa.gov/earth/earth-observatory/devastating-floods-in-pakistan-150279"
-    },
-    {
-      "title": "Turn Around Don't Drown",
-      "publisher": "NOAA National Weather Service",
-      "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
-    },
-    {
-      "title": "GloFAS Reporting Points",
-      "publisher": "ECMWF / Copernicus Emergency Management Service",
-      "url": "https://confluence.ecmwf.int/spaces/CEMS/pages/265028905/GloFAS+Reporting+Points"
-    },
-    {
-      "title": "Sentinel-1-based flood mapping: a fully automated processing chain",
-      "publisher": "Twele, Cao, Plank and Martinis, International Journal of Remote Sensing 37",
-      "year": 2016,
-      "url": "https://elib.dlr.de/102476/"
-    },
-    {
-      "title": "Introducing Sentinel-1",
-      "publisher": "European Space Agency",
-      "year": 2014,
-      "url": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-1/Introducing_Sentinel-1"
-    },
-    {
-      "title": "IPCC AR6 WGI, Chapter 11 FAQs: Weather and Climate Extreme Events",
-      "publisher": "IPCC",
-      "year": 2021,
-      "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQ_Chapter_11.pdf"
-    },
-    {
-      "title": "Flash Flood Guidance",
-      "publisher": "NOAA National Weather Service, Missouri Basin River Forecast Center",
-      "url": "https://www.weather.gov/mbrfc/ffg"
-    }
-  ]
+ "headline": "How to see a flood on this map",
+ "about": "There are two ways to know about a flood. You can look down and see water where there should be land, or you can look at the rivers and work out where water is about to go. This map lets you do both.\n\nThe first view comes from satellites. They take a picture of the whole world every day, and a computer compares each picture with a map of where water normally is. Anything extra is colored bright cyan, while lakes and rivers that are supposed to be there are left alone. It works very well when the sky cooperates. Unfortunately floods tend to come with clouds, and these cameras can’t see through them, so it can take a few days before the water shows up. A flooded street is also too small for the satellite to notice.\n\nThe second view is a forecast for rivers. A European weather center works out how much rain will run into each river and how much water the river will have to carry. A yellow dot means the river may reach a level you’d expect about once every two years. Red is a level you’d expect about once in five years, and purple is about once in twenty. Those dots can appear while the ground is still dry, which gives you a head start.\n\nYou can also turn on readings from measuring stations in the rivers, along with the official flood warnings from many countries. If you live near a river, those are the ones to pay attention to, since they’re made by people who know that river well.\n\nFlash floods are different, because they can fill a dry street within minutes of a heavy storm. No daily satellite picture is quick enough to warn you about one.\n\nThe most useful thing to remember is about driving. Six inches of moving water is enough to knock a grown adult over, and it doesn’t take much more to float a car. If there’s water across the road, turn around and find another way.",
+ "sources": [
+  {
+   "title": "LANCE MODIS Flood Product User Guide (MCDWD), Rev D",
+   "publisher": "NASA LANCE / Earthdata",
+   "year": 2024,
+   "url": "https://www.earthdata.nasa.gov/s3fs-public/2024-04/MCDWD_UserGuide_RevD.pdf"
+  },
+  {
+   "title": "GloFAS-ERA5 operational global river discharge reanalysis 1979 to present",
+   "publisher": "Harrigan et al., Earth System Science Data 12",
+   "year": 2020,
+   "url": "https://essd.copernicus.org/articles/12/2043/2020/essd-12-2043-2020.html"
+  },
+  {
+   "title": "Turn Around Don't Drown",
+   "publisher": "NOAA National Weather Service",
+   "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+  },
+  {
+   "title": "GloFAS Reporting Points",
+   "publisher": "ECMWF / Copernicus Emergency Management Service",
+   "url": "https://confluence.ecmwf.int/spaces/CEMS/pages/265028905/GloFAS+Reporting+Points"
+  },
+  {
+   "title": "Flash Flood Guidance",
+   "publisher": "NOAA National Weather Service, Missouri Basin River Forecast Center",
+   "url": "https://www.weather.gov/mbrfc/ffg"
+  }
+ ]
 }
