@@ -139,9 +139,10 @@ body.is-map .below { padding-top: 26px; }
 .article .fc.clim { margin: 0; max-width: 760px; font: 400 .95rem/1.35 var(--font); }
 .article .clim th { font: 700 .92rem/1.25 var(--font); letter-spacing: 0; text-transform: none; } .article .clim tbody th { background: none; text-align: left; }
 .article .clim td, .article .clim thead th + th { text-align: right; } .article .clim td span { white-space: nowrap; display: inline-block; }
-.article .clim td.tx, .article .clim thead th.tx { text-align: left; } .article .clim i { font-style: normal; }
+.article .clim td.tx, .article .clim thead th.tx { text-align: left; } .article .clim td.tx span { white-space: normal; display: inline; } .article .clim i { font-style: normal; }
 .article .clim tbody .sum > * { background: var(--sky-2); font-weight: 700; }
 .article .about-in > .note { font-size: .92rem; line-height: 1.5; }
 .article .facts { max-width: none; margin: 0 0 1.2em; padding-left: 1.9em; } .article .facts li { max-width: none; margin: 0 0 1em; padding-left: .3em; font-size: 1.06rem; line-height: 1.62; } .article .facts li::marker { font-weight: 700; }
 @media (max-width: 640px) { .article .fc.clim { font-size: .88rem; } .article .clim th, .article .clim td { padding: 6px 5px; } .article .clim th { font-size: .84rem; } }
-@media (max-width: 480px) { .article .clim i { display: none; } .article .fc.clim { font-size: .84rem; } .article .clim th { font-size: .8rem; } }
+@media (max-width: 480px) { .article .clim i { display: none; } .article .fc.clim { font-size: .84rem; } .article .clim th { font-size: .8rem; } .article .clim th, .article .clim td { padding: 6px 4px; } }
+.below.solo > .article { padding-top: 34px; padding-bottom: 40px; } .below.solo > .article > * { max-width: 760px; }   /* the text under a list of cities (src/astro-pages.js) */

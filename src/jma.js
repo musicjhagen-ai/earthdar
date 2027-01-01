@@ -16,51 +16,60 @@ const TTL = 300;   // seconds: the warnings change in minutes, the whole country
 
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, OPTIONS" };
 
-/** JMA warning code -> [English name, level]; level 1 advisory, 2 warning, 3 emergency (special warning) */
+/** JMA warning code -> [English name, level]; level 1 advisory, 2 warning, 3 urgent warning, 4 emergency (special) warning.
+ *  Since May 28, 2026 JMA has an urgent warning (its alert level 4) for heavy rain, landslides and storm surge, and landslides have codes of their own. */
 export const WARNING = {
-  "02": ["Blizzard", 2], "03": ["Heavy Rain", 2], "04": ["Flood", 2], "05": ["Storm", 2], "06": ["Heavy Snow", 2], "07": ["High Waves", 2], "08": ["Storm Surge", 2],
+  "02": ["Blizzard", 2], "03": ["Heavy Rain", 2], "04": ["Flood", 2], "05": ["Storm", 2], "06": ["Heavy Snow", 2], "07": ["High Waves", 2], "08": ["Storm Surge", 2], "09": ["Landslide", 2],
   "10": ["Heavy Rain", 1], "12": ["Heavy Snow", 1], "13": ["Blowing Snow", 1], "14": ["Thunderstorm", 1], "15": ["Strong Wind", 1], "16": ["High Waves", 1], "17": ["Snow Melt", 1],
   "18": ["Flood", 1], "19": ["Storm Surge", 1], "20": ["Dense Fog", 1], "21": ["Dry Air", 1], "22": ["Avalanche", 1], "23": ["Low Temperature", 1], "24": ["Frost", 1],
-  "25": ["Icing", 1], "26": ["Snow Accretion", 1], "27": ["Other", 1],
-  "32": ["Blizzard", 3], "33": ["Heavy Rain", 3], "35": ["Storm", 3], "36": ["Heavy Snow", 3], "37": ["High Waves", 3], "38": ["Storm Surge", 3],
+  "25": ["Icing", 1], "26": ["Snow Accretion", 1], "27": ["Other", 1], "29": ["Landslide", 1],
+  "43": ["Heavy Rain", 3], "48": ["Storm Surge", 3], "49": ["Landslide", 3],
+  "32": ["Blizzard", 4], "33": ["Heavy Rain", 4], "35": ["Storm", 4], "36": ["Heavy Snow", 4], "37": ["High Waves", 4], "38": ["Storm Surge", 4], "39": ["Landslide", 4],
 };
 const CANCELED = "解除";   // "canceled"; "発表警報・注意報はなし" = "none issued" has no code
 
-/** a warning entry from map.json: active when it has a known code and is not canceled */
+/** a warning entry of a report: active when it has a known code and is not canceled */
 export function isActive(w) {
   return !!(w && w.code && w.status !== CANCELED);
 }
 
 /** [[code, status], ...] of the active entries of one area, strongest first, one entry per name+level */
 export function activeOf(warnings) {
-  const out = (warnings || []).filter(isActive).map((w) => [String(w.code), String(w.status || "")]);
-  out.sort((a, b) => ((WARNING[b[0]] || [0, 1])[1]) - ((WARNING[a[0]] || [0, 1])[1]) || a[0].localeCompare(b[0]));
-  return out;
+  return strongest((warnings || []).filter(isActive).map((w) => [String(w.code), String(w.status || "")]));
+}
+const strongest = (list) => list.sort((a, b) => ((WARNING[b[0]] || [0, 1])[1]) - ((WARNING[a[0]] || [0, 1])[1]) || a[0].localeCompare(b[0]));
+
+/** true when the newest report is so old that the feed must have stopped (JMA reports many times a day): old warnings are never shown as current */
+export function isStale(updated, now = Date.now()) {
+  const t = Date.parse(updated);
+  return !(now - t < 36 * 36e5);
 }
 
 /**
- * map.json (the list of reports: { reportDatetime, areaTypes: [{ areas: [{ code, warnings }] }, ...] }) and area.json (names) -> the compact answer.
- * areaTypes[0] holds the forecast areas (class10, 6-digit codes, the ones the polygons of class10s.json carry); areaTypes[1] the municipalities (class20, 7 digits),
- * which area.json links to their class10 area through class15.
+ * r8/map.json (the list of reports, one per weather office and kind of hazard: { reportDatetime, warning: { class10Items: [{ areaCode, kinds }], class20Items } })
+ * and area.json (names) -> the compact answer. class10 = the forecast areas (6-digit codes, the ones the polygons of class10s.json carry); class20 = the
+ * municipalities (7 digits), which area.json links to their class10 area through class15. One area is in several reports (rain, wind, waves ...): they are added up.
+ * (The older map.json stopped on May 28, 2026 and still answers with that day's warnings: never read it again.)
  */
 export function parseWarnings(mapJson, areaJson) {
   const class20 = (areaJson && areaJson.class20s) || {}, class15 = (areaJson && areaJson.class15s) || {};
-  const areas = {};
+  const areas = {}, muni = {};
   let updated = "";
   for (const rep of Array.isArray(mapJson) ? mapJson : []) {
     if (rep.reportDatetime && rep.reportDatetime > updated) updated = rep.reportDatetime;
-    const types = rep.areaTypes || [];
-    for (const a of (types[0] && types[0].areas) || []) {
-      const w = activeOf(a.warnings);
-      if (w.length) (areas[a.code] = areas[a.code] || { w: [], m: [] }).w = w;
+    const now = rep.warning || {};
+    for (const a of now.class10Items || []) {
+      const w = activeOf(a.kinds);
+      if (w.length) { const t = (areas[a.areaCode] = areas[a.areaCode] || { w: [], m: [] }); t.w = strongest(t.w.concat(w)); }
     }
-    for (const a of (types[1] && types[1].areas) || []) {
-      const w = activeOf(a.warnings);
+    for (const a of now.class20Items || []) {
+      const w = activeOf(a.kinds);
       if (!w.length) continue;
-      const c20 = class20[a.code], c15 = c20 && class15[c20.parent], c10 = c15 && c15.parent;
+      const c20 = class20[a.areaCode], c15 = c20 && class15[c20.parent], c10 = c15 && c15.parent;
       if (!c10) continue;
-      const name = c20.enName || c20.name || a.code;
-      (areas[c10] = areas[c10] || { w: [], m: [] }).m.push([name, w.map((x) => x[0])]);
+      if (muni[a.areaCode]) { muni[a.areaCode][1].push(...w.map((x) => x[0])); continue; }
+      const t = (areas[c10] = areas[c10] || { w: [], m: [] });
+      t.m.push((muni[a.areaCode] = [c20.enName || c20.name || a.areaCode, w.map((x) => x[0])]));
     }
   }
   return { updated, areas };
@@ -86,8 +95,10 @@ export async function jmaRoute(request, env, ctx) {
   const hit = await cache.match(key);
   if (hit) return hit;
   try {
-    const [m, a] = await Promise.all([getJson(BASE + "warning/data/warning/map.json"), getJson(BASE + "common/const/area.json")]);
-    const res = reply(parseWarnings(m, a), 200, TTL);
+    const [m, a] = await Promise.all([getJson(BASE + "warning/data/r8/map.json"), getJson(BASE + "common/const/area.json")]);
+    const out = parseWarnings(m, a);
+    if (isStale(out.updated)) return reply({ error: "JMA sends no new reports" }, 502);
+    const res = reply(out, 200, TTL);
     if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
     return res;
   } catch (e) {

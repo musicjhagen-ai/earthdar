@@ -321,7 +321,7 @@ function hubHtml(k, h, CITIES) {   // CITIES: the cities whose page is out
     { "@type": "CollectionPage", "@id": u + "#page", url: u, name: T.name, description, isPartOf: { "@type": "WebSite", name: h.SITE.name, url: h.SITE.origin + "/" }, mainEntity: { "@type": "ItemList", itemListElement: CITIES.slice(0, 200).map((c, i) => ({ "@type": "ListItem", position: i + 1, url: h.url(pathOf(k, c)), name: K.title(c) })) } },
     h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], [K.cat === "ocean" ? "Ocean" : "Space", h.url("/" + K.cat)], [T.name, u]]),
   ] };
-  const art = articleHtml(K.dir, esc), text = art ? '<link rel="stylesheet" href="/css/mapui.css">\n<div class="below">' + art + "</div>" : "";   // content/articles/sky-tonight.json
+  const art = articleHtml(K.dir, esc), text = art ? '<link rel="stylesheet" href="/css/mapui.css">\n<div class="below solo">' + art + "</div>" : "";   // content/articles/sky-tonight.json
   return h.fill(h.tpl("category.html"), {
     MARK: h.MARK, HEAD: h.head({ title: seoTitle, description, path: K.hub, jsonld, og: K.og, ogAlt: T.name + " on Earthdar" }), BRAND: h.BRAND, CATS: h.catTabs(K.cat),
     NAME: esc(T.name).replace(/ (\S+)$/, "&nbsp;$1"), DESC: esc(description),

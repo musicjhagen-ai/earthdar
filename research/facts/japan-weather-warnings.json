@@ -40,6 +40,25 @@
    ]
   },
   {
+   "for": "about",
+   "url": "https://www.jma.go.jp/jma/en/Emergency_Warning/ew_index.html",
+   "find": [
+    "Urgent Warnings",
+    "Alert Level 4",
+    "landslide",
+    "storm surge",
+    "evacuate"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/index.html",
+   "find": [
+    "5月29日",
+    "レベル"
+   ]
+  },
+  {
    "for": "history 1",
    "url": "https://www.nippon.com/en/articles/-/17521",
    "find": [

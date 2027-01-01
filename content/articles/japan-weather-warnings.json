@@ -1,6 +1,6 @@
 {
  "headline": "Japan's weather warnings, and the storms and scientists behind them",
- "about": "This map colors the parts of Japan that are under a weather warning from the Japan Meteorological Agency. Yellow is an advisory, red is a warning and purple is an emergency warning. If you click an area, you can see which kinds of warning apply to it, such as heavy rain, strong wind, heavy snow or high waves, along with the towns and cities inside it.\n\nPurple is saved for the rarest weather. The agency issues an emergency warning when the weather it expects is of a kind seen only once every few decades, such as heavy rain that comes with a very strong typhoon. A map with no purple on it is the normal picture, and the rest of the colors show the everyday hazards.\n\nA colored area is a forecast area, and some of them are large. The color means the hazard is expected somewhere inside it, and it does not say which street will be hit. For a closer look at landslide and flood danger, the landslide and flood risk map on this site colors much smaller squares. Whatever the map shows, please follow the instructions of the Japan Meteorological Agency and your local officials.",
+ "about": "This map colors the parts of Japan that are under a weather warning from the Japan Meteorological Agency. Yellow is an advisory, red is a warning, purple is an urgent warning and black is an emergency warning. If you click an area, you can see which kinds of warning apply to it, such as heavy rain, strong wind, heavy snow or high waves, along with the towns and cities inside it.\n\nBlack is saved for the rarest weather. The agency issues an emergency warning when the weather it expects is of a kind seen only once every few decades, such as heavy rain that comes with a very strong typhoon. Purple is the step below that, used since May 2026 for heavy rain, landslides and storm surge when everyone in danger should already be leaving. On most days you will see neither.\n\nA colored area is a forecast area, and some of them are large. The color means the hazard is expected somewhere inside it, and it does not say which street will be hit. For a closer look at landslide and flood danger, the landslide and flood risk map on this site colors much smaller squares. Whatever the map shows, please follow the instructions of the Japan Meteorological Agency and your local officials.",
  "sections": [
   {
    "title": "Japan's dangerous weather through the year",
@@ -97,7 +97,7 @@
   },
   {
    "title": "Weather history",
-   "text": "The rain of July 2018 changed how Japan warns its people. Floods and landslides in western Japan killed 237 people, and many of them were older people who had been slow to leave even after evacuation orders were given. Afterward the government adopted a five-level scale for danger, in which level 4 means everyone should evacuate and level 5, the emergency warning, means taking whatever action is needed to save your life.\n\nThe summer of 2025 set new heat records. On August 5, 2025, Isesaki in Gunma Prefecture reached 107.2°F (41.8°C), the highest temperature ever measured in Japan as of 2026. The agency also reported that the summer as a whole, from June to August, was 4.2°F (2.36°C) above normal and the hottest since records began in 1898."
+   "text": "The rain of July 2018 changed how Japan warns its people. Floods and landslides in western Japan killed 237 people, and many of them were older people who had been slow to leave even after evacuation orders were given. Afterward the government adopted a five-level scale for danger, in which level 4 means everyone should evacuate and level 5, the emergency warning, means taking whatever action is needed to save your life. Since May 29, 2026, the level is part of the name of each warning for heavy rain, flooding, landslides and storm surge.\n\nThe summer of 2025 set new heat records. On August 5, 2025, Isesaki in Gunma Prefecture reached 107.2°F (41.8°C), the highest temperature ever measured in Japan as of 2026. The agency also reported that the summer as a whole, from June to August, was 4.2°F (2.36°C) above normal and the hottest since records began in 1898."
   }
  ],
  "facts": {
@@ -180,6 +180,17 @@
    "title": "Relationships between criteria and indices for Emergency Warnings",
    "publisher": "Japan Meteorological Agency",
    "url": "https://www.jma.go.jp/jma/en/Emergency_Warning/Relationships_between_criteria_and_indices.pdf"
+  },
+  {
+   "title": "Emergency Warning System",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.jma.go.jp/jma/en/Emergency_Warning/ew_index.html"
+  },
+  {
+   "title": "New weather warnings from 2026 (in Japanese)",
+   "publisher": "Japan Meteorological Agency",
+   "year": 2026,
+   "url": "https://www.jma.go.jp/jma/kishou/know/bosai/keiho-update2026/index.html"
   },
   {
    "title": "Japan's new five-level warning system",

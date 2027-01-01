@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { parseWarnings, activeOf, isActive, WARNING } from "../src/jma.js";
+import { parseWarnings, activeOf, isActive, isStale, WARNING } from "../src/jma.js";
 import { hotspotUrl, parseWaves, MAX_HOTSPOTS } from "../src/dea.js";
 const load = (n) => { const mod = { exports: {} }; new Function("module", fs.readFileSync(new URL("../public/js/layers/" + n, import.meta.url), "utf8"))(mod); return mod.exports; };
 
@@ -11,10 +11,12 @@ const AREA = {
   class15s: { "016012": { parent: "016000" }, "017012": { parent: "017000" } },
 };
 const MAP = [
-  { reportDatetime: "2026-12-10T10:00:00+09:00", areaTypes: [
-    { areas: [{ code: "016000", warnings: [{ code: "14", status: "発表" }, { code: "03", status: "継続" }] }, { code: "017000", warnings: [{ status: "発表警報・注意報はなし" }] }] },
-    { areas: [{ code: "0110000", warnings: [{ code: "14", status: "継続" }, { code: "20", status: "解除" }] }, { code: "0120200", warnings: [{ code: "15", status: "解除" }] }] } ] },
-  { reportDatetime: "2026-12-10T11:00:00+09:00", areaTypes: [{ areas: [{ code: "130000", warnings: [{ code: "33", status: "発表" }] }] }, { areas: [] }] },
+  { reportDatetime: "2026-12-10T10:00:00+09:00", dataTypeCode: "VPWW61", warning: {
+    class10Items: [{ areaCode: "016000", kinds: [{ code: "14", status: "発表" }] }, { areaCode: "017000", kinds: [{ status: "発表警報・注意報はなし" }] }],
+    class20Items: [{ areaCode: "0110000", kinds: [{ code: "14", status: "継続" }, { code: "20", status: "解除" }] }, { areaCode: "0120200", kinds: [{ code: "15", status: "解除" }] }] } },
+  { reportDatetime: "2026-12-10T10:30:00+09:00", dataTypeCode: "VPWW56", warning: {   // the same area in the report of another hazard
+    class10Items: [{ areaCode: "016000", kinds: [{ code: "49", status: "継続" }] }], class20Items: [{ areaCode: "0110000", kinds: [{ code: "49", status: "継続" }] }] } },
+  { reportDatetime: "2026-12-10T11:00:00+09:00", dataTypeCode: "VPWW55", warning: { class10Items: [{ areaCode: "130000", kinds: [{ code: "33", status: "発表" }] }], class20Items: [] } },
 ];
 
 test("a canceled or empty entry is not active", () => {
@@ -26,16 +28,24 @@ test("a canceled or empty entry is not active", () => {
 test("activeOf puts the strongest first", () => {
   const a = activeOf([{ code: "14", status: "発表" }, { code: "33", status: "発表" }, { code: "03", status: "継続" }]);
   assert.deepEqual(a.map((x) => x[0]), ["33", "03", "14"]);
-  assert.equal(WARNING["33"][1], 3);
+  assert.equal(WARNING["33"][1], 4);
+  assert.equal(WARNING["43"][1], 3);
 });
 
 test("parseWarnings keeps active areas and puts municipalities under their forecast area", () => {
   const r = parseWarnings(MAP, AREA);
   assert.equal(r.updated, "2026-12-10T11:00:00+09:00");
   assert.deepEqual(Object.keys(r.areas).sort(), ["016000", "130000"]);
-  assert.deepEqual(r.areas["016000"].w, [["03", "継続"], ["14", "発表"]]);
-  assert.deepEqual(r.areas["016000"].m, [["Sapporo City", ["14"]]]);
+  assert.deepEqual(r.areas["016000"].w, [["49", "継続"], ["14", "発表"]]);
+  assert.deepEqual(r.areas["016000"].m, [["Sapporo City", ["14", "49"]]]);
   assert.deepEqual(r.areas["130000"].w, [["33", "発表"]]);
+});
+
+test("a feed that stopped is stale, never shown as current", () => {
+  const now = Date.parse("2026-12-10T12:00:00+09:00");
+  assert.equal(isStale("2026-12-10T11:00:00+09:00", now), false);
+  assert.equal(isStale("2026-05-28T11:31:00+09:00", now), true);
+  assert.equal(isStale("", now), true);
 });
 
 test("parseWarnings survives garbage", () => {
@@ -82,7 +92,7 @@ test("parseWaves: latest reading per site, no-data values removed, hourly series
 test("japan.js and australia.js pure helpers", () => {
   const J = load("japan.js"), A = load("australia.js");
   assert.equal(J.levelOf([["14", ""], ["03", ""]]), 2);
-  assert.equal(J.levelOf([["33", ""]]), 3);
+  assert.equal(J.levelOf([["33", ""]]), 4);
   assert.deepEqual(J.parseTimes([{ basetime: "20261210170000", validtime: "20261210170000" }]), [{ base: "20261210170000", valid: "20261210170000", t: Date.UTC(2026, 11, 10, 17, 0, 0) / 1000 }]);
   assert.equal(A.ageHours(Date.parse("2026-12-10T12:00:00Z"), Date.parse("2026-12-10T15:30:00Z")), 3.5);
   assert.equal(A.compass(90), "E");
