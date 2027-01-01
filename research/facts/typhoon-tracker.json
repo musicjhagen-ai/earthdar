@@ -1,0 +1,143 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/yoho/typhoon/statistics/average/average.html",
+   "find": [
+    "25.1",
+    "5.7",
+    "11.7",
+    "300 km"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/yoho/typhoon/statistics/average/average.html",
+   "find": [
+    "3.0",
+    "1991"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.nationalgeographic.com/news/2014/11/141104-kamikaze-kublai-khan-winds-typhoon-japan-invasion/",
+   "find": [
+    "1281",
+    "140,000",
+    "Imari",
+    "Kublai"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.newadvent.org/cathen/09601a.htm",
+   "find": [
+    "1879",
+    "7 July",
+    "Faura",
+    "Luzon"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://www.climate.gov/news-features/understanding-climate/2013-state-climate-record-breaking-super-typhoon-haiyan",
+   "find": [
+    "November 8, 2013",
+    "6,300",
+    "196 mph"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://public.wmo.int/sites/default/files/2024-07/Table_Extreme_Records_2July2024.pdf",
+   "find": [
+    "Typhoon Tip",
+    "870",
+    "October"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.hko.gov.hk/en/education/tropical-cyclone/tracking/00160-what-is-fujiwhara-effect.html",
+   "find": [
+    "1921",
+    "1350",
+    "counter-clockwise"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://wmo.int/content/tropical-cyclone-naming/western-north-pacific-and-south-china-sea-names",
+   "find": [
+    "Cimaron",
+    "Jebi",
+    "Dim-Sum"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://mdpi.com/1999-4907/11/9/990",
+   "find": [
+    "1659",
+    "60%",
+    "typhoons",
+    "tsunamis"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://geerassociation.org/components/com_geer_reports/geerfiles/Morakot_Intro.pdf",
+   "find": [
+    "2777",
+    "1736",
+    "Herb"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://hurricanescience.org/history/storms/1950s/vera/index.html",
+   "find": [
+    "Ise Bay",
+    "four months",
+    "5,000"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.pacificislandtimes.com/post/how-ancient-pacific-islanders-survived-typhoons",
+   "find": [
+    "latte stones",
+    "cloud patterns",
+    "scent of the air"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.nippon.com/en/japan-topics/b09715/",
+   "find": [
+    "210th",
+    "Risshun",
+    "Yatsuo"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5564387",
+   "find": [
+    "Jelawat",
+    "foliose",
+    "bushy",
+    "2012"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.stripes.com/branches/marine_corps/2024-02-09/okinawa-water-shortage-military-12948677.html",
+   "find": [
+    "Khanun",
+    "coral",
+    "desalination"
+   ]
+  }
+ ]
+}

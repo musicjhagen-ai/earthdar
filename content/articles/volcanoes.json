@@ -1,0 +1,206 @@
+{
+ "headline": "Volcanoes that cooled the world, and how to read this map",
+ "about": "This map shows where volcanoes have erupted in the recent past and how restless the volcanoes of the United States are right now. Each circle for an eruption is sized and colored by how big it was, from yellow for a gentle one up to dark red and brown for a giant, and a gray circle means the record does not say. The size comes from a scale called VEI, which goes from 0 to 8 and depends on how much material the eruption threw out and how high the ash climbed. You can choose to look back 10, 50, 100 or 500 years.\n\nVolcanoes in the United States are colored by their alert level instead, from green for ordinary background activity up to red for a hazardous eruption that is about to happen or is under way. New Zealand has its own numbered scale, and you can switch it on from the extras. NASA's list of open volcano events is there as well, and it is the quickest way on this page to notice activity in other countries.\n\nThe eruption circles are a history, so they are not a live feed, and a small eruption in a remote place may be missing from the record. An alert level is a judgment made by scientists who watch earthquakes, swelling ground and gas, and it can change quickly. It cannot tell you when an eruption will happen. A big VEI also does not mean a deadly one, since the size of an eruption and the harm it does are different things.\n\nIf a volcano near you is in the news, please follow your local emergency officials and the volcano observatory for your area.",
+ "sections": [
+  {
+   "title": "Volcanoes and the climate",
+   "text": "Most eruptions change only the weather nearby. A few are powerful enough to push gas into the stratosphere, the calm layer of air above the clouds. There the sulfur in the gas turns into tiny droplets that reduce the sunlight reaching the ground, so temperatures drop, and the effect can last for years.\n\nThe table below puts four famous eruptions side by side. The numbers are estimates, and Tambora shows it best: NOAA puts the Northern Hemisphere cooling at about 1°F (0.6°C) in the year that followed, while USGS gives as much as 5.4°F (3°C). The cold was worst in the summer of 1816.\n\nAfter Krakatau in 1883, temperatures did not return to normal until 1888. Pinatubo in 1991 cooled the Northern Hemisphere by up to about 1°F (0.5 to 0.6°C) in 1992 and 1993. The Tonga eruption of 2022 is the odd one, because it threw up a great deal of water vapor, which traps heat. The warming was offset by sulfur particles, so the best estimate is a very slight cooling in the Southern Hemisphere.",
+   "table": {
+    "head": [
+     "Eruption",
+     "Year",
+     "Ash or plume",
+     "Cooling"
+    ],
+    "rows": [
+     [
+      "Tambora, Indonesia",
+      "1815",
+      "Ash found 808 miles (1,300 km) away",
+      "1°F (0.6°C) to 5.4°F (3°C), by estimate"
+     ],
+     [
+      "Krakatau, Indonesia",
+      "1883",
+      "50 miles (80 km) high",
+      "Up to 0.9°F (0.5°C)"
+     ],
+     [
+      "Pinatubo, Philippines",
+      "1991",
+      "More than 12 miles (20 km) high",
+      "About 1°F (0.5 to 0.6°C)"
+     ],
+     [
+      "Hunga Tonga-Hunga Ha'apai",
+      "2022",
+      "At least 36 miles (58 km) high",
+      "Under 0.07°F (0.037°C), modeled"
+     ]
+    ],
+    "note": "Heights and cooling from NOAA, NASA and USGS. Estimates differ between sources and are rounded."
+   }
+  },
+  {
+   "title": "Eruptions that changed the weather",
+   "text": "On April 10, 1815, Mount Tambora in Indonesia produced the largest eruption in recorded history. The following year is remembered as the Year Without a Summer, with heavy snow in Albany, New York, and Dennysville, Maine, in June 1816 and failed crops across New England and Europe.\n\nKrakatau erupted in 1883, and its ash drifted around the globe and caused halos around the moon and sun. On June 15, 1991, Mount Pinatubo in the Philippines sent ash and gas more than 12 miles (20 km) into the sky, and the cloud circled the globe for three weeks. On January 15, 2022, the underwater volcano Hunga Tonga-Hunga Ha'apai in the South Pacific sent a plume of water vapor into the stratosphere."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about volcanoes and weather",
+  "items": [
+   [
+    "Volcanic lightning can be made in two different ways.",
+    "Near the vent, flying bits of ash rub against each other and build up electric charge. Higher up, if the plume climbs into freezing air, ice and hail form and add charge the way they do in an ordinary thunderstorm."
+   ],
+   [
+    "An Icelandic volcano once grounded air travel across Europe.",
+    "In April 2010 the Eyjafjallajökull ash cloud closed more than 300 airports between the 15th and the 21st. More than 100,000 flights were canceled and about 7 million passengers were affected, at a cost to airlines of roughly $1.7 billion."
+   ],
+   [
+    "Drivers outran the blast from Mount St. Helens.",
+    "On May 18, 1980, the summit slid away within 20 seconds of a magnitude 5.1 earthquake, and a hot blast raced north at 300 miles an hour (480 km/h) or more. A few people on the western edge stayed ahead of the cloud by driving 65 to 100 miles an hour."
+   ],
+   [
+    "A volcano in Antarctica keeps a lava lake under its glaciers.",
+    "Mount Erebus is covered with ice, yet glaciers do little to cool its molten core, and a lava lake is visible at the summit. NASA calls it the southernmost volcano known to have been active in recorded history."
+   ],
+   [
+    "Tiny living things have been found in ice caves carved by volcanic gas.",
+    "Gas from Mount Erebus has carved caves inside the ice, and scientists have found microscopic organisms living there. Researchers think such caves hint at how life could survive on distant planets."
+   ],
+   [
+    "Benjamin Franklin suspected a volcano of making the winter of 1783 so cold.",
+    "In his last years he studied how eruptions might affect weather. He linked the severe winter of 1783 and 1784 to an eruption in Iceland that summer and suggested that ash and particles had cut the sunlight reaching the ground."
+   ],
+   [
+    "A Hawaiian tree is one of the first to settle on new lava.",
+    "The ʻōhiʻa lehua has tiny, light seeds that are available all year, and its roots grow down into cracks in the rock. That lets it take hold on young lava flows."
+   ],
+   [
+    "Life arrived on a brand-new volcanic island and scientists watched it happen.",
+    "Surtsey formed off Iceland in the 1960s, and only researchers may land there. By 2004 it held plants grown from seeds carried by ocean currents, 89 species of birds and 335 species of invertebrates."
+   ],
+   [
+    "Farmers climb Mount Etna to grow grapes and nuts in its rich soil.",
+    "On the lower slopes of the Sicilian volcano, people built terraces for vineyards and for groves of apple, chestnut and hazelnut trees."
+   ],
+   [
+    "A microbe from a hot pool in Yellowstone helped make a famous DNA test possible.",
+    "From 1965 to 1971 microbiologist Thomas Brock sampled Yellowstone's hot pools and found Thermus aquaticus. Decades later Kary Mullis used its heat-proof enzyme, Taq, to copy DNA at high temperatures."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Volcanos and Climate Change",
+   "publisher": "NASA Earth Observatory",
+   "year": 2000,
+   "url": "https://science.nasa.gov/earth/earth-observatory/volcanos-and-climate-change/"
+  },
+  {
+   "title": "Do volcanoes affect weather?",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://www.usgs.gov/faqs/do-volcanoes-affect-weather"
+  },
+  {
+   "title": "Fire and Mud: Eruptions and Lahars of Mount Pinatubo",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://pubs.usgs.gov/pinatubo/self/"
+  },
+  {
+   "title": "The Estimated Climate Impact of the Hunga Tonga-Hunga Ha'apai Eruption Plume",
+   "publisher": "NASA Airborne Science",
+   "url": "https://airbornescience.nasa.gov/content/The_Estimated_Climate_Impact_of_the_Hunga_Tonga-Hunga_Haapai_Eruption_Plume"
+  },
+  {
+   "title": "This Day In History: Mount Tambora Explosively Erupts in 1815",
+   "publisher": "NOAA NESDIS",
+   "year": 2020,
+   "url": "https://www.nesdis.noaa.gov/news/day-history-mount-tambora-explosively-erupts-1815"
+  },
+  {
+   "title": "Mount Tambora Volcano, Sumbawa Island, Indonesia",
+   "publisher": "NASA Earth Observatory",
+   "year": 2009,
+   "url": "https://science.nasa.gov/earth/earth-observatory/mount-tambora-volcano-sumbawa-island-indonesia-39412/"
+  },
+  {
+   "title": "1816: The Year Without a Summer",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/000/1816-the-year-without-summer.htm"
+  },
+  {
+   "title": "On This Day: Historic Krakatau Eruption of 1883",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+  },
+  {
+   "title": "Benjamin Franklin (1706-1790)",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/benjamin-franklin/"
+  },
+  {
+   "title": "Lava-loving ʻōhiʻa lehua: A pioneer plant in peril",
+   "publisher": "USGS Hawaiian Volcano Observatory",
+   "year": 2015,
+   "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-lava-loving-ohia-lehua-a-pioneer-plant-peril"
+  },
+  {
+   "title": "Ocean Color off the Icelandic Coast",
+   "publisher": "NASA Earth Observatory",
+   "year": 2008,
+   "url": "https://science.nasa.gov/earth/earth-observatory/ocean-color-off-the-icelandic-coast-8920/"
+  },
+  {
+   "title": "Etna National Park, Italy",
+   "publisher": "National Geographic",
+   "year": 2011,
+   "url": "https://www.nationalgeographic.com/travel/article/etna-italy"
+  },
+  {
+   "title": "Discovering Life in Yellowstone Where Nobody Thought it Could Exist",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/thermophile-yell.htm"
+  },
+  {
+   "title": "Frequently asked questions: Hazard a Guess? The riskiest science quiz you will ever take",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://www.usgs.gov/news/science-snippet/hazard-guess-riskiest-science-quiz-you-will-ever-take-14"
+  },
+  {
+   "title": "Impact of 2010 Eyjafjallajökull Eruption",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://volcanoes.usgs.gov/volcanic_ash/ash_clouds_air_routes_eyjafjallajokull.html"
+  },
+  {
+   "title": "Mount St. Helens: From the 1980 Eruption to 2000, Fact Sheet 036-00",
+   "publisher": "U.S. Geological Survey",
+   "year": 2000,
+   "url": "https://pubs.usgs.gov/fs/2000/fs036-00/"
+  },
+  {
+   "title": "Volcanic Activity on Mt. Erebus",
+   "publisher": "NASA Earth Observatory",
+   "year": 2009,
+   "url": "https://science.nasa.gov/earth/earth-observatory/volcanic-activity-on-mt-erebus-37043/"
+  },
+  {
+   "title": "Descent into a Frozen Underworld",
+   "publisher": "NASA Jet Propulsion Laboratory",
+   "url": "https://www.jpl.nasa.gov/news/descent-into-a-frozen-underworld/"
+  },
+  {
+   "title": "Tonga's Hunga eruption produced the most intense lightning ever recorded",
+   "publisher": "U.S. Geological Survey",
+   "year": 2023,
+   "url": "https://www.usgs.gov/news/science-snippet/tongas-hunga-eruption-produced-most-intense-lightning-ever-recorded"
+  },
+  {
+   "title": "Tonga Eruption Blasted Unprecedented Amount of Water Into Stratosphere",
+   "publisher": "NASA",
+   "year": 2022,
+   "url": "https://www.nasa.gov/earth/tonga-eruption-blasted-unprecedented-amount-of-water-into-stratosphere/"
+  }
+ ]
+}

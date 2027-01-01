@@ -1,0 +1,198 @@
+{
+ "headline": "Typhoons of the western Pacific and where they go",
+ "about": "This map follows the typhoons of the western Pacific, the part of the world around Japan, the Philippines, Taiwan and China. Each storm is a dot, and the dashed line behind it shows where it has already been. The color of the dot tells you how strong the storm is, with blue for a depression and green for a tropical storm, then yellow through purple for Category 1 to Category 5. If you click a storm, you can read its class, wind, pressure and position, and the unit on the legend switches the wind between knots, miles per hour and kilometers per hour.\n\nIf the map is empty, that is normal. Some months are very quiet, and the table below shows how much the number of storms changes through the year. The positions come from forecast centers that publish only a few times a day, so a dot can be several hours behind the storm itself. The dashed line shows the past, so it can't tell you where a storm is going next.\n\nA category describes the wind and leaves out the rain and the sea, which can do more harm than the wind does. You can turn on layers for wind, radar, satellite pictures and the warnings from Japan's weather agency to see more of what a storm is bringing. If a typhoon is heading toward you, please follow your local weather service and emergency officials, and leave early if they ask you to.",
+ "sections": [
+  {
+   "title": "The typhoon season",
+   "text": "Typhoons can form in the western Pacific in any month, but most of them come in late summer. The Japan Meteorological Agency counts about 25 in an average year. August is the busiest month with nearly six, and September follows close behind. January, February and March are the quietest, and each of them sees a new storm only about once every three years.\n\nJapan lies in the path of many of them. In an average year about 12 come within 190 miles (300 km) of one of the country's weather stations, and about 3 of them make landfall on the four main islands of Hokkaido, Honshu, Shikoku and Kyushu.",
+   "table": {
+    "head": [
+     "Month",
+     "Typhoons formed"
+    ],
+    "rows": [
+     [
+      "January",
+      "0.3"
+     ],
+     [
+      "February",
+      "0.3"
+     ],
+     [
+      "March",
+      "0.3"
+     ],
+     [
+      "April",
+      "0.6"
+     ],
+     [
+      "May",
+      "1.0"
+     ],
+     [
+      "June",
+      "1.7"
+     ],
+     [
+      "July",
+      "3.7"
+     ],
+     [
+      "August",
+      "5.7"
+     ],
+     [
+      "September",
+      "5.0"
+     ],
+     [
+      "October",
+      "3.4"
+     ],
+     [
+      "November",
+      "2.2"
+     ],
+     [
+      "December",
+      "1.0"
+     ],
+     [
+      "Year",
+      "25.1"
+     ]
+    ],
+    "note": "Average number of typhoons that formed in each month from 1991 to 2020, from the Japan Meteorological Agency."
+   }
+  },
+  {
+   "title": "Typhoon history",
+   "text": "Japan's best known typhoon story comes from 1281. Kublai Khan had sent a huge fleet of more than 140,000 sailors to invade the country, and legend says a storm sank it. That storm gave the world the word kamikaze, which means divine wind. Historians still argue about how much the weather did, but archaeologists have found wrecks from that fleet in Imari Bay.\n\nForecasting came much later. On July 7, 1879, Father Federico Faura of the Manila Observatory in the Philippines predicted that a typhoon would cross northern Luzon, and it did.\n\nOne of the strongest storms ever recorded at landfall was Typhoon Haiyan, which hit the Philippines on November 8, 2013. Its winds were estimated at about 196 miles per hour (315 km/h), and about 6,300 people were confirmed dead."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about typhoons",
+  "items": [
+   [
+    "The lowest air pressure ever measured was inside a typhoon.",
+    "On October 12, 1979, the eye of Typhoon Tip in the northwest Pacific reached 870 hectopascals at sea level, the lowest reading in the World Meteorological Organization's archive of weather extremes."
+   ],
+   [
+    "Two typhoons close together can circle each other.",
+    "A Japanese scientist, Dr. Fujiwhara, studied water vortices from 1921 to 1923 and found that two of them near each other turn around a shared center. Two typhoons within about 840 miles (1,350 km) can do the same, and the stronger one tends to steer the weaker one."
+   ],
+   [
+    "Typhoon names come from many countries and are used in order.",
+    "Cambodia, Laos, Japan, Micronesia and Hong Kong are among those that added names to the list, which includes Dim-Sum. If the last storm of one year is Cimaron, the first storm of the next year is Jebi."
+   ],
+   [
+    "Homes in Okinawa are traditionally ringed with trees that block the wind.",
+    "In a survey of 1,659 fukugi trees around homes in the Ryukyu Islands, more than 60 percent stood on the east and north sides, where typhoons and winter winds arrive. Old trees like these have survived strong typhoons and tsunamis."
+   ],
+   [
+    "One typhoon dropped more than 100 inches of rain on a single mountain.",
+    "In August 2009, Typhoon Morakot brought an early reported 109 inches (2,777 mm) to Alishan in Taiwan. The old record there was 68 inches (1,736 mm), set by Typhoon Herb in 1996."
+   ],
+   [
+    "Typhoon Vera flooded parts of Japan for months in 1959.",
+    "The storm killed more than 5,000 people. A storm surge of about 13 feet (4 m) broke the earthen levees around Ise Bay, and some of the flooded land stayed under water for up to four months."
+   ],
+   [
+    "Islanders in the Marianas read the sky for typhoon warnings long before satellites.",
+    "They watched cloud patterns, birds, shifts in the wind, rough seas and even the scent of the air. Ancient CHamoru houses stood on stone pillars called latte stones, which kept them above floodwater."
+   ],
+   [
+    "Japan's calendar has a day set aside for typhoon worry.",
+    "The 210th day after the first day of spring falls around September 1, and it is counted as unlucky because typhoons or strong winds are likely. Wind festivals such as Owara Kaze-no-Bon in Toyama Prefecture are held then to calm the storms."
+   ],
+   [
+    "Coral reefs off Okinawa get broken by typhoons and then recover.",
+    "Typhoon Jelawat damaged Ryugu Reef in 2012. By 2015 the corals had changed from flat, leaf-like shapes to bushier ones, and the reef's high coral cover was helping it recover."
+   ],
+   [
+    "Typhoons help fill the reservoirs of Okinawa.",
+    "The island is built mostly of coral, which holds water less well than soil does, so its water comes from reservoirs, a desalination plant, typhoons and a six-week rainy season. In August 2023 Typhoon Khanun passed twice and filled the reservoirs close to capacity."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Typhoon normals, 1991 to 2020 (in Japanese)",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/yoho/typhoon/statistics/average/average.html"
+  },
+  {
+   "title": "Table of world weather and climate extremes",
+   "publisher": "World Meteorological Organization",
+   "year": 2024,
+   "url": "https://public.wmo.int/sites/default/files/2024-07/Table_Extreme_Records_2July2024.pdf"
+  },
+  {
+   "title": "What is Fujiwhara Effect?",
+   "publisher": "Hong Kong Observatory",
+   "url": "https://www.hko.gov.hk/en/education/tropical-cyclone/tracking/00160-what-is-fujiwhara-effect.html"
+  },
+  {
+   "title": "Western North Pacific and the South China Sea names",
+   "publisher": "World Meteorological Organization",
+   "url": "https://wmo.int/content/tropical-cyclone-naming/western-north-pacific-and-south-china-sea-names"
+  },
+  {
+   "title": "Urbanization and decline of old growth windbreak trees on private homesteads, Ryukyu Island villages",
+   "publisher": "Forests (MDPI), B. Chen",
+   "year": 2020,
+   "url": "https://mdpi.com/1999-4907/11/9/990"
+  },
+  {
+   "title": "Typhoon Morakot: introduction",
+   "publisher": "GEER Association",
+   "url": "https://geerassociation.org/components/com_geer_reports/geerfiles/Morakot_Intro.pdf"
+  },
+  {
+   "title": "1959 Super Typhoon Vera",
+   "publisher": "Hurricanes: Science and Society",
+   "url": "https://hurricanescience.org/history/storms/1950s/vera/index.html"
+  },
+  {
+   "title": "How ancient Pacific Islanders survived typhoons",
+   "publisher": "Pacific Island Times",
+   "year": 2026,
+   "url": "https://www.pacificislandtimes.com/post/how-ancient-pacific-islanders-survived-typhoons"
+  },
+  {
+   "title": "Japan's 24 solar terms",
+   "publisher": "Nippon.com",
+   "url": "https://www.nippon.com/en/japan-topics/b09715/"
+  },
+  {
+   "title": "Shifting communities after typhoon damage on an upper mesophotic reef in Okinawa, Japan",
+   "publisher": "PeerJ, White et al.",
+   "year": 2017,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5564387"
+  },
+  {
+   "title": "Okinawa water shortage",
+   "publisher": "Stars and Stripes",
+   "year": 2024,
+   "url": "https://www.stripes.com/branches/marine_corps/2024-02-09/okinawa-water-shortage-military-12948677.html"
+  },
+  {
+   "title": "Japan's kamikaze winds, the stuff of legend, may have been real",
+   "publisher": "National Geographic",
+   "year": 2014,
+   "url": "https://www.nationalgeographic.com/news/2014/11/141104-kamikaze-kublai-khan-winds-typhoon-japan-invasion/"
+  },
+  {
+   "title": "Manila Observatory",
+   "publisher": "Catholic Encyclopedia",
+   "url": "https://www.newadvent.org/cathen/09601a.htm"
+  },
+  {
+   "title": "2013 State of the Climate: Record-breaking Super Typhoon Haiyan",
+   "publisher": "NOAA Climate.gov",
+   "url": "https://www.climate.gov/news-features/understanding-climate/2013-state-climate-record-breaking-super-typhoon-haiyan"
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://science.nasa.gov/earth/earth-observatory/volcanos-and-climate-change/",
+   "find": [
+    "years",
+    "Pinatubo",
+    "sulfate"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://science.nasa.gov/earth/earth-observatory/volcanos-and-climate-change/",
+   "find": [
+    "solar",
+    "radiation",
+    "sulfate",
+    "aerosols"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nesdis.noaa.gov/news/day-history-mount-tambora-explosively-erupts-1815",
+   "find": [
+    "Northern",
+    "Hemisphere",
+    "Fahrenheit",
+    "1816"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/faqs/do-volcanoes-affect-weather",
+   "find": [
+    "Tambora",
+    "3 degrees Celsius",
+    "0.5 degrees Celsius"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nps.gov/articles/000/1816-the-year-without-summer.htm",
+   "find": [
+    "1816",
+    "Europe"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883",
+   "find": [
+    "1888",
+    "0.5",
+    "50 miles"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://pubs.usgs.gov/pinatubo/self/",
+   "find": [
+    "0.5",
+    "0.6",
+    "Northern Hemisphere",
+    "1992-93"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://airbornescience.nasa.gov/content/The_Estimated_Climate_Impact_of_the_Hunga_Tonga-Hunga_Haapai_Eruption_Plume",
+   "find": [
+    "0.037",
+    "Pinatubo",
+    "offset",
+    "aerosol"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://science.nasa.gov/earth/earth-observatory/mount-tambora-volcano-sumbawa-island-indonesia-39412/",
+   "find": [
+    "1,300",
+    "808"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/news/science-snippet/tongas-hunga-eruption-produced-most-intense-lightning-ever-recorded",
+   "find": [
+    "58",
+    "36",
+    "plume"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://science.nasa.gov/earth/earth-observatory/volcanos-and-climate-change/",
+   "find": [
+    "12 miles",
+    "20",
+    "Pinatubo"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://science.nasa.gov/earth/earth-observatory/mount-tambora-volcano-sumbawa-island-indonesia-39412/",
+   "find": [
+    "April 10, 1815",
+    "largest",
+    "recorded"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.nps.gov/articles/000/1816-the-year-without-summer.htm",
+   "find": [
+    "Albany",
+    "Dennysville",
+    "June",
+    "Crops"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883",
+   "find": [
+    "Krakatau",
+    "1883",
+    "halo",
+    "globe"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://science.nasa.gov/earth/earth-observatory/volcanos-and-climate-change/",
+   "find": [
+    "June 15, 1991",
+    "Philippines",
+    "three weeks",
+    "12 miles"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.nasa.gov/earth/tonga-eruption-blasted-unprecedented-amount-of-water-into-stratosphere/",
+   "find": [
+    "Jan. 15",
+    "Hunga",
+    "water vapor"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.usgs.gov/faqs/do-volcanoes-affect-weather",
+   "find": [
+    "sunsets",
+    "Pinatubo"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://science.nasa.gov/earth/earth-observatory/benjamin-franklin/",
+   "find": [
+    "Franklin",
+    "1783",
+    "Iceland",
+    "volcanic",
+    "winter"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.usgs.gov/observatories/hvo/news/volcano-watch-lava-loving-ohia-lehua-a-pioneer-plant-peril",
+   "find": [
+    "seeds",
+    "year round",
+    "cracks",
+    "fissures"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://science.nasa.gov/earth/earth-observatory/ocean-color-off-the-icelandic-coast-8920/",
+   "find": [
+    "Surtsey",
+    "1960s",
+    "researchers",
+    "335",
+    "89"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.nationalgeographic.com/travel/article/etna-italy",
+   "find": [
+    "terraced",
+    "vineyards",
+    "apple",
+    "chestnut",
+    "hazelnut"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.nps.gov/articles/thermophile-yell.htm",
+   "find": [
+    "Brock",
+    "1965",
+    "1971",
+    "Thermus aquaticus",
+    "Mullis",
+    "Taq"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.usgs.gov/news/science-snippet/hazard-guess-riskiest-science-quiz-you-will-ever-take-14",
+   "find": [
+    "frictional",
+    "ice charging",
+    "ash",
+    "hail"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://volcanoes.usgs.gov/volcanic_ash/ash_clouds_air_routes_eyjafjallajokull.html",
+   "find": [
+    "300 airports",
+    "15-21 April 2010",
+    "100,000",
+    "7 million",
+    "1.7 billion"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://pubs.usgs.gov/fs/2000/fs036-00/",
+   "find": [
+    "May 18, 1980",
+    "5.1",
+    "300 miles per hour",
+    "65 to 100"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://science.nasa.gov/earth/earth-observatory/volcanic-activity-on-mt-erebus-37043/",
+   "find": [
+    "Erebus",
+    "glaciers",
+    "lava lake",
+    "southernmost"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.jpl.nasa.gov/news/descent-into-a-frozen-underworld/",
+   "find": [
+    "Erebus",
+    "caves",
+    "microscopic",
+    "organisms",
+    "planets"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "claims": [
+  {
+   "for": "about",
+   "url": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/global-historical-data",
+   "find": [
+    "Japanese word",
+    "harbor wave"
+   ]
+  },
+  {
+   "for": "about",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/detection-warning-and-forecasting",
+   "find": [
+    "pressure changes",
+    "bottom of the ocean"
+   ]
+  },
+  {
+   "for": "about",
+   "url": "https://www.noaa.gov/explainers/science-behind-tsunamis",
+   "find": [
+    "strong or long ground shaking",
+    "disappearance of water",
+    "roaring sound"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.noaa.gov/explainers/science-behind-tsunamis",
+   "find": [
+    "About 80%",
+    "754",
+    "78%",
+    "Japan (21%)",
+    "Indonesia (8%)"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-locations",
+   "find": [
+    "9% Atlantic",
+    "6% Mediterranean",
+    "5% Indian"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/historical-context",
+   "find": [
+    "two tsunamis cause damage",
+    "twice per decade",
+    "1,000 kilometers",
+    "620 miles"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-weather",
+   "find": [
+    "squall lines",
+    "meteotsunamis",
+    "regional",
+    "derecho"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.noaa.gov/news/you-might-not-have-noticed-but-about-25-meteotsunamis-hit-east-coast-each-year",
+   "find": [
+    "25 meteotsunamis per year",
+    "1.5 feet"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/historical-context",
+   "find": [
+    "1,200",
+    "1610 BC",
+    "AD 2017",
+    "at least 250"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://tos.org/oceanography/article/50-years-of-pmel-tsunami-research-and-development",
+   "find": [
+    "April 1, 1946",
+    "187 people",
+    "without any warning",
+    "August 12, 1948"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/historical-context",
+   "find": [
+    "December 26, 2004",
+    "magnitude 9.1",
+    "167 feet",
+    "lack of an official tsunami warning system",
+    "230,000"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.noaa.gov/explainers/science-behind-tsunamis",
+   "find": [
+    "increased from 6 to 39",
+    "DART"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/historical-context",
+   "find": [
+    "March 11, 2011",
+    "127 feet",
+    "18,000",
+    "very little loss of life",
+    "timely warnings"
+   ]
+  },
+  {
+   "for": "table",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/historical-context",
+   "find": [
+    "227,899",
+    "Lisbon",
+    "Krakatoa",
+    "Enshunada",
+    "Shimabara"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://tos.org/oceanography/article/50-years-of-pmel-tsunami-research-and-development",
+   "find": [
+    "six stations",
+    "Alaska",
+    "Oregon",
+    "four months",
+    "evacuation"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.wcdrr.org/wcdrr/data/2694.html",
+   "find": [
+    "Mai Cao",
+    "Phuket",
+    "froth",
+    "two weeks",
+    "geography teacher"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://blog.oup.com/?p=5801",
+   "find": [
+    "Mai Khao",
+    "lifeguard",
+    "about 100 people"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-locations/jetstream-max-cascadia-subduction-zone",
+   "find": [
+    "January 27, 1700",
+    "orphan tsunami",
+    "300 years",
+    "ghost forests",
+    "subside"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://e360.yale.edu/digest/hundreds-of-species-hitched-ride-across-pacific-aboard-2011-tsunami-debris",
+   "find": [
+    "nearly 300 species",
+    "two fish species",
+    "oyster",
+    "west coast of North America"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-weather",
+   "find": [
+    "June 21, 1978",
+    "Vela Luka",
+    "strongest meteotsunami on record",
+    "19.5-foot",
+    "millions of dollars"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-weather",
+   "find": [
+    "June 13, 2013",
+    "Barnegat Inlet",
+    "six-foot",
+    "derecho",
+    "three people"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/historical-context",
+   "find": [
+    "1610 BC",
+    "Santorini",
+    "Minoan culture",
+    "Aegean Sea"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://oceanservice.noaa.gov/podcast/july19/meteotsunamis.html",
+   "find": [
+    "1954",
+    "seven deaths",
+    "Chicago",
+    "Daytona Beach",
+    "1992",
+    "hundred vehicles"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.noaa.gov/explainers/science-behind-tsunamis",
+   "find": [
+    "jet planes",
+    "deeper the water",
+    "shallow",
+    "height"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://tos.org/oceanography/article/50-years-of-pmel-tsunami-research-and-development",
+   "find": [
+    "2022",
+    "Tonga",
+    "Pacific-wide",
+    "struggled",
+    "confusing",
+    "DART data"
+   ]
+  }
+ ]
+}

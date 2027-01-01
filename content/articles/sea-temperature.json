@@ -1,0 +1,92 @@
+{
+ "headline": "How warm the sea is, and what that does to weather and life",
+ "about": "This map shows how warm the top of the sea is, for the whole planet, one day at a time. Cold water near the poles is drawn in dark purple, and the colors climb through blue, green, yellow and orange to deep red in the warmest tropical water. Each square is about a kilometer across, so you can follow a narrow feature such as the Gulf Stream as it leaves Florida.\n\nThere is also an Anomaly view. Instead of the temperature itself, it colors each spot by how far the water is from normal for that place. Plain temperature mostly draws the difference between the tropics and the poles, so the Anomaly view is the better one for spotting something unusual, such as a long band of warm water along the equator in the Pacific during an El Niño.\n\nThe picture comes from a daily analysis at NASA's Jet Propulsion Laboratory, which blends several satellites with measurements taken in the water. The newest day is usually about two days old, and the map keeps the last 14 days so you can press play and watch eddies drift and warm patches grow.\n\nKeep in mind that this shows only the skin of the sea. A few yards down, the water is often cooler, so a swimmer or diver may meet colder water than the color suggests. A shallow bay, a harbor or the water at a beach can also differ from its square. If you want a real thermometer reading, turn on Buoys under Extras and click one near you. Storm tracks, marine heatwaves and coral heat stress are in the same menu. If a storm warning is out, please follow your local weather service.",
+ "sections": [
+  {
+   "title": "Sea temperature through the year",
+   "text": "The sea is warmest near the equator and coldest near the poles, and the seasons reach it too. The table gives long-term averages from six NOAA stations in January, April, July and October. At Sitka, Alaska, the water is 43.3°F (6.3°C) in January and climbs to 57.0°F (13.9°C) in August. In the tropics the swing is much smaller. Honolulu goes from 76.7°F (24.8°C) in February to 81.7°F (27.6°C) in September.\n\nYou may notice that the water is warmest well after the air is. At all six stations the warmest month is August or September, because water can store a lot of heat and gives it up slowly. Key West peaks at 88.7°F (31.5°C) in August.",
+   "table": {
+    "head": [
+     "Station",
+     "January",
+     "April",
+     "July",
+     "October"
+    ],
+    "rows": [
+     ["Sitka, Alaska", "43.3°F (6.3°C)", "43.8°F (6.6°C)", "54.7°F (12.6°C)", "52.5°F (11.4°C)"],
+     ["Offshore Boston", "42.0°F (5.6°C)", "43.0°F (6.1°C)", "65.2°F (18.4°C)", "57.5°F (14.2°C)"],
+     ["San Diego Bay", "59.2°F (15.1°C)", "64.0°F (17.8°C)", "71.6°F (22.0°C)", "69.2°F (20.7°C)"],
+     ["Honolulu", "77.1°F (25.1°C)", "77.6°F (25.3°C)", "80.5°F (26.9°C)", "81.4°F (27.4°C)"],
+     ["Key West", "72.5°F (22.5°C)", "78.9°F (26.1°C)", "87.6°F (30.9°C)", "83.7°F (28.7°C)"],
+     ["Guam", "80.0°F (26.7°C)", "81.4°F (27.4°C)", "84.2°F (29.0°C)", "85.3°F (29.6°C)"]
+    ],
+    "note": "Long-term monthly averages of water temperature at NOAA stations, from the NOAA NCEI Coastal Water Temperature Guide."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Sea temperature changes from year to year, and the biggest swings come with El Niño. The major El Niño events of 1972 to 1973, 1982 to 1983, 1997 to 1998 and 2015 to 2016 brought some of the worst floods, droughts and forest fires of the past half century.\n\nMore recently the whole ocean has run warm. The Copernicus climate service measured an average of 20.80°C (69.4°F) for the ocean outside the polar regions in 2023, which was a record. In 2024 the average reached 20.87°C (69.6°F), a new record that is 0.51°C (0.9°F) above the 1991 to 2020 average."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about the sea",
+  "items": [
+   [
+    "Warm water off Peru has a name that means the boy.",
+    "Fishermen there noticed a warm current that usually showed up right after Christmas, and they called it El Niño, a reference to the Christ child. It meant poor fishing, and it also meant heavy rain over very dry land."
+   ],
+   [
+    "A Norwegian scientist tied warm water to the wind in 1969.",
+    "Jacob Bjerknes saw that unusually warm sea-surface temperatures in an El Niño go together with weak easterly winds and heavy rain. His work showed that El Niño and the pressure seesaw called the Southern Oscillation belong to the same event, now known as ENSO."
+   ],
+   [
+    "In 1972 the Peruvian anchovy boats came home with empty nets.",
+    "Warm water and tropical fish had moved in along the coast, and seabirds that fed on the anchovies died in large numbers. The fishermen had seen the same change every few years before."
+   ],
+   [
+    "The Gulf Stream was noticed long before anyone charted it.",
+    "NOAA says Ponce de León observed the current in 1513, and Benjamin Franklin charted it in the early 1770s. In 1843 the United States Coast Survey, an early ancestor of NOAA, began studying it in detail, including its depth and temperature."
+   ],
+   [
+    "Sailors used to measure the sea with a bucket and a thermometer.",
+    "Ships hauled water up to the deck in wooden or canvas buckets and read the thermometer there. In the mid-20th century scientists realized that canvas buckets let heat escape, so the readings came out a little cool, and insulated buckets took their place."
+   ],
+   [
+    "More than 4,000 floats now drift through the sea taking its temperature.",
+    "Argo floats, first deployed in 2000, measure temperature and salinity from the surface down to about 1.2 miles (2,000 meters). According to the UCAR Climate Data Guide, the array holds over 4,100 of them, and each one makes a new profile every 10 days."
+   ],
+   [
+    "Kuwait Bay once measured 99.7°F (37.6°C) at the surface.",
+    "A study of five years of readings, from 2016 to 2020, found that value at a research station in the middle of the bay. The authors report that water that hot had never been recorded in the Gulf before. It came during a heat wave, weak neap tides and a long spell of the Kous wind."
+   ],
+   [
+    "Hurricanes form over sea water that is at least 80°F (27°C).",
+    "A storm also needs a disturbance such as a thunderstorm to pull warm air in. Hurricanes form over tropical oceans between about 5 and 20 degrees of latitude."
+   ],
+   [
+    "Sea heat has stressed coral on 84 percent of the world's reefs.",
+    "Bleaching-level heat stress reached about 84.4 percent of reef area from January 2023 to September 2025, with mass bleaching recorded in at least 83 countries and territories. As of 2026 this is the biggest global bleaching event to date, ahead of 2014 to 2017, which reached 68.2 percent."
+   ],
+   [
+    "The ocean has soaked up about 90 percent of the extra heat.",
+    "Water can store a lot of heat, so over the past century the sea has absorbed about 90 percent of the excess heat from a warming atmosphere. Most of that heat is in the upper 2,300 feet (700 meters) of the sea."
+   ]
+  ]
+ },
+ "sources": [
+  {"title": "Coastal Water Temperature Guide: monthly averages, all stations", "publisher": "NOAA National Centers for Environmental Information", "url": "https://www.ncei.noaa.gov/access/coastal-water-temperature-guide/all_table.html"},
+  {"title": "Ocean Warming", "publisher": "NASA", "url": "https://science.nasa.gov/earth/explore/earth-indicators/ocean-warming/"},
+  {"title": "Global Climate Highlights 2024", "publisher": "Copernicus Climate Change Service", "url": "https://climate.copernicus.eu/global-climate-highlights-2024"},
+  {"title": "El Niño", "publisher": "NASA Earth Observatory", "url": "https://earthobservatory.nasa.gov/features/ElNino/page3.php"},
+  {"title": "El Niño Southern Oscillation (ENSO)", "publisher": "NOAA National Weather Service, JetStream", "url": "https://www.noaa.gov/jetstream/tropical/enso"},
+  {"title": "Tracking El Niño: Through Time", "publisher": "PBS NOVA", "url": "https://www.pbs.org/wgbh/nova/elnino/reach/1969.html"},
+  {"title": "An El Niño Fish Tale", "publisher": "UCAR Center for Science Education", "url": "https://scied.ucar.edu/el-nino-fish-tale"},
+  {"title": "Who first charted the Gulf Stream?", "publisher": "NOAA National Ocean Service", "url": "https://oceanservice.noaa.gov/facts/bfranklin.html"},
+  {"title": "How much has the sea surface warmed?", "publisher": "Met Office", "year": 2019, "url": "https://acct.metoffice.gov.uk/research/news/2019/how-much-has-the-sea-surface-warmed"},
+  {"title": "Argo Ocean Temperature and Salinity Profiles", "publisher": "UCAR Climate Data Guide", "url": "https://climatedataguide.ucar.edu/climate-data/argo-ocean-temperature-and-salinity-profiles"},
+  {"title": "World record extreme sea surface temperatures in the northwestern Arabian/Persian Gulf", "publisher": "Marine Pollution Bulletin", "year": 2020, "url": "https://agris.fao.org/search/en/records/65dee58db766d82b18feeaea"},
+  {"title": "Hurricanes", "publisher": "NOAA Ocean Explorer", "url": "https://oceanexplorer.noaa.gov/facts/hurricanes.html"},
+  {"title": "Current Global Bleaching: Status Update", "publisher": "NOAA Coral Reef Watch", "url": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php"}
+ ]
+}

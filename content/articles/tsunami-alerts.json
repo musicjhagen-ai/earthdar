@@ -1,0 +1,213 @@
+{
+ "headline": "Tsunamis: where they start and how we watch for them",
+ "about": "A tsunami is a long series of ocean waves, and most of them begin when an earthquake under the sea floor lifts or drops a huge amount of water. The word comes from Japanese and means harbor wave. This map puts three things together. The large dots are the newest messages from the two U.S. tsunami warning centers. The white dots are deep-sea buoys that listen for waves. The circles are tsunamis from NOAA’s record of the past, and the higher the water climbed, the bigger and darker the circle.\n\nThe color of a large dot follows the wording of the message. Red is a warning or threat, orange an advisory, yellow a watch and blue an information statement. Gray means the message says there is no threat. A buoy’s dot tells you where its sensor sits, and it does not draw what the sensor is measuring. On the sea floor it feels the pressure of the water above it, and a passing wave changes that pressure.\n\nThere are a few things to keep in mind. Only the Pacific and National Tsunami Warning Centers are read here, so a quiet map says nothing about messages from other countries. The history is a record and not a forecast, and the height on a circle is the highest water listed for that event, which may have been at one small stretch of coast.\n\nNothing here replaces an official warning, so please follow your local officials. There are three natural signs to act on right away: strong or long shaking, the sea suddenly pulling back, or a loud roar from the water. If you see any of them on a coast, move to high ground without waiting for a message.",
+ "sections": [
+  {
+   "title": "Where tsunamis come from",
+   "text": "Most tsunamis begin with an earthquake under the sea. About 80 percent of the tsunamis on record were set off that way, and the rest came from landslides, volcanic eruptions and a few other causes. The biggest earthquakes cluster around the edges of the Pacific Ocean, and so do the tsunamis. Between 1900 and 2015, there were 754 confirmed ones, and 78 percent of them were in the Pacific. The Atlantic and Caribbean had 9 percent, the Mediterranean 6 percent and the Indian Ocean 5 percent. Japan was the source of more than any other country, about 21 percent, followed by Indonesia at about 8 percent.\n\nMost tsunamis are small and matter only near where they start. On average, two of them cause damage near their source each year. About twice a decade, one does damage or kills people more than 620 miles (1,000 km) away.\n\nWeather can make a version of its own. A fast squall line or a derecho changes the air pressure over the water and pushes up a wave called a meteotsunami. These stay regional and do not cross an ocean. NOAA estimates that the U.S. East Coast gets about 25 of them a year, and most are under 1.5 feet (0.5 meters) high."
+  },
+  {
+   "title": "Tsunami history",
+   "text": "NOAA’s Global Historical Tsunami Database lists more than 1,200 confirmed tsunamis between 1610 BC and AD 2017, and at least 250 of them were deadly. The table shows the ten with the most deaths.\n\nWarning systems came slowly, and usually after a disaster. A tsunami from Alaska killed 187 people in Hawaii on April 1, 1946, with no warning, and a system built in response began working in 1948. The Indian Ocean had no official system on December 26, 2004, when a magnitude 9.1 earthquake off Sumatra sent waves as high as 167 feet (51 meters) ashore. About 230,000 people died. Since then the U.S. network of DART buoys has grown from 6 to 39.\n\nOn March 11, 2011, a magnitude 9.1 earthquake off Japan sent a tsunami as high as 127 feet (39 meters) onto the coast. The earthquake and tsunami together killed more than 18,000 people in Japan. Outside Japan there was very little loss of life, because warnings and distance gave coastal towns time to get people out.",
+   "table": {
+    "head": [
+     "Year",
+     "Place",
+     "Ocean",
+     "Cause",
+     "Deaths"
+    ],
+    "rows": [
+     [
+      "2004",
+      "Sumatra, Indonesia",
+      "Indian",
+      "Earthquake",
+      "227,899"
+     ],
+     [
+      "1755",
+      "Lisbon, Portugal",
+      "Atlantic",
+      "Earthquake",
+      "50,000"
+     ],
+     [
+      "1883",
+      "Krakatoa, Indonesia",
+      "Indian",
+      "Volcano",
+      "34,417"
+     ],
+     [
+      "1498",
+      "Enshunada Sea, Japan",
+      "Pacific",
+      "Earthquake",
+      "31,000"
+     ],
+     [
+      "1896",
+      "Sanriku, Japan",
+      "Pacific",
+      "Earthquake",
+      "27,122"
+     ],
+     [
+      "1868",
+      "Northern Chile",
+      "Pacific",
+      "Earthquake",
+      "25,000"
+     ],
+     [
+      "2011",
+      "Honshu, Japan",
+      "Pacific",
+      "Earthquake",
+      "18,453"
+     ],
+     [
+      "1792",
+      "Shimabara Bay, Japan",
+      "Pacific",
+      "Volcano",
+      "14,524"
+     ],
+     [
+      "1771",
+      "Ryukyu Islands, Japan",
+      "Pacific",
+      "Earthquake",
+      "13,486"
+     ],
+     [
+      "1586",
+      "Ise Bay, Japan",
+      "Pacific",
+      "Earthquake",
+      "8,000"
+     ]
+    ],
+    "note": "The ten deadliest in NOAA’s Global Historical Tsunami Database. Some counts may include deaths from the earthquake itself."
+   }
+  }
+ ],
+ "facts": {
+  "title": "10 facts about tsunamis",
+  "items": [
+   [
+    "A tsunami can cross the deep ocean as fast as a jet plane.",
+    "Out at sea the wave may pass unnoticed. The deeper the water, the faster it travels. As it reaches shallow water it slows down and builds in height, which is why the coast is where it does its damage."
+   ],
+   [
+    "The first group of DART buoys proved itself in four months.",
+    "That array had six stations off Alaska and Oregon and near the equator. It measured a small tsunami from Alaska, and the data showed it was harmless, so Hawaii’s coast did not need to be evacuated."
+   ],
+   [
+    "A volcano in Tonga showed the limits of earthquake-based warnings.",
+    "The 2022 eruption sent a tsunami across the whole Pacific. Warning systems built around earthquakes struggled to judge a wave from a volcano, so information was confusing and late. Experimental forecasts that used buoy readings did give threat estimates during the event."
+   ],
+   [
+    "A ten-year-old who paid attention in geography class saved about a hundred people.",
+    "On December 26, 2004, Tilly Smith saw froth on the sea at Mai Khao beach in Phuket, Thailand, and water creeping farther up the sand. She had studied tsunamis two weeks earlier, and a lifeguard cleared the beach before the wave came."
+   ],
+   [
+    "A tsunami hit Japan in 1700 with no earthquake to explain it.",
+    "On January 27, 1700, waves flooded Japan’s shores and nobody had felt shaking first. Almost 300 years later, scientists traced it to an earthquake of about magnitude 9 off the Pacific Northwest. Ghost forests there hold the dead trees that drowned when the land dropped."
+   ],
+   [
+    "Nearly 300 species crossed the Pacific on tsunami trash.",
+    "After the 2011 Japan tsunami swept millions of pieces of debris out to sea, a 2017 study found that nearly 300 kinds of living things, including oysters and two kinds of fish, had landed on North America’s west coast aboard it."
+   ],
+   [
+    "The strongest weather-made tsunami on record hit a Croatian port.",
+    "On June 21, 1978, waves of about 19.5 feet (6 meters) flooded Vela Luka in fairly nice weather. Scientists traced them to a disturbance in air pressure that morning. The flooding lasted several hours and cost millions of dollars."
+   ],
+   [
+    "A windstorm once sent waves onto a New Jersey beach under clear skies.",
+    "On June 13, 2013, a six-foot (1.8-meter) wave swept three people off a jetty at Barnegat Inlet. A derecho, a fast band of thunderstorms, had passed through hours earlier and pushed the sea."
+   ],
+   [
+    "A volcano’s tsunami helped end the Minoan culture.",
+    "Around 1610 BC, the volcanic island of Santorini in the Aegean Sea erupted and sent a tsunami across nearby islands. It contributed to the end of the Minoan culture on Crete."
+   ],
+   [
+    "Weather waves have struck American shores too.",
+    "In 1954 a wave reported at about ten feet (3 meters) came ashore near Chicago, and seven people died. In 1992, near July 4th, a wave of similar height struck Daytona Beach, Florida and damaged over a hundred vehicles."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "The science behind tsunamis",
+   "publisher": "NOAA",
+   "url": "https://www.noaa.gov/explainers/science-behind-tsunamis"
+  },
+  {
+   "title": "Tsunami locations",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-locations"
+  },
+  {
+   "title": "Historical context of tsunamis",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/historical-context"
+  },
+  {
+   "title": "Detection, warning, and forecasting",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/detection-warning-and-forecasting"
+  },
+  {
+   "title": "Tsunami generation: weather",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-weather"
+  },
+  {
+   "title": "Introduction to global historical tsunami data",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/global-historical-data"
+  },
+  {
+   "title": "50 years of PMEL tsunami research and development",
+   "publisher": "Oceanography, The Oceanography Society",
+   "year": 2023,
+   "url": "https://tos.org/oceanography/article/50-years-of-pmel-tsunami-research-and-development"
+  },
+  {
+   "title": "You might not have noticed, but about 25 meteotsunamis hit the East Coast each year",
+   "publisher": "NOAA",
+   "year": 2019,
+   "url": "https://www.noaa.gov/news/you-might-not-have-noticed-but-about-25-meteotsunamis-hit-east-coast-each-year"
+  },
+  {
+   "title": "Meteotsunamis: state of the science",
+   "publisher": "NOAA National Ocean Service, Ocean Podcast",
+   "url": "https://oceanservice.noaa.gov/podcast/july19/meteotsunamis.html"
+  },
+  {
+   "title": "The Cascadia subduction zone",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-locations/jetstream-max-cascadia-subduction-zone"
+  },
+  {
+   "title": "In disasters, lessons save lives",
+   "publisher": "Tilly Smith, World Conference on Disaster Risk Reduction",
+   "year": 2014,
+   "url": "https://www.wcdrr.org/wcdrr/data/2694.html"
+  },
+  {
+   "title": "Megadisasters: predicting the next catastrophe (excerpt)",
+   "publisher": "Oxford University Press blog",
+   "year": 2009,
+   "url": "https://blog.oup.com/?p=5801"
+  },
+  {
+   "title": "Hundreds of species hitched a ride across the Pacific aboard 2011 tsunami debris",
+   "publisher": "Yale Environment 360",
+   "year": 2017,
+   "url": "https://e360.yale.edu/digest/hundreds-of-species-hitched-ride-across-pacific-aboard-2011-tsunami-debris"
+  }
+ ]
+}

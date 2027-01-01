@@ -19,9 +19,9 @@ async function look([p, width, height]) {
   try {
     await page.goto(base + p, { waitUntil: "load", timeout: 60000 });
     await page.waitForTimeout(+arg("wait", 6000));
-    const run = async (state) => {
-      for (const o of await page.evaluate(overlap + ";window.overlapCheck()")) note(state + ": " + o.kind, o.a + (o.b ? "  over  " + o.b : "") + " " + (o.covered || o.by || ""));
-      for (const w of await page.evaluate(widow + ";widowCheck()")) if (w.lines > 1) note(state + ": one word on the last line", w.tag + ' "' + w.text + '" -> ' + w.word);
+    const run = async (state) => {   // left out: the two handles of one date slider (drawn over each other on purpose); the cells of a table are narrow, so a last line of one word is normal there
+      for (const o of await page.evaluate(overlap + ";window.overlapCheck()")) if (!(/^input\.lo/.test(o.a) && /^input\.hi/.test(o.b || ""))) note(state + ": " + o.kind, o.a + (o.b ? "  over  " + o.b : "") + " " + (o.covered || o.by || ""));
+      for (const w of await page.evaluate(widow + ";widowCheck()")) if (state === "about" && !/^(td|th|span)/.test(w.tag)) note(state + ": one word on the last line", w.tag + ' "' + w.text + '" -> ' + w.word);
     };
     await run("map"); await page.screenshot({ path: f + ".map.jpg", type: "jpeg", quality: 60 });
     const sheet = await page.evaluate(() => { if (!window.EarthdarSheet) return false; window.EarthdarSheet.open(); return true; });

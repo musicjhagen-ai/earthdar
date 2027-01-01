@@ -28,6 +28,10 @@ For the page `/x` write `content/articles/x.json`; for `/sky-tonight/mumbai` wri
 - Be careful with "only", "first", "largest", "most": use them only when the source says so and no newer source disagrees. "only lives here" claims are often out of date.
 - A record gets its date and place. If a fact could change soon, say "as of 2026".
 - The 10 facts say something new. An event, number or person that the sections above already told is used up, so choose another one (or take it out of the section).
+- A written table must fit a phone: at most 5 columns, short cells (a number with its unit, or one to three words), months in full only in the first column.
+- The history section is a small complete story with two or three dated events, not one line that stops.
+- The bold first sentence of a fact never claims more than its source does.
+- Sister pages (cities near each other, maps of one country) open differently and never explain the map in the same words.
 - State a fact plainly. "NOAA says" or "according to" only where sources disagree or the number is an estimate, at most twice on a page.
 - No fact that another page of this site already has. Your assignment says which angle is yours.
 
