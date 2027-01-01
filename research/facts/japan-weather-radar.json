@@ -1,0 +1,18 @@
+{ "claims": [
+ { "for": "climate", "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662", "find": ["1598.2", "234.8", "224.9", "59.7"] },
+ { "for": "climate", "url": "https://www.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_baiu.html", "find": ["around 7 June", "around 19 July", "Kanto/Koshin"] },
+ { "for": "climate", "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Tohoku.html", "find": ["Siberia", "Sea of Japan side", "sunny weather", "Pacific side"] },
+ { "for": "climate", "url": "https://www.mlit.go.jp/river/basic_info/english/land.html", "find": ["three periods", "almost double", "typhoons", "tsuyu"] },
+ { "for": "history 1", "url": "https://www.koho.metro.tokyo.lg.jp/photo/en/news/2014/02.html", "find": ["27 centimeters", "1969", "25 centimeters"] },
+ { "for": "history 2", "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php", "find": ["566", "2013年2月26日", "445", "2018年2月13日"] },
+ { "for": "fact 1", "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php", "find": ["1182", "1927年2月14日", "伊吹山"] },
+ { "for": "fact 2", "url": "https://artsandculture.google.com/story/how-the-japanese-plum-heralds-the-start-of-the-rainy-season-ministry-of-agriculture-forestry-and-fisheries/nwVxbmpBiYG-Kw", "find": ["plum rain", "ume", "incessant downpours"] },
+ { "for": "fact 3", "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php", "find": ["新潟県", "守門", "463", "1981年2月9日"] },
+ { "for": "fact 4", "url": "https://www.mlit.go.jp/tagengo-db/en/H30-00225.html", "find": ["Siberian", "super-cooled", "mid-March", "Zao"] },
+ { "for": "fact 5", "url": "https://www.env.go.jp/nature/isan/worldheritage/en/yakushima/uiversal/index.html", "find": ["35 days", "8,000", "five times", "1,000 years"] },
+ { "for": "fact 6", "url": "https://www.japan.travel/national-parks/wildlife/mammals/jigokudani-yaen-koen/", "find": ["850 meters", "four month", "primate", "Japanese macaques"] },
+ { "for": "fact 7", "url": "https://www.mlit.go.jp/tagengo-db/R2-00959.html", "find": ["1950", "six snow sculptures", "Odori Park", "50,000", "two million"] },
+ { "for": "fact 8", "url": "https://www.japantimes.co.jp/news/2001/09/06/national/mount-fuji-radar-is-dismantled", "find": ["3,776", "November 1999", "Himawari", "1964"] },
+ { "for": "fact 9", "url": "https://www.jma.go.jp/jma/en/Activities/radar/radar.html", "find": ["1954", "20 units", "dual-polarization"] },
+ { "for": "fact 10", "url": "https://www.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_baiu.html", "find": ["northernmost island", "Hokkaido", "a month earlier"] }
+] }

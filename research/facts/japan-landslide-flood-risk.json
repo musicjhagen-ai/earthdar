@@ -1,0 +1,23 @@
+{ "claims": [
+ { "for": "climate", "url": "https://www.mlit.go.jp/river/basic_info/english/land.html", "find": ["three-fourths", "3,000-meter", "short", "steep channel slopes"] },
+ { "for": "climate", "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Kinki.html", "find": ["Kii Peninsula", "highest rainfall totals"] },
+ { "for": "climate", "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Shikoku.html", "find": ["southern part of Shikoku", "highest rainfall totals"] },
+ { "for": "climate", "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Northern_Kyushu.html", "find": ["Kyushu (North)", "highest rainfall totals"] },
+ { "for": "climate", "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php", "find": ["木古内", "55.0", "2021年11月2日", "香取", "1999年10月27日"] },
+ { "for": "climate", "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php", "find": ["長浦岳", "1982年7月23日", "箱根", "922.5", "2019年10月12日"] },
+ { "for": "climate", "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php", "find": ["魚梁瀬", "851.5", "日出岳", "尾鷲", "806.0"] },
+ { "for": "history 1", "url": "https://www.nippon.com/articles/-/12645?page=2", "find": ["March 1993", "June 2002", "June 2006", "Naka River", "gentle gradient"] },
+ { "for": "history 2", "url": "https://www.dpri.kyoto-u.ac.jp/news_en/2860/", "find": ["August 20", "Asa-Kita", "localized torrential rains"] },
+ { "for": "history 2", "url": "https://www.nippon.com/en/articles/-/20044", "find": ["72 people", "Hiroshima", "landslides"] },
+ { "for": "fact 1", "url": "https://www.nippon.com/articles/-/12645?page=2", "find": ["gas turbines", "jetliners", "70 meters", "30 meters", "6.3 kilometers"] },
+ { "for": "fact 2", "url": "https://www.nippon.com/en/views/b06302/", "find": ["59 concrete columns", "500 tons", "177 meters", "underground temple"] },
+ { "for": "fact 2", "url": "https://www.nippon.com/articles/-/12645?page=2", "find": ["reverse flow", "emergency shutdown", "pumps"] },
+ { "for": "fact 3", "url": "https://www.hrr.mlit.go.jp/tateyama/english/directr/index.html", "find": ["1926", "63 m", "service train", "no sufficient roads"] },
+ { "for": "fact 4", "url": "https://www.hrr.mlit.go.jp/tateyama/english/control/index.html", "find": ["1891", "Rijke", "Dutch", "7 km"] },
+ { "for": "fact 5", "url": "https://www.hrr.mlit.go.jp/tateyama/english/control/index.html", "find": ["Narimasa Sassa", "1580", "riverbed", "irrigation"] },
+ { "for": "fact 6", "url": "https://www.cbr.mlit.go.jp/fujisabo/en/bosai/bosaigaiyo/bosaigaiyo-sabotowa.html", "find": ["international word of SABO", "Dosya Rouei Boushi", "Sediment-related disaster Prevention"] },
+ { "for": "fact 7", "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander", "find": ["1952", "special natural monument", "5 feet", "second-largest"] },
+ { "for": "fact 8", "url": "https://www.env.go.jp/nature/isan/worldheritage/en/shirakami/uiversal/index.html", "find": ["largest primeval beech forest", "Siebold", "Japanese serows", "golden eagles"] },
+ { "for": "fact 9", "url": "https://www.japan.travel/national-parks/parks/yoshino-kumano/see-and-do/odaigahara-visitor-center", "find": ["highest annual rainfall", "Honshu", "spruce forest", "ice age"] },
+ { "for": "fact 10", "url": "https://www.mlit.go.jp/river/basic_info/english/land.html", "find": ["66.7%", "13.9%", "4.4%", "1992"] }
+] }

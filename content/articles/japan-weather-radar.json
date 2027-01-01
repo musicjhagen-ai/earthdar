@@ -1,0 +1,45 @@
+{
+ "headline": "Rain and snow over Japan, from the sea to the mountains",
+ "about": "This map shows where rain and snow are falling over Japan right now. If you press play, you can watch the last two hours and then a short forecast of about half an hour. Light rain is green, and the colors climb toward red and purple as the rain gets heavier. Snow is drawn in blue, so you can tell it apart from rain.\n\nMost of the picture comes from the radars of the Japan Meteorological Agency, and the map joins them with a wider composite to fill in the gaps. A radar sends out a beam and listens for the echo that bounces back from raindrops and snowflakes. That works well most of the time, but the beam can be bent by unusual air, which sometimes makes a strong echo appear where nothing is falling. In a very heavy downpour the signal can also be weakened on its way through the rain, so the storm behind it may look lighter than it is.\n\nThe forecast at the end of the loop carries the rain forward in the direction it has been moving. That suits a long band of rain, and it suits a shower that grows over the mountains in a few minutes much less. When the Japan Meteorological Agency has a warning out for your area, please follow its instructions and the advice of your local officials.",
+ "sections": [
+  {
+   "title": "Rain and snow in Japan, with Tokyo's year",
+   "text": "Japan has three wet seasons, and all of them show up on this map. In winter, cold air from Siberia blows across the Sea of Japan and drops heavy snow on the side of the mountains that faces the sea. By the time the air reaches the Pacific side, most of its moisture is gone, so places like Tokyo stay mostly sunny and dry. That is why the table below shows only about 2.4 inches (60 mm) of rain in Tokyo in January.\n\nThe second wet season is the early summer rainy season, when a long front stalls over the country. Around Tokyo it usually begins near June 7 and ends near July 19. The third belongs to typhoons and autumn rain fronts, which is why September and October are Tokyo's wettest months, at 8.9 inches (225 mm) and 9.2 inches (235 mm). Over a whole year Tokyo gets 62.9 inches (1,598 mm) of rain, and the Ministry of Land says the country as a whole gets almost twice the world average.",
+   "table": { "city": "tokyo", "cols": ["max", "min", "rain", "cloud"] }
+  },
+  {
+   "title": "Weather history",
+   "text": "On February 8, 2014, Tokyo measured 27 cm (10.6 inches) of snow in the middle of the city. That was the first time since 1969 that more than 25 cm (about 10 inches) had fallen there.\n\nFarther north the numbers are far larger. On February 26, 2013, the snow on the ground at Sukayu, in Aomori Prefecture, reached 566 cm (223 inches), the second deepest in Japan's records. On February 13, 2018, the town of Hijiori in Yamagata Prefecture measured 445 cm (175 inches), which ranks fourth."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Japan's rain and snow",
+  "items": [
+   ["Japan's deepest snow on record was measured on a mountain.", "On February 14, 1927, the snow on Mount Ibuki in Shiga Prefecture reached 1,182 cm, or about 39 feet. That is more than twice as deep as any other depth recorded at a Japanese weather station since."],
+   ["The rainy season is named after a fruit.", "The Japanese word tsuyu is written with the characters for plum and rain, because it arrives when the ume, a Japanese plum, begins to bear fruit. The Ministry of Agriculture describes steady downpours from late May through June, when many households pick the plums."],
+   ["Seven of Japan's ten deepest snow records belong to one prefecture.", "Niigata faces the Sea of Japan, where the mountains catch the winter snow. Its weather stations hold seven of the top ten places, and the deepest of them is Sumon, which measured 463 cm (about 15 feet) in 1981."],
+   ["Frozen fir trees on Mount Zao are called snow monsters.", "Dry wind from Siberia crosses the Sea of Japan and carries droplets that stay liquid even a few degrees below freezing. They meld with the snow on the mountain and coat the fir trees. The monsters are at their biggest from late January to mid-March."],
+   ["One island in the south is often called rainy 35 days a month.", "Yakushima gets more than 8,000 mm (315 inches) of rain a year, nearly five times the average for Japan. Its cedars grow slowly in that wet climate, and many live more than 1,000 years, which is when people start calling them Yakusugi."],
+   ["Wild monkeys spend the winter soaking in hot springs.", "In a valley in Nagano, at about 2,800 feet (850 meters), Japanese macaques bathe in natural hot spring pools while snow covers the ground for four months of the year. Japan's tourism board says no primate besides humans endures such conditions."],
+   ["Sapporo's famous Snow Festival began with six snow statues.", "In the winter of 1950, middle and high school students built them in a corner of Odori Park, guided by their art teachers, and about 50,000 people came to look. Today more than two million people visit each year."],
+   ["Japan once had a weather radar on top of Mount Fuji.", "The dome sat on the 12,388-foot (3,776-meter) summit from 1964 and was used to detect typhoons until November 1999. The Himawari satellite and a new radar took over its work, and the dome was taken apart in 2001."],
+   ["Japan's radar network has 20 stations.", "The Japan Meteorological Agency has run weather radars since 1954. The newer dual-polarization radars can judge more precisely how hard it is raining."],
+   ["The northern island has no rainy season.", "The agency says every part of Japan except Hokkaido has the early summer rainy season, which lasts from early June to late July. In Okinawa it starts and ends about a month earlier than elsewhere."]
+  ]
+ },
+ "sources": [
+  { "title": "Normals for Tokyo, 1991 to 2020", "publisher": "Japan Meteorological Agency", "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662" },
+  { "title": "Climatological dates of Baiu onset and withdrawal", "publisher": "Japan Meteorological Agency", "url": "https://www.data.jma.go.jp/gmd/cpd/longfcst/en/tourist_baiu.html" },
+  { "title": "Climate of Tohoku district", "publisher": "Japan Meteorological Agency", "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Tohoku.html" },
+  { "title": "Land and Climate of Japan", "publisher": "Ministry of Land, Infrastructure, Transport and Tourism", "url": "https://www.mlit.go.jp/river/basic_info/english/land.html" },
+  { "title": "Tokyo's heaviest snowfall in 45 years", "publisher": "Tokyo Metropolitan Government", "year": 2014, "url": "https://www.koho.metro.tokyo.lg.jp/photo/en/news/2014/02.html" },
+  { "title": "All-time national rankings", "publisher": "Japan Meteorological Agency", "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php" },
+  { "title": "How the Japanese plum heralds the start of the rainy season", "publisher": "Ministry of Agriculture, Forestry and Fisheries, Google Arts & Culture", "url": "https://artsandculture.google.com/story/how-the-japanese-plum-heralds-the-start-of-the-rainy-season-ministry-of-agriculture-forestry-and-fisheries/nwVxbmpBiYG-Kw" },
+  { "title": "Snow Monsters and Frozen Forest", "publisher": "Ministry of Land, Infrastructure, Transport and Tourism", "year": 2018, "url": "https://www.mlit.go.jp/tagengo-db/en/H30-00225.html" },
+  { "title": "Yakushima, outstanding universal value", "publisher": "Ministry of the Environment", "url": "https://www.env.go.jp/nature/isan/worldheritage/en/yakushima/uiversal/index.html" },
+  { "title": "Jigokudani Yaen-Koen", "publisher": "Japan National Tourism Organization", "url": "https://www.japan.travel/national-parks/wildlife/mammals/jigokudani-yaen-koen/" },
+  { "title": "History of the Sapporo Snow Festival", "publisher": "Ministry of Land, Infrastructure, Transport and Tourism", "year": 2020, "url": "https://www.mlit.go.jp/tagengo-db/R2-00959.html" },
+  { "title": "Mount Fuji radar is dismantled", "publisher": "The Japan Times", "year": 2001, "url": "https://www.japantimes.co.jp/news/2001/09/06/national/mount-fuji-radar-is-dismantled" },
+  { "title": "Weather radar", "publisher": "Japan Meteorological Agency", "url": "https://www.jma.go.jp/jma/en/Activities/radar/radar.html" }
+ ]
+}
