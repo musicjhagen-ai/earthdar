@@ -3,9 +3,9 @@
      landing page   landing-top, landing-bottom   a clean full-width slot between sections
      category page  category                      the same
      tool page      category                      (Moon Phase) a full-width slot between two sections
-     map page       the map strip                 a banner in its own strip right under the map and its bar, like Zoom Earth: 728x90 from 800 px wide, 320x50 below that. The map is
-                                                  shortened by the strip, so the ad never covers the map or its controls (2026-12-17: it used to be a box over the map's corner,
-                                                  an ad-placement risk for the AdSense review). The page's <aside data-slot="map-corner"> only says that the page takes a map ad;
+     map page       the map strip                 a banner in its own strip right under the map and its time bar, above the About tab, like WeatherBug (Joe, 2027-01-01): 728x90 from
+                                                  800 px wide, 320x50 below that. The map is shortened by the strip, so the ad never covers the map or its controls. Only a phone held
+                                                  sideways (under 430 px high) has no room for it: there the ad sits in the About sheet, after the article. The page's <aside data-slot="map-corner"> only says that the page takes a map ad;
                                                   the unit is the "map-strip" ID when the owner set one, otherwise the "map-corner" ID, shown at a fixed size.
    Rules enforced here (the Worker enforces them too, in /data/site.json):
      - ads must be On globally, with a publisher ID and a slot ID for this placement
@@ -54,10 +54,10 @@
        Google has no ad, and while a layer whose data does not allow ads is on */
     if (stripId) {
       const stage = document.querySelector(".stage"), root = document.documentElement;
-      const wide = !!(window.matchMedia && window.matchMedia("(min-width: 800px)").matches);
+      const wide = !!(window.matchMedia && window.matchMedia("(min-width: 800px) and (min-height: 600px)").matches);
       const aside = document.createElement("aside"); aside.className = "ad-slot"; aside.setAttribute("data-slot", "map-strip");
       const label = document.createElement("span"); label.className = "ad-tag"; label.textContent = "Ad"; aside.appendChild(label);
-      const sheet = document.getElementById("sheet"), art = sheet && sheet.querySelector(".about");   // 2026-12-21 (Joe: the map gets the whole window): the ad sits in the About sheet, after the article, and is requested when the sheet opens
+      const sheet = window.innerHeight < 430 ? document.getElementById("sheet") : null, art = sheet && sheet.querySelector(".about");   // in the sheet the ad is requested when the sheet opens
       if (sheet) { aside.classList.add("in-sheet"); if (art) art.insertAdjacentElement("afterend", aside); else sheet.querySelector(".sh-body").prepend(aside); } else stage.insertAdjacentElement("afterend", aside);
       const resize = () => { const fire = () => { try { const m = window.Earthdar && window.Earthdar.map; if (m && m.resize) m.resize(); else window.dispatchEvent(new Event("resize")); } catch (e) { /* old browser */ } }; requestAnimationFrame(fire); setTimeout(fire, 400); };   // the map sizes itself on a window resize
       const reserve = (yes) => { if (sheet) return; if (root.classList.contains("has-adstrip") === yes) return; root.classList.toggle("has-adstrip", yes); resize(); };
@@ -82,7 +82,8 @@
         const hit = !!layers && Object.keys(bad).length > 0 && Array.prototype.some.call(layers.querySelectorAll('button[aria-pressed="true"]'), (b) => bad[b.textContent]);
         aside.classList.toggle("blocked", hit); reserve(!hit && !aside.hidden);
         if (hit) return;
-        if (!sheet || sheet.classList.contains("open")) request(); else window.addEventListener("earthdar:sheet", check, { once: true });
+        if (sheet && !sheet.classList.contains("open")) window.addEventListener("earthdar:sheet", check, { once: true });
+        else if (sheet || document.readyState === "complete") request(); else window.addEventListener("load", check, { once: true });   // the map and its data first, then the ad
       };
       if (layers && Object.keys(bad).length) new MutationObserver(check).observe(layers, { childList: true, subtree: true, attributes: true });
       reserve(true); check();
@@ -103,6 +104,7 @@
         ins.className = "adsbygoogle";
         ins.setAttribute("data-ad-client", ads.pub);
         ins.setAttribute("data-ad-slot", ads.slots[name]);
+        ins.style.display = "block";   // here, not only in ads.css: a cached Google script runs before that file is in, and a unit without a width gets no ad
         ins.setAttribute("data-ad-format", "auto");
         ins.setAttribute("data-full-width-responsive", "true");
         box.appendChild(ins);

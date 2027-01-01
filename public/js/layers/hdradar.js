@@ -18,6 +18,8 @@
     for (let c = 0; c < 3; c++) { const sh = 16 - 8 * c; LUT[i * 3 + c] = ((RAIN_SHOW[k] >> sh) & 255) * (1 - t) + ((RAIN_SHOW[k2] >> sh) & 255) * t; }
     ALPHA[i] = 255 * (0.62 + 0.36 * smooth(10, 40, dbz));
   }
+  const C = window.EarthdarRadarColors, storm = !!C && !!window.Earthdar && Earthdar.page.ui === "radar";   // the main radar page paints every radar in the hard steps of js/radar-colors.js
+  if (storm) { const L = C.luts(C.storm); LUT.set(L.rain); ALPHA.set(L.alpha); }
   const rgb = (h) => [h >> 16, (h >> 8) & 255, h & 255];
   const dbzOfRate = (mm) => 23 + 16 * Math.log10(mm);   // Marshall-Palmer: Z = 200 R^1.6
 
@@ -98,7 +100,8 @@
         ids.push(id);
       }
       const wms = (svc, url, layer, style) => ({ tiles: ["natradar://" + svc + "/" + url + "?service=WMS&version=1.3.0&request=GetMap&layers=" + layer + "&styles=" + (style || "") + "&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=512&height=512&format=image/png&transparent=true"], maxzoom: 12 });
-      ctx.state.legend = ctx.legend({ key: "rain", lo: "Light", hi: "Heavy", grad: "linear-gradient(90deg,#8fd97a,#4cbb3f 10%,#127a22 26%,#f5e23a 36%,#ff8c00 50%,#e01b12 64%,#a8070b 74%,#f23cc4 86%,#6e0080)" });
+      if (storm) ctx.state.legend = ctx.legend({ key: "rain", lo: (window.t || ((k, en) => en))("ui.rain", "Rain"), hi: "", grad: C.bar(C.storm.rain) });
+      else ctx.state.legend = ctx.legend({ key: "rain", lo: "Light", hi: "Heavy", grad: "linear-gradient(90deg,#8fd97a,#4cbb3f 10%,#127a22 26%,#f5e23a 36%,#ff8c00 50%,#e01b12 64%,#a8070b 74%,#f23cc4 86%,#6e0080)" });
       add("hd-us", { src: wms("us", "opengeo.ncep.noaa.gov/geoserver/conus/conus_bref_qcd/ows", "conus_bref_qcd"), attribution: "Radar: NOAA / NWS" }, [-125, 24, -66, 50]);
       add("hd-ca", { src: wms("ca", "geo.weather.gc.ca/geomet", "RADAR_1KM_RRAI", "Radar-Rain_Dis-14colors"), attribution: "Radar: Environment and Climate Change Canada" }, [-141, 41, -52, 70]);
       add("hd-de", { src: wms("de", "maps.dwd.de/geoserver/dwd/wms", "dwd:Niederschlagsradar"), attribution: "Radar: Deutscher Wetterdienst" }, [5.5, 47, 15.5, 55.5]);

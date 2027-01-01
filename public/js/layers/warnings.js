@@ -95,14 +95,15 @@
         map.addSource("warn-pt", { type: "geojson", data: empty() });
         const col = ["match", ["get", "sv"], 4, COL[4], 3, COL[3], 2, COL[2], COL[1]];
         const R = ["+", 4.5, ["min", 8, ["*", 1.7, ["sqrt", ["get", "n"]]]]];
-        map.addLayer({ id: "warn-fill", type: "fill", source: "warn-poly", paint: { "fill-color": col, "fill-opacity": 0.5 } });
-        map.addLayer({ id: "warn-line", type: "line", source: "warn-poly", paint: { "line-color": "#000", "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.8, 8, 1.6] } });
+        map.addLayer({ id: "warn-fill", type: "fill", source: "warn-poly", paint: { "fill-color": col, "fill-opacity": page.ui ? 0.04 : 0.5 } });   // the main radar: outlines in the color of the level, so the rain stays in sight (Joe, 2027-01-01)
+        map.addLayer({ id: "warn-line", type: "line", source: "warn-poly", layout: { "line-join": "round" }, paint: { "line-color": "#000", "line-width": ["interpolate", ["linear"], ["zoom"], 2, page.ui ? 2.2 : 0.8, 8, page.ui ? 4.4 : 1.6] } });
+        if (page.ui) map.addLayer({ id: "warn-line-c", type: "line", source: "warn-poly", layout: { "line-join": "round" }, paint: { "line-color": col, "line-width": ["interpolate", ["linear"], ["zoom"], 2, 1, 8, 2.4] } });
         map.addLayer({ id: "warn-dot", type: "circle", source: "warn-pt", filter: ["any", ["!=", ["get", "d"], 1], ["<", ["zoom"], 6]],
           paint: { "circle-color": col, "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, ["*", 0.8, R], 8, ["*", 1.3, R]], "circle-stroke-color": "#000", "circle-stroke-width": 1.5, "circle-opacity": 0.95 } });
         map.addLayer({ id: "warn-n", type: "symbol", source: "warn-pt", filter: [">", ["get", "n"], 1],
           layout: { "text-field": ["to-string", ["get", "n"]], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#000", "text-halo-color": "#fff", "text-halo-width": 1.5 } });
       }
-      const show = (on) => ["warn-fill", "warn-line", "warn-dot", "warn-n"].forEach((i) => map.getLayer(i) && map.setLayoutProperty(i, "visibility", on ? "visible" : "none"));
+      const show = (on) => ["warn-fill", "warn-line", "warn-line-c", "warn-dot", "warn-n"].forEach((i) => map.getLayer(i) && map.setLayoutProperty(i, "visibility", on ? "visible" : "none"));
       show(true);
 
       /* ---- the bar: severity tabs, the legend and the count ---- */

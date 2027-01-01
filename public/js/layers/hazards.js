@@ -297,6 +297,8 @@
   const SW_MORE = { id: "more", label: "More", color: "#4dabf7", rank: 0, badge: "SPS", tip: "Special Weather Statements, Snow Squall and Dust Storm Warnings that have an outline", events: ["Special Weather Statement", "Snow Squall Warning", "Dust Storm Warning"] };
   const SW_BY_EV = {}; SW.forEach((t) => { SW_BY_EV[t.ev] = t; }); SW_MORE.events.forEach((e) => { SW_BY_EV[e] = SW_MORE; });
   const SW_ON = "tor,eww,svr,smw,ffw";
+  // on the main radar a flash flood outline is cyan: the green of the other maps is lost on green rain
+  if (window.Earthdar && Earthdar.page.ui) SW.forEach((t) => { if ((t.id || t[0]) === "ffw") { if (t.id) t.color = "#35f0ff"; else t[3] = "#35f0ff"; } });
   const nwsUrl = (events) => NWS_BASE + "?status=actual&message_type=alert,update&event=" + events.map(encodeURIComponent).join(",");
   const inNws = (map) => {
     const b = map.getBounds(), s = b.getSouth(), n = b.getNorth(); let w = b.getWest(), e = b.getEast();
@@ -334,7 +336,7 @@
       s.shown = new Set(SW.concat([SW_MORE]).map((t) => t.id).filter((id) => saved.includes(id)));
       s.main = []; s.more = null; s.items = new Map(); s.at = 0; s.lastFetch = 0;
       ensure(map, "stormwarn", [
-        { id: "sw-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": ["case", ["==", ["get", "em"], 1], 0.34, 0.14] } },
+        { id: "sw-fill", type: "fill", paint: { "fill-color": ["get", "color"], "fill-opacity": Earthdar.page.ui ? ["case", ["==", ["get", "em"], 1], 0.14, 0.02] : ["case", ["==", ["get", "em"], 1], 0.34, 0.14] } },
         { id: "sw-casing", type: "line", layout: { "line-join": "round" }, paint: { "line-color": "#000", "line-opacity": 0.55, "line-width": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "em"], 1], 4.4, 2.8], 6, ["case", ["==", ["get", "em"], 1], 6.4, 4.4], 10, ["case", ["==", ["get", "em"], 1], 7.6, 5.4]] } },
         { id: "sw-line", type: "line", layout: { "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "em"], 1], 2.4, 1.2], 6, ["case", ["==", ["get", "em"], 1], 4.2, 2.4], 10, ["case", ["==", ["get", "em"], 1], 5.2, 3.2]] } },
       ]);
@@ -342,6 +344,8 @@
       ensure(map, "stormwarn-pt", [{ id: "sw-dot", type: "circle", maxzoom: 4.9, layout: { "circle-sort-key": ["get", "rank"] }, paint: { "circle-color": ["get", "color"], "circle-stroke-color": "#000",
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, ["case", ["==", ["get", "em"], 1], 6.5, 4.5], 4.8, ["case", ["==", ["get", "em"], 1], 8, 6]], "circle-stroke-width": ["case", ["==", ["get", "em"], 1], 2.4, 1.6],
         "circle-opacity": ["interpolate", ["linear"], ["zoom"], 3.8, 1, 4.9, 0], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 3.8, 1, 4.9, 0] } }]);
+      // the main radar: thinner, so the edges that neighbors share do not add up to a thick band over the rain
+      if (Earthdar.page.ui) { map.setPaintProperty("sw-line", "line-width", ["interpolate", ["linear"], ["zoom"], 4, ["case", ["==", ["get", "em"], 1], 2.4, 1.2], 10, ["case", ["==", ["get", "em"], 1], 4.4, 2.4]]); map.setPaintProperty("sw-casing", "line-width", ["interpolate", ["linear"], ["zoom"], 4, ["case", ["==", ["get", "em"], 1], 4, 2.4], 10, ["case", ["==", ["get", "em"], 1], 6.4, 4]]); }
       const LAYERS = ["sw-fill", "sw-casing", "sw-line", "sw-dot"];
       show(map, LAYERS, true);
 
@@ -367,8 +371,8 @@
           let more = s.more;
           if (s.shown.has("more")) { const m = await ctx.getJSON(nwsUrl(SW_MORE.events)); more = m.features || []; }
           if (!ctx.isOn()) return;
-          s.main = d.features || []; s.more = more; s.at = Date.now(); ctx.notice(""); draw();
-        } catch (e) { s.lastFetch = 0; ctx.notice("NWS warnings unavailable"); }
+          s.main = d.features || []; s.more = more; s.at = Date.now(); s.failed = false; ctx.notice(""); draw();
+        } catch (e) { s.lastFetch = 0; s.failed = !s.at; ctx.notice("NWS warnings unavailable"); if (s.failed) draw(); }
       }
 
       /* ---- drawing: the newest message of each warning (a statement that updates a warning replaces it), the most severe on top ---- */
@@ -391,7 +395,7 @@
         if (dots) dots.setData({ type: "FeatureCollection", features: shown.map((a) => ({ type: "Feature", geometry: { type: "Point", coordinates: centre(a.geometry) }, properties: { id: a.id, color: a.t.color, em: a.em, rank: a.t.rank + a.em * 10 } })) });
         const list = shown.map(item); s.items = new Map(list.map((x) => [x.id, x]));
         const n = shown.length, by = {}; shown.forEach((a) => { by[a.t.label] = (by[a.t.label] || 0) + 1; });
-        s.filters.readout(n ? "<b>" + n.toLocaleString() + "</b>&nbsp;" + (n === 1 ? "warning" : "warnings") : "No warnings",
+        s.filters.readout(n ? "<b>" + n.toLocaleString() + "</b>&nbsp;" + (n === 1 ? "warning" : "warnings") : s.failed ? "Unavailable" : !s.at ? "Loading" : all.length ? "0 of " + all.length.toLocaleString() : "No warnings",   // "No warnings" only when that is known
           (n ? Object.entries(by).map(([k, v]) => v + " " + k.toLowerCase()).join(", ") + ". " : "") + "Official NWS warnings" + (s.at ? ", read " + when(s.at) : ""));
         ctx.setItems(list, { noun: "warnings", empty: "No warnings right now", quiet: true, sorts: [["Severity", (a, b) => b.rank - a.rank || a.ends - b.ends], ["Ends soon", (a, b) => a.ends - b.ends], ["Newest", (a, b) => b.sent - a.sent]] });
       }

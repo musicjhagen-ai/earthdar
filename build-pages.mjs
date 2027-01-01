@@ -251,7 +251,7 @@ function scriptsFor(page, pro) {
   const files = ORDER.filter((f) => need.has(f));
   const tags = [];
   if (ids.includes("satellites")) tags.push('<script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js" integrity="' + SATJS + '" crossorigin="anonymous"></script>');
-  if (need.has("radar")) tags.push('<script src="/js/radar-smooth.js"></script>');
+  if (need.has("radar")) tags.push((page.ui === "radar" ? '<script src="/js/radar-colors.js"></script>\n' : "") + '<script src="/js/radar-smooth.js"></script>');
   tags.push('<script src="/js/core.js"></script>');
   let gm = false; for (const f of files) { if ((f === "geotools" || f === "flighttools") && !gm) { gm = true; tags.push('<script src="/js/geomath.js"></script>'); } if (f === "flighttools") tags.push('<script src="/js/geomath2.js"></script>'); tags.push('<script src="/js/layers/' + f + '.js"></script>'); }
   tags.push('<script src="/js/basemaps.js"></script>');   // the base map tabs (Map | Light | Dark | Satellite): after core.js and the layer files
@@ -276,13 +276,17 @@ function relatedTiles(p) {
   return out.slice(0, 8);
 }
 
+const SEARCH_FORM = '  <form id="search" class="search" role="search">\n    <button type="button" class="search-toggle" aria-label="Find a map or place"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>\n    <input type="search" placeholder="Find a map or place" aria-label="Find a map or place" autocomplete="off"><ul hidden></ul>\n  </form>', ABOUT_TAB = '<button type="button" id="about-tab" aria-expanded="false" aria-controls="sheet"><i class="grip" aria-hidden="true"></i><span>About</span></button>\n';
 function renderMap(s) {
   const u = url("/" + s.slug);
   const defs = {};
   for (const id of s.layers.concat(s.extras)) { const L = LAYERS[id]; defs[id] = { label: L.label, title: L.title }; if (L.region) defs[id].region = boxesOf(id); }
   const base = s.base || LAYERS[s.layers[0]].base;   // the base map the page opens on until the visitor picks one (src/catalog.js: LAYER base)
+  // ui: "radar" (src/catalog.js) = the main radar's own screen: round buttons, one color bar, a Layers panel, About behind the "i" (templates/map-controls-radar.html, js/radar-ui.js, css/radar-ui.css; Joe, 2027-01-01)
+  const ui = s.ui === "radar";
   const cfg = { slug: s.slug, title: s.title, cat: s.cat, layers: s.layers, extras: s.extras, view: s.view, params: s.params || {}, ads: s.ads, defs };
   if (base) cfg.base = base;
+  if (ui) cfg.ui = s.ui;
   if (s.proj) cfg.proj = s.proj;   // "flat": the page opens on the flat map until the visitor picks the globe or the flat map (core.js)
   // the layer list: one row per product (src/products.js); ads:false views and sources are left out on a page whose ads flag is true
   const pro = pageProducts({ slug: s.slug, layers: s.layers, extras: s.extras, on: s.on, params: s.params || {}, ads: s.ads });
@@ -335,6 +339,8 @@ function renderMap(s) {
     MARK, HEAD: head({ title: s.seoTitle, description: s.description, path: "/" + s.slug, robots: s.hidden ? "noindex" : undefined, jsonld: { "@context": "https://schema.org", "@graph": graph }, og: s.og, ogAlt: s.ogAlt, extra: extraHead }),
     MLCSS: '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/' + MAPLIBRE.version + '/maplibre-gl.min.css" integrity="' + MAPLIBRE.css + '" crossorigin="anonymous">',
     MLJS: '<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/' + MAPLIBRE.version + '/maplibre-gl.min.js" integrity="' + MAPLIBRE.js + '" crossorigin="anonymous"></script>',
+    UICSS: ui ? '<link rel="stylesheet" href="/css/radar-ui.css">\n' : "", UICLASS: ui ? " rdr" : "", UIJS: ui ? '<script src="/js/radar-ui.js" defer></script>\n' : "", SEARCH: ui ? "" : SEARCH_FORM, ABOUTTAB: ui ? "" : ABOUT_TAB,
+    CONTROLS: tpl(ui ? "map-controls-radar.html" : "map-controls.html"),
     BRAND, TITLE: esc(s.title), MENU: menu(s.slug, null, false), NOSCRIPT: noscript, CONFIG: JSON.stringify(cfg).replace(/</g, "\\u003c"), PRODUCTS: JSON.stringify(pro).replace(/</g, "\\u003c"), SCRIPTS: scripts,
     BELOW: below, FOOT, TAIL: tail(s.ads),
   });
@@ -363,7 +369,7 @@ function mapPage(p) {
   }
   related = related.filter(Boolean);   // a page that is cut (src/keep.js) is not linked
   return renderMap({
-    slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, on: p.on, view: p.view, params: p.params, base: p.base, proj: p.proj, ads: p.ads, hidden: p.hidden,
+    slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, on: p.on, view: p.view, params: p.params, base: p.base, proj: p.proj, ui: p.ui, ads: p.ads, hidden: p.hidden,
     og: p.slug, ogAlt: p.title + " on Earthdar", crumbs: [[cat.name, "/" + cat.slug]], about, faq, lists, related: related.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
     topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + (FAM.satCities ? satLinks(p.slug, linksHtml) : "") + (FAM.cameras ? cameraLinks(p.slug, linksHtml) : "") + (FAM.time ? timezoneLinks(p.slug, linksHtml) : "") + (FAM.astro || releasedIn("sky-tonight").has("") ? astroLinks(p.slug, linksHtml) : "") + belowHtml(p.slug, { root, esc }) + SEVERE.belowHtml(p.slug, esc), gear: GEAR[p.slug],
     extraHead: SEASONAL_SLUGS.has(p.slug) ? ['<link rel="stylesheet" href="/css/seasonal.css">'] : p.slug === "severe-weather-outlook" ? ['<link rel="stylesheet" href="/css/severe.css">'] : [],

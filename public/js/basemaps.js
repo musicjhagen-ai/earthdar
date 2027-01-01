@@ -35,13 +35,39 @@
     { id: "light", label: tr("ui.base_light", "Light"), title: tr("ui.base_light", "Light"), url: OFM + "positron", tint: LIGHT_TINT },
     { id: "bright", label: tr("ui.base_bright", "Bright"), title: tr("ui.base_bright", "Bright"), url: OFM + "bright" },
     { id: "dark", label: tr("ui.base_dark", "Dark"), title: tr("ui.base_dark", "Dark"), url: OFM + "dark" },
-    { id: "satellite", label: tr("ui.base_satellite", "Satellite"), title: tr("ui.base_satellite", "Satellite"), url: OFM + "liberty", build: satellite },
+    { id: "satellite", label: tr("ui.base_satellite", "Satellite"), title: tr("ui.base_satellite", "Satellite"), url: OFM + "liberty", build: (lib) => (window.Earthdar.page.ui === "radar" ? radarSatellite(lib) : satellite(lib)) },
   ];
   const TABS = ["streets", "light", "dark", "satellite"];   // what the control shows (Bright stays available through set("bright"))
   const byId = (id) => list.find((b) => b.id === id);
 
   const jsons = {};          // url -> Promise of the style JSON
   function fetchStyle(url) { return jsons[url] || (jsons[url] = fetch(url).then((r) => { if (!r.ok) throw new Error("style " + r.status); return r.json(); }).catch((e) => { delete jsons[url]; throw e; })); }
+
+  /* The main radar (ui: "radar"): the satellite picture, then the rain, and over the rain the borders, the main roads, the road numbers and the town names, so a place can be found
+     under any storm. The rain goes under the first label layer of the style (core.js firstSymbol), so an empty label layer marks the spot and the lines come after it. */
+  function radarSatellite(lib) {
+    const s = satellite(lib), W = (a) => ["interpolate", ["linear"], ["zoom"]].concat(a), src = { source: "openmaptiles", "source-layer": "transportation" };
+    const cls = (...c) => ["all", ["match", ["get", "class"], c, true, false], ["!=", ["get", "ramp"], 1]];
+    const road = (id, filter, minzoom, color, width, opacity) => Object.assign({ id, type: "line", minzoom, filter, layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": color, "line-width": width, "line-opacity": opacity } }, src);
+    const roads = [
+      road("ed-road-minor", cls("minor", "service"), 12, "#cdd6ee", W([12, 0.4, 15, 2]), 0.55),
+      road("ed-road-mid", cls("secondary", "tertiary"), 9, "#cdd6ee", W([9, 0.4, 14, 2.4]), 0.6),
+      road("ed-road-main", cls("primary", "trunk"), 6.6, "#d6def4", W([6.6, 0.5, 8, 1, 14, 3.4]), W([6.6, 0.4, 8, 0.75])),
+      road("ed-road-motor-case", cls("motorway"), 5, "#101c2c", W([5, 1, 7, 2.8, 14, 8]), 0.55),
+      road("ed-road-motor", cls("motorway"), 5, "#dfe6fb", W([5, 0.5, 7, 1.5, 14, 5]), W([5, 0.6, 7, 0.95])),
+    ];
+    const lines = s.layers.filter((l) => l.type === "line"), labels = s.layers.filter((l) => l.type === "symbol");
+    lines.forEach((l) => { l.paint["line-opacity"] = 0.7; });
+    labels.forEach((l) => { l.paint["text-halo-color"] = "rgba(8,16,24,0.92)"; l.paint["text-halo-width"] = 1.8; l.paint["text-halo-blur"] = 0.2; if (/^label_(city|town|village|other)/.test(l.id)) l.paint["icon-opacity"] = 1; });
+    const shields = lib.layers.filter((l) => /^(highway-shield-us-interstate|road_shield_us|highway-shield-non-us)$/.test(l.id)).map((l) => JSON.parse(JSON.stringify(l)));
+    shields.forEach((l) => { l.minzoom = Math.max(6, (l.minzoom || 7) - 1); });
+    const mark = { id: "ed-under-here", type: "symbol", source: "openmaptiles", "source-layer": "place", filter: ["==", ["get", "class"], "nothing"], layout: {} };
+    // one even dark sea: the picture's own sea has dark and pale patches that read as rain
+    const sea = { id: "ed-sea", type: "fill", source: "openmaptiles", "source-layer": "water", paint: { "fill-color": "#14293a", "fill-opacity": W([2, 0.55, 5, 0.86]) } };
+    const sat = s.layers.filter((l) => l.type === "raster"); sat.forEach((l) => { l.paint = Object.assign({}, l.paint, { "raster-brightness-max": 0.84, "raster-saturation": -0.12 }); });
+    s.layers = sat.concat([sea, mark], lines, roads, shields, labels);
+    return s;
+  }
 
   /* the satellite style: the picture first, then only the names and borders of OpenFreeMap on top (white with a dark halo) */
   function satellite(lib) {

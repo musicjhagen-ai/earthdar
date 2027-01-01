@@ -34,7 +34,7 @@
   function start() {
     const E = window.Earthdar, map = E.map, S = E.stack, esc = E.esc;
     const isBase = (l) => (window.EarthdarBase && window.EarthdarBase.isBaseLayer ? window.EarthdarBase.isBaseLayer(l) : l.type === "background");
-    let f = Number(E.store.get("fade", 0.75));
+    let f = E.page.ui ? 1 : Number(E.store.get("fade", 0.75));   // the main radar shows its colors at full strength; each layer has its own slider there
     if (!(f >= 0 && f <= 1)) f = 0.75;
     const want = new Map();      // "layer|prop" -> the value the layer asked for
     const touched = new Set();   // "layer|prop" of a line, point or label layer that is shown below its own value

@@ -20,8 +20,8 @@
     }
   }
 
-  async function plain(base) {          // the stock picture, colored and lightly blurred by the radar server
-    const r = await fetch(base + "/2/1_1.png");
+  async function plain(base, q) {          // the stock picture, colored and lightly blurred by the radar server
+    const r = await fetch(base + "/2/1_1.png" + q);
     if (!r.ok) throw new Error(String(r.status));
     return r.arrayBuffer();
   }
@@ -29,15 +29,15 @@
   maplibregl.addProtocol("wxr", async (params) => {
     const u = new URL(params.url.slice("wxr://".length));
     if (u.origin !== "https://api.librewxr.net") throw new Error("radar tiles come from LibreWXR only");
-    const base = u.origin + u.pathname;
+    const base = u.origin + u.pathname, q = u.search, look = u.hash.slice(1);   // ...?run=<time>#storm
     if (ok) {
       try {
         if (!workers) start();
-        const data = await new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); workers[next++ % workers.length].postMessage({ id, base }); });
+        const data = await new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); workers[next++ % workers.length].postMessage({ id, base, q, look }); });
         return { data };
       } catch (e) { /* fall through to the plain tile */ }
     }
-    return { data: await plain(base) };
+    return { data: await plain(base, q) };
   });
   window.RadarSmooth = { ok };
 })();

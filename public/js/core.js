@@ -68,6 +68,7 @@
   const RAD = Math.PI / 180;
   // tr(key, English, {vars}): the text in the page's language (public/js/i18n.js and /i18n/<lang>.js are on translated pages only; the English text is the fallback)
   const tr = window.t || ((key, en, vars) => (vars ? en.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : en));
+  const T_ = tr;   // the same words where `tr` is the time bar (timeline())
   const LOCALE = window.t ? window.t.locale : undefined;   // the language of a translated page, for numbers and dates (undefined: the browser's own)
   const store = {
     get(k, d) { try { const v = localStorage.getItem("earthdar." + k); return v === null ? d : v; } catch (e) { return d; } },
@@ -96,12 +97,28 @@
   const startZoom = CFG.view.zoom < 3 ? Math.max(wide, CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.7, Math.min(W, H - 70) / 740)))) : CFG.view.zoom < 5 ? CFG.view.zoom + Math.log2(Math.max(0.3, Math.min(1, W / 1000))) : CFG.view.zoom;   // a country or region view (3 to 5) is also scaled down on a narrow screen
   const minZ = () => (proj === "globe" ? 0.4 : 1);
   window.EARTHDAR_LINK_VIEW = /view=/.test(location.hash);   // the visitor's link carried a place on the map; read here, because the map writes its own #view= as soon as it starts
+  // view.near (the radar; Joe, 2027-01-01): the page opens on the visitor's own area, where the rain and the warnings can be read, and not on the whole globe. The place comes from
+  // /api/geo?near=1 (the nearest town, no permission asked), or is the place the visitor chose last (earthdar.radar.place). A link that carries a place, or a visitor who moved the map, comes first.
+  const nearZoom = CFG.view.near || 0, okGeo = (g) => !!g && Number.isFinite(g.lat) && Number.isFinite(g.lon) && Math.abs(g.lat) <= 85;
+  let near = null;
+  if (nearZoom && !window.EARTHDAR_LINK_VIEW) try { near = JSON.parse(store.get("radar.place", "null")) || JSON.parse(sessionStorage.getItem("earthdar-near")); } catch (e) { near = null; }
+  if (!okGeo(near)) near = null;
   const map = new maplibregl.Map({
     container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
-    center: CFG.view.center, zoom: Math.max(minZ(), startZoom), minZoom: minZ(), maxZoom: 14,
+    center: near ? [near.lon, near.lat] : CFG.view.center, zoom: near ? nearZoom : Math.max(minZ(), startZoom), minZoom: minZ(), maxZoom: 14,
     attributionControl: { compact: true, customAttribution: esc(tr("ui.attribution", "Provided as is, no warranty. Not for safety-critical use.")) + ' · <a href="/terms">' + esc(tr("chrome.terms", "Terms")) + '</a> · <a href="/privacy">' + esc(tr("chrome.privacy", "Privacy")) + '</a> · <a href="/sources">' + esc(tr("chrome.sources", "Sources")) + '</a> · <a href="/api" rel="nofollow">' + esc(tr("chrome.api", "API")) + "</a>" },
     hash: "view",
   });
+  if (nearZoom && !near && !window.EARTHDAR_LINK_VIEW) {
+    let moved = false; map.on("movestart", (e) => { if (e.originalEvent) moved = true; });
+    getJSON("/api/geo?near=1").then((g) => {
+      if (!okGeo(g)) return;
+      near = { lat: g.lat, lon: g.lon, cc: g.cc, name: g.place || "" };
+      try { sessionStorage.setItem("earthdar-near", JSON.stringify(near)); } catch (e) { /* private window */ }
+      if (!moved) map.jumpTo({ center: [g.lon, g.lat], zoom: nearZoom });
+      window.dispatchEvent(new CustomEvent("earthdar:near"));
+    }).catch(() => {});   // unknown: the globe stays
+  }
   let styleReady = false, onStyle = null;
   // space is black with real stars behind the map (js/stars.js): the only "sky" is MapLibre's thin atmosphere glow at the edge of the globe (it fades out by zoom 7); no sky or fog colors
   map.once("style.load", () => { map.setProjection({ type: proj }); map.setSky({ "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] }); styleReady = true; if (onStyle) onStyle(); });
@@ -123,7 +140,9 @@
   }
   const projCtl = new ProjControl();
   map.addControl(projCtl, "top-right");
-  map.addControl(new maplibregl.GeolocateControl({ trustedOrigin: true }), "top-right");
+  // My location: a weather map stops where the weather around you can be read, about 170 km across on a phone (it went in to the street, zoom 14, until 2027-01-01)
+  const geoCtl = new maplibregl.GeolocateControl({ trustedOrigin: true, fitBoundsOptions: { maxZoom: CFG.view.near || (CFG.cat === "weather" ? 7.2 : 11) } });
+  map.addControl(geoCtl, "top-right");
   function setProj(p) {
     if (p === proj) return;
     proj = p; store.set("proj", p === "globe" ? "globe" : "flat");
@@ -147,7 +166,7 @@
   const panelOpen = () => !panelEl.hidden;
   const panelW = () => (panelOpen() && !phone() ? 340 : 0);
   // the free part of the map: the panel (right, or the sheet on a phone) and the bottom bar are not free
-  const targetPad = () => ({ top: 0, left: 0, right: panelW(), bottom: Math.max(0, bottomEl.offsetHeight - 20 + (panelOpen() && phone() ? panelEl.offsetHeight : 0)) });
+  const targetPad = () => CFG.ui ? { top: 0, left: 0, right: 0, bottom: panelOpen() && phone() ? panelEl.offsetHeight : 0 } : ({ top: 0, left: 0, right: panelW(), bottom: Math.max(0, bottomEl.offsetHeight - 20 + (panelOpen() && phone() ? panelEl.offsetHeight : 0)) });
   let lastPad = "";
   const pad = () => {
     const p = targetPad(), k = JSON.stringify(p); if (k === lastPad) return;
@@ -432,6 +451,7 @@
     const range = root.querySelector("input"), label = root.querySelector(".readout"), playBtn = root.querySelector('[data-a="play"]'), nowBtn = root.querySelector('[data-a="now"]'), mk = root.querySelector(".now-mark");
     const nowIdx = o.nowIndex != null ? o.nowIndex : o.count - 1;
     mk.style.setProperty("--f", o.count > 1 ? nowIdx / (o.count - 1) : 1);
+    if (o.ends) { const sc = root.querySelector(".scrub"); sc.dataset.a = o.ends[0]; sc.dataset.b = o.ends[1]; sc.style.setProperty("--n", Math.max(1, o.count - 1)); sc.style.setProperty("--f", o.count > 1 ? nowIdx / (o.count - 1) : 1); }   // the first and the last time under the bar (css/radar-ui.css)
     const ctl = { toggle: () => o.onToggle(), step: (d) => o.onStep(d), now: () => o.onNow(), scrub: (i) => o.onScrub(i), count: o.count, nowIdx, at: -1 };
     root.querySelector('[data-a="prev"]').onclick = () => ctl.step(-1);
     root.querySelector('[data-a="next"]').onclick = () => ctl.step(1);
@@ -497,26 +517,45 @@
       queueStack();   // a frame added while the loop plays must not land on top of the warnings drawn over the radar
     }
     function rel(t) { const m = Math.round((t - Date.now() / 1000) / 60), k = Math.abs(m); if (k < 3) return ""; return (m < 0 ? "−" : "+") + (k < 100 ? k + " min" : k < 2880 ? Math.round(k / 60) + " h" : Math.round(k / 1440) + " d"); }
+    const clock = (t) => new Date(t * 1000).toLocaleTimeString(LOCALE, { hour: "numeric", minute: "2-digit" });
     const tr = transport(ctx, {
-      count: frames.length, nowIndex: nowIdx,
+      count: frames.length, nowIndex: nowIdx, ends: opts.ends && frames.length ? [clock(frames[0].time), clock(frames[frames.length - 1].time)] : null,
       onScrub: (i) => { stop(); show(i); }, onToggle: () => play(), onStep: (d) => { stop(); show(idx + d); }, onNow: () => { stop(); show(nowIdx); },
     });
+    let shown = -1, wait = null;
+    const loaded = (k) => { try { return map.isSourceLoaded(lid(k)); } catch (e) { return true; } };
+    const paint = (i) => { shown = i; made.forEach((k) => { if (map.getLayer(lid(k))) map.setPaintProperty(lid(k), "raster-opacity", k === i ? (opts.opacity || 0.85) : 0); }); };
     function show(i) {
       if (!frames.length) return;
       idx = Math.max(0, Math.min(frames.length - 1, i));
-      ensure(idx); ensure(idx + 1);
-      made.forEach((k) => { if (map.getLayer(lid(k))) map.setPaintProperty(lid(k), "raster-opacity", k === idx ? (opts.opacity || 0.85) : 0); });
-      tr.update({ index: idx, text: (opts.fmt || defaultFmt)(frames[idx].time), sub: frames[idx].label || rel(frames[idx].time) });
+      ensure(idx); ensure(idx + 1); clearInterval(wait);
+      const head = { index: idx, text: (opts.fmt || defaultFmt)(frames[idx].time), sub: frames[idx].label || rel(frames[idx].time) };
+      // the main radar: the picture on the map stays until the new one is complete (6 s at most), because a half picture ends in a straight line that looks like a fault in the rain
+      if (opts.ends && shown >= 0 && shown !== idx && !loaded(idx)) {
+        const want = idx; let n = 0;
+        tr.update(Object.assign({}, head, { sub: T_("ui.loading", "Loading") }));
+        wait = setInterval(() => { if (!loaded(want) && ++n < 60) return; clearInterval(wait); paint(want); tr.update(head); }, 100);
+        return;
+      }
+      paint(idx); tr.update(head);
     }
     function stop() { clearInterval(timer); timer = null; tr.update({ playing: false }); }
     function play() {
       if (timer) return stop();
       tr.update({ playing: true });
       for (let i = 0; i < frames.length; i++) ensure(i);
-      timer = setInterval(() => show(idx >= frames.length - 1 ? 0 : idx + 1), 700);
+      // the next picture is shown once its tiles are there (or after 3 s), so the rain moves without blinking; the last picture stays a little longer before the loop starts again
+      let waited = 0, hold = 0;
+      timer = setInterval(() => {
+        const last = idx >= frames.length - 1, next = last ? 0 : idx + 1;
+        if (last && hold++ < 2) return;
+        let ready = true; try { ready = map.isSourceLoaded(lid(next)); } catch (e) { ready = true; }
+        if (!ready && waited++ < 5) return;
+        waited = 0; hold = 0; show(next);
+      }, opts.ends ? 500 : 700);
     }
     show(nowIdx);
-    return { stop, show, destroy() { stop(); tr.destroy(); made.forEach((k) => { ownerOf.delete(lid(k)); if (map.getLayer(lid(k))) map.removeLayer(lid(k)); if (map.getSource(lid(k))) map.removeSource(lid(k)); }); made.clear(); } };
+    return { stop, show, destroy() { stop(); clearInterval(wait); tr.destroy(); made.forEach((k) => { ownerOf.delete(lid(k)); if (map.getLayer(lid(k))) map.removeLayer(lid(k)); if (map.getSource(lid(k))) map.removeSource(lid(k)); }); made.clear(); } };
   }
   function firstSymbol() { const l = map.getStyle().layers.find((x) => x.type === "symbol"); return l && l.id; }
   function defaultFmt(t) { return new Date(t * 1000).toLocaleString(LOCALE, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
@@ -924,7 +963,7 @@
      fields, rain pictures, lines and areas, points. So the radar lies over the satellite picture and the warnings lie over the radar, whatever was switched on first.
      restack() moves the map layers into that order, each within its band (under the base map's labels, or over them: where its layer file put it). */
   const ownerOf = new Map();          // map layer id -> registry layer id
-  let multi = store.get("multi", "0") === "1";
+  let multi = CFG.ui ? true : store.get("multi", "0") === "1";   // the main radar: every layer is a switch of its own (js/radar-ui.js)
   const readJ = (k) => { try { const o = JSON.parse(store.get(k, "{}")); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
   const opac = readJ("op"), savedRank = readJ("rank");
   function ownedMap(id) {
@@ -987,7 +1026,7 @@
     if (!ownerOf.size) return;
     let ids; try { ids = map.getLayersOrder ? map.getLayersOrder() : map.getStyle().layers.map((l) => l.id); } catch (e) { return; }
     const cut = ids.findIndex((id) => { if (ownerOf.has(id)) return false; const l = map.getLayer(id); return !!l && l.type === "symbol"; });   // the base map's first label layer
-    ids.forEach((id, i) => { if (ownerOf.has(id) && !home.has(id)) home.set(id, cut < 0 || i > cut ? 1 : 0); });
+    ids.forEach((id, i) => { if (ownerOf.has(id) && !home.has(id)) home.set(id, CFG.ui && /^(line|fill)$/.test((map.getLayer(id) || {}).type) ? 0 : cut < 0 || i > cut ? 1 : 0); });   // the main radar: the outlines of warnings pass under the town names
     if (home.size > ownerOf.size + 40) home.forEach((v, id) => { if (!ownerOf.has(id)) home.delete(id); });
     const under = [], over = []; let ceil = 1;
     stackItems().forEach((it) => {   // top first
@@ -1055,7 +1094,11 @@
   // the public activate / deactivate take the old layer ids: on a page with products they switch the product of that layer (on its view or source)
   const apiActivate = (id) => { if (PRO && PRO.fwd[id] && PRO.products[PRO.fwd[id][0]]) forward(id); else activate(id); };
   const apiDeactivate = (id) => { const k = PRO && PRO.fwd[id] && PRO.fwd[id][0]; if (k && pst[k] && pst[k].on) stopProduct(k); else deactivate(id); };
-  window.Earthdar = { map, active: () => Array.from(on), register, activate: apiActivate, deactivate: apiDeactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu, stack };
+  // the switches of the main radar's Layers panel (js/radar-ui.js): every product of the page, and the product a part of a layer belongs to
+  const products = () => (PRO ? PRO.std.concat(PRO.extras).map((k) => ({ key: k, label: PRO.products[k].label, tip: PRO.products[k].tip || "", on: !!(pst[k] && pst[k].on) })) : []);
+  const toggleProduct = (k) => { const was = !!(pst[k] && pst[k].on); was ? stopProduct(k) : startProduct(k, null, true); if (isSoft(k)) softMark(k, was); };
+  const keyOf = (layer) => (/^product:/.test(layer) ? layer.slice(8) : (PRO && productOf(layer)) || (PRO && PRO.fwd[layer] && PRO.fwd[layer][0]) || layer);
+  window.Earthdar = { products, toggleProduct, keyOf, near: () => near, locate: geoCtl, openPanel: (o) => openPanel("ui", o), closePanel: () => { if (panelOpen()) closePanel(); }, map, active: () => Array.from(on), register, activate: apiActivate, deactivate: apiDeactivate, reload, esc, store, getJSON, notice, page: CFG, isGlobe, RAD, openMenu, stack };
   window.addEventListener("DOMContentLoaded", boot);
   if (document.readyState !== "loading") setTimeout(boot, 0);
   let booted = false;

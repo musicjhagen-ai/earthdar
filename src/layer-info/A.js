@@ -70,7 +70,7 @@ export default {
     how: "Step through the next days with the time bar. Switch the isobar lines on or off, and click a spot for its value. A button changes between hPa and inHg."
   },
   "radar": {
-    what: "Where rain and snow are falling. Greens are light rain, yellow and orange heavier, red and purple very heavy. Snow is shown in blues.",
+    what: "Where rain and snow are falling. The color bar on the map runs from light to heavy, and snow has its own colors.",
     from: "LibreWXR, which combines national ground radars with satellite estimates where radar is missing. A new picture about every 10 minutes.",
     how: "Plays the last 2 hours and a 30 minute forecast, marked as forecast."
   },

@@ -1,0 +1,14 @@
+  <button type="button" id="opt-btn" aria-expanded="false" aria-controls="options"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="6" r="2.3"/><circle cx="13" cy="14" r="2.3"/></svg><span>Options</span></button>
+  <aside id="options" aria-label="Options" hidden>
+    <div class="oh"><h2>Options</h2><button type="button" class="x" aria-label="Close">&times;</button></div>
+    <div class="ob">
+      <section data-s="layers"><h3>Layers</h3><nav id="layers" aria-label="Layers" hidden></nav></section>
+      <section data-s="filters"><h3>Filters</h3><div class="slot slot-ctl"></div></section>
+      <section data-s="map"><h3>Map style</h3><div class="map-opts"></div></section>
+      <section data-s="more"><details><summary>Layer settings</summary><div class="more-opts"></div></details></section>
+    </div>
+  </aside>
+  <div id="bottom">
+    <div id="legend" hidden></div>
+    <div id="bar" hidden><div class="slot slot-chip" hidden></div><div class="slot slot-time"></div></div>
+  </div>

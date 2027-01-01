@@ -170,10 +170,13 @@ async function sats(url) {
 // the answer is private to the visitor's browser (cache-control: private) and this route does not use the shared cache. Cost: one Worker request per
 // landing visit (the free plan allows 100,000 a day); the browser keeps the answer in sessionStorage and the HTTP cache for an hour, so a visit that
 // comes back within the session does not ask again.
-function geo(request) {
-  const cf = request.cf || {}, lat = Math.round(parseFloat(cf.latitude)), lon = Math.round(parseFloat(cf.longitude));
+// ?near=1 (the main radar, 2027-01-01): the same to a tenth of a degree (about 10 km) with the name of the town, because the radar opens about 170 km wide and a whole degree
+// would put the visitor's town at the edge of it. Also sent only back to the visitor's own browser, never logged or stored (privacy page).
+function geo(request, url) {
+  const near = !!url && url.searchParams.get("near") === "1", k = near ? 10 : 1;
+  const cf = request.cf || {}, lat = Math.round(parseFloat(cf.latitude) * k) / k, lon = Math.round(parseFloat(cf.longitude) * k) / k;
   const ok = Number.isFinite(lat) && Number.isFinite(lon), cc = /^[A-Z]{2}$/.test(String(cf.country || "")) ? cf.country : "";   // cc: the country code only (the Amazon gear strip shows in the US)
-  return new Response(JSON.stringify(ok ? { lat, lon, cc } : { lat: null, lon: null, cc }), {
+  return new Response(JSON.stringify(ok ? Object.assign({ lat, lon, cc }, near ? { place: [cf.city, cf.region].filter((x, i, a) => x && a.indexOf(x) === i).join(", ").slice(0, 80) } : {}) : { lat: null, lon: null, cc }), {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": ok ? "private, max-age=3600" : "private, no-store" },
   });
 }
@@ -223,7 +226,7 @@ const inner = {
       if (url.pathname.startsWith("/api/ocean/")) { const r = await ocean(request, env, ctx); if (r) return r; }   // NDBC buoys and DART (src/ocean.js)
       switch (url.pathname) {
         case "/api/status": return status();
-        case "/api/geo": return geo(request);
+        case "/api/geo": return geo(request, url);
         case "/api/quakes": return await cached(request, ctx, 60, () => quakes(url));
         case "/api/radar/maps": return await cached(request, ctx, 120, () => radarMaps(url, env));
         case "/api/sats": return await cached(request, ctx, 7200, () => sats(url));

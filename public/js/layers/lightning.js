@@ -5,7 +5,7 @@
 Earthdar.register({
   id: "lightning", cat: "hazards", label: "Lightning", title: "Live Lightning Map", kind: "points", help: "Lightning flashes from the GOES satellites, last 5, 15 or 60 minutes; Canada and Germany as density maps",
   on(ctx) {
-    const map = ctx.map, s = ctx.state, E = ctx.esc;
+    const map = ctx.map, s = ctx.state, E = ctx.esc, tr = window.t || ((k, en, v) => (v ? en.replace(/\{(\w+)\}/g, (m, x) => (x in v ? v[x] : m)) : en));
     const SRC = { goes: "Americas & Pacific", ca: "Canada", de: "Germany" };
     const WMS = {
       ca: { url: "https://geo.weather.gc.ca/geomet?service=WMS&version=1.3.0&request=GetMap&layers=Lightning_2.5km_Density&styles=&crs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256&format=image/png&transparent=true",
@@ -104,7 +104,9 @@ Earthdar.register({
       try {
         const [d, g] = await Promise.all([getFile("latest.json"), getFile("density.json").catch(() => null)]);
         if (!ctx.isOn()) return;
-        s.data = d; s.grid = g; s.failed = false; ctx.notice("");
+        s.data = d; s.grid = g; s.failed = false;
+        // the job that makes the file can be hours late: then an empty map would read as "no lightning"
+        const old = now() - d.gen; ctx.notice(old > s.win * 60 ? tr("ui.lightning_old", "No lightning data since {time}", { time: new Date(d.gen * 1000).toLocaleTimeString((window.t && window.t.locale) || [], { weekday: "short", hour: "numeric", minute: "2-digit" }) }) : "");
       } catch (e) { s.failed = true; ctx.notice("Lightning unavailable"); }
       drawGoes(); status();
     }

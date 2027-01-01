@@ -4,11 +4,13 @@
      2. upsamples the reflectivity 2x with a bicubic (Catmull-Rom) filter, so the large source pixels become smooth rounded shapes,
      3. colors it from a CONTINUOUS ramp (the 5 dBZ bands of the stock palette are blended, no banding) and turns intensity into opacity with a
         soft threshold, so echo edges are smooth and light drizzle is see-through.
-   Message in: { id, base }  where base = https://api.librewxr.net/v2/radar/{time}/512/{z}/{x}/{y}
+   Message in: { id, base, q, look }  where base = https://api.librewxr.net/v2/radar/{time}/512/{z}/{x}/{y}, q = the query of the tile address (the run it belongs to) and
+   look = "storm" for the main radar page: hard color steps and all the detail of the source (js/radar-colors.js), otherwise the blended picture described above
    Message out: { id, png: ArrayBuffer } or { id, error } */
 "use strict";
 
-const N = 512, M = 1024;
+importScripts("/js/radar-colors.js");
+const N = 512, M = 1024, STORM = self.EarthdarRadarColors.luts(self.EarthdarRadarColors.storm);
 const RAIN = [0x88ddee, 0x0099cc, 0x0077aa, 0x005588, 0xffee00, 0xffaa00, 0xff7700, 0xff4400, 0xee0000, 0x990000, 0xffaaff, 0xff77ff, 0xff44ff, 0xff00ff, 0xaa00aa];
 const SNOW = [0xbfffff, 0x9fdfff, 0x7fbfff, 0x5f9fff, 0x4f8fff, 0x3f7fff, 0x2f6fff, 0x1f5fff, 0x0f4fff, 0x003fff, 0x002fff, 0x001fff, 0x000fff, 0x0000ff];
 
@@ -66,6 +68,22 @@ function blur3(a) {   // separable [1 2 1]/4 at source resolution, edges clamped
   return o;
 }
 
+function box(a, r) {   // box average of radius r, separable, edges clamped; the cost does not grow with r
+  const n = 2 * r + 1, cl = (i) => (i < 0 ? 0 : i > N - 1 ? N - 1 : i), t = new Float32Array(N * N), o = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) { const w = y * N; let s = 0; for (let k = -r; k <= r; k++) s += a[w + cl(k)]; for (let x = 0; x < N; x++) { t[w + x] = s / n; s += a[w + cl(x + r + 1)] - a[w + cl(x - r)]; } }
+  for (let x = 0; x < N; x++) { let s = 0; for (let k = -r; k <= r; k++) s += t[cl(k) * N + x]; for (let y = 0; y < N; y++) { o[y * N + x] = s / n; s += t[cl(y + r + 1) * N + x] - t[cl(y - r) * N + x]; } }
+  return o;
+}
+/** how coarse the source is around each pixel, 0..1: where most neighbors are equal the picture is made of big squares (a satellite estimate that fills a gap between radars,
+    a country that shares a coarse grid); real radar detail changes from pixel to pixel. Measured 2027-01-01: Los Angeles 0.26, London 0.70, Sapporo 0.93, central Nevada 0.88. null = no such area */
+function coarse(dbz, msk) {
+  const eq = new Float32Array(N * N), both = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 1, i = y * N + 1; x < N; x++, i++) if (msk[i] && msk[i - 1]) { both[i] = 1; if (dbz[i] === dbz[i - 1]) eq[i] = 1; }
+  const e = box(eq, 8), b = box(both, 8), w = new Float32Array(N * N); let any = false;
+  for (let i = 0; i < N * N; i++) if (b[i] > 0.02) { w[i] = smooth(0.6, 0.8, e[i] / b[i]); if (w[i] > 0) any = true; }
+  return any ? w : null;
+}
+
 async function decode(url) {
   const r = await fetch(url);
   if (!r.ok) return null;                                  // no tile here (outside coverage): nothing to draw
@@ -88,8 +106,8 @@ function isSnow(r, g, b) {
   return (kind[k] = s);
 }
 
-async function build(base) {
-  const [raw, col] = await Promise.all([decode(base + "/255/0_0.png"), decode(base + "/2/0_0.png")]);
+async function build(base, q, look) {
+  const storm = look === "storm", [raw, col] = await Promise.all([decode(base + "/255/0_0.png" + q), decode(base + "/2/0_1.png" + q)]);
   if (!raw) return null;
   const dbz = new Float32Array(N * N), snow = new Float32Array(N * N), msk = new Float32Array(N * N);
   let any = false;
@@ -103,14 +121,25 @@ async function build(base) {
   const num = blur3(dbz), den = blur3(msk), val = new Float32Array(N * N);
   for (let i = 0; i < N * N; i++) val[i] = den[i] > 0.02 ? num[i] / den[i] : 0;
   // Shape: the coverage, blurred twice, then thresholded softly: this is what turns the stair-stepped outline into a smooth contour.
-  const cov = up2(blur3(blur3(msk)), 0), big = up2(val, 0), sn = up2(snow, 0);
+  // The storm look keeps the small cells: the strength as it was measured (only the gaps at the rim are filled from the neighbors) and an outline blurred once.
+  if (storm) for (let i = 0; i < N * N; i++) if (msk[i]) val[i] = 0.55 * dbz[i] + 0.45 * val[i];
+  const shape = storm ? blur3(msk) : blur3(blur3(msk)), ice = blur3(snow);
+  for (let i = 0; i < N * N; i++) ice[i] = den[i] > 0.02 ? ice[i] / den[i] : 0;   // the share of snow in the echo, so the rim of a snow area stays snow
+  // Big squares are rounded off wide, but only where the source is that coarse: next to them the real radar keeps every cell.
+  // The line between rain and snow comes from a coarse grid too, so that line is always rounded.
+  const w = storm ? coarse(dbz, msk) : null, wide = (a) => box(box(a, 4), 4);
+  if (storm) {
+    const d2 = wide(msk), s2 = wide(snow), n2 = w && wide(dbz);
+    for (let i = 0; i < N * N; i++) if (d2[i] > 0.02) { ice[i] = s2[i] / d2[i]; const k = w ? w[i] : 0; if (k) { val[i] += k * (n2[i] / d2[i] - val[i]); shape[i] += k * (d2[i] - shape[i]); } }
+  }
+  const cov = up2(shape, 0), big = up2(val, 0), sn = up2(ice, 0);
   const out = new Uint8ClampedArray(M * M * 4);
   for (let i = 0, j = 0; i < M * M; i++, j += 4) {
-    const c = smooth(0.38, 0.62, cov[i]);
+    const c = storm ? smooth(0.4, 0.55, cov[i]) : smooth(0.38, 0.62, cov[i]);
     if (c <= 0.004) continue;
     let idx = Math.round(big[i] * 2); if (idx > 191) idx = 191; if (idx < 0) idx = 0;
-    const lut = sn[i] > 0.5 ? SNOW_LUT : RAIN_LUT;
-    out[j] = lut[idx * 3]; out[j + 1] = lut[idx * 3 + 1]; out[j + 2] = lut[idx * 3 + 2]; out[j + 3] = ALPHA[idx] * c;
+    const isS = sn[i] > 0.5, lut = storm ? (isS ? STORM.snow : STORM.rain) : isS ? SNOW_LUT : RAIN_LUT;
+    out[j] = lut[idx * 3]; out[j + 1] = lut[idx * 3 + 1]; out[j + 2] = lut[idx * 3 + 2]; out[j + 3] = (storm ? STORM.alpha : ALPHA)[idx] * c;
   }
   const cv = new OffscreenCanvas(M, M);
   cv.getContext("2d").putImageData(new ImageData(out, M, M), 0, 0);
@@ -120,9 +149,9 @@ async function build(base) {
 const EMPTY = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII="), (c) => c.charCodeAt(0)).buffer;
 
 self.onmessage = async (e) => {
-  const { id, base } = e.data;
+  const { id, base, q, look } = e.data;
   try {
-    const png = await build(base);
+    const png = await build(base, q || "", look);
     self.postMessage({ id, png: png || EMPTY }, png ? [png] : []);
   } catch (err) { self.postMessage({ id, error: String(err && err.message || err) }); }
 };

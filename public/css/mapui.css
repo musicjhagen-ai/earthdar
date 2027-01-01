@@ -80,6 +80,11 @@ html:not(.has-sheet) #sheet { display: block; }
 @media (scripting: none) { html:has(body.is-map), body.is-map { overflow: auto; height: auto; } #sheet { position: static; height: auto; transform: none; } #about-tab, #opt-btn { display: none; } }
 
 .ad-slot.in-sheet[data-slot="map-strip"] { width: auto; max-width: 760px; margin: 22px auto; border: 1px solid var(--ink); }
+/* the ad has its own strip between the time bar and the About tab (js/ads.js); the map gives up the height */
+body.is-map { --adstrip: 72px; }   /* 50 px of ad, 14 px clear of the play button and the time slider, 7 px below */
+@media (min-width: 800px) and (min-height: 600px) { body.is-map { --adstrip: 112px; } }
+body.is-map > .ad-slot[data-slot="map-strip"] { flex: none; position: relative; z-index: 8; display: flex; align-items: flex-end; justify-content: center; box-sizing: border-box; width: 100%; max-width: none; height: var(--adstrip); margin: 0; padding: 0 0 7px; border: 0; border-top: 1px solid var(--ink); background: var(--sky); }
+body.is-map > .ad-slot.blocked, body.is-map > .ad-slot[hidden] { display: none !important; }
 
 @media (max-width: 640px) {
   #opt-btn { height: 44px; }
@@ -146,3 +151,4 @@ body.is-map .below { padding-top: 26px; }
 @media (max-width: 640px) { .article .fc.clim { font-size: .88rem; } .article .clim th, .article .clim td { padding: 6px 5px; } .article .clim th { font-size: .84rem; } }
 @media (max-width: 480px) { .article .clim i { display: none; } .article .fc.clim { font-size: .84rem; } .article .clim th { font-size: .8rem; } .article .clim th, .article .clim td { padding: 6px 4px; } }
 .below.solo > .article { padding-top: 34px; padding-bottom: 40px; } .below.solo > .article > * { max-width: 760px; }   /* the text under a list of cities (src/astro-pages.js) */
+#sheet :is(p, dd, dt, h2, h3, li, figcaption) { text-wrap: pretty; }   /* no last line of one word */

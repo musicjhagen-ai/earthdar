@@ -51,7 +51,8 @@
   if (btn && opt) options();
 
   /* ---------- About: the sheet ---------- */
-  const tab = $("about-tab"), sheet = $("sheet"); if (!tab || !sheet) return;
+  // On the main radar there is no tab: the "i" on the map opens the sheet (js/radar-ui.js, 2027-01-01), so `tab` is that button and a tap is all it does.
+  const info = $("r-info"), tab = $("about-tab") || info, sheet = $("sheet"); if (!tab || !sheet) return;
   document.documentElement.classList.add("has-sheet");
   const body = sheet.querySelector(".sh-body"), head = sheet.querySelector(".sh-head");
   let open = false;
@@ -71,20 +72,20 @@
     const end = (e) => { if (y0 === null) return; y0 = null; sheet.classList.remove("drag"); const v = dy / Math.max(1, e.timeStamp - t0); if (Math.abs(dy) < 6) return set(!open); set(open ? !(dy > 90 || v > 0.5) : dy < -60 || v < -0.4); };
     el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
   }
-  drag(tab, () => H()); drag(head, () => 0);
-  tab.addEventListener("click", (e) => { if (e.detail === 0) set(!open); });   // keyboard
+  if (tab === info) tab.addEventListener("click", () => set(!open)); else { drag(tab, () => H()); tab.addEventListener("click", (e) => { if (e.detail === 0) set(!open); }); }   // detail 0: the keyboard
+  drag(head, () => 0);
   head.querySelector(".x").onclick = () => { set(false); tab.focus(); };
   // scrolling down over the bottom edge opens it; over-scrolling up at the top of the text closes it
   let pull = 0;
   const wheelOpen = (e) => { if (!open && e.deltaY > 0 && !e.ctrlKey) { e.preventDefault(); pull += e.deltaY; if (pull > 40) { pull = 0; set(true); } } };
-  [tab, $("bottom"), $("time-bar")].forEach((el) => el && el.addEventListener("wheel", wheelOpen, { passive: false }));
+  (tab === info ? [] : [tab, $("bottom"), $("time-bar")]).forEach((el) => el && el.addEventListener("wheel", wheelOpen, { passive: false }));
   let top0 = 0;
   body.addEventListener("wheel", (e) => { if (body.scrollTop <= 0 && e.deltaY < 0) { top0 -= e.deltaY; if (top0 > 260) { top0 = 0; set(false); } } else top0 = 0; }, { passive: true });
   let ty = null;
   body.addEventListener("touchstart", (e) => { ty = body.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
   body.addEventListener("touchend", (e) => { if (ty !== null && body.scrollTop <= 0 && e.changedTouches[0].clientY - ty > 110) set(false); ty = null; }, { passive: true });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) set(false); });
-  if (stage) stage.addEventListener("pointerdown", (e) => { if (open && !e.target.closest("#about-tab")) set(false); });
+  if (stage) stage.addEventListener("pointerdown", (e) => { if (open && !e.target.closest("#about-tab, #r-info")) set(false); });
   document.querySelectorAll("[data-top]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); set(false); }));
   set(location.hash === "#about");
 })();

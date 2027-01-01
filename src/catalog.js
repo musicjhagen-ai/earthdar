@@ -375,7 +375,7 @@ const PAGE_DEFS = [
   // ================= Weather
   { slug: "radar", title: "World Weather Radar", seoTitle: "World Weather Radar Live: Rain Radar Map | Earthdar", menu: "World Radar", cat: "weather", tag: "Live",
     description: "Live world weather radar map on a 3D globe: rain and snow anywhere, the last 2 hours of radar plus a 30-minute forecast. Free, no sign-up.",
-    layers: ["radar"], extras: ["storm-warn", "spc", "forecast", "warnings", "lightning", "eu-lightning", "us-precip-totals", "canada-lightning"], on: ["storm-warn"], view: { center: [-60, 32], zoom: 2.2 },
+    layers: ["radar"], extras: ["storm-warn", "spc", "forecast", "warnings", "lightning", "eu-lightning", "us-precip-totals", "canada-lightning"], on: ["storm-warn"], view: { center: [-60, 32], zoom: 2.2, near: 7.2 }, ui: "radar", base: "satellite",   // near: opens on the visitor's own area, about 170 km across on a phone (core.js), the globe when it is unknown; ui: the radar's own screen (js/radar-ui.js)
     keywords: "rain snow precipitation storm doppler world weather radar global full earth live map worldwide" },
   { slug: "hd-radar", title: "HD Weather Radar", seoTitle: "HD Weather Radar: Live High-Resolution Map | Earthdar", menu: "HD Radar", cat: "weather", tag: "Live",
     description: "HD weather radar at 1 km for the United States, Canada, Germany and Japan: a live high resolution doppler radar map, updated every few minutes.",
