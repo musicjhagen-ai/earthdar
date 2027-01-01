@@ -1,0 +1,59 @@
+name: Daily page release
+# Brings the cut pages back, 10 a day from Monday 2027-01-04 (Joe, 2026-12-31). Each morning: tools/release.mjs takes the next 10 pages whose text is ready, the site is built and checked,
+# the change is committed, the site is deployed and the new addresses are sent to IndexNow. The second run is a safety net: it does nothing when the morning's pages are live.
+# To stop the releases: Actions > Daily page release > Disable workflow. One page: add it to research/PAGE-HOLD.txt.
+# Run by hand with mode "check": builds the site and uploads it to Cloudflare as a version that is NOT live, to see that the token may deploy.
+on:
+  schedule:
+    - cron: "5 13 * * *"
+    - cron: "5 17 * * *"
+  workflow_dispatch:
+    inputs:
+      mode: { description: "release or check", default: "check", type: choice, options: [check, release] }
+permissions: { contents: write }
+concurrency: { group: release, cancel-in-progress: false }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Check only (nothing goes live)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'check'
+        run: |
+          node tools/release.mjs --date 2027-01-04 --dry
+          node build-pages.mjs | tail -2
+          echo "files the build changed: $(git status --short | wc -l)"; git status --short | head -20
+          npx wrangler versions upload --message "release check, not live"
+      - name: Take today's pages
+        id: take
+        if: github.event_name == 'schedule' || inputs.mode == 'release'
+        run: |
+          node tools/release.mjs
+          if ! git diff --quiet src/released.js; then echo "go=new" >> "$GITHUB_OUTPUT"
+          elif ! node tools/release.mjs --verify; then echo "go=again" >> "$GITHUB_OUTPUT"; fi
+      - name: Build, check and commit
+        if: steps.take.outputs.go != ''
+        run: |
+          node build-pages.mjs | tail -2
+          node tools/check-catalog.mjs
+          n=$(find public -type f | wc -l); echo "$n files"; [ "$n" -lt 19500 ] || { echo "::error::the free plan holds 20,000 files"; exit 1; }
+          git config user.name "earthdar release"; git config user.email "actions@users.noreply.github.com"
+          git add src/released.js seo-lastmod.json public
+          git diff --cached --quiet || git commit -m "Daily page release $(TZ=America/Los_Angeles date +%F)"
+          git pull --rebase origin main && git push origin HEAD:main
+      - name: Deploy
+        if: steps.take.outputs.go != ''
+        run: |
+          npx wrangler deploy
+          sleep 30
+          node tools/release.mjs --verify
+          node tools/indexnow.mjs
+          git add indexnow-sent.json; git diff --cached --quiet || { git commit -m "IndexNow record $(date -u +%F)"; git pull --rebase origin main; git push origin HEAD:main; }

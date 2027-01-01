@@ -24,7 +24,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { SITE, CATEGORIES, LAYERS, LAYER_FILES, PAGES, ALL_PAGES, pagesIn, homeOf, boxesOf } from "./src/catalog.js";
 import { CITIES } from "./src/cities.js";
-import { FAMILIES as FAM, WORKER_PAGES } from "./src/keep.js";
+import { FAMILIES as FAM, WORKER_PAGES, isReleased, releasedIn } from "./src/keep.js";
 import { loadHubCopy } from "./src/hub-copy.js";   // content/hubs/*.json: the text of the hub pages and the home page
 import { articleHtml, articleOf, waits, withoutArticles } from "./src/article.js";   // content/articles/<slug>.json: the researched article of a page
 import { applyCopy, aboutHtml as copyParas, OWN } from "./src/copy-load.js";   // content/copy/<slug>.json: the text written for one page   // which page families are built (src/keep.js)
@@ -91,7 +91,7 @@ applyCopy(ABOUT, FAQ);   // the text written for one page (content/copy/*.json) 
 const written = new Set();
 const hashes = {};
 function write(rel, content) {
-  const f = path.join(OUT, rel); written.add(rel); hashes[rel] = crypto.createHash("sha1").update(content).digest("hex").slice(0, 12);
+  const f = path.join(OUT, rel); written.add(rel); hashes[rel] = content;
   fs.mkdirSync(path.dirname(f), { recursive: true });
   if (fs.existsSync(f) && fs.readFileSync(f, "utf8") === content) return false;   // unchanged: do not touch the file (keeps the dev server quiet)
   fs.writeFileSync(f, content); return true;
@@ -365,7 +365,7 @@ function mapPage(p) {
   return renderMap({
     slug: p.slug, title: p.title, seoTitle: p.seoTitle || p.title + " | Earthdar", description: p.description, cat: p.cat, layers: p.layers, extras: p.extras, on: p.on, view: p.view, params: p.params, base: p.base, proj: p.proj, ads: p.ads, hidden: p.hidden,
     og: p.slug, ogAlt: p.title + " on Earthdar", crumbs: [[cat.name, "/" + cat.slug]], about, faq, lists, related: related.map((q) => ({ href: "/" + q.slug, name: q.menu, tag: q.tag, title: q.description })),
-    topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + (FAM.satCities ? satLinks(p.slug, linksHtml) : "") + (FAM.cameras ? cameraLinks(p.slug, linksHtml) : "") + (FAM.time ? timezoneLinks(p.slug, linksHtml) : "") + (FAM.astro ? astroLinks(p.slug, linksHtml) : "") + belowHtml(p.slug, { root, esc }) + SEVERE.belowHtml(p.slug, esc), gear: GEAR[p.slug],
+    topHtml: (EVENT_LINKS[p.slug] ? linksHtml(EVENT_LINKS[p.slug], "Events") : "") + (FAM.satCities ? satLinks(p.slug, linksHtml) : "") + (FAM.cameras ? cameraLinks(p.slug, linksHtml) : "") + (FAM.time ? timezoneLinks(p.slug, linksHtml) : "") + (FAM.astro || releasedIn("sky-tonight").has("") ? astroLinks(p.slug, linksHtml) : "") + belowHtml(p.slug, { root, esc }) + SEVERE.belowHtml(p.slug, esc), gear: GEAR[p.slug],
     extraHead: SEASONAL_SLUGS.has(p.slug) ? ['<link rel="stylesheet" href="/css/seasonal.css">'] : p.slug === "severe-weather-outlook" ? ['<link rel="stylesheet" href="/css/severe.css">'] : [],
   });
 }
@@ -569,7 +569,10 @@ const lastmodFile = path.join(root, "seo-lastmod.json");
 const lastmod = fs.existsSync(lastmodFile) ? JSON.parse(fs.readFileSync(lastmodFile, "utf8")) : {};
 const today = new Date().toISOString().slice(0, 10);
 function dateOf(rel) {
-  const h = hashes[rel]; if (!h) return today;
+  const c = hashes[rel]; if (c === undefined) return today;
+  // what counts as a change: the page itself, not the list of all maps that every map page carries (a new page is released every day, and its tile lands in each of those lists)
+  const sha = (x) => crypto.createHash("sha1").update(x).digest("hex").slice(0, 12), h = sha(c.replace(/<div class="maps-menu"[\s\S]*?(?=<script type="application\/json"|<\/body>)/, "").replace(/<section class="part" id="related">[\s\S]*?<\/section>/, ""));
+  if (lastmod[rel] && lastmod[rel].h !== h && lastmod[rel].h === sha(c)) lastmod[rel].h = h;   // a record of the older kind (the whole page): keep its date
   if (!lastmod[rel] || lastmod[rel].h !== h) lastmod[rel] = { h, d: today };
   return lastmod[rel].d;
 }
@@ -630,7 +633,7 @@ const DEAD_FAMILY = /^\/(radar\/[^/]+|satellite-passes\/[^/]+|sunrise-sunset\/[^
 const LIVE_PATH = new Set(PAGES.map((q) => "/" + q.slug).concat(CATEGORIES.map((q) => "/" + q.slug)));
 const CUT_PATH = new Set(ALL_PAGES.filter((q) => !LIVE_PATH.has("/" + q.slug)).map((q) => "/" + q.slug).concat(["/white-christmas", "/weather-radar", "/radar/cities", "/time/cities", "/meeting-planner", "/solar-eclipses/2027-08-02/cities"]));
 function dropDead(html) {
-  const dead = (h) => { const u = h.split("#")[0].split("?")[0]; return CUT_PATH.has(u) || DEAD_FAMILY.test(u); };
+  const dead = (h) => { const u = h.split("#")[0].split("?")[0]; return !isReleased(u) && !(u === "/weather-radar" && pagesIn("weather-radar").length) && (CUT_PATH.has(u) || DEAD_FAMILY.test(u)); };
   return html.replace(/<a\s[^>]*?href="(\/[^"]*)"[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>/g, (m, h) => (dead(h) ? "" : m))
     .replace(/<section class="group[^"]*"[^>]*><h2>[\s\S]*?<\/h2><div class="tiles[^"]*"><\/div><\/section>/g, "");
 }
@@ -658,7 +661,7 @@ if (FAM.cameras) { const cp = cameraPages({ renderMap, head, tpl, fill, catTabs,
 // the current time city pages and their hub (src/timezone-pages.js)
 if (FAM.time) { const tp = timezonePages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of tp.files) put(rel, html); TIME_SITEMAP = tp.sitemap; }
 if (FAM.time) { const dp = timediffPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }); for (const [rel, html] of dp.files) put(rel, html); TIME_SITEMAP = TIME_SITEMAP.concat(dp.sitemap); }   // src/timediff-pages.js
-if (FAM.astro) { const ap = astroPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }, OUT); for (const [rel, html] of ap.files) put(rel, html); ASTRO_SITEMAP = ap.sitemap; }   // src/astro-pages.js
+if (FAM.astro || ASTRO_DIRS.some((d) => releasedIn(d).size)) { const ap = astroPages({ renderMap, head, tpl, fill, catTabs, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, pageBySlugLocal }, OUT, FAM.astro ? null : releasedIn); for (const [rel, html] of ap.files) put(rel, html); ASTRO_SITEMAP = ap.sitemap; }   // src/astro-pages.js
 if (FAM.garden) { const gp = gardenPages({ renderMap, head, tpl, fill, catTabs, pageBySlugLocal, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE }); for (const [rel, html] of gp.files) put(rel, html); GARDEN_SITEMAP = gp.sitemap; }   // src/garden-pages.js
 if (FAM.tech) { const tp = techPages({ tpl, fill, catTabs, head, BRAND, FOOT, tail, MARK, crumbsLd, url, SITE, HUB_COPY }); for (const [rel, html] of tp.files) put(rel, html); TECH_SITEMAP = tp.sitemap; }   // src/tech-pages.js
 // the visible-pass city pages (src/sat-pages.js), and the removal of one whose city left the list

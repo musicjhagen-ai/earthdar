@@ -3,6 +3,11 @@
 // The system is static: every translated page is a real HTML file under public/<code>/ (public/de/radar.html is /de/radar), so Google sees
 // translated HTML and the Cloudflare Worker is never involved (see README.md, "Languages").
 
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { RELEASED } from "../src/released.js";
+const TRANSLATED = fileURLToPath(new URL("../content/articles/translated.txt", import.meta.url));
+
 /** the language the pages are written in; it keeps its current URLs (no prefix) */
 export const SOURCE = { code: "en", name: "English", english: "English", hreflang: "en", locale: "en_US", dir: "ltr" };
 
@@ -49,7 +54,9 @@ export const LANGUAGES = [
 export const SCOPE = ["@home", "@categories", "@catalog", "radar/*"];
 
 /** patterns (same syntax) taken out of SCOPE again */
-export const SCOPE_EXCLUDE = [];
+// A page that came back (src/released.js) is English only until its slug is in content/articles/translated.txt: a copy with an English article under /de/ would be a poor page.
+const DONE = new Set(fs.existsSync(TRANSLATED) ? fs.readFileSync(TRANSLATED, "utf8").split(/\s+/).filter(Boolean) : []);
+export const SCOPE_EXCLUDE = Object.keys(RELEASED).map((p) => p.slice(1)).filter((p) => !DONE.has(p));
 
 /** what the build does about strings that have no translation: "warn" prints a summary, "error" fails the build, "off" says nothing. Environment: I18N_MISSING */
 export const ON_MISSING = "warn";

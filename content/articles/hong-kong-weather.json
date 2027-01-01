@@ -1,0 +1,190 @@
+{
+ "headline": "Rain over Hong Kong, and the weather behind it",
+ "about": "This map shows where rain is expected to fall around Hong Kong over the next two hours. The Hong Kong Observatory works it out by looking at which way the rain has been moving on radar and carrying it forward, one small square of about a kilometer at a time. If you press play, you can watch the rain drift toward your neighborhood or slide past it.\n\nA forecast like this is at its best in the first half hour. Summer showers in Hong Kong can grow over the hills in minutes, so a dry square an hour from now is a good guess and nothing more. If a warning is in force, please follow the Observatory’s own instructions.",
+ "sections": [
+  {
+   "title": "Hong Kong’s climate",
+   "text": "Hong Kong sits on the south coast of China, just inside the tropics, and two winds shape its year. In summer the wind blows in from the warm sea and brings heavy, sticky air with it. In winter it turns around and comes down from the cold interior of Asia, which is why the city can feel surprisingly chilly in January even though it’s as far south as Hawaii.\r\n\r\nIf you’re planning a visit, the Hong Kong Observatory says many people consider November and December the best months, since the days are sunny and comfortable and there’s a pleasant breeze. By March and April the air grows damp again, and fog sometimes gets thick enough to hold up the ferries.\r\n\r\nMost of the rain falls between May and September, when the city gets about 80 percent of its yearly total. June is the wettest month, with close to 20 inches of rain on average. Typhoons can come any time from May to November, and they’re most likely between July and September.",
+   "table": {
+    "head": [
+     "Month",
+     "Average high",
+     "Average low",
+     "Rain"
+    ],
+    "rows": [
+     [
+      "January",
+      "66°F (18.7°C)",
+      "58°F (14.6°C)",
+      "1.3 in (33 mm)"
+     ],
+     [
+      "February",
+      "67°F (19.4°C)",
+      "60°F (15.3°C)",
+      "1.5 in (39 mm)"
+     ],
+     [
+      "March",
+      "71°F (21.9°C)",
+      "64°F (17.6°C)",
+      "3.0 in (75 mm)"
+     ],
+     [
+      "April",
+      "78°F (25.6°C)",
+      "70°F (21.1°C)",
+      "6.0 in (153 mm)"
+     ],
+     [
+      "May",
+      "84°F (28.8°C)",
+      "76°F (24.5°C)",
+      "11.4 in (291 mm)"
+     ],
+     [
+      "June",
+      "87°F (30.7°C)",
+      "80°F (26.5°C)",
+      "19.4 in (492 mm)"
+     ],
+     [
+      "July",
+      "89°F (31.6°C)",
+      "80°F (26.9°C)",
+      "15.2 in (386 mm)"
+     ],
+     [
+      "August",
+      "88°F (31.3°C)",
+      "80°F (26.7°C)",
+      "17.8 in (453 mm)"
+     ],
+     [
+      "September",
+      "87°F (30.5°C)",
+      "79°F (26.1°C)",
+      "12.7 in (321 mm)"
+     ],
+     [
+      "October",
+      "83°F (28.1°C)",
+      "75°F (23.9°C)",
+      "4.7 in (120 mm)"
+     ],
+     [
+      "November",
+      "76°F (24.5°C)",
+      "69°F (20.3°C)",
+      "1.5 in (39 mm)"
+     ],
+     [
+      "December",
+      "69°F (20.4°C)",
+      "61°F (16.2°C)",
+      "1.1 in (29 mm)"
+     ],
+     [
+      "Year",
+      "79°F (26.0°C)",
+      "71°F (21.6°C)",
+      "95.7 in (2,431 mm)"
+     ]
+    ],
+    "note": "Averages for 1991 to 2020 at the Hong Kong Observatory."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The Observatory has been writing down Hong Kong’s weather since 1884, so there’s a long record to look back on. The storm most people here still talk about is Typhoon Mangkhut, which passed on September 16, 2018 and tore through trees, windows and scaffolding across the city. The sea rose high enough to flood many low-lying areas along the shore.\n\nFive years later the trouble came from rain. The leftovers of Typhoon Haikui brought rain that went on and on from September 7 into the next day in 2023, and the Observatory put up its black rainstorm warning, the highest of the three it uses."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Hong Kong",
+  "items": [
+   [
+    "Typhoon warnings used to come from a gun.",
+    "Starting in 1884, the Observatory fired one to tell people that a gale was about to hit. Explosive bombs took over in 1907, and the numbered signals the city still uses replaced the noise in 1917."
+   ],
+   [
+    "More than six inches of rain once fell in a single hour.",
+    "On the night of September 7, 2023, the Observatory measured 158.1 mm between 11 p.m. and midnight, the most in one hour since its records began in 1884."
+   ],
+   [
+    "Ice has trapped hikers on Hong Kong’s highest mountain.",
+    "In January 2016 the temperature on Tai Mo Shan dropped to 21°F (-6°C) and the roads iced over. More than 120 people had to be rescued or led to safety there and on the hills nearby."
+   ],
+   [
+    "A typhoon can bring gorgeous weather before it arrives.",
+    "While the storm is still several hundred miles to the southeast, Hong Kong is usually sunny and very hot, so a beautiful day in August can be a hint of what’s coming."
+   ],
+   [
+    "One of the city’s hottest days came right before a typhoon.",
+    "On August 22, 2017, the Observatory reached 97.9°F (36.6°C), the highest it had ever measured, as sinking air spread out ahead of Typhoon Hato. Hurricane-force winds arrived the next morning."
+   ],
+   [
+    "The sea rose almost eight feet above the normal tide in 2018.",
+    "Typhoon Mangkhut pushed that much extra water into Victoria Harbour and broke a record that Typhoon Wanda had held since 1962."
+   ],
+   [
+    "The highest warning is called Signal No. 10.",
+    "It has been used for hurricane-force winds since 1931. Typhoon York kept it up for 11 hours in 1999, and Mangkhut came close with 10."
+   ],
+   [
+    "One side of Hong Kong gets twice as much rain as the other.",
+    "The area around Tai Mo Shan averages more than 118 inches a year, while the small island of Ping Chau gets about 55. Mountains force damp sea air upward, where it cools and drops its rain."
+   ],
+   [
+    "A tiny frog was discovered here in a cave.",
+    "Romer’s tree frog is less than an inch long, and it was first found on Lamma Island in 1952. The cave collapsed the next year and nobody saw the frog there again until 1984. In 1992 more than 200 of them were collected before their home was flattened for the new airport, and their young were later released at other sites."
+   ],
+   [
+    "The city’s first weather chief was an astronomer.",
+    "Dr. W. Doberck arrived in the summer of 1883 to open the Hong Kong Observatory, which kept time for ships in the harbor as well as watching for storms."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Climatological normals for Hong Kong, 1991 to 2020",
+   "publisher": "Hong Kong Observatory",
+   "url": "https://www.hko.gov.hk/en/cis/normal/1991_2020/normals.htm"
+  },
+  {
+   "title": "Climate of Hong Kong",
+   "publisher": "Hong Kong Observatory",
+   "url": "https://www.hko.gov.hk/en/cis/climahk.htm"
+  },
+  {
+   "title": "History of the Hong Kong Observatory",
+   "publisher": "Hong Kong Observatory",
+   "url": "https://www.hko.gov.hk/en/abouthko/history.htm"
+  },
+  {
+   "title": "The weather of January 2016",
+   "publisher": "Hong Kong Observatory",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2016/mws201601.htm"
+  },
+  {
+   "title": "The weather of August 2017",
+   "publisher": "Hong Kong Observatory",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2017/mws201708.htm"
+  },
+  {
+   "title": "The weather of September 2018",
+   "publisher": "Hong Kong Observatory",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2018/mws201809.htm"
+  },
+  {
+   "title": "The weather of September 2023",
+   "publisher": "Hong Kong Observatory",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2023/mws202309.htm"
+  },
+  {
+   "title": "Conservation of Hong Kong’s amphibians",
+   "publisher": "Porcupine!, University of Hong Kong",
+   "url": "https://biosch.hku.hk/ecology/porcupine/por19/amphi.htm"
+  }
+ ]
+}

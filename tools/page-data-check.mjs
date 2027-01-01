@@ -1,5 +1,5 @@
 // Does every page on the home page show data? Visits every catalog page of the live site (or a dev server) and records the evidence, one JSON and one screenshot per page.
-//   node tools/page-data-check.mjs [--base=https://earthdar.com] [--out=<folder>] [--only=slug,slug] [--cat=hazards] [--wait=8000] [--par=3] [--phone] [--no-diff]
+//   node tools/page-data-check.mjs [--base=https://earthdar.com] [--out=<folder>] [--only=slug,slug] [--cut: pages that are not out yet too] [--cat=hazards] [--wait=8000] [--par=3] [--phone] [--no-diff]
 // Then: node tools/page-data-report.mjs <folder>   (classifies every page, writes REPORT.md and contact sheets of the screenshots).
 // Needs Playwright from ../webedit/node_modules with the installed Microsoft Edge (as tools/map-audit.mjs does). Read-only: nothing is clicked or changed.
 // Per page: the status of the page; every /data/ and /api/ answer with its status, size and how many items it holds (0 = empty); GeoJSON features in view; the notice, legend, bottom
@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { PAGES } from "../src/catalog.js";
+import { PAGES, ALL_PAGES } from "../src/catalog.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(path.join(root, "package.json"));
@@ -19,7 +19,7 @@ const arg = (k) => (process.argv.find((a) => a.startsWith("--" + k + "=")) || ""
 const base = arg("base") || "https://earthdar.com", wait = Number(arg("wait")) || 8000, par = Number(arg("par")) || 3, phone = process.argv.includes("--phone"), doDiff = !process.argv.includes("--no-diff");
 const out = arg("out") || path.join(root, "research/audit/pages-" + new Date().toISOString().slice(0, 10));
 const only = arg("only") ? arg("only").split(",") : null, cat = arg("cat") || null;
-const list = PAGES.filter((p) => (!only || only.includes(p.slug)) && (!cat || p.cat === cat));
+const list = (process.argv.includes("--cut") ? ALL_PAGES : PAGES).filter((p) => (!only || only.includes(p.slug)) && (!cat || p.cat === cat));
 fs.mkdirSync(out, { recursive: true });
 
 /** how many items a JSON answer holds: a list's length, the features of a collection, else the largest list inside it, else the number of keys */

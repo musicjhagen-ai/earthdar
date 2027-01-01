@@ -1,0 +1,132 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.hko.gov.hk/en/cis/normal/1991_2020/normals.htm",
+   "find": [
+    "453.2",
+    "2431.2"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.hko.gov.hk/en/cis/climahk.htm",
+   "find": [
+    "November and December",
+    "About 80 percent"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2018/mws201809.htm",
+   "find": [
+    "16 September",
+    "storm surge"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2023/mws202309.htm",
+   "find": [
+    "Haikui",
+    "7 September"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.hko.gov.hk/en/abouthko/history.htm",
+   "find": [
+    "typhoon gun",
+    "1884",
+    "1907",
+    "1917"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2023/mws202309.htm",
+   "find": [
+    "158.1",
+    "midnight",
+    "1884"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2016/mws201601.htm",
+   "find": [
+    "-6.0 degrees",
+    "120 people",
+    "Tai Mo Shan"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.hko.gov.hk/en/cis/climahk.htm",
+   "find": [
+    "fine",
+    "typhoon"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2017/mws201708.htm",
+   "find": [
+    "36.6 degrees",
+    "Hato"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2018/mws201809.htm",
+   "find": [
+    "2.35",
+    "Wanda"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.hko.gov.hk/en/abouthko/history.htm",
+   "find": [
+    "1931",
+    "No. 10"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/mws2018/mws201809.htm",
+   "find": [
+    "10 hours",
+    "York"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.hko.gov.hk/en/cis/climahk.htm",
+   "find": [
+    "Ping Chau",
+    "3000 millimetres",
+    "1400 millimetres"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://biosch.hku.hk/ecology/porcupine/por19/amphi.htm",
+   "find": [
+    "1952",
+    "1984",
+    "1992",
+    "230 adults"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.hko.gov.hk/en/abouthko/history.htm",
+   "find": [
+    "Doberck",
+    "Government Astronomer",
+    "1883"
+   ]
+  }
+ ]
+}

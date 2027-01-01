@@ -2,7 +2,7 @@
    params.source ("usgs" | "emsc"): the Earthquakes product chooses the feed in its Source cell (core.js), so the layer shows no Source tabs of its own. */
 const RANGES = [["hour", "Hour"], ["day", "Day"], ["week", "Week"], ["month", "Month"], ["year", "Year", { title: "The last 365 days, magnitude 4.5 and up (USGS archive)" }], ["decades", "1900+", { title: "Every magnitude 6 and larger quake since 1900 (USGS archive)" }]];
 const DEPTH = { shallow: [-100, 70], mid: [70, 300], deep: [300, 1000] };
-// pages of one region list only their own quakes: [west, south, east, north]
+// pages of one region list only their own quakes: [west, south, east, north]; they open on a week, because a day can be empty there
 const REGION = { "japan-earthquakes": [122, 24, 150, 46] };
 // the USGS GeoJSON (feed or FDSN) as the layer's features
 const usgsFeatures = (d) => d.features.map((f) => ({ type: "Feature", id: f.id, geometry: f.geometry,
@@ -11,7 +11,7 @@ Earthdar.register({
   id: "quakes", cat: "hazards", label: "Earthquakes", title: "Live Earthquake Map", kind: "points", help: "Earthquakes colored by depth and sized by magnitude (USGS or EMSC)",
   on(ctx) {
     const map = ctx.map, s = ctx.state;
-    s.range = ctx.store.get("q.range", "day"); s.min = ctx.store.get("q.min", "2.5");
+    s.range = ctx.store.get("q.range", REGION[(window.Earthdar.page || {}).slug] ? "week" : "day"); s.min = ctx.store.get("q.min", "2.5");
     if (!RANGES.some((r) => r[0] === s.range)) s.range = "day";
     if (!["all", "2.5", "4.5", "6"].includes(s.min)) s.min = "2.5";
     s.depth = "all"; s.sel = null; s.all = []; s.slider = null; s.sliderKey = "";

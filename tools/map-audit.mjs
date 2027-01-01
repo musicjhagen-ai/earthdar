@@ -1,5 +1,5 @@
 // Visits every map page of the live site (or a dev server) and writes what a visitor sees, as JSON (one file per page) plus a small screenshot, for the map audit.
-//   node tools/map-audit.mjs [--base=https://earthdar.com] [--out=<folder>] [--only=slug,slug] [--cat=hazards] [--wait=7000] [--par=3] [--phone] [--overlap]
+//   node tools/map-audit.mjs [--base=https://earthdar.com] [--out=<folder>] [--only=slug,slug] [--cut: pages that are not out yet too] [--cat=hazards] [--wait=7000] [--par=3] [--phone] [--overlap]
 // Needs Playwright from ../webedit/node_modules with the installed Microsoft Edge (as tools/og-images.mjs does). Read-only: nothing is clicked or changed.
 // Per page: title, h1, the layers the page opens with and its extras, the layer list rows, every control of the bottom bar (filter groups with their options,
 // range sliders, selects, timeline), the legend text, notices, the active base map, how many features each GeoJSON source holds, the side list, console
@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { PAGES } from "../src/catalog.js";
+import { PAGES, ALL_PAGES } from "../src/catalog.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(path.join(root, "package.json"));
@@ -17,7 +17,7 @@ const arg = (k) => (process.argv.find((a) => a.startsWith("--" + k + "=")) || ""
 const base = arg("base") || "https://earthdar.com", out = arg("out") || path.join(root, "research/audit"), wait = Number(arg("wait")) || 7000, par = Number(arg("par")) || 3;
 const overlapSrc = process.argv.includes("--overlap") ? fs.readFileSync(path.join(root, "../tools/overlap-check.js"), "utf8") : null;   // --overlap: also run Joe's overlap check (tools/overlap-check.js) in every page: overlaps, spills, sideways scroll
 const only = arg("only") ? arg("only").split(",") : null, cat = arg("cat") || null, phone = process.argv.includes("--phone");
-const list = PAGES.filter((p) => (!only || only.includes(p.slug)) && (!cat || p.cat === cat) && !p.tool);
+const list = (process.argv.includes("--cut") ? ALL_PAGES : PAGES).filter((p) => (!only || only.includes(p.slug)) && (!cat || p.cat === cat) && !p.tool);
 fs.mkdirSync(out, { recursive: true });
 
 /** runs in the page */

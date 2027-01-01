@@ -9,6 +9,8 @@
 // Joe, 2026-12-13: "keep all the other unique worldwide maps ... just remove individual city stuff or individual country stuff.
 // anything that is redundant, remove, anything that is unique, keep". So the rule is: a page stays when it is one worldwide map or tool
 // with its own data; it is cut when it is about one city, country, state or region, or repeats another page.
+import { RELEASED } from "./released.js";
+
 export const CUT = new Set([
   // weather: country maps, and maps that repeat the world ones
   "hd-radar", "rain-totals-map", "snow-depth-map", "winter-storm-severity-map", "flash-flood-map", "weather-outlook-8-14-day", "canada-lightning-map", "canada-weather-forecast-map",
@@ -35,7 +37,7 @@ export const CUT = new Set([
   // Joe, 2026-12-16 (third pass): "remove the flights page ... remove any redundant pages. Let us make a site that is guaranteed to get approved for ads, then we can build it out."
   // 2026-12-16 later, Joe: "restore our top pages that are actually unique information". Search Console (research/audit/SEARCH-CLICKS-2026-12-14.md) ranks them by Google clicks:
   // snow, meteor-showers, clouds, solar-system, floods, elevation, day-night, seafloor-depth, tornado-history-map are back (batch 2), each with its own ~1,000-word text.
-  // Banked (text written, almost no clicks yet; time-zones also has wrong winter offsets in public/data/static/timezones.json, fix first):
+  // Banked (text written, almost no clicks yet; the time-zones file was checked against tz 2026f on 2026-12-31 and is right):
   // tsunami-alerts (2026-12-16, Joe: "remove any failed pages"): its history list comes from NOAA NGDC (www.ngdc.noaa.gov/hazel), which answered 503 for hours and left the page showing
   // "Tsunami history unavailable". Bring it back when that service answers again (curl .../hazel/hazard-service/api/v1/tsunamis/events?minYear=2016&page=1 must give 200).
   "tsunami-alerts", "sea-temperature", "volcanoes", "world-tides", "weather-warnings", "rocket-launches", "time-zones", "topographic-map", "sea-ice", "thunderstorm-risk", "true-size-of-countries",
@@ -54,8 +56,12 @@ export const CUT = new Set([
   "night-lights", "terrain", "tectonic-plates", "land-cover", "rainiest-place-on-earth",
   "snowiest-place-on-earth", "highest-waves-right-now", "biggest-earthquake-this-week",
 ]);
-/** a page is cut when it is in CUT or is one of the country radar pages */
-export const isCut = (p) => CUT.has(p.slug) || p.cat === "weather-radar";
+/** the pages that came back one batch a day (Joe, 2026-12-31: 10 a day from 2027-01-04): "/hong-kong-weather", "/sky-tonight/mumbai" (src/released.js, written by tools/release.mjs) */
+export const isReleased = (path) => Object.prototype.hasOwnProperty.call(RELEASED, path);
+/** the released pages of one family: releasedIn("sky-tonight") = the city slugs that are out, "" for the hub itself */
+export const releasedIn = (dir) => new Set(Object.keys(RELEASED).filter((p) => p === "/" + dir || p.startsWith("/" + dir + "/")).map((p) => p.slice(dir.length + 2)));
+/** a page is cut when it is in CUT or is one of the country radar pages, until it is released */
+export const isCut = (p) => !isReleased("/" + p.slug) && (CUT.has(p.slug) || p.cat === "weather-radar");
 
 export const FAMILIES = {
   extremesHub: false,      // /extremes (links the seven extremes pages): 2026-12-16 off, only three of them are kept and the hub has about 40 words

@@ -1,0 +1,2 @@
+Pages that wait (tools/release.mjs skips them; the next ready page takes the slot). One path per line, then why.
+/lightning-map its data comes from a GitHub job that is meant to run every 5 minutes but ran only 4 times on 2026-12-31, so the map often shows 0 flashes

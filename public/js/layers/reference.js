@@ -56,6 +56,10 @@
     new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(new Date(ms)).forEach((x) => { p[x.type] = x.value; });
     return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000) / 60000);
   }
+  // Zones are the "now" set of timezone-boundary-builder 2026f: places that share their clock from now on share one zone (Vancouver is in America/Phoenix, Winnipeg in America/Lima, Rabat in
+  // Africa/Abidjan: British Columbia, Alberta, Manitoba and Morocco stopped changing their clocks in 2026). Cuba stays on UTC-4 until 2027-11-07 (tz database 2026f), which browsers with
+  // older time zone data do not know yet, so it is read from Caracas until then.
+  const live = (tz) => (tz === "America/Havana" && Date.now() < Date.UTC(2027, 10, 7, 5) ? "America/Caracas" : tz);
   const utc = (m) => { const a = Math.abs(m); return "UTC" + (m < 0 ? "-" : "+") + Math.floor(a / 60) + (a % 60 ? ":" + pad(a % 60) : ""); };
   Earthdar.register({
     id: "timezones", cat: "earth", label: "Time Zones", title: "World Time Zones with Live Clocks", kind: "overlay", help: "Time zones with their UTC offset; click a zone for its clock (timezone-boundary-builder, ODbL)",
@@ -74,15 +78,15 @@
       if (!ctx.isOn()) return;
       const now = Date.now(), y = new Date().getUTCFullYear();
       d.features.forEach((f) => {
-        const tz = f.properties.tzid, m = offsetMin(tz, now), a = offsetMin(tz, Date.UTC(y, 0, 1)), b = offsetMin(tz, Date.UTC(y, 6, 1));
+        const tz = live(f.properties.tzid), m = offsetMin(tz, now), a = offsetMin(tz, Date.UTC(y, 0, 1)), b = offsetMin(tz, Date.UTC(y, 6, 1));
         f.properties.off = m; f.properties.label = m === 0 ? "UTC" : utc(m).slice(3); f.properties.dst = a !== b ? 1 : 0; f.properties.c = ((Math.round(m / 30) % 5) + 5) % 5;
       });
       map.getSource("timezones").setData(d);
       s.un = ctx.pointer("tz-fill", (e) => {
-        const p = e.features[0].properties, tz = p.tzid, m = offsetMin(tz, Date.now()), std = Math.min(offsetMin(tz, Date.UTC(y, 0, 1)), offsetMin(tz, Date.UTC(y, 6, 1)));
+        const p = e.features[0].properties, tz = live(p.tzid), m = offsetMin(tz, Date.now()), std = Math.min(offsetMin(tz, Date.UTC(y, 0, 1)), offsetMin(tz, Date.UTC(y, 6, 1)));
         const date = new Date().toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", timeZone: tz });
-        const rows = [["Date", date], ["Offset", utc(m)]].concat(Number(p.dst) ? [["Clocks", m !== std ? "Summer time" : "Winter time"]] : []);
-        ctx.panel.open({ title: tz.replace(/_/g, " "), lngLat: [e.lngLat.lng, e.lngLat.lat],
+        const rows = [["Date", date]].concat(p.tzid.startsWith("Etc/") ? [] : [["Same as", p.tzid.split("/").pop().replace(/_/g, " ")]], Number(p.dst) ? [["Clocks", m !== std ? "Summer time" : "Winter time"]] : []);
+        ctx.panel.open({ title: m === 0 ? "UTC" : utc(m), lngLat: [e.lngLat.lng, e.lngLat.lat],
           body: '<div class="sect"><div class="now"><b class="tz-clock" data-tz="' + E(tz) + '">' + E(new Date().toLocaleTimeString([], { hour12: false, timeZone: tz })) + "</b></div>" + '<dl class="kv">' + rows.map((r) => "<dt>" + E(r[0]) + "</dt><dd>" + E(r[1]) + "</dd>").join("") + "</dl></div>" });
       });
     },

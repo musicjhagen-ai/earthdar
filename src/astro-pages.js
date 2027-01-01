@@ -299,7 +299,7 @@ function cityPage(k, c, h, root) {
 }
 
 /** a hub: every city, by country; public/js/astro-city.js puts today's number on each tile */
-function hubHtml(k, h) {
+function hubHtml(k, h, CITIES) {   // CITIES: the cities whose page is out
   const K = KINDS[k], u = h.url(K.hub), n = CITIES.length;
   const countries = [...new Set(CITIES.map((c) => c.country))].sort((a, b) => a.localeCompare(b));
   const T = {
@@ -330,12 +330,12 @@ function hubHtml(k, h) {
 }
 
 /** every page of the three sets and their hubs: files [[file under public/, html]] and sitemap rows [[address, file, priority]] */
-export function astroPages(h, root) {
+export function astroPages(h, root, only) {   // only(dir) = the released city slugs of a set ("" = its hub), null = every page (src/keep.js)
   const files = [], sitemap = [];
   for (const k of Object.keys(KINDS)) {
-    const K = KINDS[k];
-    files.push([K.hub.slice(1) + ".html", hubHtml(k, h)]); sitemap.push([K.hub, K.hub.slice(1) + ".html", "0.7"]);
-    for (const c of CITIES) { const p = cityPage(k, c, h, root); files.push([p.path + ".html", h.renderMap(p.map)]); sitemap.push(["/" + p.path, p.path + ".html", "0.5"]); }
+    const K = KINDS[k], out = only ? only(K.dir) : null, cities = out ? CITIES.filter((c) => out.has(c.slug)) : CITIES;
+    if (!out || out.has("")) { files.push([K.hub.slice(1) + ".html", hubHtml(k, h, cities)]); sitemap.push([K.hub, K.hub.slice(1) + ".html", "0.7"]); }
+    for (const c of cities) { const p = cityPage(k, c, h, root); files.push([p.path + ".html", h.renderMap(p.map)]); sitemap.push(["/" + p.path, p.path + ".html", "0.5"]); }
   }
   return { files, sitemap };
 }
