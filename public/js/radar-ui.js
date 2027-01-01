@@ -13,6 +13,7 @@
 
   // messages sit under the cards at the top (css: #notice)
   const top = $("r-top"); new ResizeObserver(() => body.style.setProperty("--r-top", top.offsetTop + top.offsetHeight + "px")).observe(top);
+  const bar = $("bar"); new ResizeObserver(() => body.style.setProperty("--bar-h", bar.offsetHeight + "px")).observe(bar);   // Layers stands right above the time on a phone
 
   /* ---------- the maps menu: the button of the top bar does the work; on a phone that bar is out of sight until the menu is open ---------- */
   const menu = $("maps-menu"), mbtn = $("r-menu");
@@ -26,7 +27,7 @@
   /** p = { lat, lon, name, cc }; save: the radar opens here next time (kept in this browser only, to a tenth of a degree) */
   function setPlace(p, save) {
     place = p;
-    if (p.name) { input.placeholder = p.name; input.title = p.name; } input.value = "";
+    if (p.name) { input.placeholder = p.name; input.title = p.name; input.dir = /[\u0590-\u08ff]/.test(p.name) ? "rtl" : "ltr"; }   // a long Latin name keeps its beginning on the Arabic page input.value = "";
     if (save) E.store.set("radar.place", JSON.stringify({ lat: r1(p.lat), lon: r1(p.lon), name: p.name || "", cc: p.cc || "" }));
     alerts(true);
   }
@@ -185,7 +186,7 @@
   new MutationObserver(sort).observe(ctl, { childList: true }); new MutationObserver(sort).observe(legend, { childList: true, attributes: true, attributeFilter: ["hidden"] });
   sort();
 
-  // the controls other files put in the map's corner: zoom beside the round buttons, globe or flat and the notifications in the panel, the order of the layers at its end
+  // the controls other files put in the map's corner: zoom above the other map buttons, globe or flat and the notifications in the panel, the order of the layers at its end
   const corner = () => document.querySelector(".maplibregl-ctrl-top-right");
   function gather() {
     const c = corner(); if (!c) return;

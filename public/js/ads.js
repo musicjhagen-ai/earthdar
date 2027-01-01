@@ -41,13 +41,14 @@
 
   function start(ads, mine, stripId) {
     const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/css/ads.css"; document.head.appendChild(css);
-    let loaded = false;
+    let loaded = false, blocked = false; const onBlocked = [];   // an ad blocker or a VPN stops Google's script: no empty strip stays behind
     function loadScript() {
       if (loaded) return; loaded = true;
       const w = window; w.adsbygoogle = w.adsbygoogle || [];
       if (navigator.globalPrivacyControl === true) w.adsbygoogle.requestNonPersonalizedAds = 1;
       const s = document.createElement("script");
       s.async = true; s.crossOrigin = "anonymous"; s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ads.pub);
+      s.onerror = () => { blocked = true; onBlocked.forEach((f) => f()); };
       document.head.appendChild(s);
     }
     /* the map strip: its own box after the map (the map is shortened by its height through html.has-adstrip), a fixed-size unit, no collapse; it goes away when
@@ -73,6 +74,7 @@
           if (st === "unfilled") { aside.hidden = true; reserve(false); }
           else if (st === "filled") aside.classList.add("on");
         }).observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+        onBlocked.push(() => { aside.hidden = true; reserve(false); });
         loadScript();
         try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { aside.hidden = true; reserve(false); }
       };
@@ -115,6 +117,7 @@
           else if (st === "unfilled") { aside.hidden = true; }
         }).observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
         // Google refuses a unit whose box has no width yet ("No slot size for availableWidth=0"): ask when the box has one
+        onBlocked.push(() => { aside.hidden = true; }); if (blocked) { aside.hidden = true; return; }
         const go = () => { loadScript(); try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { aside.hidden = true; } };
         if (box.clientWidth > 0 || !window.ResizeObserver) go();
         else { const ro = new ResizeObserver(() => { if (box.clientWidth > 0) { ro.disconnect(); go(); } }); ro.observe(box); }

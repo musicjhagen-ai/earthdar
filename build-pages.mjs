@@ -282,7 +282,7 @@ function renderMap(s) {
   const defs = {};
   for (const id of s.layers.concat(s.extras)) { const L = LAYERS[id]; defs[id] = { label: L.label, title: L.title }; if (L.region) defs[id].region = boxesOf(id); }
   const base = s.base || LAYERS[s.layers[0]].base;   // the base map the page opens on until the visitor picks one (src/catalog.js: LAYER base)
-  // ui: "radar" (src/catalog.js) = the main radar's own screen: round buttons, one color bar, a Layers panel, About behind the "i" (templates/map-controls-radar.html, js/radar-ui.js, css/radar-ui.css; Joe, 2027-01-01)
+  // ui: "radar" (src/catalog.js) = the main radar's own screen: framed buttons in the site's own look, one color bar, a Layers panel, About behind the "i" (templates/map-controls-radar.html, js/radar-ui.js, css/radar-ui.css; Joe, 2027-01-01)
   const ui = s.ui === "radar";
   const cfg = { slug: s.slug, title: s.title, cat: s.cat, layers: s.layers, extras: s.extras, view: s.view, params: s.params || {}, ads: s.ads, defs };
   if (base) cfg.base = base;
