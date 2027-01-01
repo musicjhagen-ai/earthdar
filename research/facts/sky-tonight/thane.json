@@ -1,0 +1,137 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html",
+   "find": [
+    "monsoon",
+    "June",
+    "September",
+    "mid"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://dailypioneer.com/2019/page1/the-great-indian-train-rescue.html",
+   "find": [
+    "1,050",
+    "Vangani",
+    "Ulhas",
+    "17 hours"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.dailypioneer.com/2022/pioneer-exclusive/record-1-33-lakh-flamingos-flock-to-navi-mumbai-wetlands.html",
+   "find": [
+    "1.33 lakh",
+    "November",
+    "Thane",
+    "monsoon"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://india.mongabay.com/2018/01/mumbai-gets-a-flamingo-sanctuary-as-trade-off-for-trans-harbour-sea-link/",
+   "find": [
+    "1,690",
+    "896",
+    "2015"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.outlooktraveller.com/experiences/nature/mumbais-thane-creek-gets-ramsar-tag",
+   "find": [
+    "Ramsar",
+    "Thane Creek Flamingo Sanctuary"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.outlooktraveller.com/experiences/nature/mumbais-thane-creek-gets-ramsar-tag",
+   "find": [
+    "blue-green algae",
+    "pink",
+    "Greater and Lesser"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.ncra.tifr.res.in/ncra/history",
+   "find": [
+    "Kalyan",
+    "1965",
+    "solar"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.lokmattimes.com/maharashtra/thanes-masunda-lake-a-1200-year-old-gem-in-the-midst-of-modern-urbanisation-a507",
+   "find": [
+    "60 lakes",
+    "36 lakes",
+    "City of Lakes"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.lokmattimes.com/maharashtra/thanes-masunda-lake-a-1200-year-old-gem-in-the-midst-of-modern-urbanisation-a507",
+   "find": [
+    "1200 years",
+    "Mahadev Talao",
+    "shrunk"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://citizenmatters.in/explainer-mumbai-rivers-water-sources-bmc/",
+   "find": [
+    "Middle Vaitarna",
+    "2014",
+    "third largest",
+    "455"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://india.mongabay.com/2018/01/mumbai-gets-a-flamingo-sanctuary-as-trade-off-for-trans-harbour-sea-link/",
+   "find": [
+    "200 other bird species",
+    "northern part",
+    "mangrove swamps"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.freepressjournal.in/amp/mumbai/thane-districts-first-planetarium-and-observatory-to-open-in-shahapur-on-april-5-boosting-astronomy-education",
+   "find": [
+    "56-seat",
+    "Shahapur",
+    "April 5",
+    "Marathi"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/",
+   "find": [
+    "16 May & 27 Jul",
+    "Thane"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://citizenmatters.in/explainer-mumbai-rivers-water-sources-bmc/",
+   "find": [
+    "Tansa",
+    "Shahapur",
+    "1886",
+    "1945",
+    "Bhatsa",
+    "2005",
+    "largest"
+   ]
+  }
+ ]
+}

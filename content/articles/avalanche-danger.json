@@ -1,0 +1,88 @@
+{
+ "headline": "Avalanche danger in Europe’s mountains, and how it is judged",
+ "about": "This map colors each mountain region by the avalanche danger that its local warning service has given for the day. Level 1, the lowest, is light green, and level 5, the highest, is dark red. The regions come from the bulletins of the European Avalanche Warning Services and cover the Alps, the Pyrenees, Scotland, Norway and a few other ranges. A region with no bulletin stays uncolored, so a blank area means there is no information, and it doesn’t mean the snow is safe.\n\nYou can move the date from two weeks back to tomorrow. That’s a good way to watch a storm load the slopes and then see the danger slowly fade. The level buttons let you show only some of the levels, for example just the high and very high regions, and if you click a region you get its level and a link to the full bulletin.\n\nA level describes a whole region, so it can’t describe one slope. Two slopes a few hundred yards apart can be very different, one swept bare by the wind and the other loaded with fresh snow. The number is also a forecast, which people going out should check against what they see on the snow. Please read the full bulletin and follow the advice of the local avalanche service and mountain rescue.",
+ "sections": [
+  {
+   "title": "Snow in Europe’s mountains",
+   "text": "Snow falls on Europe’s mountains from late autumn into spring, and how much stays on the ground depends on the height and on which side of the range you stand. The Alps are the best measured. Since 1970, stations in the Swiss Alps between about 3,600 and 8,200 feet (1,100 and 2,500 m) have seen the snow season start about 12 days later and end about 25 days earlier. The deepest snow of the winter is now about 25 percent thinner and arrives about 28 days sooner.\n\nA later study gathered the records of more than 2,000 stations in six Alpine countries and found that the losses are not the same everywhere. The southern side of the Alps, which gets less snow to begin with, lost the most.\n\nThe table shows the five levels of the European danger scale. The shares are rough figures from the warning services. Level 3 is forecast for about a third of a typical winter, yet it accounts for about half of the deaths, which is why the middle of the scale deserves as much respect as the top.",
+   "table": {
+    "head": ["Level", "Name", "Share of winter", "Share of deaths"],
+    "rows": [
+     ["1", "Low", "about 20%", "about 5%"],
+     ["2", "Moderate", "about 50%", "about 30%"],
+     ["3", "Considerable", "about 30%", "about 50%"],
+     ["4", "High", "a few days", "about 10%"],
+     ["5", "Very high", "very rarely", "not given"]
+    ],
+    "note": "European Avalanche Warning Services, Avalanche Danger Scale."
+   }
+  },
+  {
+   "title": "Avalanche history",
+   "text": "Switzerland’s worst avalanche winter of the twentieth century came in 1950 and 1951. In the four days from January 19 to 22, 1951, almost 1,000 avalanches caused damage. By the end of the winter 98 people had died in Switzerland and about 1,500 buildings were destroyed, with Vals, Andermatt and Airolo hit hardest.\n\nA second disaster came in February 1999. Storms had piled up huge amounts of snow, and for the first time since the European scale began in 1993 the top two levels stayed in force for a long stretch, including six days at very high. On February 23 a slab of snow broke loose on a hillside about 8,900 feet (2,700 m) high and ran into the middle of Galtür in Austria, far beyond the zone marked as dangerous on the hazard maps. It killed 31 people there, and a second avalanche at the nearby village of Valzur killed seven more."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Europe’s avalanche country",
+  "items": [
+   [
+    "The Swiss avalanche bulletin once came out only a few times a week.",
+    "On October 1, 1945, the Swiss snow institute took over avalanche warnings and started a weekly bulletin on the radio and in the press. Until the winter of 1996 to 1997 it still appeared just two or three mornings a week on average, and only then did it become a daily forecast."
+   ],
+   [
+    "Avalanches killed thousands of soldiers in the First World War.",
+    "Swiss researchers think that around 7,000 to 8,000 soldiers died in avalanches during the war. On December 13, 1916, warm, humid air from the Mediterranean brought heavy precipitation and raised the snow level, and countless avalanches followed across the region."
+   ],
+   [
+    "A warm wind from the south can leave a hole in the clouds.",
+    "On the north side of the Alps the air in a southerly foehn sinks and warms, and the clouds melt away. The clear strip of sky is called the foehn window, and lens-shaped clouds above the ridge are nicknamed foehn fish. At Altdorf the strongest winds of the year can reach 62 to 87 mph (100 to 140 km/h)."
+   ],
+   [
+    "Avalanche dogs have to be ready to search within five minutes.",
+    "In 2009 the Swiss Alpine Rescue service had 135 volunteer dog teams. Time matters: the service said a person found within 15 minutes has a 90 percent chance of survival, and after 30 minutes the chance falls to 30 percent."
+   ],
+   [
+    "Alpine marmots sleep through the snowy months underground.",
+    "At the end of September a marmot moves into a well-lined winter burrow, often not the one it used in summer, and goes into hibernation. It doesn’t eat or drink until it wakes, and it lives on the fat it built up earlier."
+   ],
+   [
+    "A patch of snow in Scotland has a name, and it keeps melting.",
+    "As of 2024, the Sphinx on Braeriach in the Cairngorms had vanished four summers in a row. That was only the tenth time in more than three centuries that it had melted away completely, and it vanished just three times in the twentieth century."
+   ],
+   [
+    "Some Scottish animals turn white for the winter.",
+    "Ptarmigan, a bird of the high Cairngorms, change from brown and gray feathers to white all over. Mountain hares grow white fur too, and both blend in with the snow."
+   ],
+   [
+    "Swiss snow science began in a laboratory made of snow.",
+    "Researchers built it in 1935. To avoid warm spells they moved to a wooden shed on the Weissfluhjoch, in the middle of avalanche country, and the institute opened its new home there in April 1943."
+   ],
+   [
+    "Scotland has had an avalanche forecast since 1988.",
+    "The Scottish Avalanche Project began that winter and covered two areas, Glencoe and the northern Cairngorms. Today its service lists six areas, and one of them is Torridon."
+   ],
+   [
+    "The Catalan Pyrenees had 1,073 avalanches in the winter of 2025 to 2026.",
+    "Most came in March and April, when heavy snowfalls were followed by melting, and most were small or medium in size. Catalonia’s mapping institute issues a daily bulletin for seven areas of the range."
+   ]
+  ]
+ },
+ "sources": [
+  { "title": "Avalanche Danger Scale", "publisher": "European Avalanche Warning Services", "url": "https://www.avalanches.org/avalanche-danger-scale" },
+  { "title": "Climate change: declining snowpack", "publisher": "WSL Institute for Snow and Avalanche Research SLF", "url": "https://www.slf.ch/en/news/climate-change-declining-snowpack/" },
+  { "title": "Less snow: first pan-Alpine comparison of snow depth data", "publisher": "WSL Institute for Snow and Avalanche Research SLF", "year": 2021, "url": "https://www.slf.ch/en/news/2021/03/less-snow-first-pan-alpine-comparison-of-snow-depth-data/" },
+  { "title": "The avalanche winter of 1951: a disaster unfolds", "publisher": "WSL Institute for Snow and Avalanche Research SLF", "url": "https://www.slf.ch/en/news/the-avalanche-winter-of-1951-a-disaster-unfolds/" },
+  { "title": "Avalanche winter 1999 in Switzerland", "publisher": "WSL", "url": "https://www.wsl.ch/en/news/avalanche-winter-1999-in-switzerland/" },
+  { "title": "Benchmarks: February 23 to 24, 1999, Alpine avalanches sweep through Austrian towns", "publisher": "Earth Magazine", "url": "https://www.earthmagazine.org/article/benchmarks-february-23--24-1999-alpine-avalanches-sweep-through-austrian-towns-killing/" },
+  { "title": "History of the avalanche bulletin", "publisher": "WSL Institute for Snow and Avalanche Research SLF", "url": "https://www.slf.ch/en/about-the-slf/portrait/history/origins-of-the-avalanche-bulletin/" },
+  { "title": "Deadly Wartime Weather", "publisher": "Oeschger Centre for Climate Change Research, University of Bern", "year": 2016, "url": "https://www.oeschger.unibe.ch/about_us/news__media/news_archive/2016/deadly_wartime_weather/index_eng.html" },
+  { "title": "Foehn", "publisher": "MeteoSwiss", "url": "https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/foehn.html" },
+  { "title": "On the trail of the Alps’ four-legged heroes", "publisher": "Swissinfo", "year": 2009, "url": "https://www.swissinfo.ch/eng/on-the-trail-of-the-alps--four-legged-heroes/663240" },
+  { "title": "Marmot", "publisher": "Swiss National Park", "url": "https://nationalpark.ch/en/flora-and-fauna/marmot/" },
+  { "title": "Snow patch known as U.K.’s longest-lasting has vanished for fourth straight year", "publisher": "NBC News", "year": 2024, "url": "https://www.nbcnews.com/science/rcna171272" },
+  { "title": "Winter coats", "publisher": "Forestry and Land Scotland", "url": "https://www.forestryandland.gov.scot/blog/winter-coats" },
+  { "title": "Beginnings of snow and avalanche research and the SLF", "publisher": "WSL Institute for Snow and Avalanche Research SLF", "url": "https://www.slf.ch/en/about-the-slf/portrait/history/beginnings-of-snow-and-avalanche-research-and-the-slf/" },
+  { "title": "About us: history of the service", "publisher": "Scottish Avalanche Information Service", "url": "https://www.sais.gov.uk/about-us" },
+  { "title": "The 2025-2026 winter season closes with more than a thousand avalanches in the Catalan Pyrenees", "publisher": "Cartographic and Geological Institute of Catalonia", "year": 2026, "url": "https://www.icgc.cat/en/ICGC/News/2025-2026-winter-season-closes-more-thousand-avalanches-Catalan-Pyrenees" }
+ ]
+}

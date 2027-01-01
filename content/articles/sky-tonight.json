@@ -1,0 +1,64 @@
+{
+ "headline": "Tonight's sky in your city, and where the clearest skies are",
+ "about": "This page is a list of cities. Pick one and you get a page for the night ahead there: when the sky is fully dark, what the Moon is doing, which of the five bright planets you can see and at what hour, and which meteor showers are coming up. Every number is worked out from the positions of the Sun, Moon and planets, so it is exact for that city.\n\nThose positions know nothing about the weather, though. A planet can be perfectly placed and still be hidden behind a blanket of cloud. That is why Earthdar also has a stargazing forecast map. It takes the forecast for cloud and moisture, adds the Moon and the darkness, and turns them into a score from 0 to 100 for every place, where clear, dry air and a dim Moon score high. You can slide the timeline forward to see how the night changes, and click a place to read its score.\n\nA forecast of cloud is one of the harder things for a computer to get right. It can miss the exact edge of a cloud bank by many miles, and a gap that looks wide at dusk can close within an hour. If the score is only fair, it is still worth stepping outside for a look. The rest of this page is about the other half of the story, which is the climate that decides how many clear nights a place gets in a year.",
+ "sections": [
+  {
+   "title": "Clouds and clear skies around the world",
+   "text": "Clouds matter to a stargazer more than anything else, and the table shows how much they differ from one place to the next. Phoenix has the clearest sky of the four, with only 17 percent of it covered in June. London never drops below 68 percent, so a clear night there is a small gift in any month. Mumbai has a quarter of its sky covered from February to April and then nearly all of it in July, because the summer monsoon brings most of the city's rain between early June and mid September.\n\nThe table also shows Las Palmas, on the island of Gran Canaria, where about six tenths of the sky is cloudy for most of the year. Yet on the nearby island of Tenerife the Teide Observatory stands high enough to be above a layer the astronomers call the sea of clouds. Height is the usual way to escape the weather, and it is the reason that so many observatories are built on mountains and volcanoes.",
+   "table": {
+    "head": ["Month", "Phoenix", "Las Palmas", "Mumbai", "London"],
+    "rows": [
+     ["January", "40%", "58%", "29%", "75%"],
+     ["February", "40%", "58%", "24%", "75%"],
+     ["March", "34%", "59%", "24%", "73%"],
+     ["April", "28%", "58%", "26%", "68%"],
+     ["May", "22%", "59%", "32%", "71%"],
+     ["June", "17%", "57%", "77%", "72%"],
+     ["July", "43%", "66%", "92%", "69%"],
+     ["August", "38%", "57%", "88%", "72%"],
+     ["September", "25%", "44%", "71%", "68%"],
+     ["October", "24%", "51%", "44%", "73%"],
+     ["November", "32%", "61%", "29%", "75%"],
+     ["December", "41%", "59%", "32%", "76%"]
+    ],
+    "note": "Share of the sky covered by cloud, day and night, averaged over 2001 to 2025 from NASA satellite data."
+   }
+  },
+  {
+   "title": "How astronomers learned to look for clear skies",
+   "text": "In 1856 the astronomer Charles Piazzi Smyth took his instruments up the mountains of Tenerife, and he is credited with starting the modern habit of placing telescopes at high altitude for better viewing.\n\nMore than a century later the same islands became a major center. In 1971 astronomers included La Palma on a list of ocean islands that might make good sites, and in July 1972 a team of site testers made the first observations from the peak of Roque de los Muchachos. On May 26, 1979 a treaty was signed that let Denmark, Sweden and Britain build telescopes there, in return for 20 percent of the observing time for Spain."
+  }
+ ],
+ "facts": {
+  "title": "10 sky and weather facts from around the world",
+  "items": [
+   ["Starlight alone can cast a shadow in Chile.", "At ESO's La Silla Observatory, 7,900 feet (2,400 m) up on the edge of the Atacama Desert, the Milky Way is bright enough on a clear, moonless night to throw your shadow on the ground."],
+   ["A telescope in Ladakh sits at 14,800 feet.", "The Indian Astronomical Observatory at Hanle stands in a cold, dry desert. Its cloudless skies and very little water vapor make it one of the best sites in the world, and its 2-meter telescope is run from a campus in Hosakote over a satellite link."],
+   ["Villagers near Hanle became astronomy guides.", "In December 2022 an area about 14 miles (22 km) in radius around the observatory was declared India's first dark sky reserve. Twenty-four local people were trained as Astronomy Ambassadors, and each was given an 8-inch telescope."],
+   ["No observatory can ever be perfectly dark.", "The upper air gives off a faint red and green glow called airglow. ESO says this is why not even a site in the Chilean desert can be completely dark, although its sites come close."],
+   ["Dung beetles steer by the Milky Way.", "Experiments under a planetarium sky, reported in 2013, showed that beetles use the band of light from our galaxy to roll their dung balls in a straight line. Their eyes are too weak to pick out individual constellations."],
+   ["Planets twinkle far less than stars.", "Starlight wobbles as it crosses miles of churning air, and a star is so small a point that it flickers. A planet shows a tiny disc, so the flickers from its different parts average out."],
+   ["One telescope design stands in both hemispheres.", "The Gemini Observatory has a telescope on Mauna Kea in Hawaii at 13,800 feet (4,213 m) and another on Cerro Pachon in Chile at 8,900 feet (2,722 m), one in each half of the world."],
+   ["Flagstaff was picked for its cloudless nights.", "Percival Lowell chose Flagstaff in 1894 for its dry, cloudless air. On October 24, 2001 the city became the first to be named an International Dark-Sky City."],
+   ["The green flash is real, and it lasts a second or two.", "At sunrise or sunset the top of the Sun can change color suddenly, usually to green or blue. It is caused by the air bending sunlight, and at moderate latitudes it is over almost as soon as you see it."],
+   ["Sahara dust crossed the Atlantic in June 2020.", "NASA satellites followed a huge plume from the coast of West Africa over the ocean and the Caribbean, then through the Gulf of Mexico. Dust in the air scatters sunlight and lowers visibility."]
+  ]
+ },
+ "sources": [
+  {"title": "Paranal and La Silla: La Silla Observatory", "publisher": "European Southern Observatory", "url": "https://www.eso.org/public/teles-instr/lasilla/"},
+  {"title": "Indian Astronomical Observatory, Hanle", "publisher": "Indian Institute of Astrophysics", "url": "https://www.iiap.res.in/centers/iao/"},
+  {"title": "Hanle Dark Sky Reserve", "publisher": "Indian Institute of Astrophysics", "url": "https://www.iiap.res.in/outreach/hdsr/about/"},
+  {"title": "Picture of the week: airglow at Paranal", "publisher": "European Southern Observatory", "url": "http://www.eso.org/public/images/potw1638a/"},
+  {"title": "Dung beetles follow the Milky Way", "publisher": "Wits University, via ScienceDaily", "year": 2013, "url": "https://www.sciencedaily.com/releases/2013/01/130124123203.htm"},
+  {"title": "Why do stars twinkle?", "publisher": "Scientific American", "year": 2005, "url": "https://www.scientificamerican.com/article/why-do-stars-twinkle/"},
+  {"title": "The Sites", "publisher": "Gemini Observatory", "url": "https://www.gemini.edu/observing/telescopes-and-sites/sites"},
+  {"title": "Flagstaff's battle for dark skies", "publisher": "Flagstaff Dark Skies Coalition", "url": "http://www.flagstaffdarkskies.org/international-dark-sky-city/flagstaffs-battle-for-dark-skies/"},
+  {"title": "A green flash page", "publisher": "Andrew Young, San Diego State University", "url": "http://mintaka.sdsu.edu/GF/index.html"},
+  {"title": "Saharan dust aerosol blanket", "publisher": "NASA", "year": 2020, "url": "http://www.nasa.gov/feature/goddard/2020/nasa-noaa-s-suomi-npp-satellite-analyzes-saharan-dust-aerosol-blanket"},
+  {"title": "Observatorios de Canarias", "publisher": "Instituto de Astrofisica de Canarias", "url": "https://www.iac.es/en/observatorios-de-canarias"},
+  {"title": "Chronology of the Isaac Newton Group", "publisher": "Isaac Newton Group of Telescopes", "url": "https://www.ing.iac.es/PR/chronology.html"},
+  {"title": "Charles Piazzi Smyth", "publisher": "Astronomy Edinburgh", "url": "http://www.astronomyedinburgh.org/publications/booklet/"},
+  {"title": "The Mumbai Pages: monsoon rainfall", "publisher": "Tata Institute of Fundamental Research", "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html"},
+  {"title": "POWER data methodology", "publisher": "NASA", "url": "https://power.larc.nasa.gov/docs/methodology/"}
+ ]
+}

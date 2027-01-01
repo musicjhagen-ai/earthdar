@@ -1,0 +1,161 @@
+{
+ "headline": "Europe from space: dust, fog, snow and the Meteosat story",
+ "about": "This map shows Europe and Africa as seen by the Meteosat and MTG weather satellites. They hover about 22,000 miles (36,000 km) above the equator and stay over the same spot, so the pictures keep coming without a gap. Use the tabs to switch between natural color, infrared, dust, fog, air mass and storms. If you press play, you see the last four hours as a loop, and the first time you do it the loop can take a moment to load.\n\nEach tab is a different way of looking at the same sky. Natural color is the closest to what your eyes would see. Infrared works at night, because it picks up the heat given off by the clouds and the ground. The dust tab is made to make Saharan dust stand out from ordinary cloud, and the fog tab does the same for low cloud and fog.\n\nA satellite can only see what is on top. Thick high cloud can hide fog underneath, and thin high cloud can be mistaken for dust. Places far in the north are seen at a slant, so they look stretched. If the weather is dangerous where you are, please follow the warnings of your national weather service.",
+ "sections": [
+  {
+   "title": "Sun and cloud across Europe",
+   "text": "Satellites have measured clouds over Europe since 1983, and the record shows a clear drift toward less cloud. In 2022 Europe had its highest sunshine total in those 40 years, about 130 hours more than average, and its second-lowest cloud cover. Cloud was as much as 16 percent below average in some places, including the Alps and southern Italy.\n\nThe year 2024 went the other way in the west. Parts of France had up to 350 hours less sunshine than average, while areas of the Balkans had up to about 350 hours more.\n\nThe table shows how far ahead the south is. Seville gets about four times as much sun as Berlin in January, and even in July the gap is large. Cities in the middle of the continent sit in between, with bright summers and dim winters.",
+   "table": {
+    "head": [
+     "City",
+     "Jan",
+     "Apr",
+     "Jul",
+     "Oct"
+    ],
+    "rows": [
+     [
+      "Seville",
+      "202",
+      "270",
+      "388",
+      "244"
+     ],
+     [
+      "Paris",
+      "59",
+      "177",
+      "222",
+      "118"
+     ],
+     [
+      "Berlin",
+      "51",
+      "192",
+      "237",
+      "115"
+     ],
+     [
+      "Vienna",
+      "70",
+      "217",
+      "274",
+      "130"
+     ],
+     [
+      "Geneva",
+      "61",
+      "187",
+      "269",
+      "116"
+     ]
+    ],
+    "note": "Hours of sunshine in the month, long-term averages from weather stations."
+   }
+  },
+  {
+   "title": "Europe’s view from orbit",
+   "text": "Europe’s first weather satellite, Meteosat-1, was launched from Florida on November 23, 1977. It reached its working orbit two weeks later and sent back its first picture on December 9. It began as a French project and grew into a European one, and an ESA office in Toulouse was set up to develop and guide it.\n\nIn March 2022 satellites and computer forecasts followed an enormous cloud of Saharan dust. By the morning of March 15 it covered most of Spain and the southeast of France, and forecasts showed its remnants reaching as far as Finland. Measurements at several stations in Spain showed the highest dust levels on record, and in Andalusia the hourly peaks for the day ranged from 194 to 3,782 micrograms per cubic meter."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about Europe from space",
+  "items": [
+   [
+    "The new satellite sees more colors of light than the old one.",
+    "The Flexible Combined Imager on the MTG satellite has 16 channels, compared with 12 on the earlier Meteosat. It delivers a full picture of the Earth every 10 minutes, while Meteosat-1 needed 30 minutes."
+   ],
+   [
+    "Haze can make Italian fog last longer.",
+    "The Po Valley holds over 16 million people, and NASA calls it one of Italy’s foggiest and haziest regions. A study found that fog with a lot of tiny airborne particles lasted up to three hours longer than fog without them."
+   ],
+   [
+    "Blooms in the Baltic Sea have been swirling for thousands of years.",
+    "Cyanobacteria bloom in late summer almost every year, and sediment cores show that they have done so for thousands of years. In 2019 the blooms covered as much as 200,000 square kilometers (77,000 square miles), slightly less than half the size of Sweden."
+   ],
+   [
+    "Airplane trails almost vanished over Europe in April 2020.",
+    "European air traffic fell by almost 90 percent, and German researchers used a Meteosat image from April 16 to show that the number of contrails dropped to about one tenth of normal."
+   ],
+   [
+    "Much of Europe had fewer snow days than usual in 2024.",
+    "The exception was northern Europe in winter. Snow matters to more than skiers, because its melt in spring and summer is an important source of water for many European rivers."
+   ],
+   [
+    "Saharan dust travels a long way from the desert.",
+    "In 2022 the first dust events of the year crossed the Canary Islands and went as far north as Iceland. On March 3 another stream passed Cape Verde and headed across the Atlantic toward the Caribbean and South America."
+   ],
+   [
+    "Meteosat-1 was the first geostationary satellite to watch water vapor.",
+    "Its water vapor channel let forecasters follow the motion of moisture in the air, which was new for a satellite at that height."
+   ],
+   [
+    "Atlantic hurricanes show up on European satellite pictures early.",
+    "They appear on Meteosat images long before they interact with land, and data from space help to predict their tracks."
+   ],
+   [
+    "Forecasters once worked with kites and balloons.",
+    "Before weather satellites they relied on reports from land, ships and buoys, plus balloon-borne instruments, kites and aircraft. Satellites added a huge amount of new information, and together with computer models they made forecasts reliable for longer."
+   ],
+   [
+    "Forecasters can find the wind by watching clouds move.",
+    "Seeing the whole disc of the Earth lets them work out wind speed and direction from the movement of clouds. It also shows weather systems while they are still developing."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Clouds and sunshine duration, European State of the Climate 2022",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2022,
+   "url": "https://climate.copernicus.eu/esotc/2022/clouds-and-sunshine-duration"
+  },
+  {
+   "title": "Clouds and sunshine, European State of the Climate 2024",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2024,
+   "url": "https://climate.copernicus.eu/esotc/2024/clouds-and-sunshine"
+  },
+  {
+   "title": "Forty years of Meteosat",
+   "publisher": "European Space Agency",
+   "year": 2017,
+   "url": "https://www.esa.int/articles/forty-years-of-meteosat"
+  },
+  {
+   "title": "Historic Saharan dust episode in western Europe",
+   "publisher": "Copernicus Atmosphere Monitoring Service",
+   "year": 2022,
+   "url": "https://atmosphere.copernicus.eu/saharan-dust-heads-north-cams-tracks-its-progress"
+  },
+  {
+   "title": "Flexible Combined Imager",
+   "publisher": "European Space Agency",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/Meteorological_missions/meteosat_third_generation/Flexible_Combined_Imager"
+  },
+  {
+   "title": "A hazy, foggy day in Italy’s Po Valley",
+   "publisher": "NASA Earth Observatory",
+   "year": 2024,
+   "url": "https://earthobservatory.nasa.gov/images/153599/a-hazy-foggy-day-in-italys-po-valley"
+  },
+  {
+   "title": "Beguiling bloom in the Baltic Sea",
+   "publisher": "NASA Earth Observatory",
+   "year": 2020,
+   "url": "https://earthobservatory.nasa.gov/images/147135/beguiling-bloom-in-the-baltic-sea"
+  },
+  {
+   "title": "Up to 90 percent fewer condensation trails due to reduced air traffic over Europe",
+   "publisher": "German Aerospace Center (DLR)",
+   "year": 2020,
+   "url": "https://www.dlr.de/en/latest/news/2020/02/20200520_fewer-condensation-trails-due-to-reduced-air-traffic"
+  },
+  {
+   "title": "Snow and glaciers, European State of the Climate 2024",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2024,
+   "url": "https://climate.copernicus.eu/esotc/2024/snow-and-glaciers"
+  }
+ ]
+}

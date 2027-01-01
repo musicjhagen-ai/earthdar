@@ -1,0 +1,125 @@
+{
+ "headline": "Thane after dark: planets, the Moon and the cloud forecast",
+ "about": "If you are planning a night with a telescope or just a walk outside to look up, start with the cloud. The card above lists what is in the sky over Thane tonight, including the Moon, the planets that are up and the hours when the sky is fully dark. The map beneath it shades the region by how good stargazing should be, taking in the expected cloud, how far the Sun is below the horizon and how bright the Moon is.\n\nThe cloud numbers on this page come from the weather station at Santacruz in Mumbai, about 9 miles (15 km) away, which is the closest long record. They show a year with two very different halves. From November through April the sky is clear more often than not, with average cloud cover between 24 and 32 percent. From June through September the average jumps to between 71 and 92 percent, and July is the worst at 92 percent. If you want a good look at Jupiter or Saturn, the winter months give you the best odds by far.\n\nThane's lights also limit what you can see. The glow of the streets hides faint objects, so the Milky Way needs a darker place outside the city and a clear night with no Moon.\n\nThe map is a forecast and it can miss thin cloud or haze near the ground. Look up before you carry the telescope outside.",
+ "sections": [
+  {
+   "title": "Thane's climate",
+   "text": "Thane has the same warm, wet-and-dry year as the rest of the Mumbai region. Afternoons in the coolest months still reach about 88°F (31.2°C) in January, and the hottest afternoons come in May and November, at about 93°F (33.7°C and 34.1°C). Nights stay mild, falling to about 62°F (16.9°C) in January and staying near 80°F (27°C) in May.\n\nBetween December and April the city is close to rainless. Then the monsoon arrives and gives Thane most of its year in a few weeks, roughly 20 inches (526 mm) in June and a huge 36 inches (920 mm) in July. Rain stays heavy in August and September and is mostly over by the end of October, when the total drops to about 3.6 inches (91 mm). Most of this rain falls between early June and mid September, so the clear weeks of winter are the time to plan an evening outdoors.",
+   "table": {
+    "city": "thane",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Thane district catches a great deal of monsoon rain, and much of the history of its weather is about storing that rain or coping with it. Work began on Tansa lake at Shahapur in 1886 to give Mumbai a water supply, and it was completed in four stages by 1945. In 2005 the much larger Bhatsa dam was finished on the Bhatsa and Chorana rivers, and it is now the biggest of the seven lakes that supply Mumbai.\n\nHeavy rain can also overwhelm the district. On July 26 and 27, 2019, rain swelled the Ulhas River, and the Mahalaxmi Express from Mumbai to Kolhapur stopped in floodwater near Vangani. It stayed there for more than 17 hours, until Navy, Army, Air Force and disaster-response teams brought all 1,050 passengers out by helicopter and boat on July 27."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Thane",
+  "items": [
+   [
+    "A record crowd of flamingos came to Thane's creek in 2021 and 2022.",
+    "About 133,000 of the birds were counted in the Thane and Navi Mumbai wetlands that season. They crowd the mudflats between November and May, after the monsoon has filled the wetlands."
+   ],
+   [
+    "A bridge led to a flamingo sanctuary.",
+    "Maharashtra notified the Thane Creek Flamingo Sanctuary in 2015 as a trade for the sea link that crosses the mudflats. It covers 1,690 hectares (about 6.5 square miles), more than half of it mangroves, and it has since been given Ramsar status as a wetland of international importance."
+   ],
+   [
+    "The color of a flamingo comes from its food.",
+    "Thane Creek's birds feed on blue-green algae, and the algae are the reason the birds are pink. Greater and lesser flamingos both use the creek."
+   ],
+   [
+    "India's first radio telescope was built at Kalyan, in Thane district.",
+    "The Tata Institute set it up in 1965, mainly to study the Sun at meter wavelengths. It was a first step toward the much larger telescopes that Indian astronomers run today."
+   ],
+   [
+    "Thane was once known as the City of Lakes.",
+    "The city is said to have had more than 60 lakes. Today only 36 remain inside the municipal area, and most of the old ones have been filled in or built over."
+   ],
+   [
+    "The lake at the heart of Thane may be 1,200 years old.",
+    "Masunda Lake, also called Mahadev Talao, has shrunk a great deal as the city grew around it. It is still one of the best-known places to sit by the water."
+   ],
+   [
+    "A third big lake for Mumbai was built in Thane district in 2014.",
+    "Middle Vaitarna is the newest of Mumbai's seven lakes and the third largest dam in Maharashtra. It supplies 455 million liters (120 million gallons) a day."
+   ],
+   [
+    "The creek is home to up to 200 other kinds of birds.",
+    "Besides greater and lesser flamingos, the northern part of Thane Creek and its mangrove swamps draws as many as 200 other bird species."
+   ],
+   [
+    "The district is getting its first planetarium.",
+    "A dome with 56 seats and four telescopes, from 6 to 16 inches wide, was due to open at Shahapur in April 2026. It was built by two brothers who wanted to teach the night sky in Marathi, Hindi and English."
+   ],
+   [
+    "Thane's shadows vanish at midday in the middle of May.",
+    "Around May 16 and again around July 27, the noon Sun is straight overhead in Thane, so tall poles have almost no shadow. The July date usually falls in cloud."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Monsoon Rainfall",
+   "publisher": "Tata Institute of Fundamental Research, Bombay/Mumbai pages",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html"
+  },
+  {
+   "title": "The great Indian train rescue",
+   "publisher": "The Pioneer",
+   "year": 2019,
+   "url": "https://dailypioneer.com/2019/page1/the-great-indian-train-rescue.html"
+  },
+  {
+   "title": "Record 1.33 lakh flamingos flock to Navi Mumbai wetlands",
+   "publisher": "The Pioneer",
+   "year": 2022,
+   "url": "https://www.dailypioneer.com/2022/pioneer-exclusive/record-1-33-lakh-flamingos-flock-to-navi-mumbai-wetlands.html"
+  },
+  {
+   "title": "Mumbai gets a flamingo sanctuary as trade-off for trans-harbour sea-link",
+   "publisher": "Mongabay India",
+   "year": 2018,
+   "url": "https://india.mongabay.com/2018/01/mumbai-gets-a-flamingo-sanctuary-as-trade-off-for-trans-harbour-sea-link/"
+  },
+  {
+   "title": "Mumbai's Thane Creek Flamingo Sanctuary Gets Ramsar Tag",
+   "publisher": "Outlook Traveller",
+   "year": 2022,
+   "url": "https://www.outlooktraveller.com/experiences/nature/mumbais-thane-creek-gets-ramsar-tag"
+  },
+  {
+   "title": "Thane's Masunda Lake: A 1200-Year-Old Gem in the Midst of Modern Urbanisation",
+   "publisher": "Lokmat Times",
+   "url": "https://www.lokmattimes.com/maharashtra/thanes-masunda-lake-a-1200-year-old-gem-in-the-midst-of-modern-urbanisation-a507"
+  },
+  {
+   "title": "Explainer: Where does Mumbai get its water from?",
+   "publisher": "Citizen Matters",
+   "url": "https://citizenmatters.in/explainer-mumbai-rivers-water-sources-bmc/"
+  },
+  {
+   "title": "Thane District's First Planetarium And Observatory To Open In Shahapur On April 5",
+   "publisher": "Free Press Journal",
+   "year": 2026,
+   "url": "https://www.freepressjournal.in/amp/mumbai/thane-districts-first-planetarium-and-observatory-to-open-in-shahapur-on-april-5-boosting-astronomy-education"
+  },
+  {
+   "title": "Zero Shadow Day",
+   "publisher": "Astronomical Society of India, Public Outreach and Education Committee",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/"
+  },
+  {
+   "title": "History of the National Centre for Radio Astrophysics",
+   "publisher": "NCRA, Tata Institute of Fundamental Research",
+   "url": "https://www.ncra.tifr.res.in/ncra/history"
+  }
+ ]
+}

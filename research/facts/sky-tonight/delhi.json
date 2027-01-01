@@ -1,0 +1,119 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://www.tribuneindia.com/news/nation/at-23-degrees-delhi-records-lowest-temperature-in-may-since-1951-255757/amp",
+   "find": [
+    "23.8",
+    "119.3",
+    "Tauktae",
+    "1951"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.downtoearth.org.in/natural-disasters/yamuna-claims-back-delhi-river-inundated-city-with-less-water-than-previous-flood-years-here-is-why-90644",
+   "find": [
+    "208.66",
+    "207.49",
+    "1978"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.tribuneindia.com/news/india/delhi-burns-at-52-9%C2%B0c-626025",
+   "find": [
+    "52.9",
+    "Mungeshpur",
+    "sensor",
+    "46.8"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.newslaundry.com/2026/12/10/what-is-threatening-delhis-winter-refuge-for-migratory-birds",
+   "find": [
+    "300",
+    "nilgai",
+    "hare",
+    "Siberia"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://artsandculture.google.com/story/bAUhUiZGvdm5Lw",
+   "find": [
+    "1724",
+    "13",
+    "Misra",
+    "Samrat"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://science.nasa.gov/earth/earth-observatory/fog-blankets-the-indo-gangetic-plain-152337",
+   "find": [
+    "radiation fog",
+    "Islamabad",
+    "Dhaka",
+    "Rohtak"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.freepressjournal.in/amp/india/delhi-and-mumbai-records-monsoon-on-same-day-for-first-time-in-62-years",
+   "find": [
+    "25th June 2023",
+    "62 years",
+    "1961"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.businesstoday.in/india/story/delhi-monsoon-2026-skymet-says-onset-may-miss-june-27-pre-monsoon-rain-to-continue-537701-2026-06-18",
+   "find": [
+    "1987",
+    "July 26",
+    "July 13"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.sahapedia.org/yamuna-biodiversity-park-overview",
+   "find": [
+    "37",
+    "196",
+    "2014",
+    "Wazirabad"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://science.nasa.gov/earth/earth-observatory/a-hazy-november-in-northern-india-152101",
+   "find": [
+    "November 20, 2023",
+    "300",
+    "micrograms"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://etvbharat.com/english/state/delhi/delhiites-shiver-as-city-records-coldest-december-day-in-119-years/na20191231084044796",
+   "find": [
+    "9.4",
+    "11.3",
+    "1997",
+    "20.8"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.newslaundry.com/2026/12/10/what-is-threatening-delhis-winter-refuge-for-migratory-birds",
+   "find": [
+    "1874",
+    "irrigation",
+    "mudflats"
+   ]
+  }
+ ]
+}

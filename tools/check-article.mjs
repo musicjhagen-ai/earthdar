@@ -6,7 +6,7 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../content/
 let slugs = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 if (!slugs.length) slugs = fs.readdirSync(dir, { recursive: true }).map((f) => String(f).replace(/\\/g, "/")).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
-const STYLE = [[/—/, "em dash"], [/<\w|\*\*|\[\d|\]\(|^## /m, "markup or citation"], [/\b(?:actual|actually|really|truly)\b/i, "actually/really"], [/\b(?:isn't|aren't|not) (?:just|only|merely|simply)\b/i, "not just X"],
+const STYLE = [[/—/, "em dash"], [/<\w|\*\*|\[\d|\]\(|^## /m, "markup or citation"], [/\b(?:actual|actually|really|truly)\b/i, "actually/really"], [/\b(?:lakhs?|crores?|cusecs?)\b/i, "word an American reader may not know"], [/\b(?:grey|colou?r(?<=colour)|metres?|kilometres?|litres?|harbour)\b/, "British spelling"], [/\b(?:isn't|aren't|not) (?:just|only|merely|simply)\b/i, "not just X"],
   [/\b(?:it|this|that)(?:'s| is) not [^.,;]{2,50}[,;] (?:it|this)(?:'s| is)\b/i, "not X, it's Y"], [/\b(?:each|every) \w+ (?:has|gets|carries) its own\b/i, "each X has its own Y"], [/\b(?:why|what|how) [^.?]{1,40}\bmatters?\b/i, "why X matters"], [/in today's|delve|tapestry|testament to|game.chang/i, "stock phrase"]];
 let bad = 0;
 for (const slug of slugs) {

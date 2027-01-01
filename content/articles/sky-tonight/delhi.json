@@ -1,0 +1,134 @@
+{
+ "headline": "Delhi's night sky, and what fog and haze do to it",
+ "about": "This page lists the Sun, Moon and planets for Delhi tonight, and the map below it forecasts how good the sky will be for looking up. The forecast adds together the expected cloud, the moisture in the air, the brightness of the Moon and how dark the sky gets after sunset. A high score means a clear, dry, dark sky, and the score drops on nights when any one of those is poor.\n\nDelhi is a hard place to read the sky, because the air here often holds more than cloud. In the cooler months smoke, dust and city pollution sit close to the ground and blur the stars, and in December and January fog can settle over the whole city before dawn. The forecast counts cloud and moisture, so it can call a night fairly good while the sky still looks milky. If the map says clear and you see haze, believe your eyes.\n\nThe best stretch of the year is October and November, when the cloud cover averages only 15 to 18 percent. The summer monsoon months of July and August are the cloudiest. Planets and the Moon are bright enough to find even through city haze, so they make the easiest targets for anyone starting out.",
+ "sections": [
+  {
+   "title": "Delhi's climate",
+   "text": "Delhi is far from any coast, so its year swings a long way between hot and cold. January afternoons average only 66°F (19°C), and the nights drop to about 48°F (8.7°C). By May the afternoons reach about 105°F (40.7°C), and the heat lasts into June before the rains arrive.\n\nThe rain comes mostly in three months. July and August each bring about 7.6 to 7.8 inches (194 to 197 mm), and September adds about 4.7 inches (119 mm). Together with the other months, that makes roughly 27.5 inches (698 mm) in a year, and close to three quarters of it falls from July to September.\n\nFor anyone who wants to look at the sky, the cloud numbers tell the story. October and November are the clearest months, with average cloud cover of 15 and 18 percent. Cloud climbs to 75 percent in July, when the monsoon is at full strength. Winter has thinner cloud than summer, but December and January bring fog at dawn that can hide the sky for hours.",
+   "table": {
+    "city": "delhi",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "In May 2021 Delhi had one of its strangest days. On May 19 the high at the Safdarjung observatory reached only 75°F (23.8°C), the lowest May high since 1951. The cause was what remained of Cyclone Tauktae, which met a western disturbance, and in the 24 hours to the next morning 4.7 inches (119.3 mm) of rain fell, a new May record that broke one of 60 mm from 1976.\n\nTwo summers later the Yamuna River did something it had not done in 45 years. In July 2023 its water level at Delhi reached 208.66 meters above sea level, 1.17 meters higher than the old record of 207.49 meters from 1978, and parts of the city were flooded."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Delhi",
+  "items": [
+   [
+    "Delhi's hottest reading ever, 127°F (52.9°C), comes with a doubt.",
+    "The Mungeshpur station logged it on May 29, 2024. The Met Department called it an outlier, said a sensor error or a local factor could explain it, and checked the equipment. The main station at Safdarjung read 116°F (46.8°C) the same day."
+   ],
+   [
+    "A wetland at the edge of the capital has more than 300 bird species on record.",
+    "Okhla Bird Sanctuary on the Yamuna also has about 200 kinds of plants. Its mammals include nilgai, mongoose, jackal and the black-necked hare, and birds from Siberia and Central Asia arrive every winter."
+   ],
+   [
+    "Delhi's Jantar Mantar is a set of 13 stone instruments for watching the sky.",
+    "Maharaja Jai Singh II of Jaipur finished it in 1724. One of them, the Samrat Yantra, works as a large sundial, and the Misra Yantra is used to find the shortest and longest days of the year."
+   ],
+   [
+    "City heat punched holes in a fog that stretched from Islamabad to Dhaka.",
+    "A NASA satellite photo from January 15, 2024 shows fog over the whole Indo-Gangetic Plain, with clear patches over the warm areas around Delhi, Agra, Meerut and Rohtak. Most dense fog there is radiation fog, which forms on cool, calm, moist nights."
+   ],
+   [
+    "Delhi and Mumbai got the monsoon on the same day in 2023.",
+    "The Met Department declared it on June 25, and it had not happened on one day for 62 years, since June 21, 1961. Delhi's rains arrived two days ahead of the normal date."
+   ],
+   [
+    "The monsoon reached Delhi on July 26 in its latest year on Skymet's list.",
+    "Skymet names 1987 as the most delayed onset. The second-latest was July 13, 2021. Onset is normally within five days of the usual date, so those years stand out."
+   ],
+   [
+    "Birds at the Yamuna Biodiversity Park grew from 37 species to 196 in twelve years.",
+    "The counts were made in 2002 and 2014. The first phase covers 157 acres of floodplain near Wazirabad, and the park's overview says about 5,000 migratory birds arrive there each year."
+   ],
+   [
+    "On November 20, 2023, a NASA satellite photographed the haze that covers Delhi each fall.",
+    "NASA says the smog mixes crop fire smoke, traffic and factory fumes, cooking and heating fires, and dust, held near the ground by the weather. Ground monitors often read above 300 micrograms per cubic meter, and the World Health Organization's guideline is 15."
+   ],
+   [
+    "December 30, 2019 was Delhi's coldest December day since records began in 1901.",
+    "The high at Safdarjung was only 49°F (9.4°C), far under the normal of about 69°F (20.8°C). The old low for a December high was 52°F (11.3°C) on December 28, 1997. Weeks of icy wind and fog over the northern plains caused the chill."
+   ],
+   [
+    "A barrage built in 1874 decides how much water the Okhla birds get.",
+    "The sanctuary's land belongs to the irrigation department. Experts say a seasonal drop in water leaves mudflats that waterbirds use, but drying too much or poor flow and quality can hurt the wetland."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Delhi burns at 52.9°C",
+   "publisher": "The Tribune",
+   "year": 2024,
+   "url": "https://www.tribuneindia.com/news/india/delhi-burns-at-52-9%C2%B0c-626025"
+  },
+  {
+   "title": "Innovations in architectural astronomy: the Jantar Mantar observatory",
+   "publisher": "Google Arts and Culture",
+   "url": "https://artsandculture.google.com/story/bAUhUiZGvdm5Lw"
+  },
+  {
+   "title": "Fog blankets the Indo-Gangetic Plain",
+   "publisher": "NASA Earth Observatory",
+   "year": 2024,
+   "url": "https://science.nasa.gov/earth/earth-observatory/fog-blankets-the-indo-gangetic-plain-152337"
+  },
+  {
+   "title": "Delhi and Mumbai record monsoon on same day for first time in 62 years",
+   "publisher": "Free Press Journal",
+   "year": 2023,
+   "url": "https://www.freepressjournal.in/amp/india/delhi-and-mumbai-records-monsoon-on-same-day-for-first-time-in-62-years"
+  },
+  {
+   "title": "Delhi monsoon 2026: Skymet says onset may miss June 27",
+   "publisher": "Business Today",
+   "year": 2026,
+   "url": "https://www.businesstoday.in/india/story/delhi-monsoon-2026-skymet-says-onset-may-miss-june-27-pre-monsoon-rain-to-continue-537701-2026-06-18"
+  },
+  {
+   "title": "Yamuna Biodiversity Park: An Overview",
+   "publisher": "Sahapedia",
+   "url": "https://www.sahapedia.org/yamuna-biodiversity-park-overview"
+  },
+  {
+   "title": "A hazy November in northern India",
+   "publisher": "NASA Earth Observatory",
+   "year": 2023,
+   "url": "https://science.nasa.gov/earth/earth-observatory/a-hazy-november-in-northern-india-152101"
+  },
+  {
+   "title": "Delhiites shiver as city records coldest December day in 119 years",
+   "publisher": "ETV Bharat",
+   "year": 2019,
+   "url": "https://etvbharat.com/english/state/delhi/delhiites-shiver-as-city-records-coldest-december-day-in-119-years/na20191231084044796"
+  },
+  {
+   "title": "What is threatening Delhi's winter refuge for migratory birds?",
+   "publisher": "Newslaundry",
+   "year": 2026,
+   "url": "https://www.newslaundry.com/2026/12/10/what-is-threatening-delhis-winter-refuge-for-migratory-birds"
+  },
+  {
+   "title": "At 23 degrees, Delhi records lowest temperature in May since 1951",
+   "publisher": "The Tribune",
+   "year": 2021,
+   "url": "https://www.tribuneindia.com/news/nation/at-23-degrees-delhi-records-lowest-temperature-in-may-since-1951-255757/amp"
+  },
+  {
+   "title": "Yamuna claims back Delhi: river inundated city with less water than previous flood years",
+   "publisher": "Down To Earth",
+   "year": 2023,
+   "url": "https://www.downtoearth.org.in/natural-disasters/yamuna-claims-back-delhi-river-inundated-city-with-less-water-than-previous-flood-years-here-is-why-90644"
+  }
+ ]
+}

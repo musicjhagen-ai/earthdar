@@ -24,6 +24,8 @@ For the page `/x` write `content/articles/x.json`; for `/sky-tonight/mumbai` wri
 ## Facts
 - A fact goes in only after you have opened a page that states it. Never from memory. No source, no fact.
 - Good sources: national weather services, WMO, NOAA, NASA, universities, journals, museums, UNESCO, national parks, Britannica, big newspapers. Not Wikipedia (open the page it cites), not travel blogs, not content farms. The checker must be able to open the page; if it cannot, find another source.
+- Five-year test: a fact must still be interesting in five years to a reader far away. An ordinary reading from last month's news (this week's high, a dam at 97 percent, a cold morning) fails. A record, a species, a wind with a name, a scientist, a place shaped by its climate passes. At most two facts on a page come from news of the last two years.
+- Words an American reader may not know are turned into plain ones: lakh = 100,000, crore = 10 million, cusec = cubic feet per second.
 - Mix them: records, strange weather, animals and plants that live there because of the climate, the sea, people who studied the weather, how people live with it. At most 3 records in the 10.
 - Be careful with "only", "first", "largest", "most": use them only when the source says so and no newer source disagrees. "only lives here" claims are often out of date.
 - A record gets its date and place. If a fact could change soon, say "as of 2026".

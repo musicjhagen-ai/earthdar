@@ -1,0 +1,113 @@
+{
+ "headline": "Jaipur's sky tonight, and the months when it is clear",
+ "about": "The Sun, Moon and planets for Jaipur tonight are listed above, and the map gives a stargazing score for the sky. Each score blends the expected cloud, the moisture in the air, the phase of the Moon and how dark it gets after sunset. Jaipur sits at the eastern edge of Rajasthan's dry country, so the air is dry for much of the year and long clear spells are common outside the monsoon.\n\nThe cloud numbers show how lopsided the year is. From November to February the average cloud cover is only 21 to 23 percent. In July it climbs to 74 percent, and August is about the same at 72 percent, so the rainy weeks are the worst time to plan a night outside. Moonlight also matters, because a full Moon washes out the faint stars even when the sky is perfectly clear.\n\nA forecast map can be wrong in small ways. A thin sheet of high cloud or a layer of dust is easy to miss in a computer model, and the lights of a big city add a glow near the horizon. If the map says a night is good, look up before you carry out a telescope.",
+ "sections": [
+  {
+   "title": "Jaipur's climate",
+   "text": "Jaipur has hot summers, a short wet season and pleasant winters. January afternoons average about 73°F (22.5°C) and the nights fall to about 47°F (8.4°C). By May the afternoons reach about 106°F (41.1°C), and the heat hangs on into June.\n\nNearly all the rain arrives with the southwest monsoon. July brings about 7.5 inches (191 mm) and August about 8 inches (203 mm), and together with June and September they supply most of a year's total of about 23.6 inches (600 mm). Between October and May very little falls, and March, April and December each average under 0.3 inches (8 mm).\n\nFor anyone watching the sky the clearest stretch is November through February, with cloud near 21 to 23 percent. Spring is a little cloudier, at 35 to 39 percent from March to May. The sky closes up from June to September, and then the cycle begins again.",
+   "table": {
+    "city": "jaipur",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Ramgarh Lake, near Jaipur, shows how much a city can depend on the monsoon. Water from the lake began to flow to Jaipur in 1931, and in 1982 it hosted the rowing events of the Asian Games. The four rivers that fed it have since gone dry, and India Water Portal wrote in 2017 that the dam had been dry since 2006.\n\nAn earlier heat wave was more extreme. On May 19, 2016 the town of Phalodi, in western Rajasthan, reached 124°F (51°C), the highest temperature ever recorded in India. That same day Jaipur reached 116°F (46.5°C)."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Jaipur",
+  "items": [
+   [
+    "Jaipur's Jantar Mantar has a sundial about 90 feet (27.5 m) high that reads the time to two seconds.",
+    "Maharaja Sawai Jai Singh II finished the observatory in 1734, with 19 instruments, after he found that existing calendars lacked accurate planetary positions. UNESCO made it a World Heritage Site in 2010."
+   ],
+   [
+    "Sambhar Lake can almost disappear each spring.",
+    "At its fullest it spreads over 230 square kilometers (90 square miles), yet NASA's April 2019 image shows it nearly dry. The lake is ephemeral, and its water drops in summer even in years with a normal monsoon."
+   ],
+   [
+    "People have made salt at Sambhar Lake for more than a thousand years.",
+    "An embankment divides the lake, and the eastern side is set up for salt. In winter tens of thousands of flamingos feed in the water, though bird numbers are falling because of uneven monsoons and lost habitat."
+   ],
+   [
+    "A marsh in eastern Rajasthan is under 3 to 7 feet of water each monsoon.",
+    "Keoladeo National Park floods by 1 to 2 meters from July to September, and by June only a few pockets of water are left. Its yearly rain of 26 inches (662 mm) falls on about 36 days."
+   ],
+   [
+    "Siberian cranes that wintered at Keoladeo have not been seen there since 2002.",
+    "Sahapedia's overview calls the park the only wintering ground in India for the central population of the endangered crane. Its numbers fell between 1960 and 1990."
+   ],
+   [
+    "A single duck shoot at Keoladeo in 1938 took 4,373 birds in one day.",
+    "A maharaja made the marsh a duck-shooting reserve, flooding it from a dam called the Ajan Bund. On November 12, 1938 the viceroy, Lord Linlithgow, recorded that number in a single day. The area became a national park in 1981."
+   ],
+   [
+    "Chand Baori is a stepwell 13 stories deep that was built to catch rain.",
+    "It stands in Dausa district in eastern Rajasthan and goes down 64 feet (about 20 meters). It dates to the 8th and 9th centuries, and it gave people year-round access to groundwater in a dry land."
+   ],
+   [
+    "Jaipur's Hawa Mahal has 953 small windows to keep it cool.",
+    "Built in 1799 for Maharaja Sawai Pratap Singh, the five-story palace uses its honeycomb of windows to keep air moving, even in sun-drenched summers."
+   ],
+   [
+    "A court found 405 small dams in the catchment of Ramgarh Lake.",
+    "In 2011 the Rajasthan High Court looked into why the lake that once supplied Jaipur had dried. It counted 405 check dams and 800 encroachments across a catchment of about 270 square miles (700 sq km) and ordered the dams lowered."
+   ],
+   [
+    "Most of Jal Mahal sits underwater in Man Sagar Lake.",
+    "Its foundation was laid in 1699. Only the top floor shows above the surface, and Jai Singh II renovated the palace and the lake in the 18th century."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Saving Ramgarh Lake",
+   "publisher": "India Water Portal",
+   "year": 2017,
+   "url": "https://www.indiawaterportal.org/articles/saving-ramgarh-lake"
+  },
+  {
+   "title": "Record high temperatures in India, 2016",
+   "publisher": "World Weather Attribution",
+   "year": 2016,
+   "url": "https://www.worldweatherattribution.org/india-heat-wave-2016/"
+  },
+  {
+   "title": "The Maharaja's masterpiece! Secrets of Jantar Mantar",
+   "publisher": "BBC Sky at Night Magazine",
+   "url": "https://www.skyatnightmagazine.com/space-science/jantar-mantar-jaipur"
+  },
+  {
+   "title": "Lake Sambhar",
+   "publisher": "NASA Earth Observatory",
+   "year": 2019,
+   "url": "https://science.nasa.gov/earth/earth-observatory/lake-sambhar-145180"
+  },
+  {
+   "title": "Keoladeo National Park: An Overview",
+   "publisher": "Sahapedia",
+   "url": "https://www.sahapedia.org/keoladeo-national-park-overview"
+  },
+  {
+   "title": "Chand Baori: a stepwell marvel of India",
+   "publisher": "Down To Earth",
+   "url": "https://www.downtoearth.org.in/water/chand-baori-a-stepwell-marvel-of-india"
+  },
+  {
+   "title": "Hawa Mahal",
+   "publisher": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal"
+  },
+  {
+   "title": "Jal Mahal",
+   "publisher": "Incredible India, Ministry of Tourism",
+   "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/jal-mahal"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{ "claims": [
+ {"for":"climate","url":"https://power.larc.nasa.gov/docs/methodology/","find":["Clouds and Aerosols","CERES"]},
+ {"for":"climate","url":"https://theory.tifr.res.in/bombay/physical/climate/rain.html","find":["monsoon","early June","mid September"]},
+ {"for":"climate","url":"https://www.iac.es/en/observatorios-de-canarias","find":["Tenerife","sea of clouds"]},
+ {"for":"history 1","url":"http://www.astronomyedinburgh.org/publications/booklet/","find":["1856","Tenerife","altitudes"]},
+ {"for":"history 2","url":"https://www.ing.iac.es/PR/chronology.html","find":["1971","oceanic islands","1972","Roque de Los Muchachos"]},
+ {"for":"history 3","url":"https://www.ing.iac.es/PR/chronology.html","find":["26 May","treaty","Denmark","20 percent"]},
+ {"for":"fact 1","url":"https://www.eso.org/public/teles-instr/lasilla/","find":["shadow","Milky Way","moonless","2400"]},
+ {"for":"fact 2","url":"https://www.iiap.res.in/centers/iao/","find":["4500","cloudless","water vapour","Hosakote"]},
+ {"for":"fact 3","url":"https://www.iiap.res.in/outreach/hdsr/about/","find":["December 2022","22 km","24 people","8-inch"]},
+ {"for":"fact 4","url":"http://www.eso.org/public/images/potw1638a/","find":["airglow","completely dark","red"]},
+ {"for":"fact 5","url":"https://www.sciencedaily.com/releases/2013/01/130124123203.htm","find":["Milky Way","dung beetles","straight line","constellations"]},
+ {"for":"fact 6","url":"https://www.scientificamerican.com/article/why-do-stars-twinkle/","find":["twinkle","planets","disc","atmosphere"]},
+ {"for":"fact 7","url":"https://www.gemini.edu/observing/telescopes-and-sites/sites","find":["4213","2722","Cerro Pachon","Mauna Kea"]},
+ {"for":"fact 8","url":"http://www.flagstaffdarkskies.org/international-dark-sky-city/flagstaffs-battle-for-dark-skies/","find":["Percival Lowell","1894","October 24, 2001","International Dark-Sky City"]},
+ {"for":"fact 9","url":"http://mintaka.sdsu.edu/GF/index.html","find":["green flashes","second or two","sunset"]},
+ {"for":"fact 10","url":"http://www.nasa.gov/feature/goddard/2020/nasa-noaa-s-suomi-npp-satellite-analyzes-saharan-dust-aerosol-blanket","find":["Saharan","June 24, 2020","Gulf of Mexico","visibility"]}
+]}

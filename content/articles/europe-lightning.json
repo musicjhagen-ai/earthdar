@@ -1,0 +1,84 @@
+{
+ "headline": "Lightning over Europe, and the people who studied it",
+ "about": "This map shows lightning over Europe and Africa during the last hour. A camera on the Meteosat Third Generation satellite, about 22,000 miles (36,000 km) up, watches for the quick flashes in storm clouds, and each picture on the map gathers five minutes of them. A glowing mark is a place where lightning was seen, and brighter marks mean more flashes in the same spot. If you press play, you can watch the last hour build up, or you can step through the pictures one at a time.\n\nThe satellite sees the light that comes out of the top of a cloud, so it picks up flashes inside the cloud as well as strokes that reach the ground. Most lightning in Europe stays inside the cloud, which means a bright mark tells you that a storm is active there and doesn’t tell you where lightning hit the ground. The marks also show where lightning has been, and they can’t say where it will go next. A storm can fade in minutes, and a new one can form right beside it.\n\nWhen thunder is close, go indoors and stay there until the storm has passed. If your local weather service has issued a warning, please follow its advice.",
+ "sections": [
+  {
+   "title": "Where and when it strikes",
+   "text": "Lightning in Europe follows the warm season and the afternoon. A study of the European network EUCLID found that the thunderstorm season is busiest in July, and that the busiest hour of the day is around 15:00 UTC. In Britain the months from May to August bring the most thunderstorms, especially in the southeast.\n\nThe place with the most ground strikes was a surprise. For 2006 to 2014 it was the point where the borders of Austria, Italy and Slovenia meet, with about 6 flashes per square kilometer (about 16 per square mile) each year. When all flashes are counted, including the ones inside clouds, Slovenia came out highest in 2019 at about 13 flashes per square kilometer (about 34 per square mile), and the Adriatic coast was a hot spot.\n\nThe table shows the countries with the most flashes in 2019, so large countries tend to lead it. Turkey had the most, yet its flashes are spread over such a big area that it doesn’t make the top 15 for density.",
+   "table": {
+    "head": ["Country", "All flashes", "To the ground", "In the cloud"],
+    "rows": [
+     ["Turkey", "4,217,092", "1,689,773", "2,527,319"],
+     ["Italy", "3,331,373", "1,203,419", "2,127,954"],
+     ["Spain", "2,355,591", "447,235", "1,908,356"],
+     ["Ukraine", "2,116,191", "1,340,472", "775,719"],
+     ["Romania", "1,457,415", "650,461", "806,954"]
+    ],
+    "note": "Earth Networks Global Lightning Network, 2019."
+   }
+  },
+  {
+   "title": "Lightning history",
+   "text": "Britain has seen lightning arrive in bursts. On June 28, 2012, the storm researchers at TORRO counted about 64,000 strikes in a single day. In mid-August 2022, at the end of a long heat wave, the Met Office’s network recorded 26,718 strikes over land in four days, which was more than half of all the strikes it saw in the whole year.\n\nIn Norway in late August 2016, lightning killed 323 wild reindeer on the Hardangervidda plateau, 70 of them calves. Reindeer tend to huddle together in bad weather, which may be why so many were lost at once."
+  }
+ ],
+ "facts": {
+  "title": "10 lightning facts about Europe",
+  "items": [
+   [
+    "A retired soldier proved that lightning is electrical.",
+    "On May 10, 1752, a French dragoon drew sparks from an insulated iron rod at Marly-la-Ville during a thunderstorm, following instructions from the naturalist Thomas-François Dalibard. The sparks showed that thunderclouds are electrified and that lightning is an electrical discharge."
+   ],
+   [
+    "A physicist in St. Petersburg was killed by a small ball of lightning.",
+    "On August 6, 1753, Georg Richmann was measuring electricity from a storm with an iron rod in his house. His engraver saw a ball of lightning leap from the rod to Richmann’s forehead."
+   ],
+   [
+    "A Czech priest’s lightning conductor was blamed for a drought.",
+    "Prokop Diviš put up a post 130 feet (40 m) tall, topped with an iron cross, at Přímětice on June 15, 1754. Villagers became convinced it had caused the severe drought that hit central Europe in 1759."
+   ],
+   [
+    "A mountain tower in Switzerland is hit by lightning over 100 times a year.",
+    "Säntis Tower stands at 8,205 feet (2,501 m), and researchers have covered it with instruments. It may be the most frequently struck object in the world, so scientists go there to study how lightning begins."
+   ],
+   [
+    "A volcano in Iceland made its own lightning.",
+    "During the 2010 eruption of Eyjafjallajökull, scientists used a lightning mapping array to follow how the ash plume grew. They saw two different patterns of electric charge in it, and they think ice in the plume may have helped create one of them."
+   ],
+   [
+    "Each camera on Europe’s Lightning Imager takes up to 1,000 images a second.",
+    "The Lightning Imager rides on a Meteosat Third Generation satellite that launched on December 13, 2022. It has four cameras, and it can see lightning by day or by night."
+   ],
+   [
+    "Lightning over the sea tends to carry more current.",
+    "A study of European lightning data found that flashes with a higher peak current make up a bigger share of the strikes over the sea than over land."
+   ],
+   [
+    "You can measure a storm’s distance with a watch.",
+    "Count the seconds between the flash and the thunder, then divide by five. That gives the distance in miles, because the thunder takes about five seconds to travel each mile."
+   ],
+   [
+    "Britain has fewer thunderstorm days than it did 30 years ago.",
+    "A Met Office study covering 1990 to 2019 found a drop in days of thunder across the United Kingdom. Thunderstorms increased in the north and decreased in the south, and summer was the busiest season."
+   ],
+   [
+    "Most of Europe’s lightning never reaches the ground.",
+    "Earth Networks counted about 23.8 million flashes across 33 countries in 2019. Only 40.5 percent were cloud-to-ground strikes, and the other 59.5 percent stayed inside the clouds."
+   ]
+  ]
+ },
+ "sources": [
+  { "title": "The European lightning location system EUCLID, Part 2: Observations", "publisher": "Poelman et al., Natural Hazards and Earth System Sciences 16, 607", "year": 2016, "url": "https://nhess.copernicus.org/articles/16/607/2016/" },
+  { "title": "Thunderstorms in the UK", "publisher": "TORRO, the Tornado and Storm Research Organisation", "url": "https://www.torro.org.uk/research/lightning/thunderstorms-UK" },
+  { "title": "2019 Europe Total Lightning Report", "publisher": "Earth Networks", "year": 2020, "url": "https://get.earthnetworks.com/hubfs/Europe_LX_Report_Final.pdf" },
+  { "title": "How many days of thunder do we have in the UK?", "publisher": "Met Office", "year": 2022, "url": "https://www.wired-gov.net/wg/news.nsf/print/How+many+days+of+thunder+do+we+have+in+the+UK+18082022151515" },
+  { "title": "Lightning storm kills 323 reindeer in Norway", "publisher": "CBC News", "year": 2016, "url": "https://www.cbc.ca/news/science/lightning-reindeer-1.3739505" },
+  { "title": "More than 300 reindeer killed by lightning in Norway", "publisher": "Mongabay", "year": 2016, "url": "https://news.mongabay.com/2016/08/more-than-300-reindeer-killed-by-lightning-in-norway" },
+  { "title": "Benjamin Franklin and lightning rods", "publisher": "Physics Today", "url": "https://physicstoday.aip.org/features/benjamin-franklin-and-lightning-rods" },
+  { "title": "Georg Wilhelm Richmann", "publisher": "Linda Hall Library", "url": "https://www.lindahall.org/about/news/scientist-of-the-day/georg-wilhelm-richmann" },
+  { "title": "270 years ago Czech scientist Prokop Diviš built a grounded lightning conductor", "publisher": "Radio Prague International", "year": 2024, "url": "https://english.radio.cz/node/8819683" },
+  { "title": "This cell tower in the Swiss Alps is struck by lightning more than 100 times a year", "publisher": "IEEE Spectrum", "year": 2019, "url": "https://spectrum.ieee.org/amp/an-oftstruck-mountaintop-tower-gets-a-new-lightning-sensor-2650278783" },
+  { "title": "Charge structure in volcanic plumes: Eyjafjallajökull 2010", "publisher": "Woodhouse and Behnke, Bulletin of Volcanology", "year": 2014, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4456075" },
+  { "title": "Striking lightning captured by Europe’s first Lightning Imager", "publisher": "European Space Agency", "year": 2023, "url": "https://www.esa.int/Newsroom/Press_Releases/Striking_lightning_captured_by_Europe_s_first_Lightning_Imager" }
+ ]
+}

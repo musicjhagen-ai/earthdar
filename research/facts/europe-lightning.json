@@ -1,0 +1,19 @@
+{ "claims": [
+ { "for": "climate", "url": "https://nhess.copernicus.org/articles/16/607/2016/", "find": ["July", "15:00 UTC", "Austria, Italy and Slovenia", "6 km"] },
+ { "for": "climate", "url": "https://www.torro.org.uk/research/lightning/thunderstorms-UK", "find": ["southeast England", "May to August"] },
+ { "for": "climate", "url": "https://get.earthnetworks.com/hubfs/Europe_LX_Report_Final.pdf", "find": ["13.09", "4,217,092", "3,331,373", "2,355,591", "1,203,419"] },
+ { "for": "history 1", "url": "https://www.torro.org.uk/research/lightning/thunderstorms-UK", "find": ["28 June 2012", "64,000"] },
+ { "for": "history 1", "url": "https://www.wired-gov.net/wg/news.nsf/print/How+many+days+of+thunder+do+we+have+in+the+UK+18082022151515", "find": ["26,718", "49,439", "Sunday and Wednesday"] },
+ { "for": "history 2", "url": "https://www.cbc.ca/news/science/lightning-reindeer-1.3739505", "find": ["323", "70 calves", "Hardangervidda"] },
+ { "for": "history 2", "url": "https://news.mongabay.com/2016/08/more-than-300-reindeer-killed-by-lightning-in-norway", "find": ["huddle together", "bad weather"] },
+ { "for": "fact 1", "url": "https://physicstoday.aip.org/features/benjamin-franklin-and-lightning-rods", "find": ["10 May 1752", "Marly-la-Ville", "dragoon", "Dalibard"] },
+ { "for": "fact 2", "url": "https://www.lindahall.org/about/news/scientist-of-the-day/georg-wilhelm-richmann", "find": ["1753", "ball of lightning", "forehead", "iron rod"] },
+ { "for": "fact 3", "url": "https://english.radio.cz/node/8819683", "find": ["15 June 1754", "forty meter", "1759", "drought"] },
+ { "for": "fact 4", "url": "https://spectrum.ieee.org/amp/an-oftstruck-mountaintop-tower-gets-a-new-lightning-sensor-2650278783", "find": ["Säntis", "2,501 meters", "100 times a year", "most frequently struck"] },
+ { "for": "fact 5", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4456075", "find": ["Eyjafjallajökull", "lightning mapping array", "monopole", "dipole"] },
+ { "for": "fact 6", "url": "https://www.esa.int/Newsroom/Press_Releases/Striking_lightning_captured_by_Europe_s_first_Lightning_Imager", "find": ["13 December 2022", "1000 images per second", "four cameras", "day or night"] },
+ { "for": "fact 7", "url": "https://nhess.copernicus.org/articles/16/607/2016/", "find": ["higher peak currents", "greater proportion over sea"] },
+ { "for": "fact 8", "url": "https://www.wired-gov.net/wg/news.nsf/print/How+many+days+of+thunder+do+we+have+in+the+UK+18082022151515", "find": ["dividing by five", "1 mile for every five seconds"] },
+ { "for": "fact 9", "url": "https://www.wired-gov.net/wg/news.nsf/print/How+many+days+of+thunder+do+we+have+in+the+UK+18082022151515", "find": ["1990 to 2019", "increased in the north", "decreased in the south", "Summer was the most active"] },
+ { "for": "fact 10", "url": "https://get.earthnetworks.com/hubfs/Europe_LX_Report_Final.pdf", "find": ["23,802,513", "33 countries", "40.5%", "59.5%"] }
+] }

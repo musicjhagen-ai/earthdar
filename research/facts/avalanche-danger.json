@@ -1,0 +1,19 @@
+{ "claims": [
+ { "for": "climate", "url": "https://www.slf.ch/en/news/climate-change-declining-snowpack/", "find": ["12 days later", "25 days earlier", "25 percent", "28 days"] },
+ { "for": "climate", "url": "https://www.slf.ch/en/news/2021/03/less-snow-first-pan-alpine-comparison-of-snow-depth-data/", "find": ["2000 measuring stations", "six countries", "southern flank"] },
+ { "for": "climate", "url": "https://www.avalanches.org/avalanche-danger-scale", "find": ["Considerable", "around 50 %", "around 30 %", "around 5 %"] },
+ { "for": "history 1", "url": "https://www.slf.ch/en/news/the-avalanche-winter-of-1951-a-disaster-unfolds/", "find": ["98", "1,500 buildings", "19 to 22 January 1951", "Airolo"] },
+ { "for": "history 2", "url": "https://www.wsl.ch/en/news/avalanche-winter-1999-in-switzerland/", "find": ["1993", "six days", "very high"] },
+ { "for": "history 2", "url": "https://www.earthmagazine.org/article/benchmarks-february-23--24-1999-alpine-avalanches-sweep-through-austrian-towns-killing/", "find": ["2,700 meters", "Valzur", "31 people", "red zone"] },
+ { "for": "fact 1", "url": "https://www.slf.ch/en/about-the-slf/portrait/history/origins-of-the-avalanche-bulletin/", "find": ["1 October 1945", "Each week", "1996/97", "two to three mornings"] },
+ { "for": "fact 2", "url": "https://www.slf.ch/en/about-the-slf/portrait/history/origins-of-the-avalanche-bulletin/", "find": ["7,000", "8,000", "First World War"] },
+ { "for": "fact 2", "url": "https://www.oeschger.unibe.ch/about_us/news__media/news_archive/2016/deadly_wartime_weather/index_eng.html", "find": ["13 December 1916", "Mediterranean", "snow level", "avalanches"] },
+ { "for": "fact 3", "url": "https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/foehn.html", "find": ["foehn window", "foehn fish", "Altdorf", "100 and 140"] },
+ { "for": "fact 4", "url": "https://www.swissinfo.ch/eng/on-the-trail-of-the-alps--four-legged-heroes/663240", "find": ["135", "five minutes", "15 minutes", "90 per cent"] },
+ { "for": "fact 5", "url": "https://nationalpark.ch/en/flora-and-fauna/marmot/", "find": ["end of September", "winter burrow", "hibernation", "eat or drink"] },
+ { "for": "fact 6", "url": "https://www.nbcnews.com/science/rcna171272", "find": ["Sphinx", "fourth consecutive", "10th", "Braeriach"] },
+ { "for": "fact 7", "url": "https://www.forestryandland.gov.scot/blog/winter-coats", "find": ["Ptarmigan", "mountain hare", "white all over", "brown and grey"] },
+ { "for": "fact 8", "url": "https://www.slf.ch/en/about-the-slf/portrait/history/beginnings-of-snow-and-avalanche-research-and-the-slf/", "find": ["laboratory from snow", "1935", "Weissfluhjoch", "April 1943"] },
+ { "for": "fact 9", "url": "https://www.sais.gov.uk/about-us", "find": ["1988", "Glencoe", "Torridon"] },
+ { "for": "fact 10", "url": "https://www.icgc.cat/en/ICGC/News/2025-2026-winter-season-closes-more-thousand-avalanches-Catalan-Pyrenees", "find": ["1,073", "March and April", "seven areas", "small or medium"] }
+] }

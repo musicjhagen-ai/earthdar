@@ -1,0 +1,151 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://climate.copernicus.eu/esotc/2022/clouds-and-sunshine-duration",
+   "find": [
+    "1983",
+    "130 more sunshine hours",
+    "second lowest",
+    "16% below average",
+    "southern Italy"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://climate.copernicus.eu/esotc/2024/clouds-and-sunshine",
+   "find": [
+    "350 hours below average",
+    "France",
+    "Balkans",
+    "around 350 hours"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.esa.int/articles/forty-years-of-meteosat",
+   "find": [
+    "23 November 1977",
+    "7 December 1977",
+    "9 December",
+    "Toulouse",
+    "French project"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://atmosphere.copernicus.eu/saharan-dust-heads-north-cams-tracks-its-progress",
+   "find": [
+    "15 March",
+    "south-eastern France",
+    "highest on record",
+    "Finland",
+    "3782.16"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/Meteorological_missions/meteosat_third_generation/Flexible_Combined_Imager",
+   "find": [
+    "16 channels",
+    "12 spectral channels",
+    "every 10 minutes"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.esa.int/articles/forty-years-of-meteosat",
+   "find": [
+    "every 30 minutes",
+    "full disc"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://earthobservatory.nasa.gov/images/153599/a-hazy-foggy-day-in-italys-po-valley",
+   "find": [
+    "16 million",
+    "foggiest",
+    "three hours longer",
+    "aerosols"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://earthobservatory.nasa.gov/images/147135/beguiling-bloom-in-the-baltic-sea",
+   "find": [
+    "almost every year",
+    "thousands of years",
+    "200,000 square kilometers",
+    "half the size of Sweden"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.dlr.de/en/latest/news/2020/02/20200520_fewer-condensation-trails-due-to-reduced-air-traffic",
+   "find": [
+    "almost 90 percent",
+    "16 April 2020",
+    "one tenth",
+    "SEVIRI"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://climate.copernicus.eu/esotc/2024/snow-and-glaciers",
+   "find": [
+    "fewer days with snow",
+    "northern Europe during winter",
+    "source of water"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://atmosphere.copernicus.eu/saharan-dust-heads-north-cams-tracks-its-progress",
+   "find": [
+    "Canary Islands",
+    "Iceland",
+    "Cape Verde",
+    "3 March",
+    "Caribbean"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.esa.int/articles/forty-years-of-meteosat",
+   "find": [
+    "first satellite in geostationary orbit",
+    "water vapour channel",
+    "moisture"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.esa.int/articles/forty-years-of-meteosat",
+   "find": [
+    "Atlantic hurricanes",
+    "long before they interact with land",
+    "predict their tracks"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.esa.int/articles/forty-years-of-meteosat",
+   "find": [
+    "radiosondes",
+    "kites",
+    "ships",
+    "computer models"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.esa.int/articles/forty-years-of-meteosat",
+   "find": [
+    "whole disc",
+    "wind speed and direction",
+    "developing weather systems"
+   ]
+  }
+ ]
+}

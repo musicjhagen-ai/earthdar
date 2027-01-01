@@ -1,0 +1,124 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://www.indiawaterportal.org/articles/saving-ramgarh-lake",
+   "find": [
+    "1931",
+    "1982",
+    "2006",
+    "Banganga"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.worldweatherattribution.org/india-heat-wave-2016/",
+   "find": [
+    "51",
+    "Phalodi",
+    "46.5",
+    "May 19"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.skyatnightmagazine.com/space-science/jantar-mantar-jaipur",
+   "find": [
+    "1734",
+    "19",
+    "27.5",
+    "two seconds"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://science.nasa.gov/earth/earth-observatory/lake-sambhar-145180",
+   "find": [
+    "230",
+    "ephemeral",
+    "2019",
+    "monsoon"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://science.nasa.gov/earth/earth-observatory/lake-sambhar-145180",
+   "find": [
+    "1,000",
+    "embankment",
+    "flamingos",
+    "habitat"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.sahapedia.org/keoladeo-national-park-overview",
+   "find": [
+    "662",
+    "36 days",
+    "September",
+    "pockets"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.sahapedia.org/keoladeo-national-park-overview",
+   "find": [
+    "Siberian",
+    "2002",
+    "1960",
+    "1990"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.sahapedia.org/keoladeo-national-park-overview",
+   "find": [
+    "4373",
+    "1938",
+    "Linlithgow",
+    "1981"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.downtoearth.org.in/water/chand-baori-a-stepwell-marvel-of-india",
+   "find": [
+    "13",
+    "64 feet",
+    "rainwater",
+    "Gurjara"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
+   "find": [
+    "953",
+    "1799",
+    "honeycombed",
+    "summers"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.indiawaterportal.org/articles/saving-ramgarh-lake",
+   "find": [
+    "405",
+    "800",
+    "700",
+    "2011"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/jal-mahal",
+   "find": [
+    "1699",
+    "submerged",
+    "top floor",
+    "Man Sagar"
+   ]
+  }
+ ]
+}
