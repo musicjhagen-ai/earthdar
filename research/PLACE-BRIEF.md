@@ -40,7 +40,7 @@ For the page `/x` write `content/articles/x.json`; for `/sky-tonight/mumbai` wri
 ## Voice
 Write as if teaching a complete-beginner adult, a person talking, with very clean grammar. Sentences that flow and explain one idea at a time.
 - No "it's not X, it's Y". No tacked-on ", and it's ..." endings. No "each X has its own Y". No "actually", "really", "truly". No "why X matters". Say "this map", never "the map shows". No em dashes. No strings of clipped sentences. No lists of three for rhythm. Objects do not feel, want or decide.
-- American English, °F first with °C in brackets, inches and miles first with metric in brackets. Few numbers in a sentence.
+- American English, dates as "July 4, 1999" (never "4 July 1999"), °F first with °C in brackets, inches and miles first with metric in brackets. Few numbers in a sentence.
 - Never copy a sentence from a source. Use your own words throughout.
 - What the map does must match its entry in `src/catalog.js` and its cards in `src/layer-info/`.
 - When safety is involved, tell people to follow the local officials.
