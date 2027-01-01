@@ -3,7 +3,7 @@
    Data: /data/gfs/extremes/latest.json, written every hour by pipeline/extremes/build-extremes.mjs (schema and sources: the top of that file). The same list is also drawn
    as a table under the map (the box <div id="xt"> that build-pages.mjs puts there), so the page reads like a page without the map. Nothing is computed here but units. */
 // was there a view in the address when the page OPENED (a shared link)? core.js writes the view into the address as soon as the map loads, so this is read now
-var OPENED_WITH_VIEW = /view=/.test(location.hash);
+var OPENED_WITH_VIEW = typeof window.EARTHDAR_LINK_VIEW === "boolean" ? window.EARTHDAR_LINK_VIEW : /view=/.test(location.hash);
 Earthdar.register({
   id: "extremes", cat: "weather", label: "Extremes", title: "Weather Extremes Right Now", kind: "points", help: "The top 10 of the hottest, coldest, windiest, rainiest and snowiest places, the highest waves and the biggest quakes",
   on(ctx) {

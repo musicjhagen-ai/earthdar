@@ -95,6 +95,7 @@
   const wide = W < 641 && H > W ? Math.log2(1.06 * W * Math.PI * Math.cos(CFG.view.center[1] * Math.PI / 180) / 512) : -9;
   const startZoom = CFG.view.zoom < 3 ? Math.max(wide, CFG.view.zoom + Math.log2(Math.max(0.45, Math.min(1.7, Math.min(W, H - 70) / 740)))) : CFG.view.zoom < 5 ? CFG.view.zoom + Math.log2(Math.max(0.3, Math.min(1, W / 1000))) : CFG.view.zoom;   // a country or region view (3 to 5) is also scaled down on a narrow screen
   const minZ = () => (proj === "globe" ? 0.4 : 1);
+  window.EARTHDAR_LINK_VIEW = /view=/.test(location.hash);   // the visitor's link carried a place on the map; read here, because the map writes its own #view= as soon as it starts
   const map = new maplibregl.Map({
     container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
     center: CFG.view.center, zoom: Math.max(minZ(), startZoom), minZoom: minZ(), maxZoom: 14,

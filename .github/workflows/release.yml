@@ -42,6 +42,11 @@ jobs:
           node tools/release.mjs
           if ! git diff --quiet src/released.js; then echo "go=new" >> "$GITHUB_OUTPUT"
           elif ! node tools/release.mjs --verify; then echo "go=again" >> "$GITHUB_OUTPUT"; fi
+      - name: Newest state prices and wages (the gas price map is weekly; public downloads, the old file stays when one fails)
+        if: steps.take.outputs.go != ''
+        continue-on-error: true
+        timeout-minutes: 6
+        run: node pipeline/static/build-state-stats.mjs
       - name: Build, check and commit
         if: steps.take.outputs.go != ''
         run: |

@@ -28,7 +28,7 @@
         function build() {
           if (s.tl) { s.tl.destroy(); s.tl = null; }
           clearStack();
-          const src = sources[s.idx], t = new Date(); t.setUTCHours(0, 0, 0, 0);
+          const src = sources[s.idx], t = new Date(Date.now() - (src.lag === 1 ? 12 * 3600000 : 0)); t.setUTCHours(0, 0, 0, 0);   // yesterday's picture is complete about 12 hours into the day
           if (s.span === 8) {
             // 8-day: the newest 8 daily pictures stacked, oldest at the bottom; a day's gaps (cloud, orbit) show the day before
             for (let i = 7; i >= 0; i--) {

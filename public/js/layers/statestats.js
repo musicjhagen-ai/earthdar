@@ -87,7 +87,7 @@
 
         s.bar = ctx.filters([], { readout: true });
         s.bar.readout(o.readout(M), o.yearText(M));
-        s.legend = ctx.legend({ key: o.id, lo: (o.legendFmt || o.fmt)(lo, M.d[abs.find((a) => M.d[a].v === lo)]) + (o.unit || ""), hi: (o.legendFmt || o.fmt)(hi, M.d[abs.find((a) => M.d[a].v === hi)]) + (o.unit || ""), grad });
+        s.legend = ctx.legend({ key: o.id, lo: (o.legendFmt || o.fmt)(lo, M.d[abs.find((a) => M.d[a].v === lo)]), hi: (o.legendFmt || o.fmt)(hi, M.d[abs.find((a) => M.d[a].v === hi)]) + (o.unit || ""), grad });
       },
       off(ctx) {
         const s = ctx.state;

@@ -14,6 +14,7 @@ import { RELEASED } from "../src/released.js";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), PER_DAY = 10, START = "2027-01-04";
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const day = arg("--date") || new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date()), dry = process.argv.includes("--dry"), preview = process.argv.includes("--preview");
+if (preview && !/[\\/]worktrees[\\/]/.test(process.cwd())) { console.error("--preview writes every ready page into src/released.js: run it only in the preview worktree (.claude/worktrees/preview)"); process.exit(1); }
 if (process.argv.includes("--verify")) {
   const since = new Date(Date.parse(day) - 7 * 864e5).toISOString().slice(0, 10), recent = Object.entries(RELEASED).filter(([, d]) => d >= since).map(([p]) => p); let bad = 0;
   for (const p of recent) { let ok = false; try { const r = await fetch("https://earthdar.com" + p, { redirect: "manual", signal: AbortSignal.timeout(30000) }), t = await r.text(); ok = r.status === 200 && t.includes('<ol class="facts">'); } catch (e) { /* counted below */ } if (!ok) { bad++; console.log("not live: " + p); } }

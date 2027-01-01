@@ -255,7 +255,7 @@
   }
   function join(ctx, man, m, model) {
     m.ctx = ctx; m.id = ctx.id;
-    if (!clock.members.length) { clock.model = model || ""; clock.man = man; clock.idx = nearestIdx(man); clock.token++; Earthdar.map.on("click", onMapClick); }
+    if (!clock.members.length) { clock.model = model || ""; clock.man = man; const first = !clock.opened && m.openAt ? m.openAt(man, nearestIdx(man)) : null; clock.opened = true; clock.idx = first == null ? nearestIdx(man) : first; clock.token++; Earthdar.map.on("click", onMapClick); }
     const tr = ctx.transport({
       count: clock.man.hours.length, nowIndex: nearestIdx(clock.man),
       onScrub: (i) => { stop(); go(i); }, onToggle: play, onStep: (d) => { stop(); go(clock.idx + d); }, onNow: () => { stop(); go(nearestIdx(clock.man)); },
@@ -613,6 +613,7 @@
           });
         });
         const member = {
+          openAt: def.openAt,   // (man, nowIdx) -> the hour the page opens on, or null for now (stargazing: tonight)
           async show(i, tok) {
             const m = avail[mi];
             i = localIdx(man, i);

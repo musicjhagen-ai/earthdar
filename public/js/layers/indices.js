@@ -223,6 +223,15 @@
   field({
     id: "stargaze", cat: "space", label: "Stargazing", help: "Where the night sky is clearest: cloud, moisture, jet stream and the Moon (NOAA GFS forecast); night side only", opacity: 0.85,
     prod: "stargaze", ramp: STAR, paint: starPaint, title: "Stargazing",
+    // a page about one place opens on tonight: by day the map there is empty, so the clock starts at the first fully dark hour (the darkest one where the night stays bright)
+    openAt(man, now) {
+      const v = Earthdar.page.view; if (!v || !(v.zoom >= 4)) return null;
+      const sun = (i) => altDeg(sunPos(new Date(man.times[i])), v.center[1], v.center[0]);
+      if (sun(now) < -12) return null;
+      const end = Date.parse(man.times[now]) + 24 * 3600000; let best = now;
+      for (let i = now; i < man.times.length && Date.parse(man.times[i]) <= end; i++) { if (sun(i) < -18) return i; if (sun(i) < sun(best)) best = i; }
+      return sun(best) < -6 ? best : null;
+    },
     popup: (q, ex, vals, ll, date) => {
       const t = date || new Date(), S = sunPos(t), M = moonPos(t), sa = altDeg(S, ll.lat, ll.lng), ma = altDeg(M, ll.lat, ll.lng);
       if (sa > -6) return "Daytime here" + (sa < 0 ? " (twilight)" : "") + ": stargazing is shown on the night side";
