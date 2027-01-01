@@ -17,9 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}   # may deploy the Worker (template "Edit Cloudflare Workers"); CLOUDFLARE_API_TOKEN of this repo only writes files to R2
       CLOUDFLARE_ACCOUNT_ID: e11b162c06f5d50542da8fccfebbfb69
     steps:
+      - name: Is the deploy token there
+        run: '[ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::the repository secret CLOUDFLARE_DEPLOY_TOKEN is missing: nothing was changed"; exit 1; }'
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-node@v4
