@@ -1,0 +1,136 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://earthquakes.bgs.ac.uk/education/faqs/faq18.html",
+   "find": [
+    "6,200",
+    "49,000",
+    "800",
+    "120"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.history.com/news/richter-scale-origins-earthquakes-california",
+   "find": [
+    "1935",
+    "Long Beach",
+    "6.4"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://seismo.berkeley.edu/blog/2015/05/22/today-in-earthquake-history-chile-1960.html",
+   "find": [
+    "9.5",
+    "600 miles",
+    "1964",
+    "9.2"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.history.com/news/richter-scale-origins-earthquakes-california",
+   "find": [
+    "astronomy",
+    "magnitude",
+    "smallest"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.history.com/news/richter-scale-origins-earthquakes-california",
+   "find": [
+    "Byerly",
+    "reporter",
+    "Gutenberg",
+    "logarithmic"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.lindahall.org/charles-richter/",
+   "find": [
+    "Richter-Gutenberg",
+    "Gutenberg-Richter"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.history.com/news/richter-scale-origins-earthquakes-california",
+   "find": [
+    "Mercalli",
+    "human observation",
+    "XII"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.earthmagazine.org/article/march-29-1936-notes-earths-inner-core/",
+   "find": [
+    "oatmeal",
+    "104",
+    "1929",
+    "New Zealand"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://seismo.berkeley.edu/blog/2015/05/22/today-in-earthquake-history-chile-1960.html",
+   "find": [
+    "rang like a bell",
+    "milliseconds",
+    "rotation"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.sciencedaily.com/releases/2014/01/140102133217.htm",
+   "find": [
+    "65",
+    "1600",
+    "85 percent",
+    "rifts"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://collection.sciencemuseumgroup.org.uk/objects/co54055/model-of-the-zhang-heng-seismoscope-seismoscope",
+   "find": [
+    "132 AD",
+    "pendulum",
+    "dragon",
+    "toad"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/science/summary-1811-1812-new-madrid-earthquakes-sequence",
+   "find": [
+    "Reelfoot Lake",
+    "February 7, 1812",
+    "1.5 to 6 meters"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/science/summary-1811-1812-new-madrid-earthquakes-sequence",
+   "find": [
+    "seiches",
+    "upstream",
+    "islands"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.history.com/this-day-in-history/november-1/earthquake-takes-heavy-toll-on-lisbon",
+   "find": [
+    "November 1, 1755",
+    "All Saints Day",
+    "20-foot",
+    "50,000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "headline": "Counting the dust in the air, from Aitken to your window",
+ "about": "This map shows the air near the ground as measured by small sensors that ordinary people run at home, mostly in Europe. Each dot is one sensor, and its color is the amount of fine dust in the air, either PM2.5 or PM10, on the usual green-to-maroon air quality scale. You can switch between the US Air Quality Index and micrograms per cubic meter, and a click on a dot gives its latest readings and the time.\n\nThese sensors are cheap, so they are good at showing that one neighborhood is smokier than the next and they are less reliable for an exact number. Nothing checks the readings, and the map drops lone readings that look faulty. Only sensors that reported within the last 30 minutes appear. For health advice, use the official station dots on the air quality map and follow your local officials.",
+ "sections": [
+  {
+   "title": "Smoke, haze and the sky",
+   "text": "Fine particles are the reason a smoky day looks different. The US Environmental Protection Agency calls PM2.5 the main cause of reduced visibility in parts of the country, including national parks. A sensor never sees the haze itself. It sees particles, and the table shows how small the ones it counts are next to a hair.\n\nWildfire smoke can also change the color of the sky. On September 9, 2020, ash from the North Complex Fire in Butte County, California, was trapped between about 1,500 and 10,000 feet (460 and 3,050 m) over the San Francisco Bay Area. The ash held back blue light and let yellow, orange and red through, and the midday sky went from orange to nearly red. A sea breeze kept clean air flowing underneath, so the air at street level was better than the sky suggested.",
+   "table": {
+    "head": [
+     "Thing",
+     "Size"
+    ],
+    "rows": [
+     [
+      "Human hair",
+      "About 70 µm"
+     ],
+     [
+      "Pollen",
+      "10 to 1,000 µm"
+     ],
+     [
+      "PM10 particles",
+      "10 µm or less"
+     ],
+     [
+      "PM2.5 particles",
+      "2.5 µm or less"
+     ],
+     [
+      "Wood smoke",
+      "0.2 to 3 µm"
+     ],
+     [
+      "Smallest size a sensor counts",
+      "0.3 µm"
+     ]
+    ],
+    "note": "Micrometers (µm); a micrometer is a thousandth of a millimeter. US EPA, Engineering ToolBox and a laboratory study of a common sensor."
+   }
+  },
+  {
+   "title": "Two Victorians who looked at dust",
+   "text": "In 1869 the Irish physicist John Tyndall filled a glass tube with smoke and shone a white light down it. Seen from the side the beam looked blue, and from the far end it looked red. He took this as a clue to why the sky is blue, and he thought that dust or water vapor did the scattering. We now know that the molecules of the air do most of it.\n\nA Scottish amateur scientist, John Aitken, then made dust something you could count. In December 1880 he told the Royal Society of Edinburgh that water vapor needs invisible dust to turn into mist, fog or cloud. By 1889 he had built a counter that made water droplets form on a silvered surface, one for each particle, and a pocket version came out in 1890."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about counting particles in the air",
+  "items": [
+   [
+    "A home air sensor counts particles one flash at a time.",
+    "Inside a common model, a fan pulls air past a laser, and a light detector sees a brief pulse from each particle that crosses the beam. The pulses last only 20 to 800 millionths of a second, and the height of each pulse tells the sensor which size group the particle belongs in."
+   ],
+   [
+    "Spiders can take off on the electric field of the air.",
+    "In 2018, biologists at Bristol showed that a field like the one in the atmosphere lifts small spiders into the air with no wind at all. Darwin had seen hundreds of them land on the Beagle far out at sea."
+   ],
+   [
+    "Dust from space lands on city roofs.",
+    "Researchers sifted about 660 pounds (300 kg) of gutter sediment from Paris, Oslo and Berlin and pulled out about 500 particles of cosmic dust with a magnet. The grains were about 0.3 millimeter wide and had been moving at roughly 7.5 miles (12 km) a second."
+   ],
+   [
+    "Humid air can fool a sensor.",
+    "In a laboratory test, the salt particles swelled from 0.79 to 1.18 micrometers as the air went from 21 to 89 percent humidity. The sensor’s reading of mass fell well short of the true amount. Field studies have found the opposite, so scientists correct for humidity separately."
+   ],
+   [
+    "In 1950 the sun and the moon turned blue over eastern North America.",
+    "More than 100 fires in northern British Columbia and Alberta burned close to 5 million acres (2 million hectares). Smoke particles of just the right size stayed high in the air for a long time. It is still the largest wildfire on record in North America."
+   ],
+   [
+    "A pale moth turned black when the air turned dirty.",
+    "In Manchester, England, 98 percent of peppered moths were the dark form by 1895. Soot had blackened the trees and killed the lichens, so the pale moths stood out to birds."
+   ],
+   [
+    "Then the moths turned pale again.",
+    "After Britain’s Clean Air Act, the pale form of the peppered moth rose from 6 percent to 30 percent of the population between 1959 and 1984."
+   ],
+   [
+    "Aitken invented a dust gauge you look through.",
+    "In 1892 he made the koniscope, which judges how dusty the air is by eye. He built many of his own instruments and worked at home, at first in a family house at Darroch near Falkirk."
+   ],
+   [
+    "Aitken also found out where dew comes from.",
+    "In 1885 he showed that most dew comes from the ground, not the air. He also found that the drops on plant leaves are sap that the plant pushes out."
+   ],
+   [
+    "On Lunar New Year, fireworks sent China’s fine-dust levels up in the middle of the night.",
+    "In 2013 to 2016, PM2.5 peaked at 2 a.m. on New Year’s Day, at 184 to 280 micrograms per cubic meter. That was up to more than double the average of the surrounding days."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Particulate Matter (PM) Basics",
+   "publisher": "US Environmental Protection Agency",
+   "url": "https://www.epa.gov/pm-pollution/particulate-matter-pm-basics"
+  },
+  {
+   "title": "Particle sizes",
+   "publisher": "Engineering ToolBox",
+   "url": "https://engineeringtoolbox.com/particle-sizes-d_934.html"
+  },
+  {
+   "title": "Why does smoke turn the sky orange?",
+   "publisher": "ABC7 News San Francisco",
+   "year": 2020,
+   "url": "https://abc7news.com/post/heres-why-wildfire-smoke-turns-the-sky-orange/6416054/"
+  },
+  {
+   "title": "John Tyndall's blue sky apparatus",
+   "publisher": "Royal Institution",
+   "url": "https://www.rigb.org/node/3139"
+  },
+  {
+   "title": "Aitken, John",
+   "publisher": "Complete Dictionary of Scientific Biography, via Encyclopedia.com",
+   "url": "https://encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/aitken-john"
+  },
+  {
+   "title": "Plantower PMS5003 low-cost particle sensor: how it works",
+   "publisher": "PubMed Central, US National Library of Medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11236278/"
+  },
+  {
+   "title": "The year the sun and moon turned blue",
+   "publisher": "University of Alberta",
+   "year": 2015,
+   "url": "https://www.ualberta.ca/en/folio/2015/07/the-year-the-sun-and-moon-turned-blue.html"
+  },
+  {
+   "title": "Peppered Moths and Melanism",
+   "publisher": "Christ's College, Cambridge, Darwin200",
+   "url": "https://darwin200.christs.cam.ac.uk/melanism-moths"
+  },
+  {
+   "title": "Spiders go ballooning on electric fields",
+   "publisher": "University of Bristol",
+   "year": 2018,
+   "url": "https://www.bristol.ac.uk/news/2018/july/spiders-electric-fields-.html"
+  },
+  {
+   "title": "Imperial researcher and amateur science sleuth find cosmic dust in cities",
+   "publisher": "Imperial College London",
+   "url": "https://www.imperial.ac.uk/news/176236/imperial-researcher-amateur-science-sleuth-find/"
+  },
+  {
+   "title": "The effects of fireworks discharge on atmospheric PM2.5 concentration in the Chinese Lunar New Year",
+   "publisher": "PubMed Central, US National Library of Medicine",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7764231/"
+  }
+ ]
+}

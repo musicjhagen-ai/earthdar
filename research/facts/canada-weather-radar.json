@@ -1,0 +1,186 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&MONTH=13&NORMAL_ID=52",
+   "find": [
+    "2530.35",
+    "prince rupert a",
+    "1152.84",
+    "326.4",
+    "681.59",
+    "899.3",
+    "1196.05",
+    "1206.35"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&MONTH=13&NORMAL_ID=54",
+   "find": [
+    "92.39",
+    "38.06",
+    "128.81",
+    "108.46",
+    "303.35",
+    "221.22",
+    "334.95"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2020.html",
+   "find": [
+    "snowiest country",
+    "less snow"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html",
+   "find": [
+    "7 atmospheric rivers",
+    "november 13",
+    "40 daily rainfall records",
+    "at least 6 lives",
+    "15 000 evacuations",
+    "most destructive and expensive"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2020.html",
+   "find": [
+    "25-km",
+    "clearwater",
+    "april 26",
+    "4.5 and 6 metres",
+    "13,000 residents",
+    "1,230 structures"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html",
+   "find": [
+    "10 to 15 times",
+    "mississippi",
+    "st. lawrence",
+    "24 hours",
+    "topography"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/ten-most-impactful-weather-stories/2024.html",
+   "find": [
+    "128.3",
+    "billy bishop",
+    "stayed dry",
+    "august 17"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html",
+   "find": [
+    "july 21-22",
+    "between 200 and 250 mm",
+    "a summer's total in one day",
+    "hurricane beth",
+    "1971",
+    "warmest ocean waters"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/archive/hurricanes/hazel/information.html",
+   "find": [
+    "october 15, 1954",
+    "81 people"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/archive/hurricanes/hazel/mitigation.html",
+   "find": [
+    "acquisition of floodplain land",
+    "zoning laws",
+    "326 square miles",
+    "844",
+    "1972"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.cbc.ca/news/canada/montreal/how-montreal-takes-300-000-truckloads-of-snow-off-the-street-every-winter-1.5023619",
+   "find": [
+    "300,000 truckloads",
+    "29 snow dumps",
+    "photographed and weighed",
+    "gps",
+    "private contractors"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.communitystories.ca/v2/moulins-ile-de-la-visitation_mills/gallery/arthur-sicard-inventor-of-the-snowblower/",
+   "find": [
+    "generally considered the inventor",
+    "us001703786",
+    "1929",
+    "robert carr harris",
+    "1870",
+    "railway tracks"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://uwaterloo.ca/centre-advanced-science-education/news/snow-making-life-possible-arctic",
+   "find": [
+    "thermal conductivity",
+    "lower than that of modern house insulation",
+    "air trapped in between the crystals",
+    "packing snow"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&MONTH=13&NORMAL_ID=52",
+   "find": [
+    "boat bluff",
+    "4943.59",
+    "2530.35"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&MONTH=13&NORMAL_ID=52",
+   "find": [
+    "eureka a",
+    "32.53"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&MONTH=13&NORMAL_ID=54",
+   "find": [
+    "eureka a",
+    "60.3"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.gov.mb.ca/chc/hrb/plaques/plaq1537.html",
+   "find": [
+    "1950",
+    "47-kilometre",
+    "1962",
+    "1968",
+    "62.7",
+    "duff's ditch",
+    "roblin"
+   ]
+  }
+ ]
+}

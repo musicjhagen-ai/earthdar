@@ -1,0 +1,194 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html",
+   "find": [
+    "second coldest country",
+    "49.6",
+    "51.9"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/services/environment/weather/severeweather/weather-alerts/colour-coded-alerts.html",
+   "find": [
+    "yellow alerts are the most common",
+    "orange alerts are uncommon",
+    "red alerts are rare"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/weather-general-tools-resources/alert-ready-emergency-system.html",
+   "find": [
+    "all tornado warnings",
+    "130 km/h",
+    "7cm",
+    "wireless devices"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html",
+   "find": [
+    "fort smith",
+    "39.9",
+    "june 30",
+    "june 29"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canadashistory.ca/explore/environment/canada-s-coldest-day",
+   "find": [
+    "81.4",
+    "63",
+    "3 february 1947",
+    "snag"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.cbc.ca/archives/when-northwestern-b-c-saw-near-record-and-record-snowfall-in-1999-1.5006193",
+   "find": [
+    "145-centimetre",
+    "tahtsa lake",
+    "feb. 11, 1999"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://veterans.gc.ca/en/remembrance/military-history/service-canada/1998-ice-storm",
+   "find": [
+    "4 january 1998",
+    "10 january 1998",
+    "8 january 1998",
+    "15,000",
+    "largest domestic troop deployment"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html",
+   "find": [
+    "heat dome",
+    "1000 daily temperature records",
+    "june 24",
+    "july 4",
+    "90%",
+    "1200"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.canadashistory.ca/explore/environment/canada-s-coldest-day",
+   "find": [
+    "fort selkirk",
+    "-85",
+    "not considered official",
+    "outside wall"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.canadashistory.ca/explore/environment/canada-s-coldest-day",
+   "find": [
+    "dividers",
+    "toole",
+    "1.6",
+    "toronto"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.cbc.ca/news/canada/manitoba/elie-tornado-anniversary-1.4173662",
+   "find": [
+    "first record f-5",
+    "june 22, 2007",
+    "45 kilometres west of winnipeg",
+    "forecaster with environment canada"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2022.html",
+   "find": [
+    "932.7",
+    "940.2",
+    "1977",
+    "september 24"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/ten-most-impactful-weather-stories/2024.html",
+   "find": [
+    "inuvik",
+    "curling rink",
+    "pop-up water park",
+    "30 °c"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://canadashistory.ca/explore/environment/regina-s-day-of-wrath-the-killer-cyclone-of-1912",
+   "find": [
+    "fewer than six minutes",
+    "twenty-eight dead",
+    "most destructive cyclone in canadian history",
+    "dominion day",
+    "only year",
+    "karloff",
+    "benefit performance"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.cbc.ca/lite/story/1.5307641",
+   "find": [
+    "stephen martin saxby",
+    "navigator in the british navy",
+    "amateur astronomer",
+    "oct. 4 or 5, 1869",
+    "largely to chance",
+    "great horton dyke",
+    "1,200 hectares",
+    "drowning herds of cattle"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.canada.ca/en/parks-canada/news/2017/12/halifax_explosion.html",
+   "find": [
+    "december 6th, 1917",
+    "2,000 people died",
+    "the next day, a major snowstorm swept over the city",
+    "hampering rescue"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.weather.gov/news/131107-white",
+   "find": [
+    "november 7-10, 1913",
+    "dozen major shipwrecks",
+    "250",
+    "90 mph winds and 35 foot waves",
+    "two low pressure centers merged"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.cbc.ca/news/canada/british-columbia/archives-typhoon-freda-1962-1.3806345",
+   "find": [
+    "oct. 12, 1962",
+    "hawaii",
+    "downgraded to a tropical storm",
+    "145 km/h",
+    "3,000 trees",
+    "seven storm-related deaths"
+   ]
+  }
+ ]
+}

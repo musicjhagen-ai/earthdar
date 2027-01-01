@@ -1,0 +1,171 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.drought.gov/what-is-drought/drought-basics",
+   "find": [
+    "creeping phenomenon",
+    "meteorological",
+    "hydrological",
+    "agricultural"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://droughtmonitor.unl.edu/About/WhatistheUSDM.aspx",
+   "find": [
+    "convergence of evidence",
+    "450",
+    "streamflow"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://droughtmonitor.unl.edu/About/AbouttheData/DroughtClassification.aspx",
+   "find": [
+    "Short-term",
+    "less than 6 months",
+    "more than 6 months",
+    "30.01"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.weather.gov/ddc/BlackSunday1935",
+   "find": [
+    "April 14",
+    "800 miles",
+    "Nebraska",
+    "4 am"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://earthobservatory.nasa.gov/Features/Desertification/desertification2.php",
+   "find": [
+    "1972",
+    "1984",
+    "almost no rain",
+    "early 1970s"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://www.climate.gov/news-features/feed/2000-2021-was-driest-22-year-period-year-800-southwest",
+   "find": [
+    "800",
+    "22-year",
+    "tree-ring"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://ncei.noaa.gov/node/70",
+   "find": [
+    "Wayne C. Palmer",
+    "1965",
+    "negative for drought"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://climatedataguide.ucar.edu/climate-data/palmer-drought-severity-index-pdsi",
+   "find": [
+    "-10",
+    "+10"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://archaeology.org/collection/the-marks-of-time/",
+   "find": [
+    "Roman fort in Caerhun",
+    "wither more quickly",
+    "remain greener",
+    "the rain has come again"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://droughtmonitor.unl.edu/About/WhatistheUSDM.aspx",
+   "find": [
+    "1999",
+    "two weeks",
+    "take turns"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.weather.gov/ddc/BlackSunday1935",
+   "find": [
+    "2.5 million",
+    "half million",
+    "1940"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.ltrr.arizona.edu/history.html",
+   "find": [
+    "1937",
+    "Douglass",
+    "30 years"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.climate.gov/news-features/feed/2000-2021-was-driest-22-year-period-year-800-southwest",
+   "find": [
+    "tree-ring",
+    "soil moisture"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.climate.gov/news-features/feed/2000-2021-was-driest-22-year-period-year-800-southwest",
+   "find": [
+    "800",
+    "1600",
+    "tree-ring",
+    "megadroughts"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://earthobservatory.nasa.gov/Features/Desertification/desertification2.php",
+   "find": [
+    "1898",
+    "1993",
+    "variability"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.nbcnews.com/news/us-news/world-war-ii-era-vessel-emerges-lake-meads-shrinking-waters-rcna37817",
+   "find": [
+    "Higgins landing craft",
+    "185 feet below",
+    "remains unclear"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.nps.gov/orpi/learn/nature/kangaroo-rat.htm",
+   "find": [
+    "half gram",
+    "crystal",
+    "seeds"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://sbs.wsu.edu/ownbeyherbarium/?p=621",
+   "find": [
+    "97%",
+    "brown",
+    "green up",
+    "Selaginella"
+   ]
+  }
+ ]
+}

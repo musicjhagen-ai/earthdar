@@ -1,0 +1,168 @@
+{
+ "headline": "Dangerous weather across Canada, from blizzards to heat domes",
+ "about": "This map shows the weather alerts that Environment and Climate Change Canada has in force right now. Shaded areas mark where an alert applies, and the shading runs from blue for a minor alert to red for an extreme one. Click an area to see its level, when the alert was issued, when it ends and the full text. You can show warnings only or every kind of alert, and the map checks for updates every few minutes. Alerts that have ended are left out.\n\nEnvironment Canada rates its own alerts as yellow, orange or red, and it says that red alerts are rare and mean very dangerous, possibly life-threatening weather. A shaded area can be huge, especially in the north, so the weather may be far worse in one corner than the color suggests. An alert also shows only what has been issued so far, and a storm can grow faster than its warning. Whatever the color, do what your local officials tell you when an alert is in force.",
+ "sections": [
+  {
+   "title": "Canada's weather extremes",
+   "text": "Environment Canada calls Canada the second coldest country in the world, and its weather swings across a huge range. In 2021 the temperatures across the country ran from a record high of 121.3°F (49.6°C) down to -61.4°F (-51.9°C), a spread of about 180°F (100°C).\n\nEnvironment Canada's alerts come in three colors. Yellow alerts are the most common and mean moderate, short-term trouble. Orange alerts are uncommon and mean major, widespread damage or disruption. Red alerts are rare. The most dangerous ones also go straight to phones, radios and televisions through the Alert Ready system. Environment Canada sends these for every tornado warning, for thunderstorm warnings with wind gusts of 81 mph (130 km/h) or more, and for hail as big as a baseball, about 2.8 inches (7 cm).",
+   "table": {
+    "head": [
+     "Record",
+     "Place",
+     "Date",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Hottest",
+      "Lytton, BC",
+      "June 29, 2021",
+      "121.3°F (49.6°C)"
+     ],
+     [
+      "Hottest north of 60°",
+      "Fort Smith, NT",
+      "June 30, 2021",
+      "103.8°F (39.9°C)"
+     ],
+     [
+      "Coldest",
+      "Snag, Yukon",
+      "Feb. 3, 1947",
+      "-81.4°F (-63°C)"
+     ],
+     [
+      "Most snow in a day",
+      "Tahtsa Lake area, BC",
+      "Feb. 11, 1999",
+      "57 in (145 cm)"
+     ]
+    ],
+    "note": "Environment and Climate Change Canada, Canada's History and CBC Archives. The coldest reading is Canada's official low; the snowfall is the total for one day in the Tahtsa Lake area."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The ice storm of January 1998 is still the one many people in eastern Canada remember. Starting on January 4, a series of storms brought freezing rain and ice pellets to eastern Ontario and parts of Quebec and New Brunswick. The Canadian Armed Forces began Operation Recuperation on January 8, and the storms ended on January 10. More than 15,000 military personnel took part, the largest troop deployment inside Canada in the country's history.\n\nIn the last ten days of June 2021 a strong ridge of high pressure, called a heat dome, settled over western North America. Lytton, British Columbia, reached 121.3°F (49.6°C) on June 29, and from June 24 to July 4 more than 1,000 daily temperature records fell. The next day a wildfire burned about 90 percent of Lytton to the ground. Two people died and about 1,200 were forced from their homes."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about dangerous weather in Canada",
+  "items": [
+   [
+    "Canada's coldest temperature began as an estimate.",
+    "At Snag in 1947 the alcohol in the thermometer sank below its scale, so the observer, Gordon Toole, judged the reading with a pair of dividers. Tests in Toronto later found the thermometer was off by about 1.6°F, and the corrected value became the record."
+   ],
+   [
+    "A colder reading than Canada's record was thrown out.",
+    "On the same day as Snag's record, a thermometer at Fort Selkirk, Yukon, read about -85°F (-65°C). It didn't count because it hung on the outside wall of a building and not in the standard instrument shelter."
+   ],
+   [
+    "Canada's first F5 tornado hit the small community of Elie, Manitoba.",
+    "It struck on June 22, 2007, about 28 miles (45 km) west of Winnipeg. A storm chaser who watched it, Justin Hobson, later became a forecaster with Environment Canada."
+   ],
+   [
+    "Regina's 1912 cyclone lasted fewer than six minutes and left 28 people dead.",
+    "It is remembered as the most destructive tornado in Canadian history. The next day's Dominion Day celebrations were called off, the only year Regina skipped them, and a troupe that included the then-unknown actor Boris Karloff gave a benefit performance for the victims."
+   ],
+   [
+    "Hurricane Fiona came ashore with the lowest pressure ever measured over land in Canada.",
+    "When it reached eastern Nova Scotia on September 24, 2022, the pressure near its center was 932.7 millibars (27.54 inches), well below the earlier Canadian low of 940.2 millibars from 1977."
+   ],
+   [
+    "A storm was foretold a year ahead, and it arrived on the day.",
+    "Stephen Saxby, a navigator in the British navy and an amateur astronomer, wrote to a London newspaper warning of a storm on October 4 or 5, 1869. The Saxby Gale came true, though mostly by chance. At Grand Pré, Nova Scotia, it broke the Great Horton dyke, flooded 3,000 acres (1,200 hectares) and drowned herds of cattle."
+   ],
+   [
+    "A blizzard hit Halifax the day after the city's explosion in 1917.",
+    "About 2,000 people died when two ships collided in the harbor on December 6, 1917. The next day a major snowstorm swept over the city, and it slowed the rescue effort."
+   ],
+   [
+    "The \"White Hurricane\" of 1913 sank a dozen major ships on the Great Lakes.",
+    "The storm raged from November 7 to 10, and two low-pressure centers merged over Lake Huron. Ships of the day could take 90 mph winds and 35-foot waves, but whiteouts and ice building up on the hulls made navigation impossible, and an estimated 250 sailors died."
+   ],
+   [
+    "A typhoon from Hawaii knocked down 3,000 trees in Stanley Park.",
+    "Typhoon Freda weakened to a tropical storm before it reached British Columbia on October 12, 1962, then joined a low-pressure system. Winds reached 90 mph (145 km/h) in Vancouver, and seven people died."
+   ],
+   [
+    "An Arctic town opened its first emergency cooling shelter.",
+    "In August 2024, with highs above 86°F (30°C), Inuvik in the Northwest Territories turned its curling rink into a cooling center, and its fire department set up a pop-up water park for children."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Canada's top 10 weather stories of 2021",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2022",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2022.html"
+  },
+  {
+   "title": "Canada's 10 most impactful weather stories of 2024",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/ten-most-impactful-weather-stories/2024.html"
+  },
+  {
+   "title": "Colour-coded weather alerts",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/services/environment/weather/severeweather/weather-alerts/colour-coded-alerts.html"
+  },
+  {
+   "title": "Alert Ready: emergency alerting system",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/weather-general-tools-resources/alert-ready-emergency-system.html"
+  },
+  {
+   "title": "Canada's coldest day in 1947",
+   "publisher": "Canada's History",
+   "year": 2016,
+   "url": "https://www.canadashistory.ca/explore/environment/canada-s-coldest-day"
+  },
+  {
+   "title": "When northwestern B.C. saw near-record and record snowfall in 1999",
+   "publisher": "CBC Archives",
+   "url": "https://www.cbc.ca/archives/when-northwestern-b-c-saw-near-record-and-record-snowfall-in-1999-1.5006193"
+  },
+  {
+   "title": "1998 Ice Storm",
+   "publisher": "Veterans Affairs Canada",
+   "url": "https://veterans.gc.ca/en/remembrance/military-history/service-canada/1998-ice-storm"
+  },
+  {
+   "title": "Elie tornado anniversary",
+   "publisher": "CBC News",
+   "year": 2017,
+   "url": "https://www.cbc.ca/news/canada/manitoba/elie-tornado-anniversary-1.4173662"
+  },
+  {
+   "title": "Regina's Day of Wrath: the killer cyclone of 1912",
+   "publisher": "Canada's History",
+   "url": "https://canadashistory.ca/explore/environment/regina-s-day-of-wrath-the-killer-cyclone-of-1912"
+  },
+  {
+   "title": "150 years since the Saxby Gale blindsided Maritimers",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/lite/story/1.5307641"
+  },
+  {
+   "title": "Halifax Explosion",
+   "publisher": "Parks Canada",
+   "url": "https://www.canada.ca/en/parks-canada/news/2017/12/halifax_explosion.html"
+  },
+  {
+   "title": "Remembering the November 1913 White Hurricane",
+   "publisher": "National Weather Service",
+   "url": "https://www.weather.gov/news/131107-white"
+  },
+  {
+   "title": "Typhoon Freda slams B.C. coast in 1962",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/news/canada/british-columbia/archives-typhoon-freda-1962-1.3806345"
+  }
+ ]
+}

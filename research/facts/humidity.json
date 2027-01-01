@@ -1,0 +1,147 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://www.weather.gov/arx/why_dewpoint_vs_humidity",
+      "find": [
+        "100%",
+        "dew point",
+        "50%",
+        "55",
+        "65",
+        "oppressive"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://catalogue.museogalileo.it/object/SaussureHairHygrometer.html",
+      "find": [
+        "Saussure",
+        "1780",
+        "hair",
+        "brass",
+        "Geneva",
+        "pointer"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.wipo.int/en/web/wipo-magazine/articles/pioneering-fog-harvesting-technology-helps-relieve-water-shortages-in-arid-regions-40409",
+      "find": [
+        "Boutmezguida",
+        "2013",
+        "2016",
+        "January 2017",
+        "15 CloudFisher",
+        "Anti-Atlas"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://www.sciencedaily.com/releases/2006/10/061017084659.htm",
+      "find": [
+        "4 percent",
+        "wiping",
+        "four limbs",
+        "lipids"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9623100",
+      "find": [
+        "hygroscopically",
+        "coalified",
+        "millions of years"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599471",
+      "find": [
+        "dead cells",
+        "pinecone"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://crops.extension.iastate.edu/cropnews/2017/06/corn-water-use-and-evapotranspiration",
+      "find": [
+        "0.2 inches per day",
+        "70 percent",
+        "central Iowa",
+        "V18"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://par.nsf.gov/servlets/purl/10322589",
+      "find": [
+        "hundreds of hours per year",
+        "midnight",
+        "07h00",
+        "McMurdo Dry Valleys"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://www.ptg.org/teacher-resources/caring-for-a-piano/humidity-control",
+      "find": [
+        "soundboard",
+        "3/8 of an inch",
+        "swell",
+        "shrink",
+        "tuning"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://www.ptg.org/teacher-resources/caring-for-a-piano/humidity-control",
+      "find": [
+        "condensation",
+        "rust",
+        "felt",
+        "leather",
+        "tuning pins"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://www.pa.uky.edu/sciworks/courses/heat/static.htm",
+      "find": [
+        "thin film of water",
+        "thousands of volts",
+        "humidity"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.sciencedaily.com/releases/2006/10/061017084659.htm",
+      "find": [
+        "University of Florida",
+        "metabolic rate",
+        "dormant"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://www.wipo.int/en/web/wipo-magazine/articles/pioneering-fog-harvesting-technology-helps-relieve-water-shortages-in-arid-regions-40409",
+      "find": [
+        "Qameyu",
+        "300 students",
+        "2,500 meters",
+        "equator",
+        "tearing"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://www.tastingtable.com/1412489/use-rice-prevent-salt-clumping/",
+      "find": [
+        "hygroscopic nature",
+        "excess humidity",
+        "clumps"
+      ]
+    }
+  ]
+}

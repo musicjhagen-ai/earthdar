@@ -1,0 +1,154 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.ars.usda.gov/news-events/news/research-news/2023/usda-unveils-updated-plant-hardiness-zone-map/",
+   "find": [
+    "13 zones",
+    "half zones",
+    "30-year averages",
+    "lowest annual winter temperatures"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.almanac.com/what-are-plant-hardiness-zones",
+   "find": [
+    "-40",
+    "Peonies",
+    "Fig trees",
+    "Oleanders",
+    "Bananas"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.ars.usda.gov/news-events/news/research-news/2023/usda-unveils-updated-plant-hardiness-zone-map/",
+   "find": [
+    "1991",
+    "2020",
+    "half zone"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.ars.usda.gov/news-events/news/research-news/2023/usda-unveils-updated-plant-hardiness-zone-map/",
+   "find": [
+    "13,412",
+    "7,983",
+    "climate change"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://scied.ucar.edu/learning-zone/climate-change-impacts/urban-heat-islands",
+   "find": [
+    "10°F",
+    "night",
+    "buildings"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.weather.gov/media/tbw/paig/PresAmFreeze1894.pdf",
+   "find": [
+    "1894",
+    "mid December",
+    "mid February",
+    "north-central"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://publichumanities.omeka.net/exhibits/show/1989-citrus-freeze/1894freeze",
+   "find": [
+    "114,800",
+    "48,200",
+    "central Florida"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.rbge.org.uk/logan",
+   "find": [
+    "Gulf Stream",
+    "subtropical",
+    "palms",
+    "tree ferns"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://daily.jstor.org/sugar-maple-and-climate-change",
+   "find": [
+    "freeze-thaw",
+    "four to six weeks",
+    "couple"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://daily.jstor.org/sugar-maple-and-climate-change",
+   "find": [
+    "250 miles",
+    "2100",
+    "Vermont",
+    "sugar content"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://ask.ifas.ufl.edu/publication/MG368/pdf",
+   "find": [
+    "43 cultivars",
+    "TropicSweet",
+    "250",
+    "45"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://andrewsforest.oregonstate.edu/pubs/pdf/pub4634.pdf",
+   "find": [
+    "Rehder",
+    "1927",
+    "eight zones",
+    "1895",
+    "Wyman",
+    "1960"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://andrewsforest.oregonstate.edu/pubs/pdf/pub4634.pdf",
+   "find": [
+    "manually drawn",
+    "cold-air pooling",
+    "temperature inversions",
+    "elevation"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://andrewsforest.oregonstate.edu/pubs/pdf/pub4634.pdf",
+   "find": [
+    "January",
+    "December",
+    "southwestern",
+    "February",
+    "Rockies"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://blog-crop-news.extension.umn.edu/2023/01/let-it-snow.html",
+   "find": [
+    "insulator",
+    "4 to 10 inches",
+    "December",
+    "2022",
+    "extreme"
+   ]
+  }
+ ]
+}

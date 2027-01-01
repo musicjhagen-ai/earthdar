@@ -1,0 +1,168 @@
+{
+  "headline": "Rain across Brazil, from the Amazon to the snowy south",
+  "about": "Press play to watch rain move across Brazil. The national radar pictures are not offered to us as an open feed, so what you see is a satellite estimate of rain. The loop starts two hours back and ends about half an hour ahead, and you can ask for a forecast at any one spot. Rain begins as green and turns red and purple as it grows heavy.\n\nA satellite sees a whole country at once, which is a great help in an area as large as Brazil, and it also sees less detail than a ground radar. A small afternoon thunderstorm in the Amazon can be missing or look weaker than it felt, and the picture can place a downpour a few miles from where it landed. Storm tracks, satellite pictures and lightning strikes can be switched on over the rain.\n\nWhen the weather service or civil defense of your state issues an alert, please follow their instructions.",
+  "sections": [
+    {
+      "title": "Rain in four Brazilian cities",
+      "text": "Brazil's rain changes a great deal from one region to the next, and the table shows four of them. Manaus sits in the middle of the Amazon and gets about 93 inches in a year, with the most in April and the least in August. The heat follows the opposite pattern, and the average afternoon reaches 93°F (34°C) in September, when the rain is light.\n\nFortaleza, on the northeast coast, has a short, sharp wet season that peaks in April and is almost dry in October. Brasília, on the high plateau, has a dry winter, and July brings only a fraction of an inch. Porto Alegre in the far south is different again. It gets rain in every month, and its July afternoons average only about 67°F (19.7°C).",
+      "table": {
+        "head": [
+          "City",
+          "Wettest",
+          "Driest",
+          "Year"
+        ],
+        "rows": [
+          [
+            "Manaus",
+            "Apr 13.0 in (331 mm)",
+            "Aug 2.2 in (56 mm)",
+            "93.0 in (2,362 mm)"
+          ],
+          [
+            "Fortaleza",
+            "Apr 15.2 in (385 mm)",
+            "Oct 0.4 in (9.5 mm)",
+            "62.4 in (1,584 mm)"
+          ],
+          [
+            "Brasília",
+            "Nov 10.0 in (253 mm)",
+            "Jul 0.1 in (1.5 mm)",
+            "58.2 in (1,479 mm)"
+          ],
+          [
+            "Porto Alegre",
+            "Jul 6.4 in (164 mm)",
+            "Mar 4.1 in (103 mm)",
+            "58.8 in (1,495 mm)"
+          ]
+        ],
+        "note": "Averages for 1991 to 2020, from the WMO climate normals."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "In 2024 Brazil had both a flood and a drought. Heavy rain fell on Rio Grande do Sul from April 27, and Porto Alegre received 10.2 inches (258.6 mm) in three days, more than its normal rain for April and May together. Lake Guaíba rose 1.8 feet (0.55 m) above its record from 1941 and flooded large parts of the city. The WMO reports that 182 people died and more than 420,000 were displaced.\n\nBy October of the same year the north was short of water. The Rio Negro at Manaus fell to 39.7 feet (12.11 m) on the river gauge, a record low, 1.9 feet (0.59 m) below the record set a year earlier. The Pantanal had its most serious drought in 70 years."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about Brazil",
+    "items": [
+      [
+        "Trees in the Amazon lift an invisible river into the sky.",
+        "Antonio Nobre, a researcher at Brazil's National Institute of Amazonian Research, estimates that about 20 billion metric tons of water flow up through the trees on a typical sunny day. He notes that this vapor river is larger than the Amazon River itself."
+      ],
+      [
+        "A single large Amazon tree can give off 79 gallons (300 liters) of water a day.",
+        "The Flying Rivers Project, led by Enéas Salati, found that trees draw water up through their roots and release it into the air. His research in the 1980s showed that more than half of the Amazon's rain comes from its trees."
+      ],
+      [
+        "The Amazon has a river wave that surfers can ride for up to 40 minutes.",
+        "Twice a day the tide pushes a wall of water up the river. It is called the pororoca, a tidal bore, and the name is believed to come from an Indigenous word for either \"big roar\" or \"destructor.\""
+      ],
+      [
+        "Near Manaus two rivers of different colors run side by side for miles.",
+        "The Solimões carries coffee-colored sediment from the Andes. The Rio Negro is nearly free of sediment and black-tea colored from decayed leaves. NASA says the cooler, faster Solimões and the warmer, slower Negro form a boundary visible from space until turbulent eddies mix them."
+      ],
+      [
+        "A park that looks like a desert gets 50 inches (125 cm) of rain a year.",
+        "The dunes of Lençóis Maranhenses in northeastern Brazil stand up to 100 feet (30 meters) high. The Portuguese name means bedsheets, and from afar the white quartz sand does look like a rumpled sheet. The park sits where the Amazon, Cerrado and Caatinga biomes meet."
+      ],
+      [
+        "Thousands of lagoons appear in those dunes each year, and then vanish.",
+        "Rain fills the hollows between the dunes, and a layer of bedrock and clay under the sand stops the water from draining away. The water peaks around June, and most of the lagoons dry up by December."
+      ],
+      [
+        "The Pantanal is home to jaguars, giant otters and hyacinth macaws.",
+        "It is a floodplain about as big as West Virginia in the heart of South America. Its grasslands, forests, marshes and lakes also shelter giant armadillos."
+      ],
+      [
+        "In 2020 fires burned more than a tenth of the Pantanal.",
+        "By September 9, satellites showed about 9,300 square miles (24,000 km²) charred, a record. The previous record, in 2005, was about 1,800 square miles (4,600 km²), and the fires came during a drought before the wet season."
+      ],
+      [
+        "Snow falls in the mountains of southern Brazil, but rarely.",
+        "On June 30, 2021, snow collected in Urupema and São Joaquim in Santa Catarina for the third morning in a row. Epagri said that was the first time since 2000 that it had happened on three days in a row."
+      ],
+      [
+        "Catarina was the only known hurricane in the South Atlantic as of 2019.",
+        "Catarina came ashore in the state of Santa Catarina as a Category 1 storm on March 27, 2004. The South Atlantic has cool water and strong wind shear, which usually keep storms from forming."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "WMO climate normals 1991 to 2020, precipitation",
+      "publisher": "NOAA NCEI",
+      "year": 2023,
+      "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_PRCP.csv"
+    },
+    {
+      "title": "WMO climate normals 1991 to 2020, maximum temperature",
+      "publisher": "NOAA NCEI",
+      "year": 2023,
+      "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_TMAX.csv"
+    },
+    {
+      "title": "El Niño-linked rains trigger devastation in Brazil",
+      "publisher": "World Meteorological Organization",
+      "year": 2024,
+      "url": "https://wmo.int/media/news/el-nino-linked-rains-trigger-devastation-brazil"
+    },
+    {
+      "title": "State of the Global Climate 2024, extreme events supplement",
+      "publisher": "World Meteorological Organization",
+      "year": 2025,
+      "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf"
+    },
+    {
+      "title": "The largest river on Earth is invisible, and airborne",
+      "publisher": "TED Ideas",
+      "year": 2015,
+      "url": "https://ideas.ted.com/this-airborne-river-may-be-the-largest-river-on-earth/"
+    },
+    {
+      "title": "Amazon losing flying rivers, ability to curb warming",
+      "publisher": "National Geographic",
+      "year": 2009,
+      "url": "https://www.nationalgeographic.com/animals/article/amazon-losing-flying-rivers-ability-to-curb-warming"
+    },
+    {
+      "title": "The paradox of Lençóis Maranhenses National Park",
+      "publisher": "NASA Earth Observatory",
+      "year": 2026,
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-paradox-of-lencois-maranhenses-national-park/"
+    },
+    {
+      "title": "Fires char the Pantanal",
+      "publisher": "NASA Earth Observatory",
+      "year": 2020,
+      "url": "https://earthobservatory.nasa.gov/images/147269/fires-char-the-pantanal"
+    },
+    {
+      "title": "South Brazil state Santa Catarina records 3rd consecutive day of snow",
+      "publisher": "The Rio Times",
+      "year": 2021,
+      "url": "https://www.riotimesonline.com/south-brazilian-state-of-santa-catarina-recorded-third-consecutive-day-of-snow-and-negative-temperatures/"
+    },
+    {
+      "title": "Rare tropical storm forms in the South Atlantic",
+      "publisher": "NOAA NESDIS",
+      "year": 2019,
+      "url": "https://www.nesdis.noaa.gov/news/rare-tropical-storm-forms-the-south-atlantic"
+    },
+    {
+      "title": "Surfers gather at the Amazon River's mouth to ride some of the world's longest-lasting waves",
+      "publisher": "PBS NewsHour (AP)",
+      "year": 2023,
+      "url": "https://www.pbs.org/newshour/world/surfers-gather-at-the-amazon-rivers-mouth-to-ride-some-of-the-worlds-longest-lasting-waves"
+    },
+    {
+      "title": "Meeting of the Waters",
+      "publisher": "NASA Earth Observatory",
+      "year": 2012,
+      "url": "https://earthobservatory.nasa.gov/images/79111/meeting-of-the-waters"
+    }
+  ]
+}

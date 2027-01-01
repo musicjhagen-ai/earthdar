@@ -1,0 +1,136 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://nccr.gov.in/sites/default/files/GulfofKhambhat.PDF",
+      "find": [
+        "monsoon",
+        "June",
+        "September",
+        "Surat"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://www.downtoearth.org.in/environment/citizens-reports-indict-gujarat-government-for-surat-floods-6606",
+      "find": [
+        "335.5",
+        "339.5",
+        "90 per cent",
+        "500,000"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.downtoearth.org.in/environment/citizens-reports-indict-gujarat-government-for-surat-floods-6606",
+      "find": [
+        "900,000",
+        "9th August",
+        "8th August"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://sandrp.in/wp-content/uploads/2018/03/surat_floods_aug-06.pdf",
+      "find": [
+        "21 000 crores",
+        "Surat"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://nccr.gov.in/sites/default/files/GulfofKhambhat.PDF",
+      "find": [
+        "12.5 m",
+        "funnel",
+        "highest anywhere along the Indian coast"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://nccr.gov.in/sites/default/files/GulfofKhambhat.PDF",
+      "find": [
+        "1.5 to 5 km",
+        "inter-tidal"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://sandrp.in/wp-content/uploads/2018/03/surat_floods_aug-06.pdf",
+      "find": [
+        "97.85",
+        "Maharashtra",
+        "Madhya Pradesh"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://www.ifaw.org/international/journal/communities-conservation-protecting-india-whale-sharks",
+      "find": [
+        "987 whale sharks",
+        "Saurashtra",
+        "voluntarily protected"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://www.ifaw.org/international/journal/communities-conservation-protecting-india-whale-sharks",
+      "find": [
+        "satellite tagging",
+        "Somali coast",
+        "18 were neonates",
+        "Sutrapada"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://vajiramandravi.com/current-affairs/vansda-national-park/",
+      "find": [
+        "Teak",
+        "Bamboo",
+        "2,000 mm",
+        "Dang district"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://vajiramandravi.com/current-affairs/vansda-national-park/",
+      "find": [
+        "1952",
+        "1979",
+        "440 species",
+        "discouraged commercial felling"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.incredibleindia.gov.in/en/gujarat/surat/food-trail-eat-your-way-through-surat",
+      "find": [
+        "Ponk",
+        "Hazira",
+        "bhattis",
+        "Sardar Bridge"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://www.incredibleindia.gov.in/en/gujarat/surat/food-trail-eat-your-way-through-surat",
+      "find": [
+        "undhiyu",
+        "winter feast",
+        "Rajagiri bananas",
+        "coconut"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://www.gujarattourism.com/south-zone/surat/dumas-beach.html",
+      "find": [
+        "Dumas",
+        "13 miles southwest",
+        "black sand",
+        "Arabian Sea"
+      ]
+    }
+  ]
+}

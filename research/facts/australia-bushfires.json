@@ -1,0 +1,208 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.australiangeographic.com.au/?p=14651",
+   "find": [
+    "high temperatures",
+    "strong winds",
+    "low humidity",
+    "Drought conditions"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://particle.scitech.org.au/earth/keeping-up-with-the-times-australias-fire-danger-rating-system-overhaul",
+   "find": [
+    "2022",
+    "moderate, high, extreme and catastrophic"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nsw.gov.au/emergency/bushfire/respond/understanding-alerts",
+   "find": [
+    "Advice (Yellow)",
+    "Watch and Act (Orange)",
+    "Emergency Warning (Red)",
+    "life at risk"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://ergo.slv.vic.gov.au/explore-history/land-exploration/environment/bushfires",
+   "find": [
+    "five million hectares",
+    "Black Thursday"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://serc.carleton.edu/NZFires/megafires/Australia.html",
+   "find": [
+    "430,000 hectares",
+    "210,000 hectares"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.australiangeographic.com.au/?p=14651",
+   "find": [
+    "18 million hectares",
+    "July 2019",
+    "March 2020"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://ergo.slv.vic.gov.au/explore-history/land-exploration/environment/bushfires",
+   "find": [
+    "13 January 1939",
+    "45.6",
+    "71 people",
+    "Country Fire Authority"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.australiangeographic.com.au/?p=14651",
+   "find": [
+    "16 - 18 February 1983",
+    "75 people",
+    "nearly 1900 homes",
+    "gale-force winds"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://ergo.slv.vic.gov.au/explore-history/land-exploration/environment/bushfires",
+   "find": [
+    "46.4",
+    "hottest day on record",
+    "Black Saturday"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://www.australiangeographic.com.au/?p=14651",
+   "find": [
+    "7 - 8 February 2009",
+    "173 fatalities",
+    "2000 homes"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://particle.scitech.org.au/earth/keeping-up-with-the-times-australias-fire-danger-rating-system-overhaul",
+   "find": [
+    "Alan Grant McArthur",
+    "1967",
+    "five levels",
+    "60-year-old"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://particle.scitech.org.au/earth/keeping-up-with-the-times-australias-fire-danger-rating-system-overhaul",
+   "find": [
+    "catastrophic",
+    "67 recommendations",
+    "role of warnings",
+    "action oriented"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://globalnews.ca/news/6419958/australia-wildfires-dinosaur-trees/amp",
+   "find": [
+    "winched from helicopters",
+    "about 200 trees",
+    "irrigation system"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.australiangeographic.com.au/?p=146473",
+   "find": [
+    "air tankers",
+    "fire retardant",
+    "only known natural stand"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://theweek.com/uk/speedreads/889607/australian-firefighters-save-prehistoric-trees-covert-militarystyle-mission",
+   "find": [
+    "kept secret",
+    "contamination"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://science.nasa.gov/mission/aura/plume-from-australian-fires-influences-stratospheric-composition/",
+   "find": [
+    "circled the globe twice",
+    "35 km",
+    "110 days"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://earthobservatory.nasa.gov/images/146125/explosive-fire-activity-in-australia",
+   "find": [
+    "Pyrocumulonimbus",
+    "January 4, 2020",
+    "December 29, 2019",
+    "updraft"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.sbs.com.au/news/article/more-than-60-000-koalas-among-three-billion-animals-impacted-by-australias-black-summer-bushfires/g4cq2somu",
+   "find": [
+    "60,000",
+    "41,000",
+    "Kangaroo Island",
+    "three billion"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.australiangeographic.com.au/?p=14651",
+   "find": [
+    "450 deaths",
+    "directly caused by the fires",
+    "Smoke"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.australiangeographic.com.au/?p=14651",
+   "find": [
+    "7 February 1967",
+    "80 different fires",
+    "within 2km of central Hobart",
+    "62 people"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.australiangeographic.com.au/?p=14651",
+   "find": [
+    "1 February",
+    "10 March 1926",
+    "31 people in Warburton",
+    "60 people"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.australiangeographic.com.au/?p=14651",
+   "find": [
+    "controlled burns",
+    "graziers",
+    "spread the flames"
+   ]
+  }
+ ]
+}

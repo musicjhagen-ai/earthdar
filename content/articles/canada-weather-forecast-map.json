@@ -1,0 +1,161 @@
+{
+ "headline": "Canada's next 48 hours of weather, and how it's forecast",
+ "about": "This map shows a computer forecast for Canada for the next 48 hours. It comes from a weather model of Environment and Climate Change Canada that divides the country into boxes only about 1.5 miles (2.5 km) wide. You can choose Temperature, Precipitation or Wind, then drag the time bar to see how the pattern moves hour by hour. The legend button switches the units.\n\nColors show the value the model expects in each box at that hour. Warm and cold areas are easy to spot, and the edges of rain and snow show where a storm is headed. A forecast is a best guess, and the farther ahead you look, the less sure it gets. A mountain valley or a lakeshore can be much colder or windier than the box around it, so the numbers for your own street can differ a little.\n\nIf the forecast looks dangerous, check the alerts map and do what your local officials say.",
+ "sections": [
+  {
+   "title": "How Canada's weather is forecast",
+   "text": "Forecasts start with measurements. Satellites, weather radars and other tools gather data, and balloons carry instruments aloft to record the wind, temperature, pressure and humidity high above the ground. A supercomputer uses all of it as a starting point and runs the weather models forward in time. Then meteorologists check the models against real-time information such as radar pictures and write the forecasts and warnings that reach the public.\n\nEven the measurements take some care. Wind at Canada's weather stations is read at a height of 33 feet (10 m). Large bodies of water can change the air temperature within 2 to 4 miles (3 to 7 km) of the shore, and cold air tends to settle in low ground. The table shows a typical year in Calgary, a city of cold winters and warm summers.",
+   "table": {
+    "head": [
+     "Month",
+     "Average high",
+     "Average low"
+    ],
+    "rows": [
+     [
+      "January",
+      "30°F (-0.9°C)",
+      "8°F (-13.2°C)"
+     ],
+     [
+      "March",
+      "40°F (4.4°C)",
+      "19°F (-7.5°C)"
+     ],
+     [
+      "May",
+      "61°F (16.3°C)",
+      "38°F (3.1°C)"
+     ],
+     [
+      "July",
+      "74°F (23.2°C)",
+      "50°F (9.8°C)"
+     ],
+     [
+      "September",
+      "64°F (17.8°C)",
+      "39°F (4.1°C)"
+     ],
+     [
+      "November",
+      "38°F (3.4°C)",
+      "17°F (-8.2°C)"
+     ]
+    ],
+    "note": "Environment and Climate Change Canada climate normals for 1981 to 2010 at Calgary International Airport."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "In February 2019 the polar vortex brought a long cold spell. Cold air from the Arctic pushed south for six weeks, starting in late January. For half the country, from the Pacific coast to the upper Great Lakes, it was the coldest February in at least 70 years.\n\nCalgary had its coldest February in 83 years, with a monthly average 10 degrees below normal. That was the biggest monthly drop below normal that Environment Canada had recorded anywhere on the Prairies. The cold also reached Alberta's chinook country, where temperatures ran 14 degrees below normal."
+  }
+ ],
+ "facts": {
+  "title": "10 forecasting and cold weather facts about Canada",
+  "items": [
+   [
+    "Canada invented the humidex.",
+    "Environment Canada says it was first used in 1965. It blends temperature and humidity into one number that tells you how hot and sticky the air feels to an average person."
+   ],
+   [
+    "Canada's wind chill index was tested on volunteers in a cold wind tunnel.",
+    "Researchers, with help from the Canadian defense research agency, had people walk on treadmills in a refrigerated wind tunnel with only their faces exposed, and measured how fast the face lost heat. The result is given as a temperature-like number because that is the form most Canadians preferred in a national survey."
+   ],
+   [
+    "Percy Saltzman was Canada's first TV weatherman.",
+    "He was the first person to appear when CBC television began English broadcasts on September 8, 1952. He forecast from memory, with no notes or teleprompter, and ended each report by tossing his chalk."
+   ],
+   [
+    "The Rideau Canal Skateway needs a foot of ice before it can open.",
+    "Ottawa's 4.8-mile (7.8 km) skating rink requires ice at least 12 inches (30 cm) thick. In the warm, wet winter of 2023 it did not open at all, for the first time in more than 50 years."
+   ],
+   [
+    "In 1983 the polar bears of Churchill waited all November for ice that never came.",
+    "Hudson Bay had not frozen by the end of November, so the hungry bears couldn't walk out to hunt seals. It was the first time in 15 years that had happened, and patrols went out every night to scare them away from town."
+   ],
+   [
+    "Waterton Lakes is one of the windiest places in Canada.",
+    "The average daily wind speed is 18 mph (30 km/h), and gusts over 62 mph (100 km/h) are common in fall and winter. Gusts above 93 mph (150 km/h) have been recorded."
+   ],
+   [
+    "Wiarton Willie once appeared in a casket.",
+    "A week before Groundhog Day in 1999 the town found its albino groundhog frozen solid, and its only backup had died the previous September. The committee held a funeral instead and unveiled a stuffed white groundhog."
+   ],
+   [
+    "Newfoundland's fog comes from where two ocean currents meet.",
+    "The cold Labrador Current runs south along the coast and meets the warm Gulf Stream, and milder air moving over that cold water turns to fog. Two brothers in Marystown even sell fog in bottles."
+   ],
+   [
+    "Trucks drive across frozen lakes to reach diamond mines in the Northwest Territories.",
+    "The Tibbitt to Contwoyto ice road expects about 8,000 loads, or 330,000 tons (300,000 tonnes), in a busy season. The ice must be 28 inches (70 cm) thick to carry even light vehicles, and a warm year slows its growth."
+   ],
+   [
+    "Chinook winds can warm Waterton Lakes from well below freezing to above 50°F in hours.",
+    "The Blackfoot name for a chinook means warm wind. The winds can top 75 mph (120 km/h), and a long curved cloud called the chinook arch forms over the mountains beforehand as the air ripples over the peaks."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Frequently asked questions: weather",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/weather-general-tools-resources/frequently-asked-questions.html"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2019",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2019.html"
+  },
+  {
+   "title": "Climate normals 1981 to 2010: mean daily maximum temperature, Calgary",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&STN_ID=2205&NORMAL_ID=5"
+  },
+  {
+   "title": "Climate normals 1981 to 2010: mean daily minimum temperature, Calgary",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&STN_ID=2205&NORMAL_ID=8"
+  },
+  {
+   "title": "Canada's wind chill index",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/content/dam/eccc/migration/main/meteo-weather/80b0f2af-9697-4bee-ab17-d401ebba5b4b/windchill_factsheet_en.pdf"
+  },
+  {
+   "title": "Percy Saltzman, Canada's first TV weatherman, dies",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/news/entertainment/percy-saltzman-canada-s-first-tv-weatherman-dies-1.689037"
+  },
+  {
+   "title": "When polar bears were a problem in Churchill, Man. (1983 edition)",
+   "publisher": "CBC Archives",
+   "url": "https://www.cbc.ca/archives/polar-bears-churchill-1983-1.5814799"
+  },
+  {
+   "title": "Yet another Wiarton Willie is dead",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/news/canada/toronto/wiarton-willie-ontario-groundhog-1.6262533"
+  },
+  {
+   "title": "The F-word, it's fog, has a lot of Newfoundland drove",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/nl-lots-of-fog-1.7390631"
+  },
+  {
+   "title": "Tibbitt to Contwoyto ice road on schedule despite warmer temperatures",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/news/canada/north/tibbitt-contwoyto-winter-road-1.3402431"
+  },
+  {
+   "title": "Climate, Waterton Lakes National Park",
+   "publisher": "Parks Canada",
+   "url": "https://parks.canada.ca/pn-np/ab/waterton/nature/environment/climat-climate"
+  },
+  {
+   "title": "Rideau Canal Skateway opens for first time since 2022",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/lite/story/1.7088668"
+  }
+ ]
+}

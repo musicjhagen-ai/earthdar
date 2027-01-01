@@ -1,0 +1,164 @@
+{
+  "headline": "What heat does to the body, and how people and animals live with it",
+  "about": "This map shows how hard heat is on the body, using a number called the wet bulb globe temperature, or WBGT. It comes from a weather model, and it is worked out from the air temperature and the humidity for a person standing in full sun with a light breeze. The paler colors are low, and orange and red are high to extreme. If you click a spot, you get the number and its level, from low to extreme, and you can press play to see the next three days.\n\nWBGT was made for people who work and train outdoors, and it fits a healthy adult who is active. The map assumes full sun, so the shade will be cooler, and it cannot know whether you are resting, running or carrying a load. The colors also do not account for a hot car, a tin roof or a crowded room. On a day with a high level, follow the advice of your local health officials.",
+  "sections": [
+    {
+      "title": "Heat and humidity together",
+      "text": "Heat hurts the body when it cannot shed the heat it makes, and sweat is the main way it sheds it. Sweat cools you only when it dries, and damp air makes that slow. That is why scientists use a wet-bulb temperature, which is read from a thermometer wrapped in a wet wick. For years people believed that a wet-bulb temperature of 95°F (35°C) was the most a body could stand. In 2022 researchers at Penn State tested young, healthy volunteers and found that the limit in humid air was closer to 87°F (31°C), and it is likely lower for older people.\n\nIn the United States, the National Weather Service uses the heat index, which is a different way to add humidity to the temperature. Its levels are in the table, and they are worked out for shade. Direct sunlight can add up to 15°F (8°C).",
+      "table": {
+        "head": [
+          "Level",
+          "Heat index",
+          "What can happen"
+        ],
+        "rows": [
+          [
+            "Caution",
+            "80 to 90°F (27 to 32°C)",
+            "Fatigue"
+          ],
+          [
+            "Extreme caution",
+            "90 to 103°F (32 to 39°C)",
+            "Cramps, exhaustion, maybe heat stroke"
+          ],
+          [
+            "Danger",
+            "103 to 124°F (39 to 51°C)",
+            "Cramps or exhaustion likely"
+          ],
+          [
+            "Extreme danger",
+            "125°F (52°C) and up",
+            "Heat stroke highly likely"
+          ]
+        ],
+        "note": "National Weather Service heat index levels, for long exposure or hard activity in the shade."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "In July 1995 a heat wave settled over Chicago and Milwaukee. From July 11 to 27, 465 people in the Chicago area were recorded as dying from the heat, and 85 in Milwaukee. The people most affected were the elderly, and many of them were isolated. A federal report later concluded that the city's urban heat island probably made conditions worse on the south side, and it asked the weather service to pay more attention to that group.\n\nThe Hajj, the pilgrimage to Mecca, has shown how heat can hit a crowd. It fell in mid-June in 2024, and over the six days the temperature topped about 124°F (51°C) and the wet-bulb temperature rose as high as 85°F (29.5°C). Researchers at the University of Western Australia found that the limits of human heat tolerance were passed for a total of 43 hours, and more than 1,300 pilgrims died."
+    }
+  ],
+  "facts": {
+    "title": "10 heat facts: how bodies and buildings handle it",
+    "items": [
+      [
+        "The heat measure on this map came from a Marine training camp.",
+        "In 1952, recruits at Parris Island, South Carolina, had a weekly heat casualty rate of 53 per 10,000 in summer, and they made up two-thirds of all Navy and Marine heat casualties that year. Two researchers, Yaglou and Minard, tested the WBGT on those recruits in 1954."
+      ],
+      [
+        "Iran's windcatchers cooled houses before electricity.",
+        "In the desert city of Yazd, a tower called a badgir catches the breeze above the roofs and sends it down into the rooms. It is a 12th-century invention, and it stayed in use for centuries."
+      ],
+      [
+        "A camel's nose works like a dehumidifier.",
+        "When a camel breathes out, the air passes over cool, damp surfaces in the nose. The water vapor is removed from the breath and absorbed back into the body, so less is lost."
+      ],
+      [
+        "A camel's hump does not hold water.",
+        "It is a store of fat. The camel can turn that fat into energy when food is scarce, which helps explain how the animal goes for long stretches without a drink."
+      ],
+      [
+        "The fennec fox uses its ears to let heat out.",
+        "The smallest fox in the world lives in the desert, and its ears are 4 to 6 inches (10 to 15 cm) long. They help the fox hear prey underground, and they give off extra body heat, too."
+      ],
+      [
+        "A heat wave in Melbourne once killed 4,500 flying foxes in three days.",
+        "In the days before Christmas 2019, the temperature passed 110°F (43°C) in Yarra Bend Park. The dead were 15 percent of the colony, and firefighters sprayed the survivors with water."
+      ],
+      [
+        "Storks cool their bare legs by excreting on them.",
+        "The liquid evaporates and cools the blood in the thin, well-supplied legs. New World vultures, condors, gannets and boobies do this too, but it needs regular access to drinking water."
+      ],
+      [
+        "Your body needs days to learn the heat.",
+        "The safety agency OSHA recommends that a new worker do only 20 percent of a normal day on the first day, and then add 20 percent each day. The extra care should last for one to two weeks."
+      ],
+      [
+        "The first days on the job are the most dangerous.",
+        "OSHA says almost half of heat-related deaths at work happen on a worker's first day, or first day back after a long absence. Over 70 percent happen in the first week."
+      ],
+      [
+        "Red kangaroos lick their forearms to cool off.",
+        "The skin there is thin, and a large network of veins lies just beneath it. Spread saliva evaporates and carries body heat away, much as sweat does for us."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Humans can't endure temperatures and humidities as high as previously thought",
+      "publisher": "Penn State University",
+      "year": 2022,
+      "url": "https://psu.edu/news/research/story/humans-cant-endure-temperatures-and-humidities-high-previously-thought"
+    },
+    {
+      "title": "Heat index",
+      "publisher": "National Weather Service, Amarillo",
+      "url": "https://www.weather.gov/ama/heatindex"
+    },
+    {
+      "title": "Natural disaster survey report: July 1995 heat wave",
+      "publisher": "NOAA, National Weather Service",
+      "year": 1995,
+      "url": "https://www.weather.gov/media/publications/assessments/heat95.pdf"
+    },
+    {
+      "title": "More than 1,300 Hajj pilgrims died this year when humidity and heat pushed past survivable limits",
+      "publisher": "University of Western Australia",
+      "year": 2024,
+      "url": "https://uwa.edu.au/news/article/2024/december/more-than-1300-hajj-pilgrims-died-this-year-when-humidity-and-heat-pushed-past-survivable-limits-its-just-the-start"
+    },
+    {
+      "title": "Heat casualties at military recruit training centers (thesis)",
+      "publisher": "Centers for Disease Control and Prevention, CDC Stacks",
+      "url": "https://stacks.cdc.gov/view/cdc/249488/cdc_249488_DS1.pdf"
+    },
+    {
+      "title": "Variations in athlete heat-loss potential between hot-dry and warm-humid environments",
+      "publisher": "Journal of Athletic Training, PubMed Central",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7709211"
+    },
+    {
+      "title": "Long before electricity, wind catchers of Persia kept residents cool",
+      "publisher": "The World, PRX",
+      "year": 2022,
+      "url": "https://theworld.org/stories/2022/09/14/long-electricity-wind-catchers-persia-kept-residents-cool-climate-conscious"
+    },
+    {
+      "title": "How do camels survive in deserts?",
+      "publisher": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html"
+    },
+    {
+      "title": "Fennec fox",
+      "publisher": "San Diego Zoo Wildlife Alliance",
+      "url": "https://animals.sandiegozoo.org/animals/fennec-fox"
+    },
+    {
+      "title": "Flying foxes are dying en masse in Australia's extreme heat",
+      "publisher": "National Geographic",
+      "year": 2020,
+      "url": "https://www.nationalgeographic.com/animals/article/flying-foxes-are-dying-en-masse-in-australias-extreme-heat"
+    },
+    {
+      "title": "Protecting new workers from heat",
+      "publisher": "Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/heat-exposure/protecting-new-workers"
+    },
+    {
+      "title": "Licking their forearms keeps kangaroos cool",
+      "publisher": "Frontiers for Young Minds",
+      "year": 2024,
+      "url": "https://kids.frontiersin.org/articles/10.3389/frym.2024.1333636"
+    },
+    {
+      "title": "Urohidrosis as an overlooked cooling mechanism in long-legged birds",
+      "publisher": "Scientific Reports, PubMed Central",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501033"
+    }
+  ]
+}

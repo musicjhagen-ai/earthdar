@@ -1,0 +1,164 @@
+{
+ "headline": "What an airport weather report says, and why it is coded",
+ "about": "This map colors every large and medium airport by its flight category, which is a summary of the weather that pilots care about most: how low the clouds are and how far you can see. The four categories are VFR, MVFR, IFR and LIFR, and the further along that list, the worse the conditions for flying by eye. Click an airport to read the report in plain words, with the original coded version underneath.\n\nThe report is called a METAR, and it is written by the airport’s own weather station, so it describes one spot on one runway. A thunderstorm a few miles away can be missing from it, and a new report can change the category within the hour. You can turn on the wind, visibility, satellite and flight layers to see what surrounds the airport. If you have a flight, your airline has the final word.",
+ "sections": [
+  {
+   "title": "Reading one line of code",
+   "text": "A METAR looks like a secret message, but each piece is one measurement in a fixed order. The example below is a real style of report from Concord, New Hampshire. It starts with the kind of report and the four-letter code of the airport, then gives the time in UTC, the wind, how far you can see, the weather, the clouds, the temperature and the air pressure.\n\nAfter those main groups comes a remarks section for details such as a ceiling that moves between 700 and 1,300 feet (210 and 400 m), or the temperature to a tenth of a degree. The code is short so that it can be written quickly and with few mistakes. Outside the United States the pressure is usually given in hectopascals instead of inches of mercury.",
+   "table": {
+    "head": [
+     "Part",
+     "Code",
+     "Means"
+    ],
+    "rows": [
+     [
+      "Station",
+      "KCON",
+      "Concord, New Hampshire"
+     ],
+     [
+      "Time",
+      "131151Z",
+      "Day 13, 11:51 UTC"
+     ],
+     [
+      "Wind",
+      "09009KT",
+      "From the east, 9 knots"
+     ],
+     [
+      "Visibility",
+      "1 3/4SM",
+      "1¾ miles (2.8 km)"
+     ],
+     [
+      "Weather",
+      "+RA BR",
+      "Heavy rain, mist"
+     ],
+     [
+      "Sky",
+      "OVC010",
+      "Overcast at 1,000 ft (300 m)"
+     ],
+     [
+      "Temp / dew",
+      "09/07",
+      "48 / 45°F (9 / 7°C)"
+     ],
+     [
+      "Pressure",
+      "A3005",
+      "30.05 inches of mercury"
+     ]
+    ],
+    "note": "Example METAR from Penn State's meteorology course, May 2006."
+   }
+  },
+  {
+   "title": "When lightning meets an airplane",
+   "text": "Airports measure weather because of accidents. On a flight from Baltimore to Philadelphia in 1963, a Pan Am Boeing 707 was struck by lightning near Elkton, Maryland, and all 81 people aboard died. The investigators blamed lightning igniting the mixture of fuel and air in a reserve tank.\n\nThe safety board made an urgent call for action in 1977. NASA then studied lightning protection for aircraft until 1986, and modern airliners are tested against it before they are allowed to carry passengers."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about airport weather",
+  "items": [
+   [
+    "METAR is a French acronym.",
+    "It loosely means “aviation routine weather report.” The Penn State course describes a METAR as an internationally coded weather observation made at an airport."
+   ],
+   [
+    "A special report can come between the regular ones.",
+    "When the weather changes quickly, a station sends an unscheduled report that begins with the word SPECI instead of METAR. A sudden fog or storm can therefore reach pilots before the next routine report."
+   ],
+   [
+    "A windsock tells you the wind speed by how many stripes it lifts.",
+    "Each stripe stands for about 3 knots (3.5 mph). A sock that droops at the first stripe means a 3-knot wind, and a fully extended one means 15 knots (17 mph) or more."
+   ],
+   [
+    "Runway numbers are compass readings, and they get repainted when magnetic north moves.",
+    "The number is the magnetic heading with the last digit dropped, so a runway pointing at 90 degrees is 9. Fairbanks renamed Runway 1L-19R as 2L-20R in 2009 after the shift."
+   ],
+   [
+    "In June 2017, Phoenix was too hot for some airliners.",
+    "American Airlines said its regional jets had a maximum operating temperature of 118°F (48°C), and nearly 50 flights were canceled on a day forecast to reach 120°F (49°C). Hot air is thinner, so a plane needs more runway and climbs more slowly."
+   ],
+   [
+    "La Paz has the highest international airport, and its runway is 13,123 feet (4,000 m) long.",
+    "El Alto sits at about 13,327 feet (4,062 m) above sea level. Thin air gives wings less lift and engines less thrust, and most wide-body airliners can’t operate there at full load."
+   ],
+   [
+    "Wellington’s airport sits beside a gap that speeds up the wind.",
+    "The city is on Cook Strait, a gap between two mountain ranges, and wind funnels through it. Winds from the north are the roughest, because the air gets churned over the hills and buildings before it reaches the runway."
+   ],
+   [
+    "The worst bumps come when the swirls are about the size of the plane.",
+    "NIWA, New Zealand’s weather institute, says this often happens on the approach into Wellington, because turbulence gets smaller close to the ground. Spring is the windiest season."
+   ],
+   [
+    "Two border collies patrol a West Virginia airport to chase birds.",
+    "At Yeager Airport in Charleston, Hercules has worked since 2018 and Ned joined in 2024. The US had about 19,400 wildlife strikes at 713 airports in 2023."
+   ],
+   [
+    "Lightning goes through an airplane and leaves again.",
+    "It usually attaches to the nose or a wingtip, flows along the metal skin and leaves from another point such as the tail. Passengers may see a flash and hear a loud noise, and pilots sometimes see the lights flicker."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "METARs",
+   "publisher": "Penn State University, Meteo 101",
+   "url": "https://courses.ems.psu.edu/meteo101/book/export/html/1948"
+  },
+  {
+   "title": "Decoding the weather",
+   "publisher": "Flying Magazine",
+   "url": "https://www.flyingmag.com/decoding-the-weather/"
+  },
+  {
+   "title": "What happens when lightning strikes an airplane?",
+   "publisher": "Scientific American",
+   "url": "https://www.scientificamerican.com/article/what-happens-when-lightni/"
+  },
+  {
+   "title": "The top 10 highest altitude airports in the world",
+   "publisher": "Airport Technology",
+   "year": 2024,
+   "url": "https://www.airport-technology.com/?p=107287"
+  },
+  {
+   "title": "Airport runway names shift with the magnetic field",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/news/airport-runway-names-shift-magnetic-field"
+  },
+  {
+   "title": "What am I? Windsock",
+   "publisher": "AOPA Flight Training",
+   "url": "https://www.aopa.org/news-and-media/all-news/2017/september/flight-training-magazine/what-am-i-windsock"
+  },
+  {
+   "title": "It’s too hot for some planes to fly in Phoenix",
+   "publisher": "Fortune",
+   "year": 2017,
+   "url": "https://fortune.com/2017/06/20/phoenix-american-airlines-flights-cancelled-heat-wave/"
+  },
+  {
+   "title": "Fear of flying into Wellington",
+   "publisher": "NIWA",
+   "url": "https://niwa.co.nz/water-atmosphere/water-atmosphere-9-december-2013/fear-flying-wellington"
+  },
+  {
+   "title": "Airport hires 2 border collies for crucial safety task on runways",
+   "publisher": "Yahoo News",
+   "url": "https://www.yahoo.com/news/articles/airport-hires-2-border-collies-103024630.html"
+  },
+  {
+   "title": "Lightning strikes of aircraft rarely disastrous",
+   "publisher": "NBC News",
+   "year": 2009,
+   "url": "https://www.nbcnews.com/news/amp/wbna31045261"
+  }
+ ]
+}

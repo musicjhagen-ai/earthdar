@@ -1,0 +1,152 @@
+{
+  "headline": "Bushfire warnings in Australia, and the fires that shaped them",
+  "about": "This map shows bushfires and official emergency warnings in New South Wales, Victoria, Western Australia and Queensland. The dots and shaded areas come straight from each state's fire service and are checked every 3 minutes. Gray marks a planned burn, blue and yellow mark fires that are being watched, orange means Watch and Act, and red means an Emergency Warning. Earthquakes can be switched on as well.\n\nClicking a fire gives its state, type, status and size, and a link to the fire service that published it. If one state's feed is not working, a note names that state, so a blank area does not always mean there is no fire. The other states and territories are not on this map, so check their fire services directly.\n\nA warning can change in minutes, and a fire can move faster than any map. Please follow your state fire service and your local officials, and leave early when they tell you to.",
+  "sections": [
+    {
+      "title": "Fire weather and warnings",
+      "text": "The worst Australian fires come when three things meet: high temperatures, strong winds and very dry air. Several of the great fires also followed years of drought, which left the bush dry and ready to burn.\n\nTwo systems tell people how serious the day is. The fire danger rating describes what a fire would do if one started, and since 2022 it has four levels: moderate, high, extreme and catastrophic. The warning levels describe a fire that has already started. In the New South Wales system, Advice, shown in yellow, means a fire has started and there is no immediate danger. Watch and Act, in orange, means you need to begin protecting yourself and your family now. Emergency Warning, in red, is the highest level, and any delay puts your life at risk.",
+      "table": {
+        "head": [
+          "Fire",
+          "Year",
+          "Area burned"
+        ],
+        "rows": [
+          [
+            "Black Thursday",
+            "1851",
+            "12 million acres (5 million ha)"
+          ],
+          [
+            "Ash Wednesday",
+            "1983",
+            "520,000 acres (210,000 ha)"
+          ],
+          [
+            "Black Saturday",
+            "2009",
+            "1.1 million acres (430,000 ha)"
+          ],
+          [
+            "Black Summer",
+            "2019-20",
+            "44 million acres (18 million ha)"
+          ]
+        ],
+        "note": "Rounded figures from State Library Victoria, SERC Carleton and Australian Geographic. Ash Wednesday is the Victorian part only."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "On January 13, 1939, a day now called Black Friday, the temperature in Victoria reached a then-record 114°F (45.6°C) after a long drought. Fires swept through the bush towns near Melbourne and 71 people died. A Royal Commission that followed led to the creation of the Country Fire Authority.\n\nFrom February 16 to 18, 1983, drought, gale-force winds and heat set off the Ash Wednesday fires across Victoria and south-eastern South Australia. They killed 75 people and destroyed nearly 1,900 homes.\n\nOn February 7, 2009, Melbourne had its hottest day on record, 115°F (46.4°C), and the Black Saturday fires that followed killed 173 people in Victoria and destroyed more than 2,000 homes."
+    }
+  ],
+  "facts": {
+    "title": "10 facts about Australian bushfires",
+    "items": [
+      [
+        "The old fire danger scale came from one scientist.",
+        "Alan McArthur of the CSIRO introduced the Forest Fire Danger Index in 1967. It described danger in five levels, from low-moderate up to extreme, and stayed in use for about 60 years."
+      ],
+      [
+        "The word catastrophic was added to the scale after Black Saturday.",
+        "The Royal Commission into those fires made 67 recommendations, and the first was to strengthen the role of warnings. In 2022 the country moved to a new system with four action-based levels."
+      ],
+      [
+        "Firefighters ran a secret mission to save the only wild Wollemi pines.",
+        "In January 2020 crews were winched from helicopters into a remote gorge to set up irrigation around a stand of about 200 trees, while air tankers dropped fire retardant nearby. The exact location is kept secret to avoid contamination by visitors."
+      ],
+      [
+        "Smoke from the 2019-20 fires went around the world twice.",
+        "Fire storms in late 2019 sent a plume up into the stratosphere. Over 110 days it rose to about 22 miles (35 km) and circled the planet two times."
+      ],
+      [
+        "The fires made their own thunderstorms.",
+        "After fire clouds formed on December 29, 2019 and January 4, 2020, NASA noted that a fire hot enough to create a strong updraft can send its smoke several kilometers up into a full thunderstorm."
+      ],
+      [
+        "More than 60,000 koalas were likely affected by Black Summer.",
+        "A report for the World Wildlife Fund estimated that over 41,000 were on Kangaroo Island alone. The same report put the total for all animals at more than three billion, which it said were injured, killed or lost their habitat."
+      ],
+      [
+        "Smoke killed far more people than the flames.",
+        "Australian Geographic reports that smoke from Black Summer was responsible for 450 deaths, while 26 people were killed directly by the fires."
+      ],
+      [
+        "In 1967 a Tasmanian fire came within 1.2 miles (2 km) of central Hobart.",
+        "On February 7, a spring so abundant that it left extra litter on the forest floors was followed by strong northerly winds and heat. At least 80 fires killed 62 people and destroyed almost 1,300 homes."
+      ],
+      [
+        "A fire season in Gippsland in 1926 lasted two months.",
+        "Fires broke out from February 1 to March 10 and killed 60 people. Thirty-one of them died on Black Sunday, February 14, in Warburton near Melbourne."
+      ],
+      [
+        "Locals made Black Friday worse by trying to protect themselves.",
+        "Graziers and residents lit their own controlled burns before the fires arrived, and the flames helped spread them."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "The worst bushfires in Australia's history",
+      "publisher": "Australian Geographic",
+      "year": 2020,
+      "url": "https://www.australiangeographic.com.au/?p=14651"
+    },
+    {
+      "title": "Bushfires",
+      "publisher": "State Library Victoria",
+      "url": "https://ergo.slv.vic.gov.au/explore-history/land-exploration/environment/bushfires"
+    },
+    {
+      "title": "Megafires: Australia",
+      "publisher": "SERC, Carleton College",
+      "url": "https://serc.carleton.edu/NZFires/megafires/Australia.html"
+    },
+    {
+      "title": "Keeping up with the times: Australia's fire danger rating system overhaul",
+      "publisher": "Particle, Scitech",
+      "url": "https://particle.scitech.org.au/earth/keeping-up-with-the-times-australias-fire-danger-rating-system-overhaul"
+    },
+    {
+      "title": "Bushfire warnings and what to do",
+      "publisher": "NSW Government",
+      "url": "https://www.nsw.gov.au/emergency/bushfire/respond/understanding-alerts"
+    },
+    {
+      "title": "Plume from Australian fires influences stratospheric composition",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/mission/aura/plume-from-australian-fires-influences-stratospheric-composition/"
+    },
+    {
+      "title": "Explosive fire activity in Australia",
+      "publisher": "NASA Earth Observatory",
+      "year": 2020,
+      "url": "https://earthobservatory.nasa.gov/images/146125/explosive-fire-activity-in-australia"
+    },
+    {
+      "title": "More than 60,000 koalas among three billion animals impacted by Black Summer bushfires",
+      "publisher": "SBS News",
+      "year": 2020,
+      "url": "https://www.sbs.com.au/news/article/more-than-60-000-koalas-among-three-billion-animals-impacted-by-australias-black-summer-bushfires/g4cq2somu"
+    },
+    {
+      "title": "Australian firefighters save prehistoric dinosaur trees",
+      "publisher": "Global News",
+      "year": 2020,
+      "url": "https://globalnews.ca/news/6419958/australia-wildfires-dinosaur-trees/amp"
+    },
+    {
+      "title": "Secrets and fires: saving our 'dinosaur' trees",
+      "publisher": "Australian Geographic",
+      "year": 2020,
+      "url": "https://www.australiangeographic.com.au/?p=146473"
+    },
+    {
+      "title": "Australian firefighters save prehistoric trees in covert 'military-style' mission",
+      "publisher": "The Week",
+      "year": 2020,
+      "url": "https://theweek.com/uk/speedreads/889607/australian-firefighters-save-prehistoric-trees-covert-militarystyle-mission"
+    }
+  ]
+}

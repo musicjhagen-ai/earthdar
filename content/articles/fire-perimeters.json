@@ -1,0 +1,166 @@
+{
+  "headline": "How a wildfire's edge is mapped, and who fights along it",
+  "about": "This map draws the outlines of wildfires burning now. In the United States, an orange outline is a wildfire and a blue one is a prescribed fire, which is a planned burn. The US outlines cover fires of 10 acres or larger and are checked every 15 minutes. Canada shows polygons drawn from satellite fire detections, and Europe shows areas that have burned, which you can set to the last 7 days, the last 30 days or the whole season. You can turn each region on or off, and a click on a US fire opens its size and how much of it is contained.\n\nAn outline tells you where a fire has been, and it does not tell you where the fire is going. The edge is a picture from a certain time, so it can be hours behind a fast fire. A small fire may have no outline yet, and a fire inside smoke or cloud can be drawn roughly. Containment means how much of the edge has a fire line around it, and it does not mean the fire is out. If a fire is near you, follow the instructions of your local fire department and emergency officials.",
+  "sections": [
+    {
+      "title": "How much burns in a year",
+      "text": "How many outlines you see depends a lot on the year. In the United States, the National Interagency Fire Center has counted the acres burned by all wildfires each year since 1983. The total has swung from about 1.1 million acres in 1984 to more than 10 million acres in several years. The table shows the five years with the most acres, and the record is 2015.\n\nThe totals also show that a year with many fires is not always a year with many acres. In 2006 there were 96,385 fires, and 2015 had 68,151, but 2015 burned more ground. In 2025, the most recent year on the list, the fires burned about 5.1 million acres.",
+      "table": {
+        "head": [
+          "Year",
+          "Fires",
+          "Acres burned"
+        ],
+        "rows": [
+          [
+            "2015",
+            "68,151",
+            "10,125,149"
+          ],
+          [
+            "2020",
+            "58,950",
+            "10,122,336"
+          ],
+          [
+            "2017",
+            "71,499",
+            "10,026,086"
+          ],
+          [
+            "2006",
+            "96,385",
+            "9,873,745"
+          ],
+          [
+            "2007",
+            "85,705",
+            "9,328,045"
+          ]
+        ],
+        "note": "All US wildfires in a year, not single fires. National Interagency Coordination Center, 1983 to 2025."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "On October 8, 1871, a fire swept through northeast Wisconsin and killed more than 1,200 people. It is remembered as the most devastating forest fire in American history, and it burned between 1.2 and 1.5 million acres. It started the same night as the Great Chicago Fire, and the town of Peshtigo was gone in an hour.\n\nThe summer of 1910 brought a different kind of disaster. The Forest Service was only five years old when fires broke out across the drought-stricken Northern Rockies. In mid-August a firestorm burned more than three million acres in 36 hours, and 85 people died, 78 of them firefighters. The fire shaped the agency's policy for much of the twentieth century."
+    }
+  ],
+  "facts": {
+    "title": "10 facts about mapping and fighting wildfire edges",
+    "items": [
+      [
+        "A plane can spot a hot patch 8 inches wide from 14,000 feet.",
+        "The Forest Service's Phoenix infrared scanner finds a spot that hot and that wide from 14,000 feet (4,300 m) up. From 10,000 feet (3,000 m) it covers a strip 6.5 miles (10 km) across, and trained interpreters turn the images into maps of hot spots and fire lines."
+      ],
+      [
+        "The first smokejumpers practiced in the North Cascades.",
+        "The early experiments were made near Winthrop, Washington, where the team built steerable parachutes, protective suits and ways to climb down from trees. The first operational fire jumps were made on July 12, 1940, in the Nez Perce National Forest by Rufus Robinson and Earl Cooley."
+      ],
+      [
+        "An all African-American Army unit served as smokejumpers in World War II.",
+        "The 555th Airborne Battalion was sent to fight the fires that Japanese balloon bombs could start. Many conscientious objectors also served as smokejumpers during the war."
+      ],
+      [
+        "Wildland firefighters still carry a tool from a blacksmith shop.",
+        "The Pulaski puts an axe and a hoe on one head, so a firefighter can chop or dig with a flip of the wrist. Forest Service Ranger Ed Pulaski built it in his own shop after the 1910 fires."
+      ],
+      [
+        "Some wildfires burn all winter under the snow.",
+        "Scientists found that fires can smolder in peat beneath the snow, even when the air drops to -40°F (-40°C). When warm and dry weather returns in spring, they flare up again. Researchers call them zombie fires."
+      ],
+      [
+        "Winter survivors once made up 38 percent of the area burned in Alaska.",
+        "That was in 2008. In most years in Alaska and Canada's Northwest Territories, these overwintering fires account for only a small part of the burned area, but in a year after a hot, severe season the share can climb."
+      ],
+      [
+        "Giant sequoias lived with frequent fire for 2,000 years.",
+        "Tree rings show that frequent surface fires were normal in sequoia groves over that time. The pattern changed after about 1860, when fires became far less common, partly because of sheep grazing and later firefighting."
+      ],
+      [
+        "About 300 goats work as fire crews above Glendale, California.",
+        "The city fire department hires them to eat dry grass, brush and cactus along the ridges of the Verdugo Mountains, even in 94°F (34°C) heat. Less fuel means a fire has less to burn."
+      ],
+      [
+        "Two recent fires killed up to 19 percent of the big sequoias.",
+        "The National Park Service estimates that the fires of 2020 and 2021 in and near Sequoia and Kings Canyon National Parks killed 13 to 19 percent of the large giant sequoias in the whole Sierra Nevada."
+      ],
+      [
+        "The black-backed woodpecker follows the fire.",
+        "Audubon says the bird often moves into a region after a fire has killed many standing trees. It feeds mainly on the larvae of wood-boring beetles, which thrive in dead and dying conifers."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Wildfires and acres, 1983 to 2025",
+      "publisher": "National Interagency Fire Center",
+      "year": 2026,
+      "url": "https://www.nifc.gov/fire-information/statistics/wildfires"
+    },
+    {
+      "title": "The Peshtigo Fire",
+      "publisher": "National Weather Service, Green Bay",
+      "url": "https://www.weather.gov/grb/peshtigofire"
+    },
+    {
+      "title": "The Big Burn",
+      "publisher": "PBS, American Experience",
+      "year": 2022,
+      "url": "https://www.pbs.org/wgbh/americanexperience/films/burn/"
+    },
+    {
+      "title": "The Great Fires of 1910 (The Big Blowup)",
+      "publisher": "National Wildfire Coordinating Group",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/the-great-fires-of-1910-the-big-blowup-august-20th"
+    },
+    {
+      "title": "Infrared Branch",
+      "publisher": "National Interagency Fire Center",
+      "url": "https://www.nifc.gov/resources/niicd/infrared-branch"
+    },
+    {
+      "title": "Phoenix capabilities and products",
+      "publisher": "National Interagency Fire Center",
+      "url": "https://www.nifc.gov/resources/niicd/infrared-branch/phoenix-capabilities"
+    },
+    {
+      "title": "History of the Great Basin Smokejumpers",
+      "publisher": "National Interagency Fire Center",
+      "url": "https://www.nifc.gov/about-us/our-partners/blm/great-basin-smokejumpers/history"
+    },
+    {
+      "title": "Scientific evidence found of overwintering zombie fires",
+      "publisher": "University of Alaska Fairbanks",
+      "year": 2021,
+      "url": "https://uaf.edu/news/archives/news-archives-2010-2021/scientific-evidence-of-overwintering-zombie-fires.php"
+    },
+    {
+      "title": "Overwintering fires on the rise",
+      "publisher": "NASA Earth Observatory",
+      "year": 2021,
+      "url": "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342"
+    },
+    {
+      "title": "Giant sequoias and fire",
+      "publisher": "National Park Service, Sequoia and Kings Canyon National Parks",
+      "url": "https://www.nps.gov/seki/learn/nature/giant-sequoias-and-fire.htm"
+    },
+    {
+      "title": "Black-backed Woodpecker",
+      "publisher": "Audubon Field Guide",
+      "url": "https://www.audubon.org/field-guide/bird/black-backed-woodpecker"
+    },
+    {
+      "title": "What's a Pulaski?",
+      "publisher": "PBS, American Experience",
+      "url": "https://www.pbs.org/wgbh/americanexperience/features/burn-pulaski"
+    },
+    {
+      "title": "In California, wildfires are prevented by crews of unlikely firefighters: goats",
+      "publisher": "NPR, via GBH",
+      "year": 2023,
+      "url": "https://www.wgbh.org/news/national/2023-08-10/in-california-wildfires-are-prevented-by-crews-of-unlikely-firefighters-goats"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Niger/CSV/Niamey_Aero_61052.csv",
+   "find": [
+    "192.6",
+    "145.6",
+    "554.2"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Tanzania/CSV/MWANZA_63756.csv",
+   "find": [
+    "173",
+    "158.3",
+    "1115.1"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Madagascar/CSV/TOAMASINA_67095.csv",
+   "find": [
+    "454.6",
+    "98.9",
+    "3197.9"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/SouthAfrica/CSV/CapeTown_68816.csv",
+   "find": [
+    "92.3",
+    "84.8",
+    "492.8"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://earthobservatory.nasa.gov/features/LakeChad",
+   "find": [
+    "July through September",
+    "November and March",
+    "Sahel"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://wmo.int/media/news/tropical-cyclone-freddy-longest-tropical-cyclone-record-36-days-wmo",
+   "find": [
+    "Madagascar",
+    "landfall",
+    "Indian Ocean"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://wmo.int/media/news/wmo-verifies-3rd-and-4th-hottest-temperature-recorded-earth",
+   "find": [
+    "Kebili",
+    "Tunisia",
+    "55.0",
+    "July 1931"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "http://www.mikehulme.org/wp-content/uploads/2007/04/2004-dai-et-al-sahel.pdf",
+   "find": [
+    "1983",
+    "170 mm",
+    "506 mm",
+    "have not ended"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://wmo.int/media/news/tropical-cyclone-freddy-longest-tropical-cyclone-record-36-days-wmo",
+   "find": [
+    "36 days",
+    "February",
+    "Mozambique",
+    "Malawi",
+    "Australia"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "http://news.bbc.co.uk/1/hi/world/africa/3587431.stm",
+   "find": [
+    "2-10m",
+    "Orange River",
+    "radioactivity",
+    "termites",
+    "Angola"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/",
+   "find": [
+    "fog-basking",
+    "23",
+    "less than 1%",
+    "rain fall"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10945368/",
+   "find": [
+    "trade wind",
+    "Gulf of Guinea",
+    "quartz",
+    "mica"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10945368/",
+   "find": [
+    "Eighteenth-century",
+    "Ghanaian coast",
+    "whitish",
+    "lips"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://earthobservatory.nasa.gov/features/LakeChad",
+   "find": [
+    "less than a tenth",
+    "30 million",
+    "July through September"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://earthobservatory.nasa.gov/features/LakeChad",
+   "find": [
+    "22,000 square kilometers",
+    "8,500 square miles",
+    "New Jersey",
+    "1976",
+    "Great Barrier"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://earthobservatory.nasa.gov/images/1280/kilimanjaro-the-shining-mountain",
+   "find": [
+    "82 percent",
+    "1912",
+    "meter",
+    "thinning"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://earthobservatory.nasa.gov/images/88848/mapping-storm-patterns-over-lake-victoria",
+   "find": [
+    "200,000",
+    "at night",
+    "reverses",
+    "converge",
+    "lose their lives"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.fao.org/newsroom/detail/FAO-makes-gains-in-the-fight-against-Desert-Locusts-in-East-Africa-and-Yemen-but-threat-of-a-food-security-crisis-remains/en",
+   "find": [
+    "80 million",
+    "one square kilometre",
+    "most destructive",
+    "ten countries"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.nationalgeographic.com/animals/article/gigantic-locust-swarms-hit-east-africa",
+   "find": [
+    "bodyweight",
+    "0.07 ounces",
+    "35,000",
+    "40 million",
+    "70 years"
+   ]
+  }
+ ]
+}

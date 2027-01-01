@@ -1,0 +1,135 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/1202",
+      "find": [
+        "pre-monsoon",
+        "Kolkata",
+        "humidity"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://hurricanescience.org/history/storms/pre1900s/1737/index.html",
+      "find": [
+        "October 11, 1737",
+        "381",
+        "6-hour"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.tribuneindia.com/news/india/from-a-modest-start-to-advanced-tech-imd-turns150/",
+      "find": [
+        "1864",
+        "1866",
+        "1871",
+        "Blanford",
+        "1875"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.environmentandsociety.org/mml/scientific-modernity-imperial-governance-and-institutionalisation-indian-meteorology",
+      "find": [
+        "Alipore",
+        "1877"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://en.banglapedia.org/index.php/Piddington,_Henry",
+      "find": [
+        "1830",
+        "cyclone",
+        "1848"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/1202",
+      "find": [
+        "Kaalbaisakhi",
+        "destruction",
+        "8 to 9"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/1202",
+      "find": [
+        "91 occasions",
+        "Dum Dum",
+        "April and May"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://india.mongabay.com/2018/04/east-kolkata-wetlands-lock-down-over-60-percent-carbon-from-sewage-study/",
+      "find": [
+        "254",
+        "bheris",
+        "125-square-km",
+        "sewage treatment plant"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://india.mongabay.com/2018/04/east-kolkata-wetlands-lock-down-over-60-percent-carbon-from-sewage-study/",
+      "find": [
+        "60 percent",
+        "Jadavpur",
+        "carbon"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://www.cms.int/sites/default/files/publication/fact_sheet_sundarbans_climate_change.pdf",
+      "find": [
+        "only one to host the Bengal Tiger",
+        "9,630",
+        "1987"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://americanheritage.com/cold-mine",
+      "find": [
+        "180 tons",
+        "Tuscany",
+        "first ice that ever crossed the equator",
+        "Sept. 10th"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.frontiersin.org/articles/10.3389/fmars.2022.814577",
+      "find": [
+        "1,200",
+        "40.6",
+        "35 years"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://bsi.gov.in/garden-page/en?rcu=140,39",
+      "find": [
+        "two great cyclones",
+        "1925",
+        "16 m in girth",
+        "aerial roots"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://icce-ojs-tamu.tdl.org/icce/article/download/2492/2157/10823",
+      "find": [
+        "bore-tides",
+        "spring tide",
+        "8 ft",
+        "18 to"
+      ]
+    }
+  ]
+}

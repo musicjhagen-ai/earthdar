@@ -1,0 +1,170 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.pbs.org/newshour/science/a-look-at-atmospheric-rivers-the-long-bands-of-water-vapor-that-form-over-oceans-and-fuel-storms",
+   "find": [
+    "30 percent to 50 percent",
+    "atmospheric rivers",
+    "West Coast"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://science.nasa.gov/earth/earth-observatory/return-of-tulare-lake-151174",
+   "find": [
+    "snowmelt",
+    "Sierra Nevada"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.watereducation.org/topic-shasta-dam",
+   "find": [
+    "4.5 million acre-feet",
+    "largest storage reservoir"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.usgs.gov/centers/pcmsc/news/arkstorm-californias-other-big-one",
+   "find": [
+    "rowboat",
+    "inland sea",
+    "Stanford",
+    "45 days"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.history.com/news/st-francis-dam-disaster-los-angeles-ruins",
+   "find": [
+    "March 12, 1928",
+    "208-foot",
+    "12 billion gallons",
+    "two minutes before midnight"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.pbs.org/wgbh/americanexperience/films/flood-desert",
+   "find": [
+    "five days before",
+    "40 miles",
+    "1928"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.history.com/news/st-francis-dam-disaster-los-angeles-ruins",
+   "find": [
+    "more than 400",
+    "insufficient strength",
+    "width of the base"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.news.caloes.ca.gov/cal-oes-revisits-the-oroville-dam-spillway-incident-and-its-impacts-five-years-later/",
+   "find": [
+    "4.4 million",
+    "50 days",
+    "February 12",
+    "tallest"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://science.nasa.gov/earth/earth-observatory/return-of-tulare-lake-151174",
+   "find": [
+    "largest freshwater lake",
+    "1920",
+    "Corcoran",
+    "2023"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://science.nasa.gov/earth/earth-observatory/return-of-tulare-lake-151174",
+   "find": [
+    "237 percent",
+    "April 3"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://csmonitor.com/USA/Latest-News-Wires/2014/0102/California-drought-exposes-submerged-Gold-Rush-town",
+   "find": [
+    "2,500",
+    "four hotels",
+    "seven saloons",
+    "1955"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://science.nasa.gov/earth/earth-observatory/an-unrelenting-tule-fog",
+   "find": [
+    "16 consecutive days",
+    "Sacramento endured 17",
+    "1985"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.weather.gov/safety/fog-radiation",
+   "find": [
+    "tule",
+    "late October through February"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://science.nasa.gov/earth/earth-observatory/an-unrelenting-tule-fog",
+   "find": [
+    "fruit and nut trees",
+    "forming less often",
+    "dormant"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://wildlife.ca.gov/Conservation/Fishes/Chinook-Salmon/Winter-run",
+   "find": [
+    "Shasta Dam (1938-1945)",
+    "McCloud",
+    "cold water pool"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.cnbc.com/2015/08/13/shade-balls-protect-la-water-supply-during-drought.html",
+   "find": [
+    "former biologist",
+    "runways",
+    "36 cents",
+    "Ninety-six million",
+    "evaporation"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.usgs.gov/centers/pcmsc/news/arkstorm-californias-other-big-one",
+   "find": [
+    "10 ft of rain",
+    "one-quarter",
+    "Geological Survey"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.pbs.org/wgbh/americanexperience/films/flood-desert",
+   "find": [
+    "forty thousand",
+    "November",
+    "Cascades",
+    "233 miles"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "headline": "Growing zones: what a garden's number tells you and what it leaves out",
+ "about": "This map shows the plant hardiness zone of each weather station, from 1a for the coldest places to 13b for the warmest. Each dot is a station and each step is 5°F (2.8°C) of the average yearly lowest temperature. A list of the largest cities sits beside the map, and clicking a dot or a city gives its zone, its lowest-temperature figure and the nearest station. The numbers are worked out by Earthdar from NOAA records for 1991 to 2020. This is not the USDA's own map, so a dot here can differ from the official one by a half zone.\n\nA zone is built from one number, the lowest temperature of each winter, averaged over 30 years. It says whether a plant can probably survive the cold. It says nothing about summer heat, rain, snow cover, wind or soil, and it does not tell you when to plant. For that, use the Frost Dates map. The zone also is an average, so a harder winter than usual can still come and kill a plant that the zone says is safe.\n\nA dot describes the station, and your own garden can be warmer or colder than that spot. Please treat a zone as a guide for choosing plants, and ask a local nursery or extension office what works on your street.",
+ "sections": [
+  {
+   "title": "How a zone is worked out",
+   "text": "The United States government splits the country into 13 zones. Each one is 10°F (5.6°C) wide and is divided into an A half and a B half, each 5°F wide. The dividing line is the average coldest temperature of the winter, taken over 30 years, and not the coldest night ever recorded.\n\nThe table shows a few of the zones with a plant that is often grown in each. A peony is comfortable in zone 3 and a fig tree in zone 8, while a banana plant is a zone 10 plant or warmer. A plant placed one zone too far north may live through a mild winter and die in the first hard one.",
+   "table": {
+    "head": [
+     "Zone",
+     "Coldest winter night",
+     "A plant to try"
+    ],
+    "rows": [
+     [
+      "3",
+      "-40 to -30°F (-40 to -34°C)",
+      "Peony"
+     ],
+     [
+      "4",
+      "-30 to -20°F (-34 to -29°C)",
+      "Lilac"
+     ],
+     [
+      "5",
+      "-20 to -10°F (-29 to -23°C)",
+      "Bleeding heart"
+     ],
+     [
+      "6",
+      "-10 to 0°F (-23 to -18°C)",
+      "Hydrangea"
+     ],
+     [
+      "7",
+      "0 to 10°F (-18 to -12°C)",
+      "Lavender"
+     ],
+     [
+      "8",
+      "10 to 20°F (-12 to -7°C)",
+      "Fig tree"
+     ],
+     [
+      "9",
+      "20 to 30°F (-7 to -1°C)",
+      "Oleander"
+     ],
+     [
+      "10 to 13",
+      "30 to 70°F (-1 to 21°C)",
+      "Banana"
+     ]
+    ],
+    "note": "Temperatures and plants as listed by the Old Farmer's Almanac; the zone ranges follow the USDA map."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The first hardiness map of the United States was drawn in 1927 by Alfred Rehder. He split the temperate part of the country and southern Canada into eight zones, each 5°F wide, using the average temperature of the coldest month. In 1936 Donald Wyman redrew it with weather records from 1895 to 1935, but his zones were not the same width everywhere, and some were 5°F, others 10°F or 15°F. The Department of Agriculture answered in 1960 with a map whose zones were all 10°F wide, based on each year's lowest temperature. The two maps disagreed for years and confused some gardeners, yet the department's version became the standard.\n\nThe department has redrawn its map in 1990, in 2012 and in November 2023. The newest one uses averages for 1991 to 2020, and about half of the country moved into the next warmer half zone, a shift that reflects warming of roughly 0 to 5°F."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about growing zones",
+  "items": [
+   [
+    "The 1990 hardiness map was drawn by hand.",
+    "Its contours were sketched around individual stations without much attention to hills and valleys. The 2012 map was made by computer and takes account of elevation, temperature inversions and cold air pooling in low ground, which is why it shows far more detail in mountain country."
+   ],
+   [
+    "A blanket of snow can keep the soil warmer than the air.",
+    "Snow is a natural insulator. Minnesota Extension says a layer 4 to 10 inches deep has been shown to insulate well. During an extreme cold spell in December 2022, the soil under snow stayed fairly steady while the air temperature fell sharply."
+   ],
+   [
+    "The newest map uses far more weather stations than the one before it.",
+    "The 2023 map draws on 13,412 stations, compared with 7,983 for the 2012 map. The department warns that a zone that changed between the two maps is not reliable evidence of global climate change."
+   ],
+   [
+    "A city can be up to 10°F (5.6°C) warmer than the land around it.",
+    "Roads and buildings store heat all day and give it back after sunset, so the gap is usually largest at night. Because zones come from the coldest nights, a city garden may be in a milder zone than a farm a few miles away."
+   ],
+   [
+    "Two freezes in one winter sent Florida's orange growers south.",
+    "A December freeze in 1894 and a second in February 1895 put many groves in north Florida out of business. Citrus acreage fell from about 114,800 in 1890 to 48,200 by the end of that season, and many growers replanted in central Florida."
+   ],
+   [
+    "The coldest night of the year usually falls in January.",
+    "The USDA's mapmakers counted which month held each year's lowest temperature. January won easily, but December was more common in the southwestern United States and February at higher elevations in the Rockies."
+   ],
+   [
+    "A garden in Scotland grows palms outdoors.",
+    "Logan Botanic Garden, run by the Royal Botanic Garden Edinburgh, says the warming influence of the Gulf Stream gives it an almost subtropical climate. Towering palms and tree ferns grow in its woodland."
+   ],
+   [
+    "Maple sap only runs when the nights freeze and the days thaw.",
+    "Each freeze and thaw builds pressure inside a sugar maple and pushes the sap out through a tap. The sugaring season lasts about four to six weeks, and a difference of just a couple of degrees can decide whether the sap runs."
+   ],
+   [
+    "Ideal maple-syrup weather is expected to move about 250 miles north by 2100.",
+    "Warmer winters can also lower the sugar in the sap, so producers have to boil more of it to make the same amount of syrup. Vermont, the leading US syrup state, has warmed by 4°F (2°C) in winter since the 1960s."
+   ],
+   [
+    "Common apple trees do not get enough cold in Florida.",
+    "Varieties such as Gala, Fuji and Red Delicious need more winter chill than Florida gives. Only three of the 43 varieties tested there are recommended: Anna, Dorsett Golden and TropicSweet, which need 250 to 300 hours at or below 45°F (7°C)."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "USDA unveils updated plant hardiness zone map",
+   "publisher": "USDA Agricultural Research Service",
+   "year": 2023,
+   "url": "https://www.ars.usda.gov/news-events/news/research-news/2023/usda-unveils-updated-plant-hardiness-zone-map/"
+  },
+  {
+   "title": "What are plant hardiness zones?",
+   "publisher": "Old Farmer's Almanac",
+   "url": "https://www.almanac.com/what-are-plant-hardiness-zones"
+  },
+  {
+   "title": "Development of a new USDA plant hardiness zone map for the United States",
+   "publisher": "Journal of Applied Meteorology and Climatology",
+   "year": 2012,
+   "url": "https://andrewsforest.oregonstate.edu/pubs/pdf/pub4634.pdf"
+  },
+  {
+   "title": "Urban heat islands",
+   "publisher": "UCAR Center for Science Education",
+   "url": "https://scied.ucar.edu/learning-zone/climate-change-impacts/urban-heat-islands"
+  },
+  {
+   "title": "Freeze destroys citrus in Florida, fact sheet",
+   "publisher": "National Weather Service, Tampa Bay",
+   "url": "https://www.weather.gov/media/tbw/paig/PresAmFreeze1894.pdf"
+  },
+  {
+   "title": "The 1894 to 1895 freeze",
+   "publisher": "Public Humanities exhibit, University of Central Florida",
+   "url": "https://publichumanities.omeka.net/exhibits/show/1989-citrus-freeze/1894freeze"
+  },
+  {
+   "title": "Logan Botanic Garden",
+   "publisher": "Royal Botanic Garden Edinburgh",
+   "url": "https://www.rbge.org.uk/logan"
+  },
+  {
+   "title": "Sugar maple and climate change",
+   "publisher": "JSTOR Daily",
+   "url": "https://daily.jstor.org/sugar-maple-and-climate-change"
+  },
+  {
+   "title": "Low-chill apple cultivars for north Florida and north central Florida",
+   "publisher": "University of Florida IFAS Extension",
+   "url": "https://ask.ifas.ufl.edu/publication/MG368/pdf"
+  },
+  {
+   "title": "Let it snow!",
+   "publisher": "University of Minnesota Extension",
+   "year": 2023,
+   "url": "https://blog-crop-news.extension.umn.edu/2023/01/let-it-snow.html"
+  }
+ ]
+}

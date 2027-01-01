@@ -1,0 +1,160 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.farmersalmanac.com/average-frost-dates",
+   "find": [
+    "Houston",
+    "Denver",
+    "12/8",
+    "5/4",
+    "1991-2020"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.weather.gov/arx/why_frost",
+   "find": [
+    "36 F",
+    "30 degrees",
+    "Calm",
+    "Clear skies"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/news/last-spring-freeze",
+   "find": [
+    "widely vary",
+    "weather patterns"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.growingproduce.com/?p=16601",
+   "find": [
+    "April 7-8",
+    "very warm March",
+    "90%",
+    "75%"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.cea.fr/english/Pages/News/Climate-change-increased-the-likelihood-of-damaging-frosts-from-the-French-April-2021-cold-wave-by-about-60.aspx",
+   "find": [
+    "6 and 8 April",
+    "2 billion",
+    "60%",
+    "record high temperatures"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://blogs.unb.ca/newsroom/2025/12/frost-pockets.php",
+   "find": [
+    "frost pockets",
+    "Ohio",
+    "70 m",
+    "month earlier"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/6568/die-eisheiligen-nur-ein-mythos",
+   "find": [
+    "Mamertus",
+    "Servatius",
+    "Drittel",
+    "50 Jahre"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.fao.org/4/y7223e/y7223e0d.htm",
+   "find": [
+    "latent heat",
+    "sprinklers",
+    "0 °C"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.fao.org/4/y7223e/y7223e0d.htm",
+   "find": [
+    "Wind machines",
+    "2.5 m",
+    "redistribute"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm",
+   "find": [
+    "eight months",
+    "glucose",
+    "heart",
+    "legs"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://mdc.mo.gov/wildflower-grass-facts/frost-flowers",
+   "find": [
+    "dittany",
+    "Verbesina",
+    "ribbons",
+    "sap"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.ncei.noaa.gov/news/last-spring-freeze",
+   "find": [
+    "Alaska",
+    "Puerto Rico",
+    "too cold to compute"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.ncei.noaa.gov/news/when-expect-first-fall-freeze",
+   "find": [
+    "Florida Keys",
+    "not recorded freezing"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://19january2025snapshot.epa.gov/climate-indicators/climate-change-indicators-length-growing-season/index.html",
+   "find": [
+    "2.2 days per decade",
+    "West",
+    "three days",
+    "1980"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.cranberries.org/ice-sanding",
+   "find": [
+    "3-4 inches",
+    "sand",
+    "vines",
+    "roots",
+    "bare"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://extension.psu.edu/season-extenders-and-growing-fall-vegetables",
+   "find": [
+    "starches",
+    "sugars",
+    "anti-freezing",
+    "carrots",
+    "frost"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "headline": "The highest waves right now, and the biggest ever measured",
+ "about": "This page ranks the ten highest seas on Earth from the latest NOAA wave forecast and marks each one on the map. The height is a significant wave height, and the list opens with the highest sea in the forecast. In most weeks that is a winter storm over the Southern Ocean, the North Atlantic or the North Pacific, far from any coast.\n\nThe ranking is a computer forecast, not a measurement. Each number stands for a square of open water, so it smooths out the wild spots inside a storm. If a buoy sits under the storm, its real readings are the better guide, and you can switch the buoys on to compare. The tallest single waves in a sea are considerably higher than the number shown, so a 30-foot (9 meter) sea can throw up waves much bigger than that.\n\nA big number far out at sea does not mean big waves at a beach near you. Waves lose height as they spread out, and swell from a distant storm can arrive days later and a long way from its source. Check the period and direction in each detail to see where the energy is heading. If you plan to go out on the water or near a rocky shore, read your national weather service’s marine forecast and follow the warnings of the local officials.",
+ "sections": [
+  {
+   "title": "How high the sea can get",
+   "text": "Three things decide how tall a wind-made wave grows: how fast the wind blows, how long it keeps blowing, and the fetch, which is the stretch of water the wind blows across. A strong wind that lasts a long time over a long fetch produces the highest waves, and that is why the biggest seas are found in the wide, stormy oceans.\n\nThe table lists three famous measurements. They were made in different ways, by a laser on an oil platform, by gauges on the sea floor and by a floating buoy, so they are not exactly alike. The buoy figure is a significant wave height, an average over many waves, while the others are single waves.",
+   "table": {
+    "head": [
+     "Where",
+     "Year",
+     "Height",
+     "Measured by"
+    ],
+    "rows": [
+     [
+      "North Sea",
+      "1995",
+      "84 ft (25.6 m)",
+      "platform laser"
+     ],
+     [
+      "Gulf of Mexico",
+      "2004",
+      "91 ft (27.7 m)",
+      "sea-floor gauge"
+     ],
+     [
+      "North Atlantic",
+      "2013",
+      "62 ft (19.0 m)",
+      "buoy, average"
+     ]
+    ],
+    "note": "The 1995 and 2004 values are single waves. The 2013 value is the World Meteorological Organization’s record for a significant wave height measured by a buoy."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "For most of history, a sailor who spoke of a wave taller than a house was not believed. That changed on New Year’s Day 1995, when a laser on the Draupner platform in the North Sea recorded a wave 84 feet (25.6 meters) high. Guinness World Records lists it as the first confirmed measurement of a rogue wave.\n\nThe highest sea a buoy has ever measured was on February 4, 2013, at a U.K. Met Office buoy in the North Atlantic near 59° north, 11° west. It read a significant wave height of 62 feet (19.0 meters), and the WMO lists it as the world’s highest by buoy."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about big waves",
+  "items": [
+   [
+    "The record sea came from a gale, and it is an average of waves.",
+    "Before the 2013 reading, winds at the buoy stayed above 35 knots (40 mph) for 12 hours and peaked at 43.8 knots (50 mph). The World Meteorological Organization says single rogue waves cannot be measured accurately enough to count as a record."
+   ],
+   [
+    "Shackleton mistook a giant wave for a gap in the clouds.",
+    "At midnight on May 5, 1916, steering a small boat across the Southern Ocean, he saw a line of clear sky, then realized it was the white crest of an enormous wave. In 26 years at sea he had never met one so gigantic. The boat was flung forward half full of water, but it survived."
+   ],
+   [
+    "Waves from Antarctic storms crossed the whole Pacific.",
+    "In 1963 the oceanographer Walter Munk led a team that followed swell for more than 10,000 miles (16,000 km), from New Zealand to Alaska. The waves lost very little energy on the way, and their period grew longer as they went north."
+   ],
+   [
+    "Walter Munk helped decide the date of D-Day.",
+    "While Allied troops trained for the invasion of northwest Africa, he noticed waves pounding the landing craft. He and Harald Sverdrup developed ways to predict them, and General Eisenhower held the Normandy landings until June 6, 1944."
+   ],
+   [
+    "A canyon under the sea makes the giant waves of Nazaré.",
+    "Off Portugal, the Nazaré Canyon begins about 125 miles offshore at a depth of three miles. It narrows and gets shallower toward the coast, and it acts like a funnel that concentrates and amplifies the swells of winter storms."
+   ],
+   [
+    "The length of a wave’s period tells you how far it has come.",
+    "A period longer than 10 or 12 seconds means the swell arrived from a distant source. As waves travel farther, their wavelength and period slowly grow."
+   ],
+   [
+    "Whitecaps begin at about 12 knots of wind.",
+    "Wind waves, the short choppy kind, tend to break when the wind reaches about 12 knots (14 mph). Waves that have left their storm behind, called swell, have smoother crests."
+   ],
+   [
+    "Waves from Hurricane Ivan were strong enough to shake the sea floor.",
+    "In 2004, gauges on the shelf in 200 to 300 feet (60 to 90 meters) of water felt the storm’s waves. Water at the bottom moved faster than 4.5 mph (2 meters a second)."
+   ],
+   [
+    "Rocks flung by waves broke the glass of a lighthouse 134 feet up.",
+    "The Tillamook Rock Light stands on a rock 1.1 miles off the Oregon coast. In the storm of 1934, the waves smashed the lantern house and its lens, and a ship could not reach the keepers for four days."
+   ],
+   [
+    "Storms nearly swept the builders of that lighthouse off their rock.",
+    "In January 1880 the waves destroyed the crew’s storehouse, water tank and supply line. The lighthouse was finished and lit in 1881, and it stayed in use until 1957."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "World’s highest significant wave height (by buoy): 19.0 m",
+   "publisher": "World Meteorological Organization",
+   "url": "https://wmo.int/asu-map?map=Wave_070"
+  },
+  {
+   "title": "First proven rogue wave",
+   "publisher": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/first-proven-rogue-wave"
+  },
+  {
+   "title": "Waves in Hurricane Ivan recorded by sea-floor instruments",
+   "publisher": "ScienceDaily",
+   "year": 2005,
+   "url": "https://www.sciencedaily.com/releases/2005/08/050805101628.htm"
+  },
+  {
+   "title": "Walter Munk, inventor of the surf forecast, turns 100",
+   "publisher": "UNSW Sydney",
+   "year": 2017,
+   "url": "https://www.unsw.edu.au/newsroom/news/2017/10/hang-ten--decades---walter-munk--inventor-of-the-surf-forecast--"
+  },
+  {
+   "title": "Making waves",
+   "publisher": "University of Texas Marine Science Institute",
+   "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/making-waves-2/"
+  },
+  {
+   "title": "Waves",
+   "publisher": "NOAA, Mariners Weather Log",
+   "year": 2006,
+   "url": "https://www.vos.noaa.gov/MWL/apr_06/waves.shtml"
+  },
+  {
+   "title": "Tillamook Rock Lighthouse",
+   "publisher": "PBS, Legendary Lighthouses",
+   "url": "https://www.pbs.org/legendarylighthouses/html/pnworgl.html"
+  },
+  {
+   "title": "South: the story of Shackleton’s last expedition",
+   "publisher": "Ernest Shackleton, Project Gutenberg",
+   "year": 1919,
+   "url": "https://www.gutenberg.org/cache/epub/5199/pg5199-images.html"
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/types/",
+   "find": [
+    "less than six hours",
+    "canyons",
+    "flash flood"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://pubs.usgs.gov/fs/2006/3095",
+   "find": [
+    "steep mountain terrain",
+    "thin or no soil"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown",
+   "find": [
+    "more deaths occur due to flooding",
+    "thunderstorm related hazard",
+    "6 inches",
+    "12 inches",
+    "2 feet"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://pubs.usgs.gov/fs/2006/3095",
+   "find": [
+    "July 31, 1976",
+    "7.5 inches",
+    "144",
+    "helicopter",
+    "stationary"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://pubs.usgs.gov/publication/fs20213025",
+   "find": [
+    "July 30, 2016",
+    "May 27, 2018",
+    "6.60 inches",
+    "6.56 inches",
+    "hundreds of vehicles"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.nps.gov/sagu/learn/nature/amphibians.htm",
+   "find": [
+    "15 hours",
+    "9 days",
+    "spadefoot",
+    "thunder"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.nps.gov/gumo/learn/nature/amphibians.htm",
+   "find": [
+    "protective sheath",
+    "50%",
+    "metabolism"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://home.nps.gov/features/colm/virtualtour/section/medium/activity/desert-potholes/",
+   "find": [
+    "buried in desert sand for many years",
+    "like seeds of plants",
+    "fairy shrimp"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://astrobiology.nasa.gov/news/a-pothole-in-the-road-of-life/",
+   "find": [
+    "kept for 50 years in the lab",
+    "still viable"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://ca.water.usgs.gov/wildfires/wildfires-debris-flow.html",
+   "find": [
+    "7 millimeters",
+    "30 minutes",
+    "first post-fire storm season"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/types/",
+   "find": [
+    "dam or levee",
+    "no rain has fallen",
+    "ice or debris"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown",
+   "find": [
+    "over half of all flood-related drownings",
+    "walking into or near flood waters"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.weather.gov/owp/hdsc_world_record",
+   "find": [
+    "Unionville",
+    "1.23",
+    "Holt",
+    "4 Jul 1956",
+    "22 Jun 1947"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.weather.gov/owp/hdsc_world_record",
+   "find": [
+    "Fussen",
+    "4.96",
+    "Curtea de Arges",
+    "8.11",
+    "25 May 1920"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/faq/",
+   "find": [
+    "Johnstown",
+    "May 31, 1889",
+    "2,200",
+    "disregarded"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/faq/",
+   "find": [
+    "Buffalo Creek",
+    "February 26, 1972",
+    "4,000",
+    "black wave"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "headline": "Glaciers: how snow becomes a river of ice, and where it is going",
+ "about": "This map draws the outlines of the world's glaciers as shapes on top of the satellite picture. The catalog behind it holds more than 270,000 glaciers, from the Alps to the Himalaya, and each outline marks where one glacier or ice cap sits. Zoom in and the outlines stay sharp up to about zoom level 12. You can also turn on sea ice, snow and shaded relief from the extras to see what surrounds the ice.\n\nThe outlines come from GLIMS, the Global Land Ice Measurements from Space project, and from the Randolph Glacier Inventory. This is a fixed inventory and not a live picture, so it shows where ice was when it was mapped, and a glacier that has shrunk since then can still be drawn at its older size. The map also shows only where the ice is. It says nothing about how thick a glacier is or whether it is growing or shrinking. Please stay away from the edge of a real glacier, and follow the advice of park rangers and local officials when you visit one.",
+ "sections": [
+  {
+   "title": "From snow to ice",
+   "text": "A glacier begins as snow that does not melt. Each year's snow buries the older layers and squeezes them, and the flakes slowly change into grains that look like sugar. After about a year the snow has become firn, which is halfway between snow and ice and about two thirds as dense as water. For most glaciers it takes more than a hundred years before the firn becomes true glacier ice.\n\nOnce there is enough ice, its own weight makes it flow downhill like a very slow river. Most of the ice on Earth lies in two enormous sheets. The Antarctic Ice Sheet and the Greenland Ice Sheet hold more than 99 percent of the freshwater ice on the planet, and both are about a mile thick on average. The table puts them next to the smaller glaciers.",
+   "table": {
+    "head": [
+     "Ice",
+     "Where",
+     "Area"
+    ],
+    "rows": [
+     [
+      "Antarctic Ice Sheet",
+      "Antarctica",
+      "5.4 million sq mi (14 million km²)"
+     ],
+     [
+      "Greenland Ice Sheet",
+      "Greenland",
+      "656,000 sq mi (1.7 million km²)"
+     ],
+     [
+      "All other glaciers together",
+      "Worldwide",
+      "270,000 sq mi (700,000 km²)"
+     ],
+     [
+      "Petermann Glacier",
+      "Greenland",
+      "500 sq mi (1,295 km²)"
+     ],
+     [
+      "Okjökull in 1901",
+      "Iceland",
+      "15 sq mi (38 km²)"
+     ]
+    ],
+    "note": "Areas from the National Snow and Ice Data Center, the US Geological Survey and NASA. The Okjökull figure comes from a map made in 1901."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "About 20,000 years ago, at the height of the last ice age, the Laurentide Ice Sheet covered much of North America. Its weight pressed out deep basins in the land, and they are now the Great Lakes.\n\nA much smaller loss was marked in Iceland. Okjökull, a glacier on the Ok volcano, covered about 15 square miles (38 square kilometers) on a map made in 1901. By 1978 aerial photographs showed about 1 square mile (3 square kilometers), and it was declared dead in 2014 because it was too thin to flow. On August 18, 2019, a memorial plaque was placed where its ice once flowed."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about glaciers",
+  "items": [
+   [
+    "Very old glacier ice can have crystals as big as your fist.",
+    "Snow that is buried by newer snow slowly recrystallizes into grains. In very old ice the crystals can reach the size of an adult's fist, which is far bigger than the flakes they began as."
+   ],
+   [
+    "Moss balls on an Alaska glacier travel together like a herd.",
+    "Scientists on the Root Glacier found that these glacier mice move about 1 inch (2.5 cm) a day, and all in similar directions. The direction did not match the wind, the slope of the ice or the sun."
+   ],
+   [
+    "Glaciers grind rock into a powder that turns lakes turquoise.",
+    "Moving glaciers act like bulldozers, pulverizing the rock along valley floors and walls. The fine powder stays suspended in meltwater lakes such as Pukaki and Tekapo in New Zealand. It absorbs purple light and the water absorbs reds, so blues and greens scatter back to your eye."
+   ],
+   [
+    "Blood Falls in Antarctica is a red stain flowing out of a glacier.",
+    "The stain seeping from Taylor Glacier comes from an iron-containing salt. Several million years ago the sea flooded the valley and left a salty lake. Its iron salts settled in the lake bed, and the glacier later picked some of them up."
+   ],
+   [
+    "Some glaciers surge and move 10 to 100 times faster than usual.",
+    "A surge is a burst in which the ice speeds up far beyond its normal crawl. In Svalbard, Norway, surges have made travel routes impassable."
+   ],
+   [
+    "The number of glacial lakes grew by 53 percent between 1990 and 2018.",
+    "If the dam of ice or rubble holding one back gives way, the water rushes downstream. As of 2021 about 50,000 people lived in the danger zone near Huaraz, Peru."
+   ],
+   [
+    "Some villages now get a warning before a glacier lake bursts.",
+    "At the Colonia Glacier in Chile, villagers have an alarm that gives them and their livestock eight hours to reach higher ground. Iceland built a warning system for floods from its Vatnajökull ice cap."
+   ],
+   [
+    "A rock can sit on a pillar of ice called a glacier table.",
+    "The rock shades the ice right under it. The ice around it melts lower, and the rock stays up on a pedestal of ice above the surface of the glacier."
+   ],
+   [
+    "Antarctic ice shelves can break off icebergs more than 50 miles (80 km) long.",
+    "Smaller pieces, known as bergy bits and growlers, can be especially dangerous for ships because they are harder to spot."
+   ],
+   [
+    "If the Greenland Ice Sheet melted completely, the sea would rise about 24 feet.",
+    "The ice sheet covers 80 percent of Greenland. The Antarctic Ice Sheet holds far more, enough for about 197 feet (60 m) of sea-level rise if all of it melted."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "All about glaciers",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers"
+  },
+  {
+   "title": "What is a glacier?",
+   "publisher": "US Geological Survey",
+   "url": "https://www.usgs.gov/faqs/what-a-glacier"
+  },
+  {
+   "title": "Glossary of glacier terminology",
+   "publisher": "US Geological Survey",
+   "year": 2004,
+   "url": "https://pubs.usgs.gov/of/2004/1216/text.html"
+  },
+  {
+   "title": "What are glacial lakes?",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://nsidc.org/learn/ask-scientist/what-are-glacial-lakes"
+  },
+  {
+   "title": "Glacier and permafrost hazards",
+   "publisher": "NOAA Arctic Report Card",
+   "year": 2021,
+   "url": "https://arctic.noaa.gov/report-card/report-card-2021/glacier-and-permafrost-hazards/"
+  },
+  {
+   "title": "Okjökull remembered",
+   "publisher": "NASA Earth Observatory",
+   "year": 2019,
+   "url": "https://science.nasa.gov/earth/earth-observatory/okjokull-remembered-145439"
+  },
+  {
+   "title": "Tribute to a glacier that is no more",
+   "publisher": "NASA Landsat",
+   "year": 2019,
+   "url": "https://science.nasa.gov/missions/landsat/tribute-to-a-glacier-that-is-no-more"
+  },
+  {
+   "title": "Rolling stones gather moss: movement and longevity of moss balls on an Alaskan glacier",
+   "publisher": "Polar Biology (National Park Service copy)",
+   "year": 2020,
+   "url": "https://www.nps.gov/wrst/learn/upload/Hotaling-et-al-_2020_Rolling-stones-gather-moss-movement-and-longevity-508.pdf"
+  },
+  {
+   "title": "Blood Falls, Antarctica's Dry Valleys",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/blood-falls-antarcticas-dry-valleys-35535/"
+  },
+  {
+   "title": "How glaciers turn lakes turquoise",
+   "publisher": "NASA Earth Observatory",
+   "year": 2019,
+   "url": "https://science.nasa.gov/earth/earth-observatory/how-glaciers-turn-lakes-turquoise-145055/"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_PRCP.csv",
+   "find": [
+    "manaus",
+    "2362.4",
+    "fortaleza",
+    "1584.0",
+    "porto_alegre",
+    "1494.6",
+    "1478.8"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_PRCP.csv",
+   "find": [
+    "331.0",
+    "56.1",
+    "385.0",
+    "253.1",
+    "163.5"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_TMAX.csv",
+   "find": [
+    "manaus",
+    "34.1",
+    "31.3",
+    "porto_alegre",
+    "19.7"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://wmo.int/media/news/el-nino-linked-rains-trigger-devastation-brazil",
+   "find": [
+    "27 April",
+    "Porto Alegre",
+    "258.6 mm",
+    "114.4 mm",
+    "112.8 mm"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf",
+   "find": [
+    "0.55 m",
+    "1941",
+    "420,000",
+    "182 deaths"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf",
+   "find": [
+    "12.11 m",
+    "0.59 m",
+    "Rio Negro",
+    "70 years"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://ideas.ted.com/this-airborne-river-may-be-the-largest-river-on-earth/",
+   "find": [
+    "20 billion metric tons",
+    "Nobre",
+    "greater than the Amazon River"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.nationalgeographic.com/animals/article/amazon-losing-flying-rivers-ability-to-curb-warming",
+   "find": [
+    "Salati",
+    "300 liters",
+    "more than half",
+    "1980s"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.pbs.org/newshour/world/surfers-gather-at-the-amazon-rivers-mouth-to-ride-some-of-the-worlds-longest-lasting-waves",
+   "find": [
+    "tidal bore",
+    "Pororoca",
+    "40 minutes",
+    "big roar",
+    "twice a day"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://earthobservatory.nasa.gov/images/79111/meeting-of-the-waters",
+   "find": [
+    "Manaus",
+    "Rio Negro",
+    "several kilometers",
+    "visible from space",
+    "turbulent eddies"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://science.nasa.gov/earth/earth-observatory/the-paradox-of-lencois-maranhenses-national-park/",
+   "find": [
+    "125 centimeters",
+    "bedsheets",
+    "Amazon rainforest",
+    "Cerrado",
+    "Caatinga"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://science.nasa.gov/earth/earth-observatory/the-paradox-of-lencois-maranhenses-national-park/",
+   "find": [
+    "impermeable",
+    "June",
+    "December",
+    "lagoons"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://earthobservatory.nasa.gov/images/147269/fires-char-the-pantanal",
+   "find": [
+    "West Virginia",
+    "jaguars",
+    "giant river otters",
+    "hyacinth macaws",
+    "giant armadillos"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://earthobservatory.nasa.gov/images/147269/fires-char-the-pantanal",
+   "find": [
+    "24,000",
+    "4,600",
+    "2005",
+    "September 9, 2020"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.riotimesonline.com/south-brazilian-state-of-santa-catarina-recorded-third-consecutive-day-of-snow-and-negative-temperatures/",
+   "find": [
+    "Urupema",
+    "Sao Joaquim",
+    "third consecutive day",
+    "since 2000"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.nesdis.noaa.gov/news/rare-tropical-storm-forms-the-south-atlantic",
+   "find": [
+    "Catarina",
+    "Santa Catarina",
+    "27, 2004",
+    "wind shear"
+   ]
+  }
+ ]
+}

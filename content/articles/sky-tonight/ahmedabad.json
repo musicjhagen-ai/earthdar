@@ -1,0 +1,124 @@
+{
+ "headline": "Ahmedabad's night sky, and how the heat and dry season help",
+ "about": "This page lists the Sun, Moon and planets that are up over Ahmedabad tonight, and the map under it is a stargazing forecast. The map looks at three things at once: how much cloud is coming, how dark the sky gets after sunset, and how bright the Moon is. A square is colored well only when all three agree, so a clear night under a full Moon can still score low for faint stars.\n\nAhmedabad is a good place to plan around, because its cloud follows a steady pattern. From October to February the average cloud cover is only 12 to 18 percent, which makes those five months the best time for a telescope or a long look at the Milky Way from the edge of town. The monsoon changes that in July, when cloud cover averages 80 percent and August is close behind at 78. Nights in those months are usually worth skipping, and a short gap in the cloud is a bonus.\n\nThe forecast cannot see everything. Dust and haze can turn a cloud-free sky milky near the horizon without showing up as cloud. Lights from a large city also wash out faint stars, so the planets and the Moon are the easiest targets from the middle of town. If the map says clear and the sky looks hazy, believe the sky.",
+ "sections": [
+  {
+   "title": "Ahmedabad's climate",
+   "text": "Ahmedabad sits in the dry part of Gujarat, and the year is mostly a choice between hot and hotter. Afternoons in January still average about 82°F (27.9°C), the coolest of the year, while May afternoons reach about 107°F (41.8°C). Night lows follow the same curve, from about 54°F (12.4°C) in January to more than 80°F (27°C) in May and June.\n\nAlmost all of the rain arrives with the southwest monsoon. June to September brings roughly 30 inches (757 mm), which is about 97 percent of the yearly total of 31 inches (784 mm), and July alone has about 12 inches (310 mm). From October to May there is very little, and months such as December and February get less than a tenth of an inch (3 mm).\n\nFor stargazers the cloud numbers are the useful part. November is the clearest month, with average cloud cover of just 12 percent, and the sky stays open through February. Cloud builds in June, peaks in July and is nearly gone again by October.",
+   "table": {
+    "city": "ahmedabad",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Heat is what Ahmedabad's record books are about. On May 27, 1916, the city reached 118°F (47.8°C), a mark that stood for a century. In May 2010 a heat wave sent the high to 116°F (46.8°C). Deaths from all causes that month were 43 percent above normal, with about 1,344 more people dying than usual, and the event made heat a priority for the city government.\n\nThe 1916 record fell on May 19, 2016, when the India Meteorological Department's Ahmedabad station read 118.4°F (48°C)."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Ahmedabad",
+  "items": [
+   [
+    "Ahmedabad made the first heat action plan in South Asia.",
+    "The city tried the plan out in 2013 after the 2010 heat wave and ran it in full from 2014. Its warnings get more urgent when the forecast high goes above about 106°F (41°C)."
+   ],
+   [
+    "Researchers think the plan saved more than a thousand lives a year.",
+    "Comparing 2014 and 2015 with the years 2007 to 2010, a 2018 study estimated about 1,190 deaths were avoided each year. The range around that number is wide, from 162 to 2,218, so it is best read as a sign that the plan helped."
+   ],
+   [
+    "A roof made of coconut husk and paper waste keeps slum homes cooler.",
+    "It is called a ModRoof. One Ahmedabad family that replaced its metal roof with one says the inside stays 5 to 9°F (3 to 5°C) cooler than the air outdoors in summer."
+   ],
+   [
+    "Kite flying in Gujarat begins before sunrise on January 14.",
+    "The festival is called Uttarayan. It marks the time when winter starts turning toward summer, and the day is usually bright and warm with brisk breezes that lift the kites. Children set alarms for 5 a.m. to catch the early wind."
+   ],
+   [
+    "Ahmedabad has been a center of space science since 1947.",
+    "Vikram Sarabhai started the Physical Research Laboratory that November. It grew out of his experiments on cosmic rays, which are very energetic particles that reach Earth from space."
+   ],
+   [
+    "The laboratory measured ozone from a hill station in Rajasthan.",
+    "In 1951 its first director, K. R. Ramanathan, set up an ozone station at Mount Abu. The first reading with a Dobson spectrophotometer was taken on October 12, 1951."
+   ],
+   [
+    "The Adalaj stepwell near Ahmedabad stays 9 to 11°F (5 to 6°C) cooler than the air outside.",
+    "Built in 1498, the five-storey well lets in sunlight only briefly, which keeps the inside several degrees lower. It is about 30 minutes from Ahmedabad by car."
+   ],
+   [
+    "A lake about an hour from Ahmedabad hosts more than 250 kinds of birds.",
+    "Nal Sarovar covers about 47 square miles (121 sq km), and pelicans, flamingos, egrets, herons and cranes all use it. It is about an hour's drive from the city."
+   ],
+   [
+    "Up to 2,000 harriers roost in one Gujarat grassland in winter.",
+    "Harriers are hawks that hunt low over open ground. At Velavadar National Park, in Bhavnagar district, about 75 percent were Montagu's harriers, and the birds ate locusts. A count in November 1991 found more than 1,500."
+   ],
+   [
+    "India's wild asses nearly disappeared from the Little Rann of Kutch.",
+    "The population was 3,000 to 4,000 in 1946, then a few hundred by 1963 after disease struck in the 1960s. After it became a sanctuary the count climbed from about 720 in 1976 to about 2,940 in 1998."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Building Resilience to Climate Change: Pilot Evaluation of the Impact of India's First Heat Action Plan on All-Cause Mortality",
+   "publisher": "Journal of Environmental and Public Health, PubMed Central",
+   "year": 2018,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6236972"
+  },
+  {
+   "title": "Heat breaks 100-year record for Ahmedabad, touches 48 degree C",
+   "publisher": "DeshGujarat",
+   "year": 2016,
+   "url": "https://deshgujarat.com/2016/05/19/heat-breaks-100-year-record-for-ahmedabad-touches-48-degree-c/"
+  },
+  {
+   "title": "PRL, beginning and growth",
+   "publisher": "Physical Research Laboratory, NOAA archive",
+   "url": "https://www.nodc.noaa.gov/archive/arc0001/9900162/2.2/data/0-data/jgofscd/Files/prl.htm"
+  },
+  {
+   "title": "Women act to make slums climate resilient, one house at a time",
+   "publisher": "Mongabay India",
+   "year": 2020,
+   "url": "https://india.mongabay.com/2020/03/women-act-to-make-slums-climate-resilient-one-house-at-a-time/"
+  },
+  {
+   "title": "International Kite Festival",
+   "publisher": "Gujarat Tourism",
+   "url": "https://gujarattourism.com/fair-and-festival/international-kite-festival.html"
+  },
+  {
+   "title": "Nalsarovar Bird Sanctuary",
+   "publisher": "Gujarat Tourism",
+   "url": "https://gujarattourism.com/central-zone/ahmedabad/nalsarovar-bird-sanctuary1.html"
+  },
+  {
+   "title": "Preliminary observations on a large communal roost of wintering harriers in Gujarat",
+   "publisher": "Roger Clarke, Bombay Natural History Society",
+   "url": "https://archive.org/download/biostor-152288/biostor-152288.pdf"
+  },
+  {
+   "title": "Indian wild ass in the Little Rann of Kutch, Gujarat",
+   "publisher": "H. S. Singh, Journal of the Bombay Natural History Society",
+   "year": 2001,
+   "url": "https://archive.org/download/biostor-151503/biostor-151503.pdf"
+  },
+  {
+   "title": "Adalaj Vav, the beautiful Indian stepwell with a tragic tale",
+   "publisher": "AirAsia",
+   "url": "https://www.airasia.com/blog/india/adalaj-vav-the-beautiful-indian-stepwell-with-a-tragic-tale/"
+  },
+  {
+   "title": "Well, well, it's Adalaj",
+   "publisher": "Free Press Journal",
+   "url": "https://www.freepressjournal.in/travel/well-well-its-adalaj"
+  }
+ ]
+}

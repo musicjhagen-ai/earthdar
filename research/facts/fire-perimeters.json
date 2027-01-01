@@ -1,0 +1,155 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://www.nifc.gov/fire-information/statistics/wildfires",
+      "find": [
+        "1,148,409",
+        "10,125,149",
+        "10,122,336",
+        "10,026,086",
+        "96,385",
+        "5,131,474"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://www.weather.gov/grb/peshtigofire",
+      "find": [
+        "October 8, 1871",
+        "1200+",
+        "1.2 to 1.5 million acres",
+        "Chicago",
+        "800"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.pbs.org/wgbh/americanexperience/films/burn/",
+      "find": [
+        "36 hours",
+        "three million acres",
+        "1905",
+        "drought"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/the-great-fires-of-1910-the-big-blowup-august-20th",
+      "find": [
+        "85 persons",
+        "78 of them firefighters"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://www.nifc.gov/resources/niicd/infrared-branch/phoenix-capabilities",
+      "find": [
+        "8 inch 600",
+        "14,000",
+        "6.5 Statute Miles",
+        "10,000"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://www.nifc.gov/resources/niicd/infrared-branch",
+      "find": [
+        "Interpreters",
+        "hotspots",
+        "dozer lines"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://www.nifc.gov/about-us/our-partners/blm/great-basin-smokejumpers/history",
+      "find": [
+        "Winthrop",
+        "July 12, 1940",
+        "Nez Perce",
+        "Rufus Robinson",
+        "Earl Cooley",
+        "Steerable"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://www.nifc.gov/about-us/our-partners/blm/great-basin-smokejumpers/history",
+      "find": [
+        "555th",
+        "African-American",
+        "balloon bomb",
+        "conscientious objectors"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://www.pbs.org/wgbh/americanexperience/features/burn-pulaski",
+      "find": [
+        "fire axe and an adze",
+        "flip of a wrist",
+        "blacksmith shop"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://uaf.edu/news/archives/news-archives-2010-2021/scientific-evidence-of-overwintering-zombie-fires.php",
+      "find": [
+        "smolder",
+        "peat",
+        "beneath snow",
+        "minus 40",
+        "zombie"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342",
+      "find": [
+        "2008",
+        "38 percent",
+        "Northwest Territories",
+        "Alaska"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://www.nps.gov/seki/learn/nature/giant-sequoias-and-fire.htm",
+      "find": [
+        "2,000 years",
+        "1860",
+        "sheep grazing",
+        "fire frequency"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.wgbh.org/news/national/2023-08-10/in-california-wildfires-are-prevented-by-crews-of-unlikely-firefighters-goats",
+      "find": [
+        "300",
+        "Verdugo Mountains",
+        "Glendale",
+        "dead, yellowed grasses"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://www.nps.gov/seki/learn/nature/giant-sequoias-and-fire.htm",
+      "find": [
+        "13 to 19 percent",
+        "2020 and 2021",
+        "Sierra Nevada"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://www.audubon.org/field-guide/bird/black-backed-woodpecker",
+      "find": [
+        "Black-backed Woodpecker",
+        "after fires",
+        "larvae",
+        "wood-boring"
+      ]
+    }
+  ]
+}

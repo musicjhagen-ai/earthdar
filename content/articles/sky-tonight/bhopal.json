@@ -1,0 +1,117 @@
+{
+  "headline": "Bhopal's night sky, with lakes below and clear winter nights above",
+  "about": "Bhopal is known for its lakes, and the sky above them is the subject of this page. The card lists what the Sun, Moon and planets are doing tonight. Below it, the stargazing map rates each area using the cloud forecast, the darkness after sunset and the phase of the Moon, so a square scores well only when the cloud is thin and the Moon is out of the way.\n\nBhopal's best season starts in the autumn. Average cloud cover drops to 23 percent in October, 16 percent in November and 17 percent in December, which makes late autumn and early winter the time to bring a telescope. Spring is also good, with 24 percent in March and April. The monsoon is the opposite. July and August average 87 and 86 percent, and nearly every night in those months is closed in.\n\nLights from the city wash out faint stars, so the Moon and the bright planets are the easy targets in town. Anything fainter is better looked at from a darker place outside the city.\n\nThe map is a forecast, so it is right most of the time and wrong some of the time. Look up before you commit to a long night outdoors.",
+  "sections": [
+    {
+      "title": "Bhopal's climate",
+      "text": "Bhopal is in the middle of India, far from the sea, and its seasons are sharp. January afternoons average about 77°F (24.9°C), and nights fall to about 51°F (10.6°C). The heat builds through spring until May, when afternoons reach about 106°F (41.1°C).\n\nMost of the year's rain comes in four months. June to September brings about 39 inches (1,002 mm), which is roughly 91 percent of the yearly total of 43 inches (1,101 mm). July is the wettest month with about 14.5 inches (368 mm), and August follows with about 12.8 inches (326 mm). Even the dry months get a little rain, about 0.3 to 0.4 inches (8 to 11 mm) from December to March.\n\nThe cloud record is favorable for the cooler half of the year. November has the clearest skies at 16 percent, and the sky stays open from December through April. Cloud reaches 67 percent in June and 87 percent in July.",
+      "table": {
+        "city": "bhopal",
+        "cols": [
+          "max",
+          "min",
+          "rain",
+          "cloud"
+        ]
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "Bhopal's story of water begins with a dam. In the eleventh century, the ruler Raja Bhoja is said to have built an earthen dam across the Kolans River, which held back the Upper Lake that still gives the city its water.\n\nThe Lower Lake followed in 1794, when Chhote Khan, a minister of the Nawab, created it just downstream. In August 2002 the two lakes together were named a Wetland of International Importance under the Ramsar Convention, covering about 12 square miles (3,201 hectares)."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about Bhopal",
+    "items": [
+      [
+        "The two lakes drain very different places.",
+        "The Upper Lake's catchment is about 139 square miles (361 sq km) of mostly farmland and countryside. The Lower Lake drains only about 3.7 square miles (9.6 sq km), and nearly all of it is built up city."
+      ],
+      [
+        "Legend says Raja Bhoj's great lake at Bhojpur was drained in 1434.",
+        "According to one account, Hoshang Shah, the Sultan of Malwa, had the main dam on the Betwa destroyed. His soldiers needed almost three months to break it open, and the lake had taken three years to fill."
+      ],
+      [
+        "A tiger reserve lies close to Bhopal.",
+        "Ratapani became India's 57th tiger reserve in December 2024. It covers about 490 square miles (1,271 sq km), and more than half its forest is teak."
+      ],
+      [
+        "A railway line cuts through the tigers' forest.",
+        "Local media report that trains on the Delhi to Mumbai route have killed at least seven tigers and 17 leopards in Ratapani since 2015. A 25 mph (40 km/h) speed limit for that stretch was lifted at the railways' request."
+      ],
+      [
+        "Madhya Pradesh has an observatory built in 1719 that still works.",
+        "Maharaja Jai Singh built it in Ujjain while he was governor of Malwa. After two decades of neglect it was repaired by the Scindia ruler Madhav Rao and has run continuously since then."
+      ],
+      [
+        "Indian astronomers have long placed the Tropic of Cancer at Ujjain.",
+        "The city was also the first meridian of longitude for Hindu geographers. From about the 4th century B.C. it had the reputation of being India's Greenwich."
+      ],
+      [
+        "Bhimbetka, 28 miles (45 km) from Bhopal, has over 750 rock shelters.",
+        "The World Heritage site spreads over seven hills and 6 miles (10 km). Its rock paintings date back to the Mesolithic, Paleolithic and Neolithic periods."
+      ],
+      [
+        "Still night air kept the gas from the 1984 Bhopal disaster close to the ground.",
+        "A French government safety report says that, given the night-time weather (an inversion layer), the cloud, heavier than air, drifted at ground level. A weak wind carried it toward the shantytowns southeast of the plant."
+      ],
+      [
+        "Pachmarhi gets about 67 inches (1,700 mm) of rain, more than the district around it.",
+        "The district average is 51 inches (1,300 mm). Winters on the plateau run 9 to 11°F (5 to 6°C) colder than the plains, and 34°F (1°C) has been recorded. Its nearest airport is Bhopal's."
+      ],
+      [
+        "At Bhedaghat the Narmada squeezes into a marble gorge below a 30-foot (9 m) waterfall.",
+        "The fall is called Dhuandhar, the smoky stream, for the mist it throws up. After it the river runs about 2 miles (3 km) through a gorge, squeezed to a third of its regular width."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Bhoj Wetland, Bhopal's Upper and Lower Lakes, ecology and Ramsar status",
+      "publisher": "GKToday",
+      "url": "https://www.gktoday.in/bhoj-wetland/"
+    },
+    {
+      "title": "Observatory, Ujjain",
+      "publisher": "District Ujjain, Government of Madhya Pradesh",
+      "url": "https://ujjain.nic.in/en/tourist-place/observatory/"
+    },
+    {
+      "title": "Teething troubles or conservation challenges at India's latest tiger reserve?",
+      "publisher": "Mongabay India",
+      "year": 2025,
+      "url": "https://india.mongabay.com/2025/01/teething-troubles-or-conservation-challenges-at-indias-latest-tiger-reserve/"
+    },
+    {
+      "title": "World's oldest and still functioning dam: the story of Raja Bhoj and its Mandideep 'island'",
+      "publisher": "IMPRI Impact and Policy Research Institute",
+      "url": "https://www.impriindia.com/?p=29604"
+    },
+    {
+      "title": "Bhimbetka rock shelters",
+      "publisher": "Incredible India",
+      "url": "https://www.incredibleindia.gov.in/en/madhya-pradesh/bhopal/bhimbetka-rock-shelters"
+    },
+    {
+      "title": "Release of toxic gases in a pesticide plant, Bhopal, India, night from 2 to 3 December 1984",
+      "publisher": "French Ministry for Sustainable Development, BARPI",
+      "url": "https://www.aria.developpement-durable.gouv.fr/wp-content/files_mf/FD7022Bhopal_Inde_08122014_GB_PA.pdf"
+    },
+    {
+      "title": "Weather",
+      "publisher": "Satpura Tiger Reserve",
+      "url": "https://www.satpuratigerreserve.org/weather"
+    },
+    {
+      "title": "Pachmarhi",
+      "publisher": "Incredible India",
+      "url": "https://www.incredibleindia.gov.in/en/madhya-pradesh/pachmarhi"
+    },
+    {
+      "title": "Narmada's marble gorge",
+      "publisher": "Live History India",
+      "url": "https://livehistoryindia.com/story/places/narmadas-marble-gorge",
+      "year": 2019
+    }
+  ]
+}

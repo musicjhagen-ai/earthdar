@@ -1,0 +1,130 @@
+{
+ "headline": "Kolkata's night sky, and what the humid delta does to it",
+ "about": "Kolkata sits in the humid Ganges delta, and that shapes what you can see from it. This page lists the Sun, Moon and planets that are up tonight. The map below is a stargazing forecast that scores each area on cloud, darkness and Moon brightness together.\n\nThe key thing to know is that Kolkata rarely gets the very clear skies that Gujarat or Madhya Pradesh do. Even in the best months, November and February, cloud cover averages about 25 percent. The dry winter is still the time to go out, since spring brings thunderstorms and the monsoon cloud reaches 88 percent in July. October is a middle month, when cloud is near 47 percent and the air is starting to dry out.\n\nHumidity adds a second limit. Moist air scatters city light and turns the sky a pale gray, so faint stars that you would see from a dry hill are often lost. The Moon and the bright planets are the practical targets from the city, and a clear winter night is your best chance at more.\n\nThe forecast cannot see thin haze, so treat a clear square as a good sign and not a promise.",
+ "sections": [
+  {
+   "title": "Kolkata's climate",
+   "text": "Kolkata is on the flat delta of the Ganges, near the Bay of Bengal, and it is warm all year. Winter afternoons average about 78°F (25.5°C) in January, with nights near 58°F (14.3°C). From March the heat builds, and afternoons reach about 96°F (35.5°C) in April and May.\n\nThe rain comes with the southwest monsoon and lasts longer here than in western India. June to September brings about 53 inches (1,345 mm), and October still adds about 7 inches (180 mm) as the season ends. The whole year totals about 71 inches (1,814 mm). July and August are the wettest months, at about 14.6 inches (372 mm) each.\n\nFor stargazers the cloud numbers tell the story. Cloud cover stays near 25 to 27 percent from November to February, climbs to 44 percent in April and 60 percent in May, and reaches 88 percent in July.",
+   "table": {
+    "city": "kolkata",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Kolkata's weather history is mostly a history of cyclones. On October 11, 1737, a cyclone came ashore on the Ganges delta just south of the city. It pushed a storm surge of 30 to 40 feet (9 to 12 m) up the river and dropped about 15 inches (381 mm) of rain in six hours.\n\nAnother cyclone struck Calcutta in 1864. It was followed by monsoon failures in 1866 and 1871, and in 1875 the government put all weather work under one office and named H. F. Blanford as its first Meteorological Reporter. That office became the India Meteorological Department, and by 1877 the Alipore Observatory in Kolkata was its central hub."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Kolkata",
+  "items": [
+   [
+    "The word cyclone was coined by a scientist who lived in Calcutta.",
+    "Henry Piddington, a former ship commander who settled in the city in 1830, used it in his 1848 book on storms. He chose a word that would show how the wind moves in a circle."
+   ],
+   [
+    "Kolkata's spring storms are named for the word for destruction.",
+    "The nor'westers are called Kaalbaisakhi because kaal means destruction and Baishakh is the Bengali month of April and May. A study found their cold downdraft can drop the temperature by as much as 14 to 16°F (8 to 9°C)."
+   ],
+   [
+    "Six years of Kolkata records held 91 squalls.",
+    "A 2007 study used data from the Alipore and Dum Dum stations and found that most of the squalls came in April and May. In April they often made the weather comfortable for most of the day."
+   ],
+   [
+    "Kolkata's sewage feeds fish ponds on its eastern edge.",
+    "About 254 ponds called bheris, along with fields and garbage farms, make up the East Kolkata Wetlands, which cover 48 square miles (125 square kilometers). The wetlands are a protected Ramsar site, and the city's core has no sewage treatment plant."
+   ],
+   [
+    "The East Kolkata Wetlands keep most of the carbon in the city's sewage.",
+    "Researchers at Jadavpur University found that the wetlands lock down more than 60 percent of it, which would otherwise go into the air."
+   ],
+   [
+    "The Sundarbans is the only mangrove forest with Bengal tigers.",
+    "It is the largest mangrove forest on Earth, and it covers about 3,700 square miles (9,630 sq km) across India and Bangladesh. The Indian side has been a World Heritage Site since 1987."
+   ],
+   [
+    "In 1833 a ship carried 180 tons of Boston ice to Calcutta.",
+    "The ship Tuscany left Boston on May 12 and reached Calcutta in September. Its owner wrote in his diary that it carried the first ice ever to cross the equator."
+   ],
+   [
+    "Cyclone Amphan damaged more than 460 square miles (1,200 sq km) of mangroves.",
+    "A 2022 study of the May 2020 storm found that it also wiped out 15.7 square miles (40.6 sq km) of shoreline in the Sundarbans. The worst mangrove loss was along shores that had already been eroding for 35 years."
+   ],
+   [
+    "Kolkata's Great Banyan lost its main trunk in 1925 after two great cyclones.",
+    "The storms of the 1860s broke some of its main branches and let a hard fungus in. By 1925 the trunk, 52 feet (16 m) around, had to be removed, and the hanging aerial roots now look like many trunks."
+   ],
+   [
+    "The Hooghly River has a tidal bore on almost every spring tide.",
+    "A bore is a sudden, almost vertical rise of water just after low tide. On the Hooghly it can reach about 8 feet (2.4 meters) high and travel at 18 to 20 miles an hour (29 to 32 km/h)."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Piddington, Henry",
+   "publisher": "Banglapedia",
+   "url": "https://en.banglapedia.org/index.php/Piddington,_Henry"
+  },
+  {
+   "title": "Nor'wester over West Bengal and comfortability",
+   "publisher": "MAUSAM, India Meteorological Department",
+   "year": 2007,
+   "url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/1202"
+  },
+  {
+   "title": "1737 Hooghly River",
+   "publisher": "Hurricanes: Science and Society, University of Rhode Island",
+   "url": "https://hurricanescience.org/history/storms/pre1900s/1737/index.html"
+  },
+  {
+   "title": "From a modest start to advanced tech, IMD turns 150",
+   "publisher": "The Tribune",
+   "year": 2026,
+   "url": "https://www.tribuneindia.com/news/india/from-a-modest-start-to-advanced-tech-imd-turns150/"
+  },
+  {
+   "title": "Scientific Modernity, Imperial Governance and Institutionalisation of Indian Meteorology",
+   "publisher": "Environment and Society Portal",
+   "url": "https://www.environmentandsociety.org/mml/scientific-modernity-imperial-governance-and-institutionalisation-indian-meteorology"
+  },
+  {
+   "title": "East Kolkata Wetlands lock down over 60 percent carbon from sewage",
+   "publisher": "Mongabay India",
+   "year": 2018,
+   "url": "https://india.mongabay.com/2018/04/east-kolkata-wetlands-lock-down-over-60-percent-carbon-from-sewage-study/"
+  },
+  {
+   "title": "The Sundarbans and climate change",
+   "publisher": "Convention on Migratory Species",
+   "url": "https://www.cms.int/sites/default/files/publication/fact_sheet_sundarbans_climate_change.pdf"
+  },
+  {
+   "title": "Previous shoreline dynamics determine future susceptibility to cyclone impact in the Sundarban mangrove forest",
+   "publisher": "Frontiers in Marine Science",
+   "year": 2022,
+   "url": "https://www.frontiersin.org/articles/10.3389/fmars.2022.814577"
+  },
+  {
+   "title": "Cold Mine",
+   "publisher": "American Heritage",
+   "url": "https://americanheritage.com/cold-mine",
+   "year": 1991
+  },
+  {
+   "title": "The Great Banyan Tree, Acharya Jagadish Chandra Bose Indian Botanic Garden",
+   "publisher": "Botanical Survey of India",
+   "url": "https://bsi.gov.in/garden-page/en?rcu=140,39"
+  },
+  {
+   "title": "Salinity distribution and effect of fresh water flows in the Hooghly River",
+   "publisher": "C. V. Gole and P. P. Vaidyaraman, Central Water and Power Research Station",
+   "url": "https://icce-ojs-tamu.tdl.org/icce/article/download/2492/2157/10823"
+  }
+ ]
+}

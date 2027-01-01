@@ -1,0 +1,169 @@
+{
+  "headline": "The weather that makes fires dangerous, from red flag days to dry storms",
+  "about": "This map shows where the weather could make a wildfire spread fast. The color comes from the Hot-Dry-Windy index, which multiplies how hot and dry the air is by how hard the wind blows. Paler colors are low, and red and purple are very high to extreme. You can press play to move through the next 72 hours in 3-hour steps, and a click on any spot gives the number and its level, from low to extreme. Today's satellite fire hotspots can be turned on beside it, so you can see which fires sit under the worst colors.\n\nThe index is one forecast from a weather model, and it is a way to compare places. It is not a Red Flag Warning, which is issued by a local National Weather Service office after it checks its own rules and the dryness of the fuels. The map also does not know how dry the grass and shrubs are, or whether a fire has started, so a red area is not a fire. Please follow the instructions of your local fire officials and weather service.",
+  "sections": [
+    {
+      "title": "What makes a red flag day",
+      "text": "Fire weather comes down to three things: air that is dry, wind that is strong and plants that are ready to burn. In the United States a forecaster issues a Red Flag Warning when all three line up. Places have their own rules, and even inside one forecast office the Antelope Valley has its own. The table shows the rules for most of the area covered by the office in Los Angeles and Oxnard, in Southern California, and all of them also require dry fuels.\n\nAt the national level, the Storm Prediction Center issues fire weather outlooks with risk levels. It considers a Critical risk when sustained surface winds reach 20 mph (32 km/h), the humidity is at or below regional limits and the temperature is at least 60°F (16°C), all for 3 hours or more.",
+      "table": {
+        "head": [
+          "Trigger",
+          "Humidity",
+          "Wind",
+          "For"
+        ],
+        "rows": [
+          [
+            "Dry, windy",
+            "15% or less",
+            "25 mph (40 km/h)",
+            "6 hours"
+          ],
+          [
+            "Dry, gusty",
+            "15% or less",
+            "Gusts 35 mph (56 km/h)",
+            "6 hours"
+          ],
+          [
+            "Very dry, windy",
+            "10% or less",
+            "15 mph (24 km/h)",
+            "6 hours"
+          ],
+          [
+            "Very dry, gusty",
+            "10% or less",
+            "Gusts 25 mph (40 km/h)",
+            "6 hours"
+          ],
+          [
+            "Dry lightning",
+            "Widespread or significant",
+            "-",
+            "-"
+          ]
+        ],
+        "note": "Red flag criteria of the National Weather Service office in Los Angeles and Oxnard, for all zones except the Antelope Valley. Fuels must also be dry."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "On November 1, 1966, a faulty electric line started the Loop Fire in the Angeles National Forest, north of Los Angeles. Santa Ana conditions prevailed, and northeast winds of 60 mph (97 km/h) drove the fire downhill. The humidity at the start was 15 percent, and a warning at 8:30 a.m. expected it to fall to 10 percent. In the afternoon the fire flashed through a steep chimney canyon and overtook a crew of 23 firefighters.\n\nThe next year, on September 1, 1967, a dry cold front with very strong southwest winds crossed the Sundance Fire in northern Idaho. A forecast that morning had called for winds of 12 to 18 mph, and the crown fire ran 16 miles (26 km) in a single burning period.\n\nOn July 6, 1994, a dry cold front reached the South Canyon Fire in Colorado, after days of low humidity and record heat. The fire made several rapid runs through dense, flammable oak, and 14 firefighters died."
+    }
+  ],
+  "facts": {
+    "title": "10 facts about fire weather and the people who study it",
+    "items": [
+      [
+        "A thunderstorm counts as dry when it brings about a tenth of an inch of rain or less.",
+        "The Storm Prediction Center considers a Critical dry thunderstorm risk when at least 40 percent of the area gets lightning strikes with 0.10 inch (2.5 mm) of rain or less. In the Pacific Northwest and Northern Rockies the limit is looser, at 0.50 inch (13 mm)."
+      ],
+      [
+        "On the day of the Mann Gulch fire, the forecast danger was low.",
+        "On August 5, 1949, a ranger station nearby read 22 percent humidity, 5 percent moisture in the fuel sticks, and a 16 mph (26 km/h) wind. Those numbers showed a much worse danger than the forecast said, and no weather was recorded at the fire itself."
+      ],
+      [
+        "Phoenix hit a record 122°F (50°C) on the day the Dude Fire ran.",
+        "On June 26, 1990, Arizona was in its third year of drought, and a dry lightning storm had started the fire the day before. The finest dead fuels held only 3 percent moisture."
+      ],
+      [
+        "The Dude Fire made a thunderstorm of its own.",
+        "A column of hot air over the fire began forming by 10 a.m. and grew into a full thunderstorm by 2 p.m. As the storm decayed, it sent strong downbursts down the slopes, and six firefighters died. The Haines Index, a measure of how much the atmosphere can help a fire grow, was later added to National Weather Service fire forecasts."
+      ],
+      [
+        "Fires usually calm down after sunset.",
+        "Firefighters call it laying down. Humidity rises at night and brings moisture back to the fuel, which gives crews a rest. In recent years, fire managers say, fires have stayed active later into the evening."
+      ],
+      [
+        "Many shrubs come back after a fire from seeds or stumps.",
+        "In the chaparral of the Santa Monica Mountains in California, the plants are small-leaved, leathery and fire-adapted. Depending on the species, they regrow after a fire from seeds, from sprouts on the stump, or both."
+      ],
+      [
+        "Santa Ana winds are named for a canyon.",
+        "The most widely accepted explanation is Santa Ana Canyon in Orange County, south of Los Angeles. Some longtime residents tell a different story about a devil wind, but the canyon is the best-supported answer."
+      ],
+      [
+        "The name red flag comes from real flags.",
+        "Long ago, when fire danger was high, local fire stations ran a red flag up the flagpole to warn the neighborhood. Today the electronic version covers the next 12 to 24 hours."
+      ],
+      [
+        "Desert rain brings out the smell of the creosote bush.",
+        "Creosote is often named as the plant that gives the Sonoran Desert its familiar smell when it rains. One of its scent compounds comes from a fungus that lives inside the plant."
+      ],
+      [
+        "Fire runs uphill much faster than across flat ground.",
+        "Flames uphill sit closer to the fuel ahead and preheat it. A firefighters' rule of thumb says the first tripling of slope about doubles the speed of a fire, and a second tripling raises it four to six times."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Red flag criteria, WFO Los Angeles/Oxnard",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/media/lox/LOX-Red-Flag-Criteria.pdf"
+    },
+    {
+      "title": "About the SPC, fire weather outlooks",
+      "publisher": "NOAA Storm Prediction Center",
+      "url": "https://www.spc.noaa.gov/misc/about.html"
+    },
+    {
+      "title": "Loop Fire (California), November 1, 1966",
+      "publisher": "National Wildfire Coordinating Group",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/loop-fire-california-november-1-1966"
+    },
+    {
+      "title": "Sundance Fire (Idaho), September 1, 1967",
+      "publisher": "National Wildfire Coordinating Group",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/sundance-fire-idaho-september-1-1967"
+    },
+    {
+      "title": "South Canyon Fire, Colorado, 1994, part I",
+      "publisher": "National Wildfire Coordinating Group",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/part-i-south-canyon-fire-colorado-1994-a-four-part-series"
+    },
+    {
+      "title": "Mann Gulch (Montana), August 5, 1949",
+      "publisher": "National Wildfire Coordinating Group",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/mann-gulch-montana-august-5-1949"
+    },
+    {
+      "title": "Dude Fire (Arizona), June 26, 1990",
+      "publisher": "National Wildfire Coordinating Group",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/dude-fire-arizona-june-26-1990"
+    },
+    {
+      "title": "Chaparral",
+      "publisher": "National Park Service, Santa Monica Mountains National Recreation Area",
+      "url": "https://www.nps.gov/samo/learn/nature/chaparral.htm"
+    },
+    {
+      "title": "Origin of the Santa Ana name",
+      "publisher": "Robert Fovell, University at Albany",
+      "url": "https://www.atmos.albany.edu/facstaff/rfovell/SantaAna/LATimes_SantaAna.html"
+    },
+    {
+      "title": "Seeing a red flag warning in your weather app? Here's what to do",
+      "publisher": "NPR, via GBH",
+      "year": 2023,
+      "url": "https://www.wgbh.org/news/national/2023-04-14/seeing-a-red-flag-warning-in-your-weather-app-heres-what-to-do"
+    },
+    {
+      "title": "The smell of desert rain may be good for your health",
+      "publisher": "University of Arizona",
+      "url": "https://news.arizona.edu/news/smell-desert-rain-may-be-good-your-health"
+    },
+    {
+      "title": "Firefighter math 8.7: slope effect on rate of spread",
+      "publisher": "National Wildfire Coordinating Group",
+      "url": "https://www.nwcg.gov/course/ffm/fire-behavior/87-slope-effect-ros"
+    },
+    {
+      "title": "Nighttime fire activity and vapor pressure deficit in the western U.S. (manuscript, 2025)",
+      "publisher": "NOAA Institutional Repository",
+      "year": 2025,
+      "url": "https://repository.library.noaa.gov/view/noaa/70525/noaa_70525_DS1.pdf"
+    }
+  ]
+}

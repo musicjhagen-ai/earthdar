@@ -1,0 +1,155 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.vos.noaa.gov/MWL/apr_06/waves.shtml",
+   "find": [
+    "fetch",
+    "wind speed",
+    "fetch length"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.guinnessworldrecords.com/world-records/first-proven-rogue-wave",
+   "find": [
+    "25.6",
+    "84 ft",
+    "1995"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.sciencedaily.com/releases/2005/08/050805101628.htm",
+   "find": [
+    "27.7",
+    "91 feet",
+    "SBE 26"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://wmo.int/asu-map?map=Wave_070",
+   "find": [
+    "19.0",
+    "62.30",
+    "4-Feb-2013"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.guinnessworldrecords.com/world-records/first-proven-rogue-wave",
+   "find": [
+    "1 January 1995",
+    "25.6",
+    "Draupner"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://wmo.int/asu-map?map=Wave_070",
+   "find": [
+    "K5",
+    "Met Office",
+    "59",
+    "11"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://wmo.int/asu-map?map=Wave_070",
+   "find": [
+    "35 kn",
+    "43.8 kn",
+    "12 hours",
+    "rogue"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.unsw.edu.au/newsroom/news/2017/10/hang-ten--decades---walter-munk--inventor-of-the-surf-forecast--",
+   "find": [
+    "16,000",
+    "New Zealand",
+    "Alaska",
+    "dispersive"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.unsw.edu.au/newsroom/news/2017/10/hang-ten--decades---walter-munk--inventor-of-the-surf-forecast--",
+   "find": [
+    "Eisenhower",
+    "Sverdrup",
+    "June 6, 1944"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/making-waves-2/",
+   "find": [
+    "three miles",
+    "125 miles",
+    "funnel",
+    "Nazaré"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.vos.noaa.gov/MWL/apr_06/waves.shtml",
+   "find": [
+    "10 or 12 seconds",
+    "swell",
+    "period"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.vos.noaa.gov/MWL/apr_06/waves.shtml",
+   "find": [
+    "12 knots",
+    "white cap",
+    "crests"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.sciencedaily.com/releases/2005/08/050805101628.htm",
+   "find": [
+    "60 and 90 meters",
+    "2 meters/second",
+    "continental shelf"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.pbs.org/legendarylighthouses/html/pnworgl.html",
+   "find": [
+    "1.1 miles",
+    "134 feet",
+    "1934",
+    "Four days"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.pbs.org/legendarylighthouses/html/pnworgl.html",
+   "find": [
+    "January of 1880",
+    "storehouse",
+    "1957",
+    "1881"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.gutenberg.org/cache/epub/5199/pg5199-images.html",
+   "find": [
+    "May 5",
+    "enormous wave",
+    "so gigantic",
+    "twenty-six years"
+   ]
+  }
+ ]
+}

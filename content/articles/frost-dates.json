@@ -1,0 +1,172 @@
+{
+ "headline": "When the last frost of spring and the first of fall arrive",
+ "about": "This map shows the average date of the last freeze in spring and the first freeze in fall for weather stations across the United States. Each dot is a station, and you can switch what the colors mean: the last frost, the first frost, or the number of days in between. The dates come from NOAA's climate normals for 1991 to 2020, and a freeze here means a temperature of 32°F (0°C). The list beside the map holds the largest cities, and clicking a dot or a city gives its dates and a link to its page.\n\nThe date on a dot is the middle of many years, so in about half of all years the last freeze comes later and in the other half it comes earlier. A gardener who has lost tomato plants to a late cold night knows the average is not a promise. A dot also describes one weather station, and your own yard can be colder or warmer than the airport it is measured at. Low ground, for example, tends to get frost first. Please treat these dates as a starting point for planning, and check your local forecast before a cold night.",
+ "sections": [
+  {
+   "title": "How frost works",
+   "text": "Frost has a simple cause. On a night with clear skies and little wind, the ground gives up its heat to the sky and cools quickly. Calm air does not mix, so a cold layer forms right at the surface. The National Weather Service explains that the air at thermometer height, four or five feet up, can read 36°F (2°C) while the air touching the grass is 30°F (-1°C) or colder.\n\nThat is why a garden can get frost on one night and be fine the next, and why a cloudy or windy night is usually safe. It also means that a date on a map is an average. NOAA points out that conditions in any one year can differ widely from it.\n\nThe table gives the typical last frost of spring and the first frost of fall for a few large cities. Houston is usually finished with frost by the middle of February, while Denver can still get one in early May. The dots on this map follow the same idea as the table, and a freeze is counted at 32°F (0°C).",
+   "table": {
+    "head": [
+     "City",
+     "Last spring frost",
+     "First fall frost"
+    ],
+    "rows": [
+     [
+      "Houston",
+      "February 18",
+      "December 8"
+     ],
+     [
+      "Atlanta",
+      "March 23",
+      "November 13"
+     ],
+     [
+      "Seattle",
+      "March 21",
+      "November 10"
+     ],
+     [
+      "New York",
+      "April 3",
+      "November 14"
+     ],
+     [
+      "Chicago",
+      "April 17",
+      "October 28"
+     ],
+     [
+      "Denver",
+      "May 4",
+      "October 6"
+     ]
+    ],
+    "note": "Average light-frost dates, from NOAA's 1991 to 2020 normals as listed by the Farmers' Almanac."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Spring frosts do the most harm when they follow a warm spell, because the plants have already started to grow. In 2007 a very warm March was followed by a hard freeze over Easter weekend, April 7 and 8, across the eastern half of the United States. Peach growers were hit hardest, with losses estimated at about 90 percent in South Carolina and 75 percent in Georgia.\n\nFrance had the same kind of spring in 2021. After record high temperatures in March, a frost struck from April 6 to 8 and damaged farmland, especially vineyards, in regions including Champagne, the Loire Valley and Burgundy. Early estimates put the losses at almost 2 billion euros. Researchers concluded that climate change made such a frost about 60 percent more likely. A late frost is one of the hardest kinds of weather for a farmer to plan around, which is why a map of average dates is only the first step."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about frost",
+  "items": [
+   [
+    "Frost can arrive a month earlier in a valley than on the hill above it.",
+    "Cold air is heavy, so on still nights it drains downhill and pools in hollows that gardeners call frost pockets. In Ohio, researchers found frost coming about a month sooner in valleys than on hilltops, in one case in a valley only 230 feet (70 m) deep."
+   ],
+   [
+    "Germany has five \"Ice Saints\" days in mid-May, when cold is said to return.",
+    "The saints include Mamertus and Servatius, and their name days fall between May 11 and 15. The German weather service checked the last 50 years and found that cold weather matched those days only about a third of the time."
+   ],
+   [
+    "Spraying water on a freezing orchard can protect the buds.",
+    "Water gives off heat as it turns to ice, so a coat of ice keeps the plant parts it covers at about 32°F (0°C). The sprinklers must keep running until the air warms, because the protection lasts only while water and ice are both present."
+   ],
+   [
+    "Tall fans in orchards do not make any heat.",
+    "They stir the air and move warmer air that is already there down among the trees. Fans work on calm nights, and the UN food agency does not recommend them once the wind passes about 5.6 mph (2.5 m/s)."
+   ],
+   [
+    "Cranberry growers drive trucks onto ice and spread sand on it.",
+    "In winter the bogs are flooded and freeze. Once the ice is 3 to 4 inches thick, growers spread sand on it, and the sand sifts into the vines when the ice melts. It covers bare wood at the base of the plants and helps new roots form."
+   ],
+   [
+    "A frog in Alaska can freeze solid for up to eight months.",
+    "The wood frog lives above the Arctic Circle, and ice forms around its organs but not inside its cells, because sugar from its liver protects them. When it thaws in spring, the heart starts beating first, then the brain wakes up, and finally the legs move."
+   ],
+   [
+    "Frost can make flowers out of ice on plant stems.",
+    "After the first hard freezes of late fall, the stems of plants such as white crownbeard and dittany split, and sap from warm roots freezes as it pushes out. It forms folded ribbons of ice that look like petals. They melt quickly once the sun reaches them."
+   ],
+   [
+    "Carrots and other roots taste sweeter after a frost.",
+    "Roots build up starch during the season. As the weather cools they turn it into sugar, which acts as an anti-freezing agent inside their cells. A carrot picked after the first frost of autumn is likely to taste sweeter than one picked in summer."
+   ],
+   [
+    "Some places have no frost date at all.",
+    "NOAA's maps leave out stations that are too warm, such as Puerto Rico, and stations that are too cold to work out a date, including many in Alaska. The Florida Keys have not recorded freezing temperatures, according to NOAA."
+   ],
+   [
+    "The frost-free season is growing longer, and faster in the West.",
+    "Since 1895 the growing season in the western United States has lengthened by about 2.2 days per decade, compared with nearly one day per decade in the East. Since 1980 the last spring frost has come more than three days earlier than the long-term average."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Average frost dates",
+   "publisher": "Farmers' Almanac",
+   "url": "https://www.farmersalmanac.com/average-frost-dates"
+  },
+  {
+   "title": "Why frost can form above freezing",
+   "publisher": "National Weather Service, La Crosse",
+   "url": "https://www.weather.gov/arx/why_frost"
+  },
+  {
+   "title": "Last spring freeze",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/news/last-spring-freeze"
+  },
+  {
+   "title": "When to expect the first fall freeze",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/news/when-expect-first-fall-freeze"
+  },
+  {
+   "title": "Frost pockets",
+   "publisher": "University of New Brunswick",
+   "year": 2025,
+   "url": "https://blogs.unb.ca/newsroom/2025/12/frost-pockets.php"
+  },
+  {
+   "title": "Die Eisheiligen, nur ein Mythos",
+   "publisher": "Deutscher Wetterdienst",
+   "url": "https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/6568/die-eisheiligen-nur-ein-mythos"
+  },
+  {
+   "title": "Frost protection: fundamentals, practice and economics",
+   "publisher": "Food and Agriculture Organization of the United Nations",
+   "url": "https://www.fao.org/4/y7223e/y7223e0d.htm"
+  },
+  {
+   "title": "Wood frog, a biological miracle",
+   "publisher": "National Park Service, Gates of the Arctic",
+   "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm"
+  },
+  {
+   "title": "Frost flowers",
+   "publisher": "Missouri Department of Conservation",
+   "url": "https://mdc.mo.gov/wildflower-grass-facts/frost-flowers"
+  },
+  {
+   "title": "Climate change indicators: length of growing season",
+   "publisher": "US Environmental Protection Agency",
+   "url": "https://19january2025snapshot.epa.gov/climate-indicators/climate-change-indicators-length-growing-season/index.html"
+  },
+  {
+   "title": "Reflections on the Easter freeze of 2007",
+   "publisher": "Growing Produce",
+   "url": "https://www.growingproduce.com/?p=16601"
+  },
+  {
+   "title": "Climate change increased the likelihood of damaging frosts in France in April 2021",
+   "publisher": "CEA",
+   "url": "https://www.cea.fr/english/Pages/News/Climate-change-increased-the-likelihood-of-damaging-frosts-from-the-French-April-2021-cold-wave-by-about-60.aspx"
+  },
+  {
+   "title": "How cranberries grow: ice sanding",
+   "publisher": "Massachusetts Cranberry Growers Association",
+   "url": "https://www.cranberries.org/ice-sanding"
+  },
+  {
+   "title": "Season extenders and growing fall vegetables",
+   "publisher": "Penn State Extension",
+   "url": "https://extension.psu.edu/season-extenders-and-growing-fall-vegetables"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://wmo.int/media/news/wmo-verifies-3rd-and-4th-hottest-temperature-recorded-earth",
+   "find": [
+    "Mitribah",
+    "21 July 2016",
+    "Turbat",
+    "28 May 2017",
+    "53.7"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/2.2/data/0-data/Region-2-WMO-Normals-9120/RussianFederation/CSV/Ojmjakon_24688.csv",
+   "find": [
+    "-45.7",
+    "-42.2",
+    "Ojmjakon"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/4.4/data/0-data/Region-2-WMO-Normals-9120/RussianFederation/CSV/Verhojansk_24266.csv",
+   "find": [
+    "-44.7",
+    "-42.2",
+    "Verhojansk"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://en.banglapedia.org/index.php?title=Cyclone",
+   "find": [
+    "12-13 November",
+    "222 km/h",
+    "0.5 million",
+    "high tide"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "http://countrystudies.us/bangladesh/16.htm",
+   "find": [
+    "November 12, 1970",
+    "250,000"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://en.banglapedia.org/index.php?title=Cyclone",
+   "find": [
+    "29 April 1991",
+    "140,000",
+    "6.1m to 7.6m",
+    "2,500 cyclone shelters",
+    "Sidr",
+    "3000"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.bbc.com/news/world-asia-35983912",
+   "find": [
+    "dzud",
+    "unique to Mongolia",
+    "2010",
+    "eight million"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.bbc.com/news/world-asia-35983912",
+   "find": [
+    "grass",
+    "overgrazing",
+    "desertification",
+    "weight"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.pbs.org/wgbh/nova/flood/deluge.html",
+   "find": [
+    "China's Sorrow",
+    "60% by weight",
+    "dikes",
+    "higher"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.pbs.org/wgbh/nova/flood/deluge.html",
+   "find": [
+    "1887",
+    "1931",
+    "almost four million",
+    "1938"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.rbth.com/lifestyle/334477-sound-baikal-ice-cracking/amp",
+   "find": [
+    "deepest lake",
+    "transparent",
+    "50 centimeters",
+    "February 2021",
+    "Star Wars"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://earthobservatory.nasa.gov/images/152728/a-wall-of-dust-over-the-korean-peninsula",
+   "find": [
+    "Gobi",
+    "March and April",
+    "millions of people",
+    "2003",
+    "declined"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://earthobservatory.nasa.gov/images/86681/smoke-blankets-indonesia",
+   "find": [
+    "smolder",
+    "months",
+    "El Ni",
+    "Sumatra",
+    "Borneo"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://svs.gsfc.nasa.gov/30699",
+   "find": [
+    "September 24",
+    "313",
+    "341",
+    "schools",
+    "masks"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://en.banglapedia.org/index.php?title=Cyclone",
+   "find": [
+    "funnel shaped",
+    "3m to 9m",
+    "flat terrain"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.rbth.com/science-and-tech/329220-yakutsk-architecture-permafrost",
+   "find": [
+    "Yakutsk",
+    "stilts",
+    "melting the permafrost",
+    "Cossacks",
+    "17th century"
+   ]
+  }
+ ]
+}

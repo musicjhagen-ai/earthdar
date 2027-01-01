@@ -1,0 +1,137 @@
+{
+ "headline": "Flash floods, and how a dry creek turns into a river",
+ "about": "This map shows how much rain it would take to start a flash flood on small streams, in the United States. You choose a time window of 1, 3, 6, 12 or 24 hours, and the map colors each area by the amount of rain that would do it in that time. A lower number means that flooding starts sooner. If you click a spot, you see the value for that place, and a button in the legend switches between inches and millimeters. The numbers come from the NOAA River Forecast Centers.\n\nThe map is not a forecast of rain. It is a threshold, so it helps most when you set it beside the radar or the rain totals of the last few hours. A dry-looking creek bed can still fill very fast. If a flash flood warning is in force for your area, please move to higher ground and follow your local officials.",
+ "sections": [
+  {
+   "title": "How a dry creek becomes a river",
+   "text": "The National Severe Storms Laboratory defines a flash flood as one caused by heavy rain in a short time, generally less than six hours. It can arrive within minutes or a few hours, and it rips through river beds, city streets and mountain canyons. The ground has to be unable to take the water. In steep mountain terrain with thin or no soil, as the US Geological Survey explains, a huge amount of rain in an hour has nowhere to go but downhill.\n\nA flash flood is dangerous because water is heavier than it looks. The National Weather Service says that more deaths come from flooding each year than from any other thunderstorm hazard, and the table shows how little depth it takes to move a person or a vehicle.",
+   "table": {
+    "head": [
+     "Depth of fast water",
+     "What it can move"
+    ],
+    "rows": [
+     [
+      "6 in (15 cm)",
+      "An adult"
+     ],
+     [
+      "12 in (30 cm)",
+      "Most cars"
+     ],
+     [
+      "2 ft (60 cm)",
+      "SUVs and trucks"
+     ]
+    ],
+    "note": "Fast-moving flood water, National Weather Service."
+   }
+  },
+  {
+   "title": "Floods that came without much warning",
+   "text": "On the evening of July 31, 1976, a large thunderstorm stayed almost in one place over the Big Thompson River basin in Colorado. It released as much as 7.5 inches of rain in about an hour, and the flood that roared through the narrow canyon killed 144 people. More than 800 were lifted out by helicopter the next morning.\n\nEllicott City, Maryland, went through the same kind of flood twice. The storm on July 30, 2016, dropped 6.60 inches in 3 hours, and the one on May 27, 2018, dropped 6.56 inches in 3 hours. Both floods rushed through the old downtown, and hundreds of vehicles were washed away."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about flash floods and the life around them",
+  "items": [
+   [
+    "Desert toads spend most of the year buried and wake to the sound of rain.",
+    "Couch’s spadefoot lies several feet underground until summer thunder and rain call it out. Its eggs hatch in about 15 hours, and the tadpoles can become toadlets in as few as 9 days, before the puddles dry up."
+   ],
+   [
+    "A sleeping toad wraps itself in its own old skin.",
+    "While a Couch’s spadefoot waits underground for the next storm, a sheath of old skin forms around it. Its body slows down, and it can live through the loss of half of its water."
+   ],
+   [
+    "Fairy shrimp eggs wait in desert sand for years until a storm fills a pool.",
+    "In rock potholes on the Colorado Plateau, the eggs can hatch shortly after water arrives, even after many years of dryness, extreme heat and freezing cold. Wind can carry them to other places, like the seeds of plants. In a lab, eggs of fairy or tadpole shrimp were still viable after 50 years."
+   ],
+   [
+    "Burned hillsides flood with far less rain.",
+    "In southern California, as little as 0.3 inches (7 millimeters) of rain in 30 minutes has started a debris flow on a burned slope. Some of the largest debris flows come in the first rainy season after a fire, and they are unusual after the second."
+   ],
+   [
+    "A flash flood can happen with no rain at all.",
+    "A broken dam or levee can cause one, and so can the sudden release of an ice or debris jam. In each case a wall of water arrives in a place where the sky may be clear."
+   ],
+   [
+    "Most flood drownings happen in cars.",
+    "The National Weather Service says the Centers for Disease Control found that over half of all flood drownings come after a driver enters hazardous water. The next most common cause is walking into or near flood water."
+   ],
+   [
+    "Unionville, Maryland, once had 1.23 inches (31 mm) of rain in one minute.",
+    "That happened on July 4, 1956, and it is listed as a record. In Holt, Missouri, 12.0 inches (305 mm) fell in 42 minutes on June 22, 1947."
+   ],
+   [
+    "Two of the world’s heaviest short downpours happened more than a century ago.",
+    "Füssen, Germany, received 4.96 inches (126 mm) in 8 minutes on May 25, 1920, and Curtea de Arges, Romania, 8.11 inches (206 mm) in 20 minutes on July 7, 1889."
+   ],
+   [
+    "The worst flood in US history began with a broken dam.",
+    "When a dam above Johnstown, Pennsylvania, failed on May 31, 1889, warnings had been given, but many townspeople ignored them. About 2,200 residents died."
+   ],
+   [
+    "A dam of coal waste collapsed in West Virginia in 1972.",
+    "On February 26, the Buffalo Creek Dam sent a black wave through one coal mining town after another and killed more than 100 people. About 4,000 were left homeless."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Severe Weather 101: flood types",
+   "publisher": "NOAA National Severe Storms Laboratory",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/types/"
+  },
+  {
+   "title": "Severe Weather 101: flood FAQ",
+   "publisher": "NOAA National Severe Storms Laboratory",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/floods/faq/"
+  },
+  {
+   "title": "Turn Around Don’t Drown",
+   "publisher": "National Weather Service",
+   "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+  },
+  {
+   "title": "1976 Big Thompson Flood, Colorado: thirty years later",
+   "publisher": "US Geological Survey",
+   "url": "https://pubs.usgs.gov/fs/2006/3095"
+  },
+  {
+   "title": "Storms and floods of July 30, 2016, and May 27, 2018, in Ellicott City, Maryland",
+   "publisher": "US Geological Survey",
+   "url": "https://pubs.usgs.gov/publication/fs20213025"
+  },
+  {
+   "title": "Wildfires and debris flows",
+   "publisher": "US Geological Survey, California Water Science Center",
+   "url": "https://ca.water.usgs.gov/wildfires/wildfires-debris-flow.html"
+  },
+  {
+   "title": "World record point precipitation",
+   "publisher": "NOAA Hydrometeorological Design Studies Center",
+   "url": "https://www.weather.gov/owp/hdsc_world_record"
+  },
+  {
+   "title": "Amphibians of Saguaro National Park",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/sagu/learn/nature/amphibians.htm"
+  },
+  {
+   "title": "Amphibians of Guadalupe Mountains National Park",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/gumo/learn/nature/amphibians.htm"
+  },
+  {
+   "title": "Desert potholes",
+   "publisher": "Colorado National Monument, National Park Service",
+   "url": "https://home.nps.gov/features/colm/virtualtour/section/medium/activity/desert-potholes/"
+  },
+  {
+   "title": "A pothole in the road of life",
+   "publisher": "NASA Astrobiology",
+   "url": "https://astrobiology.nasa.gov/news/a-pothole-in-the-road-of-life/"
+  }
+ ]
+}

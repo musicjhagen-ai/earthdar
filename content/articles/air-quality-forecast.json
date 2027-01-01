@@ -1,0 +1,162 @@
+{
+ "headline": "How weather traps dirty air, and how it clears",
+ "about": "This map forecasts the air you will breathe over the next four days. It comes from the Copernicus Atmosphere Monitoring Service, which runs a computer model of the whole atmosphere once a day and shows the result every three hours. You can look at the US Air Quality Index, or pick one ingredient at a time: fine particles (PM2.5), coarse particles (PM10), ozone, nitrogen dioxide or desert dust. Drag the time bar or press play to watch a haze build up and drift away.\n\nThe model works on squares about 25 miles (40 km) wide, so it shows the air over a region and can’t see a busy street or a single chimney. Ozone is also turned into an index in a rougher way than the official stations do, which makes its number an estimate. If you want to know what the air is like right now where you are, switch on the station and sensor dots, and please follow your local officials if they advise staying indoors.",
+ "sections": [
+  {
+   "title": "Why weather decides how the air feels",
+   "text": "Smoke, exhaust and factory fumes go into the air every day, but the weather decides whether they stay near your lungs. The usual culprit is a temperature inversion. A high-pressure system sinks the air above a city, and as that air sinks it warms, so a layer of warm air ends up sitting on top of cooler air near the ground. The cool layer can’t rise through it, so whatever is released underneath piles up like water in a shut bathroom.\n\nSunlight adds a second kind of trouble. Ozone at ground level isn’t released by anything. It forms when sunlight acts on fumes from cars and refineries, which is why sunny, car-filled cities have their worst ozone on warm afternoons.\n\nThe table shows the scale the map uses, and the same six levels appear on the map’s color bar.",
+   "table": {
+    "head": [
+     "Level",
+     "AQI",
+     "Color"
+    ],
+    "rows": [
+     [
+      "Good",
+      "0 to 50",
+      "Green"
+     ],
+     [
+      "Moderate",
+      "51 to 100",
+      "Yellow"
+     ],
+     [
+      "Unhealthy for Sensitive Groups",
+      "101 to 150",
+      "Orange"
+     ],
+     [
+      "Unhealthy",
+      "151 to 200",
+      "Red"
+     ],
+     [
+      "Very Unhealthy",
+      "201 to 300",
+      "Purple"
+     ],
+     [
+      "Hazardous",
+      "301 and up",
+      "Maroon"
+     ]
+    ],
+    "note": "US Environmental Protection Agency AQI, as published by AirNow."
+   }
+  },
+  {
+   "title": "Two smogs that changed the law",
+   "text": "In early December 1952 a cold spell and an inversion settled over London. From December 5 to 9, smoke from household and factory chimneys was trapped under the lid, and a fog formed on top of it. At night people on the Isle of Dogs couldn’t see their own feet. About 4,000 deaths were known, and the true number may be higher. Britain passed its first Clean Air Act in 1956.\n\nFour years earlier the same thing had happened in a small American steel town. In late October 1948 an inversion held the fumes of a zinc works and a steel wire plant in the river valley at Donora, Pennsylvania. Twenty people died and more than 5,900 became ill. Doctors wanted to evacuate people, but the fog was so thick that rescuers needed someone to walk ahead of them with a flashlight."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about air, weather and what lives in it",
+  "items": [
+   [
+    "The smell of rain has a name, petrichor.",
+    "Australian scientists Isabel Bear and Dick Thomas coined the word in 1964, building it from Greek roots. Later research focused on a compound called geosmin, which is made in soil and whose name means “earth smell.”"
+   ],
+   [
+    "The Great Smoky Mountains are hazy because of the trees.",
+    "The Cherokee name for the land, Shaconage, is translated as “place of the blue smoke.” Plants such as rhododendrons and hemlocks give off natural gases, and in sunlight these turn into tiny particles that scatter blue light."
+   ],
+   [
+    "Pollution has cut the view in the Smokies from 93 miles to about 25.",
+    "The National Park Service says that is how far you could see on a natural day compared with today’s yearly average. Power plants produce most of the sulfate particles that make this whiter haze."
+   ],
+   [
+    "Lichens are living air monitors.",
+    "They have no roots and take in whatever is in the air, so fewer kinds of lichen means more pollution. Beard-like Usnea won’t grow where sulfur dioxide is present, and lichens are now returning to parts of Britain as less coal is burned."
+   ],
+   [
+    "Los Angeles smog was cracked by a man who studied pineapple flavor.",
+    "Arie Haagen-Smit, a chemist at Caltech, began on smog in 1948. He filled a chamber with car fumes and light and smog appeared, which showed that sunlight was the missing ingredient."
+   ],
+   [
+    "Saharan dust drops about 27.7 million tons on the Amazon each year.",
+    "NASA satellite measurements from 2007 to 2013 followed about 182 million tons of dust leaving the western Sahara every year. The dust carries phosphorus, a plant nutrient, and about 22,000 tons of it reach Amazon soils annually."
+   ],
+   [
+    "Monet’s foggy London paintings carry a trace of the city’s dirty air.",
+    "A 2023 study compared 60 paintings by Turner with 38 by Monet. As London’s sulfur dioxide emissions rose, outlines softened and colors paled. The authors say the paintings can’t yet measure the air."
+   ],
+   [
+    "A deadly inversion struck Belgium 18 years before Donora.",
+    "In 1930 more than 60 people died over three days when fog and factory fumes were trapped in a river valley lined with metal plants. A memorial to them stands in Engis."
+   ],
+   [
+    "The first US air pollution law was passed after Donora.",
+    "Congress approved the Air Pollution Control Act in 1955, and President Eisenhower signed it. It was the first federal law with the word pollution in its title."
+   ],
+   [
+    "A Spanish explorer named a bay for its smoke in 1542.",
+    "In October 1542, the crew of Juan Rodríguez Cabrillo wrote of the many smokes they saw at what is most likely San Pedro Bay. One explanation is the cooking fires of the Tongva people, whose smoke the basin’s inversion layer would have trapped."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "AQI Basics",
+   "publisher": "AirNow, US Environmental Protection Agency",
+   "url": "https://www.airnow.gov/aqi/aqi-basics/"
+  },
+  {
+   "title": "The Great Smog of 1952",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/case-studies/great-smog"
+  },
+  {
+   "title": "The Most Dangerous Smog in History",
+   "publisher": "PBS American Experience",
+   "url": "https://www.pbs.org/wgbh/americanexperience/features/most-dangerous-smog-history/"
+  },
+  {
+   "title": "The science behind the smell of rain",
+   "publisher": "Popular Science",
+   "url": "https://www.popsci.com/science/smell-of-rain-petrichor-science/"
+  },
+  {
+   "title": "Where mountains breathe",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/000/where-mountains-breathe.htm"
+  },
+  {
+   "title": "Air Quality in Great Smoky Mountains National Park",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/grsm/learn/nature/air-quality.htm"
+  },
+  {
+   "title": "Nature and pollution: what lichens tell us about toxic air",
+   "publisher": "Natural History Museum",
+   "url": "https://www.nhm.ac.uk/discover/nature-and-pollution-what-lichens-tell-us-about-toxic-air.html"
+  },
+  {
+   "title": "The Flavor of Smog",
+   "publisher": "Science History Institute",
+   "url": "https://www.sciencehistory.org/stories/magazine/the-flavor-of-smog/"
+  },
+  {
+   "title": "NASA satellite reveals how much Saharan dust feeds Amazon's plants",
+   "publisher": "NASA Goddard",
+   "url": "https://www.nasa.gov/centers-and-facilities/goddard/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/"
+  },
+  {
+   "title": "Decades ago, the Donora smog disaster exposed the perils of dirty air",
+   "publisher": "National Geographic",
+   "url": "https://www.nationalgeographic.com/history/article/decades-ago-donora-smog-disaster-exposed-perils-dirty-air"
+  },
+  {
+   "title": "Why did a 1542 Spanish voyage refer to San Pedro Bay as the Bay of the Smoke?",
+   "publisher": "PBS SoCal, Lost LA",
+   "url": "https://pbssocal.org/lost-la/why-did-a-1542-spanish-voyage-refer-to-san-pedro-bay-as-the-bay-of-the-smoke"
+  },
+  {
+   "title": "Do the paintings of Turner and Monet record 19th-century air pollution?",
+   "publisher": "Albright and Huybers, Proceedings of the National Academy of Sciences",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9963082"
+  }
+ ]
+}

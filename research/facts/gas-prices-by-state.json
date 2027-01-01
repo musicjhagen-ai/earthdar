@@ -1,0 +1,164 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://afdc.energy.gov/data/10641",
+   "find": [
+    "1.245",
+    "3.266",
+    "3.644",
+    "2.17",
+    "4.094",
+    "federal and state taxes"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.epa.gov/gasoline-standards/reformulated-gasoline",
+   "find": [
+    "25 percent",
+    "California",
+    "Phase 3",
+    "statewide"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.eia.gov/outlooks/steo/special/pdf/2006_hurricanes.pdf",
+   "find": [
+    "27 percent",
+    "2004",
+    "Gulf of Mexico"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.epa.gov/gasoline-standards/gasoline-reid-vapor-pressure",
+   "find": [
+    "summer",
+    "evaporative",
+    "June 1 to September 15"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.eia.gov/outlooks/steo/special/pdf/2006_hurricanes.pdf",
+   "find": [
+    "nearly 2 million barrels per day",
+    "4.9 million",
+    "September 22-25",
+    "October 10",
+    "29 percent"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.energy.gov/ceser/articles/extreme-cold-winter-weather-hub-situation-update-3",
+   "find": [
+    "February 18",
+    "20%",
+    "Texas Gulf Coast",
+    "refinery shutdowns"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.epa.gov/gasoline-standards/gasoline-reid-vapor-pressure",
+   "find": [
+    "9.0 pounds",
+    "7.8",
+    "June 1",
+    "smog"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.heinzhistorycenter.org/blog/was-the-worlds-first-gas-station-in-pittsburgh-its-complicated/",
+   "find": [
+    "December 1, 1913",
+    "13 bowser","cantilevered","road maps",
+    "Murwin",
+    "Dauler",
+    "1908"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.fordlibrarymuseum.gov/sites/default/files/pdf_documents/library/document/0067/7797944.pdf",
+   "find": [
+    "36 gallons",
+    "125.1 million",
+    "50 gallons",
+    "Post"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2529165/",
+   "find": [
+    "1949",
+    "leaded gasoline",
+    "factor of two",
+    "coal burning"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.osti.gov/servlets/purl/1826279",
+   "find": [
+    "cold start",
+    "twice as much fuel",
+    "idle"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.osti.gov/servlets/purl/1826279",
+   "find": [
+    "rooftop cargo box",
+    "2%",
+    "8%",
+    "10%",
+    "25%"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.oregon.gov/osfm/education/pages/self-serve-gasoline.aspx",
+   "find": [
+    "1951",
+    "2023",
+    "attendant"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.energy.gov/sites/default/files/2021/02/f82/TLP-WHITE_DOE%20Situation%20Update_Cold%20%20Winter%20Weather_%231.pdf",
+   "find": [
+    "Houston Ship Channel",
+    "13 vessels",
+    "18 ships",
+    "February 16"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident",
+   "find": [
+    "May 7",
+    "Darkside",
+    "May 10",
+    "May 13"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://afdc.energy.gov/data/10641",
+   "find": [
+    "0.268",
+    "3.29104",
+    "2023"
+   ]
+  }
+ ]
+}

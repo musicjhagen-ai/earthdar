@@ -1,0 +1,132 @@
+{
+ "headline": "Where slopes give way, and the giant landslides of the past",
+ "about": "This map ranks the land of the whole world by how likely a landslide is, in 10 classes from low hazard to high. The color bar in the legend shows the scale. The ranking weighs steep slopes, rainfall, soils and earthquakes, and it comes from the Global Landslide Hazard Distribution of NASA’s Socioeconomic Data and Applications Center, shown through NASA GIBS.\n\nThis is a picture of long-term hazard and not a warning, so it does not change from one day to the next, and there is nothing to click for details. The detail also stops at a fairly coarse level when you zoom in. A pale area on the map does not mean that a slope is safe, because a single road cut or a hillside above a house can fail in a place that the map shows as low. A bright area does not mean that a landslide will happen soon. If your local officials tell you to leave, please follow them.",
+ "sections": [
+  {
+   "title": "What sets a slope moving",
+   "text": "The US Geological Survey describes a landslide as a mass of rock, debris or earth moving down a slope. Almost every landslide has more than one cause. Gravity pulls the material down, and the slope holds until the forces pulling it down become greater than the strength of the ground. Rain, melting snow, a change in the level of the water, streams that cut away the base of a slope, groundwater, earthquakes, volcanic activity and human disturbance can all push a slope past that point. Earthquakes can also set off landslides under the sea.\n\nThe largest slides can move a remarkable amount of ground. The table lists five from the twentieth century, and four of them blocked a river.",
+   "table": {
+    "head": [
+     "Year",
+     "Place",
+     "Volume",
+     "What happened"
+    ],
+    "rows": [
+     [
+      "1911",
+      "Usoy, Tajikistan",
+      "0.48 cu mi (2.0 km³)",
+      "Lake Sarez formed"
+     ],
+     [
+      "1933",
+      "Deixi, China",
+      "Over 0.04 cu mi (0.15 km³)",
+      "Dammed the Min River"
+     ],
+     [
+      "1963",
+      "Vaiont, Italy",
+      "0.06 cu mi (0.25 km³)",
+      "Wave over a dam"
+     ],
+     [
+      "1974",
+      "Mayunmarca, Peru",
+      "0.38 cu mi (1.6 km³)",
+      "Dammed the Mantaro River"
+     ],
+     [
+      "1986",
+      "Bairaman, New Guinea",
+      "0.05 cu mi (0.2 km³)",
+      "Dammed a river"
+     ]
+    ],
+    "note": "Catastrophic landslides of the 20th century, US Geological Survey."
+   }
+  },
+  {
+   "title": "A mountain falls and a lake appears",
+   "text": "On June 23, 1925, at about 4 p.m., part of a mountainside in the Gros Ventre Range in Wyoming collapsed. An estimated 50 million cubic yards of rock and debris fell 2,100 feet into the valley, buried the valley floor under more than 200 feet of debris, and dammed the river to form Lower Slide Lake. Rain and melting snow in a very wet spring had soaked the weak layers of rock on the slope. Nobody was killed.\n\nOn May 18, 1927, the river, swollen with snowmelt, broke through the dam. The flood destroyed the town of Kelly, 4 miles downstream, and six people died. The lesson was put to use in 1959, when an earthquake caused the Madison Slide, and engineers built a spillway to lower the lake that formed behind it, which avoided a second flood like the one at Kelly."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about landslides, from the mountains to the sea",
+  "items": [
+   [
+    "A landslide once sent a wave up a mountain 1,719 feet high.",
+    "On July 9, 1958, an earthquake shook a rock avalanche into Lituya Bay in Alaska. The splash ran up the opposite shore to 1,719 feet (524 meters), and a 98-foot (30-meter) wave sank two fishing boats."
+   ],
+   [
+    "The largest landslide on land in recorded history came from a volcano.",
+    "The 1980 eruption of Mount St. Helens sent 0.67 cubic miles (2.8 cubic kilometers) of material 14 miles down a river valley, at speeds of 70 to 150 miles per hour. It was an average of 150 feet deep."
+   ],
+   [
+    "The same peak buried a village in 1962 and a town in 1970.",
+    "Debris from Nevado Huascaran in Peru killed 4,000 to 5,000 people in 1962. In 1970 an earthquake set off a second avalanche that reached an average speed of 174 miles per hour and killed about 18,000 people."
+   ],
+   [
+    "A hillside burned by fire collapsed onto a California town in 2018.",
+    "On January 9, heavy rain fell on hillsides above Montecito that the Thomas Fire had burned, and debris flows killed 23 people and damaged more than 400 homes."
+   ],
+   [
+    "Scientists think the Canary Islands have had giant landslides before.",
+    "USGS research finds at least five massive volcano landslides there in the past. A similar one could send a tsunami across the Atlantic, and it might reach the eastern coast of North America."
+   ],
+   [
+    "A volcano’s mud flow killed more than 20,000 people in one city.",
+    "In 1985 the eruption of Nevado del Ruiz in Colombia sent flows down the valley of the Lagunillas River into the city of Armero. The death toll was far higher than it had to be, since hazard warnings did not reach the residents."
+   ],
+   [
+    "Rain near Rio de Janeiro killed 1,000 people in 1966 and 1,700 in 1967.",
+    "Heavy rain set off slides, avalanches and mudflows in the mountains of Brazil, and the deaths include those from the floods that came with them."
+   ],
+   [
+    "Hurricane Mitch dropped rain at 4 inches an hour in 1998.",
+    "Landslides and floods killed about 10,000 people in Central America, and nobody can say how many deaths came from each. Debris flows ran from the Casitas volcano in Nicaragua."
+   ],
+   [
+    "A slide in Utah cost 600 million dollars and killed nobody.",
+    "In 1983 melting snow and heavy rain loosened a hillside at Thistle. It dammed the Spanish Fork River, flooded the town and cut a railroad and highways."
+   ],
+   [
+    "About 25 to 50 people a year die from landslides in the United States.",
+    "Worldwide the number is in the thousands. Most of the deaths come from rock falls, debris flows and volcanic mudflows called lahars."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "What is a landslide and what causes one?",
+   "publisher": "US Geological Survey",
+   "url": "https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one"
+  },
+  {
+   "title": "What was the largest landslide in the United States? In the world?",
+   "publisher": "US Geological Survey",
+   "url": "https://www.usgs.gov/faqs/what-was-largest-landslide-united-states-world"
+  },
+  {
+   "title": "How do landslides cause tsunamis?",
+   "publisher": "US Geological Survey",
+   "url": "https://www.usgs.gov/faqs/how-do-landslides-cause-tsunamis"
+  },
+  {
+   "title": "How many deaths result from landslides each year?",
+   "publisher": "US Geological Survey",
+   "url": "https://www.usgs.gov/faqs/how-many-deaths-result-landslides-each-year"
+  },
+  {
+   "title": "Catastrophic landslides of the 20th century, worldwide",
+   "publisher": "US Geological Survey",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide"
+  },
+  {
+   "title": "Remembering the Gros Ventre Slide of 1925",
+   "publisher": "Yellowstone Volcano Observatory, US Geological Survey",
+   "url": "https://www.usgs.gov/observatories/yvo/news/remembering-gros-ventre-slide-1925"
+  }
+ ]
+}

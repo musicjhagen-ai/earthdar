@@ -1,0 +1,20 @@
+{ "claims": [
+ { "for": "climate", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["wet season", "October", "April", "September"] },
+ { "for": "climate", "url": "https://www.bom.gov.au/climate/maps/averages/climate-classification/", "find": ["Desert", "Grassland", "no cold or polar zones"] },
+ { "for": "climate", "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_PRCP.csv", "find": ["perthmetro", "723.4", "142.3", "19.1"] },
+ { "for": "climate", "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_TMAX.csv", "find": ["perthmetro", "31.2", "18.5"] },
+ { "for": "history 1", "url": "https://www.slq.qld.gov.au/blog/inclement-wragge-pioneer-weather-forecaster", "find": ["1887", "Chief Weather Bureau", "July 1903", "politicians"] },
+ { "for": "history 1", "url": "https://media.bom.gov.au/social/blog/875/how-do-tropical-cyclones-get-their-names", "find": ["Wragge", "1964", "Bessie", "6 January 1964"] },
+ { "for": "history 2", "url": "https://science.nasa.gov/earth/earth-observatory/rare-filling-of-kati-thanda-lake-eyre-145076", "find": ["15 meters", "1974", "1950", "few times per century", "2019"] },
+ { "for": "fact 1", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["Fremantle Doctor", "southwesterly", "Darling Scarp", "easterly"] },
+ { "for": "fact 2", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["1000 km", "Burketown", "Normanton", "ten roll clouds"] },
+ { "for": "fact 3", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["Hector", "Tiwi Islands", "20 km", "50 mm"] },
+ { "for": "fact 4", "url": "https://www.frogid.net.au/frogs/cyclorana-platycephala", "find": ["cocoon", "years", "arid woodland", "after heavy rain"] },
+ { "for": "fact 5", "url": "https://www.nationalparks.nsw.gov.au/plants-and-animals/sturts-desert-pea", "find": ["floral emblem", "South Australia", "June to March", "seasonal rains"] },
+ { "for": "fact 5", "url": "https://www.atnf.csiro.au/daily-picture/2021/08/30/wildflowers-at-the-mro/", "find": ["ephemeral", "heavy rain"] },
+ { "for": "fact 6", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["southerly buster", "29 knots", "three hours", "mountain ranges"] },
+ { "for": "fact 7", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["change day", "Southern Ocean", "15", "late spring to early autumn"] },
+ { "for": "fact 8", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["Bridgewater Jerry", "Derwent", "Jordan Valley"] },
+ { "for": "fact 9", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["Gulf lines", "dry season", "Top End", "thunderstorms"] },
+ { "for": "fact 10", "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/", "find": ["west coast trough", "4", "northeasterly", "hottest temperatures"] }
+] }

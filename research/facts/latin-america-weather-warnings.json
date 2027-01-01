@@ -1,0 +1,180 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf",
+   "find": [
+    "Beryl",
+    "2 July",
+    "earliest",
+    "Grenada",
+    "Saint Vincent"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf",
+   "find": [
+    "driest year on record in 2023",
+    "hottest May on record",
+    "17 consecutive years",
+    "coldest May since 1950"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf",
+   "find": [
+    "34.7",
+    "Tepache",
+    "52.0",
+    "41.8",
+    "37.3",
+    "Tingo de Ponaza"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.nhc.noaa.gov/outreach/history/",
+   "find": [
+    "Gilbert",
+    "Jamaica",
+    "1951",
+    "888 millibars",
+    "Wilma in 2005"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.nhc.noaa.gov/outreach/history/",
+   "find": [
+    "Mitch",
+    "905 mb",
+    "9,000 deaths",
+    "El Salvador",
+    "Honduras"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.history.com/news/hurricane-tracking-forecasting-advances",
+   "find": [
+    "September 11, 1875",
+    "Viñes",
+    "harbormaster",
+    "northeastern Cuba"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/vines-y-martorell-benito-1837-1893",
+   "find": [
+    "Belén",
+    "Havana",
+    "11 September 1875"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.fws.gov/initiative/pollinators/monarchs",
+   "find": [
+    "Canada",
+    "central Mexico",
+    "millions of monarchs"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://journeynorth.org/monarchs",
+   "find": [
+    "day length",
+    "temperature",
+    "Mexico"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.csmonitor.com/Environment/2015/1030/Why-are-lush-carpets-of-flowers-thriving-in-the-driest-place-on-earth",
+   "find": [
+    "200 plant species",
+    "mallow",
+    "five to seven years",
+    "two decades"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.nhc.noaa.gov/outreach/history/",
+   "find": [
+    "Jeanne",
+    "Hispaniola",
+    "over 3000 people",
+    "Vieques",
+    "36 hours"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.livescience.com/37820-lluvia-de-peces-fish-rain.html",
+   "find": [
+    "Yoro",
+    "100 years",
+    "May or June",
+    "waterspouts",
+    "not indigenous"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf",
+   "find": [
+    "134 deaths",
+    "6,500 homes",
+    "2 February",
+    "35"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.nesdis.noaa.gov/news/hurricanes-cyclones-and-typhoons-whats-name",
+   "find": [
+    "Greater Antilles",
+    "storm deity",
+    "Mayan god of wind",
+    "Spanish explorers"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf",
+   "find": [
+    "El Calafate",
+    "Rio Gallegos",
+    "Rio Grande",
+    "coldest June on record",
+    "coldest May on record"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://science.nasa.gov/earth/earth-observatory/quelccaya-ice-cap-then-and-now-152124",
+   "find": [
+    "58 square kilometers",
+    "40 square kilometers",
+    "1,800 years",
+    "end of the 21st century"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.audubon.org/magazine/galapagos-penguin",
+   "find": [
+    "smack on the equator",
+    "Cromwell Current",
+    "two or three times a year",
+    "strong El Niño events",
+    "stop breeding"
+   ]
+  }
+ ]
+}

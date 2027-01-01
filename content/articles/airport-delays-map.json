@@ -1,0 +1,139 @@
+{
+ "headline": "Why weather stops airplanes, from fog to ice to jet streams",
+ "about": "This map shows which US airports have a traffic problem right now, using the status that the Federal Aviation Administration posts for its air traffic system. A red dot is a ground stop, when planes bound for that airport are held at their departure airports. An orange dot is a ground delay program, which spaces out departures to match what the runways can handle. An amber dot is an ordinary delay, and a gray dot is a closure. Closures are hidden until you turn them on, since some last for months.\n\nClick a dot to read the reason the FAA gives and the average delay, and turn on the weather radar and warnings to see the cause for yourself. A delay at one airport often starts somewhere else, because a storm over a big hub can push late planes across the whole country. The map updates every two minutes, and the airline is the best source for your own flight.",
+ "sections": [
+  {
+   "title": "Fog, snow and ice",
+   "text": "Weather slows airports in different ways, and the cure is different for each one. At San Francisco the trouble is a layer of low cloud called marine stratus. It sits over the approach to the airport, and when it does, controllers can’t use both of the closely spaced parallel runways at once for independent landings. Delay programs then cut the number of arrivals to match what the airport can handle.\n\nIn cold weather the problem is ice. A thin coating of snow or frost on a wing can disturb the airflow enough to spoil takeoff, so airliners are sprayed before departure. The protection wears off at a rate that depends on the fluid and the weather, which is why pilots carry tables of holdover times. The numbers below are samples from NASA’s guide, which it says are not to be used for flight planning.",
+   "table": {
+    "head": [
+     "Fluid",
+     "Weather",
+     "Holdover"
+    ],
+    "rows": [
+     [
+      "Type I (thin)",
+      "Frost, 27°F (-3°C) or warmer",
+      "45 minutes"
+     ],
+     [
+      "Type IV (thickened)",
+      "Frost, 27°F (-3°C) or warmer",
+      "12 hours"
+     ],
+     [
+      "Type IV (thickened)",
+      "Freezing fog, 27°F (-3°C) or warmer",
+      "1 to 2¼ hours"
+     ]
+    ],
+    "note": "NASA Glenn Research Center, Aircraft Icing Handbook, sample holdover times."
+   }
+  },
+  {
+   "title": "The storm that got a name",
+   "text": "On June 24, 1975, an Eastern Airlines jet crashed on its approach to Kennedy Airport in New York, killing 113 people. Ted Fujita of the University of Chicago studied the accident and came to believe that a small, violent downdraft from a thunderstorm had pushed the plane into the ground. He later called this kind of downdraft a microburst.\n\nMost pilots had never heard of the idea, and Fujita’s work led to a generation of research and new radar at airports. The last major US airline accident blamed on wind shear was in 1995."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about weather and airplanes",
+  "items": [
+   [
+    "A storm over the Atlantic helped a jumbo jet fly from New York to London in 4 hours 56 minutes.",
+    "On February 9, 2020, British Airways flight 112 rode winds of more than 200 miles an hour (320 km/h) in the jet stream. Its usual time for the trip is about 6 hours 13 minutes, and the old subsonic record was 5 hours 13 minutes."
+   ],
+   [
+    "A little snow on a wing once sent a jet off the end of a runway in Sweden.",
+    "In 1988 a few minor deposits of snow on the top of each wing disturbed the airflow, and the plane could not lift off at its normal speed. The takeoff was aborted and the aircraft ran off the end of the runway."
+   ],
+   [
+    "Britain once burned gasoline along its runways to lift the fog.",
+    "The system was called FIDO. In 1942 Winston Churchill ordered a search for a way to clear fog from airfields, and pipes and burners along the runways burned up to 120,000 gallons (456,000 liters) an hour. Between 1943 and 1945, 2,500 aircraft landed safely in fog."
+   ],
+   [
+    "Planes are about four times as likely to hit birds during migration.",
+    "Cornell researchers used weather radar to find when birds were moving over New York’s three big airports. In periods of very heavy migration, the risk of a damaging strike rose by as much as 400 to 700 percent."
+   ],
+   [
+    "Most birds that hit airplanes are migrants.",
+    "In the same six-year study of Kennedy, Newark and LaGuardia, 90 percent of the strikes involved a migratory species. Canada geese posed the greatest risk of damage, and the American robin was in the most strikes."
+   ],
+   [
+    "Scientists found microbursts by chasing them with radar.",
+    "In 1978 a project called NIMROD combined portable Doppler radars from NCAR with another radar and detected about 50 microbursts. Two later projects, JAWS and CLAWS, identified more than 180."
+   ],
+   [
+    "A jumbo jet flew into volcanic ash and lost all four engines.",
+    "On June 24, 1982, a Boeing 747 flew into ash from Mount Galunggung in Indonesia at about 37,000 feet (11,300 m). The ash melted in the engines and hardened again on the turbine blades. The engines came back to life as the plane glided down, and it reached Jakarta."
+   ],
+   [
+    "A blizzard at Denver delayed travelers far from Colorado.",
+    "A blizzard on December 20 and 21, 2006, left as much as 44 inches (112 cm) of snow in some places. Because Denver is a hub for some airlines, stranded passengers piled up in other cities as well."
+   ],
+   [
+    "When Iceland’s Eyjafjallajökull erupted in 2010, airlines lost about £130 million a day.",
+    "The ash plume rose more than 5 miles (9 km). Ash can melt inside a jet engine and harden again, and it is electric enough to make metal parts glow with St. Elmo’s fire. Air travel in Europe was disrupted for almost a month."
+   ],
+   [
+    "Fog stopped the Berlin Airlift in 1948.",
+    "On November 28, fog spread from Finland to Italy and closed nearly every airport in northern Europe for 100 hours. The airlift came to a complete halt on November 29, with Berlin’s coal down to about two weeks of supply."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Forecast aids to lessen the impact of marine stratus on San Francisco International Airport",
+   "publisher": "MIT Lincoln Laboratory",
+   "url": "https://www.ll.mit.edu/r-d/publications/forecast-aids-lessen-impact-marine-stratus-san-francisco-international-airport"
+  },
+  {
+   "title": "Aircraft Icing Handbook: ground icing",
+   "publisher": "NASA Glenn Research Center",
+   "url": "https://aircrafticing.grc.nasa.gov/2_5_2_1.html"
+  },
+  {
+   "title": "Tornadoes, microbursts, and silver linings",
+   "publisher": "NCAR and UCAR",
+   "url": "https://news.ucar.edu/11336/tornadoes-microbursts-and-silver-linings"
+  },
+  {
+   "title": "New Subsonic Flight Record for New York to London Trip",
+   "publisher": "The Weather Channel",
+   "year": 2020,
+   "url": "https://weather.com/news/news/2020-02-09-jet-stream-north-atlantic-flights-record-time"
+  },
+  {
+   "title": "Planes four times as likely to hit birds during migrations",
+   "publisher": "Cornell University",
+   "year": 2021,
+   "url": "https://cals.cornell.edu/news/2021/08/planes-four-times-likely-hit-birds-during-migrations"
+  },
+  {
+   "title": "Snowstorms in Colorado",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/snowstorms-in-colorado-17808"
+  },
+  {
+   "title": "Fog dispersal (FIDO)",
+   "publisher": "Royal Air Force Museum",
+   "url": "https://rafmuseum.org.uk/research/archive-exhibitions/worth-a-thousand-words-air-diagrams/fog-dispersal"
+  },
+  {
+   "title": "June 24, 1982: The Jakarta Incident",
+   "publisher": "Scientific American",
+   "url": "https://www.scientificamerican.com/blog/history-of-geology/june-24-1982-the-jakarta-incident/"
+  },
+  {
+   "title": "Eyjafjallajökull 2010: how the Icelandic volcano eruption closed European skies",
+   "publisher": "NCAS, National Centre for Atmospheric Science",
+   "url": "https://ncas.ac.uk/?p=1406"
+  },
+  {
+   "title": "General Winter joins the airlift",
+   "publisher": "European Aviation History",
+   "year": 2024,
+   "url": "https://europeanaviationhistory.blogspot.com/2024/07/general-winter-joins-airlift.html"
+  }
+ ]
+}

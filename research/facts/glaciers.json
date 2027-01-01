@@ -1,0 +1,179 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+   "find": [
+    "firn",
+    "two-thirds",
+    "hundred years",
+    "99 percent"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+   "find": [
+    "14 million",
+    "1.7 million",
+    "656,000",
+    "700,000",
+    "270,000"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/faqs/what-a-glacier",
+   "find": [
+    "Petermann",
+    "1,295"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://science.nasa.gov/earth/earth-observatory/okjokull-remembered-145439",
+   "find": [
+    "38 square kilometers",
+    "1901"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+   "find": [
+    "20,000 years ago",
+    "Laurentide",
+    "Great Lakes",
+    "basins"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://science.nasa.gov/earth/earth-observatory/okjokull-remembered-145439",
+   "find": [
+    "Okjökull",
+    "2014",
+    "3 square kilometers",
+    "1978"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://science.nasa.gov/missions/landsat/tribute-to-a-glacier-that-is-no-more",
+   "find": [
+    "18 August 2019",
+    "memorial",
+    "Okjökull"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+   "find": [
+    "fist",
+    "crystals"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://arctic.noaa.gov/report-card/report-card-2021/glacier-and-permafrost-hazards/",
+   "find": [
+    "10-100 times faster",
+    "Svalbard",
+    "impassable"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://nsidc.org/learn/ask-scientist/what-are-glacial-lakes",
+   "find": [
+    "53 percent",
+    "1990",
+    "2018",
+    "50,000",
+    "Huaraz"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://nsidc.org/learn/ask-scientist/what-are-glacial-lakes",
+   "find": [
+    "Colonia",
+    "eight hours",
+    "alarm"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://arctic.noaa.gov/report-card/report-card-2021/glacier-and-permafrost-hazards/",
+   "find": [
+    "Iceland",
+    "Vatnajökull",
+    "warning system"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://pubs.usgs.gov/of/2004/1216/text.html",
+   "find": [
+    "Glacier Table",
+    "pedestal",
+    "rock"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+   "find": [
+    "7.4 m",
+    "80 percent",
+    "60 m",
+    "Greenland"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+   "find": [
+    "80 kilometers",
+    "50 miles",
+    "bergy bits",
+    "growlers"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.nps.gov/wrst/learn/upload/Hotaling-et-al-_2020_Rolling-stones-gather-moss-movement-and-longevity-508.pdf",
+   "find": [
+    "Root Glacier",
+    "2.5",
+    "herd-like",
+    "wind",
+    "slope"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://science.nasa.gov/earth/earth-observatory/blood-falls-antarcticas-dry-valleys-35535/",
+   "find": [
+    "Taylor",
+    "iron-containing",
+    "ferrous",
+    "several million years",
+    "saltwater lake"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://science.nasa.gov/earth/earth-observatory/how-glaciers-turn-lakes-turquoise-145055/",
+   "find": [
+    "bulldozers",
+    "pulverizing",
+    "Pukaki",
+    "Tekapo",
+    "purples",
+    "indigos"
+   ]
+  }
+ ]
+}

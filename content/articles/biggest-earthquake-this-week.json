@@ -1,0 +1,148 @@
+{
+ "headline": "The biggest earthquakes this week, and how big is big",
+ "about": "This page lists the ten biggest earthquakes of the last seven days, with the largest at the top. The list comes from the U.S. Geological Survey, and each quake shows its place, its depth, the time it happened and whether a tsunami message went out. The map beside the list marks each one, so you can see which edge of the Earth’s plates it belongs to.\n\nThe number next to each quake is its magnitude. A small step on the scale hides a large difference in strength, so the quake at the top of the list can be many times stronger than the one just below it, even when the two numbers look close. A quiet week may have a magnitude 5 at the top, and a busy one may have a 7. Both are normal.\n\nThe list is complete only for quakes of about magnitude 4.5 and larger, because smaller ones go unnoticed in many parts of the world. A magnitude is also reviewed for hours or days after a quake, so the first number can change by a few tenths. Size does not tell you how much damage a quake did. A deep one far from any town can be harmless, and a smaller shallow one under a city can be serious.\n\nIf you feel long or strong shaking near the coast, move to high ground right away and follow what your local officials say.",
+ "sections": [
+  {
+   "title": "How often each size happens",
+   "text": "Small earthquakes are extremely common and large ones are rare. Across the whole Earth, averaged over more than a century, there is about one magnitude 8 or larger every year, and several hundred thousand quakes that are too small for anyone to feel. The table shows the usual number for each size.\n\nThe counts for the smallest sizes are estimates, because most tiny quakes are never recorded. The number that instruments pick up has grown as more of them have been installed, while the number of large quakes has stayed about the same.",
+   "table": {
+    "head": [
+     "Magnitude",
+     "Called",
+     "Per year"
+    ],
+    "rows": [
+     [
+      "8 and higher",
+      "Great",
+      "About 1"
+     ],
+     [
+      "7 to 7.9",
+      "Major",
+      "About 18"
+     ],
+     [
+      "6 to 6.9",
+      "Strong",
+      "About 120"
+     ],
+     [
+      "5 to 5.9",
+      "Moderate",
+      "About 800"
+     ],
+     [
+      "4 to 4.9",
+      "Light",
+      "About 6,200"
+     ],
+     [
+      "3 to 3.9",
+      "Minor",
+      "About 49,000"
+     ]
+    ],
+    "note": "Yearly averages since 1900 from U.S. Geological Survey counts, as listed by the British Geological Survey. Other tallies put the major quakes a little lower, near 15 a year."
+   }
+  },
+  {
+   "title": "The biggest ones on record",
+   "text": "The scale we use today began in 1935, when the Caltech seismologist Charles Richter published a way to compare earthquakes from their seismograph records. The 1933 Long Beach earthquake, rated 6.4 on the new scale, made him well known across the United States.\n\nThe largest earthquake ever measured struck southern Chile in May 1960 and was rated magnitude 9.5. The fault broke along more than 600 miles (1,000 km) of coast. An Alaska earthquake in 1964 reached 9.2, and the Chile quake still ranks above it. The 1960 quake also sent a tsunami across the Pacific, from Hawaii to Japan and Alaska, and giant landslides buried villages and towns inland."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about earthquakes",
+  "items": [
+   [
+    "The word magnitude came from the stars.",
+    "Charles Richter borrowed it from astronomy, where a star’s brightness is called its magnitude. He set magnitude 0 at about the smallest quake that could be recorded at the surface under ordinary conditions."
+   ],
+   [
+    "Richter never called it the Richter scale.",
+    "A Berkeley seismologist, Perry Byerly, told a reporter to use that name, and it stuck. Richter always said it should also carry the name of his colleague Beno Gutenberg, who suggested the logarithmic plot that made the scale work."
+   ],
+   [
+    "Before Richter, shaking was rated by what people saw.",
+    "The older Mercalli scale ran from I to XII and depended on human observation. Richter and his Caltech colleagues wanted a measure that came from instruments, so that one quake could be compared with another."
+   ],
+   [
+    "A Danish scientist found the Earth’s inner core in 1936.",
+    "Inge Lehmann saw that waves from a 1929 New Zealand earthquake turned up where a single molten core should have hidden them. She explained it with a solid inner core inside a liquid outer one, and kept her records on cards in oatmeal boxes. She lived to be 104."
+   ],
+   [
+    "The 1960 Chile earthquake made the whole planet ring for days.",
+    "A Berkeley seismology blog says the Earth rang like a bell for several days afterward, and that the quake slightly changed the planet’s rotation, shortening the day by a few milliseconds."
+   ],
+   [
+    "Strange lights have been reported before and during earthquakes.",
+    "A review of 65 well-documented cases since 1600 found that about 85 percent happened on or near rift zones, where the crust is pulling apart. The cause is still unknown, and one of the authors says using the lights to forecast quakes is only a hope."
+   ],
+   [
+    "An earthquake detector was built in China about 132 AD.",
+    "Zhang Heng, who lived from 78 to 139 AD, described the earliest seismoscope known. Waves moved a pendulum inside, which opened the jaws of the dragon facing the quake, and a ball dropped into the mouth of a toad below to show the direction."
+   ],
+   [
+    "An earthquake created Reelfoot Lake in Tennessee.",
+    "During the quake of February 7, 1812, the ground near the Reelfoot scarp dropped by 5 to 20 feet (1.5 to 6 meters), and the low ground filled with water."
+   ],
+   [
+    "The Mississippi River seemed to run backward for a while.",
+    "The shaking set off waves in the water, called seiches, that made the current look as if it flowed upstream in places. High banks collapsed, and whole islands in the river disappeared."
+   ],
+   [
+    "A holiday made the Lisbon earthquake of 1755 even deadlier.",
+    "It struck on November 1, All Saints Day, when many people were in churches that collapsed. Fires then swept the city, and a 20-foot (6-meter) tsunami rushed ashore. Estimates of the dead run from 10,000 to 50,000."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "How many earthquakes are there each year? (FAQ)",
+   "publisher": "British Geological Survey",
+   "url": "https://earthquakes.bgs.ac.uk/education/faqs/faq18.html"
+  },
+  {
+   "title": "Origins of the Richter scale",
+   "publisher": "History.com",
+   "url": "https://www.history.com/news/richter-scale-origins-earthquakes-california"
+  },
+  {
+   "title": "Charles Richter",
+   "publisher": "Linda Hall Library",
+   "url": "https://www.lindahall.org/charles-richter/"
+  },
+  {
+   "title": "Today in earthquake history: Chile 1960",
+   "publisher": "Berkeley Seismology Lab",
+   "year": 2015,
+   "url": "https://seismo.berkeley.edu/blog/2015/05/22/today-in-earthquake-history-chile-1960.html"
+  },
+  {
+   "title": "March 29, 1936: Notes on Earth’s inner core",
+   "publisher": "EARTH Magazine",
+   "url": "https://www.earthmagazine.org/article/march-29-1936-notes-earths-inner-core/"
+  },
+  {
+   "title": "Earthquake lights linked to rift zones",
+   "publisher": "ScienceDaily",
+   "year": 2014,
+   "url": "https://www.sciencedaily.com/releases/2014/01/140102133217.htm"
+  },
+  {
+   "title": "Summary of the 1811-1812 New Madrid earthquakes sequence",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/science/summary-1811-1812-new-madrid-earthquakes-sequence"
+  },
+  {
+   "title": "Model of the Zhang Heng seismoscope",
+   "publisher": "Science Museum Group",
+   "url": "https://collection.sciencemuseumgroup.org.uk/objects/co54055/model-of-the-zhang-heng-seismoscope-seismoscope"
+  },
+  {
+   "title": "Earthquake takes heavy toll on Lisbon",
+   "publisher": "History.com",
+   "url": "https://www.history.com/this-day-in-history/november-1/earthquake-takes-heavy-toll-on-lisbon"
+  }
+ ]
+}

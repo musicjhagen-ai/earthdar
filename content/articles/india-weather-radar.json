@@ -1,0 +1,246 @@
+{
+ "headline": "India's monsoon rain, from Cherrapunji to Chennai",
+ "about": "The radar pictures of India are not published as an open map feed, so this map cannot show true radar. It shows a rain estimate worked out from satellite pictures instead, with the last two hours of rain and a forecast of the next half hour. Click any place to see its own forecast. Shaded areas on top of the rain are official alerts from India's national alert system, running from blue for a minor alert to red for an extreme one.\n\nA satellite looks down at the tops of the clouds and guesses how hard it is raining underneath. That works well for seeing where a big band of rain is and which way it is heading. It is less good at telling you how many inches fall on your own street, and a small, heavy shower can be missed or made to look weaker than it is. The monsoon brings large, slow-moving areas of rain, which suit this kind of map, while a storm that has just formed is harder to catch.\n\nThe forecast at the end of the animation carries the recent motion of the rain forward. Treat it as a good guess that gets weaker the further ahead you look. If an alert covers your area, please follow the advice of the local officials and the India Meteorological Department.",
+ "sections": [
+  {
+   "title": "The monsoon and where it rains",
+   "text": "India's year is built around the summer monsoon, a change in the winds that carries moist air in from the sea. The table shows how differently four places feel it. Mumbai is almost dry until the end of May, and then its rain arrives in a rush between early June and mid September. Delhi gets most of its rain in July and August, and far less than the coast. A full year brings Mumbai about 99 inches (2,502 mm) of rain and Delhi only about 27.5 inches (699 mm). Chennai is different, with its wettest months in October, November and December.\n\nThe wettest of the four by far is Cherrapunji, in the hills of Meghalaya in the northeast. June and July each bring more than 100 inches there, and its winter is far drier, with less than an inch in both December and January.",
+   "table": {
+    "head": [
+     "Month",
+     "Cherrapunji",
+     "Mumbai",
+     "Chennai",
+     "Delhi"
+    ],
+    "rows": [
+     [
+      "Jan",
+      "0.6 (16)",
+      "0.0 (0)",
+      "0.6 (16)",
+      "0.8 (20)"
+     ],
+     [
+      "Feb",
+      "2.1 (54)",
+      "0.0 (0)",
+      "0.2 (6)",
+      "0.8 (20)"
+     ],
+     [
+      "Mar",
+      "14 (364)",
+      "0.0 (0)",
+      "0.1 (2)",
+      "0.6 (15)"
+     ],
+     [
+      "Apr",
+      "31 (792)",
+      "0.0 (0)",
+      "0.6 (14)",
+      "0.3 (8)"
+     ],
+     [
+      "May",
+      "51 (1,297)",
+      "0.3 (7)",
+      "1.7 (43)",
+      "1.1 (29)"
+     ],
+     [
+      "Jun",
+      "103 (2,608)",
+      "21 (526)",
+      "2.3 (59)",
+      "2.5 (63)"
+     ],
+     [
+      "Jul",
+      "105 (2,665)",
+      "36 (920)",
+      "4.0 (102)",
+      "7.6 (194)"
+     ],
+     [
+      "Aug",
+      "70 (1,769)",
+      "22 (561)",
+      "5.2 (133)",
+      "7.8 (197)"
+     ],
+     [
+      "Sep",
+      "43 (1,090)",
+      "15 (384)",
+      "5.8 (146)",
+      "4.7 (119)"
+     ],
+     [
+      "Oct",
+      "18 (461)",
+      "3.6 (91)",
+      "12 (300)",
+      "1.0 (27)"
+     ],
+     [
+      "Nov",
+      "1.9 (49)",
+      "0.4 (11)",
+      "15 (374)",
+      "0.1 (2)"
+     ],
+     [
+      "Dec",
+      "0.4 (10)",
+      "0.1 (2)",
+      "7.2 (182)",
+      "0.2 (6)"
+     ]
+    ],
+    "note": "Inches, with millimeters in parentheses. Averages for 1991 to 2020 at weather stations in each city (WMO climate normals). Mumbai is the Santacruz station, and Delhi is the Ridge station."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Cherrapunji holds the best-known rainfall records in the world. In July 1861 it received 366 inches (9,300 mm) in a single month, and across the twelve months from August 1860 to July 1861 it received more than 1,000 inches.\n\nMumbai's most famous downpour came on July 26, 2005, when about 37 inches (944 mm) of rain fell in a single day."
+  }
+ ],
+ "facts": {
+  "title": "10 monsoon facts about India",
+  "items": [
+   [
+    "Cherrapunji, one of the wettest places on Earth, runs short of water in winter.",
+    "When the monsoon ends the rain almost stops in Cherrapunji. The BBC reported in 2003 that trucks were carrying water up from the plains, and people blamed pollution and cutting down forests for less rain over the years."
+   ],
+   [
+    "Cherrapunji's real name is Sohra.",
+    "In 2007 Meghalaya changed the official name back to the one that the local Khasi people have always used. An elder there said that British officials could not pronounce it and turned it into Cherra."
+   ],
+   [
+    "Villagers in Meghalaya grow bridges from tree roots.",
+    "To cross rivers that swell in the rains, they weave roots into strong, living structures. The BBC described these living root bridges in 2022."
+   ],
+   [
+    "The monsoon feeds the Arabian Sea.",
+    "Strong summer monsoon winds bring nutrients up to the surface, and satellites saw the amount of chlorophyll, from tiny marine plants, rise by 350 percent between 1997 and 2003."
+   ],
+   [
+    "A mountain flower in Kerala blooms only once every 12 years.",
+    "The purple-blue neelakurinji carpets the hills of the Western Ghats, and it had bloomed only 15 times since it was first documented in 1838. It flowered in 2006 and again in 2018."
+   ],
+   [
+    "The Muthuvan people of Kerala count their ages in blooms.",
+    "Members of this tribe refer to their ages by the number of neelakurinji flowerings they have witnessed. The flower appears in Tamil poems that go back as far as the first century."
+   ],
+   [
+    "The first weather map may have been about the monsoon.",
+    "In 1686 the astronomer Edmond Halley charted the trade winds and the monsoons, and the chart is generally regarded as the first of its kind. He blamed the heat of the sun, and George Hadley corrected his explanation in 1735."
+   ],
+   [
+    "Trains on the Konkan coast slow down for the monsoon.",
+    "Konkan Railway runs along 460 miles (740 km) of a region known for heavy rain. In 2022 it sent out about 846 people to patrol the line, with watchmen at vulnerable places around the clock and speed restrictions there."
+   ],
+   [
+    "Frogs of the Western Ghats dance to find a mate.",
+    "In 2014 researchers described 14 new species of Micrixalus, or dancing frogs, that kick and dance. They breed only after the monsoon, when the water in their streams is moving fast."
+   ],
+   [
+    "The monsoon keeps a timetable.",
+    "Normally it reaches Kerala by June 1 and covers the whole country by July 8. India's weather department says it starts to retreat from the northwest around September 17 and is gone by October 15."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "WMO climate normals 1991 to 2020: Cherrapunji",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/CHERRAPUNJEE_42515.csv"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020: Mumbai Santacruz",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/MUMBAI_SANTACRUZ_43003.csv"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020: Chennai Nungambakkam",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/CHENNAI_NUNGAMBAKKAM_43278.csv"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020: New Delhi Ridge",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/NEW_DELHI_RIDGE_42184.csv"
+  },
+  {
+   "title": "Greatest rainfall in one month",
+   "publisher": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/10000/greatest-monthly-rainfall"
+  },
+  {
+   "title": "Monsoon rainfall: Mumbai pages",
+   "publisher": "Tata Institute of Fundamental Research",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html"
+  },
+  {
+   "title": "World's wettest area dries up",
+   "publisher": "BBC News",
+   "year": 2003,
+   "url": "http://news.bbc.co.uk/2/hi/south_asia/2977169.stm"
+  },
+  {
+   "title": "Cherrapunjee gets new name: Sohra",
+   "publisher": "Hindustan Times",
+   "year": 2007,
+   "url": "https://www.hindustantimes.com/india/cherrapunjee-gets-new-name-sohra/story-au2KwKygLAgm0JzgSFbf3N.html"
+  },
+  {
+   "title": "India's amazing living root bridges",
+   "publisher": "BBC Travel",
+   "year": 2022,
+   "url": "https://www.bbc.com/travel/article/20150218-indias-amazing-living-root-bridges"
+  },
+  {
+   "title": "Winds connect snow to sea",
+   "publisher": "NASA Earth Observatory",
+   "year": 2006,
+   "url": "https://earthobservatory.nasa.gov/features/Monsoon"
+  },
+  {
+   "title": "Indian flower that blooms every 12 years under attack",
+   "publisher": "National Geographic",
+   "year": 2018,
+   "url": "https://www.nationalgeographic.com/environment/article/india-rare-flower-agriculture-conservation-news"
+  },
+  {
+   "title": "First weather map",
+   "publisher": "EBSCO Research Starters",
+   "url": "https://www.ebsco.com/research-starters/history/first-weather-map"
+  },
+  {
+   "title": "Debating the winds",
+   "publisher": "The Royal Society",
+   "year": 2015,
+   "url": "https://royalsociety.org/blog/2015/07/debating-the-winds/"
+  },
+  {
+   "title": "Konkan Railway gears up for monsoon",
+   "publisher": "Press Information Bureau, India",
+   "year": 2022,
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1830550"
+  },
+  {
+   "title": "14 new species of endangered dancing frogs discovered in India",
+   "publisher": "Scientific American",
+   "year": 2014,
+   "url": "https://www.scientificamerican.com/blog/extinction-countdown/14-new-species-of-endangered-dancing-frogs-discovered-in-india-video/"
+  },
+  {
+   "title": "Monsoon reaches Kerala, earliest in almost 15 years",
+   "publisher": "Outlook India (PTI)",
+   "year": 2025,
+   "url": "https://www.outlookindia.com/national/monsoon-reaches-kerala-earliest-in-almost-15-years"
+  }
+ ]
+}

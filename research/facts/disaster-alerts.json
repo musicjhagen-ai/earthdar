@@ -1,0 +1,150 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://files.emdat.be/reports/2024_EMDAT_report.pdf",
+   "find": [
+    "393",
+    "142",
+    "147",
+    "371"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://files.emdat.be/reports/2024_EMDAT_report.pdf",
+   "find": [
+    "10,000",
+    "tsunamis"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.weather.gov/hgx/hurricanes_climatology_1900s",
+   "find": [
+    "8,000",
+    "hurricane watch",
+    "New Orleans",
+    "20' above normal"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302549",
+   "find": [
+    "500 000",
+    "1970",
+    "Cyclone Preparedness Programme",
+    "Bangladesh Red Crescent Society"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302549",
+   "find": [
+    "100-fold",
+    "warning signals",
+    "first aid"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.tsunami.gov/?page=history",
+   "find": [
+    "1923",
+    "Jaggar",
+    "1949",
+    "1946"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1960-002B",
+   "find": [
+    "1960-04-01",
+    "June 15, 1960",
+    "vidicon"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302549",
+   "find": [
+    "138 958",
+    "4 234",
+    "Sidr",
+    "evacuation"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.weather.gov/hgx/hurricanes_climatology_1900s",
+   "find": [
+    "steamship",
+    "three bridges",
+    "trapping"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.mdpi.com/2075-4698/16/1/23/htm",
+   "find": [
+    "bedtime stories",
+    "50–70%",
+    "seven deaths",
+    "83,000"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.weather.gov/nwr/",
+   "find": [
+    "more than 1000 transmitters",
+    "special radio receiver",
+    "162.400",
+    "162.550",
+    "avalanches",
+    "AMBER"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://seismo.berkeley.edu/~rallen/research/eew/2011tohoku",
+   "find": [
+    "October 2007",
+    "8.6 seconds",
+    "Watanabe",
+    "cell phone"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://vlab.noaa.gov/web/nws-heritage/-/the-start-of-tornado-forecasts",
+   "find": [
+    "2,803 forecasts",
+    "98.2 percent",
+    "Hazen"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.arrl.org/news/hurricane-watch-net-marks-60-years-of-service",
+   "find": [
+    "Betsy",
+    "Jerry Murphy",
+    "151 hours",
+    "14.325 MHz"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.weather.gov/wrn/wea",
+   "find": [
+    "repeated twice",
+    "No signup",
+    "360 characters",
+    "90 characters"
+   ]
+  }
+ ]
+}

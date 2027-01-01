@@ -1,0 +1,148 @@
+{
+ "headline": "Airports shaped by tides, thin air and mountain weather",
+ "about": "This map shows the world's large and medium airports that have scheduled flights and an IATA code. Large airports are dark blue dots and medium ones are light blue. Nearby airports are grouped into numbered circles, and the circles split apart as you zoom in. You can filter by size or continent, or press Find to search by code, name or city.\n\nClick an airport to see its codes, city, country and elevation, which is a quick way to find the ones that sit high in the mountains. This is a fixed map made from a public list of airports, and it doesn’t show weather or delays. For those, the airport weather map has a report for each field, and it uses the same list.",
+ "sections": [
+  {
+   "title": "Where the weather sets the schedule",
+   "text": "Most airports run by a clock. A few run by the tide, or by the cloud. Barra, in Scotland’s Outer Hebrides, has no paved runway at all. Its planes land on a beach, and the sea covers the sand twice a day, so the flights follow the tide tables.\n\nIn the Himalayas, Lukla in Nepal has the opposite problem. Its weather changes fast and it sits high up a valley, so flights are canceled on many days. During the monsoon from June to August, about half of them are.\n\nThe highest airports in the world are in the mountains of China and Bolivia, where the air is thin enough that aircraft need more speed and more runway. The table shows the five highest of an airport industry list from January 2024.",
+   "table": {
+    "head": [
+     "Airport",
+     "Country",
+     "Elevation"
+    ],
+    "rows": [
+     [
+      "Daocheng Yading",
+      "China",
+      "14,472 ft (4,411 m)"
+     ],
+     [
+      "Changdu Bangda",
+      "China",
+      "14,219 ft (4,334 m)"
+     ],
+     [
+      "Rikaze Dingri",
+      "China",
+      "14,108 ft (4,300 m)"
+     ],
+     [
+      "Ganzi Kangding",
+      "China",
+      "14,042 ft (4,280 m)"
+     ],
+     [
+      "Ali Kunsha",
+      "China",
+      "14,022 ft (4,274 m)"
+     ]
+    ],
+    "note": "Airport Technology, top 10 highest altitude airports, January 30, 2024."
+   }
+  },
+  {
+   "title": "How two airports grew up",
+   "text": "Barra’s first scheduled flight landed on its beach on August 7, 1936, and the airport has used the sand ever since.\n\nLukla is newer. Its short, sloping runway wasn’t paved until 2001 and didn’t have runway lights until 2019. In 2008 a Yeti Airlines plane crashed there in fog, killing 16 passengers and two of the three crew, and the accident was blamed on a mix of the fog and pilot error."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about airports in unusual places",
+  "items": [
+   [
+    "Barra has three runways, and all of them are sand.",
+    "They lie on the beach at Traigh Mhòr, marked by wooden posts. They point in different directions so that planes can land into the wind, whichever way it blows."
+   ],
+   [
+    "There is no fixed yearly timetable at Barra.",
+    "Flights follow the moon and the sea, since the schedule changes with the lunar cycle and the marine forecasts. The airport mostly handles small Twin Otter planes."
+   ],
+   [
+    "Lukla’s runway is 1,729 feet (527 m) long and sits at 9,383 feet (2,860 m).",
+    "A typical international airport has a runway of more than 10,000 feet (3,000 m). Lukla’s slopes at almost 12 percent, which helps planes slow down, and the thinner air at that height means they must fly faster to stay up."
+   ],
+   [
+    "Lukla pilots have to prove themselves first.",
+    "A pilot needs 100 short takeoff and landing missions, at least a year of flying experience in Nepal and 10 flights into Lukla with an instructor. With no radar or navigation aids at the airport, they rely on eyesight."
+   ],
+   [
+    "Eight of the ten highest airports in the world are in China.",
+    "The other two are in Bolivia. The highest on the January 2024 list is Daocheng Yading at 14,472 feet (4,411 meters), which is more than 2.7 miles above sea level."
+   ],
+   [
+    "Schiphol, Amsterdam’s airport, lies on the floor of a drained lake.",
+    "The Haarlemmermeer was pumped dry between 1848 and 1852 by three steam-powered pumping stations. The airport now sits about 15 feet (4.5 m) below sea level."
+   ],
+   [
+    "The world’s northernmost airport with scheduled flights sits on ground that is starting to thaw.",
+    "Svalbard’s runway in Longyearbyen is 7,546 feet (2,300 m) long and was built in the early 1970s, when no one expected the permafrost beneath it to thaw. In summer the manager has it checked every day, because the soil might subside at any point."
+   ],
+   [
+    "If Svalbard’s runway closed, supplies would arrive by ship.",
+    "About 2,500 people live on Svalbard, roughly 500 miles (800 km) from the Norwegian mainland, and a ship can take up to two days each way."
+   ],
+   [
+    "McMurdo Station in Antarctica rebuilds its runways every year.",
+    "Buildings, fuel lines and equipment can’t be left on them over the winter, so the National Science Foundation spends about 17,000 hours of labor a year maintaining the airfields. Clearing wildlife is part of the checks before a flight."
+   ],
+   [
+    "Madeira’s runway is partly a bridge.",
+    "The extension at Funchal is 3,346 feet (1,020 m) long and 591 feet (180 m) wide, and it sits about 187 feet (57 m) above the sea on concrete columns where the land drops away."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Barra Airport: the world's only beach runway that the tide covers every day",
+   "publisher": "YourWeather",
+   "url": "https://www.yourweather.co.uk/news/leisure/this-is-the-only-airport-in-the-world-located-on-a-beach-the-tide-covers-the-runway-every-day.html"
+  },
+  {
+   "title": "Barra Airport",
+   "publisher": "Hidden Scotland",
+   "url": "https://hiddenscotland.com/listings/barra-airport"
+  },
+  {
+   "title": "Barra Airport information",
+   "publisher": "Highlands and Islands Airports Limited",
+   "url": "http://www.hial.co.uk/barra-airport/airport-information-4"
+  },
+  {
+   "title": "Weather just one test pilots face at the world's most dangerous airport",
+   "publisher": "Yahoo News",
+   "url": "https://www.yahoo.com/news/weather-just-one-test-pilots-100000402.html"
+  },
+  {
+   "title": "The top 10 highest altitude airports in the world",
+   "publisher": "Airport Technology",
+   "year": 2024,
+   "url": "https://www.airport-technology.com/?p=107287"
+  },
+  {
+   "title": "Draining the Haarlemmermeer",
+   "publisher": "Flevoland Memory",
+   "url": "https://www.flevolandsgeheugen.nl/page/12278/draining-the-haarlemmermeer"
+  },
+  {
+   "title": "It’s the world’s northernmost airport. And its runway is melting",
+   "publisher": "Yahoo News",
+   "year": 2025,
+   "url": "https://www.yahoo.com/news/world-northernmost-airport-runway-melting-134942227.html"
+  },
+  {
+   "title": "USAP in the Sky",
+   "publisher": "National Science Foundation",
+   "url": "https://www.nsf.gov/od/opp/ail/usap-aircraft"
+  },
+  {
+   "title": "Madeira International Airport modernisation",
+   "publisher": "Airport Technology",
+   "url": "https://www.airport-technology.com/projects/madeira-international-airport-modernisation-madeira-island/"
+  },
+  {
+   "title": "Madeira airport runway concrete columns",
+   "publisher": "Deep Arrival",
+   "url": "https://deeparrival.com/insights/travel-explained/madeira-airport-runway-concrete-columns/"
+  }
+ ]
+}

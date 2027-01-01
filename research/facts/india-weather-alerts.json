@@ -1,0 +1,196 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/NAGPUR_42867.csv",
+   "find": [
+    "43.1",
+    "27.8",
+    "Nagpur"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/AHMEDABAD_42647.csv",
+   "find": [
+    "41.8",
+    "27.3",
+    "AHMEDABAD"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/JAIPUR_42348.csv",
+   "find": [
+    "41.1",
+    "27.1",
+    "JAIPUR"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/NEW_DELHI_RIDGE_42184.csv",
+   "find": [
+    "40.7",
+    "25.9"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/LUCKNOW_42369.csv",
+   "find": [
+    "39.9",
+    "24.8",
+    "LUCKNOW"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/CHENNAI_NUNGAMBAKKAM_43278.csv",
+   "find": [
+    "37.3",
+    "28.2"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "http://australiasevereweather.com/cyclones/2000/summ9910.htm",
+   "find": [
+    "140 kts",
+    "Puri",
+    "Kendrapara",
+    "7-m tidal surge",
+    "9885",
+    "30,000",
+    "1971"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "http://www.aljazeera.com/news/asia/2013/06/201362465625349861.html",
+   "find": [
+    "Uttarakhand",
+    "June 15",
+    "Kedarnath",
+    "8,000",
+    "1,000"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://www.bbc.com/news/world-asia-india-52749935",
+   "find": [
+    "first super cyclone",
+    "1999",
+    "115mph",
+    "84 people",
+    "weakened"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://wmo.int/media/news/celebrating-pioneer-indian-meteorologist-anna-mani",
+   "find": [
+    "1918",
+    "1940",
+    "Raman",
+    "diamonds",
+    "rubies",
+    "1948",
+    "Deputy Director-General"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://wmo.int/media/news/celebrating-pioneer-indian-meteorologist-anna-mani",
+   "find": [
+    "self-sufficient",
+    "rain gauges",
+    "1976",
+    "solar",
+    "wind"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.bbc.com/news/world-asia-india-32880180",
+   "find": [
+    "1,000",
+    "Telangana",
+    "Andhra Pradesh",
+    "122F"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "http://www.cnn.com/2015/05/28/world/india-heat-wave-explainer/index.html",
+   "find": [
+    "roads are melting",
+    "116.6",
+    "Jharkhand",
+    "Odisha"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://wmo.int/media/news/disaster-preparedness-limits-toll-from-cyclone-fani",
+   "find": [
+    "Puri",
+    "3 May",
+    "180-190",
+    "one million",
+    "minimum"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://wmo.int/media/news/disaster-preparedness-limits-toll-from-cyclone-fani",
+   "find": [
+    "Phailin",
+    "45",
+    "10,000",
+    "improved forecasts"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://wmo.int/content/tropical-cyclone-naming/northern-indian-ocean-names-arabian-sea-and-bay-of-bengal",
+   "find": [
+    "September 2004",
+    "eight",
+    "New Delhi",
+    "not be repeated"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://india.mongabay.com/2023/10/as-lightning-kills-12-in-a-day-odisha-proposes-large-scale-palm-tree-plantations/",
+   "find": [
+    "39,392",
+    "September 2",
+    "dry spell",
+    "Odisha"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://india.mongabay.com/2023/10/as-lightning-kills-12-in-a-day-odisha-proposes-large-scale-palm-tree-plantations/",
+   "find": [
+    "96%",
+    "farmers",
+    "fishermen",
+    "April 1, 2015"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://india.mongabay.com/2023/10/as-lightning-kills-12-in-a-day-odisha-proposes-large-scale-palm-tree-plantations/",
+   "find": [
+    "palm trees",
+    "Forest",
+    "Agriculture",
+    "multiple studies"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://oceanservice.noaa.gov/facts/oceanblue.html",
+   "find": [
+    "absorbs",
+    "red",
+    "sediments"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton",
+   "find": [
+    "greenish",
+    "reddish",
+    "brownish",
+    "milky white",
+    "Iron"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton",
+   "find": [
+    "October 11",
+    "25",
+    "2009",
+    "Kamchatka",
+    "June 2, 2010"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://science.nasa.gov/earth/earth-observatory/ocean-life-in-the-ross-sea-37556",
+   "find": [
+    "December 5, 2005",
+    "Ross Ice Shelf",
+    "chlorophyll"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton",
+   "find": [
+    "several weeks",
+    "few days"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+   "find": [
+    "half",
+    "plankton",
+    "consume"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+   "find": [
+    "Prochlorococcus",
+    "20%",
+    "biosphere"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton",
+   "find": [
+    "Greek",
+    "drift",
+    "Hundreds of thousands"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://sciencedaily.com/releases/2008/07/080718074110.htm",
+   "find": [
+    "Saharan",
+    "iron",
+    "cyanobacteria",
+    "Liverpool"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.whoi.edu/oceanus/feature/dms-the-climate-gas-youve-never-heard-of/?id=45946",
+   "find": [
+    "sweet odor",
+    "DMSP",
+    "seabirds",
+    "krill"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://science.nasa.gov/earth/earth-observatory/ocean-life-in-the-ross-sea-37556",
+   "find": [
+    "krill",
+    "penguins",
+    "whales",
+    "foundation of the marine food web"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://science.nasa.gov/earth/earth-observatory/ocean-life-in-the-ross-sea-37556",
+   "find": [
+    "same amount of carbon",
+    "land-based plants"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton",
+   "find": [
+    "biological carbon pump",
+    "10 gigatonnes"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton",
+   "find": [
+    "Coccolithophores",
+    "chalky",
+    "milky white"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton",
+   "find": [
+    "vigorous winter mixing",
+    "explosive spring growth",
+    "70%",
+    "stratified"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton",
+   "find": [
+    "visible in satellite images",
+    "several weeks",
+    "dead zone"
+   ]
+  }
+ ]
+}

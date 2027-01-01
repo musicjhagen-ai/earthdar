@@ -1,0 +1,147 @@
+{
+  "headline": "Water in the air: humidity, dew point, and the things that react to it",
+  "about": "This map shows relative humidity, which is how much water vapor the air holds compared with the most it could hold at that temperature. It runs from 0 percent, which is very dry, to 100 percent, when the air is full. The numbers are for about 6.5 feet (2 m) above the ground, they come from the NOAA GFS weather model, and they are rebuilt about every six hours. Use the time bar to step through the next days, and click a spot to read the percent.\n\nRelative humidity can be misleading, because it changes with the temperature even when the amount of water in the air stays the same. A cool morning can read 100 percent and feel crisp, while a hot afternoon at 50 percent can feel sticky. For how the air feels, the dew point is a better guide, and you can turn on the dew point view beside this map. The model is a forecast on a coarse grid, so a valley, a lake shore or a city street can be damper or drier than the color says.",
+  "sections": [
+    {
+      "title": "Relative humidity and dew point",
+      "text": "The dew point is the temperature the air would have to cool to before it reached 100 percent relative humidity. Cool the air more than that and the water has to come out as a liquid, usually as fog, dew or rain. The National Weather Service gives a simple example. With a temperature of 30°F (-1°C) and a dew point of 30°F, the relative humidity is 100 percent. With a temperature of 80°F (27°C) and a dew point of 60°F (16°C), it is only 50 percent, yet the second day feels much more humid.\n\nThat is why forecasters look at the dew point for comfort. The higher it is, the muggier the air feels, and the table shows how the National Weather Service describes summer days.",
+      "table": {
+        "head": [
+          "Dew point",
+          "How it feels",
+          "Summer comfort"
+        ],
+        "rows": [
+          [
+            "55°F (13°C) or less",
+            "Dry",
+            "Comfortable"
+          ],
+          [
+            "55 to 65°F (13 to 18°C)",
+            "Sticky",
+            "Muggy evenings"
+          ],
+          [
+            "65°F (18°C) or more",
+            "Heavy",
+            "Oppressive"
+          ]
+        ],
+        "note": "Summer comfort levels from the National Weather Service in La Crosse, Wisconsin."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "Humidity was hard to measure until about 1780, when the Swiss scientist Horace-Bénédict de Saussure described a hygrometer that used hair. The hair was stretched on a brass frame, and it changed length as the air got damper or drier. A pointer on a curved scale turned the change into a reading. Versions of it were made in Geneva for many years.\n\nCatching water from fog is a more recent story. From 2013 to 2016, a team tested fog nets on Mount Boutmezguida in Morocco, in the Anti-Atlas mountains near the coast. In January 2017 the pilot grew into a full project with 15 collectors, which the team described as the world's largest fog-harvesting park."
+    }
+  ],
+  "facts": {
+    "title": "10 facts about humidity and the things that react to it",
+    "items": [
+      [
+        "A tree frog waxes itself to keep its water.",
+        "Waxy monkey frogs in South America secrete a lipid and then wipe it over their whole body with all four limbs. After that, a frog lost water at as little as 4 percent of the rate of a free water surface."
+      ],
+      [
+        "A pine cone opens and closes without being alive.",
+        "Its scales are made of dead cells, and they swell in damp air and shrink in dry air. Researchers found that cones that are millions of years old, turned to coal, still move that way."
+      ],
+      [
+        "A cornfield puts water into the air.",
+        "A study of central Iowa cornfields found that the crop uses about 0.2 inch (5 mm) of water a day at its busiest stage, and about 70 percent of the water that leaves the field goes out through the plants themselves."
+      ],
+      [
+        "The Antarctic Dry Valleys get damp at night.",
+        "A study of the McMurdo Dry Valleys found that soil there darkens when humid air wets it, for hundreds of hours a year. Most of it happens between midnight and 7 a.m."
+      ],
+      [
+        "A piano's sound depends on the weather.",
+        "The soundboard is a thin sheet of wood, about 3/8 inch (1 cm) thick, and it swells and shrinks as the humidity changes. That is the most noticeable way that humidity changes a piano's tuning."
+      ],
+      [
+        "Damp air can make piano strings rust.",
+        "Very high humidity can cause condensation on the strings and tuning pins. The felt and leather parts of the piano also change size with moisture, and that changes how the keys feel."
+      ],
+      [
+        "Dry winter air makes static shocks.",
+        "In damp air, a thin invisible film of water covers solid surfaces and carries static charge away. When the indoor air is dry, the film is gone, and charge builds up until you touch something and feel a zap of thousands of volts."
+      ],
+      [
+        "Scientists once thought a waxed frog falls into a deep sleep.",
+        "A University of Florida study found that waxed, resting tree frogs had about the same metabolic rate as unwaxed frogs that were drying out. So the frogs do not appear to go dormant, at least not in a routine way."
+      ],
+      [
+        "A school in Tanzania gets its water from fog.",
+        "The secondary school in Qameyu, about 8,200 feet (2,500 m) above sea level and close to the equator, has collected fog for many years. In 2018 its collectors were tearing in the wind, and the plan was to replace them with sturdier ones for its 300 students."
+      ],
+      [
+        "Rice in a salt shaker keeps the salt from clumping.",
+        "Rice is hygroscopic, which means it pulls water vapor out of the air. It soaks up the extra humidity that makes salt stick together, and it does not dissolve when it gets wet."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Dew point vs. humidity",
+      "publisher": "National Weather Service, La Crosse",
+      "url": "https://www.weather.gov/arx/why_dewpoint_vs_humidity"
+    },
+    {
+      "title": "Saussure hair hygrometer",
+      "publisher": "Museo Galileo",
+      "url": "https://catalogue.museogalileo.it/object/SaussureHairHygrometer.html"
+    },
+    {
+      "title": "Pioneering fog-harvesting technology helps relieve water shortages in arid regions",
+      "publisher": "World Intellectual Property Organization",
+      "year": 2018,
+      "url": "https://www.wipo.int/en/web/wipo-magazine/articles/pioneering-fog-harvesting-technology-helps-relieve-water-shortages-in-arid-regions-40409"
+    },
+    {
+      "title": "Study challenges belief that tree frogs depress metabolic rate after waxing themselves",
+      "publisher": "ScienceDaily, University of Chicago Press Journals",
+      "year": 2006,
+      "url": "https://www.sciencedaily.com/releases/2006/10/061017084659.htm"
+    },
+    {
+      "title": "The cracking of Scots pine cones",
+      "publisher": "PubMed Central",
+      "year": 2022,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9623100"
+    },
+    {
+      "title": "Corn water use and evapotranspiration",
+      "publisher": "Iowa State University Extension",
+      "year": 2017,
+      "url": "https://crops.extension.iastate.edu/cropnews/2017/06/corn-water-use-and-evapotranspiration"
+    },
+    {
+      "title": "Soil moisture anomalies and high relative humidity in the McMurdo Dry Valleys",
+      "publisher": "Antarctic Science, Colgate University",
+      "year": 2021,
+      "url": "https://par.nsf.gov/servlets/purl/10322589"
+    },
+    {
+      "title": "Humidity control",
+      "publisher": "Piano Technicians Guild",
+      "url": "https://www.ptg.org/teacher-resources/caring-for-a-piano/humidity-control"
+    },
+    {
+      "title": "Getting rid of static electricity",
+      "publisher": "University of Kentucky, Department of Physics and Astronomy",
+      "url": "https://www.pa.uky.edu/sciworks/courses/heat/static.htm"
+    },
+    {
+      "title": "Functional principles of morphological and anatomical structures in pinecones",
+      "publisher": "PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7599471"
+    },
+    {
+      "title": "Rice is the key to prevent salt from clumping",
+      "publisher": "Tasting Table",
+      "year": 2023,
+      "url": "https://www.tastingtable.com/1412489/use-rice-prevent-salt-clumping/"
+    }
+  ]
+}

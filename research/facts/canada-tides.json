@@ -1,0 +1,220 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/nature/environment/marees-tides",
+   "find": [
+    "16 metres",
+    "four-story",
+    "six hours and 13 minutes",
+    "24 hours and 52 minutes"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://www.bofep.org/PDFfiles/BoFEP6thProceedings.pdf",
+   "find": [
+    "16.2 m range",
+    "leaf basin",
+    "ungava bay"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://tides.gc.ca/eng/station?sid=270",
+   "find": [
+    "15.48",
+    "-0.38"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://tides.gc.ca/eng/station?sid=65",
+   "find": [
+    "8.81",
+    "0.05"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://tides.gc.ca/eng/station?sid=9354",
+   "find": [
+    "7.41",
+    "0.00"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://tides.gc.ca/eng/station?sid=4298",
+   "find": [
+    "7.15",
+    "-0.01"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://tides.gc.ca/eng/station?sid=7735",
+   "find": [
+    "5.01",
+    "0.06"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://tides.gc.ca/eng/station?sid=2985",
+   "find": [
+    "4.78",
+    "0.01"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://tides.gc.ca/eng/station?sid=1700",
+   "find": [
+    "2.97",
+    "0.09"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "http://tides.gc.ca/eng/station?sid=490",
+   "find": [
+    "2.07",
+    "-0.07"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "http://tides.gc.ca/eng/station?sid=1700",
+   "find": [
+    "4.23",
+    "2000-01-21",
+    "3.01"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2020.html",
+   "find": [
+    "8.7 m",
+    "january 18",
+    "docks, wharfs and yachts"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2022.html",
+   "find": [
+    "storm surges reaching nearly two metres",
+    "prince edward island",
+    "southwestern newfoundland",
+    "september 24"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/nature/environment/marees-tides",
+   "find": [
+    "13 hours",
+    "12 hours and 25 minutes",
+    "seiche",
+    "swing"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "http://www.bofep.org/PDFfiles/BoFEP6thProceedings.pdf",
+   "find": [
+    "16.2 m range recorded on march, 2002",
+    "16.8",
+    "17.0",
+    "draw"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/national-wildlife-areas/locations/shepody.html",
+   "find": [
+    "mud shrimp",
+    "millions of migrating shorebirds",
+    "semipalmated sandpipers",
+    "central and south america"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/nature/environment/marees-tides",
+   "find": [
+    "alma beach",
+    "more than a kilometre",
+    "tidal flats"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.cbc.ca/news/canada/new-brunswick/surfers-set-record-after-29-km-ride-on-moncton-tidal-bore-1.1327888",
+   "find": [
+    "29 kilometres",
+    "belliveau village",
+    "eight kilometres",
+    "alaska in 2011",
+    "july 25, 2013"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://pcweb2.azureedge.net/-/media/pn-np/bc/pacificrim/pdf/rivage-shore_e.pdf",
+   "find": [
+    "the table being set",
+    "nuu-chah-nulth",
+    "elders"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://parks.canada.ca/pn-np/bc/pacificrim/nature/littoral-marin-shoreline",
+   "find": [
+    "rarely any hard freezes",
+    "pack ice",
+    "foggy"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/nature/environment/maritime-marine",
+   "find": [
+    "30 degrees celsius",
+    "minus 25 degrees celsius",
+    "ice-cakes"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html",
+   "find": [
+    "lowest tides in years",
+    "billion intertidal and marine organisms",
+    "mussels, clams and fish"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/educational-resources/icebergs/overview.html",
+   "find": [
+    "90%",
+    "10,000 and 40,000",
+    "western greenland"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/educational-resources/icebergs/migration.html",
+   "find": [
+    "baffin island current",
+    "labrador current",
+    "iceberg alley",
+    "2 to 3 years"
+   ]
+  }
+ ]
+}

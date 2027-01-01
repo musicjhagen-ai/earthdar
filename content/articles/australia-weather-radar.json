@@ -1,0 +1,125 @@
+{
+ "headline": "Rain across Australia, from the wet tropics to the dry middle",
+ "about": "Rain over Australia is drawn here from satellite measurements, because the Bureau of Meteorology does not allow its own radar pictures to be shown on other websites. Play the loop and you will see the past two hours, followed by about half an hour of forecast. Green is light rain, and the heavier it gets, the more the color moves toward red and purple.\n\nBecause the picture comes from space, it is a little coarser than a ground radar, and it can miss a small storm or place a downpour a few miles from where it landed. In a country this large that matters most along the coasts, where summer storms are small and quick. You can also switch on bushfire warnings, satellite fire detections, river flood points and tropical cyclone tracks, and the fire warnings are on when the map opens.\n\nIf an official warning covers your area, your state emergency service and local officials know best, and their instructions come first.",
+ "sections": [
+  {
+   "title": "Rain in Australia, with Perth's year",
+   "text": "Australia's rain follows different rhythms from one end of the country to the other. In the tropical north the year splits in two. The Bureau of Meteorology counts the wet season from October to April and the dry season from May to September. The inland is arid, and the Bureau's climate map lists desert and grassland zones there. The same map points out that Australia has no cold or polar climate anywhere.\n\nThe south-west has a gentler pattern, and Perth shows it well. Summers are hot and dry, with January highs near 88°F (31°C) and only 0.8 in (19 mm) of rain. Winters are cool and wet, and July brings 5.6 in (142 mm), more than seven times as much. Over a whole year Perth receives 28.5 in (723 mm).",
+   "table": {
+    "city": "perth",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "In 1887 an Englishman named Clement Wragge began work for Queensland's post and telegraph department and called his office the Chief Weather Bureau in Brisbane. He gave names to the storms he tracked, taking some from mythology and others from politicians who had annoyed him. Lack of support forced him to close the bureau in July 1903. Australian cyclones were named again from 1964, beginning with Bessie, which formed on January 6, 1964 off Western Australia.\n\nFar inland, Lake Eyre, also called Kati Thanda, sits 49 feet (15 meters) below sea level. It fills completely only a few times a century. NASA names 1950 and 1974 as its last complete fillings before 2019, when floodwater began to fill it again."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Australia's rain and wind",
+  "items": [
+   [
+    "The Fremantle Doctor is a wind that Perth waits for on hot days.",
+    "On a hot summer day Perth gets dry easterly winds from the morning on. Then a sea breeze arrives from the southwest in the late afternoon and brings much cooler air, as far inland as the Darling Scarp. The name fits, since locals welcome the relief."
+   ],
+   [
+    "The Morning Glory is a roll cloud that can be 620 miles (1,000 km) long.",
+    "Sea breezes from both coasts of Cape York meet and start a wave in the air. The cloud reaches the southern Gulf of Carpentaria in the early morning, most reliably near Burketown and Normanton in spring, and it can arrive as a series of up to ten rolls."
+   ],
+   [
+    "A thunderstorm near Darwin is so regular that wartime pilots gave it a name.",
+    "Hector forms over the Tiwi Islands on almost every afternoon of the wet season, when sea breezes collide over the land. It can rise 12 miles (20 km) high, and it is not unusual for it to drop more than 2 inches (50 mm) of rain in a couple of hours."
+   ],
+   [
+    "A frog waits underground for years until the rain comes.",
+    "The water-holding frog burrows into the ground in arid woodland and grassland and wraps itself in a cocoon of its own shed skin to keep from drying out. It breeds in summer, after heavy rain, when shallow floodwater fills the low ground."
+   ],
+   [
+    "The famous red flower of the desert blooms on rain, not on a calendar.",
+    "Sturt's desert pea grows in red sandy soil across inland Australia and is the floral emblem of South Australia. It normally blooms from June to March, but how much it flowers depends on the seasonal rains, and on open plains it appears after heavy rain."
+   ],
+   [
+    "A southerly buster drops the temperature by at least 9°F (5°C) in three hours.",
+    "This is the name for a sudden cool change along the New South Wales coast, when southerly winds pass 33 mph (54 km/h). The front races up the coast but lags inland behind the mountains, and it arrives after hot days, which is why the change feels so sharp."
+   ],
+   [
+    "Melbourne can lose 27°F (15°C) in a few minutes.",
+    "On a change day a cold front crosses the city. Northwesterly winds ahead of it carry hot air from the interior, and the southwesterly winds behind it have crossed the cold Southern Ocean. Change days are most noticeable from late spring to early autumn."
+   ],
+   [
+    "A river of fog flows into Hobart on cold, clear nights.",
+    "Locals call it the Bridgewater Jerry. Fog forms in the upper Derwent Valley and the Jordan Valley, joins near Bridgewater and appears to flow down the river, held in by hills on both sides. It is mostly an autumn and winter sight."
+   ],
+   [
+    "Lines of showers cross the Gulf of Carpentaria even in the dry season.",
+    "They start over far north Queensland with the afternoon sea breeze, and the easterly winds line them up north to south. They move west overnight, and the next morning they can reach the Top End. In the wet season they can grow into thunderstorms."
+   ],
+   [
+    "In western Australia, the hottest summer days arrive on a schedule.",
+    "A boundary called the west coast trough moves from the coast inland and back about every 4 to 6 days. When a high pressure system drifts east, northeasterly winds drag increasingly hot air over the coast, and these winds bring the hottest temperatures of summer."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Wildflowers at the Murchison Radio-astronomy Observatory",
+   "publisher": "CSIRO Australia Telescope National Facility",
+   "year": 2021,
+   "url": "https://www.atnf.csiro.au/daily-picture/2021/08/30/wildflowers-at-the-mro/"
+  },
+  {
+   "title": "Meet the locals: when the weather gives the place character",
+   "publisher": "Bureau of Meteorology",
+   "year": 2021,
+   "url": "https://media.bom.gov.au/social/blog/2132/meet-the-locals-when-the-weather-gives-the-place-character/"
+  },
+  {
+   "title": "How do tropical cyclones get their names?",
+   "publisher": "Bureau of Meteorology",
+   "url": "https://media.bom.gov.au/social/blog/875/how-do-tropical-cyclones-get-their-names"
+  },
+  {
+   "title": "Climate classification maps",
+   "publisher": "Bureau of Meteorology",
+   "url": "https://www.bom.gov.au/climate/maps/averages/climate-classification/"
+  },
+  {
+   "title": "Inclement Wragge, pioneer weather forecaster",
+   "publisher": "State Library of Queensland",
+   "url": "https://www.slq.qld.gov.au/blog/inclement-wragge-pioneer-weather-forecaster"
+  },
+  {
+   "title": "Rare filling of Kati Thanda-Lake Eyre",
+   "publisher": "NASA Earth Observatory",
+   "year": 2019,
+   "url": "https://science.nasa.gov/earth/earth-observatory/rare-filling-of-kati-thanda-lake-eyre-145076"
+  },
+  {
+   "title": "Cyclorana platycephala, water-holding frog",
+   "publisher": "FrogID, Australian Museum",
+   "url": "https://www.frogid.net.au/frogs/cyclorana-platycephala"
+  },
+  {
+   "title": "Sturt's desert pea",
+   "publisher": "NSW National Parks and Wildlife Service",
+   "url": "https://www.nationalparks.nsw.gov.au/plants-and-animals/sturts-desert-pea"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020",
+   "publisher": "NOAA NCEI",
+   "year": 2023,
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_PRCP.csv"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020, maximum temperature",
+   "publisher": "NOAA NCEI",
+   "year": 2023,
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_TMAX.csv"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html",
+   "find": [
+    "70,000 square km",
+    "1995",
+    "27,538 square km"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2024.html",
+   "find": [
+    "5.3 million hectares",
+    "nearly one third",
+    "northwest territories",
+    "1.7 million hectares"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html",
+   "find": [
+    "18 million hectares",
+    "stretched over"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html",
+   "find": [
+    "june 27",
+    "entire cities",
+    "indigenous communities",
+    "1980",
+    "québec",
+    "nova scotia"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html",
+   "find": [
+    "new york city",
+    "atlantic ocean",
+    "753 fires",
+    "october"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html",
+   "find": [
+    "greenland",
+    "iceland",
+    "europe",
+    "thousands of kilometres"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2024.html",
+   "find": [
+    "its own thunderstorm",
+    "hinton",
+    "66 kilometres",
+    "streetlights"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2022.html",
+   "find": [
+    "1050",
+    "4232",
+    "18 days with air quality advisories",
+    "12 after mid-september"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.cbc.ca/news/canada/north/smoking-hills-ingniryuat-mars-1.6449857",
+   "find": [
+    "tuktoyaktuk",
+    "paulatuk",
+    "ingniryuat",
+    "inuvialuit",
+    "new terminus",
+    "horton river"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.cbc.ca/news/canada/north/smoking-hills-ingniryuat-mars-1.6449857",
+   "find": [
+    "most acidic natural waters",
+    "one kind of microbes",
+    "jarosite",
+    "plentiful on the red planet"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://files.ontario.ca/ndmnrf-geotours-copper-cliff-superstack-en-2021-12-13.pdf",
+   "find": [
+    "381 m",
+    "1,250 feet",
+    "1972",
+    "tallest structure in the world",
+    "by the 1960s"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.greatersudbury.ca/live/environment-and-sustainability1/regreening-program/",
+   "find": [
+    "since 1978",
+    "3,500 hectares",
+    "10 million trees"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://parks.canada.ca/pn-np/on/pukaskwa/nature/conservation/feu-fire",
+   "find": [
+    "jack pine",
+    "serotinous cones",
+    "extreme temperatures",
+    "mineral-rich ash"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://parks.canada.ca/pn-np/nt/woodbuffalo/visit/wildfire-info",
+   "find": [
+    "fireweed",
+    "first plant",
+    "mineral rich ash"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://parks.canada.ca/pn-np/on/pukaskwa/nature/conservation/feu-fire",
+   "find": [
+    "woodpecker populations may increase fifty times",
+    "insects",
+    "berries",
+    "black bears",
+    "canada lynx",
+    "snowshoe hare"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://parks.canada.ca/pn-np/on/pukaskwa/nature/conservation/feu-fire",
+   "find": [
+    "over 9,000 years",
+    "excluded or suppressed",
+    "1998",
+    "25-hectare white pine restoration burn"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://parks.canada.ca/pn-np/on/pukaskwa/nature/conservation/feu-fire",
+   "find": [
+    "decades of fire suppression",
+    "spruce budworm",
+    "prescribed fire",
+    "breaking up patches"
+   ]
+  }
+ ]
+}

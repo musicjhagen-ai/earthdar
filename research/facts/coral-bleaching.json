@@ -1,0 +1,144 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://coralreefwatch.noaa.gov/product/5km/tutorial/crw10a_dhw_product.php",
+   "find": [
+    "12 weeks",
+    "1 °C",
+    "20.0",
+    "4 °C-weeks",
+    "8 °C-weeks"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php",
+   "find": [
+    "68.2",
+    "84.4",
+    "1998",
+    "2010"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://coralreefwatch.noaa.gov/satellite/analyses_guidance/global_coral_bleaching_2014-17_status.php",
+   "find": [
+    "1998 and 2010",
+    "June 1, 2014",
+    "May 31, 2017"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.sbs.com.au/news/article/scientists-discover-bleach-resistant-coral-that-could-save-great-barrier-reef/40q232sb8",
+   "find": [
+    "800 kilometre",
+    "Great Barrier Reef"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025",
+   "find": [
+    "April 15, 2024",
+    "83",
+    "mid-2025"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+   "find": [
+    "zooxanthellae",
+    "completely white",
+    "not dead"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+   "find": [
+    "January 2010",
+    "Florida Keys",
+    "6.7"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+   "find": [
+    "2005",
+    "Caribbean",
+    "half"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://news-archive.exeter.ac.uk/2019/november/title_768084_en.html",
+   "find": [
+    "doubled",
+    "50%",
+    "Great Barrier Reef",
+    "ghostly quiet"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://actu.epfl.ch/news/northern-red-sea-corals-pass-heat-stress-test-with/",
+   "find": [
+    "34.5",
+    "32",
+    "27",
+    "5°C"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://flowergarden.noaa.gov/education/spawningobservations.html",
+   "find": [
+    "snowstorm",
+    "7th night",
+    "August",
+    "bb-like"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.fisheries.noaa.gov/national/habitat-conservation/deep-sea-coral-habitat",
+   "find": [
+    "150 feet",
+    "10,000 feet",
+    "sunlight"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.fisheries.noaa.gov/national/habitat-conservation/deep-sea-coral-habitat",
+   "find": [
+    "thousands of years",
+    "millimeters",
+    "0.05 percent"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://oceanservice.noaa.gov/facts/sand.html",
+   "find": [
+    "parrotfish",
+    "hundreds of pounds",
+    "Hawaii"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://flowergarden.noaa.gov/education/coralcores.html",
+   "find": [
+    "tree rings",
+    "stress",
+    "temperature extremes"
+   ]
+  }
+ ]
+}

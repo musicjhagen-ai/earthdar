@@ -1,0 +1,123 @@
+{
+ "headline": "Why the sea turns green, and what plankton blooms do",
+ "about": "This map shows where the surface of the sea is green from tiny floating plants called phytoplankton. They all contain chlorophyll, the same green pigment that colors a leaf, and satellites can measure how much of it is in the water. The color bar runs from a little chlorophyll to a lot. Places with more appear as brighter patches, and those patches are usually blooms.\n\nYou can choose between three instruments, VIIRS, PACE and Sentinel-3, and they do not always agree, because each one sees the sea a little differently. Each picture is one day old or two, and the last 14 days are kept, so you can press play and watch a bloom grow, spread and fade. The colors are darker than a photograph on purpose. Bright spots on a dark sea are easier to find.\n\nA few things can mislead. Satellites cannot see through cloud, so cloudy days leave blank areas. Near a coast, mud washed out by a river can look like chlorophyll, and in the polar winter there is too little sunlight for a reading at all. The map also cannot say what kind of plankton it sees. Some blooms feed fish and whales, and a few are harmful to people and shellfish. If a beach or fishery is closed because of a bloom, follow the local health officials.",
+ "sections": [
+  {
+   "title": "Green seas and blue seas",
+   "text": "Plain sea water looks blue, because it soaks up the red end of sunlight first and leaves the blue to reach your eyes. Anything floating in the water changes that color. When billions of phytoplankton bloom, their chlorophyll and other pigments change how the surface reflects light, and the water can turn green, red or brown. One kind with chalky scales makes the water look milky white.\n\nPhytoplankton need sunlight, carbon dioxide and a few nutrients. Iron is needed only in tiny amounts, but it is so scarce that it limits growth across large parts of the ocean. That is why the clear blue parts of the sea are often the emptier ones, and the green patches sit where nutrients are rising from below or washing in.",
+   "table": {
+    "head": [
+     "Color of the sea",
+     "What causes it"
+    ],
+    "rows": [
+     [
+      "Deep blue",
+      "water soaks up red light"
+     ],
+     [
+      "Green",
+      "chlorophyll in phytoplankton"
+     ],
+     [
+      "Red or brown",
+      "some kinds of bloom"
+     ],
+     [
+      "Milky white",
+      "chalky scales of coccolithophores"
+     ],
+     [
+      "Muddy or hazy",
+      "floating sediment and particles"
+     ]
+    ],
+    "note": "From NOAA’s National Ocean Service and NASA’s Earth Observatory."
+   }
+  },
+  {
+   "title": "Blooms seen from space",
+   "text": "Satellites have let scientists watch blooms come and go for years. A bloom east of New Zealand formed between October 11 and 25, 2009, growing into a huge patch in just two weeks. On June 2, 2010, NASA’s MODIS satellite photographed another one near Kamchatka, in the far east of Russia.\n\nIn the far south, plankton in the Ross Sea off Antarctica grow strongly when the spring and summer sunlight returns, and a NASA image from December 5, 2005 shows the most chlorophyll close to the Ross Ice Shelf. A bloom can last several weeks, though the tiny plants in it rarely live more than a few days."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about plankton and the green sea",
+  "items": [
+   [
+    "About half of Earth’s oxygen comes from the ocean.",
+    "Most of it is made by plankton, the drifting plants, algae and bacteria that use sunlight. Sea life breathes in about as much oxygen as the sea produces, so the ocean gives the air less than this total suggests."
+   ],
+   [
+    "One of the smallest plankton makes up to a fifth of the oxygen we breathe.",
+    "It is a tiny bacterium called Prochlorococcus, and NOAA says it may produce up to 20 percent of the oxygen in the whole biosphere."
+   ],
+   [
+    "A bloom can be seen from space, yet each plant lives only a few days.",
+    "The bloom itself can last several weeks. After a huge bloom, the dying plankton can use up the oxygen in the water and leave a dead zone where animals suffocate."
+   ],
+   [
+    "The word phytoplankton means plant that drifts.",
+    "It comes from two Greek words, one for plant and one meaning made to wander or drift. Hundreds of thousands of species live in the oceans."
+   ],
+   [
+    "Dust blown from the Sahara feeds plankton in the North Atlantic.",
+    "A 2008 study from the University of Liverpool found that iron in the dust lets tiny cyanobacteria use phosphorus that is otherwise out of reach. The dust does not reach the South Atlantic, and the scientists linked that to far fewer cyanobacteria there."
+   ],
+   [
+    "The smell of the sea comes from plankton.",
+    "A gas called dimethylsulfide gives the ocean its sweet odor. Algae make its parent chemical inside their cells, and ultraviolet light stresses them into turning it into the gas. Some seabirds follow the smell to blooms, where krill and other food gather."
+   ],
+   [
+    "Whales in the Antarctic depend on plankton that satellites can see.",
+    "Krill, tiny shrimp-like animals, graze on phytoplankton, and penguins, seals and whales eat the krill. NASA calls phytoplankton the foundation of the marine food web."
+   ],
+   [
+    "Ocean plankton take in about as much carbon as all plants on land.",
+    "NASA says phytoplankton capture roughly the same amount as land plants do. Through what it calls the biological carbon pump, about 10 gigatonnes of carbon move from the air to the deep sea every year."
+   ],
+   [
+    "Some plankton wear armor made of chalk.",
+    "Coccolithophores are coated in chalky scales, and a bloom of them makes the water look milky white or bright blue when seen from space."
+   ],
+   [
+    "Winter storms set up the spring bloom.",
+    "In the cold months, mixing lifts nutrients to the surface and also separates plankton from the animals that graze on them. When the sunlight returns at high latitudes, the plankton grow quickly. About 70 percent of the ocean never mixes this way, because its layers stay separate."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "What are phytoplankton?",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/what-are-phytoplankton"
+  },
+  {
+   "title": "How much oxygen comes from the ocean?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html"
+  },
+  {
+   "title": "Why is the ocean blue?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/oceanblue.html"
+  },
+  {
+   "title": "Ocean life in the Ross Sea",
+   "publisher": "NASA Earth Observatory",
+   "year": 2009,
+   "url": "https://science.nasa.gov/earth/earth-observatory/ocean-life-in-the-ross-sea-37556"
+  },
+  {
+   "title": "Saharan dust drives plankton differences between the Atlantic’s north and south",
+   "publisher": "University of Liverpool, via ScienceDaily",
+   "year": 2008,
+   "url": "https://sciencedaily.com/releases/2008/07/080718074110.htm"
+  },
+  {
+   "title": "DMS: the climate gas you’ve never heard of",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "url": "https://www.whoi.edu/oceanus/feature/dms-the-climate-gas-youve-never-heard-of/?id=45946",
+   "year": 2008
+  }
+ ]
+}

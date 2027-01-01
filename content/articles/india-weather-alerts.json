@@ -1,0 +1,184 @@
+{
+ "headline": "Dangerous weather in India, and the people who study it",
+ "about": "This map shows the weather and disaster alerts that India's national alert system is carrying right now. The system is run by the National Disaster Management Authority, and it passes on warnings from the India Meteorological Department and from state agencies. Each shaded area is a region under an alert, colored from blue for a minor one to red for an extreme one, and the alerts cover other disasters as well as weather. Click an area to read the event, how severe and urgent it is, the times it applies, the advice given and who issued it. All the alerts are also listed in the side panel.\n\nThe map is often quiet, because alerts appear only while they are in force. You can add layers that show river flood forecasts for India and its neighbors, and alerts from weather services of South Asia that report to the World Meteorological Organization. Cyclone warnings show up here too, so this is a good place to look when a storm is building in the Bay of Bengal or the Arabian Sea.\n\nThe text of an alert is the agency's own, and it can be updated within minutes. If your area is under a warning, please follow the instructions of the local officials and the national disaster authorities.",
+ "sections": [
+  {
+   "title": "India's hottest weeks",
+   "text": "In each of these six cities May is the hottest month. Nagpur, in the middle of the country, is the hottest of them, with an average high close to 110°F (43°C). Chennai has the lowest daytime high of the six, at 99.1°F (37.3°C), but it has the warmest nights, with an average low of 82.8°F (28.2°C). Warm nights matter because they give the body little chance to recover from the heat of the day.",
+   "table": {
+    "head": [
+     "City",
+     "May high",
+     "May low"
+    ],
+    "rows": [
+     [
+      "Nagpur",
+      "109.6°F (43.1°C)",
+      "82.0°F (27.8°C)"
+     ],
+     [
+      "Ahmedabad",
+      "107.2°F (41.8°C)",
+      "81.1°F (27.3°C)"
+     ],
+     [
+      "Jaipur",
+      "106.0°F (41.1°C)",
+      "80.8°F (27.1°C)"
+     ],
+     [
+      "Delhi",
+      "105.3°F (40.7°C)",
+      "78.6°F (25.9°C)"
+     ],
+     [
+      "Lucknow",
+      "103.8°F (39.9°C)",
+      "76.6°F (24.8°C)"
+     ],
+     [
+      "Chennai",
+      "99.1°F (37.3°C)",
+      "82.8°F (28.2°C)"
+     ]
+    ],
+    "note": "Averages for 1991 to 2020 at weather stations in each city (WMO climate normals)."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "On October 29, 1999 a cyclone with winds that peaked near 160 mph (260 km/h) came ashore in Odisha, then called Orissa, between Puri and Kendrapara. It was the most severe to strike the state since 1971. A wall of water 23 feet (7 m) high swept up to 12 miles (20 km) inland, and the official death toll was 9,885, although unofficial estimates reached 30,000.\n\nIn June 2013 torrential monsoon rain began on the 15th in the Himalayan state of Uttarakhand. Flash floods and landslides followed, and the holy town of Kedarnath was among the places ravaged. On June 24 officials feared that as many as 1,000 people had died while more than 8,000 waited to be rescued.\n\nIn May 2020 Cyclone Amphan became the first super cyclone in the Bay of Bengal since 1999. Its winds had weakened by the time it struck, but gusts still reached 115 mph (185 km/h), and at least 84 people died in India and Bangladesh."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about India",
+  "items": [
+   [
+    "A top official of India's weather service began with diamonds.",
+    "Anna Mani, born in 1918, studied the spectroscopy of diamonds and rubies under Nobel laureate Sir C. V. Raman in 1940. She joined the India Meteorological Department in 1948 and became its Deputy Director-General."
+   ],
+   [
+    "Anna Mani taught India to make its own weather instruments.",
+    "After 1948 she led a program that designed and built rain gauges, barometers, wind instruments and more. After she retired in 1976 she worked on a project that assessed how much solar and wind energy India could use."
+   ],
+   [
+    "More than 1,000 people died in India's heat wave of May 2015.",
+    "Temperatures neared 122°F (50°C) in places, and the BBC reported that most of the deaths were in the southern states of Telangana and Andhra Pradesh."
+   ],
+   [
+    "In the same heat wave the roads of India began to melt.",
+    "CNN reported that commuters could not drive in some places because the asphalt was melting. The highest reading that Wednesday was 116.6°F (47°C) in the eastern states of Jharkhand and Odisha."
+   ],
+   [
+    "India moved about a million people out of Cyclone Fani's way.",
+    "Fani came ashore near Puri on May 3, 2019, with winds of 112 to 118 mph (180 to 190 km/h). The WMO credited accurate forecasts and a large preparedness campaign for keeping the death toll low."
+   ],
+   [
+    "Cyclone Phailin of 2013 was as strong as the one in 1999 but killed 45 people.",
+    "The WMO credited improved forecasts and warnings and better coordinated disaster management. More than 10,000 people died in the 1999 storm, so the gap was very large."
+   ],
+   [
+    "Each name given to an Indian Ocean cyclone is used only once.",
+    "Naming began in September 2004, with names supplied by member countries of a UN panel. The weather center in New Delhi gives a storm its name when it reaches the right strength, and a name is never repeated."
+   ],
+   [
+    "Lightning struck Odisha 39,392 times in a single day.",
+    "On September 2, 2023, it killed 12 people in the state. An expert linked the outbreak to longer dry spells that interrupt the monsoon months."
+   ],
+   [
+    "Nearly all of India's lightning victims live in the countryside.",
+    "The Annual Lightning Report for 2021-22 found that 96 percent of victims were in rural areas, among them farmers, cattle grazers, fishermen and laborers in the open. Odisha declared lightning a state disaster in 2015."
+   ],
+   [
+    "Odisha plans to plant palm trees to draw lightning away from people.",
+    "The state asked its forest and agriculture departments for large-scale plantings, beginning in rural areas around farms. An official said the plan follows studies that show palms help prevent strikes."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Climate normals 1991 to 2020: Ahmedabad",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/AHMEDABAD_42647.csv"
+  },
+  {
+   "title": "Climate normals 1991 to 2020: Jaipur",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/JAIPUR_42348.csv"
+  },
+  {
+   "title": "Climate normals 1991 to 2020: Nagpur",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/NAGPUR_42867.csv"
+  },
+  {
+   "title": "Climate normals 1991 to 2020: Lucknow",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/LUCKNOW_42369.csv"
+  },
+  {
+   "title": "Climate normals 1991 to 2020: New Delhi Ridge",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/NEW_DELHI_RIDGE_42184.csv"
+  },
+  {
+   "title": "Climate normals 1991 to 2020: Chennai Nungambakkam",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/CHENNAI_NUNGAMBAKKAM_43278.csv"
+  },
+  {
+   "title": "Monthly Global Tropical Cyclone Summary, October 1999",
+   "publisher": "Gary Padgett",
+   "year": 1999,
+   "url": "http://australiasevereweather.com/cyclones/2000/summ9910.htm"
+  },
+  {
+   "title": "India plans mass cremation for flood victims",
+   "publisher": "Al Jazeera",
+   "year": 2013,
+   "url": "http://www.aljazeera.com/news/asia/2013/06/201362465625349861.html"
+  },
+  {
+   "title": "Cyclone Amphan: deadly storm batters India and Bangladesh",
+   "publisher": "BBC News",
+   "year": 2020,
+   "url": "https://www.bbc.com/news/world-asia-india-52749935"
+  },
+  {
+   "title": "India heatwave death toll passes 1,000",
+   "publisher": "BBC News",
+   "year": 2015,
+   "url": "https://www.bbc.com/news/world-asia-india-32880180"
+  },
+  {
+   "title": "Celebrating pioneer Indian meteorologist Anna Mani",
+   "publisher": "World Meteorological Organization",
+   "year": 2018,
+   "url": "https://wmo.int/media/news/celebrating-pioneer-indian-meteorologist-anna-mani"
+  },
+  {
+   "title": "Disaster preparedness limits toll from Cyclone Fani",
+   "publisher": "World Meteorological Organization",
+   "year": 2019,
+   "url": "https://wmo.int/media/news/disaster-preparedness-limits-toll-from-cyclone-fani"
+  },
+  {
+   "title": "Northern Indian Ocean names: Arabian Sea and Bay of Bengal",
+   "publisher": "World Meteorological Organization",
+   "url": "https://wmo.int/content/tropical-cyclone-naming/northern-indian-ocean-names-arabian-sea-and-bay-of-bengal"
+  },
+  {
+   "title": "As lightning kills 12 in a day, Odisha proposes palm tree plantations",
+   "publisher": "Mongabay India",
+   "year": 2023,
+   "url": "https://india.mongabay.com/2023/10/as-lightning-kills-12-in-a-day-odisha-proposes-large-scale-palm-tree-plantations/"
+  },
+  {
+   "title": "India's scorcher: what's behind the heat wave",
+   "publisher": "CNN",
+   "year": 2015,
+   "url": "http://www.cnn.com/2015/05/28/world/india-heat-wave-explainer/index.html"
+  }
+ ]
+}

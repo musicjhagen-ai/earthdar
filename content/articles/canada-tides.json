@@ -1,0 +1,218 @@
+{
+ "headline": "Canada's tides, from the Bay of Fundy to the Pacific",
+ "about": "This map shows tide stations along Canada's coasts. Each dot is a place where the Canadian Hydrographic Service publishes tide predictions, in British Columbia, Quebec and Atlantic Canada. Click a dot to see when the water will be highest and lowest today and tomorrow, drawn as a curve. Stations that sit close together bunch into numbered circles, so click a circle to zoom in. You can choose feet or meters with the Units tabs, and a list shows the stations near the center of the map.\n\nThese are predictions worked out ahead of time, and they aren't measured live. A strong wind or a storm can push the real water higher than the curve says, and the map isn't meant for navigation. Near the shore during a storm, listen to what local emergency officials tell you.",
+ "sections": [
+  {
+   "title": "Canada's tides",
+   "text": "Canada has three oceans on its edges, and the tides on each one are different. The Atlantic side has the biggest. At the head of the Bay of Fundy, between New Brunswick and Nova Scotia, the tide can rise 52 feet (16 meters), about the height of a four-story building. Ungava Bay, in northern Quebec, has tides almost as large. On the Pacific coast the range is more moderate, about 16 feet (5 m) at Vancouver on a large tide, and in the Gulf of St. Lawrence it is smaller still.\n\nMost places have two high tides and two low tides a day. In the Bay of Fundy the time from one high tide to the next low tide averages six hours and 13 minutes. On the same beach, the high and low tides come about an hour later each day. That is because the moon takes 24 hours and 52 minutes to return to the same spot in the sky. The table shows the difference between high and low water on a large tide.",
+   "table": {
+    "head": [
+     "Place",
+     "Water",
+     "Large-tide range"
+    ],
+    "rows": [
+     [
+      "Burntcoat Head, NS",
+      "Bay of Fundy",
+      "52.0 ft (15.9 m)"
+     ],
+     [
+      "Saint John, NB",
+      "Bay of Fundy",
+      "28.7 ft (8.8 m)"
+     ],
+     [
+      "Prince Rupert, BC",
+      "Pacific",
+      "24.3 ft (7.4 m)"
+     ],
+     [
+      "Kuujjuaq, QC",
+      "Ungava Bay",
+      "23.5 ft (7.2 m)"
+     ],
+     [
+      "Vancouver, BC",
+      "Pacific",
+      "16.2 ft (5.0 m)"
+     ],
+     [
+      "Rimouski, QC",
+      "St. Lawrence",
+      "15.7 ft (4.8 m)"
+     ],
+     [
+      "Charlottetown, PE",
+      "Gulf of St. Lawrence",
+      "9.4 ft (2.9 m)"
+     ],
+     [
+      "Halifax, NS",
+      "Atlantic",
+      "7.0 ft (2.1 m)"
+     ]
+    ],
+    "note": "Canadian Hydrographic Service: the high water level minus the low water level on a large tide at each station, worked out from the published tide levels."
+   }
+  },
+  {
+   "title": "Tides and storm history",
+   "text": "A storm can add its own push to the tide. The highest water ever recorded at Charlottetown, Prince Edward Island, came on January 21, 2000, when the harbor reached 13.9 feet (4.23 meters) above chart datum, about 4 feet (1.2 m) higher than the highest tide predicted for the port.\n\nThe deep storm that buried St. John's in January 2020 also raised waves 28 feet (8.7 m) high on January 18, and they damaged docks, wharves and yachts. In September 2022, Hurricane Fiona sent storm surges of nearly 6 feet (2 m) onto beaches in Prince Edward Island and Nova Scotia and along southwestern Newfoundland, causing heavy erosion."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about Canada's tides and seas",
+  "items": [
+   [
+    "The Bay of Fundy rocks back and forth like a bathtub.",
+    "The water takes about 13 hours to swing from the mouth of the bay to its head and back. The Atlantic's tide arrives every 12 hours and 25 minutes and gives it a push, like a parent pushing a swing, so the water climbs higher each time."
+   ],
+   [
+    "Ungava Bay in northern Quebec rivals the Bay of Fundy.",
+    "A range of 53 feet (16.2 meters) was recorded at Leaf Basin there in March 2002. Scientists who compared the two places put their biggest possible ranges within 8 inches (0.2 meters) of each other and called the contest a draw."
+   ],
+   [
+    "Millions of shorebirds fill up on mud shrimp in the Bay of Fundy.",
+    "The mud at Shepody Bay is full of mud shrimp, the main food for the migrating shorebirds, mostly semipalmated sandpipers, that stop there each fall on their way to Central and South America."
+   ],
+   [
+    "At low tide you can walk more than half a mile out on the bottom of the bay.",
+    "At Alma beach in Fundy National Park, the tidal flat can stretch more than half a mile (1 km) from the high tide line to the water's edge."
+   ],
+   [
+    "Two surfers once rode a tidal bore for 18 miles.",
+    "In July 2013 they caught the bore on the Petitcodiac River at Belliveau Village and rode it 18 miles (29 km) to Moncton, a North American record at the time. The old record was 5 miles (8 km), set in Alaska in 2011."
+   ],
+   [
+    "On the west coast, Nuu-chah-nulth elders call the low tide the table being set.",
+    "They say so because the beaches uncover so much seafood that people can gather. Pacific Rim National Park Reserve shares their words in its guide to the seashore."
+   ],
+   [
+    "The Pacific shore stays rich with life because it rarely freezes.",
+    "Parks Canada says Pacific Rim has almost no hard freezes and no pack ice to scrape the rocks, and summer fog keeps the creatures that are exposed at low tide from drying out."
+   ],
+   [
+    "Animals on the Fundy shore live through heat and ice.",
+    "Between the tides the temperature can reach 86°F (30°C) in summer and drop to -13°F (-25°C) in winter, and waves and ice cakes batter the shore."
+   ],
+   [
+    "A heat wave timed with very low tides killed about a billion sea creatures.",
+    "In late June 2021 the heat dome arrived during the lowest tides in years. Environment Canada estimates that along the Pacific coast a billion intertidal and marine animals died, including mussels, clams and fish."
+   ],
+   [
+    "Most icebergs in Canadian waters come from western Greenland.",
+    "About 90 percent do, between 10,000 and 40,000 a year. They drift on the Baffin and Labrador currents for two to three years to reach the Grand Banks, a route sometimes called Iceberg Alley."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "High and low tides in Fundy National Park",
+   "publisher": "Parks Canada",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/nature/environment/marees-tides"
+  },
+  {
+   "title": "Spring tides and neap tides",
+   "publisher": "Parks Canada",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/nature/environment/marees-tides/vives-mortes-spring-neap"
+  },
+  {
+   "title": "Marine coastal system, Fundy National Park",
+   "publisher": "Parks Canada",
+   "url": "https://parks.canada.ca/pn-np/nb/fundy/nature/environment/maritime-marine"
+  },
+  {
+   "title": "Tide station 270, Burntcoat Head",
+   "publisher": "Canadian Hydrographic Service",
+   "url": "http://tides.gc.ca/eng/station?sid=270"
+  },
+  {
+   "title": "Tide station 65, Saint John",
+   "publisher": "Canadian Hydrographic Service",
+   "url": "http://tides.gc.ca/eng/station?sid=65"
+  },
+  {
+   "title": "Tide station 9354, Prince Rupert",
+   "publisher": "Canadian Hydrographic Service",
+   "url": "http://tides.gc.ca/eng/station?sid=9354"
+  },
+  {
+   "title": "Tide station 4298, Kuujjuaq",
+   "publisher": "Canadian Hydrographic Service",
+   "url": "http://tides.gc.ca/eng/station?sid=4298"
+  },
+  {
+   "title": "Tide station 7735, Vancouver",
+   "publisher": "Canadian Hydrographic Service",
+   "url": "http://tides.gc.ca/eng/station?sid=7735"
+  },
+  {
+   "title": "Tide station 2985, Rimouski",
+   "publisher": "Canadian Hydrographic Service",
+   "url": "http://tides.gc.ca/eng/station?sid=2985"
+  },
+  {
+   "title": "Tide station 1700, Charlottetown",
+   "publisher": "Canadian Hydrographic Service",
+   "url": "http://tides.gc.ca/eng/station?sid=1700"
+  },
+  {
+   "title": "Tide station 490, Halifax",
+   "publisher": "Canadian Hydrographic Service",
+   "url": "http://tides.gc.ca/eng/station?sid=490"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2020",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2020.html"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2021",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2022",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2022.html"
+  },
+  {
+   "title": "The Changing Bay of Fundy: Beyond 400 Years, proceedings of the 6th Bay of Fundy Science Workshop",
+   "publisher": "Bay of Fundy Ecosystem Partnership",
+   "year": 2005,
+   "url": "http://www.bofep.org/PDFfiles/BoFEP6thProceedings.pdf"
+  },
+  {
+   "title": "Shepody National Wildlife Area",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/national-wildlife-areas/locations/shepody.html"
+  },
+  {
+   "title": "Surfers set record after 29 km ride on Moncton tidal bore",
+   "publisher": "CBC News",
+   "year": 2013,
+   "url": "https://www.cbc.ca/news/canada/new-brunswick/surfers-set-record-after-29-km-ride-on-moncton-tidal-bore-1.1327888"
+  },
+  {
+   "title": "Exploring the seashore",
+   "publisher": "Parks Canada, Pacific Rim National Park Reserve",
+   "url": "https://pcweb2.azureedge.net/-/media/pn-np/bc/pacificrim/pdf/rivage-shore_e.pdf"
+  },
+  {
+   "title": "Discover the seashore",
+   "publisher": "Parks Canada, Pacific Rim National Park Reserve",
+   "url": "https://parks.canada.ca/pn-np/bc/pacificrim/nature/littoral-marin-shoreline"
+  },
+  {
+   "title": "Icebergs: overview",
+   "publisher": "Canadian Ice Service",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/educational-resources/icebergs/overview.html"
+  },
+  {
+   "title": "Iceberg migration",
+   "publisher": "Canadian Ice Service",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/educational-resources/icebergs/migration.html"
+  }
+ ]
+}

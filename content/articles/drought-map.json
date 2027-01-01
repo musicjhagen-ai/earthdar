@@ -1,0 +1,166 @@
+{
+ "headline": "Where the world is dry, and how slowly a drought builds",
+ "about": "This map shows where the land is drier or wetter than it normally is at this time of year, anywhere in the world. You can choose between four views: soil moisture, the risk of drought damage to crops, the rain of the last three months, and how green the plants are. Brown, red and pink mean dry or stressed ground, and blue, purple and green mean wet or lush ground. Places with no color are close to normal. A new map comes out about every 10 days from the Copernicus Global Drought Observatory, which is part of the European Commission.\n\nThe colors compare a place with its own usual conditions, so a desert is not drawn as a drought just because it is dry. A color can also mean different things in different views. A red patch on the rain map says that little rain has fallen lately, while a red patch on the crop map says that plants may already be suffering. Because drought builds slowly, it is worth looking at more than one view before you decide how serious a place is. For the latest local advice on water, please follow your own water utility or government.",
+ "sections": [
+  {
+   "title": "How a drought builds and how it is measured",
+   "text": "Most weather arrives as an event, and drought does not. It is the absence of rain, and the US government’s drought site describes it as a creeping phenomenon because it slowly reaches many parts of life at once. Scientists name its kinds after the water that is missing. Meteorological drought is a stretch of dry weather, agricultural drought is when crops suffer, and hydrological drought is when rivers, reservoirs and wells run low.\n\nThe US Drought Monitor, a weekly map for the United States, tries to measure all of this at once. Its authors compare rain, streamflow, soil moisture and the health of plants with what is normal for the place, and they also listen to local experts. They separate short-term drought, usually under 6 months, which mostly hurts farms and grassland, from long-term drought, which lasts longer than 6 months and reaches rivers and ecosystems. The table shows the levels it uses. A lower percentile means drier ground compared with the past.",
+   "table": {
+    "head": [
+     "Level",
+     "Name",
+     "Percentile"
+    ],
+    "rows": [
+     [
+      "None",
+      "Normal or wet",
+      "Above 30"
+     ],
+     [
+      "D0",
+      "Abnormally dry",
+      "20 to 30"
+     ],
+     [
+      "D1",
+      "Moderate drought",
+      "10 to 20"
+     ],
+     [
+      "D2",
+      "Severe drought",
+      "5 to 10"
+     ],
+     [
+      "D3",
+      "Extreme drought",
+      "2 to 5"
+     ],
+     [
+      "D4",
+      "Exceptional drought",
+      "0 to 2"
+     ]
+    ],
+    "note": "Percentile ranges for most indicators, US Drought Monitor (National Drought Mitigation Center)."
+   }
+  },
+  {
+   "title": "Droughts that changed history",
+   "text": "Years of dry weather on the Great Plains ended with a dramatic day. On April 14, 1935, a dust storm began over central Nebraska in the morning and raced about 800 miles south to near the Mexican border by 4 a.m. the next day. It is remembered as Black Sunday, one of the worst days of the Dust Bowl.\n\nHalf a world away, rain tapered off in Africa’s Sahel in the early 1970s. By 1972 the drought was killing millions of people, and in 1984 almost no rain fell there at all.\n\nMore recently, a tree-ring study found that 2000 through 2021 was the driest 22-year stretch in the southwestern United States since the year 800."
+  }
+ ],
+ "facts": {
+  "title": "10 drought facts from around the world",
+  "items": [
+   [
+    "A meteorologist gave the world its first common drought scale.",
+    "In 1965 Wayne C. Palmer devised the Palmer index, which is negative in a drought and positive in a wet spell. It generally runs from -10 for dry to +10 for wet, and versions of it are still used today."
+   ],
+   [
+    "A heat wave can make the outline of a buried Roman fort show up in the grass.",
+    "In the summer of 2018 a six-week heat wave in the U.K. and Ireland revealed the outline of a Roman fort at Caerhun, Wales. Grass over buried walls withers more quickly and turns brown, while grass over old ditches stays greener. Once the rain came back, many of these traces were no longer visible."
+   ],
+   [
+    "Three agencies take turns drawing the US drought map.",
+    "Since 1999, meteorologists and climatologists from the National Drought Mitigation Center, NOAA and the Department of Agriculture have taken turns as lead author, usually for two weeks at a time. Their job is to make sense of the data when it points in different directions."
+   ],
+   [
+    "More than two million people left the Great Plains in the drought years.",
+    "By 1940, as many as 2.5 million had moved away, and more than half a million were left homeless by the Dust Bowl. The rain did return, and farming practices were improved."
+   ],
+   [
+    "Tree rings are a record of dry and wet years.",
+    "The Laboratory of Tree-Ring Research opened at the University of Arizona in 1937, started by Andrew Ellicott Douglass, who had already worked with wood for more than 30 years."
+   ],
+   [
+    "The Southwest had megadroughts long before anyone measured rain.",
+    "Tree rings let scientists rebuild summer soil moisture back to the year 800, and they show that megadroughts happened again and again between 800 and 1600."
+   ],
+   [
+    "The Sahel’s rain came back only partway.",
+    "From 1990 to 2004 it was slightly below the 1898 to 1993 average, and it varied a great deal from one year to the next."
+   ],
+   [
+    "A World War II landing craft rose out of Lake Mead as the water dropped.",
+    "In July 2022 a Higgins landing craft emerged from the shrinking reservoir in Nevada, less than a mile from Lake Mead Marina. It once lay 185 feet below the surface. Park officials say it is unclear whether it sank by accident or was sunk on purpose."
+   ],
+   [
+    "A small desert rodent can live on seeds and no water.",
+    "Kangaroo rats turn the fats in seeds into water as they digest them, getting about half a gram from every gram of seeds. Their kidneys make their urine almost like crystals, so little water is lost."
+   ],
+   [
+    "A plant that looks dead can turn green within minutes of rain.",
+    "The resurrection plant of the southwestern US and northern Mexico curls into a brown ball for most of the year. It can lose 97 percent of its moisture, and its cells are barely harmed by the wait."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Drought basics",
+   "publisher": "Drought.gov (NOAA and NIDIS)",
+   "url": "https://www.drought.gov/what-is-drought/drought-basics"
+  },
+  {
+   "title": "Drought classification",
+   "publisher": "US Drought Monitor, National Drought Mitigation Center",
+   "url": "https://droughtmonitor.unl.edu/About/AbouttheData/DroughtClassification.aspx"
+  },
+  {
+   "title": "What is the US Drought Monitor?",
+   "publisher": "National Drought Mitigation Center",
+   "url": "https://droughtmonitor.unl.edu/About/WhatistheUSDM.aspx"
+  },
+  {
+   "title": "88th anniversary of the April 1935 dust storm (Black Sunday)",
+   "publisher": "National Weather Service, Dodge City",
+   "url": "https://www.weather.gov/ddc/BlackSunday1935"
+  },
+  {
+   "title": "Defining desertification: temporary drought or permanent desert?",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://earthobservatory.nasa.gov/Features/Desertification/desertification2.php"
+  },
+  {
+   "title": "2000-2021 was the driest 22-year period since the year 800 in the Southwest",
+   "publisher": "NOAA Climate.gov",
+   "url": "https://www.climate.gov/news-features/feed/2000-2021-was-driest-22-year-period-year-800-southwest"
+  },
+  {
+   "title": "History of the Laboratory of Tree-Ring Research",
+   "publisher": "University of Arizona",
+   "url": "https://www.ltrr.arizona.edu/history.html"
+  },
+  {
+   "title": "Kangaroo rat",
+   "publisher": "Organ Pipe Cactus National Monument, National Park Service",
+   "url": "https://www.nps.gov/orpi/learn/nature/kangaroo-rat.htm"
+  },
+  {
+   "title": "Resurrection plant (Selaginella lepidophylla)",
+   "publisher": "Ownbey Herbarium, Washington State University",
+   "url": "https://sbs.wsu.edu/ownbeyherbarium/?p=621"
+  },
+  {
+   "title": "What does precipitation required to end drought really mean?",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://ncei.noaa.gov/node/70"
+  },
+  {
+   "title": "Palmer Drought Severity Index",
+   "publisher": "NCAR Climate Data Guide",
+   "url": "https://climatedataguide.ucar.edu/climate-data/palmer-drought-severity-index-pdsi"
+  },
+  {
+   "title": "The Marks of Time",
+   "publisher": "Archaeology Magazine, Archaeological Institute of America",
+   "url": "https://archaeology.org/collection/the-marks-of-time/"
+  },
+  {
+   "title": "World War II-era vessel emerges in Lake Mead's shrinking waters",
+   "publisher": "NBC News",
+   "url": "https://www.nbcnews.com/news/us-news/world-war-ii-era-vessel-emerges-lake-meads-shrinking-waters-rcna37817"
+  }
+ ]
+}

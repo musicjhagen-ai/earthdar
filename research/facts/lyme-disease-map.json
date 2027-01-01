@@ -1,0 +1,157 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1457014/",
+   "find": [
+    "midsummer",
+    "nymphs",
+    "larvae",
+    "dormant",
+    "adults"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/public-health/services/diseases/lyme-disease/surveillance-lyme-disease.html",
+   "find": [
+    "144",
+    "4,785",
+    "2,025",
+    "5,809",
+    "2016",
+    "2024"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/public-health/services/diseases/lyme-disease.html",
+   "find": [
+    "blacklegged tick",
+    "See your health care provider right away"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://medicine.yale.edu/news-article/bullseye-how-yale-researchers-identified-lyme-disease/",
+   "find": [
+    "Polly Murray",
+    "East Haddam",
+    "Old Lyme",
+    "tracked the symptoms"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://medicine.yale.edu/news-article/bullseye-how-yale-researchers-identified-lyme-disease/",
+   "find": [
+    "51 cases",
+    "39 children",
+    "Steere",
+    "Malawista",
+    "1982",
+    "Burgdorfer"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.caryinstitute.org/news-insights/feature/acorn-glut-signals-lyme-risks",
+   "find": [
+    "2010",
+    "Hudson Valley",
+    "white-footed mice",
+    "acorn"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.caryinstitute.org/news-insights/press-release/35-year-study-reshapes-our-understanding-lyme-disease-ecology",
+   "find": [
+    "Deer",
+    "40%",
+    "nymphs",
+    "35-year"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://medicine.yale.edu/news-article/bullseye-how-yale-researchers-identified-lyme-disease/",
+   "find": [
+    "bullseye-shaped rash",
+    "sweden",
+    "decade earlier",
+    "ticks"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3418206/",
+   "find": [
+    "Borrelia burgdorferi",
+    "probably",
+    "Lyme borreliosis",
+    "5300"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.caryinstitute.org/news-insights/press-release/35-year-study-reshapes-our-understanding-lyme-disease-ecology",
+   "find": [
+    "skunks",
+    "opossums",
+    "not very good at spreading"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.caryinstitute.org/news-insights/press-release/35-year-study-reshapes-our-understanding-lyme-disease-ecology",
+   "find": [
+    "extreme heat",
+    "sheltering deeper",
+    "leaf litter",
+    "severe winter"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.caryinstitute.org/news-insights/press-release/35-year-study-reshapes-our-understanding-lyme-disease-ecology",
+   "find": [
+    "warmer overall",
+    "lower-than-normal",
+    "nymphal"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1457014/",
+   "find": [
+    "13-year",
+    "southeastern New York",
+    "grooming",
+    "chipmunk"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://newsarchive.berkeley.edu/news/media/releases/98legacy/04_17_98a.html",
+   "find": [
+    "lizard",
+    "blood",
+    "kills",
+    "leaches","mid-gut","destroys",
+    "spirochetes"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.vtfishandwildlife.com/hunt/hunting-and-trapping-opportunities/moose/moose-management-faqs",
+   "find": [
+    "single-host",
+    "fall",
+    "snowfall",
+    "larval",
+    "questing"
+   ]
+  }
+ ]
+}

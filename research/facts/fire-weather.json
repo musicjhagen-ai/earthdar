@@ -1,0 +1,163 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://www.weather.gov/media/lox/LOX-Red-Flag-Criteria.pdf",
+      "find": [
+        "Relative Humidity 15 percent",
+        "25 mph",
+        "35 mph",
+        "10 percent",
+        "Dry Lightning",
+        "dry fuels"
+      ]
+    },
+    {
+      "for": "climate",
+      "url": "https://www.spc.noaa.gov/misc/about.html",
+      "find": [
+        "Critical",
+        "20 mph",
+        "60°F",
+        "3 hours"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/loop-fire-california-november-1-1966",
+      "find": [
+        "Angeles National Forest",
+        "faulty electric line",
+        "Santa Ana",
+        "60 mph",
+        "15% relative humidity",
+        "10% RH",
+        "23 firefighters"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/sundance-fire-idaho-september-1-1967",
+      "find": [
+        "16 miles",
+        "single burning period",
+        "dry cold front",
+        "12 to 18 mph",
+        "September 1"
+      ]
+    },
+    {
+      "for": "history 3",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/part-i-south-canyon-fire-colorado-1994-a-four-part-series",
+      "find": [
+        "July 6",
+        "dry cold front",
+        "Fourteen firefighters",
+        "Gambel oak",
+        "record-high temperatures",
+        "low humidities"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://www.spc.noaa.gov/misc/about.html",
+      "find": [
+        "40%",
+        "0.10",
+        "0.50",
+        "Pacific Northwest",
+        "Northern Rockies"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/mann-gulch-montana-august-5-1949",
+      "find": [
+        "22%",
+        "fuel sticks",
+        "16 mph",
+        "low",
+        "No weather was recorded"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/dude-fire-arizona-june-26-1990",
+      "find": [
+        "122",
+        "Phoenix",
+        "three-year drought",
+        "dry lightning",
+        "Fine dead fuel moisture was 3%"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://www.nwcg.gov/6mfs/day-in-history/dude-fire-arizona-june-26-1990",
+      "find": [
+        "convection column",
+        "10:00",
+        "14:00",
+        "downbursts",
+        "Six died",
+        "Haines Index"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://repository.library.noaa.gov/view/noaa/70525/noaa_70525_DS1.pdf",
+      "find": [
+        "lays down",
+        "nighttime humidity recovery",
+        "not laying down"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://www.nps.gov/samo/learn/nature/chaparral.htm",
+      "find": [
+        "stump-sprouting",
+        "seeds",
+        "fire-adapted",
+        "leathery"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://www.atmos.albany.edu/facstaff/rfovell/SantaAna/LATimes_SantaAna.html",
+      "find": [
+        "most common and accepted explanation",
+        "Santa Ana canyon of Orange County",
+        "devil wind"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.wgbh.org/news/national/2023-04-14/seeing-a-red-flag-warning-in-your-weather-app-heres-what-to-do",
+      "find": [
+        "red flag up the flagpole",
+        "12 to 24 hours",
+        "high-danger day"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://news.arizona.edu/news/smell-desert-rain-may-be-good-your-health",
+      "find": [
+        "creosote bush",
+        "familiar smell",
+        "fungus that lives inside"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://www.nwcg.gov/course/ffm/fire-behavior/87-slope-effect-ros",
+      "find": [
+        "preheats",
+        "first tripling",
+        "factor of 2",
+        "4 to 6"
+      ]
+    }
+  ]
+}

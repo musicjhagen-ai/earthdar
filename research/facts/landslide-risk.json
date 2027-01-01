@@ -1,0 +1,201 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one",
+   "find": [
+    "mass of rock, debris, or earth",
+    "gravity",
+    "rainfall, snowmelt",
+    "earthquakes",
+    "submarine landslides"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Usoy",
+    "Lake Sarez",
+    "Murgab",
+    "2.0 x 10 9 m 3"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Deixi",
+    "255-m-high dam",
+    "Min River",
+    "150 x 10 6 m 3"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Vaiont",
+    "250 x 10 6 m 3",
+    "100-m waves"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Mayunmarca",
+    "1.6 x 10 9 m 3",
+    "Mantaro River"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Bairaman",
+    "210-m-high dam",
+    "200 x 10 6 m 3"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.usgs.gov/observatories/yvo/news/remembering-gros-ventre-slide-1925",
+   "find": [
+    "June 23, 1925",
+    "50 million cubic yards",
+    "2,100 feet",
+    "Lower Slide Lake",
+    "200 feet"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.usgs.gov/observatories/yvo/news/remembering-gros-ventre-slide-1925",
+   "find": [
+    "wet spring",
+    "Tensleep Sandstone",
+    "saturated"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.usgs.gov/observatories/yvo/news/remembering-gros-ventre-slide-1925",
+   "find": [
+    "May 18, 1927",
+    "Kelly",
+    "six fatalities",
+    "4 miles"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.usgs.gov/observatories/yvo/news/remembering-gros-ventre-slide-1925",
+   "find": [
+    "1959",
+    "Madison Slide",
+    "spillway"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.usgs.gov/faqs/how-do-landslides-cause-tsunamis",
+   "find": [
+    "July 9, 1958",
+    "Lituya Bay",
+    "524 meters",
+    "1,719 feet",
+    "two fishing boats"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.usgs.gov/faqs/what-was-largest-landslide-united-states-world",
+   "find": [
+    "2.8 cubic kilometers",
+    "1980",
+    "Mount St. Helens",
+    "70-150 miles per hour"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Huascaran",
+    "4,000-5,000",
+    "18,000",
+    "280 km/hr"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.usgs.gov/faqs/how-many-deaths-result-landslides-each-year",
+   "find": [
+    "January 9, 2018",
+    "Montecito",
+    "Thomas Wildfire",
+    "Twenty-three people"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.usgs.gov/faqs/how-do-landslides-cause-tsunamis",
+   "find": [
+    "Canary Islands",
+    "at least five massive",
+    "eastern seaboard"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Nevado del Ruiz",
+    "Armero",
+    "20,000",
+    "warnings"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Rio de Janeiro",
+    "1,000 dead",
+    "1,700 dead",
+    "Serra das Araras"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Hurricane Mitch",
+    "10,000",
+    "4 inches per hour",
+    "Casitas"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.usgs.gov/programs/landslide-hazards/science/catastrophic-landslides-20th-century-worldwide",
+   "find": [
+    "Thistle",
+    "Spanish Fork",
+    "US\\$600 million",
+    "no deaths"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.usgs.gov/faqs/how-many-deaths-result-landslides-each-year",
+   "find": [
+    "25-50",
+    "thousands",
+    "lahars",
+    "rock falls"
+   ]
+  }
+ ]
+}

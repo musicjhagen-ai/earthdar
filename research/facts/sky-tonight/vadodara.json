@@ -1,0 +1,140 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://citizenmatters.in/why-vadodara-was-flooded-yet-again-this-august/",
+      "find": [
+        "Vadodara",
+        "monsoon",
+        "1200 mm"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://citizenmatters.in/why-vadodara-was-flooded-yet-again-this-august/",
+      "find": [
+        "June 2005",
+        "monsoon of 2014"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://citizenmatters.in/why-vadodara-was-flooded-yet-again-this-august/",
+      "find": [
+        "July 31",
+        "500 mm",
+        "crocodiles"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://journals.ku.edu/reptilesandamphibians/article/download/14221/13098",
+      "find": [
+        "In 1993, only nine",
+        "250 individuals",
+        "1995"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://journals.ku.edu/reptilesandamphibians/article/download/14221/13098",
+      "find": [
+        "24 documented",
+        "12 of which were fatal",
+        "48"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://citizenmatters.in/why-vadodara-was-flooded-yet-again-this-august/",
+      "find": [
+        "40 hectares",
+        "2005 and 2018"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://citizenmatters.in/why-vadodara-was-flooded-yet-again-this-august/",
+      "find": [
+        "1200 mm",
+        "500 mm",
+        "storm water drains"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://india.mongabay.com/2018/05/the-great-indian-bustard-stands-on-the-brink-of-extinction/",
+      "find": [
+        "1,260",
+        "1969",
+        "300 in 2008",
+        "Naliya"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://nri.gujarat.gov.in/Home/vadodarahistory",
+      "find": [
+        "banyan trees",
+        "Vishwamitri",
+        "Vadpatra",
+        "Baroda"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://www.mapsofindia.com/vadodra/history/origin.html",
+      "find": [
+        "Vatodar",
+        "heart of Banyan tree"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://www.incredibleindia.gov.in/en/gujarat/vadodara/statue-of-unity",
+      "find": [
+        "180 kilometers per hour",
+        "6.5",
+        "tuned mass dampers",
+        "Vadodara International Airport"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.onmanorama.com/travel/beyond-kerala/2020/02/11/champaner-pavagadh-religious-cultural-sanctuaries-gujarat.html",
+      "find": [
+        "stepwells and tanks",
+        "8th to the 14th centuries"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.deccanherald.com/lifestyle/travel/basking-eternal-glory-690344.html",
+      "find": [
+        "drive from Vadodara",
+        "UNESCO World Heritage Site",
+        "Pavagadh"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://www.incredibleindia.gov.in/en/gujarat/balasinor/balasinor-fossil-park",
+      "find": [
+        "Raiyoli",
+        "13 species",
+        "Rajasaurus narmadensis",
+        "1980s"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://gujarattourism.com/central-zone/panchmahal/jambughoda-wildlife-sanctuary.html",
+      "find": [
+        "70 km from Vadodara",
+        "Teak, mahua and bamboo",
+        "sloth bears",
+        "130.38 sq km"
+      ]
+    }
+  ]
+}

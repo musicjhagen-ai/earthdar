@@ -1,0 +1,162 @@
+{
+ "headline": "Dangerous weather across Asia, from the Gulf to Siberia",
+ "about": "This map collects the official weather warnings of many countries in Asia, including Indonesia, South Korea, Thailand, Saudi Arabia, Kazakhstan and Russia. When you zoom out you see one dot for each alert, and when you zoom in the map loads the outlines of the countries in view. Blue is a minor warning, yellow moderate, orange severe and red extreme, and you can filter by severity. Click an alert to read it as the weather service wrote it.\n\nIt is normal for large parts of the map to be empty. A country only sends a warning when it issues one, so a quiet map can simply mean calm weather. Countries that do not share their warnings are not covered. You can turn on extra layers for storms, disaster alerts from the United Nations and European Union, river flood forecasts, India's national alerts and Japan's warnings. The warnings are in each agency's own wording, and a warning can run out or be replaced before the map checks again.\n\nOfficials in your own country know the local risks best, so let their instructions come first.",
+ "sections": [
+  {
+   "title": "Asia's extremes of heat and cold",
+   "text": "Asia holds some of the hottest and coldest air on Earth. The highest temperature ever accepted for the continent came in Mitribah, Kuwait, on July 21, 2016, and a second reading almost as high was made in Turbat, Pakistan, in 2017. The World Meteorological Organization checked both. In the far northeast of Russia the air is just as extreme in the other direction. Oymyakon and Verkhoyansk are two places in Siberia where the average January day is more than 40 degrees below zero on both the Fahrenheit and Celsius scales.",
+   "table": {
+    "head": [
+     "Country",
+     "Place",
+     "Measurement",
+     "Date"
+    ],
+    "rows": [
+     [
+      "Kuwait",
+      "Mitribah",
+      "129.0°F (53.9°C) high",
+      "July 21, 2016"
+     ],
+     [
+      "Pakistan",
+      "Turbat",
+      "128.7°F (53.7°C) high",
+      "May 28, 2017"
+     ],
+     [
+      "Russia",
+      "Oymyakon",
+      "-50.3°F (-45.7°C) January average",
+      "1991 to 2020"
+     ],
+     [
+      "Russia",
+      "Verkhoyansk",
+      "-48.5°F (-44.7°C) January average",
+      "1991 to 2020"
+     ]
+    ],
+    "note": "Temperature records checked by the World Meteorological Organization, and January averages from its 1991 to 2020 climate normals."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Bangladesh lies at the head of the Bay of Bengal and has suffered some of the deadliest cyclones ever recorded. On November 12 and 13, 1970, a cyclone with winds of 138 mph (222 km/h) reached the coast at high tide and raised the sea by 20 to 33 feet (6 to 10 m). The Bangladeshi encyclopedia Banglapedia counts about 500,000 deaths, while a United States Library of Congress study says as many as 250,000.\n\nOn April 29, 1991, another cyclone brought a wall of water 20 to 25 feet (6.1 to 7.6 m) high and killed about 140,000 people. Afterward the country built about 2,500 cyclone shelters and improved its warnings, and when the severe cyclone Sidr struck on November 15 to 17, 2007, about 3,000 people died, far fewer than in the earlier storms."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Asia",
+  "items": [
+   [
+    "Mongolia has a winter disaster with its own name, the dzud.",
+    "It happens when a summer drought is followed by a harsh winter, and huge numbers of livestock starve or freeze. The dzud of 2010 killed eight million animals."
+   ],
+   [
+    "A dry summer sets up the dzud before the snow arrives.",
+    "Without rain the grass on the steppe does not grow, so sheep, goats and horses cannot put on enough weight to survive the cold months. Overgrazing and spreading desert make it worse."
+   ],
+   [
+    "The Yellow River is called China's Sorrow.",
+    "It carries so much mud, as much as 60 percent of its weight in some stretches, that in its lower reaches the riverbed has risen above the farmland beside it. Dikes hold the water in."
+   ],
+   [
+    "Floods on the Yellow River may have killed almost four million people in 1931.",
+    "PBS reports that in 1887 the river killed nearly two million people and in 1938 nearly one million. Counts from so long ago are rough estimates."
+   ],
+   [
+    "The ice on Lake Baikal is clear enough to watch it crack.",
+    "Baikal is the deepest lake in the world, and in winter it is covered by a transparent shell. In 2021 a skier filmed cracks opening under his skis in ice about 20 inches (50 cm) thick, and the ice made an eerie sound like a laser in a science-fiction film."
+   ],
+   [
+    "Every spring dust from the Gobi Desert sweeps across East Asia.",
+    "In March and April thick plumes stream east from the Gobi and Taklamakan deserts, and they can degrade the air for millions of people. NASA found that this is the only region in the world where dust levels have fallen since 2003."
+   ],
+   [
+    "Peat fires in Indonesia can smolder underground for months.",
+    "Peat burns below the surface and is extremely hard to put out. In 2015 a strong El Niño made the fires in Sumatra and Borneo unusually difficult to control, and the smoke blew over neighboring countries."
+   ],
+   [
+    "Smoke from those fires closed every school in Singapore.",
+    "On September 24, 2015 the air-quality reading there rose into the hazardous range, and it reached 341 the next morning. The Ministry of Education closed all primary and secondary schools, and masks were given to the elderly."
+   ],
+   [
+    "The shape of the Bay of Bengal helps the sea pile up on Bangladesh.",
+    "The coast narrows like a funnel, so that storm surges reach 10 to 30 feet (3 to 9 m) and the land behind is flat and low."
+   ],
+   [
+    "Buildings in the Siberian city of Yakutsk stand on stilts.",
+    "The warmth that a building gives off would melt the frozen ground beneath it, so the buildings are lifted above the permafrost. Yakutsk was founded by Cossacks in the 17th century."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "WMO verifies 3rd and 4th hottest temperature recorded on Earth",
+   "publisher": "World Meteorological Organization",
+   "year": 2019,
+   "url": "https://wmo.int/media/news/wmo-verifies-3rd-and-4th-hottest-temperature-recorded-earth"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020: Oymyakon",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/2.2/data/0-data/Region-2-WMO-Normals-9120/RussianFederation/CSV/Ojmjakon_24688.csv"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020: Verkhoyansk",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/4.4/data/0-data/Region-2-WMO-Normals-9120/RussianFederation/CSV/Verhojansk_24266.csv"
+  },
+  {
+   "title": "Cyclone",
+   "publisher": "Banglapedia, Asiatic Society of Bangladesh",
+   "url": "https://en.banglapedia.org/index.php?title=Cyclone"
+  },
+  {
+   "title": "Bangladesh: the 1970 cyclone",
+   "publisher": "Library of Congress Country Studies",
+   "url": "http://countrystudies.us/bangladesh/16.htm"
+  },
+  {
+   "title": "The slow and deadly dzud in Mongolia",
+   "publisher": "BBC News",
+   "year": 2016,
+   "url": "https://www.bbc.com/news/world-asia-35983912"
+  },
+  {
+   "title": "Deluge: the Yellow River",
+   "publisher": "PBS NOVA",
+   "url": "https://www.pbs.org/wgbh/nova/flood/deluge.html"
+  },
+  {
+   "title": "How Russians build cities on permafrost",
+   "publisher": "Russia Beyond",
+   "url": "https://www.rbth.com/science-and-tech/329220-yakutsk-architecture-permafrost"
+  },
+  {
+   "title": "What is that eerie sound coming from the Baikal ice?",
+   "publisher": "Russia Beyond",
+   "year": 2021,
+   "url": "https://www.rbth.com/lifestyle/334477-sound-baikal-ice-cracking/amp"
+  },
+  {
+   "title": "A wall of dust over the Korean Peninsula",
+   "publisher": "NASA Earth Observatory",
+   "year": 2024,
+   "url": "https://earthobservatory.nasa.gov/images/152728/a-wall-of-dust-over-the-korean-peninsula"
+  },
+  {
+   "title": "Smoke blankets Indonesia",
+   "publisher": "NASA Earth Observatory",
+   "year": 2015,
+   "url": "https://earthobservatory.nasa.gov/images/86681/smoke-blankets-indonesia"
+  },
+  {
+   "title": "Hazardous air quality conditions in Singapore",
+   "publisher": "NASA Scientific Visualization Studio",
+   "year": 2015,
+   "url": "https://svs.gsfc.nasa.gov/30699"
+  }
+ ]
+}

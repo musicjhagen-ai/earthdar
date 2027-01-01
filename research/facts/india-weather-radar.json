@@ -1,0 +1,181 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/CHERRAPUNJEE_42515.csv",
+   "find": [
+    "2608.1",
+    "2665.4",
+    "11175.8",
+    "10.2"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/MUMBAI_SANTACRUZ_43003.csv",
+   "find": [
+    "919.9",
+    "526.3",
+    "560.8"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/CHENNAI_NUNGAMBAKKAM_43278.csv",
+   "find": [
+    "373.6",
+    "300.3",
+    "182.4"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-2-WMO-Normals-9120/India/CSV/NEW_DELHI_RIDGE_42184.csv",
+   "find": [
+    "193.6",
+    "197.4",
+    "119.3"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html",
+   "find": [
+    "Monsoon",
+    "early June",
+    "mid September"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.guinnessworldrecords.com/world-records/10000/greatest-monthly-rainfall",
+   "find": [
+    "9,300",
+    "July 1861",
+    "26,461",
+    "Cherrapunji"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html",
+   "find": [
+    "944",
+    "July 26, 2005"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "http://news.bbc.co.uk/2/hi/south_asia/2977169.stm",
+   "find": [
+    "trucks",
+    "water",
+    "deforestation",
+    "pollution",
+    "wettest"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.hindustantimes.com/india/cherrapunjee-gets-new-name-sohra/story-au2KwKygLAgm0JzgSFbf3N.html",
+   "find": [
+    "Sohra",
+    "Khasi",
+    "British",
+    "pronounce"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.bbc.com/travel/article/20150218-indias-amazing-living-root-bridges",
+   "find": [
+    "Meghalaya",
+    "roots",
+    "living",
+    "rivers"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://earthobservatory.nasa.gov/features/Monsoon",
+   "find": [
+    "350 percent",
+    "1997",
+    "nutrients",
+    "phytoplankton"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.nationalgeographic.com/environment/article/india-rare-flower-agriculture-conservation-news",
+   "find": [
+    "12 years",
+    "1838",
+    "15 times",
+    "Western Ghats",
+    "2006"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nationalgeographic.com/environment/article/india-rare-flower-agriculture-conservation-news",
+   "find": [
+    "Muthuvan",
+    "flowerings",
+    "1st century",
+    "Tamil"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.ebsco.com/research-starters/history/first-weather-map",
+   "find": [
+    "Halley",
+    "1686",
+    "monsoons"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://royalsociety.org/blog/2015/07/debating-the-winds/",
+   "find": [
+    "1686",
+    "Hadley",
+    "1735",
+    "monsoons"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1830550",
+   "find": [
+    "740",
+    "846",
+    "Speed restrictions",
+    "24 hours",
+    "Konkan"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.scientificamerican.com/blog/extinction-countdown/14-new-species-of-endangered-dancing-frogs-discovered-in-india-video/",
+   "find": [
+    "14 new",
+    "Micrixalus",
+    "dance",
+    "kick",
+    "after monsoon"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.outlookindia.com/national/monsoon-reaches-kerala-earliest-in-almost-15-years",
+   "find": [
+    "June 1",
+    "July 8",
+    "September 17",
+    "October 15"
+   ]
+  }
+ ]
+}

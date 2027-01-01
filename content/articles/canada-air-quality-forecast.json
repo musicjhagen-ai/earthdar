@@ -1,0 +1,126 @@
+{
+ "headline": "Wildfire smoke and air quality across Canada",
+ "about": "This map shows a forecast of fine particles in the air, called PM2.5, for Canada and the rest of North America. PM2.5 is the tiny soot that wildfire smoke is made of, and it is small enough to get deep into your lungs. The forecast comes from a computer model run by Environment and Climate Change Canada and looks ahead 72 hours. Colors run from green for clean air to dark red for heavy pollution, and the time bar steps through the three days.\n\nThe smoke map and the fire detection map are available as extra layers, so you can see where a smoke plume is coming from. A forecast is a best guess. If a fire grows faster than expected or the wind changes, the smoke will end up somewhere else. The map gives an outdoor reading for a wide area, and air indoors or near a busy road can be different.\n\nWhen smoke is heavy, your local public health office will say whether to stay indoors.",
+ "sections": [
+  {
+   "title": "Canada's smoke seasons",
+   "text": "Most of the smoke in Canada's air comes from wildfires, and the amount changes a great deal from year to year. Before 2023 the biggest fire year on record was 1995, when about 27,000 square miles (70,000 km²) burned. The average for the ten years before 2023 was about 10,600 square miles (27,538 km²).\n\nThen 2023 more than doubled the old record, and 2024 was big as well. In 2024 nearly a third of the burned area was in the Northwest Territories, where about 1.7 million hectares, or about 6,600 square miles (17,000 km²), burned. A quiet year looks very different. In 2022 British Columbia burned only about 400 square miles (1,050 km²), well under its ten-year average of about 1,600 square miles (4,232 km²), yet Metro Vancouver still had 18 days with air quality advisories, 12 of them after the middle of September.",
+   "table": {
+    "head": [
+     "Year",
+     "Area burned"
+    ],
+    "rows": [
+     [
+      "Previous record (1995)",
+      "27,000 sq mi (70,000 km²)"
+     ],
+     [
+      "10-year average to 2022",
+      "10,600 sq mi (27,538 km²)"
+     ],
+     [
+      "2023",
+      "Over 69,000 sq mi (180,000 km²)"
+     ],
+     [
+      "2024",
+      "Over 20,000 sq mi (53,000 km²)"
+     ]
+    ],
+    "note": "Environment and Climate Change Canada, Canada's top weather stories of 2023 and 2024. The 2023 and 2024 figures are reported as more than 18 million and more than 5.3 million hectares."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "By June 27, 2023, Canada had already passed its earlier record for area burned, and the fires kept going. Entire cities and several Indigenous communities were emptied by the threat of fire. British Columbia, Alberta, Quebec, Nova Scotia and the Northwest Territories each burned more than in any year since records began in 1980.\n\nThe smoke traveled far from the fires. Plumes drifted into the United States, where they made headlines in New York City, and across the Atlantic Ocean. Skies were still smoky in October, with 753 fires still burning."
+  }
+ ],
+ "facts": {
+  "title": "10 smoke and air quality facts about Canada",
+  "items": [
+   [
+    "Smoke from Canada's fires reached Europe.",
+    "It crossed the Atlantic and fouled the air over Greenland, Iceland and other parts of Europe, thousands of miles from the fires."
+   ],
+   [
+    "A fire at Jasper in 2024 made its own thunderstorm.",
+    "The fire was so intense that lightning flashed near it, and the smoke darkened the sky 41 miles (66 km) away in Hinton until the streetlights came on."
+   ],
+   [
+    "Canada has a coastline where the rock itself burns.",
+    "Along the Arctic coast between Tuktoyaktuk and Paulatuk, shale cliffs called Ingniryuat by the Inuvialuit have burned for a very long time. The burning has been strong enough to push the Horton River into a new delta."
+   ],
+   [
+    "Ponds at the Smoking Hills may be the most acidic natural water ever reported.",
+    "A scientist with the Geological Survey of Canada says only one kind of microbe can live in them. The area also has a mineral called jarosite, which is common on Mars and found in only a few places on Earth."
+   ],
+   [
+    "Sudbury once had the tallest structure in the world.",
+    "The Copper Cliff smelter superstack, finished in 1972, stands 1,250 feet (381 m) tall. By the 1960s, smelter fumes and logging had left large parts of the Sudbury region as barren rock."
+   ],
+   [
+    "Sudbury's hills have turned green again.",
+    "Since 1978 crews have limed and grassed more than 8,600 acres (3,500 hectares) of barren ground and planted more than 10 million trees."
+   ],
+   [
+    "Jack pine cones stay shut until a fire opens them.",
+    "The cones are sealed until extreme heat is reached, so the seeds are released onto ground that fire has just cleared and fertilized with ash. Fireweed is usually the first plant to come back."
+   ],
+   [
+    "Woodpeckers can increase fifty times after a fire.",
+    "They arrive to feast on insects that move into the burned trees. Black bears find more berries in burned forest, and lynx hunt snowshoe hares there."
+   ],
+   [
+    "For many decades Canada's national parks put out every fire.",
+    "Fire has been part of the boreal forest for more than 9,000 years. Pukaskwa National Park started using prescribed burns in 1998, with a 25-acre (10-hectare) white pine restoration burn as its first."
+   ],
+   [
+    "Putting out fires can bring insect pests.",
+    "Decades of suppression left many trees in Canada's parks at the age that pests such as the spruce budworm like best. Parks Canada says a planned burn in the right place can break up those patches."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Canada's top 10 weather stories of 2023",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2024",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2024.html"
+  },
+  {
+   "title": "What N.W.T.'s Smoking Hills could tell us about Mars",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/news/canada/north/smoking-hills-ingniryuat-mars-1.6449857"
+  },
+  {
+   "title": "Copper Cliff smelter superstack, Greater Sudbury",
+   "publisher": "Ontario Geological Survey",
+   "url": "https://files.ontario.ca/ndmnrf-geotours-copper-cliff-superstack-en-2021-12-13.pdf"
+  },
+  {
+   "title": "Regreening Program",
+   "publisher": "City of Greater Sudbury",
+   "url": "https://www.greatersudbury.ca/live/environment-and-sustainability1/regreening-program/"
+  },
+  {
+   "title": "The role of fire, Pukaskwa National Park",
+   "publisher": "Parks Canada",
+   "url": "https://parks.canada.ca/pn-np/on/pukaskwa/nature/conservation/feu-fire"
+  },
+  {
+   "title": "2023 Wood Buffalo wildfires",
+   "publisher": "Parks Canada",
+   "url": "https://parks.canada.ca/pn-np/nt/woodbuffalo/visit/wildfire-info"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2022",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2022.html"
+  }
+ ]
+}

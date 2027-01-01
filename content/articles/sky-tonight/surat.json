@@ -1,0 +1,107 @@
+{
+  "headline": "Surat's night sky, from a tidal coast with a very dry spring",
+  "about": "Surat sits near the sea in south Gujarat, and the stargazing map on this page is built for a coastal city that has one cloudy season and a long clear one. The card lists tonight's Sun, Moon and planets. The map scores each area on how much cloud is forecast, how dark the sky is and how bright the Moon is, and it shades the best combinations most strongly.\n\nThe clear season here is unusually long. From February to May average cloud cover sits at 19 to 21 percent, and from October to January it runs from 24 to 27 percent. Then the monsoon arrives. June averages 60 percent, and July and August reach 83 and 81 percent. September is still at 55 percent, so even the first nights of autumn can be poor.\n\nBeing near the coast has a cost. Humid sea air can leave a haze that the forecast does not count as cloud, and it is thickest low in the sky, where planets rise. If you can, look from the edge of the city on a night after a dry spell.\n\nA well-scored square on the map is a good bet and not a guarantee, so glance at the real sky before you carry a telescope out.",
+  "sections": [
+    {
+      "title": "Surat's climate",
+      "text": "Surat is a hot, humid coastal city, and temperatures never fall very far. January afternoons average about 86°F (30.2°C) and nights about 59°F (15.2°C). The heat peaks before the rains, with afternoons near 98°F (36.6°C) in April and nights near 81°F (27.4°C) in May.\n\nThe rain is heavy and concentrated. June to September delivers about 47 inches (1,191 mm), which is around 96 percent of the yearly total of 49 inches (1,243 mm). July is the wettest month at about 18 inches (466 mm), and October adds only about 1.6 inches (41 mm). From November to May the city gets very little.\n\nThe cloud numbers are good news for the rest of the year. February, March and April are the clearest months at 19 to 20 percent, and May is only 21. Cloud jumps to 60 percent in June, peaks at 83 percent in July and falls back to 26 percent by October.",
+      "table": {
+        "city": "surat",
+        "cols": [
+          "max",
+          "min",
+          "rain",
+          "cloud"
+        ]
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "The flood of August 2006 is the event Surat still measures other weather against. Heavy rain fell over the Tapi basin upstream, and the Ukai dam reservoir was raised to 335.5 feet by the end of August 5 and to 339.5 feet by the morning of August 7, when it was 90 percent full. That day the outflow was increased from 500,000 to 800,000 cubic feet per second in six hours.\n\nThe release reached a peak of about 900,000 cubic feet per second on August 8 and stayed there until the morning of August 9. The floods reached the city and much of the district, and the Gujarat government's own estimate put the damage above 210 billion rupees. A citizens' network later said the disaster could have been avoided if water had been let out of the dam earlier."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about Surat",
+    "items": [
+      [
+        "Tides near Surat are the highest on India's coast.",
+        "The Gulf of Khambhat narrows like a funnel, which makes the water climb as it moves in. At Bhavnagar the biggest spring tide recorded was 41 feet (12.5 meters)."
+      ],
+      [
+        "The sea here retreats a long way at low tide.",
+        "Because the tidal range is so large, the upper Gulf of Khambhat has mudflats that reach 1 to 3 miles (1.5 to 5 km) out. This may be the widest stretch of tidal flat on the Indian coast."
+      ],
+      [
+        "Most of the water that floods Surat falls in other states.",
+        "About 98 percent of the land that drains to the Ukai dam lies in Maharashtra and Madhya Pradesh. Rain in those states decides how full the reservoir gets."
+      ],
+      [
+        "Whale sharks are released from fishing nets off Gujarat, 987 so far.",
+        "Whale sharks were once hunted along the Saurashtra coast and are now voluntarily protected by local fishers. In 23 years the conservation group WTI, fishing communities and the forest department have released 987 of them."
+      ],
+      [
+        "Satellite tags followed Gujarat's whale sharks as far as Somalia and the Maldives.",
+        "India's first satellite tagging of whale sharks mapped their travels to the Somali coast and the Maldives. Eighteen of the sharks released were newborns, which suggests that Veraval and Sutrapada may be breeding grounds."
+      ],
+      [
+        "Vansda National Park in southern Gujarat is a forest of teak and bamboo.",
+        "The park gets nearly 79 inches (2,000 mm) of rain a year, which keeps the forest green. It joins the forests of the neighboring Dang district."
+      ],
+      [
+        "Logging was largely banned at Vansda from 1952, so its old forest survived.",
+        "Its rulers had discouraged commercial felling to save valuable timber, and Gujarat made it a national park in 1979. More than 440 species of flowering plants are recorded there."
+      ],
+      [
+        "Winter in Surat is the season of ponk, green millet roasted in mud ovens.",
+        "The green jowar grows near Hazira, between the Tapti delta and the Arabian Sea. The bundles are roasted, then threshed by the river below Sardar Bridge, and women separate the grains in front of the stalls."
+      ],
+      [
+        "Undhiyu is Surat's winter feast of beans, yams and green garlic.",
+        "The dish combines broad beans, potatoes, sweet potatoes, purple yam, seedless cucumbers, brinjal and skin-on Rajagiri bananas. It is spiced with green garlic, chilies, coconut and coriander."
+      ],
+      [
+        "Dumas Beach, near Surat, is covered in black sand.",
+        "It lies along the Arabian Sea, 13 miles (21 km) southwest of Surat. Gujarat Tourism calls the black sand that covers the beach its main attraction."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Gulf of Khambhat, a coastal environmental atlas",
+      "publisher": "National Centre for Coastal Research, Government of India",
+      "url": "https://nccr.gov.in/sites/default/files/GulfofKhambhat.PDF"
+    },
+    {
+      "title": "Citizens' reports indict Gujarat government for Surat floods",
+      "publisher": "Down To Earth",
+      "year": 2006,
+      "url": "https://www.downtoearth.org.in/environment/citizens-reports-indict-gujarat-government-for-surat-floods-6606"
+    },
+    {
+      "title": "Surat floods: how it was a preventable disaster",
+      "publisher": "South Asia Network on Dams, Rivers and People",
+      "year": 2006,
+      "url": "https://sandrp.in/wp-content/uploads/2018/03/surat_floods_aug-06.pdf"
+    },
+    {
+      "title": "Communities in conservation: protecting India's whale sharks",
+      "publisher": "IFAW",
+      "url": "https://www.ifaw.org/international/journal/communities-conservation-protecting-india-whale-sharks"
+    },
+    {
+      "title": "Vansda National Park",
+      "publisher": "Vajiram and Ravi",
+      "url": "https://vajiramandravi.com/current-affairs/vansda-national-park/"
+    },
+    {
+      "title": "Food trail: eat your way through Surat",
+      "publisher": "Incredible India",
+      "url": "https://www.incredibleindia.gov.in/en/gujarat/surat/food-trail-eat-your-way-through-surat"
+    },
+    {
+      "title": "Dumas Beach, Surat",
+      "publisher": "Gujarat Tourism",
+      "url": "https://www.gujarattourism.com/south-zone/surat/dumas-beach.html"
+    }
+  ]
+}

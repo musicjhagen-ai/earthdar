@@ -1,0 +1,141 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.ll.mit.edu/r-d/publications/forecast-aids-lessen-impact-marine-stratus-san-francisco-international-airport",
+   "find": [
+    "marine stratus",
+    "parallel",
+    "four-year",
+    "1-2 hour"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://aircrafticing.grc.nasa.gov/2_5_2_1.html",
+   "find": [
+    "Type I",
+    "Type IV",
+    "Active Frost",
+    "Freezing Fog",
+    "12:00"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://news.ucar.edu/11336/tornadoes-microbursts-and-silver-linings",
+   "find": [
+    "June 24, 1975",
+    "113",
+    "Fujita",
+    "microburst",
+    "1995"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://weather.com/news/news/2020-02-09-jet-stream-north-atlantic-flights-record-time",
+   "find": [
+    "112",
+    "four hours and 56 minutes",
+    "six hours and 13 minutes",
+    "five hours and 13 minutes",
+    "200 mph"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://aircrafticing.grc.nasa.gov/2_5_2_1.html",
+   "find": [
+    "1988",
+    "Minor deposits of snow",
+    "overran"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://cals.cornell.edu/news/2021/08/planes-four-times-likely-hit-birds-during-migrations",
+   "find": [
+    "400%",
+    "700%",
+    "radar",
+    "Newark"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://cals.cornell.edu/news/2021/08/planes-four-times-likely-hit-birds-during-migrations",
+   "find": [
+    "Ninety percent",
+    "migratory",
+    "Canada geese",
+    "robin"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://news.ucar.edu/11336/tornadoes-microbursts-and-silver-linings",
+   "find": [
+    "NIMROD",
+    "1978",
+    "50 microbursts",
+    "180",
+    "CLAWS"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://science.nasa.gov/earth/earth-observatory/snowstorms-in-colorado-17808",
+   "find": [
+    "December 20 and 21",
+    "44 inches",
+    "hub",
+    "thousands"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://rafmuseum.org.uk/research/archive-exhibitions/worth-a-thousand-words-air-diagrams/fog-dispersal",
+   "find": [
+    "1942",
+    "Churchill",
+    "100,000",
+    "2,500",
+    "1943"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.scientificamerican.com/blog/history-of-geology/june-24-1982-the-jakarta-incident/",
+   "find": [
+    "June 24, 1982",
+    "Galunggung",
+    "Jakarta",
+    "melted",
+    "11"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://ncas.ac.uk/?p=1406",
+   "find": [
+    "£130m",
+    "nine kilometers",
+    "St Elmo",
+    "almost one month"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://europeanaviationhistory.blogspot.com/2024/07/general-winter-joins-airlift.html",
+   "find": [
+    "November 28",
+    "100 hours",
+    "November 29",
+    "Finland",
+    "Italy",
+    "two weeks"
+   ]
+  }
+ ]
+}

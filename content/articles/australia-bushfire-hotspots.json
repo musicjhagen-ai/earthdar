@@ -1,0 +1,153 @@
+{
+  "headline": "Satellites that see fire from space, and where Australia burns",
+  "about": "This map shows places where satellites have measured unusual heat on the ground in Australia. Each dot is a hot spot, colored by how recent it is, from pale yellow for the newest to dark red for the oldest. You can choose the last 6 hours, the last 24 hours or the last 3 days, and you can hide the less certain detections by choosing medium or high confidence. Clicking a dot gives its time, the satellite that saw it, its heat output and how sure the detection is.\n\nThe dots come from Geoscience Australia, which gathers them from Japan's Himawari-9 and from satellites that circle the poles. Some satellites look at the country every 10 minutes, and a dot appears a little after the satellite looked. A dot is a hot place, and it is not a drawing of a fire. It can be a large fire, a small one, a gas flare or a hot industrial site. When there are very many, the newest 6,000 are drawn.\n\nThis map is not meant for safety decisions. If there is a fire near you, follow your state fire service and its warnings.",
+  "sections": [
+    {
+      "title": "When and where Australia burns",
+      "text": "Very little of Australia is free from fire, and the danger time depends on where you are. The Bureau of Meteorology says the dry summer months are the risk for the south, while the north is at risk during winter, which is its dry season. Knowing the season helps when you read the dots, because they gather in different places at different times of the year.\n\nIn the south-east, fuels dry out through summer and autumn. Farther north along the coast, in New South Wales and southern Queensland, the greatest danger comes after the dry winter and spring. The north-west of Western Australia and the Northern Territory burn in their warm, dry winter and spring, when the grasses are dead. The south-west of Western Australia has its danger from late spring to early autumn, after the winter rains have dried out.",
+      "table": {
+        "head": [
+          "Region",
+          "Main fire season"
+        ],
+        "rows": [
+          [
+            "South-east",
+            "Summer and autumn"
+          ],
+          [
+            "New South Wales, south Queensland",
+            "Spring to mid-summer"
+          ],
+          [
+            "North-west WA, Northern Territory",
+            "Winter and spring"
+          ],
+          [
+            "South-west WA",
+            "Spring and summer"
+          ]
+        ],
+        "note": "Bureau of Meteorology, Australia's bushfire seasons."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "Japan's weather satellites have watched the western Pacific since April 6, 1978, when GMS, the first of the series, began operating. The satellites that give this map most of its detections came much later. Himawari-8 went into service as the main satellite on July 7, 2015, and it repeats a full-disk picture every 10 minutes.\n\nOn December 13, 2022, the job passed to its younger twin. Himawari-9 is now the main satellite, and Himawari-8 stays on standby."
+    }
+  ],
+  "facts": {
+    "title": "10 facts about fire, heat and satellites in Australia",
+    "items": [
+      [
+        "A hotspot is not always a fire.",
+        "Geoscience Australia says a hotspot marks a place of unusually high temperature, and that place may be a fire or another source of heat such as industrial activity, a gas flare or a hot surface."
+      ],
+      [
+        "Gum trees hide thousands of buds under their bark.",
+        "After a fire, these dormant buds sprout along the trunk and branches, and the tree can look like a row of green toothbrushes. The bark often singes black on the surface without burning through, which protects the buds."
+      ],
+      [
+        "Banksia cones can stay shut until a fire opens them.",
+        "The woody fruits protect the seeds from fire and from hungry animals, and in many species they do not open until they have been burnt or have dried out completely. South-western Australia has the most banksias, with 60 species."
+      ],
+      [
+        "Some birds are said to carry fire in their beaks.",
+        "A 2017 study collected eyewitness reports from the tropical north. It concluded that black kites, whistling kites and brown falcons carry burning sticks to unburnt grass, and it suggests they do this to flush out prey."
+      ],
+      [
+        "Smoke itself can wake a seed.",
+        "In 2004 scientists in Perth found a compound in smoke that makes seeds sprout. They later named the family karrikins, after karrik, the Noongar word for smoke."
+      ],
+      [
+        "Some cultural fires burn cooler than planned burns.",
+        "A 2017 report on a burn near Bendigo in Victoria said Aboriginal cultural fires burn far cooler than planned burns, so the smoke is light and patchy. It was thought to be the first burn of its kind in the state in 170 years."
+      ],
+      [
+        "Some beetles fly toward fires to lay their eggs.",
+        "Fire-chaser beetles can only lay eggs in freshly burnt trees, and National Geographic says they will travel over 37 miles (60 kilometers) to find a fire. They sense heat with a pair of pits under the middle legs, and in the 1940s they swarmed fans at a Berkeley football stadium full of cigarette smoke."
+      ],
+      [
+        "Grass that grows in a wet year can burn in the next dry spell.",
+        "The Bureau of Meteorology says even desert regions have scrub fires when good wet-season rains are followed by a long dry spell."
+      ],
+      [
+        "A low near Tasmania can send hot west winds to the New South Wales coast.",
+        "In spring and early summer, a deep low-pressure system near Tasmania can push strong, hot and dry westerlies over coastal districts. In the south-west of Western Australia, heat troughs near the Pilbara bring surges of hot air from the interior."
+      ],
+      [
+        "A coal fire in New South Wales has burned for at least 6,000 years.",
+        "Under Burning Mountain, near Wingen, the fire smolders about 100 feet (30 meters) underground and creeps south about 3 feet (1 meter) a year. ScienceAlert notes that Wingen means fire in the language of the Wanaruah people."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Australia's bushfire seasons",
+      "publisher": "Bureau of Meteorology",
+      "year": 2013,
+      "url": "https://media.bom.gov.au/social/blog/50/australias-bushfire-seasons"
+    },
+    {
+      "title": "Hotspots",
+      "publisher": "Geoscience Australia",
+      "url": "https://www.ga.gov.au/scientific-topics/dea/dea-data-and-products/dea-hotspots"
+    },
+    {
+      "title": "Satellite status",
+      "publisher": "Japan Meteorological Agency, Meteorological Satellite Center",
+      "url": "https://www.data.jma.go.jp/mscweb/en/oper/status.html"
+    },
+    {
+      "title": "Meteorological satellites Himawari-8 and Himawari-9",
+      "publisher": "Japan Meteorological Agency",
+      "url": "https://www.jma.go.jp/jma/jma-eng/satellite/himawari89.html"
+    },
+    {
+      "title": "Himawari-8/9 Imager (AHI)",
+      "publisher": "Japan Meteorological Agency, Meteorological Satellite Center",
+      "url": "https://www.data.jma.go.jp/mscweb/en/himawari89/space_segment/spsg_ahi.html"
+    },
+    {
+      "title": "Hard to kill: here's why eucalypts are survival experts",
+      "publisher": "The Conversation",
+      "year": 2024,
+      "url": "https://theconversation.com/hard-to-kill-heres-why-eucalypts-are-survival-experts-222743"
+    },
+    {
+      "title": "Banksia",
+      "publisher": "Australian National Botanic Gardens",
+      "url": "https://www.anbg.gov.au/banksia/"
+    },
+    {
+      "title": "Australian firehawk raptors intentionally spread wildfires",
+      "publisher": "The Nature Conservancy",
+      "year": 2018,
+      "url": "https://blog.nature.org/2018/01/12/australian-firehawk-raptors-intentionally-spread-wildfires/"
+    },
+    {
+      "title": "What are karrikins and how were they discovered by plants?",
+      "publisher": "BMC Biology",
+      "year": 2015,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4687367"
+    },
+    {
+      "title": "Traditional burning: reviving Indigenous cultural burns for bushfire management",
+      "publisher": "SBS News",
+      "year": 2017,
+      "url": "https://www.sbs.com.au/news/traditional-burning-reviving-indigenous-cultural-burns-for-bushfire-management"
+    },
+    {
+      "title": "Fire-chasing beetles sense infrared radiation from fires hundreds of kilometres away",
+      "publisher": "National Geographic",
+      "year": 2012,
+      "url": "https://www.nationalgeographic.com/science/phenomena/2012/05/27/fire-chasing-beetles-sense-infrared-radiation-from-fires-hundreds-of-kilometres-away/"
+    },
+    {
+      "title": "This Mysterious Fire in Australia Has Been Burning For at Least 6,000 Years",
+      "publisher": "ScienceAlert",
+      "year": 2022,
+      "url": "https://www.sciencealert.com/this-mysterious-fire-in-australia-has-been-burning-non-stop-for-at-least-6-000-years"
+    }
+  ]
+}

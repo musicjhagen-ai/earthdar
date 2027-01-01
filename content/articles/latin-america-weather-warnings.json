@@ -1,0 +1,158 @@
+{
+  "headline": "Dangerous weather from Mexico to Patagonia, and the warnings for it",
+  "about": "This map shows official weather warnings from the national weather services of Argentina, Chile, Colombia, Ecuador, Paraguay and Uruguay, and from countries in Central America and the Caribbean. Each dot or shaded area is one warning, and the colors run from blue for a minor warning to red for an extreme one. Zoomed out you see one dot per warning, and when you zoom in the map loads the outlines for the countries in view. You can filter by how serious a warning is, and the text of each one is shown as the agency wrote it.\n\nThe map checks for new warnings every 3 minutes. Storm tracks, disaster alerts and river flood points can be switched on over the warnings, and they are worth a look during hurricane season, when a warning and a storm track together tell a fuller story.\n\nAn empty area does not always mean calm weather, because the map can show only the warnings that a weather service publishes. Please follow the instructions of your own national weather service and local civil protection office.",
+  "sections": [
+    {
+      "title": "Extremes from Mexico to Chile",
+      "text": "Latin America stretches from the tropical Caribbean to the cold tip of Patagonia, and its dangers change along the way. In the north, Atlantic hurricanes are the main threat. On July 2, 2024, Hurricane Beryl became a Category 5 storm in the Caribbean Sea, the earliest in a year that has happened in the North Atlantic. It wrecked Grenada and Saint Vincent and the Grenadines. Mexico is prone to drought and heat. It had its driest year on record in 2023, and in 2024 it had its hottest May.\n\nIn the south, Chile has been dry for a long time, with rain below average for 17 years in a row from 2007 to 2023. Argentina turned cold in 2024, and Santiago had its coldest May since 1950. The table lists some notable readings from that year.",
+      "table": {
+        "head": [
+          "Country",
+          "Place",
+          "Reading",
+          "Date"
+        ],
+        "rows": [
+          [
+            "Mexico",
+            "Mexico City",
+            "94.5°F (34.7°C)",
+            "May 25, 2024"
+          ],
+          [
+            "Mexico",
+            "Tepache",
+            "125.6°F (52.0°C)",
+            "June 20, 2024"
+          ],
+          [
+            "Peru",
+            "Tingo de Ponaza",
+            "107.2°F (41.8°C)",
+            "Oct 26, 2024"
+          ],
+          [
+            "Chile",
+            "Santiago",
+            "99.1°F (37.3°C)",
+            "Jan 31, 2024"
+          ]
+        ],
+        "note": "Readings reported in the WMO State of the Climate 2024 extreme events supplement. Mexico City's was its highest on record, and Peru's equaled its national record."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "On September 12, 1988, Hurricane Gilbert passed directly over Jamaica as a major hurricane, the first direct hit the island had taken from a hurricane since 1951. It then deepened with extraordinary speed over the Caribbean, and its central pressure fell to 888 millibars, the lowest recorded in the western hemisphere until 2005. Gilbert crossed the Yucatan Peninsula of Mexico on September 14.\n\nTen years later, in late October 1998, Hurricane Mitch became a Category 5 storm over the Caribbean and then drifted slowly over Central America. The wind was not the worst part. Heavy rain caused severe floods in Honduras, Nicaragua, Guatemala and El Salvador, and an estimated 9,000 people died, with another 9,000 missing."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about Latin America",
+    "items": [
+      [
+        "A priest in Havana may have issued the first hurricane forecast.",
+        "On September 11, 1875, Father Benito Viñes of the Belén Observatory warned newspapers and the harbormaster that a storm could hit Cuba the next day. It did, although it came ashore in the west and not the northeast, as he had expected."
+      ],
+      [
+        "Monarch butterflies fly all the way to the mountains of central Mexico.",
+        "They travel from as far as Canada each year, and millions of them cluster on the forest trees there for the winter. Journey North says the trip is guided by cues such as day length and temperature."
+      ],
+      [
+        "The Atacama Desert in Chile sometimes bursts into pink flowers.",
+        "The mallow is the most common of more than 200 plant species there. A bloom comes every five to seven years, usually in an El Niño year, when enough rain falls. Chile's tourism officials called 2015 one of the strongest flowering years in nearly two decades."
+      ],
+      [
+        "Torrential rain from one storm killed more than 3,000 people in Haiti.",
+        "In September 2004 Hurricane Jeanne spent nearly 36 hours over Hispaniola and dropped torrential rain, with floods and mudslides. Nearly 24 inches (610 mm) fell on Vieques, an island off Puerto Rico."
+      ],
+      [
+        "Fish turn up in the streets of Yoro, Honduras, after the big storms of spring.",
+        "Live Science reports that it has happened every year for about a century, usually in May or June after severe thunderstorms, with hundreds of fish landing in the streets. Waterspouts are one idea, but they are not known to carry fish far, and these fish are not native to local streams."
+      ],
+      [
+        "A Chilean wildfire in 2024 killed 134 people, the worst known in South America.",
+        "It broke out on February 2 south of Viña del Mar and moved fast into the city, destroying more than 6,500 homes. Santiago had five days in a row above 95°F (35°C) from January 30 to February 3."
+      ],
+      [
+        "The word hurricane comes from the Caribbean and may have a Maya link.",
+        "NOAA's satellite service says the Taíno people of the Greater Antilles worshiped a storm deity, and that the name may also come from the Mayan god of wind, Huracan. Spanish explorers adopted the word, and it later became English."
+      ],
+      [
+        "June 2024 was the coldest June on record in three cities of southern Argentina.",
+        "El Calafate, Río Gallegos and Río Grande had extensive snow that month. In May, many Argentine stations had their coldest May on record."
+      ],
+      [
+        "Peru's Quelccaya Ice Cap lost nearly a third of its area in 35 years.",
+        "NASA estimates it covered about 22 square miles (58 square kilometers) in 1988 and just over 15 square miles (40 square kilometers) in 2023. Ice cores from tropical glaciers hold a record of air temperatures going back 1,800 years, and at Quelccaya it could be gone by the end of this century."
+      ],
+      [
+        "Penguins live on the equator in the Galápagos Islands.",
+        "The Galápagos penguin breeds whenever cold, fish-rich water from the Cromwell Current rises, so a pair may nest two or three times a year and then not at all for months. In a strong El Niño the water stays warm, food drops, and the penguins stop breeding."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "State of the Global Climate 2024, extreme events supplement",
+      "publisher": "World Meteorological Organization",
+      "year": 2025,
+      "url": "https://wmo.int/sites/default/files/2025-03/State%20of%20the%20Global%20Climate%202024_Extremes%20Supplement.pdf"
+    },
+    {
+      "title": "Notable Atlantic hurricanes in history",
+      "publisher": "NOAA National Hurricane Center",
+      "url": "https://www.nhc.noaa.gov/outreach/history/"
+    },
+    {
+      "title": "How hurricane tracking and forecasting advanced",
+      "publisher": "History.com",
+      "year": 2024,
+      "url": "https://www.history.com/news/hurricane-tracking-forecasting-advances"
+    },
+    {
+      "title": "Benito Viñes y Martorell",
+      "publisher": "Encyclopedia.com",
+      "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/vines-y-martorell-benito-1837-1893"
+    },
+    {
+      "title": "Monarch butterflies",
+      "publisher": "U.S. Fish and Wildlife Service",
+      "url": "https://www.fws.gov/initiative/pollinators/monarchs"
+    },
+    {
+      "title": "Monarch migration",
+      "publisher": "Journey North",
+      "url": "https://journeynorth.org/monarchs"
+    },
+    {
+      "title": "Why carpets of flowers are now thriving in the driest place on earth",
+      "publisher": "The Christian Science Monitor",
+      "year": 2015,
+      "url": "https://www.csmonitor.com/Environment/2015/1030/Why-are-lush-carpets-of-flowers-thriving-in-the-driest-place-on-earth"
+    },
+    {
+      "title": "Lluvia de Peces: When Fish Rain from the Sky",
+      "publisher": "Live Science",
+      "year": 2013,
+      "url": "https://www.livescience.com/37820-lluvia-de-peces-fish-rain.html"
+    },
+    {
+      "title": "Hurricanes, cyclones and typhoons: what's the name?",
+      "publisher": "NOAA NESDIS",
+      "year": 2024,
+      "url": "https://www.nesdis.noaa.gov/news/hurricanes-cyclones-and-typhoons-whats-name"
+    },
+    {
+      "title": "Quelccaya Ice Cap Then and Now",
+      "publisher": "NASA Earth Observatory",
+      "year": 2023,
+      "url": "https://science.nasa.gov/earth/earth-observatory/quelccaya-ice-cap-then-and-now-152124"
+    },
+    {
+      "title": "Galapagos Penguin",
+      "publisher": "Audubon",
+      "year": 2015,
+      "url": "https://www.audubon.org/magazine/galapagos-penguin"
+    }
+  ]
+}

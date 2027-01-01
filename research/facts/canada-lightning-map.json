@@ -1,0 +1,166 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/maps.html",
+   "find": [
+    "2.2521 million",
+    "900,000",
+    "580,000",
+    "480,000",
+    "1 p.m. and 6 p.m."
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/maps.html",
+   "find": [
+    "mid-march to early november",
+    "virtually year round",
+    "windsor, ontario",
+    "50.1"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/activity-canadian-cities.html",
+   "find": [
+    "109,776",
+    "56,139",
+    "25,268",
+    "37,194",
+    "7,351",
+    "1,663",
+    "702"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/maps.html",
+   "find": [
+    "45 million",
+    "2.9682",
+    "1.5709",
+    "74.0074",
+    "august 11, 2013"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/canadian-detection-network.html",
+   "find": [
+    "established in 1998",
+    "lightning sensors"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html",
+   "find": [
+    "donnie creek",
+    "lightning ignited",
+    "70,000 square km",
+    "1995"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://magazine.utoronto.ca/leading-edge/cn-tower-lightning-electricity-research/",
+   "find": [
+    "553-metre",
+    "75 times per year",
+    "42 grounding rods"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/forest-fires.html",
+   "find": [
+    "45 per cent",
+    "81 per cent",
+    "remote locations",
+    "clusters"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://parks.canada.ca/pn-np/ab/banff/nature/conservation/feu-fire/changementclimatique-climatechange",
+   "find": [
+    "lightning",
+    "1885",
+    "1983",
+    "buffalo berries",
+    "grizzly"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/canadian-detection-network.html",
+   "find": [
+    "45,000",
+    "25,000",
+    "tucson",
+    "over 80"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/activity-canadian-cities.html",
+   "find": [
+    "arviat",
+    "456",
+    "4.0"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.booksonix.com/uapress/Open%20Access/9781772121674_WEB.pdf",
+   "find": [
+    "blinking eye of a thunderbird",
+    "beenaysee",
+    "thunderbird fire",
+    "burn old growth",
+    "pikangikum"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/frequently-asked-questions.html",
+   "find": [
+    "rubber tires won't protect you",
+    "flash over the frame of the car",
+    "30,000c",
+    "1 cm or less"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/safety/water.html",
+   "find": [
+    "one third of lightning-related casualties occur after the storm",
+    "30 minutes after the last rumble of thunder"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/maps.html",
+   "find": [
+    "74.0074",
+    "august 11, 2013",
+    "500 km",
+    "tuktoyaktuk"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.booksonix.com/uapress/Open%20Access/9781772121674_WEB.pdf",
+   "find": [
+    "50-150m",
+    "10-30m",
+    "boulder",
+    "last glacial period",
+    "no greater sacrilege"
+   ]
+  }
+ ]
+}

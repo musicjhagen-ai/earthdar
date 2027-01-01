@@ -1,0 +1,167 @@
+{
+ "headline": "Where and when lightning strikes across Canada",
+ "about": "This map shows where lightning has been striking across Canada during the last three hours. Environment and Climate Change Canada counts the flashes that reach the ground and adds them up by area every ten minutes. Where more flashes fell, the map glows more brightly. Press play to watch a storm travel across the country, or step through the ten-minute pictures one at a time.\n\nIn winter the map is mostly blank, because thunderstorms need warm, humid air. The glow is strongest in summer, and it gathers most often over southern Ontario and the Prairies.\n\nA glow covers an area, so it can't tell you whether lightning hit your street. The map also reaches back only three hours, so a storm that passed earlier is already gone. If a storm is close to you, please go indoors and follow the advice of Environment Canada.",
+ "sections": [
+  {
+   "title": "Canada's thunderstorm season",
+   "text": "Canada's lightning season gets shorter the farther north you go. In the far north it runs from mid or late May until late August or mid September, while over southern Ontario it stretches from mid-March to early November. On the Pacific coast, in southern Nova Scotia and out over the ocean on both coasts, lightning can turn up nearly all year.\n\nIn an average year Environment Canada counts about 2.25 million flashes that reach the ground. July is the busiest month, with around 900,000 of them. August follows with about 580,000, and June comes next with about 480,000. In most of the country the most common time for lightning is between 1 p.m. and 6 p.m. local time.\n\nSouthern Ontario has the most thunderstorm days. Windsor averages 50 days a year with lightning within 15 miles (25 km) of the city center, the most of any Canadian city in Environment Canada's study. Coastal cities such as Vancouver and St. John's see far fewer.",
+   "table": {
+    "head": [
+     "City",
+     "Flashes, 1999 to 2018",
+     "Days a year"
+    ],
+    "rows": [
+     [
+      "Windsor, ON",
+      "109,776",
+      "50.1"
+     ],
+     [
+      "Toronto, ON",
+      "56,139",
+      "40.5"
+     ],
+     [
+      "Calgary, AB",
+      "25,268",
+      "38.2"
+     ],
+     [
+      "Winnipeg, MB",
+      "37,194",
+      "32.1"
+     ],
+     [
+      "Halifax, NS",
+      "7,351",
+      "12.8"
+     ],
+     [
+      "Vancouver, BC",
+      "1,663",
+      "12.8"
+     ],
+     [
+      "St. John's, NL",
+      "702",
+      "4.1"
+     ]
+    ],
+    "note": "Environment and Climate Change Canada: flashes that reached the ground within 15 miles (25 km) of each city center, and the average number of days a year with lightning there."
+   }
+  },
+  {
+   "title": "Lightning history",
+   "text": "Canada has counted its lightning with a national network of sensors since 1998, and the yearly totals begin in 1999. Since then the network has logged about 45 million flashes that reached the ground. The busiest year was 2005, with almost 3 million, and the quietest was 2009, with about 1.6 million.\n\nIn 2023, lightning started the Donnie Creek fire in northeastern British Columbia, early in a wildfire season that burned more than double the area of any earlier year on record."
+  }
+ ],
+ "facts": {
+  "title": "10 lightning facts about Canada",
+  "items": [
+   [
+    "The CN Tower is struck by lightning about 75 times a year.",
+    "The 1,814-foot (553 m) tower has 42 grounding rods that carry the current safely into the ground."
+   ],
+   [
+    "In Pikangikum First Nation tradition, thunder and lightning come from the blinking eye of the Thunderbird.",
+    "The elders describe a giant, ancient creature tied to thunderstorms. A forest fire that its lightning starts is called a thunderbird fire, and it clears old growth so that new life can grow."
+   ],
+   [
+    "Lightning lights almost half of Canada's forest fires.",
+    "Fires started by lightning make up 45 percent of the total, yet they burn 81 percent of the area, because they tend to begin in remote places and in clusters."
+   ],
+   [
+    "Banff kept fire out of its forests for almost a century.",
+    "Lightning and Indigenous peoples both lit fires there before the park opened in 1885. Parks Canada now uses planned burns to thin dense forest, which helps the buffaloberries that grizzly bears eat."
+   ],
+   [
+    "Rubber tires and rubber boots will not protect you from lightning.",
+    "A car is safe because lightning flashes over its metal frame, not because of the tires. Lightning can reach 54,000°F (30,000°C), so a thin layer of rubber on a boot makes no difference."
+   ],
+   [
+    "About a third of lightning casualties happen after the storm has passed.",
+    "People go back outdoors too soon. Environment Canada says to wait 30 minutes after the last rumble of thunder and to restart the clock each time you hear more."
+   ],
+   [
+    "The detection network can handle 45,000 strikes an hour.",
+    "In Canada the busiest hours stay under 25,000. The data from more than 80 sensors goes to a control center in Tucson, Arizona."
+   ],
+   [
+    "Arviat, Nunavut, gets lightning on only about four days a year.",
+    "Environment Canada counted just 456 flashes within 15 miles (25 km) of the town between 1999 and 2018, which shows how quiet the Arctic coast is."
+   ],
+   [
+    "The northernmost lightning flash Canada's network has detected came on August 11, 2013.",
+    "It was at 74 degrees north, more than 300 miles (500 km) north of Tuktoyaktuk, far into the Arctic."
+   ],
+   [
+    "Pikangikum elders protect circular boulder hollows that they call Thunderbird nests.",
+    "The hollows are 160 to 490 feet (50 to 150 m) across and 30 to 100 feet (10 to 30 m) deep. Researchers first saw only features left by the last ice age, until the elders explained that destroying a nest is the greatest sacrilege."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Lightning activity in Canadian cities",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/activity-canadian-cities.html"
+  },
+  {
+   "title": "Maps and statistics: lightning in Canada",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/maps.html"
+  },
+  {
+   "title": "Map of Canada's lightning hotspots",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/statistics/maps-hotspots.html"
+  },
+  {
+   "title": "Lightning in Canada",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/in-canada.html"
+  },
+  {
+   "title": "Forest fires and lightning",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/forest-fires.html"
+  },
+  {
+   "title": "Canadian Lightning Detection Network",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/canadian-detection-network.html"
+  },
+  {
+   "title": "Shocking research may help protect technology",
+   "publisher": "University of Toronto Magazine",
+   "url": "https://magazine.utoronto.ca/leading-edge/cn-tower-lightning-electricity-research/"
+  },
+  {
+   "title": "Fire and climate change in Banff National Park",
+   "publisher": "Parks Canada",
+   "url": "https://parks.canada.ca/pn-np/ab/banff/nature/conservation/feu-fire/changementclimatique-climatechange"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2023",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html"
+  },
+  {
+   "title": "Changing the Culture of Forestry in Canada",
+   "publisher": "CCI Press, University of Alberta, with the Pikangikum elders",
+   "year": 2009,
+   "url": "https://www.booksonix.com/uapress/Open%20Access/9781772121674_WEB.pdf"
+  },
+  {
+   "title": "Lightning in Canada: frequently asked questions",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/frequently-asked-questions.html"
+  },
+  {
+   "title": "Lightning safety on the water",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/lightning/safety/water.html"
+  }
+ ]
+}

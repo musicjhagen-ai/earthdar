@@ -1,0 +1,118 @@
+{
+  "headline": "Indore's night sky on the Malwa plateau, and when it opens up",
+  "about": "This page shows what is in the sky over Indore tonight: the Sun and Moon, the planets that are up, and when full darkness begins. The forecast map under it gives each area a score from three inputs, which are the expected cloud, the darkness of the sky and the brightness of the Moon. A high score means all three line up, and a full Moon pulls the score down even on a cloudless night.\n\nIndore has a long clear season and a short wet one. Average cloud cover is lowest in November, at 20 percent, and May is nearly as clear at 21. The rest of the cool season and the spring stay between 23 and 28 percent. The monsoon then closes the sky, with cloud at 64 percent in June, 87 in July and 61 in September.\n\nThe forecast cannot account for thin haze or for light from the city, which can hide faint stars over a wide area. If you want the Milky Way, plan a trip out of town around a new Moon, and use the map to pick the clearest evening of the week.\n\nThe bright planets and the Moon are easy from anywhere in the city, so a poor forecast for faint objects does not have to mean a lost night.",
+  "sections": [
+    {
+      "title": "Indore's climate",
+      "text": "Indore is inland, on the Malwa plateau. Winter afternoons average about 79°F (26.2°C) in January, with nights near 51°F (10.3°C), which is the coolest the city gets. Temperatures climb quickly after that, and afternoons reach about 105°F (40.4°C) in May.\n\nAlmost all of Indore's rain comes between June and September, about 35 inches (883 mm) in total, and that is roughly 92 percent of a year that adds up to 38 inches (955 mm). The wettest months are July, with about 12 inches (310 mm), and August, with about 10 inches (258 mm). From November to April the city sees only a trace, and February averages about 0.1 inch (2 mm).\n\nNovember is the clearest month in the cloud record at 20 percent, and May follows at 21. Cloud stays between 23 and 28 percent through the rest of the dry season and reaches 87 percent in July.",
+      "table": {
+        "city": "indore",
+        "cols": [
+          "max",
+          "min",
+          "rain",
+          "cloud"
+        ]
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "Indore's water history is a story of lakes. In the late 19th century the Holkar rulers had Sirpur Lake built, and it supplied water to the city. The Indore City Gazette of 1908 mentions it often, for both water supply and recreation, and at that time it lay in the countryside away from the town.\n\nThe city grew around the lake over the next century, and the lake suffered. On August 3, 2022, after a long effort to restore it, Sirpur Wetland was declared a Ramsar Site, a Wetland of International Importance, along with nine other wetlands."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about Indore",
+    "items": [
+      [
+        "Sirpur Lake in Indore has 189 kinds of birds.",
+        "Records up to December 2022 list 189 species in 55 families. It is described as one of the last places where you can see water birds within city limits."
+      ],
+      [
+        "Ducks from far away spend their winters at Sirpur.",
+        "Eurasian wigeon, ruddy shelduck, red-crested pochard, northern pintail, northern shoveler, gadwall and garganey all visit every winter. Bitterns also live in the reeds, but they stay so well hidden that they are hard to see."
+      ],
+      [
+        "The Malwa plateau around Indore is made of ancient lava.",
+        "It is part of the Deccan Traps, which were formed by lava flows about 60 to 68 million years ago."
+      ],
+      [
+        "Malwa stands about 1,640 feet (500 m) above sea level.",
+        "The plateau averages that height, and its highest named peak, Sigar, reaches 2,890 feet (881 meters)."
+      ],
+      [
+        "The old fortress city of Mandu had no groundwater.",
+        "It sits on a hilltop about 2,000 feet (610 m) above sea level with no aquifers, so people depended on monsoon rain."
+      ],
+      [
+        "About 1,000 baobab trees, natives of Africa, grow around Mandu.",
+        "The baobab, Adansonia digitata, comes from mainland Africa and Madagascar and can live up to 2,000 years. Mandu has the most in India, and the state wants a GI tag for the fruit, called khorasani imli."
+      ],
+      [
+        "Black soil on the Malwa plateau cracks open in summer and seals shut with the monsoon.",
+        "As summer dries the clay, vertical cracks open, sometimes half an inch (1 cm) wide and 3 feet (1 m) deep. The first monsoon rains swell the clay and close them. Wheat grows on this soil in the cooler Malwa plateau."
+      ],
+      [
+        "Dinosaurs nested in Dhar district, Madhya Pradesh, over 66 million years ago.",
+        "A team excavated 92 nests there and found 256 eggs, packed closely together on what was a floodplain. The researchers say these nests, with others at Jabalpur and Balasinor, form one of the largest dinosaur hatcheries in the world."
+      ],
+      [
+        "Patalpani waterfall near Indore is about 300 feet (91 m) high and nearly dry in summer.",
+        "The water flow is highest just after the rainy season, usually after July. In summer the stream shrinks to a trickle. The fall is on the Choral River."
+      ],
+      [
+        "Legend says a pond on Janapav hill is the source of 12 rivers.",
+        "The kund at Janapav, in the Indore area, is said to feed twelve rivers, among them the Chambal, the Saraswati and the Nakheri. Its water is believed to have abundant medicinal properties."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Sirpur Wetland: from ruination to Ramsar site designation",
+      "publisher": "Nature inFocus",
+      "year": 2022,
+      "url": "https://www.natureinfocus.in/environment/sirpur-wetland-from-ruination-to-ramsar-site-designation"
+    },
+    {
+      "title": "Malwa Plateau: history, rivers, climate, vegetation",
+      "publisher": "Vajiram and Ravi",
+      "url": "https://vajiramandravi.com/upsc-exam/malwa-plateau/"
+    },
+    {
+      "title": "Indo-Islamic architecture in Mandu",
+      "publisher": "GKToday",
+      "url": "https://www.gktoday.in/mandu/"
+    },
+    {
+      "title": "Madhya Pradesh looks to obtain GI tag for endangered baobabs in Mandu",
+      "publisher": "Mongabay India",
+      "url": "https://india.mongabay.com/2023/03/madhya-pradesh-looks-to-obtain-gi-tags-for-endangered-baobabs-in-mandu/",
+      "year": 2023
+    },
+    {
+      "title": "Black soil (regur): formation, properties, distribution",
+      "publisher": "Anantam IAS",
+      "url": "https://anantamias.com/black-soil-regur/"
+    },
+    {
+      "title": "Fossilised nests of the world's largest dinosaur discovered in India",
+      "publisher": "Natural History Museum, London",
+      "url": "https://www.nhm.ac.uk/discover/news/2023/january/fossilised-nests-worlds-largest-dinosaur-discovered-india.html",
+      "year": 2023
+    },
+    {
+      "title": "Patal Paani",
+      "publisher": "District Indore, Government of Madhya Pradesh",
+      "url": "https://indore.nic.in/?p=24193"
+    },
+    {
+      "title": "Patalpani waterfall",
+      "publisher": "Madhya Pradesh Tourism",
+      "url": "https://www.mptourism.com/patalpani-waterfall-place-to-visit-near-indore-in-madhya-pradesh.html"
+    },
+    {
+      "title": "Janapav Kuti",
+      "publisher": "Incredible India",
+      "url": "https://www.incredibleindia.gov.in/en/madhya-pradesh/indore/janapav-kuti"
+    }
+  ]
+}

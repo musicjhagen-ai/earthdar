@@ -1,0 +1,161 @@
+{
+ "headline": "Ocean buoys: what they measure, and the odd things that happen to them",
+ "about": "Each dot on this map is a buoy or a coastal station that measures the sea and the air right where it sits. Click one to see the latest wave height, wind and water temperature. The tsunami buoys are here too. They sit on deep water and listen for a passing wave, so their dots mark where they are and do not show a reading.\n\nBecause these are real measurements, they are a good check on the forecast maps. If the wave map promised a calm morning and the buoy says otherwise, trust the buoy. The wave height you read is the average of the highest third of the waves, so single waves can be larger. Most stations report about once an hour, which means the number is never quite live.\n\nA buoy speaks only for its own spot. A few miles away, or inside a bay or harbor, the sea can be quite different. A station that has dropped off the map may have a broken sensor, a lost signal or even a broken mooring, so a missing dot does not mean the sea is quiet. Before you go out on the water, read the marine forecast from your national weather service and follow its warnings.",
+ "sections": [
+  {
+   "title": "How a moored buoy works",
+   "text": "A moored buoy floats at the surface and is tied to the sea floor, so it stays in one place. It carries instruments that record air pressure, wind direction, wind speed and gusts, and the temperature of the air and the water. It also works out wave height and wave period from the energy in the waves, and many buoys report the direction the waves travel. The readings update every hour.\n\nNOAA’s moored buoys come in four hull types, from small ones about 10 feet (3 meters) across to discus hulls as wide as 39 feet (12 meters), and a boat-shaped kind. The table shows how many buoys several networks ran in April 2010, and each of them measures the sea in its own way.",
+   "table": {
+    "head": [
+     "Network",
+     "Run by",
+     "Buoys"
+    ],
+    "rows": [
+     [
+      "Weather and ocean",
+      "NOAA, United States",
+      "114 moored"
+     ],
+     [
+      "Tropical Pacific (TAO)",
+      "NOAA, United States",
+      "55 surface"
+     ],
+     [
+      "Tsunami (DART)",
+      "NOAA, United States",
+      "39"
+     ],
+     [
+      "Canadian weather",
+      "Environment Canada",
+      "45 moored"
+     ],
+     [
+      "Marine weather",
+      "U.K. Met Office",
+      "11"
+     ]
+    ],
+    "note": "Counts from an April 2010 NOAA article, so today’s numbers differ."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The buoys of the tropical Pacific were developed in the 1980s for TOGA, a ten-year study of how the global oceans change from one year to the next. The array itself was built over the ten years from 1985 to 1994. NOAA describes it as that program’s crowning achievement, and it still helps scientists watch for El Niño.\n\nBy April 2010 the United States ran about 200 moored buoys in its three main networks: 114 for weather and ocean, 55 in the tropical Pacific and 39 for tsunamis. Canada and the United Kingdom ran networks of their own."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about ocean buoys",
+  "items": [
+   [
+    "A spill of bath toys in 1992 helped map the North Pacific.",
+    "About 28,800 plastic toys went into the sea from a ship that January, and many washed up on southeast Alaska beaches. The oceanographer Curtis Ebbesmeyer said they were caught in a loop of current that carries things around the North Pacific about every three years."
+   ],
+   [
+    "Elephant seals have been collecting ocean data.",
+    "Between 2004 and 2013, tags on 207 southern elephant seals sent back 76,704 profiles of temperature and salt. More than 45 percent of them came from south of 60°S, near Antarctica, where ships seldom go."
+   ],
+   [
+    "A hurricane once tore a buoy loose after it measured a 53-foot sea.",
+    "In September 2004, a buoy in the Gulf of Mexico recorded a significant wave height of 53 feet (16 meters) in Hurricane Ivan, then broke loose and drifted. NOAA’s data buoy center called it the largest it had ever reported from a hurricane."
+   ],
+   [
+    "California sea lions use buoys as resting places.",
+    "On the buoys of the Endurance Array, a research network, they climb aboard by day, and the buoys float higher at night while the sea lions are away feeding. Aluminum guards now protect the solar panels and keep the animals from chewing wires."
+   ],
+   [
+    "Fishing boats treat buoys as part of the sea.",
+    "Some boats tie up to a buoy, and some fishers hang their own fish-gathering devices on it. The extra pull strains the mooring and can spoil the readings."
+   ],
+   [
+    "In 2008, 16 of NOAA’s 109 moored buoys failed because of vandalism.",
+    "Thieves took sensors and solar panels, and sometimes whole buoys. NOAA estimated in 2010 that damage cut the quality and supply of buoy data by 15 to 20 percent, and it has since put cameras on buoys that take hourly pictures."
+   ],
+   [
+    "A bottle thrown into the Indian Ocean in 1886 washed ashore almost 132 years later.",
+    "The German ship Paula dropped it overboard on June 12, 1886, about 590 miles (950 km) from land, as part of an experiment on ocean currents and shipping routes. It was found half-buried on a Western Australian beach."
+   ],
+   [
+    "A sailing robot spent about two hours in hurricane-force winds.",
+    "On September 30, 2021, a NOAA Saildrone steered into Category 4 Hurricane Sam and measured gusts to 126.5 mph (56.5 meters a second) and waves over 46 feet (14.2 meters). It was the first time an uncrewed boat observed the sea near a hurricane’s eye."
+   ],
+   [
+    "El Niño is the strongest year-to-year climate swing on Earth.",
+    "The tropical Pacific buoys were built to watch it. The array has eight lines, from 165° east to 95° west, and the warm phase disrupts weather, farming and the fishing of tuna and anchovy."
+   ],
+   [
+    "In 2019 a buoy became a lifeboat for four people.",
+    "Their boat overturned near Gray’s Reef off Georgia. They climbed onto a NOAA weather buoy and sent out a distress signal, and a Coast Guard crew reached them in less than 50 minutes."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Vandalism of Data Buoys",
+   "publisher": "NOAA Voluntary Observing Ship program, Mariners Weather Log",
+   "year": 2010,
+   "url": "https://vos.noaa.gov/MWL/apr_10/vandalism.shtml"
+  },
+  {
+   "title": "TAO Program Information",
+   "publisher": "NOAA National Data Buoy Center",
+   "url": "https://tao.ndbc.noaa.gov/pgm-info/"
+  },
+  {
+   "title": "NOAA NDBC Moored Buoys",
+   "publisher": "Pacific Islands Ocean Observing System (PacIOOS)",
+   "url": "https://www.pacioos.hawaii.edu/voyager/info/ndbc_moored_buoys.html"
+  },
+  {
+   "title": "Accidental and intentional plastic rides the ocean",
+   "publisher": "University of Alaska Fairbanks",
+   "url": "https://uaf.edu/news/archives/news-archives-2010-2021/accidental-and-intentional-plastic-rides-the-ocean.php"
+  },
+  {
+   "title": "A southern Indian Ocean database of hydrographic profiles obtained with instrumented elephant seals",
+   "publisher": "Scientific Data",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4322578"
+  },
+  {
+   "title": "Waves in Hurricane Ivan recorded by sea-floor instruments",
+   "publisher": "ScienceDaily",
+   "year": 2005,
+   "url": "https://www.sciencedaily.com/releases/2005/08/050805101628.htm"
+  },
+  {
+   "title": "Dissuading pesky sea lions",
+   "publisher": "Woods Hole Oceanographic Institution, OOI Expedition",
+   "year": 2024,
+   "url": "https://www2.whoi.edu/site/ooi-expedition/dissuading-pesky-sea-lions/"
+  },
+  {
+   "title": "Can you describe the moored buoys?",
+   "publisher": "NOAA National Data Buoy Center",
+   "url": "https://www.ndbc.noaa.gov/hull.shtml"
+  },
+  {
+   "title": "Pacific Ocean: TAO",
+   "publisher": "NOAA Pacific Marine Environmental Laboratory",
+   "url": "https://www.pmel.noaa.gov/gtmba/pmel-theme/pacific-ocean-tao"
+  },
+  {
+   "title": "NOAA buoy helps save lives",
+   "publisher": "NOAA National Weather Service",
+   "year": 2019,
+   "url": "https://www.weather.gov/news/192509-buoy"
+  },
+  {
+   "title": "World’s oldest message in a bottle discovered in Western Australia",
+   "publisher": "Western Australian Museum",
+   "url": "https://museum.wa.gov.au/explore/videos/worlds-oldest-message-bottle-discovered-western-australia"
+  },
+  {
+   "title": "When Saildrone met Hurricane Sam",
+   "publisher": "NOAA Pacific Marine Environmental Laboratory",
+   "url": "https://www.pmel.noaa.gov/news-and-media/highlights/when-saildrone-met-hurricane-sam",
+   "year": 2021
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "headline": "Coral bleaching: how ocean heat drains the color from reefs",
+ "about": "This map shows how much heat stress coral reefs are under right now. Corals live close to the top of the temperature they can stand, so a few extra degrees for a few weeks is enough to harm them. The map comes from NOAA’s Coral Reef Watch, which compares the temperature of the sea surface with the warmest month of a normal year at each reef.\n\nThe Heat stress view shows the running total as degree heating weeks. It counts how much extra warmth has piled up over the last three months, so a reef that has been slightly too warm for a long time shows as much stress as one that was very hot for a short time. The Alert level view turns the same numbers into warnings, from Watch up to the higher alerts. Places with no stress are left clear so the base map shows through.\n\nA red patch does not mean that the corals are dead, and a clear patch does not mean that a reef is safe. The map reads the temperature of the water surface, and it cannot see a reef below. A reef that is shaded, deep or fed by cooler currents can do better than its neighbors. The newest picture is about three days old, and it covers squares of several miles, so a single reef can differ from its square. To see if a reef is open to visitors, ask the local park or the reef manager.",
+ "sections": [
+  {
+   "title": "Reading degree heating weeks",
+   "text": "A degree heating week measures heat stress in units of degrees Celsius times weeks. The reef’s bleaching line is 1.8°F (1°C) above the warmest monthly average. Whenever the sea is above that line, the excess is added up over the last 12 weeks. The map scale runs from 0 to 20.\n\nAt 4 degree heating weeks, bleaching across the reef is expected, especially in the more sensitive species. At 8 or more, bleaching that kills the heat-sensitive corals is likely.\n\nNOAA calls a bleaching year worldwide a global bleaching event when it happens in every ocean basin. The table lists the four so far and the share of the world’s reefs that felt bleaching-level heat.",
+   "table": {
+    "head": [
+     "Event",
+     "Years",
+     "Reefs hit"
+    ],
+    "rows": [
+     [
+      "First",
+      "1998",
+      "not listed"
+     ],
+     [
+      "Second",
+      "2010",
+      "not listed"
+     ],
+     [
+      "Third",
+      "2014 to 2017",
+      "68.2%"
+     ],
+     [
+      "Fourth",
+      "2023 to 2025",
+      "84.4%"
+     ]
+    ],
+    "note": "Share of the world’s reef area with bleaching-level heat stress, from NOAA Coral Reef Watch. NOAA lists no share for the first two events."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "NOAA declared the third global bleaching event in 2015, after the events of 1998 and 2010. It ran from June 2014 to May 2017, and more than half of the world’s reefs bleached in at least two of those three years. By May 2017, Australian scientists had reported that a stretch of the Great Barrier Reef 500 miles (800 kilometers) long had died from high water temperatures.\n\nOn April 15, 2024, NOAA and its partners confirmed a fourth event. Heat stress had begun in early 2023, and mass bleaching was documented in at least 83 countries and territories. NOAA now says the event likely ended in mid-2025."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about coral bleaching",
+  "items": [
+   [
+    "A bleached coral is not dead.",
+    "Corals get their food and their color from tiny algae that live in their tissue. Heat makes them push the algae out, and the coral turns completely white. If the stress ends soon enough, the algae return and the coral recovers."
+   ],
+   [
+    "Cold water can bleach corals too.",
+    "In January 2010 the water around the Florida Keys fell about 12°F (6.7°C) below normal, and corals there bleached from the cold."
+   ],
+   [
+    "In 2005 the United States lost half of its Caribbean reefs in one year.",
+    "NOAA attributes the loss to a massive bleaching event that hit the Caribbean that year."
+   ],
+   [
+    "Speakers playing healthy reef sounds doubled the fish on a dead reef.",
+    "Researchers put loudspeakers on damaged patches of the Great Barrier Reef and played recordings of healthy reefs. The fish that arrived and stayed doubled, and the species rose by 50 percent. The authors say sound alone cannot save reefs without action on climate change, overfishing and pollution."
+   ],
+   [
+    "Corals in the Gulf of Aqaba can take about 9°F (5°C) more heat than they get.",
+    "Swiss and Israeli scientists tested them in 2021 at up to 94°F (34.5°C), well above the local summer maximum near 81°F (27°C). Up to 90°F (32°C) the corals recovered without major harm."
+   ],
+   [
+    "Corals off Texas spawn in an underwater snowstorm.",
+    "At the Flower Garden Banks in the Gulf of Mexico, corals release their eggs and sperm over several nights, roughly 7 to 10 nights after the August full moon. The peak comes on the eighth night, and the bundles they release are small, like tiny beads."
+   ],
+   [
+    "Some coral reefs live where there is almost no sunlight.",
+    "Deep-sea corals grow from 150 feet to more than 10,000 feet (3,000 meters) below the surface. They feed on tiny animals carried by the currents and do not depend on sunlight."
+   ],
+   [
+    "Deep corals can be thousands of years old.",
+    "They grow slowly, often only a few millimeters a year. NOAA says that less than 0.05 percent of the sea floor has been mapped, so most of these corals have never been seen."
+   ],
+   [
+    "Parrotfish make the white sand of some beaches.",
+    "They scrape algae off rock and dead coral, grind the reef material in their guts and pass it out as sand. A single fish can make hundreds of pounds of it in a year, and NOAA says Hawaii’s white-sand beaches come from this."
+   ],
+   [
+    "Coral skeletons keep a record of past sea temperatures, like tree rings.",
+    "Each year adds a dark band of slow summer growth and a light band of faster winter growth that shows on an X-ray. Wider light bands suggest warmer winters, and slightly darker bands mark stress such as temperature extremes."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Degree heating week product",
+   "publisher": "NOAA Coral Reef Watch",
+   "url": "https://coralreefwatch.noaa.gov/product/5km/tutorial/crw10a_dhw_product.php"
+  },
+  {
+   "title": "Global coral bleaching 2014 to 2017: status and an appeal for observations",
+   "publisher": "NOAA Coral Reef Watch",
+   "url": "https://coralreefwatch.noaa.gov/satellite/analyses_guidance/global_coral_bleaching_2014-17_status.php"
+  },
+  {
+   "title": "Current global bleaching: status update and data submission",
+   "publisher": "NOAA Coral Reef Watch",
+   "url": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php"
+  },
+  {
+   "title": "World’s fourth mass coral bleaching event likely ended in 2025",
+   "publisher": "NOAA NESDIS",
+   "year": 2025,
+   "url": "https://nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025"
+  },
+  {
+   "title": "What is coral bleaching?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html"
+  },
+  {
+   "title": "Northern Red Sea corals pass heat stress test with flying colors",
+   "publisher": "EPFL",
+   "year": 2021,
+   "url": "https://actu.epfl.ch/news/northern-red-sea-corals-pass-heat-stress-test-with/"
+  },
+  {
+   "title": "Scientists discover bleach-resistant coral that could save the Great Barrier Reef",
+   "publisher": "SBS News",
+   "year": 2017,
+   "url": "https://www.sbs.com.au/news/article/scientists-discover-bleach-resistant-coral-that-could-save-great-barrier-reef/40q232sb8"
+  },
+  {
+   "title": "Spawning observations",
+   "publisher": "NOAA Flower Garden Banks National Marine Sanctuary",
+   "url": "https://flowergarden.noaa.gov/education/spawningobservations.html"
+  },
+  {
+   "title": "Deep-sea coral habitat",
+   "publisher": "NOAA Fisheries",
+   "url": "https://www.fisheries.noaa.gov/national/habitat-conservation/deep-sea-coral-habitat"
+  },
+  {
+   "title": "How does sand form?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/sand.html"
+  },
+  {
+   "title": "Playing healthy reef sounds can help restore damaged reefs",
+   "publisher": "University of Exeter",
+   "url": "https://news-archive.exeter.ac.uk/2019/november/title_768084_en.html",
+   "year": 2019
+  },
+  {
+   "title": "Coral cores",
+   "publisher": "NOAA Flower Garden Banks National Marine Sanctuary",
+   "url": "https://flowergarden.noaa.gov/education/coralcores.html"
+  }
+ ]
+}

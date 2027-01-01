@@ -1,0 +1,165 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/case-studies/great-smog",
+   "find": [
+    "anticyclone",
+    "inversion",
+    "warming"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.sciencehistory.org/stories/magazine/the-flavor-of-smog/",
+   "find": [
+    "ozone",
+    "light",
+    "refineries"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.airnow.gov/aqi/aqi-basics/",
+   "find": [
+    "Unhealthy for Sensitive Groups",
+    "151",
+    "301",
+    "Maroon"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/case-studies/great-smog",
+   "find": [
+    "5 December",
+    "9 December",
+    "4,000",
+    "1956",
+    "feet"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.pbs.org/wgbh/americanexperience/features/most-dangerous-smog-history/",
+   "find": [
+    "American Steel",
+    "Zinc Works",
+    "5,900",
+    "flashlight"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.nationalgeographic.com/history/article/decades-ago-donora-smog-disaster-exposed-perils-dirty-air",
+   "find": [
+    "October 27, 1948",
+    "Donora"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.popsci.com/science/smell-of-rain-petrichor-science/",
+   "find": [
+    "Bear",
+    "Thomas",
+    "1964",
+    "geosmin",
+    "earth smell"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.nps.gov/articles/000/where-mountains-breathe.htm",
+   "find": [
+    "Shaconage",
+    "blue smoke",
+    "rhododendrons",
+    "hemlocks"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.nps.gov/grsm/learn/nature/air-quality.htm",
+   "find": [
+    "25 miles",
+    "93 miles",
+    "sulfates",
+    "power plants"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.nhm.ac.uk/discover/nature-and-pollution-what-lichens-tell-us-about-toxic-air.html",
+   "find": [
+    "lichens",
+    "Usnea",
+    "sulphur dioxide",
+    "coal"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.sciencehistory.org/stories/magazine/the-flavor-of-smog/",
+   "find": [
+    "Haagen-Smit",
+    "pineapples",
+    "1948",
+    "chamber"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nasa.gov/centers-and-facilities/goddard/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/",
+   "find": [
+    "27.7",
+    "182",
+    "2007",
+    "phosphorus",
+    "22,000"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.nationalgeographic.com/history/article/decades-ago-donora-smog-disaster-exposed-perils-dirty-air",
+   "find": [
+    "1930",
+    "Belgian",
+    "60",
+    "Engís"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.nationalgeographic.com/history/article/decades-ago-donora-smog-disaster-exposed-perils-dirty-air",
+   "find": [
+    "1955",
+    "Air Pollution Control Act",
+    "Eisenhower",
+    "pollution"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://pbssocal.org/lost-la/why-did-a-1542-spanish-voyage-refer-to-san-pedro-bay-as-the-bay-of-the-smoke",
+   "find": [
+    "Cabrillo",
+    "1542",
+    "Tongva",
+    "inversion"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9963082",
+   "find": [
+    "Turner",
+    "Monet",
+    "60",
+    "38",
+    "contrast",
+    "hazier"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.pacioos.hawaii.edu/voyager/info/ndbc_moored_buoys.html",
+   "find": [
+    "barometric",
+    "gust",
+    "wave energy spectra",
+    "hourly"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ndbc.noaa.gov/hull.shtml",
+   "find": [
+    "3-m",
+    "12-m",
+    "NOMAD",
+    "discus"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://vos.noaa.gov/MWL/apr_10/vandalism.shtml",
+   "find": [
+    "114",
+    "55",
+    "39",
+    "45",
+    "11"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://tao.ndbc.noaa.gov/pgm-info/",
+   "find": [
+    "1980s",
+    "TOGA",
+    "crowning achievement"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.pmel.noaa.gov/gtmba/pmel-theme/pacific-ocean-tao",
+   "find": [
+    "1985-94",
+    "El Nino"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://vos.noaa.gov/MWL/apr_10/vandalism.shtml",
+   "find": [
+    "114",
+    "55",
+    "39",
+    "Environment Canada"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://uaf.edu/news/archives/news-archives-2010-2021/accidental-and-intentional-plastic-rides-the-ocean.php",
+   "find": [
+    "28,800",
+    "Ebbesmeyer",
+    "three years",
+    "Sitka"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4322578",
+   "find": [
+    "76704",
+    "207",
+    "60"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.sciencedaily.com/releases/2005/08/050805101628.htm",
+   "find": [
+    "42040",
+    "16.0",
+    "largest ever reported"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www2.whoi.edu/site/ooi-expedition/dissuading-pesky-sea-lions/",
+   "find": [
+    "sea-lions",
+    "haul out",
+    "aluminum"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://vos.noaa.gov/MWL/apr_10/vandalism.shtml",
+   "find": [
+    "FADs",
+    "tying up",
+    "mooring"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://vos.noaa.gov/MWL/apr_10/vandalism.shtml",
+   "find": [
+    "16 buoy failures",
+    "109 buoys",
+    "15%",
+    "20%"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.weather.gov/news/192509-buoy",
+   "find": [
+    "BuoyCAMS",
+    "hourly images"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://museum.wa.gov.au/explore/videos/worlds-oldest-message-bottle-discovered-western-australia",
+   "find": [
+    "Paula",
+    "12 June 1886",
+    "950km",
+    "132 years"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.pmel.noaa.gov/news-and-media/highlights/when-saildrone-met-hurricane-sam",
+   "find": [
+    "126.5",
+    "46.4 feet",
+    "Category 4",
+    "first time"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.pmel.noaa.gov/gtmba/pmel-theme/pacific-ocean-tao",
+   "find": [
+    "strongest year-to-year",
+    "tuna",
+    "anchovy"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://tao.ndbc.noaa.gov/pgm-info/",
+   "find": [
+    "165",
+    "95"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.weather.gov/news/192509-buoy",
+   "find": [
+    "four people",
+    "50 minutes",
+    "EPIRB",
+    "Gray"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "headline": "Dangerous weather across Africa, from the Sahel to the Indian Ocean",
+ "about": "This map gathers the official weather warnings and advisories that national weather services in Africa send out, including those of Kenya, Tanzania, Ghana, Nigeria and Morocco. A dot marks an alert, and a shaded area shows where it applies. Blue is minor, yellow moderate, orange severe and red extreme. Zoom in and the map draws the outlines of the countries in view, and you can click an alert to read it as the agency wrote it.\n\nYou will often see very little. Agencies only send a warning when one is needed, and only some African countries share theirs in a form that a map like this can collect. An empty map is therefore not a promise of calm weather. You can add layers for river flood forecasts, satellite fire detections, serious disaster alerts from the United Nations and the European Union, and the alerts that several African, South Asian and Pacific weather services send to the World Meteorological Organization.\n\nIf you are in an affected area, please do what your national weather service and local emergency officials tell you.",
+ "sections": [
+  {
+   "title": "Africa's rain, and where it falls",
+   "text": "Rain in Africa comes in very different patterns, and the table shows four of them. Niamey, in the Sahel, is dry for most of the year and then gets almost all of its rain in a short season. NASA says that most of the Sahel's rain falls between July and September and that the dry season is at its hardest from November to March. Mwanza in Tanzania has two rainy seasons, one in March and April and a second in November and December. Toamasina, on the east coast of Madagascar, is wet in every month, and it is exposed to the cyclones of the Indian Ocean. Cape Town has the opposite pattern to most of the continent, with its rain in the winter months from May to August.",
+   "table": {
+    "head": [
+     "Month",
+     "Niamey",
+     "Mwanza",
+     "Toamasina",
+     "Cape Town"
+    ],
+    "rows": [
+     [
+      "Jan",
+      "0.0 (0)",
+      "4.5 (114)",
+      "16 (412)",
+      "0.4 (9)"
+     ],
+     [
+      "Feb",
+      "0.0 (0)",
+      "3.2 (82)",
+      "17 (438)",
+      "0.4 (10)"
+     ],
+     [
+      "Mar",
+      "0.0 (0)",
+      "6.1 (155)",
+      "18 (455)",
+      "0.5 (13)"
+     ],
+     [
+      "Apr",
+      "0.4 (10)",
+      "6.8 (173)",
+      "12 (300)",
+      "1.6 (40)"
+     ],
+     [
+      "May",
+      "1.0 (25)",
+      "2.8 (70)",
+      "11 (270)",
+      "2.4 (61)"
+     ],
+     [
+      "Jun",
+      "3.1 (79)",
+      "1.0 (26)",
+      "11 (277)",
+      "3.6 (92)"
+     ],
+     [
+      "Jul",
+      "5.7 (146)",
+      "0.2 (5)",
+      "11 (280)",
+      "3.3 (85)"
+     ],
+     [
+      "Aug",
+      "7.6 (193)",
+      "0.9 (24)",
+      "7.0 (179)",
+      "2.9 (72)"
+     ],
+     [
+      "Sep",
+      "3.4 (85)",
+      "1.7 (42)",
+      "4.6 (118)",
+      "1.7 (44)"
+     ],
+     [
+      "Oct",
+      "0.7 (17)",
+      "4.7 (121)",
+      "3.9 (99)",
+      "1.1 (28)"
+     ],
+     [
+      "Nov",
+      "0.0 (0)",
+      "6.2 (158)",
+      "4.8 (121)",
+      "1.0 (25)"
+     ],
+     [
+      "Dec",
+      "0.0 (0)",
+      "5.7 (146)",
+      "9.9 (251)",
+      "0.5 (13)"
+     ]
+    ],
+    "note": "Inches, with millimeters in parentheses. Average rain for 1991 to 2020 at the weather stations of Niamey (Niger), Mwanza (Tanzania), Toamasina (Madagascar) and Cape Town airport (South Africa)."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The World Meteorological Organization lists the highest temperature ever recorded in the Eastern Hemisphere as 131.0°F (55.0°C), measured in Kebili, Tunisia, in July 1931.\n\nRainfall has changed over time as well. From the late 1950s to the late 1980s the Sahel, the belt of land south of the Sahara, became steadily drier. In 1983 and 1984 its average fell to 6.7 inches (170 mm) below the long-term average of 19.9 inches (506 mm), and a drought that began in the early 1970s had still not ended by 2003.\n\nIn February and March 2023 Tropical Cyclone Freddy crossed the Indian Ocean from Australia and struck Madagascar, Mozambique and Malawi. The WMO later recognized it as the longest-lasting tropical cyclone on record, at 36 days."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Africa",
+  "items": [
+   [
+    "Mysterious bare circles dot the edge of the Namib.",
+    "The fairy circles are bare patches 7 to 33 feet (2 to 10 m) across, in a belt that runs from southern Angola to the Orange River. In 2004 researchers tested radioactive soil, poisonous plants and termites, and none of them explained the circles."
+   ],
+   [
+    "A beetle in the Namib Desert drinks from the fog.",
+    "Some darkling beetles tilt into a fog-basking stance, about 23 degrees from horizontal, so that fog collects on their backs. In dry years these beetles stay common, while the beetles that cannot do this fall to less than 1 percent of their usual numbers."
+   ],
+   [
+    "The harmattan is a dusty wind that blows every year.",
+    "It is a trade wind that blows from the Sahara toward the Gulf of Guinea, and it carries quartz, clay and flakes of mica."
+   ],
+   [
+    "Travelers on the Ghana coast noticed the harmattan dust long ago.",
+    "Europeans there in the 1700s wrote that the fine dust settled on skin and gave it a whitish color. Researchers say the dust still dries the lips."
+   ],
+   [
+    "Lake Chad has lost most of its water.",
+    "It now covers less than a tenth of the area it did in the 1960s, and more than 30 million people depend on it. The lake is in the Sahel, where the rains come in a short season from July to September."
+   ],
+   [
+    "In the 1960s Lake Chad was as big as New Jersey.",
+    "Photographs from 1963 and 1968 showed at least 8,500 square miles (22,000 square km) of water. By 1976 the lake had split into two parts, and the parts have never rejoined."
+   ],
+   [
+    "Most of the ice on Kilimanjaro has melted.",
+    "NASA reported that an estimated 82 percent of the ice cap that crowned the mountain when it was first thoroughly surveyed in 1912 is gone, and the ice that remains is thinning by as much as 3 feet (1 m) in places."
+   ],
+   [
+    "The thunderstorms over Lake Victoria come at night.",
+    "By day breezes blow from the lake to the land, and at night the pattern reverses, so winds converge over the water and lift the air into storms. More than 200,000 people from Uganda, Kenya and Tanzania fish the lake at night, and many die in storms each year."
+   ],
+   [
+    "A swarm of desert locusts of 0.4 square mile (1 square km) can hold 80 million insects.",
+    "The UN food agency called the desert locust the most destructive migratory pest in the world in 2020. Its appeal that year covered ten countries in East Africa and Yemen."
+   ],
+   [
+    "An adult desert locust eats its own weight in plants every day.",
+    "That is about 0.07 ounces (2 grams). National Geographic reported in 2020 that 40 million locusts can eat as much in a day as 35,000 people, and that Kenya was having its worst locust invasion in 70 years."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "WMO climate normals 1991 to 2020: Niamey",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Niger/CSV/Niamey_Aero_61052.csv"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020: Mwanza",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Tanzania/CSV/MWANZA_63756.csv"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020: Toamasina",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/Madagascar/CSV/TOAMASINA_67095.csv"
+  },
+  {
+   "title": "WMO climate normals 1991 to 2020: Cape Town",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.nodc.noaa.gov/archive/arc0216/0253808/1.1/data/0-data/Region-1-WMO-Normals-9120/SouthAfrica/CSV/CapeTown_68816.csv"
+  },
+  {
+   "title": "The Rise and Fall of Africa's Great Lake",
+   "publisher": "NASA Earth Observatory",
+   "year": 2017,
+   "url": "https://earthobservatory.nasa.gov/features/LakeChad"
+  },
+  {
+   "title": "The recent Sahel drought is real",
+   "publisher": "International Journal of Climatology, Dai and colleagues",
+   "year": 2004,
+   "url": "http://www.mikehulme.org/wp-content/uploads/2007/04/2004-dai-et-al-sahel.pdf"
+  },
+  {
+   "title": "Tropical Cyclone Freddy is the longest tropical cyclone on record at 36 days",
+   "publisher": "World Meteorological Organization",
+   "year": 2024,
+   "url": "https://wmo.int/media/news/tropical-cyclone-freddy-longest-tropical-cyclone-record-36-days-wmo"
+  },
+  {
+   "title": "WMO verifies 3rd and 4th hottest temperature recorded on Earth",
+   "publisher": "World Meteorological Organization",
+   "year": 2019,
+   "url": "https://wmo.int/media/news/wmo-verifies-3rd-and-4th-hottest-temperature-recorded-earth"
+  },
+  {
+   "title": "Fairy circles: botanists left with fairies",
+   "publisher": "BBC News",
+   "year": 2004,
+   "url": "http://news.bbc.co.uk/1/hi/world/africa/3587431.stm"
+  },
+  {
+   "title": "Dust and death: evidence from the West African harmattan",
+   "publisher": "The Economic Journal, Oxford University Press",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10945368/"
+  },
+  {
+   "title": "Fog-basking behaviour and water collection efficiency in Namib Desert darkling beetles",
+   "publisher": "Frontiers in Zoology",
+   "year": 2010,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599/"
+  },
+  {
+   "title": "Kilimanjaro: the shining mountain",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://earthobservatory.nasa.gov/images/1280/kilimanjaro-the-shining-mountain"
+  },
+  {
+   "title": "Mapping storm patterns over Lake Victoria",
+   "publisher": "NASA Earth Observatory",
+   "year": 2016,
+   "url": "https://earthobservatory.nasa.gov/images/88848/mapping-storm-patterns-over-lake-victoria"
+  },
+  {
+   "title": "FAO makes gains in the fight against desert locusts in East Africa and Yemen",
+   "publisher": "Food and Agriculture Organization of the United Nations",
+   "year": 2020,
+   "url": "https://www.fao.org/newsroom/detail/FAO-makes-gains-in-the-fight-against-Desert-Locusts-in-East-Africa-and-Yemen-but-threat-of-a-food-security-crisis-remains/en"
+  },
+  {
+   "title": "Gigantic new locust swarms hit East Africa",
+   "publisher": "National Geographic",
+   "year": 2020,
+   "url": "https://www.nationalgeographic.com/animals/article/gigantic-locust-swarms-hit-east-africa"
+  }
+ ]
+}

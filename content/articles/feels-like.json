@@ -1,0 +1,175 @@
+{
+  "headline": "Why the same temperature can feel so different, from wind chill to heat index",
+  "about": "This map shows how the air is forecast to feel on your skin. Where it is cold, the color is the wind chill, which takes the wind into account. Where it is hot, the color is the heat index, which takes humidity into account. Blues are cold and reds are hot, and a click on any spot gives the number. The time bar moves through the next few days, and a button switches between °C and °F.\n\nA feels-like number is a guess about a typical person, and it is best used as a hint about what to wear. It does not include sunshine, so a calm sunny afternoon can feel warmer than the map says, and a person who is soaked can feel colder. The map also cannot tell a strong wind blocked by a wall from the same wind in the open. The forecast comes from a weather model, so the real air may differ a little from any single number.",
+  "sections": [
+    {
+      "title": "Wind chill and the heat index",
+      "text": "Wind chill and heat index are two different ideas that share one map. Wind chill is about heat leaving your skin faster because moving air carries it away. It is defined only when the air is 50°F (10°C) or colder and the wind is above 3 mph. With air at 0°F (-18°C) and a 15 mph wind, the wind chill is -19°F (-28°C), and bare skin can freeze in about 30 minutes.\n\nThe heat index is about sweat. In humid air, sweat dries slowly, so your body cools less. The National Weather Service starts its warning levels at a heat index of 80°F (27°C), where fatigue is possible. Above 103°F (39°C), heat cramps and heat exhaustion become likely, and at 125°F (52°C) or more, heat stroke is highly likely. Those numbers are for shade, and full sunshine can add up to 15°F (8°C).\n\nIn the United States the weather service turns these numbers into official notices. It issues an Extreme Cold Warning when the wind chill is life threatening and an Extreme Cold Advisory when it is potentially hazardous. If either one covers your area, please follow the advice of your local officials.",
+      "table": {
+        "head": [
+          "Air",
+          "5 mph",
+          "15 mph",
+          "25 mph",
+          "40 mph"
+        ],
+        "rows": [
+          [
+            "30°F (-1°C)",
+            "25°F",
+            "19°F",
+            "16°F",
+            "13°F"
+          ],
+          [
+            "20°F (-7°C)",
+            "13°F",
+            "6°F",
+            "3°F",
+            "-1°F"
+          ],
+          [
+            "10°F (-12°C)",
+            "1°F",
+            "-7°F",
+            "-11°F",
+            "-15°F"
+          ],
+          [
+            "0°F (-18°C)",
+            "-11°F",
+            "-19°F",
+            "-24°F",
+            "-29°F"
+          ],
+          [
+            "-10°F (-23°C)",
+            "-22°F",
+            "-32°F",
+            "-37°F",
+            "-43°F"
+          ],
+          [
+            "-20°F (-29°C)",
+            "-34°F",
+            "-45°F",
+            "-51°F",
+            "-57°F"
+          ]
+        ],
+        "note": "Wind chill in °F, worked out with the formula of the National Weather Service and rounded to whole degrees."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "The idea of wind chill began in Antarctica, and the name comes from Paul Siple, who used it in an unpublished dissertation in 1939. He led the Little America III research station from 1939 to 1941, and with his colleague Charles Passel he left a small cylinder of water outside and timed how long it took to freeze. They repeated the test in nearly 100 combinations of wind and cold, and they published the results in 1945.\n\nThe chart people use today is newer. When the National Weather Service tested its current version, it applied the index to 12 test subjects, and the index is based on a model of a human face, with the wind measured at about 5 feet (1.5 m), the height of an adult's head."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about how temperature feels",
+    "items": [
+      [
+        "Wind chill does not cool a car radiator.",
+        "The National Weather Service points out that wind chill only applies to people and animals. A radiator or a water pipe cannot fall below the air temperature itself, so a windy night does not make it any colder than a calm one."
+      ],
+      [
+        "The heat index was first called the apparent temperature.",
+        "Robert Steadman published it in 1979, and the name fits, because the number is how hot the air seems and not how hot it is. The apparent temperature can even be lower than the air temperature when the air is dry."
+      ],
+      [
+        "Metal feels colder than wood at the same temperature.",
+        "At 32°F (0°C), a steel rail feels colder than a wooden bench, because steel carries heat away from your finger much faster. Far above body temperature, at 212°F (100°C), steel would feel hotter."
+      ],
+      [
+        "Humidity hardly changes how cold the wind feels.",
+        "When the National Weather Service tested its wind chill index, it found that relative humidity changed the result by less than 1 degree. That is why humidity was left out of the formula."
+      ],
+      [
+        "An elephant's ears work like a radiator.",
+        "An African elephant's ears can grow to about 6.6 feet (2 m) long and make up around 20% of its skin. Blood flows through them near the surface, and flapping moves air across that blood to cool it."
+      ],
+      [
+        "A toucan's huge bill helps it cool off.",
+        "The bill has a network of blood vessels and no fur or feathers. When the bird is warm, the vessels widen and heat radiates out. When it is cold, the bird shuts down the blood flow to its bill. Glenn Tattersall of Brock University in Canada discovered this."
+      ],
+      [
+        "Frostbite usually starts at the tips of the body.",
+        "The fingers, toes, earlobes and the tip of the nose are the parts most at risk, because they are farthest from the body's warmth. The first sign is a loss of feeling in the area."
+      ],
+      [
+        "Hypothermia can happen when it is not freezing.",
+        "The National Weather Service says most people are surprised to learn that deaths from hypothermia occur in air between 30 and 50°F (-1 and 10°C). Wet clothing makes it more likely, because it carries heat away much faster."
+      ],
+      [
+        "Canada has its own feels-like number for summer, the humidex.",
+        "CBC News reported that Carman, a farming town in southern Manitoba, reached a humidex of 53 on July 25, 2007, passing the 52.1 that Windsor, Ontario had held since June 20, 1953."
+      ],
+      [
+        "Passel tested the cold on his own skin.",
+        "On May 8, 1940, in a blizzard with winds near 30 mph (48 km/h), Passel wrote in his diary that his nose hurt within about 30 seconds and his wrist burned after about 15 seconds."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Wind chill chart and frequently asked questions",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/cold-wind-chill-chart"
+    },
+    {
+      "title": "Heat index",
+      "publisher": "National Weather Service, Amarillo",
+      "url": "https://www.weather.gov/ama/heatindex"
+    },
+    {
+      "title": "Wind chill brochure",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/media/owlie/wind-chill-brochure.pdf"
+    },
+    {
+      "title": "Wind chill and hypothermia safety",
+      "publisher": "National Weather Service, Boulder",
+      "url": "https://www.weather.gov/bou/windchill"
+    },
+    {
+      "title": "The Heat Index equation, Technical Attachment SR/SSD 90-23",
+      "publisher": "National Weather Service",
+      "year": 1990,
+      "url": "https://www.weather.gov/media/wrh/online_publications/TAs/ta9024.pdf"
+    },
+    {
+      "title": "Where did wind chill factors come from?",
+      "publisher": "Anchorage Daily News",
+      "year": 2024,
+      "url": "https://adn.com/alaska-life/2024/01/21/where-did-wind-chill-factors-come-from"
+    },
+    {
+      "title": "History corner: wind chill",
+      "publisher": "Byrd Polar and Climate Research Center, Ohio State University",
+      "url": "https://byrd.osu.edu/node/3120"
+    },
+    {
+      "title": "Why do elephants have such big ears?",
+      "publisher": "Popular Science",
+      "year": 2026,
+      "url": "https://www.popsci.com/science/why-elephants-have-big-ears/"
+    },
+    {
+      "title": "Toucan play at reducing the heating bill",
+      "publisher": "National Geographic",
+      "year": 2009,
+      "url": "https://www.nationalgeographic.com/science/article/toucan-play-at-reducing-the-heating-bill"
+    },
+    {
+      "title": "The humidex, the flawed Canadian way to calculate summer discomfort",
+      "publisher": "CBC News",
+      "year": 2013,
+      "url": "https://amp.cbc.ca/lite/story/1.1394673"
+    },
+    {
+      "title": "Steel and wood at zero Celsius",
+      "publisher": "HyperPhysics, Georgia State University",
+      "url": "https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html"
+    }
+  ]
+}

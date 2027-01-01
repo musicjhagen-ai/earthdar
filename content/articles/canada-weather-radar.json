@@ -1,0 +1,171 @@
+{
+ "headline": "Rain and snow across Canada, and the storms behind them",
+ "about": "This map shows where rain and snow are falling across Canada right now, as seen by weather radar. Environment and Climate Change Canada runs radars across the country, and this page blends their pictures with a world radar picture. In Auto, you can press play to watch the last stretch of real pictures followed by a short forecast. In Layers, under Source, you can switch to Environment Canada's high-definition radar. It draws finer detail, but it shows only the latest picture, with no loop. Weather alerts are switched on as well, so you can see which places are under a warning.\n\nGreen means light rain, and the colors climb through yellow and orange to red where the rain is heavy. Snow is drawn in blue, so you can tell it from rain. A radar sees the sky above the ground, so a patch of rain on the map may dry up before it reaches you, and low clouds can drop rain beneath the beam where the radar can't see it.\n\nRadar shows rain and snow that is falling, not the water that has already collected in rivers and streets. When a storm or flood is on the way, stay with the warnings from your local officials.",
+ "sections": [
+  {
+   "title": "Rain and snow across Canada",
+   "text": "How much rain and snow you get in Canada depends a great deal on where you live. Prince Rupert, on the northern British Columbia coast, gets about 100 inches (2,530 mm) of rain a year, far more than any other city in the table. Vancouver gets 45 inches and only a little snow. Calgary is much drier, with about 13 inches of rain and 51 inches of snow.\n\nThe east is the snowy part of the country. Quebec City averages about 119 inches (303 cm) of snow each winter, Halifax about 87 inches, and St. John's, Newfoundland, about 132 inches (335 cm). Environment Canada says Canada is still the snowiest country, although less snow is falling across the south.",
+   "table": {
+    "head": [
+     "City",
+     "Rain a year",
+     "Snow a year"
+    ],
+    "rows": [
+     [
+      "Prince Rupert, BC",
+      "99.6 in (2,530 mm)",
+      "36 in (92 cm)"
+     ],
+     [
+      "Vancouver, BC",
+      "45.4 in (1,153 mm)",
+      "15 in (38 cm)"
+     ],
+     [
+      "Calgary, AB",
+      "12.9 in (326 mm)",
+      "51 in (129 cm)"
+     ],
+     [
+      "Toronto, ON",
+      "26.8 in (682 mm)",
+      "43 in (108 cm)"
+     ],
+     [
+      "Quebec City, QC",
+      "35.4 in (899 mm)",
+      "119 in (303 cm)"
+     ],
+     [
+      "Halifax, NS",
+      "47.1 in (1,196 mm)",
+      "87 in (221 cm)"
+     ],
+     [
+      "St. John's, NL",
+      "47.5 in (1,206 mm)",
+      "132 in (335 cm)"
+     ]
+    ],
+    "note": "Environment and Climate Change Canada climate normals for 1981 to 2010, measured at each city's airport station."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "In November 2021 seven atmospheric rivers in a row soaked the south coast of British Columbia. The worst of them began on November 13 and rained on the coast and the Fraser Valley for more than two days. Forty daily rainfall records fell, and mudslides cut highways and took out bridges. At least 6 people died and close to 15,000 were evacuated. Environment Canada says it was quite likely the most destructive and expensive weather disaster in Canadian history.\n\nAnother kind of flood came in April 2020 at Fort McMurray, Alberta. An ice jam along about 15 miles (25 km) of the Athabasca River backed water up onto the Clearwater River, and on April 26 the river levels rose by 15 to 20 feet (4.5 to 6 m) within hours. About 13,000 people in the lower townsite had to leave for more than a week, and 1,230 structures were damaged."
+  }
+ ],
+ "facts": {
+  "title": "10 rain and snow facts about Canada",
+  "items": [
+   [
+    "An atmospheric river can carry more water than the Mississippi.",
+    "These long, narrow streams of tropical moisture often hold 10 to 15 times the average flow of the Mississippi or the St. Lawrence. They can drop it in less than a day when they meet mountains."
+   ],
+   [
+    "One Toronto airport was soaked while another stayed dry.",
+    "On August 17, 2024, Pearson airport received 5 inches (128.3 mm) of rain in a day, and flights were grounded. Billy Bishop airport, less than 12 miles (20 km) away, stayed dry."
+   ],
+   [
+    "Toronto's ravine parks exist because of a hurricane.",
+    "Hurricane Hazel hit on the night of October 15, 1954, and 81 people in southern Ontario died. Afterward, floodplain land was bought and zoning was changed to stop people from rebuilding on it, and by 1972 the area had 326 square miles (844 km²) of parkland."
+   ],
+   [
+    "Montreal hauls away about 300,000 truckloads of snow a winter.",
+    "The snow goes to one of 29 dumps, and each truck is photographed and weighed on arrival. A city worker also checks the load against the truck's GPS record, because the city pays its private contractors by the load."
+   ],
+   [
+    "Arthur Sicard is credited with the snowblower used on city streets.",
+    "He is generally considered the inventor of the snowblower as we know it in cities, and his design received US patent 1,703,786 in 1929. An earlier machine patented in 1870 by Robert Carr Harris of Dalhousie, New Brunswick, cleared railway tracks."
+   ],
+   [
+    "An igloo keeps people warm because it is mostly trapped air.",
+    "Fresh snow conducts heat less well than modern house insulation does, and the reason is the air caught between the ice crystals. Inuit families who moved into houses still pack snow against the walls."
+   ],
+   [
+    "Winnipeg has a 29-mile ditch that sends floodwater around the city.",
+    "It was begun in 1962 and finished in 1968, after the Red River flood of 1950 inundated Winnipeg, and cost $62.7 million. It is popularly called Duff's Ditch, after Premier Duff Roblin, whose government built it."
+   ],
+   [
+    "Boat Bluff lighthouse has more rain than any other station in Environment Canada's normals.",
+    "It sits on British Columbia's north coast and averages 195 inches (4,944 mm) of rain a year over 1981 to 2010, about twice what Prince Rupert gets."
+   ],
+   [
+    "Eureka, Nunavut, has less rain than any other station in those normals.",
+    "It gets just 1.3 inches (32.5 mm) of rain and 24 inches (60 cm) of snow in a year. Prince Rupert collects that much rain in less than five days."
+   ],
+   [
+    "A summer's worth of rain fell in Nova Scotia in about a day and a half.",
+    "On July 21 and 22, 2023, between 8 and 10 inches (200 to 250 mm) fell on parts of the province, the heaviest rain near Halifax since Hurricane Beth in 1971. The nearby ocean was among the warmest ever seen in the North Atlantic."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Climate normals 1981 to 2010: total rainfall",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&MONTH=13&NORMAL_ID=52"
+  },
+  {
+   "title": "Climate normals 1981 to 2010: total snowfall",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://api.weather.gc.ca/collections/climate-normals/items?f=json&limit=3000&MONTH=13&NORMAL_ID=54"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2021",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2021.html"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2020",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2020.html"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2022",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2022.html"
+  },
+  {
+   "title": "Canada's top 10 weather stories of 2023",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/top-ten-weather-stories/2023.html"
+  },
+  {
+   "title": "Canada's 10 most impactful weather stories of 2024",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/ten-most-impactful-weather-stories/2024.html"
+  },
+  {
+   "title": "Hurricane Hazel: mitigation (archived)",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/archive/hurricanes/hazel/mitigation.html"
+  },
+  {
+   "title": "Hurricane Hazel: storm information (archived)",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/archive/hurricanes/hazel/information.html"
+  },
+  {
+   "title": "How Montreal takes 300,000 truckloads of snow off the street every winter",
+   "publisher": "CBC News",
+   "url": "https://www.cbc.ca/news/canada/montreal/how-montreal-takes-300-000-truckloads-of-snow-off-the-street-every-winter-1.5023619"
+  },
+  {
+   "title": "Arthur Sicard, inventor of the snowblower",
+   "publisher": "Mills of Ile de la Visitation, Community Stories",
+   "url": "https://www.communitystories.ca/v2/moulins-ile-de-la-visitation_mills/gallery/arthur-sicard-inventor-of-the-snowblower/"
+  },
+  {
+   "title": "Snow: making life possible in the Arctic",
+   "publisher": "University of Waterloo",
+   "url": "https://uwaterloo.ca/centre-advanced-science-education/news/snow-making-life-possible-arctic"
+  },
+  {
+   "title": "Red River Floodway",
+   "publisher": "Manitoba Heritage Council",
+   "url": "https://www.gov.mb.ca/chc/hrb/plaques/plaq1537.html"
+  }
+ ]
+}

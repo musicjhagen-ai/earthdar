@@ -1,0 +1,129 @@
+{
+ "headline": "California’s reservoirs, and the winter rain they save for summer",
+ "about": "This map shows 48 of California’s biggest reservoirs as dots. A larger dot means a larger reservoir, and the color tells you how full it is, from red when it is under a quarter full to deep blue at 90 percent or more. The numbers come from the California Department of Water Resources, which posts each reservoir’s storage and capacity once a day. If you click a dot, you can see how much water is there, how that compares with the average for the same date, and how much the level has changed in the last week.\n\nPercent full describes a single day. Reservoirs fill from winter storms and spring snowmelt and are drawn down through the dry months, so the same reservoir can look very different in April and in October. The average for the date that you see after a click is the fairer comparison. The figures are provisional, the map covers California only, and it is a fixed picture of one day rather than a live feed.",
+ "sections": [
+  {
+   "title": "Why California stores its water",
+   "text": "California’s rain comes almost entirely in the cool months. The table shows Sacramento, where the winter months are wet and July passes with none at all. Much of that winter water arrives in a few big storms called atmospheric rivers, which are long streams of moist air that flow in from the Pacific Ocean. NOAA research puts the share of yearly precipitation that comes from them at 30 to 50 percent along the West Coast.\n\nPart of the water falls as snow in the Sierra Nevada, and the snow melts into the rivers later in the year. Reservoirs catch it so that it can be used through the dry months. The biggest is Shasta Lake, which holds about 4.5 million acre-feet, and one acre-foot is enough water to cover an acre of ground a foot deep.",
+   "table": {
+    "city": "sacramento",
+    "cols": [
+     "max",
+     "min",
+     "rain"
+    ]
+   }
+  },
+  {
+   "title": "Floods and a broken dam",
+   "text": "The worst flood people have written about began in the winter of 1861. Strong storms kept arriving one after another for 45 days, and the water turned the Sacramento Valley into an inland sea. The state capital was moved from Sacramento to San Francisco for a time, and Governor Leland Stanford had to take a rowboat to his inauguration.\n\nA different kind of disaster happened on March 12, 1928. The St. Francis Dam, about 40 miles north of Los Angeles, was 208 feet tall and held roughly 12 billion gallons. It had first been filled to the top only five days earlier. Two minutes before midnight it gave way, and the flood ran down the canyon to the Pacific Ocean. More than 400 people died. A commission later found that the rock at one end of the dam was too weak, and that the dam had been raised without widening its base."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about California’s water",
+  "items": [
+   [
+    "A year of runoff arrived in 50 days in 2017.",
+    "The Feather River watershed above Lake Oroville received 4.4 million acre-feet during two wet months, which is about its average for a whole year. On February 12, about 188,000 people were told to leave after water went over the emergency spillway of the nation’s tallest dam."
+   ],
+   [
+    "A lake that farmers drained came back in 2023.",
+    "Tulare Lake was once the largest freshwater lake west of the Mississippi River. By 1920 the rivers that fed it had been dammed and diverted, and the bed became farmland. Heavy rain and snow in early 2023 refilled part of it and flooded fields near Corcoran."
+   ],
+   [
+    "The Sierra snowpack reached 237 percent of average in 2023.",
+    "On April 3, 2023, the statewide snowpack was more than double its usual size for that date. Snow that deep holds a great deal of water that has not yet run into the rivers."
+   ],
+   [
+    "A Gold Rush town comes up out of a reservoir when the water is low.",
+    "Mormon Island once had 2,500 people, four hotels and seven saloons. Folsom Dam flooded it in 1955, and in the drought of 2014 the lake fell low enough for visitors to find foundations, old glass and rusty nails."
+   ],
+   [
+    "Fresno once had 16 days of fog in a row.",
+    "Tule fog forms over the Central Valley when the ground is wet and the wind is light, and the National Weather Service says it is exceptionally thick on many nights from late October through February. Sacramento had 17 foggy days in a row in 1985."
+   ],
+   [
+    "The fog is good for fruit and nut trees.",
+    "The chilly, damp air helps the trees rest through the winter. It also shades the buds from sunshine that might warm them too soon. Researchers have found that the fog forms less often now than it used to."
+   ],
+   [
+    "A dam cut winter-run salmon off from their home rivers.",
+    "Shasta Dam was built between 1938 and 1945, and it blocked these Chinook salmon from the cold McCloud, Pit and upper Sacramento rivers. They now spawn only in a stretch of the Sacramento River below the dam, where cold water released from Shasta Lake keeps their eggs alive."
+   ],
+   [
+    "Los Angeles borrowed an idea from airports to protect a reservoir.",
+    "A former biologist at the city’s water department had seen similar balls keep birds from landing in ponds along airport runways. In 2015 the city floated 96 million black balls, about 36 cents each, on the Los Angeles Reservoir to block sunlight and reduce evaporation."
+   ],
+   [
+    "Scientists once wrote a scenario for a storm that would last weeks.",
+    "The US Geological Survey called it ARkStorm, a storm similar to the one of 1861 and 1862 but hitting today’s California. It could drop as much as 10 feet of rain and damage nearly a quarter of the state’s houses."
+   ],
+   [
+    "Forty thousand people went to watch the water arrive in Los Angeles.",
+    "In November 1913 they gathered at a spot called the Cascades to see the Los Angeles Aqueduct open. It carries Sierra Nevada water 233 miles to the city."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "What is an atmospheric river?",
+   "publisher": "PBS NewsHour, citing NOAA",
+   "url": "https://www.pbs.org/newshour/science/a-look-at-atmospheric-rivers-the-long-bands-of-water-vapor-that-form-over-oceans-and-fuel-storms"
+  },
+  {
+   "title": "Shasta Dam",
+   "publisher": "Water Education Foundation",
+   "url": "https://www.watereducation.org/topic-shasta-dam"
+  },
+  {
+   "title": "ARkStorm: California’s Other Big One",
+   "publisher": "US Geological Survey",
+   "url": "https://www.usgs.gov/centers/pcmsc/news/arkstorm-californias-other-big-one"
+  },
+  {
+   "title": "The Flood and the Desert (St. Francis Dam)",
+   "publisher": "PBS American Experience",
+   "url": "https://www.pbs.org/wgbh/americanexperience/films/flood-desert"
+  },
+  {
+   "title": "The St. Francis Dam disaster",
+   "publisher": "History",
+   "url": "https://www.history.com/news/st-francis-dam-disaster-los-angeles-ruins"
+  },
+  {
+   "title": "Oroville Dam spillway incident, five years later",
+   "publisher": "California Governor’s Office of Emergency Services",
+   "url": "https://www.news.caloes.ca.gov/cal-oes-revisits-the-oroville-dam-spillway-incident-and-its-impacts-five-years-later/"
+  },
+  {
+   "title": "Return of Tulare Lake",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/return-of-tulare-lake-151174"
+  },
+  {
+   "title": "California drought exposes submerged Gold Rush town",
+   "publisher": "Associated Press, via the Christian Science Monitor",
+   "url": "https://csmonitor.com/USA/Latest-News-Wires/2014/0102/California-drought-exposes-submerged-Gold-Rush-town"
+  },
+  {
+   "title": "Radiation fog",
+   "publisher": "National Weather Service",
+   "url": "https://www.weather.gov/safety/fog-radiation"
+  },
+  {
+   "title": "An unrelenting tule fog",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/an-unrelenting-tule-fog"
+  },
+  {
+   "title": "Winter-run Chinook salmon",
+   "publisher": "California Department of Fish and Wildlife",
+   "url": "https://wildlife.ca.gov/Conservation/Fishes/Chinook-Salmon/Winter-run"
+  },
+  {
+   "title": "Shade balls protect LA water supply during drought",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2015/08/13/shade-balls-protect-la-water-supply-during-drought.html"
+  }
+ ]
+}

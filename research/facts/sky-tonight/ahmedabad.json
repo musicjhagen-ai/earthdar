@@ -1,0 +1,141 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6236972",
+      "find": [
+        "Ahmedabad",
+        "summer",
+        "hot"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://deshgujarat.com/2016/05/19/heat-breaks-100-year-record-for-ahmedabad-touches-48-degree-c/",
+      "find": [
+        "47.8",
+        "May 27, 1916"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6236972",
+      "find": [
+        "46.8",
+        "1,344",
+        "43.1%"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://deshgujarat.com/2016/05/19/heat-breaks-100-year-record-for-ahmedabad-touches-48-degree-c/",
+      "find": [
+        "48 degrees",
+        "Ahmedabad"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6236972",
+      "find": [
+        "South Asia's first",
+        "piloted in 2013",
+        "fully implemented in 2014",
+        "41"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6236972",
+      "find": [
+        "1,190",
+        "162",
+        "2,218"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://india.mongabay.com/2020/03/women-act-to-make-slums-climate-resilient-one-house-at-a-time/",
+      "find": [
+        "ModRoof",
+        "coconut husk",
+        "paper waste"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://gujarattourism.com/fair-and-festival/international-kite-festival.html",
+      "find": [
+        "brisk breezes",
+        "5 am",
+        "Makar Sankranti"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://www.nodc.noaa.gov/archive/arc0001/9900162/2.2/data/0-data/jgofscd/Files/prl.htm",
+      "find": [
+        "Sarabhai",
+        "November 1947",
+        "Cosmic"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://www.nodc.noaa.gov/archive/arc0001/9900162/2.2/data/0-data/jgofscd/Files/prl.htm",
+      "find": [
+        "Mount Abu",
+        "Dobson",
+        "12 October 1951",
+        "Ramanathan"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://www.airasia.com/blog/india/adalaj-vav-the-beautiful-indian-stepwell-with-a-tragic-tale/",
+      "find": [
+        "5 to 6 degrees Celsius",
+        "30 minutes",
+        "Ahmedabad"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://www.freepressjournal.in/travel/well-well-its-adalaj",
+      "find": [
+        "1498",
+        "five-storey",
+        "brief exposure to sunlight"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://gujarattourism.com/central-zone/ahmedabad/nalsarovar-bird-sanctuary1.html",
+      "find": [
+        "250 species",
+        "120.82",
+        "flamingos"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://archive.org/download/biostor-152288/biostor-152288.pdf",
+      "find": [
+        "2000",
+        "Montagu's",
+        "locust",
+        "1991"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://archive.org/download/biostor-151503/biostor-151503.pdf",
+      "find": [
+        "3,000-4,000",
+        "1946",
+        "2,940",
+        "720"
+      ]
+    }
+  ]
+}

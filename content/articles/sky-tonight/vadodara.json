@@ -1,0 +1,124 @@
+{
+  "headline": "Vadodara's night sky: some of the clearest months in Gujarat",
+  "about": "Vadodara's clouds follow a simple schedule, and that schedule is the best guide to this page. Above the map you will find tonight's Sun, Moon and planets. The map itself is a forecast that blends expected cloud, sky darkness and Moon brightness into one score for each area, so you can compare places near the city.\n\nVadodara has an unusually long stretch of open sky. For seven of the twelve months, from November to May, average cloud cover stays between 15 and 18 percent, and it dips to 15 in both November and February. October is a transition month at 20 percent. Then comes the monsoon: June is at 60 percent, and July and August are at 85 and 83.\n\nWhen the forecast looks good, check the Moon before you go out. A bright Moon lights the whole sky and hides the Milky Way, so the best dark nights come in the days around a new Moon. The planets and the Moon can be seen on any night.\n\nThe forecast cannot see thin high cloud or haze, and a city puts a glow over the low sky in every direction. If you can get out of the city, the forecast is more likely to match what you see.",
+  "sections": [
+    {
+      "title": "Vadodara's climate",
+      "text": "Vadodara is warm all year and has a long dry season. January afternoons average about 85°F (29.4°C) with cool nights near 56°F (13.2°C). Then the temperature climbs quickly, and May afternoons average about 104°F (40.1°C).\n\nNearly all of the rain arrives from June to September, about 38 inches (972 mm) out of a yearly total of about 40 inches (1,007 mm). July has about 14 inches (364 mm) and August about 12 inches (316 mm). February, March and April usually get almost none at all.\n\nCloud cover is the reason the city is good for stargazing. The lowest average cover is 15 percent in November and February, and it stays at or under 20 percent from October to May. It reaches 60 percent in June and 85 percent in July.",
+      "table": {
+        "city": "vadodara",
+        "cols": [
+          "max",
+          "min",
+          "rain",
+          "cloud"
+        ]
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "Vadodara's worst weather stories are about floods. The city went under water in June 2005, and again in the monsoon of 2014, a flood that some say gave rise to the phrase \"urban floods\".\n\nThe third big flood came in early August 2019. It followed a day of heavy rain on July 31, and a former municipal commissioner said the city had received about 20 inches (500 mm) within a few hours. Videos that spread online showed crocodiles swimming through flooded streets, because the Vishwamitri river runs through the middle of the city."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about Vadodara",
+    "items": [
+      [
+        "Vadodara counted nine crocodiles in 1993 and 250 in 2015.",
+        "The river through the city is the Vishwamitri, and the counts were of muggers, a type of crocodile. Regular monitoring began after 1995, and the counts have shown a steady rise."
+      ],
+      [
+        "In 2014 muggers attacked people 24 times in Gujarat.",
+        "Twelve of those attacks were fatal, and seven of the attacks took place inside Vadodara. Rescuers have also taken 48 muggers of various sizes out of the city."
+      ],
+      [
+        "Vadodara lost about 100 acres of wetland in 13 years.",
+        "Between 2005 and 2018 the city lost about 99 acres (40 hectares) that had been marked as wetland, according to a local ecologist."
+      ],
+      [
+        "The city's drains were built for a year of rain, not a day of it.",
+        "A former municipal commissioner said the storm water drains in Vadodara were designed for about 47 inches (1,200 mm) of rain in a year, and the 2019 flood brought around 20 inches (500 mm) in a few hours."
+      ],
+      [
+        "The great Indian bustard has shrunk from about 1,260 birds to fewer than 200.",
+        "The number fell from about 1,260 in 1969 to 300 in 2008, and the estimate in 2018 was under 200. Gujarat has only a few left, in the Naliya grasslands."
+      ],
+      [
+        "Vadodara is named for the banyan trees that grew along the Vishwamitri.",
+        "The city was called Vadpatra for the abundance of banyan trees on the river's banks, and that became Baroda and then Vadodara. Another account derives the name from the Sanskrit vatodar, the heart of the banyan tree."
+      ],
+      [
+        "The Statue of Unity is built to stand winds of 112 miles an hour (180 km/h).",
+        "Its design also allows for a magnitude 6.5 earthquake, and two tuned mass dampers of 250 metric tons each help keep it steady. The nearest major airport is Vadodara's."
+      ],
+      [
+        "Champaner near Vadodara is a World Heritage site with old stepwells and water tanks.",
+        "The archaeological park lists water installations such as stepwells and tanks among its palaces, gates and mosques. It lies just below Pavagadh hill, about an hour's drive from Vadodara."
+      ],
+      [
+        "Gujarat's Raiyoli fossil park sits on land where over 13 dinosaur species once lived.",
+        "Paleontologists found the fossils by accident in the 1980s. The dig turned up bones, eggs and nests, including Rajasaurus narmadensis, a heavy-bodied meat eater with a crested horn."
+      ],
+      [
+        "Jambughoda sanctuary, 43 miles (70 km) from Vadodara, is a forest of teak, mahua and bamboo.",
+        "The sanctuary covers about 50 square miles (130 sq km). Sloth bears, leopards and four-horned antelope live there, and visitors can camp near the Kada reservoir."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Results of the 2015 mugger crocodile count at Vadodara, Gujarat, India",
+      "publisher": "Raju Vyas, IRCF Reptiles and Amphibians",
+      "year": 2018,
+      "url": "https://journals.ku.edu/reptilesandamphibians/article/download/14221/13098"
+    },
+    {
+      "title": "When crocodiles roamed city streets: the real reason behind Vadodara floods",
+      "publisher": "Citizen Matters",
+      "year": 2019,
+      "url": "https://citizenmatters.in/why-vadodara-was-flooded-yet-again-this-august/"
+    },
+    {
+      "title": "The great Indian bustard stands on the brink of extinction",
+      "publisher": "Mongabay India",
+      "year": 2018,
+      "url": "https://india.mongabay.com/2018/05/the-great-indian-bustard-stands-on-the-brink-of-extinction/"
+    },
+    {
+      "title": "History of Vadodara",
+      "publisher": "Government of Gujarat, NRI Division",
+      "url": "https://nri.gujarat.gov.in/Home/vadodarahistory"
+    },
+    {
+      "title": "Vadodara origin",
+      "publisher": "Maps of India",
+      "url": "https://www.mapsofindia.com/vadodra/history/origin.html"
+    },
+    {
+      "title": "Statue of Unity",
+      "publisher": "Incredible India",
+      "url": "https://www.incredibleindia.gov.in/en/gujarat/vadodara/statue-of-unity"
+    },
+    {
+      "title": "Champaner-Pavagadh, religious and cultural sanctuaries in Gujarat",
+      "publisher": "Onmanorama",
+      "url": "https://www.onmanorama.com/travel/beyond-kerala/2020/02/11/champaner-pavagadh-religious-cultural-sanctuaries-gujarat.html",
+      "year": 2020
+    },
+    {
+      "title": "Basking in eternal glory",
+      "publisher": "Deccan Herald",
+      "url": "https://www.deccanherald.com/lifestyle/travel/basking-eternal-glory-690344.html"
+    },
+    {
+      "title": "Balasinor fossil park",
+      "publisher": "Incredible India",
+      "url": "https://www.incredibleindia.gov.in/en/gujarat/balasinor/balasinor-fossil-park"
+    },
+    {
+      "title": "Jambughoda Wildlife Sanctuary, Panchmahal",
+      "publisher": "Gujarat Tourism",
+      "url": "https://gujarattourism.com/central-zone/panchmahal/jambughoda-wildlife-sanctuary.html"
+    }
+  ]
+}

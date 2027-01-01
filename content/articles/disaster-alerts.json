@@ -1,0 +1,166 @@
+{
+ "headline": "Disasters around the world, and the warnings that save lives",
+ "about": "This map shows serious disasters that the world’s alert system has flagged in the last two weeks. Each dot is one event. An orange dot is an orange alert and a red dot is a red alert, which is the most serious. The kinds are cyclones, floods, volcanoes, droughts, wildfires and earthquakes. The alerts come from GDACS, the Global Disaster Alert and Coordination System run by the United Nations and the European Union, and the map checks for new ones every 30 minutes.\n\nYou can filter the dots by alert level and by kind, and you can click a dot or a row in the list to read the alert, its start date and a link to the full GDACS report. The colors describe how big an event is expected to be for the people in its path, and they do not measure how strong the event is. A large earthquake far out at sea can be quiet on the map, and a smaller one near a city can be red. A dot also does not replace the warning from your own country. If officials in your area tell you to leave, please follow them.",
+ "sections": [
+  {
+   "title": "Which disasters are most common",
+   "text": "Storms and floods lead by a wide margin. In 2024 the disaster database EM-DAT recorded 393 natural disasters around the world, and storms and floods together made up nearly three out of four of them. That was more than the 2004 to 2023 average of 371 a year. Earthquakes and volcanoes are the ones people remember, but they are a small share of the count.\n\nThe number of events says little about the number of lives lost, because a few giant events, such as an earthquake or a tsunami, can each take more than 10,000 lives. The table below counts events, not deaths.",
+   "table": {
+    "head": [
+     "Kind",
+     "Events",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Storm",
+      "147",
+      "37%"
+     ],
+     [
+      "Flood",
+      "142",
+      "36%"
+     ],
+     [
+      "Landslide",
+      "33",
+      "8%"
+     ],
+     [
+      "Wildfire",
+      "21",
+      "5%"
+     ],
+     [
+      "Extreme temperature",
+      "18",
+      "5%"
+     ],
+     [
+      "Earthquake",
+      "14",
+      "4%"
+     ],
+     [
+      "Drought",
+      "12",
+      "3%"
+     ],
+     [
+      "Volcano",
+      "6",
+      "2%"
+     ]
+    ],
+    "note": "Natural disasters recorded in EM-DAT (CRED) in 2024. Landslide includes wet and dry mass movements."
+   }
+  },
+  {
+   "title": "When a warning came too late, and when it did not",
+   "text": "In September 1900 the US Weather Bureau confirmed a hurricane in the Gulf of Mexico on the 6th and posted a hurricane watch as far west as New Orleans. The watch reached the Texas coast the next day. On September 8, the water around Galveston had risen 20 feet above normal by 8:30 p.m., and an estimated 8,000 people died, which makes it the greatest natural disaster in US history.\n\nIn 1970 a cyclone killed about 500,000 people in Bangladesh, and that same year the Bangladesh Red Crescent Society started the Cyclone Preparedness Programme. It passes warning signals along to coastal communities, and it also helps with first aid and rescue. Over the next four decades, deaths from cyclones in the country fell more than a hundred times."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about disasters and the alerts that warn of them",
+  "items": [
+   [
+    "The first tsunami warnings in the United States were ignored.",
+    "In 1923 a volcano scientist tried to warn Hilo’s harbormaster about a tsunami from an earthquake in Kamchatka, and at least one fisherman died. An official warning system began in 1949, after a tsunami from the Aleutian Islands devastated Hilo in 1946."
+   ],
+   [
+    "The first weather satellite lasted less than three months.",
+    "TIROS 1 was launched on April 1, 1960, and carried two television cameras to take pictures of clouds from above. An electrical failure ended its useful pictures on June 15, 1960."
+   ],
+   [
+    "A cyclone in 1991 killed 138,958 people in Bangladesh, and a stronger one in 2007 killed 4,234.",
+    "Cyclone Sidr in 2007 had winds that were even faster, but an early warning system let coastal communities evacuate in advance, and the death toll was far lower than expected."
+   ],
+   [
+    "A runaway ship trapped Galveston’s whole population.",
+    "During the 1900 hurricane a steamship broke loose from its moorings and crashed through all three bridges to the mainland. That trapped everyone on the island."
+   ],
+   [
+    "An Indonesian island kept the memory of a tsunami alive in its stories.",
+    "In 1907 a tsunami killed an estimated 50 to 70 percent of the people on Simeulue, and islanders passed the lesson down in family stories, bedtime stories and songs. When the 2004 tsunami arrived, seven deaths were attributed solely to it, on an island of about 83,000 people."
+   ],
+   [
+    "A government radio network also warns of earthquakes and chemical spills.",
+    "NOAA Weather Radio reaches all 50 states through more than 1,000 transmitters, and you need a special receiver to hear it. Besides the weather, it carries warnings for avalanches and oil spills, and AMBER alerts for missing children."
+   ],
+   [
+    "Japan’s earthquake warning reached phones before the shaking in 2011.",
+    "The nationwide public system began in October 2007. On March 11, 2011, it issued its warning 8.6 seconds after the first wave was detected, and a professor in Sendai said that his students had time to get under their desks."
+   ],
+   [
+    "A tornado forecaster in the 1880s would have scored as well by always saying no.",
+    "Lieutenant John Finley of the Army Signal Corps issued 2,803 forecasts, and only 100 of them called for tornadoes. Simply forecasting no tornadoes every time would have been right 98.2 percent of the time. In 1887 a general ended tornado forecasting, fearing the harm of a prediction."
+   ],
+   [
+    "Ham radio operators have passed on hurricane reports since Hurricane Betsy in 1965.",
+    "On Labor Day weekend 1965 Jerry Murphy heard calls for information from operators in the Bahamas and began relaying storm conditions. That first net became the Hurricane Watch Net, which stayed on the air 151 hours straight during Hurricane Matthew in 2016."
+   ],
+   [
+    "A wireless emergency alert has its own tone and vibration, repeated twice.",
+    "The sound tells an alert apart from a regular text message. No signup or app is needed, and messages can run to 360 characters on 4G LTE and newer networks but only 90 on 3G and older ones."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "2024 EM-DAT report: a hot and stormy year",
+   "publisher": "Centre for Research on the Epidemiology of Disasters (CRED)",
+   "url": "https://files.emdat.be/reports/2024_EMDAT_report.pdf"
+  },
+  {
+   "title": "Hurricanes of the 1900s, Galveston and Houston region",
+   "publisher": "National Weather Service",
+   "url": "https://www.weather.gov/hgx/hurricanes_climatology_1900s"
+  },
+  {
+   "title": "Tropical cyclones in Bangladesh: deaths, shelters and early warning",
+   "publisher": "Bulletin of the World Health Organization",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302549"
+  },
+  {
+   "title": "Tsunami Warning Center history",
+   "publisher": "US Tsunami Warning Centers (NOAA)",
+   "url": "https://www.tsunami.gov/?page=history"
+  },
+  {
+   "title": "TIROS 1",
+   "publisher": "NASA National Space Science Data Center",
+   "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1960-002B"
+  },
+  {
+   "title": "The March 11, 2011 Tohoku-Oki earthquake: warnings",
+   "publisher": "University of California, Berkeley Seismology Lab",
+   "url": "https://seismo.berkeley.edu/~rallen/research/eew/2011tohoku"
+  },
+  {
+   "title": "Reconstructing Society Through Memory: Smong, Cultural Trauma, and Community Resilience in Post-Disaster Simeulue, Indonesia",
+   "publisher": "Societies (MDPI)",
+   "url": "https://www.mdpi.com/2075-4698/16/1/23/htm"
+  },
+  {
+   "title": "NOAA Weather Radio All Hazards",
+   "publisher": "National Weather Service",
+   "url": "https://www.weather.gov/nwr/"
+  },
+  {
+   "title": "The start of tornado forecasts",
+   "publisher": "National Weather Service Heritage (NOAA)",
+   "url": "https://vlab.noaa.gov/web/nws-heritage/-/the-start-of-tornado-forecasts"
+  },
+  {
+   "title": "Hurricane Watch Net marks 60 years of service",
+   "publisher": "American Radio Relay League (ARRL)",
+   "url": "https://www.arrl.org/news/hurricane-watch-net-marks-60-years-of-service"
+  },
+  {
+   "title": "Wireless Emergency Alerts",
+   "publisher": "National Weather Service",
+   "url": "https://www.weather.gov/wrn/wea"
+  }
+ ]
+}

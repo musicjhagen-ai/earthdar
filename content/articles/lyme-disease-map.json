@@ -1,0 +1,142 @@
+{
+ "headline": "Ticks, seasons and climate behind the Lyme disease map",
+ "about": "This map shows how many cases of Lyme disease were reported in each county of the United States in 2023, per 100,000 people who live there. The colors run from pale yellow to dark maroon, and counties with no reported cases are light gray. Click a county to see its cases, its rate and its count for 2022. The list beside the map holds the 400 counties with the most cases, and you can sort it by cases, rate or name.\n\nThe numbers come from the Centers for Disease Control and Prevention. They count the county where the person lives, which can be far from the place where a tick bit them. The CDC leaves out counts that are too small to share, and Connecticut reports by planning region instead of county, so Connecticut shows gray on this map. A map of reported cases can show only the cases that someone found and reported. For any question about symptoms or a tick bite, please see a doctor, and use the CDC and NIH pages for medical facts.",
+ "sections": [
+  {
+   "title": "A tick's two years",
+   "text": "Lyme disease is caused by a bacterium that people catch from the bite of an infected blacklegged tick, also called a deer tick. The tick takes about two years to grow up, and its life follows the seasons. Larvae hatch in midsummer and pick up the bacterium by feeding on an infected small animal. After several days of feeding, a larva turns into a nymph and spends almost a year resting. The nymph feeds again and becomes an adult, which prefers larger animals. People catch Lyme disease most often from nymphs.\n\nThe animals and trees of a forest shape that slow life cycle, as several of the facts below show. Canada gives a picture of how the disease has grown in a country that started counting recently. Its public health agency recorded 144 reported cases in 2009 and 4,785 in 2023. Those counts include people who caught it while traveling, and the definition of a case changed in 2016 and 2024, so the years cannot be compared exactly. The agency's advice after a tick bite with symptoms is to see your health care provider right away.",
+   "table": {
+    "head": [
+     "Year",
+     "Reported cases in Canada"
+    ],
+    "rows": [
+     [
+      "2009",
+      "144"
+     ],
+     [
+      "2017",
+      "2,025"
+     ],
+     [
+      "2019",
+      "2,634"
+     ],
+     [
+      "2021",
+      "3,147"
+     ],
+     [
+      "2023",
+      "4,785"
+     ],
+     [
+      "2024",
+      "5,809"
+     ]
+    ],
+    "note": "Reported human cases of Lyme disease in Canada, from the Public Health Agency of Canada. They include travel-related cases."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Lyme disease is named for a small, rural town on the eastern bank of the Connecticut River. In the 1970s families there, and in the neighboring towns of Old Lyme and East Haddam, kept seeing children with swollen and painful joints. A mother named Polly Murray had tracked the symptoms of her family and neighbors for years.\n\nIn late 1975 and 1976 two Yale rheumatologists, Allen Steere and Stephen Malawista, found 51 cases in the area, 39 of them in children. They called it Lyme arthritis and soon connected it to ticks. In 1982 Willy Burgdorfer of the Rocky Mountain Laboratories in Montana identified the bacterium that causes it, and it was later named Borrelia burgdorferi in his honor."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Lyme disease and its ticks",
+  "items": [
+   [
+    "Many of the first patients remembered a bullseye-shaped rash.",
+    "The rash appeared weeks before the joint pain began. The Yale team read the medical literature and found that investigators in Sweden had, about a decade earlier, linked similar rashes to tick bites, which pointed them toward ticks."
+   ],
+   [
+    "The Iceman found in the Alps in 1991 probably had Lyme disease.",
+    "Researchers who sequenced the genome of the man, who died about 5,300 years ago, identified DNA from Borrelia burgdorferi. A commentary on the work says he probably suffered from Lyme borreliosis, carried by a tick."
+   ],
+   [
+    "A big acorn crop can predict a Lyme year two years later.",
+    "In 2010 four kinds of oak in New York's Hudson Valley dropped heavy crops at the same time. Well-fed white-footed mice then multiplied, and those mice feed the ticks that become nymphs a year after that."
+   ],
+   [
+    "Deer turned out not to predict the number of nymphal ticks.",
+    "A 35-year study found no link between deer numbers and nymphs. Years with many mice were followed by about 40 percent more nymphs the next year."
+   ],
+   [
+    "In California, a lizard cleans Lyme bacteria out of young ticks.",
+    "A UC Berkeley team found that the blood of the western fence lizard contains a substance that kills the Lyme bacterium. The substance apparently leaches into the tick's gut while a young tick feeds on the lizard and destroys the bacteria stored there."
+   ],
+   [
+    "Opossums and skunks can lower the chance that a tick is infected.",
+    "Other hosts, such as skunks, squirrels and opossums, are not very good at spreading the bacterium to ticks. Where they are plentiful, fewer nymphs carry it."
+   ],
+   [
+    "Ticks survive extreme weather by going deeper into the soil and leaf litter.",
+    "In the laboratory, extreme heat and cold kill them. In the field they shelter below the surface, and severe winter weather may not substantially reduce their numbers."
+   ],
+   [
+    "Warm years have so far meant fewer nymphs, not more.",
+    "Researchers expected warming to help ticks. A 35-year study found that warmer years predicted fewer nymphs, even though they favor mice."
+   ],
+   [
+    "Chipmunks are part of the story, and their grooming may be the reason.",
+    "In a 13-year study in southeastern New York, the number of chipmunks in one year was the best predictor of total nymph numbers the next year. The researchers thought this likely reflected the chipmunks' inferior grooming skills."
+   ],
+   [
+    "The winter tick lives its whole life on a single moose.",
+    "Unlike the ticks that bite people, the winter tick does not drop off after a meal. It climbs on a moose in the fall and stays all winter. The first snow of the year kills most of the larvae, so a later snow gives them more time to find a moose."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Surveillance of Lyme disease",
+   "publisher": "Public Health Agency of Canada",
+   "url": "https://www.canada.ca/en/public-health/services/diseases/lyme-disease/surveillance-lyme-disease.html"
+  },
+  {
+   "title": "Lyme disease",
+   "publisher": "Public Health Agency of Canada",
+   "url": "https://www.canada.ca/en/public-health/services/diseases/lyme-disease.html"
+  },
+  {
+   "title": "Bullseye: how Yale researchers identified Lyme disease",
+   "publisher": "Yale School of Medicine",
+   "url": "https://medicine.yale.edu/news-article/bullseye-how-yale-researchers-identified-lyme-disease/"
+  },
+  {
+   "title": "The iceman cometh",
+   "publisher": "Investigative Genetics",
+   "year": 2012,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3418206/"
+  },
+  {
+   "title": "Acorn glut signals Lyme risks",
+   "publisher": "Cary Institute of Ecosystem Studies",
+   "year": 2010,
+   "url": "https://www.caryinstitute.org/news-insights/feature/acorn-glut-signals-lyme-risks"
+  },
+  {
+   "title": "35-year study reshapes our understanding of Lyme disease ecology",
+   "publisher": "Cary Institute of Ecosystem Studies",
+   "url": "https://www.caryinstitute.org/news-insights/press-release/35-year-study-reshapes-our-understanding-lyme-disease-ecology"
+  },
+  {
+   "title": "A new view on Lyme disease: rodents hold the key to annual risk",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1457014/"
+  },
+  {
+   "title": "Feeding on lizard blood strips ticks of dangerous Lyme disease bacterium",
+   "publisher": "University of California, Berkeley",
+   "year": 1998,
+   "url": "https://newsarchive.berkeley.edu/news/media/releases/98legacy/04_17_98a.html"
+  },
+  {
+   "title": "Moose management FAQs: moose and winter ticks",
+   "publisher": "Vermont Fish and Wildlife Department",
+   "url": "https://www.vtfishandwildlife.com/hunt/hunting-and-trapping-opportunities/moose/moose-management-faqs"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://www.gktoday.in/bhoj-wetland/",
+      "find": [
+        "Bhopal",
+        "monsoon",
+        "Madhya Pradesh"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://www.gktoday.in/bhoj-wetland/",
+      "find": [
+        "eleventh-century",
+        "Kolans",
+        "Raja Bhoja"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.gktoday.in/bhoj-wetland/",
+      "find": [
+        "1794",
+        "Chhote Khan",
+        "19 August 2002",
+        "3,201"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://www.gktoday.in/bhoj-wetland/",
+      "find": [
+        "361 square kilometres",
+        "9.6 square kilometres",
+        "heavily built-up"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://www.impriindia.com/?p=29604",
+      "find": [
+        "1434",
+        "Hoshang Shah",
+        "three months",
+        "three long years"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://india.mongabay.com/2025/01/teething-troubles-or-conservation-challenges-at-indias-latest-tiger-reserve/",
+      "find": [
+        "December 2, 2024",
+        "1,271",
+        "teak",
+        "57th"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://india.mongabay.com/2025/01/teething-troubles-or-conservation-challenges-at-indias-latest-tiger-reserve/",
+      "find": [
+        "seven tigers",
+        "17 leopards",
+        "40 km/hour"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://ujjain.nic.in/en/tourist-place/observatory/",
+      "find": [
+        "1719",
+        "Governor of Malwa",
+        "Madhav Rao Scindia"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://ujjain.nic.in/en/tourist-place/observatory/",
+      "find": [
+        "Tropic of Cancer",
+        "first meridian",
+        "Greenwich"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://www.incredibleindia.gov.in/en/madhya-pradesh/bhopal/bhimbetka-rock-shelters",
+      "find": [
+        "750 rock shelters",
+        "45 kms",
+        "seven hills",
+        "Mesolithic"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.aria.developpement-durable.gouv.fr/wp-content/files_mf/FD7022Bhopal_Inde_08122014_GB_PA.pdf",
+      "find": [
+        "inversion layer",
+        "heavier than air",
+        "ground level",
+        "weak wind"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://www.satpuratigerreserve.org/weather",
+      "find": [
+        "1700mm",
+        "1300mm",
+        "5 to 6 degree",
+        "1 deg C"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://www.incredibleindia.gov.in/en/madhya-pradesh/pachmarhi",
+      "find": [
+        "Raja Bhoj Airport",
+        "only hill station"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://livehistoryindia.com/story/places/narmadas-marble-gorge",
+      "find": [
+        "30 feet or 9 metres",
+        "smoky stream",
+        "3 km",
+        "third of its regular width",
+        "Jabalpur"
+      ]
+    }
+  ]
+}
