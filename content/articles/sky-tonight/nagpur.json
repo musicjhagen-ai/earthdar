@@ -1,0 +1,138 @@
+{
+ "headline": "Nagpur's sky tonight, and the best months for watching it",
+ "about": "November is the month to plan a night under the stars in Nagpur, with December close behind. The long-term average cloud cover is only 17 percent in November and 18 percent in December, which makes them the two clearest months of the year. The card at the top of this page gives tonight's details, including when the Sun sets, how long the sky stays dark, what the Moon looks like and which planets are above the horizon. Planets look like steady, bright points of light, and they are the easiest targets for a beginner.\n\nThe monsoon is the big gap. From June through September the sky is covered most of the time, and the average in July is 92 percent. That does not mean every night is hopeless, since clouds move and there are clear breaks, but it is the hardest time of year to plan around. The spring months are a little clearer, though the average cloud climbs from 29 percent in March to 44 percent in May.\n\nThe map below the card gives a stargazing forecast for the region. It paints each area by a single score that combines the cloud expected tonight, how dark the sky will be and how much moonlight there will be. A place with clear sky and no Moon stands out from one under a bright full Moon or a thick cloud deck.\n\nNagpur is a big city, so lights will dim the fainter stars. Giving your eyes about twenty minutes in the dark brings out much more, and a quiet spot on the edge of town helps even more.",
+ "sections": [
+  {
+   "title": "Nagpur's climate",
+   "text": "Nagpur has a very hot spring. April afternoons average about 105°F (40.6°C), and May is hotter still at about 110°F (43.1°C), with nights that only cool to around 82°F (27.8°C). Rain is light in those months.\n\nThe monsoon arrives in June and brings about 39 inches (999 mm) between June and September, which is roughly 87 percent of the year's total of about 45 inches (1,151 mm). July is the wettest month at close to 14 inches (348 mm), and afternoons then drop to about 89°F (31.9°C).\n\nWinters are dry and mild. January afternoons average about 84°F (28.9°C), and nights fall to around 55°F (13°C) in December and January.",
+   "table": {
+    "city": "nagpur",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The district's own website lists Nagpur's wettest day as July 14, 1994, when 304 mm (12 inches) of rain fell. The same page gives the city's highest temperature as 48.6°C (119°F) on May 29, 2012, and its lowest as 3.9°C (39°F) in 1937.\n\nSudden rain can still overwhelm the city. In the early hours of September 23, 2023, Nagpur received about 90 mm (3.5 inches) of rain between 2 a.m. and 4 a.m. Roads looked like rivers, more than 400 people were rescued, and one woman lost her life. The weather department issued an orange alert for the district, and schools and colleges were closed."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Nagpur",
+  "items": [
+   [
+    "A tiger reserve near Nagpur is India's first Dark Sky Park.",
+    "Pench Tiger Reserve, spread over 741 sq km (286 square miles) in the Nagpur and Ramtek districts, became India's first Dark Sky Park and the fifth in Asia in January 2024."
+   ],
+   [
+    "Pench switched more than 100 village lights to face the ground to save its night sky.",
+    "Street and community lights in four villages on the edge of the reserve were replaced. The reserve also opened a night observatory with a telescope on a protection watchtower."
+   ],
+   [
+    "Nagpur oranges are protected by law because of their taste.",
+    "They received a Geographical Indication tag in 2014. A former head of the citrus research center says the sweet-sour flavor comes from an acid-sugar blend that needs the soil and climate of Vidarbha, and fruit must meet five standards, including size, color and seed count."
+   ],
+   [
+    "Nagpur's famous oranges grow in a drier climate than they prefer.",
+    "Mandarins prefer a humid summer with warm winters and high rainfall, but the national horticulture board says Nagpur mandarins are grown successfully under irrigation in the arid conditions of central India."
+   ],
+   [
+    "Nagpur's kings piped water from Ambazari Lake through clay and stone pipes.",
+    "Workers digging in the city broke some old terra-cotta and stone pipes, and water gushed out. Archaeologists concluded that the Bhonsla kings had laid the pipeline, which connected to Ambazari Lake, more than 250 years ago."
+   ],
+   [
+    "The lakes of Nagpur have lost most of their winter birds.",
+    "The lakes have hosted Mongolian and Siberian birds for centuries. A wetland census counted more than 13,500 migratory birds in a single day in 2014-15 and only 4,279 in 2023-24. An ornithologist blames weeds, cut lake beds and felled trees."
+   ],
+   [
+    "Tadoba's tiger census is taken in the hottest part of the year.",
+    "On May 10, 2017, a waterhole census at the Tadoba Andhari Tiger Reserve in Chandrapur district sighted 62 tigers. Observers sit on 82 machans, or elevated seats, in the core zones and 109 in the buffer zones, near waterholes where animals drink in the scorching summer."
+   ],
+   [
+    "Around May 26 and July 17, a pole in Nagpur casts no shadow at noon.",
+    "On those days the Sun stands directly overhead. In 2020, a local sky-watching group expected the May date to arrive at about 12:10 p.m. for Nagpur city."
+   ],
+   [
+    "Lightning killed more people in Nagpur district than floods over seven years.",
+    "Lightning strikes caused 95 deaths between 2018-19 and 2024-25, against 50 from floods. Lightning accounted for more than half of the 174 deaths from natural disasters in that period."
+   ],
+   [
+    "Wild dogs in a sanctuary near Nagpur eat a wider range of animals than in other reserves studied.",
+    "In the Umred Karhandla Wildlife Sanctuary, researchers found that dholes, or Indian wild dogs, ate the widest range of prey. Sambar made up 23 percent of their diet and nilgai 22.5 percent."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Pench Tiger Reserve becomes part of Dark Sky Park movement",
+   "publisher": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/maharashtra/pench-tiger-reserve-becomes-part-of-dark-sky-park-movement-2846134",
+   "year": 2024
+  },
+  {
+   "title": "GI tag for Nagpur orange to benefit both farmers and consumers",
+   "publisher": "Down To Earth",
+   "url": "https://www.downtoearth.org.in/environment/gi-tag-for-nagpur-orange-to-benefit-both-farmers-and-consumers-46104",
+   "year": 2014
+  },
+  {
+   "title": "Citrus (Nagpur mandarin) cultivation",
+   "publisher": "National Horticulture Board",
+   "url": "https://www.nhb.gov.in/pdf/fruits/citrus/cit012.pdf"
+  },
+  {
+   "title": "How Ambazari Lake quenched city's thirst in Bhonsla period",
+   "publisher": "The Hitavada",
+   "url": "https://www.thehitavada.com/Encyc/2021/9/23/How-Ambazari-Lake-quenched-city-s-thirst-in-Bhonsla-period.html",
+   "year": 2021
+  },
+  {
+   "title": "Nagpur Distt sees 70% drop in migratory birds",
+   "publisher": "The Hitavada",
+   "url": "https://www.thehitavada.com/Encyc/2025/12/21/nagpur-distt-sees-.html",
+   "year": 2025
+  },
+  {
+   "title": "Chandrapur: 62 tigers sighted during annual waterhole census at TATR",
+   "publisher": "Conservation Action Trust (Indian Express, PTI)",
+   "url": "https://cat.org.in/?p=7452",
+   "year": 2017
+  },
+  {
+   "title": "Zero Shadow Day",
+   "publisher": "Astronomical Society of India, Public Outreach and Education Committee",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/"
+  },
+  {
+   "title": "Zero Shadow Day: When your shadow leaves you",
+   "publisher": "The Hitavada",
+   "url": "https://www.thehitavada.com/Encyc/2020/5/24/Zero-Shadow-Day-When-your-shadow-leaves-you.html",
+   "year": 2020
+  },
+  {
+   "title": "95 persons killed by lightning strike in 7 years in district",
+   "publisher": "The Hitavada",
+   "url": "https://www.thehitavada.com//Encyc/2026/6/10/95-persons-killed-by-lightning-strike-in-7-years-in-district-.html",
+   "year": 2026
+  },
+  {
+   "title": "What's on the menu for India's most endangered canid?",
+   "publisher": "Down To Earth",
+   "url": "https://www.downtoearth.org.in/blog/what-s-on-the-menu-for-india-s-most-endangered-canid--84692"
+  },
+  {
+   "title": "Geography and climate",
+   "publisher": "Nagpur District, Government of Maharashtra",
+   "url": "https://nagpur.gov.in/geography-climate/"
+  },
+  {
+   "title": "1 dead, 400 rescued as heavy rains flood several parts of Nagpur",
+   "publisher": "Telangana Today (PTI)",
+   "url": "https://telanganatoday.com/1-dead-400-rescued-as-heavy-rains-flood-several-parts-of-nagpur",
+   "year": 2023
+  }
+ ]
+}

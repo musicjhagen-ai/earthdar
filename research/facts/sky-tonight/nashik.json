@@ -1,0 +1,133 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://www.deccanherald.com/national/west/heavy-rains-damage-crops-in-nashik-753399.html",
+   "find": [
+    "3,832",
+    "Igatpuri",
+    "10,349 hectares",
+    "126 villages",
+    "11 talukas"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.deccanherald.com/india/godavari-bank-residents-on-alert-after-dam-is-opened-760122.html",
+   "find": [
+    "Gangapur",
+    "flooded some areas",
+    "drinking water"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://www.deccanherald.com/india/godavari-bank-residents-on-alert-after-dam-is-opened-760122.html",
+   "find": [
+    "1,100",
+    "5,924",
+    "Darna",
+    "24 reservoirs",
+    "12 are filled 100 per cent"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://siasat.com/silt-heat-and-thirsty-nashik-leave-nandurs-birds-high-and-dry-3564857/amp/",
+   "find": [
+    "siltation",
+    "110-year-old",
+    "British-built dam",
+    "100 sq km",
+    "40 km from Nashik city"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.freepressjournal.in/pune/nandur-madhmeshwar-maharashtras-first-ramsar-site-struggles-with-pollution-development-delays",
+   "find": [
+    "first",
+    "Ramsar",
+    "188 migratory bird species"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://india.mongabay.com/2023/02/how-wineries-in-india-are-adapting-to-warmer-winters-and-erratic-rain/",
+   "find": [
+    "700 metres above sea level",
+    "clayey laterite soil",
+    "monsoon season",
+    "33-35 degrees"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://india.mongabay.com/2023/02/how-wineries-in-india-are-adapting-to-warmer-winters-and-erratic-rain/",
+   "find": [
+    "shiver while cycling to school",
+    "November and January",
+    "significantly warmer"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://nashik.gov.in/?p=2811",
+   "find": [
+    "almost 12 years for Jupiter",
+    "zodiac",
+    "Jupiter enters in Leo",
+    "Nashik and Trimbakeshwar"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.incredibleindia.gov.in/en/maharashtra/nashik/trimbakeshwar-temple",
+   "find": [
+    "Godavari River flows from Trimbak",
+    "Brahmagiri",
+    "Gautama Rishi"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.incredibleindia.gov.in/en/maharashtra/nashik/pandavleni-caves",
+   "find": [
+    "Trirasmi Hill",
+    "3000 feet",
+    "24 ancient caves",
+    "water tanks",
+    "B.C. 250"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.uniindia.com/west-india/asias-largest-onion-market-where-is-it-and-what-are-the-current-prices/187360",
+   "find": [
+    "Lasalgaon",
+    "Nashik district",
+    "Asia's largest onion wholesale market"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.freepressjournal.in/pune/nashik-remote-tribal-village-in-surgana-set-to-become-indias-first-dark-sky-community",
+   "find": [
+    "Udmal",
+    "Geminid",
+    "60 to 80 meteors",
+    "120 to 150 meteors",
+    "dark sky destination"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/",
+   "find": [
+    "19 May & 24 Jul",
+    "Dahanu",
+    "Nashik"
+   ]
+  }
+ ]
+}

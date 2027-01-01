@@ -1,0 +1,130 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html",
+   "find": [
+    "monsoon",
+    "June",
+    "September"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://hgss.copernicus.org/articles/6/107/2015/hgss-6-107-2015.pdf",
+   "find": [
+    "1826",
+    "1841",
+    "Colaba"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html",
+   "find": [
+    "575.6",
+    "1974"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/index.html",
+   "find": [
+    "seven days",
+    "more than half",
+    "unremitting"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://arxiv.org/abs/2109.13020v1",
+   "find": [
+    "Colaba",
+    "1859",
+    "yearbook",
+    "hourly"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://hgss.copernicus.org/articles/6/107/2015/hgss-6-107-2015.pdf",
+   "find": [
+    "Nanabhoy Moos",
+    "first Indian director",
+    "sunspot"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.nehrucentremumbai.in/planetarium-about-us/",
+   "find": [
+    "1977",
+    "Indira Gandhi",
+    "planetarium"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/",
+   "find": [
+    "15 May & 28 Jul",
+    "Mumbai"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.newslaundry.com/2026/03/10/7-good-air-days-in-5-years-how-coastal-mumbai-normalised-chronic-pollution",
+   "find": [
+    "sea breeze",
+    "weakening",
+    "101-200"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html",
+   "find": [
+    "1800",
+    "2400",
+    "suburbs"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.freepressjournal.in/mumbai/monsoon-arrival-in-mumbai-officially-delayed-beyond-june-11-onset-date-says-imd-no-signs-until-next-week",
+   "find": [
+    "June 11",
+    "delayed",
+    "southwest monsoon"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.deccanherald.com/environment/karvi-bloom-in-western-ghats-after-8-long-years-3202191",
+   "find": [
+    "Karvi",
+    "eighth year",
+    "Sanjay Gandhi National Park"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://india.mongabay.com/2018/01/mumbai-gets-a-flamingo-sanctuary-as-trade-off-for-trans-harbour-sea-link/",
+   "find": [
+    "Sewri",
+    "SACON",
+    "lesser flamingos",
+    "November"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html",
+   "find": [
+    "944",
+    "July 26, 2005",
+    "575.6"
+   ]
+  }
+ ]
+}

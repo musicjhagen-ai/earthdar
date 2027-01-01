@@ -1,0 +1,134 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://www.thebridgechronicle.com/pune/pcmc-issues-alert-river-water-rises-23571",
+   "find": [
+    "Pavana",
+    "Andhra",
+    "Mulshi",
+    "Kasarsai",
+    "central flood control cell"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.deccanherald.com/national/tamhini-ghat-mahabaleshwar-compete-with-cherrapunjee-752697.html",
+   "find": [
+    "5,959",
+    "Tamhini",
+    "5,300",
+    "Cherrapunjee",
+    "5,456",
+    "August 9"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.thebridgechronicle.com/pune/pcmc-issues-alert-river-water-rises-23571",
+   "find": [
+    "Pavana",
+    "rivers"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://livehistoryindia.com/story/monuments/bhaja-caves-along-the-trade-route",
+   "find": [
+    "22 rock cut caves",
+    "2nd Century BCE",
+    "water cisterns",
+    "rainwater harvesting"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://livehistoryindia.com/story/monuments/bhaja-caves-along-the-trade-route",
+   "find": [
+    "Kosikiputa Vihnudata",
+    "water tank",
+    "Nashik and Junnar",
+    "Kanheri"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.deccanherald.com/india/tatas-set-example-with-long-term-mahseer-conservation-753136.html",
+   "find": [
+    "In the seventies",
+    "Indrayani",
+    "industrial pollutants",
+    "indiscriminate fishing",
+    "tiger of freshwater"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.deccanherald.com/india/tatas-set-example-with-long-term-mahseer-conservation-753136.html",
+   "find": [
+    "Walwan",
+    "13 million fertilized eggs",
+    "endangered",
+    "four decades"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://scroll.in/article/1090015/how-sugarcane-farming-fuelled-a-rise-in-leopard-attacks-in-maharashtra",
+   "find": [
+    "8,000 hectares",
+    "16,000 hectares",
+    "15 feet",
+    "cubs",
+    "Junnar"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://scroll.in/article/1090015/how-sugarcane-farming-fuelled-a-rise-in-leopard-attacks-in-maharashtra",
+   "find": [
+    "rats",
+    "dogs",
+    "goats",
+    "drip irrigation",
+    "deer and wild boar"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.outlooktraveller.com/amp/story/destinations/india/monsoon-musings-all-about-the-reverse-waterfall-in-naneghat-maharashtra",
+   "find": [
+    "150 km from Mumbai",
+    "Naneghat",
+    "rising wind",
+    "reverse"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/",
+   "find": [
+    "14 May & 29 Jul",
+    "Chichwad"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://pcsciencepark.org/science-show.php",
+   "find": [
+    "Sky Observation",
+    "telescope",
+    "Closed during Monsoon"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://pcsciencepark.org/about.php",
+   "find": [
+    "February 8, 2013",
+    "inflatable-dome planetarium",
+    "Government of India"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "headline": "Stargazing from Pimpri-Chinchwad: what is up and when it is clear",
+ "about": "What you can see from Pimpri-Chinchwad tonight depends on the cloud, the Moon and the glow of a busy industrial city. The card above lists the planets that are up, the Moon and the hours of full darkness. The shaded map beneath it gives each place a stargazing score from the forecast cloud, how far the Sun has sunk below the horizon and the amount of moonlight.\n\nThe cloud is the part you can plan around. The nearest long weather record is at Pune, about 7 miles (11 km) away, and it shows a very clear pattern. February is the clearest month with an average of 21 percent cloud, and March and April are only a point above that. In July the average is 94 percent, and August is only a little better at 91 percent. Between them sit the months of change. October, at about 50 percent, is when the sky starts to open up again, and by November it is down to 30 percent.\n\nCity lights are the second limit. Under street lamps you will usually find the Moon and the bright planets easily, but the Milky Way and faint clusters need a much darker sky than you will find among the buildings. Moon phase also matters, since a bright Moon brightens the whole sky for hours.\n\nBecause this is a forecast, it may not catch thin high cloud or haze. If the map says clear but the sky looks milky, believe your eyes.",
+ "sections": [
+  {
+   "title": "Pimpri-Chinchwad's climate",
+   "text": "Pimpri-Chinchwad has a monsoon year with a long dry season on either side of it. Very little rain falls from December to April, with only a few small showers in March and April before the heat builds. April is the hottest month, with afternoons averaging about 100°F (37.9°C), and May follows at 99°F (37.3°C).\n\nAlmost all of the year's rain comes in the four monsoon months, about four fifths of a 33-inch (841 mm) year, and the peak is July. Afternoons in July and August settle near 82°F (28°C). October still adds about 4 inches (105 mm) before the dry season starts.\n\nWinter nights are cool. December and January lows run from about 52°F (11.2°C) to 53°F (11.8°C), while afternoons in those months stay near 86°F (29.8°C).",
+   "table": {
+    "city": "pimpri-chinchwad",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The three rivers that run through the city rise quickly when the dams upstream are full. In August 2018 the Pavana, Andhra, Mulshi and Kasarsai dams all reached 100 percent of their capacity and released water together. The Pavana, Mula and Indrayani rivers rose in the city, and the municipal corporation set up a central flood control cell at its headquarters.\n\nThe hills that feed those dams are some of the wettest in the country. From June 1 to August 5, 2019, Tamhini Ghat in Pune district recorded 5,959 mm (235 inches) of rain, while Cherrapunjee in Meghalaya, often called the wettest place on Earth, had nearly 5,300 mm (209 inches). Nearby Mahabaleshwar added 5,456 mm (215 inches) by August 6, and the weather office in Pune expected heavy rain to continue until August 9."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Pimpri-Chinchwad",
+  "items": [
+   [
+    "Monks' caves near Lonavala were built to collect rainwater about 2,000 years ago.",
+    "The Bhaja group of 22 rock-cut caves dates to the 2nd century BCE and includes water cisterns. Most Buddhist cave monasteries in the region had complex systems for harvesting rainwater."
+   ],
+   [
+    "A donor paid for a water tank at Bhaja, and his name is still carved there.",
+    "A Brahmi inscription records gifts from Maharathi Kosikiputa Vihnudata for building a water tank. The caves were part of a network of cave monasteries that stretched from Nashik and Junnar to Kanheri near Mumbai."
+   ],
+   [
+    "A giant game fish began to vanish from the Indrayani River in the 1970s.",
+    "A Tata Power biodiversity head says locals told the company in the seventies that the mahseer in the Indrayani were becoming fewer. He names industrial pollution and overfishing of breeding fish among the causes, and calls the mahseer the tiger of freshwater."
+   ],
+   [
+    "A hatchery near Lonavala has raised millions of mahseer for rivers across India.",
+    "Tata Power's program at the Walwan dam in the Lonavla hills has produced over 13 million fertilized eggs in four decades. The fish is still listed as endangered by the International Union for Conservation of Nature."
+   ],
+   [
+    "Leopards near Pune raise their cubs in sugarcane fields.",
+    "In Junnar, in Pune district, the land under sugarcane doubled from 8,000 hectares (20,000 acres) to 16,000 hectares (40,000 acres) between 2000 and 2010. The cane can grow more than 15 feet (4.6 meters) tall, which gives a mother leopard shelter for her cubs."
+   ],
+   [
+    "The leopards also changed what they eat.",
+    "Camera traps showed leopards in the fields feeding on rats, dogs, goats and sheep, where leopards in forests usually eat deer and wild boar. Farmers in the region use drip irrigation, so they rarely walk into the fields and the cats are mostly left alone."
+   ],
+   [
+    "In the monsoon wind, a waterfall in the Western Ghats can flow upward.",
+    "At Naneghat, about 150 km (93 miles) from Mumbai, wind blowing against the falling stream sweeps it back up the cliff. The source describes the reverse falls as a sight of the rainy season."
+   ],
+   [
+    "The noon Sun is straight overhead here around May 14 and July 29.",
+    "On those days a vertical pole throws no shadow at midday. The May date usually gives a clear sky, while the July one falls in the monsoon."
+   ],
+   [
+    "The Science Park runs a telescope night, except in the monsoon.",
+    "Visitors can look at the sky on Saturday and Sunday evenings from 7 to 8 p.m. The sessions depend on the weather, and they are closed during the monsoon season."
+   ],
+   [
+    "A dome planetarium opened in the city in 2013.",
+    "The Pimpri Chinchwad Science Park was inaugurated on February 8, 2013 and has an inflatable-dome planetarium. The city and the national government shared the cost."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "PCMC issues alert as river water rises",
+   "publisher": "The Bridge Chronicle",
+   "url": "https://www.thebridgechronicle.com/pune/pcmc-issues-alert-river-water-rises-23571",
+   "year": 2018
+  },
+  {
+   "title": "Tamhini Ghat, Mahabaleshwar compete with Cherrapunjee",
+   "publisher": "Deccan Herald",
+   "url": "https://www.deccanherald.com/national/tamhini-ghat-mahabaleshwar-compete-with-cherrapunjee-752697.html",
+   "year": 2019
+  },
+  {
+   "title": "Bhaja Caves: Along the Trade Route",
+   "publisher": "Live History India",
+   "url": "https://livehistoryindia.com/story/monuments/bhaja-caves-along-the-trade-route"
+  },
+  {
+   "title": "Tatas set example with long-term Mahseer conservation",
+   "publisher": "Deccan Herald",
+   "url": "https://www.deccanherald.com/india/tatas-set-example-with-long-term-mahseer-conservation-753136.html",
+   "year": 2019
+  },
+  {
+   "title": "How sugarcane farming fuelled a rise in leopard attacks in Maharashtra",
+   "publisher": "Scroll.in",
+   "url": "https://scroll.in/article/1090015/how-sugarcane-farming-fuelled-a-rise-in-leopard-attacks-in-maharashtra"
+  },
+  {
+   "title": "Monsoon Musings: All About The Reverse Waterfall In Naneghat, Maharashtra",
+   "publisher": "Outlook Traveller",
+   "url": "https://www.outlooktraveller.com/amp/story/destinations/india/monsoon-musings-all-about-the-reverse-waterfall-in-naneghat-maharashtra",
+   "year": 2023
+  },
+  {
+   "title": "Zero Shadow Day",
+   "publisher": "Astronomical Society of India, Public Outreach and Education Committee",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/"
+  },
+  {
+   "title": "Science Show",
+   "publisher": "Pimpri Chinchwad Science Park and Planetarium",
+   "url": "https://pcsciencepark.org/science-show.php"
+  },
+  {
+   "title": "About Us",
+   "publisher": "Pimpri Chinchwad Science Park and Planetarium",
+   "url": "https://pcsciencepark.org/about.php"
+  }
+ ]
+}

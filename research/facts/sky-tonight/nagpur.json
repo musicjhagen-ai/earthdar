@@ -1,0 +1,142 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://nagpur.gov.in/geography-climate/",
+   "find": [
+    "304 mm",
+    "July 14, 1994",
+    "48.6",
+    "May 29, 2012",
+    "3.9",
+    "1937"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://telanganatoday.com/1-dead-400-rescued-as-heavy-rains-flood-several-parts-of-nagpur",
+   "find": [
+    "90 mm",
+    "2 am and 4 am",
+    "400",
+    "orange alert",
+    "Sept. 23, 2023"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.deccanherald.com/india/maharashtra/pench-tiger-reserve-becomes-part-of-dark-sky-park-movement-2846134",
+   "find": [
+    "first-ever Dark Sky Park",
+    "fifth in Asia",
+    "741.41",
+    "Nagpur and Ramtek"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.deccanherald.com/india/maharashtra/pench-tiger-reserve-becomes-part-of-dark-sky-park-movement-2846134",
+   "find": [
+    "over 100 street and community lights",
+    "Wagholi",
+    "facing the ground",
+    "night observatory",
+    "telescope"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.downtoearth.org.in/environment/gi-tag-for-nagpur-orange-to-benefit-both-farmers-and-consumers-46104",
+   "find": [
+    "Geographical Indicators",
+    "acid-sugar blend",
+    "five characteristics",
+    "number of seeds",
+    "Vidarbha"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.nhb.gov.in/pdf/fruits/citrus/cit012.pdf",
+   "find": [
+    "Mandarins prefer more humid",
+    "Nagpur mandarins are successfully",
+    "arid irrigated conditions of central India"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.thehitavada.com/Encyc/2021/9/23/How-Ambazari-Lake-quenched-city-s-thirst-in-Bhonsla-period.html",
+   "find": [
+    "terra-cotta pipes",
+    "stone pipes",
+    "259 years",
+    "Ambazari Lake",
+    "Bhonsla Kings"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.thehitavada.com/Encyc/2025/12/21/nagpur-distt-sees-.html",
+   "find": [
+    "Mangolian and Siberian",
+    "13,500",
+    "2014-15",
+    "4,279",
+    "2023-24",
+    "Eichhornia weeds"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://cat.org.in/?p=7452",
+   "find": [
+    "62 tigers",
+    "May 10",
+    "82",
+    "109",
+    "machans",
+    "scorching summer"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/",
+   "find": [
+    "26 May & 17 Jul",
+    "Nagpur"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.thehitavada.com/Encyc/2020/5/24/Zero-Shadow-Day-When-your-shadow-leaves-you.html",
+   "find": [
+    "Nagpur city (12.10)",
+    "May 26",
+    "Sky Watch Group",
+    "exactly overhead"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.thehitavada.com//Encyc/2026/6/10/95-persons-killed-by-lightning-strike-in-7-years-in-district-.html",
+   "find": [
+    "95 lives",
+    "2018-19",
+    "2024-25",
+    "50 deaths",
+    "174 deaths"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.downtoearth.org.in/blog/what-s-on-the-menu-for-india-s-most-endangered-canid--84692",
+   "find": [
+    "Umred Karhandla Wildlife Sanctuary",
+    "sambar (23.20 per cent)",
+    "nilgai (22.50 per cent)",
+    "niche breadth"
+   ]
+  }
+ ]
+}

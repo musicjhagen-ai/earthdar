@@ -1,0 +1,132 @@
+{
+ "headline": "Mumbai's night sky, and when the clouds let you see it",
+ "about": "This page tells you what you can see in the sky over Mumbai tonight, and the map below it is a stargazing forecast. It combines three things: how much cloud is expected, how dark the sky will be once the Sun is well below the horizon, and how bright the Moon is. A clear, dark sky is what you want, but a bright Moon washes out faint stars, so a clear night with a full Moon can still look poor for anything dim.\n\nThe cloud is what decides most nights in Mumbai. From November to April the sky is usually open, with average cloud cover of about 24 to 32 percent, and February is the clearest month at 24 percent. Once the monsoon arrives in June the cloud cover jumps to 77 percent, and it peaks at 92 percent in July. In those months you can go weeks without a single good view, so a break in the cloud is worth taking whenever it comes.\n\nA big city also gets in the way. Street lights and haze make the sky look gray close to the coast, and the bright planets and the Moon are the easiest things to find from the middle of town. Faint objects such as the Milky Way need a darker place, which usually means driving out of the city on a clear winter night.\n\nThe map is a forecast, so it can be wrong in two ways. Thin high cloud is hard to predict, and a clear square on the map can still have haze low over the water. Check the sky itself before you set up a telescope.",
+ "sections": [
+  {
+   "title": "Mumbai's climate",
+   "text": "Mumbai is warm every month of the year. Average highs run from about 86°F (30.2°C) in August to about 93°F (34.1°C) in November, and the coolest nights of January still stay near 62°F (16.9°C).\n\nThe year splits into a dry half and a wet half. From December to May almost no rain falls, and April's average is a fraction of a millimeter. Then the southwest monsoon takes over. June brings about 21 inches (526 mm) of rain, July about 36 inches (920 mm), August 22 inches (561 mm) and September 15 inches (384 mm). Together those four months give roughly 95 percent of the city's yearly total of about 98 inches (2,502 mm). Most of this falls between early June and the middle of September.\n\nThe cloud numbers follow the rain. Mornings and evenings from November to April are mostly open, while July is overcast on average 92 percent of the time. October is the bridge between the two, with cloud cover near 44 percent as the rain tapers off.",
+   "table": {
+    "city": "mumbai",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Mumbai's weather has been written down for nearly two centuries. The East India Company set up a meteorological observatory at Colaba, at the southern end of the island, in 1826, and added magnetic instruments there in 1841.\n\nFor a long time the wettest day on the city's books was July 5, 1974, when 575.6 mm (22.7 inches) fell in 24 hours. That record lasted until July 26, 2005, when about 944 mm (37 inches) came down in a single day, far more than any earlier Mumbai day."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Mumbai",
+  "items": [
+   [
+    "Most of Mumbai's monsoon rain falls on only a few days.",
+    "Over the three months of the season, more than half of the rain usually arrives in about seven days of rain. In between there can be long stretches with no rain at all."
+   ],
+   [
+    "The great solar storm of 1859 was measured in Mumbai.",
+    "In September of that year a huge burst from the Sun disturbed Earth's magnetic field, and the magnetometer at Colaba gave the main readings. Researchers later found the original 1859 yearbook and used its hourly numbers to rebuild the storm."
+   ],
+   [
+    "A Mumbai scientist linked Earth's magnetism to the Sun.",
+    "Nanabhoy Moos, the first Indian director of the Colaba Observatory, showed that magnetic readings rise and fall with the sunspot cycle. He also suggested that magnetic disturbances start on the Sun."
+   ],
+   [
+    "The city has had a planetarium since 1977.",
+    "The Nehru Planetarium was inaugurated by Prime Minister Indira Gandhi on March 3, 1977. Its dome shows the night sky on any day, which helps in a city where July skies are mostly cloud."
+   ],
+   [
+    "Twice a year the noon Sun stands straight overhead.",
+    "Around May 15 and July 28, an upright stick in Mumbai casts no shadow at midday. The dates shift by a day from year to year, and the July one usually falls under monsoon cloud."
+   ],
+   [
+    "Mumbai's winter air has grown hazier, and a weaker sea breeze may be one reason.",
+    "The city once counted on steady sea breezes to clear its air. A 2026 analysis quotes a researcher who thinks climate change may be weakening that breeze, though the evidence is not yet conclusive. Winter air quality now sits between 101 and 200 on the index."
+   ],
+   [
+    "The city and its suburbs get different amounts of monsoon rain.",
+    "From early June to mid September, the older city in the south receives about 1,800 mm (71 inches). The northern suburbs get about 2,400 mm (94 inches) in the same weeks."
+   ],
+   [
+    "June 11 is Mumbai's average date for the monsoon to arrive.",
+    "It is a long-term average, and the real start can come days earlier or later. In 2026 the forecast office said the rains would arrive after June 11."
+   ],
+   [
+    "A shrub near the city flowers only once every eight years.",
+    "Karvi stays green each monsoon and dries up afterward for seven years. In the eighth it blooms in purple-blue across the Sanjay Gandhi National Park and other hills of the region, as it did in 2024."
+   ],
+   [
+    "Lesser flamingos use Mumbai's mudflats in huge numbers.",
+    "A 2008 study found that the Sewri and Mahul mudflats hold 12 to 15 percent of the lesser flamingos in South Asia. The birds arrive in November and leave by June, before the heavy rain."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Monsoon Rainfall",
+   "publisher": "Tata Institute of Fundamental Research, Bombay/Mumbai pages",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/rain.html"
+  },
+  {
+   "title": "Colaba-Alibag magnetic observatory and Nanabhoy Moos",
+   "publisher": "Gawali et al., History of Geo- and Space Sciences 6, 107",
+   "year": 2015,
+   "url": "https://hgss.copernicus.org/articles/6/107/2015/hgss-6-107-2015.pdf"
+  },
+  {
+   "title": "Record Rainfall over Bombay",
+   "publisher": "NASA Earth Observatory",
+   "year": 2005,
+   "url": "https://earthobservatory.nasa.gov/images/5711/record-rainfall-over-bombay"
+  },
+  {
+   "title": "Temporal Variations of the Three Geomagnetic Field Components at Colaba Observatory around the Carrington Storm in 1859",
+   "publisher": "Hayakawa et al., arXiv",
+   "year": 2021,
+   "url": "https://arxiv.org/abs/2109.13020v1"
+  },
+  {
+   "title": "The Nehru Planetarium",
+   "publisher": "Nehru Centre, Mumbai",
+   "url": "https://www.nehrucentremumbai.in/planetarium-about-us/"
+  },
+  {
+   "title": "Zero Shadow Day",
+   "publisher": "Astronomical Society of India, Public Outreach and Education Committee",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/"
+  },
+  {
+   "title": "7 good air days in 5 years: How coastal Mumbai normalised chronic pollution",
+   "publisher": "Newslaundry",
+   "year": 2026,
+   "url": "https://www.newslaundry.com/2026/03/10/7-good-air-days-in-5-years-how-coastal-mumbai-normalised-chronic-pollution"
+  },
+  {
+   "title": "Monsoon arrival in Mumbai officially delayed beyond June 11 onset date",
+   "publisher": "Free Press Journal",
+   "year": 2026,
+   "url": "https://www.freepressjournal.in/mumbai/monsoon-arrival-in-mumbai-officially-delayed-beyond-june-11-onset-date-says-imd-no-signs-until-next-week"
+  },
+  {
+   "title": "Karvi bloom in Western Ghats after 8 long years",
+   "publisher": "Deccan Herald",
+   "year": 2024,
+   "url": "https://www.deccanherald.com/environment/karvi-bloom-in-western-ghats-after-8-long-years-3202191"
+  },
+  {
+   "title": "Mumbai gets a flamingo sanctuary as trade-off for trans-harbour sea-link",
+   "publisher": "Mongabay India",
+   "year": 2018,
+   "url": "https://india.mongabay.com/2018/01/mumbai-gets-a-flamingo-sanctuary-as-trade-off-for-trans-harbour-sea-link/"
+  },
+  {
+   "title": "Climate",
+   "publisher": "Tata Institute of Fundamental Research, Bombay/Mumbai pages",
+   "url": "https://theory.tifr.res.in/bombay/physical/climate/index.html"
+  }
+ ]
+}
