@@ -1,0 +1,186 @@
+{
+ "claims": [
+  {
+   "for": "about",
+   "url": "https://www.noaa.gov/jetstream/goes_east",
+   "find": [
+    "infrared",
+    "cloud-top heights",
+    "abi"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.noaa.gov/jetstream/tropical/convergence-zone",
+   "find": [
+    "trade winds",
+    "follows the sun",
+    "wet and dry seasons",
+    "equator"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/monsoons",
+   "find": [
+    "high pressure",
+    "cool, dry air",
+    "1.5 m",
+    "dry season"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.noaa.gov/jetstream/global/climate-zones",
+   "find": [
+    "20°-35°",
+    "mid-latitude cyclone",
+    "potential evaporation"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://power.larc.nasa.gov/docs/methodology/",
+   "find": [
+    "clouds",
+    "satellite",
+    "power"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://science.nasa.gov/ems/07_infraredwaves/",
+   "find": [
+    "herschel",
+    "1800",
+    "thermometers",
+    "beyond the red"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://science.nasa.gov/mission/tiros/",
+   "find": [
+    "april 1, 1960",
+    "television infrared observation satellite",
+    "1962",
+    "accurate weather forecasts"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.noaa.gov/jetstream/weather-satellites",
+   "find": [
+    "tiros",
+    "unexpected ways",
+    "banded"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://science.nasa.gov/ems/07_infraredwaves/",
+   "find": [
+    "spitzer",
+    "2,300",
+    "orion nebula",
+    "planet-forming disks"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://science.nasa.gov/ems/07_infraredwaves/",
+   "find": [
+    "cassini",
+    "saturn",
+    "aurora",
+    "entire pole"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.noaa.gov/jetstream/goes_east",
+   "find": [
+    "16 different wavelengths",
+    "advanced baseline imager",
+    "visible and infrared"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.noaa.gov/jetstream/weather-satellites",
+   "find": [
+    "14.1",
+    "520 miles",
+    "833 km",
+    "polar"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.noaa.gov/jetstream/weather-satellites",
+   "find": [
+    "ats-i",
+    "1966",
+    "spin stabilized",
+    "10% of the time"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.physics.ox.ac.uk/news/coldest-recorded-cloud-temperature-measured-satellite",
+   "find": [
+    "29 december 2018",
+    "111",
+    "nauru",
+    "400km",
+    "stratosphere"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.bnl.gov/newsroom/news.php?a=111737",
+   "find": [
+    "saharan",
+    "hairs",
+    "mid-infrared",
+    "5 to 10",
+    "reflectivity"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2855400",
+   "find": [
+    "snakes",
+    "infrared",
+    "pit",
+    "vipers",
+    "pythons",
+    "boas"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.nasa.gov/news-release/nasa-usgs-landsat-8-satellite-pinpoints-coldest-spots-on-earth/",
+   "find": [
+    "136",
+    "93.2",
+    "aug. 10, 2010",
+    "dome",
+    "vostok",
+    "1983"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.nhc.noaa.gov/pdf/06velden.pdf",
+   "find": [
+    "dvorak",
+    "1972",
+    "1973",
+    "worldwide",
+    "environmental"
+   ]
+  }
+ ]
+}

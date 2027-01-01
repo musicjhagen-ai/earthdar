@@ -133,18 +133,6 @@
    ]
   },
   {
-   "for": "fact 2",
-   "url": "https://donneespubliques.meteofrance.fr/donnees_libres/bulletins/BCM/199912.pdf",
-   "find": [
-    "Sylvain",
-    "180",
-    "Montsouris",
-    "170",
-    "Chassiron",
-    "198"
-   ]
-  },
-  {
    "for": "fact 9",
    "url": "https://www.ecmwf.int/node/19972",
    "find": [
@@ -153,6 +141,27 @@
     "50 cm",
     "30 hours",
     "1971"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/lessons-and-legacy-of-the-great-storm-of-1987",
+   "find": [
+    "115mph",
+    "Shoreham",
+    "trees",
+    "Sussex",
+    "16 October"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2017/30th-anniversary-of-the-1987-storm",
+   "find": [
+    "three tier",
+    "National Severe Weather Warning Service",
+    "investigation",
+    "storm"
    ]
   }
  ]

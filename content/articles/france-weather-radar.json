@@ -1,0 +1,186 @@
+{
+  "headline": "Rain and snow over France, from the Channel to the Mediterranean",
+  "about": "Rain radar answers one plain question: where is it raining right now, and where will it be raining soon? This map opens on France and loops through the past 2 hours of rain and snow before running on into a 30 minute forecast, which has its own label. The lightest rain is green, the scale climbs through yellow, orange and red to purple for the heaviest, and snow is shown in blue.\n\nThe pictures come from the weather radars that Météo-France runs across the country, joined with the radars of neighboring countries in a European composite called OPERA. Press play and watch which way the showers drift. The forecast carries that motion forward, so it works well for the next half hour and becomes less reliable after that, because a shower can grow, split or fade along the way.\n\nA radar beam travels in a straight line while the ground curves away beneath it, so far from a radar the beam passes over low rain and the map can show less than what falls. Mountains such as the Alps and the Pyrenees can block the beam as well, so a gap in the picture there does not always mean dry weather. Heavy autumn rain on the Mediterranean coast can build within hours, so check the official warnings from Météo-France and follow what local officials tell you.",
+  "sections": [
+    {
+      "title": "France’s climate",
+      "text": "Météo-France describes five main kinds of climate in France. Brittany and the Atlantic coast, with Brest as the example, have mild weather and frequent rain from storms that cross the Atlantic. Paris and the interior have a weaker version of that ocean climate.\n\nThe northeast, including Alsace, has a semi-continental climate with hot summers, and frost and snow can reach down to the plains. The Vosges mountains shelter Alsace from much of the rain. The mountains have a climate of their own.\n\nThe Mediterranean coast has mild winters, hot summers, strong sunshine and frequent violent winds. Its rain comes in a different pattern, with dry winters and summers and very wet springs and autumns. In a year 40% of the rain can fall within three months, and a single Mediterranean storm can bring four times a normal month’s rain within a few hours.\n\nThe table compares five cities from these regions.",
+      "table": {
+        "head": [
+          "City",
+          "Jan low",
+          "Jul high",
+          "Rain a year",
+          "Sun a year"
+        ],
+        "rows": [
+          [
+            "Paris",
+            "38°F (3.2°C)",
+            "78°F (25.7°C)",
+            "25.0 in (634 mm)",
+            "1,711 h"
+          ],
+          [
+            "Bordeaux",
+            "39°F (3.7°C)",
+            "81°F (27.1°C)",
+            "36.4 in (925 mm)",
+            "2,065 h"
+          ],
+          [
+            "Strasbourg",
+            "32°F (-0.2°C)",
+            "80°F (26.4°C)",
+            "25.0 in (636 mm)",
+            "1,742 h"
+          ],
+          [
+            "Lyon",
+            "34°F (1.1°C)",
+            "83°F (28.2°C)",
+            "32.3 in (821 mm)",
+            "2,044 h"
+          ],
+          [
+            "Marseille",
+            "38°F (3.6°C)",
+            "87°F (30.7°C)",
+            "21.0 in (532 mm)",
+            "2,891 h"
+          ]
+        ],
+        "note": "Averages for 1991 to 2020 from the World Meteorological Organization climate normals, at each city’s weather station."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "On December 26, 1999, the storm Lothar crossed France, and the storm Martin followed on December 27 and 28. Together they caused 92 deaths in France and 140 in Europe. More than a million homes lost power, and the strongest gust was measured at Pointe de Chassiron, at 123 mph (198 km/h).\n\nIn August 2003 a long heat wave lay over France from August 1 to 20. Santé publique France counted about 14,800 more deaths than expected, which is roughly 60% above the usual number for that period."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about France",
+    "items": [
+      [
+        "The mistral is a dry wind that clears the sky over Provence.",
+        "It blows down the lower Rhône valley and reaches the coast near the Camargue, with gusts of 50 to 62 mph (80 to 100 km/h). It is a turbulent and generally dry wind. Because it sweeps the clouds away, the coasts of Bouches-du-Rhône and Var are among the sunniest in France, and locals say the mistral cleans the sky."
+      ],
+      [
+        "A storm that battered a fleet off Crimea sent a Paris astronomer to study the weather.",
+        "On November 14, 1854, a storm hit the French and British fleet near Balaclava. France's minister of war asked Urbain Le Verrier, director of the Paris Observatory, whether the telegraph could have warned the ships. He gathered reports from across Europe, received 250 answers and traced the storm's path, showing that a warning would have been possible."
+      ],
+      [
+        "Grape harvests in Beaune have been recorded since 1354, and they now begin earlier.",
+        "A study in Climate of the Past followed the picking dates from 1354 to 2018. From 1354 to 1987 the average harvest began around September 28. From 1988 to 2018, a period of rapid warming, it began 13 days earlier."
+      ],
+      [
+        "France recorded 114.8°F (46.0°C) on June 28, 2019, its hottest day on record.",
+        "The reading came at Vérargues, in the Hérault department near the Mediterranean coast, during the first of two heat waves that summer. It is the highest temperature ever measured in France."
+      ],
+      [
+        "A cyclone dropped 71.8 inches (1,825 mm) of rain in one day on Réunion.",
+        "The World Meteorological Organization recognizes 1,825 mm at Foc-Foc, on the French island of Réunion, on January 7 and 8, 1966, during cyclone Denise. It is the greatest rainfall in 24 hours on record, and an older figure of 1,870 mm is no longer the record."
+      ],
+      [
+        "Storm Xynthia pushed the sea into homes along the Atlantic coast in 2010.",
+        "On February 27 and 28, 2010, a storm surge arrived at high tide, and at La Rochelle the sea stood 5 feet (1.53 m) above the predicted level. In places the sea water rose more than 6.6 feet (2 m) inside houses."
+      ],
+      [
+        "Flamingos in the Camargue left their nesting island when a salt works stopped pumping water.",
+        "On the Étang du Fangassier in the Rhône delta, flamingos had nested for nearly three decades on an artificial island established in 1969, fed by plentiful shrimp. In March 2007 a partial strike at the Salin-de-Giraud salt works halted the pumping, and satellite images show the birds left."
+      ],
+      [
+        "France's largest glacier, the Mer de Glace, is thinning fast.",
+        "A Grenoble laboratory measured a loss of about 12 feet (3.61 m) of depth in a single year, more than three times its average yearly loss. The glacier lies in the Alps above Chamonix."
+      ],
+      [
+        "Roquefort cheese ripens in caves that breathe through natural cracks.",
+        "The caves have cracks in the rock that let air circulate, so they ventilate naturally. The cracks are called fleurines, from an Occitan word, flarina, that means to blow."
+      ],
+      [
+        "A mountain weather station in the Pyrenees began with a general's daily readings.",
+        "In 1873 a temporary station opened at the Sencours pass, about 1,000 feet (300 m) below the summit of the Pic du Midi. Retired general Nansouty and construction engineer Vaussenat led it, and Nansouty spent about eight years taking daily observations."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Le climat en France métropolitaine",
+      "publisher": "Météo-France",
+      "year": 2026,
+      "url": "https://meteofrance.com/comprendre-climat/france/le-climat-en-france-metropolitaine"
+    },
+    {
+      "title": "Tempêtes de 1999, retour sur un événement exceptionnel",
+      "publisher": "Météo-France",
+      "year": 2019,
+      "url": "https://meteofrance.com/actualites/tempetes-de-1999-retour-sur-un-evenement-exceptionnel"
+    },
+    {
+      "title": "La vague de chaleur d'août 2003",
+      "publisher": "Santé publique France",
+      "year": 2020,
+      "url": "https://www.santepubliquefrance.fr/climat/fortes-chaleurs-canicule/article/la-vague-de-chaleur-daout-2003-que-sest-il-passe"
+    },
+    {
+      "title": "Le mistral, vent régional",
+      "publisher": "Météo-France",
+      "year": 2024,
+      "url": "https://meteofrance.com/meteo-a-z/le-mistral-vent-regional"
+    },
+    {
+      "title": "From Balaclava to isobars",
+      "publisher": "Inventing Europe",
+      "year": 2012,
+      "url": "https://www.inventingeurope.eu/story/from-balaclava-to-isobars"
+    },
+    {
+      "title": "Beaune grape harvest dates 1354 to 2018",
+      "publisher": "Climate of the Past",
+      "year": 2019,
+      "url": "https://cp.copernicus.org/articles/15/1485/2019/"
+    },
+    {
+      "title": "Été 2019, deux canicules exceptionnelles",
+      "publisher": "Météo-France",
+      "year": 2019,
+      "url": "https://meteofrance.com/magazine/meteo-histoire/les-grands-evenements/ete-2019-deux-canicules-exceptionnelles"
+    },
+    {
+      "title": "Greatest rainfall in 24 hours",
+      "publisher": "Guinness World Records",
+      "year": 2024,
+      "url": "https://www.guinnessworldrecords.com/world-records/greatest-rainfall-24-hours"
+    },
+    {
+      "title": "Vagues-submersion",
+      "publisher": "Vigilance Météo-France",
+      "year": 2024,
+      "url": "https://vigilance.meteofrance.fr/fr/dangers-meteorologiques-vagues-submersion"
+    },
+    {
+      "title": "Étang du Fangassier, Rhône River delta",
+      "publisher": "NASA Earth Observatory",
+      "year": 2007,
+      "url": "https://earthobservatory.nasa.gov/images/7985/etang-du-fangassier-rhone-river-delta"
+    },
+    {
+      "title": "Mer de Glace lost 3.61 metres in depth",
+      "publisher": "Chamonix.net",
+      "year": 2016,
+      "url": "https://www.chamonix.net/english/news/mer-de-glace-lost-3-61-metres-depth"
+    },
+    {
+      "title": "Société caves, Roquefort",
+      "publisher": "Showcaves",
+      "year": 2020,
+      "url": "https://showcaves.com/english/fr/subterranea/Societe.html"
+    },
+    {
+      "title": "Pic du Midi observatory history",
+      "publisher": "arXiv",
+      "year": 1997,
+      "url": "https://ar5iv.arxiv.org/html/astro-ph/9707201"
+    }
+  ]
+}

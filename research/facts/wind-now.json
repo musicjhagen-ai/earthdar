@@ -1,0 +1,199 @@
+{
+ "claims": [
+  {
+   "for": "about",
+   "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_1_en_MR_clean.pdf",
+   "find": [
+    "10 m",
+    "open ground",
+    "10 times their height",
+    "10 min"
+   ]
+  },
+  {
+   "for": "about",
+   "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_1_en_MR_clean.pdf",
+   "find": [
+    "obstacles",
+    "disturbed",
+    "wind"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-names",
+   "find": [
+    "bora",
+    "berg",
+    "haboob",
+    "khamsin",
+    "levant",
+    "etesian"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-names",
+   "find": [
+    "adriatic",
+    "sudan",
+    "may to september",
+    "april to june",
+    "june to october"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect",
+   "find": [
+    "snow eater",
+    "zonda",
+    "rocky",
+    "andes",
+    "condensation"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.weather.gov/mfl/beaufort",
+   "find": [
+    "1805",
+    "beaufort",
+    "sailors",
+    "force of 12"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.metoffice.gov.uk/weather/guides/coast-and-sea/beaufort-scale",
+   "find": [
+    "hurricane",
+    "64+",
+    "33+",
+    "marine forecasts"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/recording-observations-for-over-100-years",
+   "find": [
+    "robinson",
+    "cup anemometer",
+    "1839",
+    "1888",
+    "3rd director"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-names",
+   "find": [
+    "harmattan",
+    "the doctor",
+    "north-east",
+    "haze"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-names",
+   "find": [
+    "mistral",
+    "magistralis",
+    "master wind",
+    "rhône"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-names",
+   "find": [
+    "scirocco",
+    "ghibli",
+    "chili",
+    "stratus"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/helm-wind",
+   "find": [
+    "only named wind",
+    "cross fell",
+    "helm bar"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/willy-willy",
+   "find": [
+    "coconino",
+    "75 mph",
+    "2000",
+    "tornadoes"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.noaa.gov/jetstream/wind_damage",
+   "find": [
+    "microburst",
+    "168 mph",
+    "2-5 minutes",
+    "4 kilometers"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/saharan-dust",
+   "find": [
+    "saharan dust",
+    "rain",
+    "several times a year",
+    "thousands of miles"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
+   "find": [
+    "hadley",
+    "1735",
+    "ferrel",
+    "1856",
+    "westerly"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/monsoons",
+   "find": [
+    "mausim",
+    "season",
+    "1.5 m",
+    "wind"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect",
+   "find": [
+    "santa ana",
+    "2003",
+    "300,000 hectares",
+    "$1 billion"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.weather.gov/fgz/DustDevil",
+   "find": [
+    "arizona",
+    "coconino",
+    "2000",
+    "75 mph",
+    "fairgrounds"
+   ]
+  }
+ ]
+}

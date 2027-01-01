@@ -1,0 +1,182 @@
+{
+ "headline": "HD radar for four countries, and what it sees besides rain",
+ "about": "This map shows the newest weather radar picture for the United States, Canada, Germany and Japan, drawn in fine detail at about 1 kilometer (0.6 mile) per square. The colors run from green for light rain through yellow and red to pink and purple for the heaviest. The pictures come from NOAA and the National Weather Service, Environment Canada, Germany's DWD and Japan's JMA, and the map shows one picture for each country with no loop. To watch rain move, switch the Source back to Auto, which is the world radar with the animation.\n\nStorm warnings and other extras can be layered on top. The map covers only these four countries, and it shows where the beam finds something in the air, which is not always rain. On a clear night a faint patch can be flocks of birds, swarms of insects or bats.\n\nA radar picture is only a snapshot of what the beam found a few minutes ago. When your area is under a warning, do what the weather service of your own country and your local officials tell you.",
+ "sections": [
+  {
+   "title": "When storms come in the United States",
+   "text": "The season for storms in the United States moves around the country. The NSSL says the peak tornado season for the southern Plains, in Texas, Oklahoma and Kansas, runs from May into early June. On the Gulf Coast it comes earlier in the spring, and in the northern Plains and the upper Midwest, including the Dakotas, Nebraska, Iowa and Minnesota, it comes in June or July. Tornadoes can happen at any time of year, and most of them arrive between 4 p.m. and 9 p.m.\n\nAcross the whole country the year has a clear shape, as the table shows. The average climbs through the spring, peaks in May at about 268 tornadoes, and falls through the summer. The fewest come in winter, with about 28 in December.",
+   "table": {
+    "head": [
+     "Month",
+     "Average tornadoes"
+    ],
+    "rows": [
+     [
+      "January",
+      "39"
+     ],
+     [
+      "February",
+      "36"
+     ],
+     [
+      "March",
+      "80"
+     ],
+     [
+      "April",
+      "182"
+     ],
+     [
+      "May",
+      "268"
+     ],
+     [
+      "June",
+      "212"
+     ],
+     [
+      "July",
+      "119"
+     ],
+     [
+      "August",
+      "81"
+     ],
+     [
+      "September",
+      "66"
+     ],
+     [
+      "October",
+      "59"
+     ],
+     [
+      "November",
+      "54"
+     ],
+     [
+      "December",
+      "28"
+     ],
+     [
+      "Year",
+      "1224"
+     ]
+    ],
+    "note": "Counted from the NOAA Storm Prediction Center's list of U.S. tornadoes, averaged over 1991 to 2020."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Much of what this radar can do began in Norman, Oklahoma. In 1962 researchers of the National Severe Storms Project moved there and started work with a weather radar called the WSR-57. By 1971 the National Severe Storms Laboratory had an experimental Doppler radar in operation.\n\nOn May 24, 1973, a team followed a storm that its Doppler radar was scanning and filmed the whole life of a tornado near Union City, Oklahoma. When they compared the film with the radar data, they found a pattern that appeared before the tornado did, and they named it the Tornado Vortex Signature. The discovery led NOAA to set up a nationwide network of Doppler radars."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about weather radar",
+  "items": [
+   [
+    "Most birds migrate at night, and radar can count them.",
+    "Cornell's BirdCast says it is often impossible to count passing birds in the dark without radar. Its computer programs remove the rain from the radar data, keep the echoes from birds, and turn them into a count."
+   ],
+   [
+    "Radar in Wisconsin once showed a storm made of mayflies.",
+    "On May 29, 2010, the radar at La Crosse picked up bright colors over the Mississippi River on a night with no storms. Dense swarms of newly hatched mayflies were reflecting the beam. They stayed in the air for 10 to 20 minutes after leaving the water."
+   ],
+   [
+    "A swarm of painted lady butterflies lit up Denver's radar in 2017.",
+    "Forecasters in Boulder first thought the echo, about 70 miles (110 km) wide, was birds. Photos posted by residents of painted lady butterflies in their yards proved otherwise."
+   ],
+   [
+    "A Texas cave sends up a cloud on radar every evening.",
+    "A colony of about 15 million bats lives at Bracken Cave, north of San Antonio. When they fly out each night in the warm months, the National Weather Service radar shows them spreading out like a storm."
+   ],
+   [
+    "A radar can spot a tornado by the debris it lifts.",
+    "Dual-polarization radar, which sends pulses both horizontally and vertically, detects leaves, insulation and other debris in the air. NSSL tested the idea in 1985, and forecasters use it to confirm a damaging tornado, especially at night."
+   ],
+   [
+    "A plan to put a tornado observatory in a tornado's path failed.",
+    "From 1981 to 1984 NSSL tried to place TOTO, the Totable Tornado Observatory, in front of an oncoming tornado. It did not succeed."
+   ],
+   [
+    "Purple martins leave their roosts in rings on the radar at dawn.",
+    "In mid to late summer, thousands of the birds take off together just before sunrise to hunt insects. They fly out in every direction, so the radar shows an expanding doughnut that fades as the birds spread out and descend."
+   ],
+   [
+    "The first convincing radar test used a BBC radio transmitter.",
+    "On February 26, 1935, Robert Watson-Watt and Arnold Wilkins watched a screen in a field in Northamptonshire, England, while an old Heyford bomber flew through the beam of the BBC station at Daventry at heights from 6,000 feet (1,800 m) down to 1,000. Blips on the screen showed the plane."
+   ],
+   [
+    "Canada's weather radar research goes back to a wartime project.",
+    "In 1945 Project Stormy Weather, which had begun in the Canadian army, moved to McGill University in Montreal under Stewart Marshall. It started the unbroken history of radar meteorology there."
+   ],
+   [
+    "Canada watches its weather with 32 radars.",
+    "Environment Canada says the network covers most of the population, especially in areas that get thunderstorms. The radar images are combined from the latest data of all of the sites."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Severe Weather 101: Tornado basics",
+   "publisher": "NOAA National Severe Storms Laboratory",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/"
+  },
+  {
+   "title": "Actual tornadoes, 1950 to 2025 (data file)",
+   "publisher": "NOAA Storm Prediction Center",
+   "url": "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv"
+  },
+  {
+   "title": "NSSL history",
+   "publisher": "NOAA National Severe Storms Laboratory",
+   "url": "https://www.nssl.noaa.gov/about/history/"
+  },
+  {
+   "title": "Frequently asked questions",
+   "publisher": "BirdCast, Cornell Lab of Ornithology",
+   "url": "https://birdcast.info/about/faq/"
+  },
+  {
+   "title": "Mayfly hatch visible on Doppler radar",
+   "publisher": "MPR News",
+   "url": "https://www.mprnews.org/story/2010/06/02/mayfly-hatch-visible-on-doppler-radar"
+  },
+  {
+   "title": "70-mile-wide butterfly migration detected on radar in Colorado",
+   "publisher": "The Weather Channel",
+   "url": "https://weather.com/science/news/radar-weird-things-butterfly-migration"
+  },
+  {
+   "title": "Is that some weird storm on the radar? Nope, it's bats",
+   "publisher": "KUT Radio, Austin",
+   "url": "https://www.kut.org/science/2017-08-17/is-that-some-weird-storm-on-the-radar-nope-its-bats"
+  },
+  {
+   "title": "Severe Weather 101: Tornado detection",
+   "publisher": "NOAA National Severe Storms Laboratory",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/detection/"
+  },
+  {
+   "title": "Roosting birds detected by NWS Doppler radar",
+   "publisher": "NOAA National Weather Service, Wilmington, Ohio",
+   "url": "https://www.weather.gov/iln/birds"
+  },
+  {
+   "title": "The Daventry demonstration",
+   "publisher": "Bournemouth University, Radar Recollections project",
+   "url": "https://histru.bournemouth.ac.uk/Oral_History/Talking_About_Technology/radar_research/the_daventry_demonstration.html"
+  },
+  {
+   "title": "Department's history",
+   "publisher": "McGill University, Atmospheric and Oceanic Sciences",
+   "url": "https://www.mcgill.ca/meteo/about/history"
+  },
+  {
+   "title": "Radar overview",
+   "publisher": "Environment and Climate Change Canada",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/weather-general-tools-resources/radar-overview.html"
+  }
+ ]
+}

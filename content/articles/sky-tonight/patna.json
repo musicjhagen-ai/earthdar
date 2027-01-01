@@ -1,0 +1,108 @@
+{
+ "headline": "Patna's sky tonight, and why November is the best month",
+ "about": "Patna's night-sky details are listed above, with the time of sunset and the start of full darkness. The map below rates tonight's sky for stargazing from cloud, humidity, the Moon and darkness.\n\nPatna's sky is shaped by the long monsoon. Cloud averages 82 percent in July and 77 percent in August, and it is still 65 percent in September. The sky clears quickly after that. October averages 28 percent and November only 14 percent, which makes November the clearest month of the year here. Winter and spring stay fairly open at 24 to 32 percent from December to April.\n\nMoonlight is the other thing to watch. On the nights around full Moon only the brightest stars are easy to see, so for faint objects pick a week near new Moon. The planets show up well at any phase, which suits a city.\n\nForecasts can be a little off over the river plain, where a veil of haze may not appear in the numbers. Let your own eyes have the last word.",
+ "sections": [
+  {
+   "title": "Patna's climate",
+   "text": "Patna lies on the Ganges plain, where the year runs through a hot spring, a drenching monsoon and a mild winter. January afternoons average about 72°F (22.1°C) and the nights fall to about 49°F (9.2°C). April and May are the hottest months of the afternoon, at about 99°F (37.1 to 37.5°C).\n\nThe rain is heavy and comes almost all at once. July brings about 11.4 inches (289 mm) and August about 10.5 inches (267 mm), with June and September each adding more than 6 inches. Those four months give roughly 86 percent of the year's total of about 42 inches (1,078 mm), and from November to March very little falls.\n\nFor sky watchers the cloud figures matter more. November is the clearest month at 14 percent. October follows at 28 percent, and the drier months from December to April sit between 24 and 32 percent. From June to September cloud cover stays between 65 and 82 percent, so any plan for a clear night in those months needs a lot of patience and a little luck.",
+   "table": {
+    "city": "patna",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Patna has a long record of river floods. In August 2016 the Ganges at Gandhi Ghat reached 165 feet (50.28 meters) and was still rising, passing the old record of 50.27 meters from 1994, which the district magistrate called a 22-year-old record. The city's 8.5-kilometer protection wall, built after the floods of 1975, kept the water out of the town.\n\nThe Kosi River, which reaches the Ganges in Bihar, caused a larger disaster in 2008. On August 18, 2008 the river broke through its embankment near Kusaha in Nepal, and the flow moved into a channel that it had used about a century before."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Patna",
+  "items": [
+   [
+    "Aryabhata, born near Patna in 476, taught that the Earth spins.",
+    "He completed his famous book, the Aryabhatiya, in 499 at the age of 23. He wrote that the turning of the sky is caused by the Earth's daily spin, and that the Moon and planets shine by reflected sunlight."
+   ],
+   [
+    "Aryabhata explained eclipses while many people blamed a demon.",
+    "He said they happen when the Moon or the Earth's shadow blocks the light, while the old stories blamed the demon Rahu. His length for the year, 365 days, 6 hours, 12 minutes and 30 seconds, was a little too long."
+   ],
+   [
+    "Patna's Golghar was built as a granary after a famine in 1770 that killed millions.",
+    "The brick dome of 1786 was made to hold 140,000 tons of grain and stands 95 feet (29 meters) high. A spiral stair of 145 steps leads to the top, and a door that opened inward made it hard to fill, so it was never full."
+   ],
+   [
+    "Bihar's embankments grew from 100 miles to over 2,100 miles in 50 years.",
+    "The state had 100 miles (160 km) of them in 1952 and 2,130 miles (3,430 km) by 2002. Even so, the Kosi broke through in 2008."
+   ],
+   [
+    "Eight big rivers cross north Bihar on their way to the Ganges.",
+    "They are the Ghaghra, Gandak, Burhi Gandak, Bagmati, Kamala, Bhutahi Balan, Kosi and Mahananda. Bihar holds about 16.5 percent of India's flood-affected area."
+   ],
+   [
+    "India's only sanctuary for the Gangetic dolphin lies on the Ganges in Bihar.",
+    "The Vikramshila sanctuary in Bhagalpur district stretches about 37 miles (60 km) along the river. It was set up in 1991 for the national aquatic animal."
+   ],
+   [
+    "The dolphin counts at Vikramshila went from 129 to 207 and back to 154.",
+    "Surveys found 129 in 2014, 207 in 2015 and 154 in December 2017. The different methods and river conditions behind the counts make trends hard to read."
+   ],
+   [
+    "A rare stork near Bhagalpur grew from 78 birds to more than 600 in about 17 years.",
+    "The greater adjutant stork counts went from 78 birds and 18 nests in 2006-07 to more than 600 in 2023-24. Kadwa Diara on the Kosi floodplain is the third most popular breeding region in the world, after Assam and Cambodia."
+   ],
+   [
+    "Aryabhata worked out pi as 3.1416 about 1,500 years ago.",
+    "He took a circle with a diameter of 20,000 to have a circumference of 62,832. The St Andrews biography calls that result very accurate."
+   ],
+   [
+    "Bihar's makhana seeds are gathered from the beds of muddy ponds.",
+    "Makhana comes from a water lily, and workers wade through knee-deep mud to pull up the prickly black seeds. India supplies nearly 90 percent of the world's makhana exports, and Darbhanga, Madhubani and Mithila are the main growing areas."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "India's Patna now on alert for Ganges flooding",
+   "publisher": "Al Jazeera",
+   "year": 2016,
+   "url": "https://www.aljazeera.com/amp/news/2016/8/21/indias-patna-now-on-alert-for-ganges-flooding"
+  },
+  {
+   "title": "Understanding floods in north Bihar: background and causes",
+   "publisher": "India Water Portal",
+   "url": "https://indiawaterportal.org/articles/understanding-floods-north-bihar-background-and-causes"
+  },
+  {
+   "title": "Aryabhata I",
+   "publisher": "MacTutor History of Mathematics, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/"
+  },
+  {
+   "title": "Dolphin population declines in India's only dolphin sanctuary",
+   "publisher": "Down To Earth",
+   "url": "https://www.downtoearth.org.in/news/wildlife-biodiversity/dolphin-population-declines-in-india-s-only-dolphin-sanctuary-61192"
+  },
+  {
+   "title": "Population rise a bittersweet win for greater adjutant storks",
+   "publisher": "Mongabay India",
+   "year": 2024,
+   "url": "https://india.mongabay.com/2024/05/population-rise-a-bittersweet-win-for-greater-adjutant-storks-as-poison-enters-their-diet/"
+  },
+  {
+   "title": "A billion-dollar market rooted in muddy ponds and manual labour",
+   "publisher": "Mongabay India",
+   "year": 2025,
+   "url": "https://india.mongabay.com/2025/04/a-billion-dollar-market-rooted-in-muddy-ponds-and-manual-labour/amp/"
+  },
+  {
+   "title": "Gol Ghar",
+   "publisher": "Incredible India",
+   "url": "https://www.incredibleindia.gov.in/en/bihar/patna/gol-ghar"
+  }
+ ]
+}

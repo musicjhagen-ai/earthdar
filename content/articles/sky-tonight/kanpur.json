@@ -1,0 +1,124 @@
+{
+ "headline": "Kanpur's sky tonight, and the haze that can hide it",
+ "about": "The top of this page has Kanpur's sunset, the length of the night and the planets you can find. After that comes a map of the whole region, which rates tonight's sky by mixing cloud, humidity, moonlight and darkness.\n\nKanpur lies in the middle of the Ganges plain, and the sky here is often hazy even when there is no cloud. Winter is the season to watch. The monthly cloud average is low from October to April, at 16 to 32 percent, but fine smoke and dust can still soften the stars, and the map cannot see them. Scientists at the city's own institute, IIT Kanpur, study this haze, and some of their work is described below.\n\nThe cloud numbers tell you when to plan. October and November are the clearest months, each at 16 percent. In July cloud reaches 79 percent, and August is at 74 percent, so the monsoon months are poor for the sky. Moonlight matters too, since a bright Moon fades the faint stars whatever the weather does.\n\nHaze close to the ground is the one thing a forecast measures poorly, so give the sky a look before you commit to a long night.",
+ "sections": [
+  {
+   "title": "Kanpur's climate",
+   "text": "Kanpur has hot dry summers, a heavy monsoon and a cool, dry winter. January afternoons average about 72°F (22.3°C), and the nights fall to about 46°F (8°C). May is the hottest month of the afternoon at about 105°F (40.3°C), and the heat stays high through June.\n\nRain arrives with the monsoon and falls mostly from July to September. July brings about 11 inches (282 mm), August about 8 inches (206 mm) and September about 5.6 inches (143 mm), and the year's total is about 32 inches (816 mm). From October to May the city is dry, and November and December see almost nothing.\n\nCloud cover is lowest in October and November, at 16 percent each. It stays under 33 percent from December to April and then climbs to 60 percent in June and 79 percent in July, before dropping in the autumn.",
+   "table": {
+    "city": "kanpur",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "In July 2013 the Ganges at Kanpur rose past the 113-meter red mark. On July 13 it was flowing at 113.54 meters, a few centimeters below the 114-meter danger mark, and the city prepared to move about 20,000 people from 30 villages, with six relief camps and 80 boats.\n\nMore recently Kanpur's own university tried to make rain. On October 28, 2025 an IIT Kanpur aircraft fired 16 flares into clouds above Delhi, and the mixture was about 20 percent silver iodide. No rain fell, and the institute's director said the clouds held only 15 to 20 percent moisture."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Kanpur",
+  "items": [
+   [
+    "Scientists at IIT Kanpur suspect that smog particles may thicken fog.",
+    "Their studies suggest that fine particles form smaller droplets that scatter more light and hold more moisture. The link is still tentative."
+   ],
+   [
+    "The Ganges plain traps winter air like a valley.",
+    "The Himalayas block the way north, and cold northwest winds and still air push the pollution close to the ground. A scientist at IIT Kanpur put it this way: \"Every city is a plume, trapped.\""
+   ],
+   [
+    "IIT Kanpur found that smoke particles grow fast at night.",
+    "In the winter months of 2019 its researchers measured particles in Delhi that grew by tens of nanometers an hour after dark. Vapors from burning biomass fed the growth, and it could turn the air to haze within a few hours."
+   ],
+   [
+    "Kanpur's hottest winds are the loo, a dry gale from the west.",
+    "It blows over the Indo-Gangetic Plain in May and June, and afternoon temperatures in it often reach 113°F to 122°F (45°C to 50°C). People meet it with aam panna, a raw-mango drink, and with buttermilk."
+   ],
+   [
+    "The Ganges once hugged Kanpur's ghats and then drifted away from them.",
+    "Kanpur's pump house and power station went up on the right bank in 1921 to 1923 because the river ran along it. In 1950 the river shifted toward the left bank, and engineers dredged a pilot channel to bring the water back to the city."
+   ],
+   [
+    "A village temple near Kanpur is said to drip before the rain.",
+    "A local tradition says drops of water begin to fall from the roof of the Jagannath temple at Behta seven days before the rain. Surveys have not solved the mystery, and the temple was last restored in the 11th century."
+   ],
+   [
+    "Near Kanpur, a legend says a boy became the pole star.",
+    "At Bithoor, the story goes, Dhruv stood on one toe and worshipped Vishnu, and he was granted a place in the sky as Dhruv Tara, the polestar. The spot is still called Dhruv Teela."
+   ],
+   [
+    "Kanpur turns waste temple flowers into incense.",
+    "A company called Phool sorts waste flowers from temples, and in 2018 more than 70 women cleaned the petals at its plant. It handled 4.7 metric tons a day at a plant built for 12 tons, and the work is meant to help clean the Ganges."
+   ],
+   [
+    "Birds fly as far as 3,100 miles (5,000 km) to winter at a lake near Unnao.",
+    "More than 250 species come to Nawabganj Bird Sanctuary when the first chill arrives, from the Himalayas, Tibet, China, Europe and Siberia. The lake lies on a route that links the Himalayas to Central Asia."
+   ],
+   [
+    "A sanctuary of 555 acres (224.6 hectares) keeps the sarus crane all year.",
+    "Nawabganj became a sanctuary in 1984 and gets water from the Sharda Canal. Winter brings the migrants, but residents such as the sarus crane and the Indian roller stay through every season."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Ganga flowing close to danger mark, govt on high alert",
+   "publisher": "OneIndia (PTI)",
+   "year": 2013,
+   "url": "https://www.oneindia.com/2013/07/13/ganga-flowing-close-to-danger-mark-govt-on-high-alert-1258797.html"
+  },
+  {
+   "title": "Delhi's cloud seeding trial fizzles out",
+   "publisher": "OneIndia",
+   "year": 2025,
+   "url": "https://www.oneindia.com/india/delhi-s-1-28-crore-cloud-seeding-trial-fizzles-out-but-officials-call-it-a-win-for-science-7901059.html"
+  },
+  {
+   "title": "The origins of North India's air pollution",
+   "publisher": "Yale Environment 360",
+   "url": "https://e360.yale.edu/features/origins-of-north-indias-air-pollution"
+  },
+  {
+   "title": "Study published on Delhi pollution",
+   "publisher": "IIT Kanpur",
+   "year": 2023,
+   "url": "https://www.iitk.ac.in/new/study-published-on-delhi-pollution"
+  },
+  {
+   "title": "Loo (Hot Wind)",
+   "publisher": "BharatNotes",
+   "url": "https://bharatnotes.com/resources/key-terms/loo-hot-wind--05-climate-and-monsoon/"
+  },
+  {
+   "title": "Augmentation of Water Supply to the Kanpur City in Uttar Pradesh, India",
+   "publisher": "IAHR",
+   "url": "https://www.iahr.org/library/info?pid=32178"
+  },
+  {
+   "title": "Jagannath Mandir Behta",
+   "publisher": "Kanpur Nagar district website",
+   "url": "https://kanpurnagar.nic.in/tourist-place/jagannath-mandir-behta/"
+  },
+  {
+   "title": "Bithoor on the banks of the Ganga, land of Brahma and Valmiki",
+   "publisher": "Inditales",
+   "url": "https://inditales.com/bithoor-ganga-ghat-brahma-valmiki/"
+  },
+  {
+   "title": "The journey from floral waste to fragrant incense sticks",
+   "publisher": "Amazon India",
+   "year": 2018,
+   "url": "https://www.aboutamazon.in/news/small-business/the-journey-from-floral-waste-to-fragrant-incense-sticks"
+  },
+  {
+   "title": "Nawabganj Bird Sanctuary",
+   "publisher": "Incredible India",
+   "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/lucknow/nawabganj-bird-sanctuary"
+  }
+ ]
+}

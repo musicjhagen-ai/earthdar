@@ -1,0 +1,104 @@
+{
+ "headline": "Hyderabad's sky tonight, and the dry months when it shows",
+ "about": "The colors on the map below stand for a stargazing score from 0 to 100. Dry, clear air lifts the score and so does a dim Moon. Cloud, moisture and jet stream numbers come from NOAA’s weather model, and your own browser calculates where the Sun and Moon are. Up above, a card gives this evening’s sunset time, the length of darkness, the Moon’s phase and the planets in view.\n\nHyderabad has a long clear season. From November to March the average cloud cover is between 18 and 31 percent, and February is the clearest month at 18 percent. Then the southwest monsoon arrives. June is at 78 percent, and July and August are at 89 and 86 percent, so the months from June to September are mostly for waiting. The sky opens up again quickly in October, when the average is back to 51 percent.\n\nSome nights will not match the score. The Moon can rise late or set early, and a bright half Moon still washes out faint clusters, so the week around a new Moon is best for them. A forecast square is also much larger than the city, and thin cloud can slide through a spot the map shows as clear. If the sky looks milky when you step outside, trust what you see.",
+ "sections": [
+  {
+   "title": "Hyderabad's climate",
+   "text": "Hyderabad sits on the Deccan plateau, far from the sea, and its year has three parts. The hot season runs from March to May, when average highs climb from about 97°F (36.1°C) to about 103°F (39.7°C). The monsoon follows. July and August bring about 6 inches (162 mm) and 8 inches (204 mm) of rain, and September adds about 6 inches (149 mm) more. Total rain for the year is about 34 inches (860 mm).\n\nThe cool season is the best for looking up. December and January have highs near 84°F (29°C) and nights that fall to about 60°F (15.5°C), and the air stays dry. The monsoon has a second act as it leaves. In October the withdrawing rain clouds can still bring heavy storms, and Hyderabad gets about 4.5 inches (114 mm) in that month.",
+   "table": {
+    "city": "hyderabad",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The worst flood in Hyderabad's history came in 1908. The rain grew heavier from September 26, and on September 28 the Musi River rose so fast that it reportedly climbed 16 feet (5 m) in three hours. The engineer M. Visvesvaraya said the disaster was made worse when irrigation tanks burst after days of rain. Estimates of the dead run from more than 15,000 to as many as 50,000.\n\nA flood of almost the same kind came on October 13 and 14, 2020. A deep depression from the Bay of Bengal moved over the city while the rain clouds of the retreating monsoon were emptying out, and the three-city area of Hyderabad, Secunderabad and Cyberabad received 11.7 inches (29.8 cm) in 24 hours. The old record was 9.4 inches (24 cm), set in August 2000. Hyderabad lost 33 lives."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Hyderabad",
+  "items": [
+   [
+    "About 150 people survived the 1908 flood in a tamarind tree.",
+    "They climbed into it near what is now Osmania General Hospital as the Musi rose. Each year people gather at the tree to remember those who died. The poet Amjad Hyderabadi, who lost his mother, wife and daughter that night, wrote about the flood in his poem Qayamat-e-Soghra, or The Minor Doomsday."
+   ],
+   [
+    "The 1908 flood led to two reservoirs built to hold back floods.",
+    "In 1912 the Nizam’s government set up the City Improvement Board. Among its most important projects were the Osman Sagar and Himayat Sagar reservoirs, which were meant to reduce the threat of flooding and to give the growing city drinking water."
+   ],
+   [
+    "The Nizamia Observatory was set up in 1908, the year of the flood.",
+    "The astronomer Nawab Zafar Jung came home to Hyderabad that year with a 15-inch Grubb telescope and an 8-inch Cooke astrographic camera. Until the end of the 19th century, British India had only two observatories, at Ootacamund and Nainital."
+   ],
+   [
+    "Hyderabad helped photograph the whole sky a century ago.",
+    "The Nizamia Observatory was one of 18 around the world assigned a strip of sky to map for the Carte du Ciel. Its star positions filled 12 volumes, and between 1909 and 1928 it catalogued over 300,000 stars on 1,260 photographic plates."
+   ],
+   [
+    "City lights pushed the telescopes out of Hyderabad.",
+    "As new neighborhoods spread around Begumpet, Osmania University found stargazing hard and began looking for a darker site. Besides stars, the observatory kept records of earthquakes and of rainfall, and a seismograph was added in 1923."
+   ],
+   [
+    "Some rocks around Hyderabad are up to 2.5 billion years old.",
+    "Studies date them to the time when the first continental crust of granite appeared. Magma that hardened in the crust became the ancient core of the continent that the city stands on."
+   ],
+   [
+    "Hyderabad's rounded boulders were shaped by weather.",
+    "Heat, cold and water seeping into cracks made the granite fracture and wear down, until the corners rounded off. The rocks now stand alone on hilltops or perch on each other, and they took many millions of years to get that shape."
+   ],
+   [
+    "A lake near Hyderabad was named a biodiversity heritage site in 2016.",
+    "Telangana declared Ameenpur Lake a site under the Biological Diversity Act in November of that year, the first in the state. A state biodiversity board report counted 222 bird species there, along with 41 butterflies and 250 plants."
+   ],
+   [
+    "Telangana’s one-day rain record belongs to Nizamabad.",
+    "As of a 2020 report, the town’s 14 inches (35.5 cm) on one day in October 1983 is the highest single-day rainfall in the state. Hyderabad’s own flood of 2020 fell short of it."
+   ],
+   [
+    "A University of Hyderabad study linked city growth to heavier rain.",
+    "Karumuri Ashok and a colleague ran simulations of heavy rainfall over Telangana and Tamil Nadu using satellite land-use maps. They found that spreading cities are likely to add 20 to 25 percent to the rain in such events."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Hyderabad's 1908 Musi flood: How a disaster transformed the city",
+   "publisher": "Telangana Today",
+   "year": 2026,
+   "url": "https://telanganatoday.com/hyderabads-1908-musi-flood-how-a-disaster-transformed-the-city"
+  },
+  {
+   "title": "Hyderabad floods highlight the need for a disaster mitigation and climate resilience plan",
+   "publisher": "Mongabay India",
+   "year": 2020,
+   "url": "https://india.mongabay.com/2020/11/hyderabad-floods-highlight-the-need-for-a-disaster-mitigation-and-climate-resilience-plan/"
+  },
+  {
+   "title": "When Nasa took data from Nizamia observatory",
+   "publisher": "Deccan Chronicle",
+   "year": 2017,
+   "url": "https://www.deccanchronicle.com/science/science/260317/when-nasa-took-data-from-nizamia-observatory.html"
+  },
+  {
+   "title": "Every rock tells a story",
+   "publisher": "The Wire Science",
+   "url": "https://science.thewire.in/the-sciences/every-rock-tells-a-story/"
+  },
+  {
+   "title": "Telangana notifies Ameenpur lake as bio-heritage",
+   "publisher": "Deccan Chronicle",
+   "year": 2016,
+   "url": "https://www.deccanchronicle.com/nation/current-affairs/051116/telangana-notifies-ameenpur-lake-as-bio-heritage.html"
+  },
+  {
+   "title": "Fauna returns to Ameenpur lake",
+   "publisher": "Vikalp Sangam",
+   "url": "https://vikalpsangam.org/article/fauna-returns-to-ameenpur-lake/"
+  }
+ ]
+}

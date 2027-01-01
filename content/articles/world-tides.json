@@ -1,0 +1,201 @@
+{
+ "headline": "Tides around the world, and what sets their size and timing",
+ "about": "Each blue dot on this map is a tide station on a coast, from Brest in France to Tokyo, Honolulu and Wellington. Click one and the side panel shows the water level right now, whether it is rising or falling, when the next high or low tide comes, and a curve for today and tomorrow. Zoom out and nearby stations gather into numbered circles, and a click on a circle zooms in.\n\nNothing on this page is a live reading. The times and heights are calculated in your browser from a short list of tidal constants for each station, which come from the TICON-4 collection and were fitted to years of tide gauge records. That makes them good predictions of the normal tide, and they leave out what the weather adds. A strong wind or a storm can push the water well above or below the number on the screen, so please do not use this page for navigation, and follow your local officials if a coastal warning is out.\n\nHeights are measured from mean sea level, the average water level at that station, so a negative number only means the water is below average. The Units tabs switch between feet and meters. Canadian stations have their own map.",
+ "sections": [
+  {
+   "title": "Where tides are big and where they are small",
+   "text": "Tides follow the Moon and the Sun, not the calendar. The biggest ones, called spring tides, come twice a month at new moon and full moon in every season, and the name has nothing to do with the season of spring. A week after each one come the weaker neap tides.\n\nHow far the water rises depends mostly on where you stand. Tides are magnified where they run onto wide continental margins and into funnel-shaped bays, and islands out in the middle of the ocean usually have tides of about 3 feet (1 meter) or less. The Mediterranean Sea is almost closed off from the Atlantic, so its tides are only about an inch (2.5 cm). People often think tides grow larger toward the poles, but that is wrong. The big ranges come from the shape of the coast, and many of them are around the North Atlantic, where the continents sit close together.\n\nMost coasts have two highs and two lows a day. The table gives the average range, from low tide to high tide, at some of the biggest and smallest places in the world.",
+   "table": {
+    "head": [
+     "Place",
+     "Country",
+     "Average range"
+    ],
+    "rows": [
+     [
+      "Burntcoat Head, Nova Scotia",
+      "Canada",
+      "38.4 ft (11.7 m)"
+     ],
+     [
+      "Ungava Bay, Quebec",
+      "Canada",
+      "32 ft (9.8 m)"
+     ],
+     [
+      "Avonmouth, Bristol Channel",
+      "United Kingdom",
+      "31.5 ft (9.6 m)"
+     ],
+     [
+      "Rio Gallegos",
+      "Argentina",
+      "29 ft (8.8 m)"
+     ],
+     [
+      "Granville, Normandy",
+      "France",
+      "28.2 ft (8.6 m)"
+     ],
+     [
+      "Derby, King Sound",
+      "Australia",
+      "22 ft (6.7 m)"
+     ],
+     [
+      "Islands in mid-ocean",
+      "Various",
+      "3 ft (1 m) or less"
+     ],
+     [
+      "Mediterranean Sea",
+      "Various",
+      "about 1 in (2.5 cm)"
+     ]
+    ],
+    "note": "Averages from TideTime.org for the first six rows. The last two rows are typical values from NOAA and TideTime.org."
+   }
+  },
+  {
+   "title": "Tide history",
+   "text": "Tides were measured systematically long before satellites. The longest unbroken sea level record in the United States began on June 30, 1854, at the Presidio in San Francisco.\n\nNinety years later tide tables helped decide the most famous landing of the twentieth century. On October 9, 1943, a Royal Navy officer sent the Liverpool tide expert Arthur Doodson a letter marked \"most urgent\". It asked for hourly predictions for a nameless place on the French coast, starting in April 1944. The Allies needed low tide at first light and a late-rising moon, and only June 5, 6 and 7 fit. Bad weather pushed the landings at Normandy from June 5 to June 6.\n\nOn November 26, 1966, the tide went to work in France. The La Rance power station opened on the Rance estuary in Brittany as the world's first tidal power station, with a capacity of 240 megawatts."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about tides",
+  "items": [
+   [
+    "The first machine that predicted tides was built in 1873.",
+    "Sir William Thomson, later Lord Kelvin, designed it for the British Association for the Advancement of Science. It added up the separate cycles that make up a tide and worked out the water height from them."
+   ],
+   [
+    "A tidal day is 50 minutes longer than a solar day.",
+    "While the Earth turns, the Moon moves on in the same direction, so the Earth needs an extra 50 minutes to catch up. That is why high tide arrives about 50 minutes later each day."
+   ],
+   [
+    "Air pressure can change a tide.",
+    "High pressure presses the sea down and can bring exceptionally low tides on clear sunny days. Low pressure does the opposite, and the tide is often much higher than predicted on cloudy, rainy days."
+   ],
+   [
+    "Some coasts have only one high tide a day.",
+    "Most places see two highs and two lows. Many parts of the Gulf of Mexico have a single high and a single low, which is called a diurnal tide."
+   ],
+   [
+    "California grunion lay their eggs on the beach on the highest tides.",
+    "For four nights after each full and new moon, the silvery fish ride the waves up the sand after high tide and bury their eggs. The eggs sit out of reach of the waves and hatch about 10 days later, when the next series of high tides arrives."
+   ],
+   [
+    "Delaware Bay fills with horseshoe crabs at the spring tides of May.",
+    "Peak spawning comes on the new and full moon high tides. Hungry shorebirds such as the red knot feed on the eggs and can double their body weight in about two weeks before they continue north."
+   ],
+   [
+    "China's Qiantang River bore draws more than 100,000 spectators on its biggest days.",
+    "The wave can rise as much as 11 feet (3.5 meters) and runs up the river at 6 to 12 mph (10 to 20 km/h). Its roar can be heard about 20 minutes before it appears as a thin white line. The biggest crowds come in autumn."
+   ],
+   [
+    "A narrow channel in Norway turns the tide into a whirlpool.",
+    "At Saltstraumen near Bodø, a very large amount of seawater squeezes in and out of a fjord through a channel about 840 feet (255 meters) wide. Water speeds of 10 to 15 knots, which is about 12 to 17 mph (19 to 28 km/h), have been measured."
+   ],
+   [
+    "After a 1940 invasion scare Britain banned tide tables.",
+    "Britain expected Germany to land at high tide near dawn, and the Admiralty picked the likeliest dates. When the German plan was canceled that September, the Admiralty banned the publication of tide predictions that might help the Germans later."
+   ],
+   [
+    "Two of the machines that predicted tides can be seen in Liverpool.",
+    "The Doodson-Légé and Roberts-Légé machines are on display at the National Oceanography Centre there, in an exhibition called Tide and Time."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "What are spring and neap tides?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+   "title": "What affects tides in addition to the Sun and Moon?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html"
+  },
+  {
+   "title": "Types and causes of tidal cycles",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html"
+  },
+  {
+   "title": "The biggest tides in the world",
+   "publisher": "TideTime.org",
+   "url": "https://www.tidetime.org/highest-tidal-ranges.htm"
+  },
+  {
+   "title": "Where is the highest tide?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/highesttide.html"
+  },
+  {
+   "title": "How are tides measured? The old system",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides10_oldmeasure.html"
+  },
+  {
+   "title": "Tidal predictions for the D-Day landings",
+   "publisher": "Tide and Time, National Oceanography Centre and National Museums Liverpool",
+   "url": "https://tide-and-time.uk/node/11"
+  },
+  {
+   "title": "La Rance Tidal Barrage",
+   "publisher": "Tethys, Pacific Northwest National Laboratory",
+   "url": "https://tethys.pnnl.gov/project-sites/la-rance-tidal-barrage"
+  },
+  {
+   "title": "Tide predicting machines",
+   "publisher": "NOAA Center for Operational Oceanographic Products and Services",
+   "url": "https://tidesandcurrents.noaa.gov/predmach.html"
+  },
+  {
+   "title": "The frequency of tides, the lunar day",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+  },
+  {
+   "title": "California grunion facts and expected runs",
+   "publisher": "California Department of Fish and Wildlife",
+   "url": "https://wildlife.ca.gov/Fishing/Ocean/Grunion"
+  },
+  {
+   "title": "Horseshoe crabs, shorebirds and the Delaware Bay",
+   "publisher": "Delaware Department of Natural Resources and Environmental Control",
+   "url": "https://dnrec.delaware.gov/fish-wildlife/education-outreach/dupont-nature-center/horseshoe-crabs-and-shorebirds"
+  },
+  {
+   "title": "Chasing the Silver Dragon: the physics of tidal bores",
+   "publisher": "Physics World",
+   "url": "https://physicsworld.com/a/chasing-the-silver-dragon-the-physics-of-tidal-bores/"
+  },
+  {
+   "title": "Watch a tidal bore race up China's Qiantang River",
+   "publisher": "National Geographic",
+   "url": "https://www.nationalgeographic.com/science/article/tidal-bores-qiantang-china-rivers-environment-spd"
+  },
+  {
+   "title": "Qiantang River tide: when the waters engulf the sun and sky",
+   "publisher": "China Daily",
+   "url": "https://regional.chinadaily.com.cn/ezhejiang/2016-08/16/c_55892.htm"
+  },
+  {
+   "title": "Saltstraumen is the world's strongest tidal current",
+   "publisher": "Arctic Norway",
+   "url": "https://nordnorge.com/en/artikkel/saltstraumen-is-the-worlds-strongest-tidal-current/"
+  },
+  {
+   "title": "The tide predictions for D-Day",
+   "publisher": "Physics Today",
+   "url": "https://physicstoday.aip.org/features/the-tide-predictions-for-d-day"
+  },
+  {
+   "title": "D-Day: the starting point for modern UK oceanography",
+   "publisher": "National Oceanography Centre",
+   "url": "https://noc.ac.uk/news/d-day-starting-point-modern-uk-oceanography"
+  }
+ ]
+}

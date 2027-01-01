@@ -1,0 +1,185 @@
+{
+ "headline": "Reading cloud-top temperatures on an infrared satellite map",
+ "about": "An infrared picture shows the heat given off by clouds and the ground, and it needs no sunlight, so it works through the night as well as the day. On this map the colder a cloud top is, the higher it is, and very high, cold tops often belong to strong storms. The color bar shows which color stands for which temperature.\n\nYou choose a view from the Americas, the Pacific or Asia, and a loop plays the last two hours so you can watch clouds grow, drift and fade. The pictures come from the GOES satellites that watch the Americas and from the Himawari satellite over Asia and the Pacific.\n\nThe picture records the top of a cloud and nothing underneath it, so it cannot tell you how thick the cloud is or whether rain is falling. A radar map answers that question better. If a storm is heading for you, please follow the warnings from your local weather service.",
+ "sections": [
+  {
+   "title": "Clouds around the year",
+   "text": "The biggest cloud feature on an infrared map is a band that circles the globe close to the equator. It is called the Inter-Tropical Convergence Zone, and it forms where the trade winds from the north and the south meet and push the air upward. The band follows the sun, moving north in the Northern Hemisphere summer and south in winter, which gives much of the tropics a wet season and a dry season. Manaus and Singapore, both close to the equator, reach 87 and 88 percent cloud cover in their cloudiest months.\n\nIn Asia the winds reverse with the seasons. In winter, high pressure over the continent pushes cool, dry air south, and in summer the monsoon rains arrive, with yearly totals above 5 feet (1.5 m) in many places. Delhi is a good example, with 75 percent cloud in July and only 15 percent in October.\n\nDry climates lie mostly between 20° and 35° north and south of the equator, and Phoenix sits in that belt, with cloud covering only 17 percent of its sky in June. In the milder middle latitudes, the main winter weather feature is the mid-latitude cyclone, and London is cloudiest in December.",
+   "table": {
+    "head": [
+     "City",
+     "Cloudiest",
+     "Cover",
+     "Clearest",
+     "Cover"
+    ],
+    "rows": [
+     [
+      "Singapore",
+      "November",
+      "88%",
+      "February",
+      "72%"
+     ],
+     [
+      "Manaus",
+      "March",
+      "87%",
+      "July",
+      "59%"
+     ],
+     [
+      "Delhi",
+      "July",
+      "75%",
+      "October",
+      "15%"
+     ],
+     [
+      "Phoenix",
+      "July",
+      "43%",
+      "June",
+      "17%"
+     ],
+     [
+      "London",
+      "December",
+      "76%",
+      "April",
+      "68%"
+     ],
+     [
+      "Sydney",
+      "February",
+      "61%",
+      "August",
+      "46%"
+     ]
+    ],
+    "note": "Average share of the sky covered by cloud, day and night, from NASA POWER satellite data for 2001 to 2025."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "In 1800 William Herschel set thermometers in each color of sunlight and saw the temperature rise from blue to red. He then noticed that the warmest reading of all was just past the red end, and that is how infrared light was discovered.\n\nThe first weather satellite, TIROS, was launched on April 1, 1960, and its name stands for Television Infrared Observation Satellite. Its pictures showed clouds lined up in bands and clusters that nobody on the ground had expected. TIROS began continuous coverage of the world's weather in 1962, and its data produced the first accurate forecasts based on information from space."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about infrared pictures",
+  "items": [
+   [
+    "Infrared telescopes found nearly 2,300 planet-forming disks in one nebula.",
+    "NASA's Spitzer Space Telescope did this in the Orion Nebula by sensing the infrared glow of warm dust. Each disk could become a planetary system of its own."
+   ],
+   [
+    "Infrared pictures showed that Saturn's aurora can cover a whole pole.",
+    "The Cassini spacecraft captured them in infrared. Auroras on Earth and Jupiter stay in rings around the magnetic poles, but the ones on Saturn can fill the entire polar region."
+   ],
+   [
+    "GOES-East looks at Earth in 16 different bands of light.",
+    "Its Advanced Baseline Imager records visible and infrared views at 16 different wavelengths. Each of those wavelengths is called a band or a channel."
+   ],
+   [
+    "The coldest storm cloud ever measured from space topped out at -168°F (-111°C).",
+    "A satellite found it on December 29, 2018, in a thunderstorm about 250 miles (400 km) south of the island of Nauru. The storm was strong enough to push through the lower atmosphere and into the layer above it."
+   ],
+   [
+    "Saharan silver ants stay cool with hairs that send heat out as infrared light.",
+    "Their silvery hairs reflect sunlight, and they also let the ant's body heat escape as infrared radiation. Researchers found that together the two effects keep the ants 5 to 10 degrees cooler than they would be without the hairs."
+   ],
+   [
+    "Some snakes have a pit on the face that senses infrared, and they use it to hunt in the dark.",
+    "Vipers, pythons and boas have this organ, and it gives the snake a thermal picture of warm-blooded prey. Scientists found in 2010 that a heat-sensitive protein in its nerves does the detecting."
+   ],
+   [
+    "Satellites found hollows on the Antarctic ice that dip to -136°F (-93.2°C).",
+    "The record was set on August 10, 2010, near a high ridge between two summits called Dome Argus and Dome Fuji. It is colder than the previous low, which was measured at the Vostok research station in 1983."
+   ],
+   [
+    "Vernon Dvorak taught forecasters to read a hurricane's strength from its cloud pattern.",
+    "He worked at a forerunner of NOAA in Washington and described the method in reports in 1972 and 1973. Warning centers around the world still use his technique today, so it is one of the reasons we know how strong a far-out ocean storm is."
+   ],
+   [
+    "Some weather satellites cross over the poles 14 times a day.",
+    "They fly about 520 miles (833 km) up, much closer than the satellites that hover over the equator, so their pictures are more detailed. The disadvantage is that each one cannot see the whole Earth at once."
+   ],
+   [
+    "Early satellites over the equator watched Earth only a tenth of the time.",
+    "The first one in that orbit, ATS-1, launched in 1966. Early satellites like it spun to stay steady, which meant their cameras faced the Earth only about 10 percent of the time."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Infrared waves",
+   "publisher": "NASA Science",
+   "url": "https://science.nasa.gov/ems/07_infraredwaves/"
+  },
+  {
+   "title": "Television Infrared Observation Satellite (TIROS) program",
+   "publisher": "NASA Science",
+   "url": "https://science.nasa.gov/mission/tiros/"
+  },
+  {
+   "title": "Inter-Tropical Convergence Zone",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/tropical/convergence-zone"
+  },
+  {
+   "title": "Monsoons",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/monsoons"
+  },
+  {
+   "title": "Climate zones",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/global/climate-zones"
+  },
+  {
+   "title": "GOES East",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/goes_east"
+  },
+  {
+   "title": "Weather satellites",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/weather-satellites"
+  },
+  {
+   "title": "POWER methodology: clouds and aerosols",
+   "publisher": "NASA Prediction of Worldwide Energy Resources",
+   "url": "https://power.larc.nasa.gov/docs/methodology/"
+  },
+  {
+   "title": "Coldest recorded cloud temperature measured by satellite",
+   "publisher": "University of Oxford, Department of Physics",
+   "year": 2021,
+   "url": "https://www.physics.ox.ac.uk/news/coldest-recorded-cloud-temperature-measured-satellite"
+  },
+  {
+   "title": "Staying cool: Saharan silver ants",
+   "publisher": "Brookhaven National Laboratory",
+   "year": 2015,
+   "url": "https://www.bnl.gov/newsroom/news.php?a=111737"
+  },
+  {
+   "title": "Molecular basis of infrared detection by snakes",
+   "publisher": "Nature, via PubMed Central",
+   "year": 2010,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2855400"
+  },
+  {
+   "title": "NASA-USGS Landsat 8 satellite pinpoints coldest spots on Earth",
+   "publisher": "NASA",
+   "year": 2013,
+   "url": "https://www.nasa.gov/news-release/nasa-usgs-landsat-8-satellite-pinpoints-coldest-spots-on-earth/"
+  },
+  {
+   "title": "The Dvorak tropical cyclone intensity estimation technique: a satellite-based method",
+   "publisher": "Bulletin of the American Meteorological Society, via NOAA National Hurricane Center",
+   "year": 2006,
+   "url": "https://www.nhc.noaa.gov/pdf/06velden.pdf"
+  }
+ ]
+}

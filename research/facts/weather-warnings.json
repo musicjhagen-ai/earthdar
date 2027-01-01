@@ -1,0 +1,173 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://wmo.int/news/media-centre/weather-related-disasters-increase-over-past-50-years-causing-more-damage-fewer-deaths",
+   "find": [
+    "11 000",
+    "650 000",
+    "577 232",
+    "58 700",
+    "55 736",
+    "91%"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://wmo.int/news/media-centre/weather-related-disasters-increase-over-past-50-years-causing-more-damage-fewer-deaths",
+   "find": [
+    "50%",
+    "45%",
+    "us$ 521 billion",
+    "us$ 115 billion"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast",
+   "find": [
+    "25 october",
+    "800 people",
+    "133 ships",
+    "royal charter",
+    "anglesey",
+    "450 lives"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history",
+   "find": [
+    "1854",
+    "beagle",
+    "1865",
+    "fitzroy"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast",
+   "find": [
+    "february 1861",
+    "doubt",
+    "30 november 1867",
+    "7 december 1866",
+    "wartime"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast",
+   "find": [
+    "cones and drums",
+    "1984",
+    "radio",
+    "maritime law"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history",
+   "find": [
+    "31 july 1861",
+    "august 1861",
+    "synoptic forecasting",
+    "coined"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast",
+   "find": [
+    "1 january 1924",
+    "forties",
+    "dogger",
+    "hebrides",
+    "1925"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.noaa.gov/jetstream/nws_intro",
+   "find": [
+    "february 9, 1870",
+    "grant",
+    "telegrams and reports",
+    "22 stations"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://wmo.int/news/media-centre/weather-related-disasters-increase-over-past-50-years-causing-more-damage-fewer-deaths",
+   "find": [
+    "193",
+    "multi-hazard early warning systems",
+    "africa",
+    "2021"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown",
+   "find": [
+    "over half of all flood-related drownings",
+    "vehicle",
+    "walking",
+    "barriers"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.weather.gov/safety/ripcurrent",
+   "find": [
+    "1 in 18 million",
+    "lifeguards",
+    "calm, sunny days"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.weather.gov/oun/events-19480325",
+   "find": [
+    "1948",
+    "tinker",
+    "forecast",
+    "march",
+    "20th",
+    "25"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://foxweather.com/learn/first-ever-tornado-forecast-march-1948-tinker-air-force-base-oklahoma",
+   "find": [
+    "ban",
+    "panic",
+    "fawbush",
+    "miller"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://vlab.noaa.gov/web/nws-heritage/-/the-children-s-blizzard",
+   "find": [
+    "1888",
+    "-40",
+    "children",
+    "250",
+    "500"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.history.com/this-day-in-history/september-21/the-great-new-england-hurricane",
+   "find": [
+    "pierce",
+    "junior",
+    "overruled",
+    "long island",
+    "too late"
+   ]
+  }
+ ]
+}

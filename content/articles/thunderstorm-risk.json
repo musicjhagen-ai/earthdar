@@ -1,0 +1,177 @@
+{
+ "headline": "Where thunderstorms can form, and the science of lightning",
+ "about": "This map shows where the air is holding the energy that thunderstorms run on. It comes from a weather model forecast and has two views. The first is CAPE, which stands for convective available potential energy. Picture a bubble of warm, moist air near the ground. CAPE adds up how much energy that bubble would gain as it rises, per kilogram of air, in joules, so a larger number means room for a stronger updraft. The second view is a thunder risk score from 0 to 100, which also takes into account how much moisture is in the air and how strong a lid of warm air sits above the ground.\n\nPress play and the colors move across the world in steps of three hours for the next three days. The page opens over the central United States, and you can pan to anywhere.\n\nA bright patch means storms are possible if something sets them off, such as a front, a sea breeze or a mountain slope. The map cannot see that push, so many bright areas stay quiet all day. It also leaves out wind shear, the change of wind with height, and it does not forecast tornadoes, hail or damaging wind. The points are about 35 miles (55 km) apart, which is much coarser than one storm. For storms that have already formed, turn on the Radar and Lightning extras. Official warnings from your national weather service come first, so please follow them.",
+ "sections": [
+  {
+   "title": "Where and when thunderstorms form",
+   "text": "NOAA's National Severe Storms Laboratory says a thunderstorm needs three ingredients: moisture, air that keeps rising once it is nudged, and something to give the nudge. Sunshine heating the ground can do it, and so can hills and mountains or places where warm and cold air, or wet and dry air, meet. That is why thunderstorms are most likely in spring and summer and in the afternoon and evening, although they can happen at any time.\n\nWorldwide there are an estimated 16 million thunderstorms a year, and at any given moment roughly 2,000 are in progress. Satellites show that the most lightning falls over Lake Maracaibo in Venezuela, where the Andes wall in warm, moist air from the lake. The lake gets about 603 flashes per square mile (233 per square km) a year, with storms on almost 300 nights. The previous record holder was Kabare in the Democratic Republic of the Congo, with about 531 (205).\n\nThe table shows lightning records that the World Meteorological Organization has certified.",
+   "table": {
+    "head": [
+     "Record",
+     "Where and when",
+     "Measure"
+    ],
+    "rows": [
+     [
+      "Longest single flash",
+      "Eastern Texas to near Kansas City, October 22, 2017",
+      "515 mi (829 km)"
+     ],
+     [
+      "Longest-lasting flash",
+      "Uruguay and northern Argentina, June 18, 2020",
+      "17.1 seconds"
+     ],
+     [
+      "Deadliest direct strike",
+      "A hut in Zimbabwe, 1975",
+      "21 people"
+     ],
+     [
+      "Deadliest indirect strike",
+      "Dronka, Egypt, 1994",
+      "469 people"
+     ]
+    ],
+    "note": "Lightning extremes certified by the World Meteorological Organization."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "In June 1752 Benjamin Franklin flew a kite in a thunderstorm over Philadelphia to show that lightning is electricity. His work led to the lightning rod.\n\nFlashes above storm clouds took much longer to explain. In the 1920s the Scottish physicist C. T. R. Wilson predicted brief flashes of light high above large thunderstorms. For nearly 100 years pilots reported seeing them, but most scientists doubted the stories. In 1989 a team at the University of Minnesota filmed one above a thunderstorm by accident. These flashes are now called sprites."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about thunderstorms",
+  "items": [
+   [
+    "Thunder is air that has been heated to about 50,000°F.",
+    "The NSSL says a lightning channel heats the air briefly to around 50,000°F (27,800°C), much hotter than the surface of the sun. The air explodes outward, and the sound can be heard up to 25 miles (40 km) away."
+   ],
+   [
+    "A park ranger in Virginia survived being struck by lightning seven times.",
+    "Roy Sullivan was first hit in April 1942 in Shenandoah National Park, when he ran from a lookout tower that had been set on fire by lightning. His seventh strike came in June 1977 on a fishing trip. Guinness World Records lists it as the most strikes survived."
+   ],
+   [
+    "Scientists still debate how a cloud builds its charge.",
+    "The leading idea involves graupel, small hail particles, which bump against smaller ice crystals inside the storm. The crystals rise in the updraft and collect positive charge high in the cloud, while the graupel collects negative charge in the middle."
+   ],
+   [
+    "Sailors once used Venezuela's lightning as a lighthouse.",
+    "Over the mouth of the Catatumbo River, where it enters Lake Maracaibo, more than a million lightning bolts flash every year in the same place, night after night. The Royal Meteorological Society says the storms were used as a navigation aid at sea."
+   ],
+   [
+    "A tree in Panama survives lightning and gains from it.",
+    "The tonka bean tree, also called almendro, lived through every strike in a study on Barro Colorado Island, while the vines on its crown and some of its neighbors died. A large one is struck about five times in its life of roughly 300 years."
+   ],
+   [
+    "Lodgepole pines keep their seeds sealed until fire comes.",
+    "Some of their cones stay closed on the branch for years until high heat, such as a forest fire, opens them. The seeds then fall over the burned ground. Lightning may start dozens of forest fires in Yellowstone in a single summer."
+   ],
+   [
+    "Lightning turns sand into glass tubes called fulgurites.",
+    "The bolt vaporizes a narrow channel through the sand and melts the sand around it into dark glass. At Great Sand Dunes National Park in Colorado these tubes can be found. The name comes from fulgur, the Latin word for lightning."
+   ],
+   [
+    "A thunderstorm in Melbourne sent thousands to the hospital with asthma.",
+    "On November 21, 2016, Melbourne had what Victoria's health department calls the world's largest epidemic thunderstorm asthma event. In the next 30 hours hospital visits for breathing problems rose 672 percent, and the event contributed to 10 deaths."
+   ],
+   [
+    "A hailstone in South Dakota set United States records in 2010.",
+    "The stone that fell at Vivian on July 23, 2010, measured 8.0 inches (20 cm) across and weighed 1.9375 pounds (879 grams). It beat the old diameter record of 7.0 inches (18 cm) from Aurora, Nebraska, and the old weight record of 1.67 pounds (0.76 kg) from Coffeyville, Kansas."
+   ],
+   [
+    "Lightning can kill cattle from a distance.",
+    "When lightning hits a tree, much of the energy spreads along the ground. Large farm animals have a wide body-span, so the ground current from a nearby strike is often fatal to livestock."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Severe Weather 101: Thunderstorm basics",
+   "publisher": "NOAA National Severe Storms Laboratory",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/"
+  },
+  {
+   "title": "Where is the most lightning-prone place in the world?",
+   "publisher": "Live Science",
+   "url": "https://www.livescience.com/54666-most-lightning-prone-place-in-the-world.html"
+  },
+  {
+   "title": "WMO certifies megaflash lightning record in USA",
+   "publisher": "World Meteorological Organization",
+   "year": 2025,
+   "url": "https://wmo.int/media/news/wmo-certifies-megaflash-lightning-record-usa"
+  },
+  {
+   "title": "Benjamin Franklin and the kite experiment",
+   "publisher": "The Franklin Institute",
+   "url": "https://www.fi.edu/en/benjamin-franklin/kite-key-experiment"
+  },
+  {
+   "title": "Sprites, elves, and glow discharge tubes",
+   "publisher": "Physics Today",
+   "url": "https://physicstoday.aip.org/features/sprites-elves-and-glow-discharge-tubes"
+  },
+  {
+   "title": "Elusive red sprite",
+   "publisher": "NASA Scientific Visualization Studio",
+   "url": "https://svs.gsfc.nasa.gov/11059/"
+  },
+  {
+   "title": "The cloud-ionosphere discharge: a newly observed thunderstorm phenomenon",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC23391/"
+  },
+  {
+   "title": "Severe Weather 101: Lightning basics",
+   "publisher": "NOAA National Severe Storms Laboratory",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+  },
+  {
+   "title": "Incredible story of man who survived being struck by lightning seven times",
+   "publisher": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/news/2023/1/incredible-story-of-man-who-survived-being-struck-by-lightning-seven-times-733932"
+  },
+  {
+   "title": "Catatumbo everlasting lightning",
+   "publisher": "Royal Meteorological Society",
+   "url": "https://rmets.org/metmatters/catatumbo-everlasting-lightning"
+  },
+  {
+   "title": "Some tropical trees benefit from lightning strikes",
+   "publisher": "Eos, American Geophysical Union",
+   "url": "https://eos.org/articles/some-tropical-trees-benefit-from-lightning-strikes"
+  },
+  {
+   "title": "Forests in Yellowstone",
+   "publisher": "National Park Service, Yellowstone National Park",
+   "url": "https://www.nps.gov/yell/learn/nature/forests.htm"
+  },
+  {
+   "title": "Fire in Yellowstone",
+   "publisher": "National Park Service, Yellowstone National Park",
+   "url": "https://www.nps.gov/yell/learn/nature/fire.htm"
+  },
+  {
+   "title": "Fulgurites: the power of lightning",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/grsa-fulgurites.htm"
+  },
+  {
+   "title": "Epidemic thunderstorm asthma program",
+   "publisher": "Victoria Department of Health",
+   "url": "https://health.vic.gov.au/environmental-health/epidemic-thunderstorm-asthma-program"
+  },
+  {
+   "title": "Record setting hail event in Vivian, South Dakota on July 23, 2010",
+   "publisher": "NOAA National Weather Service, Aberdeen",
+   "url": "https://www.weather.gov/abr/vivianhailstone"
+  },
+  {
+   "title": "Lightning science: five ways lightning strikes people",
+   "publisher": "NOAA National Weather Service",
+   "url": "https://www.weather.gov/safety/lightning-struck"
+  }
+ ]
+}

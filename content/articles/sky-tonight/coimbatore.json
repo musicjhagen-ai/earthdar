@@ -1,0 +1,122 @@
+{
+ "headline": "Coimbatore's night sky, and when the hills let it show",
+ "about": "Coimbatore lies at the foot of the Western Ghats, and the hills have a big say in what the sky does. Above the map you will find the time of sunset, how long the sky stays fully dark, the Moon’s phase and the planets that can be seen. The map itself rates every place from 0 to 100, with clear, dry air and a faint Moon at the top. NOAA’s forecast model handles the weather, and your browser works out the Sun and Moon.\n\nThe clearest months are February and January, with average cloud cover of 39 and 42 percent. That is more cloud than Chennai has in winter, so a fully clear night here is less common than you might expect. The cloudiest stretch is June to September, at 83 to 93 percent, and July is the worst at 93 percent. Those months are dry for Coimbatore even though the sky is gray.\n\nA forecast square is much larger than the city, so a patch of cloud over the hills can be missing from the map, and thin high cloud is hard to predict at any scale. If the score says clear and the sky looks milky, trust your eyes.",
+ "sections": [
+  {
+   "title": "Coimbatore's climate",
+   "text": "Coimbatore is warm but not extreme. Highs run from about 86°F (29.5°C) in December to about 97°F (36.4°C) in April, and nights fall to about 66°F (19.2°C) in January. The city receives only about 24 inches (619 mm) of rain in a year, and most of it comes in October and November, at about 6 inches (156 mm) and 5.5 inches (140 mm).\n\nThe cloud tells a different story. July has 93 percent average cloud cover but only about 1 inch (28 mm) of rain. The Palghat Gap, a low pass in the Western Ghats about 19 miles (30 km) wide, lets monsoon winds through the mountains onto the plain to the east.",
+   "table": {
+    "city": "coimbatore",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Until the early 19th century only a couple of wells and water bodies served Coimbatore's drinking water. As the city grew, scarcity followed, and some people grew rich selling water drawn from wells. The answer came in 1929, when the municipality brought Siruvani water down from the hills by gravity, through about 100 pipelines.\n\nIn 1972 the meteorologist G. Ramachandran published a study of rainfall and wind across the Palghat Gap, a pass 19 miles (30 km) wide. Much later, floods in 2018 led Kerala to hold the Siruvani reservoir at 45 feet (13.7 m), although its full level is 49.5 feet (15.1 m), and Tamil Nadu parties have objected."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Coimbatore",
+  "items": [
+   [
+    "Monsoon wind blows two or three times faster at the exit of the Palghat Gap.",
+    "A 1972 study in the India Meteorological Department's journal MAUSAM found that monsoon winds at the gap's exit were two or three times as fast as the winds inside the gap itself. The pass is about 19 miles (30 km) wide, with mountains up to 4,900 feet (1.5 km) high beside it."
+   ],
+   [
+    "Coimbatore once kept its water in a chain of lakes fed by the Noyyal river.",
+    "The tanks are said to have been built by the Cholas and their successors from 900 AD onward. Historical records put the storage of eight of them at about 380 million cubic feet (10.8 billion liters), and the water also soaked down to refill the city's groundwater."
+   ],
+   [
+    "The city's first big cotton mill opened in 1888.",
+    "Sir Robert Stanes founded Coimbatore Spinning and Weaving Mills that year, using money from estate owners in the Nilgiris and from bankers in Chennai. Other mills followed in 1900, 1906, 1922, 1924, 1928 and 1929."
+   ],
+   [
+    "Damp air helped turn Coimbatore into a mill town.",
+    "A leader of the Southern India Mills Association told the Covai Post in 2017 that the local weather had the right humid conditions for making yarn. Before modern machinery could control the air, he said, it was the natural weather that supported the industry."
+   ],
+   [
+    "The forests around Coimbatore hold more than twice as many elephants from January to August.",
+    "The Tamil Nadu Forest Department estimates 250 to 300 elephants in the Coimbatore Forest Division from September to December. From January to August the number rises to 650 to 700, and the reserved forest covers about 268 square miles (694 sq km)."
+   ],
+   [
+    "Elephants are struck by trains on the line near Madukkarai.",
+    "Railway data show almost 11 elephants killed on the 19-mile (30 km) Kanjikode to Madukkarai stretch in the decade before 2018. In 2009 a single train knocked down four of them."
+   ],
+   [
+    "India's bird research center chose Coimbatore as its headquarters.",
+    "The Salim Ali Centre for Ornithology and Natural History was set up in 1990. Coimbatore was picked as its headquarters for its location near the rich wildlife of the Western Ghats, and it began work in a rented building at Kalampalayam in 1991."
+   ],
+   [
+    "The Anamalai hills turn purple-blue once every 12 years.",
+    "That is when the neelakurinji flower blooms across the range. Munnar has the densest stands in India, spread over about 7,400 acres (3,000 hectares), and the last mass bloom there lasted from late July to October 2018."
+   ],
+   [
+    "Lion-tailed macaques need fruit all year, so they live only in rainforest.",
+    "Ajith Kumar, who studied them in the Anamalai hills from the 1970s, explains that dry forests have months with no fruit. Rainforest trees fruit at different times, though November to March can still be lean."
+   ],
+   [
+    "Only 3,000 to 4,000 lion-tailed macaques are left in the wild.",
+    "The monkeys live nowhere but in small pockets of the rainforests of the Western Ghats, as studies reported by Mongabay India in 2019 show. The Anamalai Tiger Reserve in Tamil Nadu is one of their homes."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "The role of orography on wind and rainfall distribution in and around a mountain gap",
+   "publisher": "MAUSAM, India Meteorological Department",
+   "year": 1972,
+   "url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/5125"
+  },
+  {
+   "title": "A contentious issue between two states",
+   "publisher": "DT Next",
+   "year": 2023,
+   "url": "https://www.dtnext.in/tamilnadu/2023/05/01/a-contentious-issue-between-two-states"
+  },
+  {
+   "title": "Vanishing forests drive lion-tailed macaques to search for food in people's homes",
+   "publisher": "Mongabay India",
+   "year": 2019,
+   "url": "https://india.mongabay.com/2019/09/vanishing-forests-drive-lion-tailed-macaques-to-search-for-food-in-peoples-homes/"
+  },
+  {
+   "title": "How a river in Tamil Nadu turned into a sewage canal",
+   "publisher": "Scroll.in",
+   "year": 2016,
+   "url": "https://scroll.in/article/812450/scroll_in"
+  },
+  {
+   "title": "What transformed Coimbatore into the Manchester of South India",
+   "publisher": "Indian Textile Magazine",
+   "url": "https://www.indiantextilemagazine.in/what-transformed-coimbatore-into-the-manchester-of-south-india/"
+  },
+  {
+   "title": "Coimbatore stands tall as Manchester of South India",
+   "publisher": "The Covai Post",
+   "year": 2017,
+   "url": "https://www.covaipost.com/coimbatore/coimbatore-stands-tall-as-manchester-of-south-india/"
+  },
+  {
+   "title": "Let the jumbos pass: avoiding elephant and human deaths around Coimbatore",
+   "publisher": "Mongabay India",
+   "year": 2018,
+   "url": "https://india.mongabay.com/2018/01/let-the-jumbos-pass-avoiding-elephant-and-human-deaths-around-coimbatore/"
+  },
+  {
+   "title": "Sálim Ali Centre for Ornithology and Natural History",
+   "publisher": "Wildlife Institute of India",
+   "url": "https://wii.gov.in/sacon"
+  },
+  {
+   "title": "Once in a blue bloom: Kerala's famed neelakurinji set for rare mass bloom",
+   "publisher": "Mongabay India",
+   "year": 2018,
+   "url": "https://india.mongabay.com/2018/07/once-in-a-blue-bloom-keralas-famed-neelakurinji-set-for-rare-mass-bloom/"
+  }
+ ]
+}

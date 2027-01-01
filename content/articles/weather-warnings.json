@@ -1,0 +1,139 @@
+{
+ "headline": "Official weather warnings around the world, and how they began",
+ "about": "This map gathers the official weather warnings that national weather services are issuing right now. Zoomed out, each place with a warning is a dot, and the dot shows a number when there are several. Zoom in and the dots give way to shaded outlines of the areas that each warning covers. The colors run from blue for minor to red for extreme, and you can filter by severity.\n\nClick a dot or an outline to read the agency's own words, which say what is expected, where, for how long and what to do. The colors are this map's own sorting. Each agency decides for itself what counts as moderate or severe, and some countries use names or numbers in place of colors, so a red in one country does not always mean the same as a red in another.\n\nA blank area is not an all-clear. The country may have nothing active, or its feed may be down, or its agency may publish in a form this map cannot read. For your own decisions, please follow your national weather service, your local emergency officials and the alerts on your phone.",
+ "sections": [
+  {
+   "title": "What harms people most",
+   "text": "From 1970 to 2019 the World Meteorological Organization counted more than 11,000 disasters caused by weather, climate and water hazards, with just over 2 million deaths. Those hazards made up half of all disasters and 45 percent of all reported deaths from disasters.\n\nThe table shows which kinds took the most lives. Drought came first, followed by storms, floods and extreme temperatures. Storms also caused the largest losses in money, $521 billion, ahead of floods at $115 billion. More than 91 percent of the deaths were in developing countries.",
+   "table": {
+    "head": [
+     "Kind of disaster",
+     "Reported deaths"
+    ],
+    "rows": [
+     [
+      "Drought",
+      "650,000"
+     ],
+     [
+      "Storms",
+      "577,232"
+     ],
+     [
+      "Floods",
+      "58,700"
+     ],
+     [
+      "Extreme temperature",
+      "55,736"
+     ]
+    ],
+    "note": "Reported deaths from 1970 to 2019, from the WMO Atlas of Mortality and Economic Losses."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "On the night of October 25, 1859, a slow and violent storm struck the Irish Sea. About 800 people died and 133 ships were destroyed. The steam clipper Royal Charter was wrecked off Anglesey, and more than 450 people on board were lost.\n\nVice-Admiral Robert FitzRoy, who had captained HMS Beagle and founded the Met Office in 1854, argued that such a storm could be tracked and predicted. Many scientists doubted him, but the government let him try. The first warning went out in February 1861, and signals on the coast told ships that a gale was on its way.\n\nFitzRoy died in 1865, and the service was halted late in 1866 after a controversial report. Public pressure and questions in Parliament brought it back on November 30, 1867, and it has run ever since, apart from wartime."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about official warnings",
+  "items": [
+   [
+    "British ships were warned with cones and drums until 1984.",
+    "Used along the coast, the signals told sailors that a gale was likely. They were dropped only when a change in maritime law required every vessel to carry a radio."
+   ],
+   [
+    "Robert FitzRoy wrote the first public weather forecast, for July 31, 1861.",
+    "He started the public forecast service that August and he also coined the term synoptic forecasting."
+   ],
+   [
+    "Some sea areas in the shipping forecast have kept their names for a century.",
+    "Forties, Dogger, Thames, Wight, Shannon, Hebrides and Humber were all in the first broadcast, on January 1, 1924. It went out in Morse code, and the first BBC broadcast followed in 1925."
+   ],
+   [
+    "The first US weather service was run by the army.",
+    "A resolution signed by President Grant on February 9, 1870 gave the job to the War Department. Its first name was the Division of Telegrams and Reports for the Benefit of Commerce, and army sergeants took the first observations at 22 stations."
+   ],
+   [
+    "The first tornado forecast in the United States came true on March 25, 1948.",
+    "Two Air Force forecasters at Tinker Air Force Base in Oklahoma made it five days after a tornado wrecked planes there. Until then the country had a ban on public tornado forecasts, because officials feared the word would cause panic."
+   ],
+   [
+    "Only half of the WMO's 193 members had multi-hazard early warning systems in 2021.",
+    "The WMO's report that year also named serious gaps in the weather and water observing networks of Africa, parts of Latin America and the Pacific and Caribbean island states."
+   ],
+   [
+    "The Children's Blizzard of 1888 began on a mild winter day.",
+    "On January 12 the temperature across the northern plains was well above freezing, then it fell as low as -40°F (-40°C) within hours. Many of the 250 to 500 people who died were children walking home from school."
+   ],
+   [
+    "More than half of flood drownings happen in cars.",
+    "The US Centers for Disease Control and Prevention report that most of these deaths come when a vehicle is driven into floodwater. The next largest share is people walking into or near it. The National Weather Service urges drivers never to go around barriers on a flooded road."
+   ],
+   [
+    "Rip currents often form on calm, sunny days.",
+    "A beautiful beach day is not always a safe swimming day. The chance of drowning at a beach with lifeguards is about 1 in 18 million, according to the US Lifesaving Association."
+   ],
+   [
+    "In 1938 a young forecaster was right about a hurricane and his chief overruled him.",
+    "Charlie Pierce thought the storm would turn north into New England. It reached Long Island on September 21, too late for a warning, and the surge and wind devastated the coast."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Weather-related disasters increase over past 50 years, causing more damage but fewer deaths",
+   "publisher": "World Meteorological Organization",
+   "year": 2021,
+   "url": "https://wmo.int/news/media-centre/weather-related-disasters-increase-over-past-50-years-causing-more-damage-fewer-deaths"
+  },
+  {
+   "title": "Tragedy and warnings: the origins of the shipping forecast",
+   "publisher": "Met Office",
+   "year": 2025,
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast"
+  },
+  {
+   "title": "Our history",
+   "publisher": "Met Office",
+   "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history"
+  },
+  {
+   "title": "Introduction to the National Weather Service",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/nws_intro"
+  },
+  {
+   "title": "Flood safety: turn around, don't drown",
+   "publisher": "NOAA National Weather Service",
+   "url": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+  },
+  {
+   "title": "Rip current safety",
+   "publisher": "NOAA National Weather Service",
+   "url": "https://www.weather.gov/safety/ripcurrent"
+  },
+  {
+   "title": "March 25, 1948: the first tornado forecast",
+   "publisher": "NOAA National Weather Service, Norman, Oklahoma",
+   "url": "https://www.weather.gov/oun/events-19480325"
+  },
+  {
+   "title": "America's first-ever tornado forecast",
+   "publisher": "FOX Weather",
+   "year": 2022,
+   "url": "https://foxweather.com/learn/first-ever-tornado-forecast-march-1948-tinker-air-force-base-oklahoma"
+  },
+  {
+   "title": "The Children's Blizzard",
+   "publisher": "NOAA National Weather Service Heritage",
+   "url": "https://vlab.noaa.gov/web/nws-heritage/-/the-children-s-blizzard"
+  },
+  {
+   "title": "The Great New England Hurricane",
+   "publisher": "History.com",
+   "url": "https://www.history.com/this-day-in-history/september-21/the-great-new-england-hurricane"
+  }
+ ]
+}

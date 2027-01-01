@@ -1,0 +1,190 @@
+{
+ "headline": "Air temperature measured at weather stations around the world",
+ "about": "This map shows the air temperature that weather stations are reading right now, and it refreshes about every ten minutes. Each number comes from an airport report, a buoy or a national weather network, and you can switch the unit between °C and °F. If you turn on the feels-like or humidity layers, you can set the measured number beside how the air is likely to feel.\n\nA station's thermometer sits inside a screen, at a height between about 4 and 6.5 feet (1.25 to 2 m) above the ground. The sites are picked with care. The Met Office looks for level ground with grass around it and no buildings, trees or steep hills close by, since warmth from a wall or a frost hollow can push a reading away from what the wider area is feeling.\n\nStations are spread unevenly. They are thick on the ground where people live and thin over oceans, deserts and parts of Africa, Latin America and the Pacific, where the World Meteorological Organization says the observing networks still have gaps. A blank patch means nobody is measuring there, and it says nothing about how warm the air is.\n\nTwo stations close together can differ by several degrees if one is on a hilltop and the other in a valley. If your local weather service issues a heat or cold warning, please follow its advice.",
+ "sections": [
+  {
+   "title": "Temperatures around the world",
+   "text": "Latitude does most of the work, and the table shows six very different places. Singapore sits on the equator, and its warmest month has an average high of 90°F (32.4°C) while its coolest month has an average low of 76°F (24.3°C), only 14 degrees lower. Phoenix falls from 107°F (41.4°C) in July to 45°F (7.4°C) on an average December night, a gap of 62 degrees. Edmonton in Canada has the widest swing of the six, from an average July high of 73°F (23.0°C) to an average January low of -1°F (-18.1°C), a gap of 74 degrees.\n\nLondon and Sydney sit in the mild middle, with about 35 degrees between their warmest and coolest months. Sydney is south of the equator, so its seasons run the other way from London's and its warmest month is February.\n\nClimate scientists sort the world into a few broad kinds. In a tropical climate every month averages above 64°F (18°C), and in a polar climate even the warmest month stays below 50°F (10°C).",
+   "table": {
+    "head": [
+     "City",
+     "Warmest month",
+     "Average high",
+     "Coolest month",
+     "Average low"
+    ],
+    "rows": [
+     [
+      "Singapore",
+      "April",
+      "90°F (32.4°C)",
+      "January",
+      "76°F (24.3°C)"
+     ],
+     [
+      "Phoenix",
+      "July",
+      "107°F (41.4°C)",
+      "December",
+      "45°F (7.4°C)"
+     ],
+     [
+      "Delhi",
+      "May",
+      "105°F (40.7°C)",
+      "January",
+      "48°F (8.7°C)"
+     ],
+     [
+      "London",
+      "July",
+      "74°F (23.6°C)",
+      "January",
+      "38°F (3.5°C)"
+     ],
+     [
+      "Sydney",
+      "February",
+      "82°F (27.7°C)",
+      "July",
+      "48°F (8.9°C)"
+     ],
+     [
+      "Edmonton",
+      "July",
+      "73°F (23.0°C)",
+      "January",
+      "-1°F (-18.1°C)"
+     ]
+    ],
+    "note": "Averages for 1991 to 2020 at the nearest weather station, from the WMO Climatological Normals."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Armagh Observatory in Northern Ireland was founded in 1790, and its weather records began in 1794. Temperature and pressure were written down from the start, and the record has carried on without a break ever since.\n\nIn 1865 the observatory put up a Stevenson screen, which gave its thermometers a recognized place to sit. Today the observers still read the instruments by hand at 9 a.m. Greenwich time every day. In 2018 engineers added an automatic station beside them, so the record will carry on."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about air temperature",
+  "items": [
+   [
+    "The highest dew point ever recorded was 95°F (35°C).",
+    "It was measured at Dhahran, Saudi Arabia, on July 8, 2003. The air itself was 108°F (42°C), but with that much moisture in it the heat index reached 178°F (81°C)."
+   ],
+   [
+    "A warm wind once lifted the temperature about 103 degrees in a day.",
+    "On January 14 and 15, 1972, a chinook wind in Montana took the air from -54°F (-48°C) to 48°F (9°C). According to the National Weather Service, it is the greatest change in 24 hours ever recorded in the United States."
+   ],
+   [
+    "Your head loses heat like any other part of you.",
+    "It makes up about 7 percent of your body's surface and gives up heat at about the same rate as any other exposed 7 percent. The idea that most of your warmth escapes through your head is a myth."
+   ],
+   [
+    "Mercury thermometers stop working in deep cold.",
+    "Mercury turns solid at -37.89°F (-38.83°C), so a thermometer filled with it cannot read any lower. Makers can use other liquids instead, such as ethanol."
+   ],
+   [
+    "Emperor penguins raise their young in the dark of winter.",
+    "They breed in the coldest months. Each pair has a single egg, and the male keeps it warm for 9 weeks without eating anything, living on a thick reserve of fat."
+   ],
+   [
+    "Some Antarctic fish have antifreeze in their blood.",
+    "Molecules called glycoproteins keep their blood from freezing. The icefish goes a step further and has no red blood cells at all, carrying its oxygen in the blood plasma instead."
+   ],
+   [
+    "Two flowering plants grow on the Antarctic continent.",
+    "Antarctic hair grass and Antarctic pearlwort live on the small part of the land, less than 1 percent, that is free of ice. Most of the plant life there is moss, liverwort and lichen, which cope well with dry cold."
+   ],
+   [
+    "The white box at every weather station was designed by the father of a famous author.",
+    "Thomas Stevenson, a lighthouse engineer and the father of Robert Louis Stevenson, designed it in 1864. It is made of wood and painted white, with slatted sides so air can pass through while the sun, wind and rain stay off the thermometers."
+   ],
+   [
+    "Sunlight warms only the top few inches of soil.",
+    "In clear tropical seas it can reach down 500 to 650 feet (150 to 200 m), and waves and wind stir that heat around. That is why land heats and cools so much more than water between day and night."
+   ],
+   [
+    "Above 95°F (35°C), sweating is your body's only way to cool down.",
+    "Below that, you lose heat to the air by radiation and convection. Near 95°F the air is almost as warm as you are at 98°F (37°C), and damp air slows the evaporation that sweat depends on."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "WMO Climatological Normals 1991 to 2020: daily maximum temperature",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "year": 2021,
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_TMAX.csv"
+  },
+  {
+   "title": "WMO Climatological Normals 1991 to 2020: daily minimum temperature",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "year": 2021,
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_TMIN.csv"
+  },
+  {
+   "title": "Climate zones",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/global/climate-zones"
+  },
+  {
+   "title": "Recording observations for over 100 years",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/recording-observations-for-over-100-years"
+  },
+  {
+   "title": "Weather stations",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/weather-stations"
+  },
+  {
+   "title": "Guide to Instruments and Methods of Observation, Part I, Chapter 1",
+   "publisher": "World Meteorological Organization",
+   "year": 2018,
+   "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_1_en_MR_clean.pdf"
+  },
+  {
+   "title": "Weather-related disasters increase over past 50 years, causing more damage but fewer deaths",
+   "publisher": "World Meteorological Organization",
+   "year": 2021,
+   "url": "https://wmo.int/news/media-centre/weather-related-disasters-increase-over-past-50-years-causing-more-damage-fewer-deaths"
+  },
+  {
+   "title": "Foehn effect",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect"
+  },
+  {
+   "title": "Heat index",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/synoptic/heat-index"
+  },
+  {
+   "title": "Wind chill",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/synoptic/wind-chill"
+  },
+  {
+   "title": "Thermometer",
+   "publisher": "National Geographic Society",
+   "url": "https://www.nationalgeographic.org/encyclopedia/thermometer/"
+  },
+  {
+   "title": "Plants and fungi, wildlife of Antarctica",
+   "publisher": "British Antarctic Survey",
+   "url": "https://www.bas.ac.uk/about/antarctica/wildlife/plants-and-fungi/"
+  },
+  {
+   "title": "The sea breeze",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/ocean/sea-breeze"
+  },
+  {
+   "title": "Stevenson's passion for wind and waves",
+   "publisher": "The Irish Times",
+   "year": 2000,
+   "url": "https://www.irishtimes.com/news/stevenson-s-passion-for-wind-and-waves-1.1116962"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+  "headline": "Showers over Ireland, from the Atlantic to the Irish Sea",
+  "about": "Anyone who has spent a day in Ireland knows that a shower can pass in minutes and the sun can be back soon after. This map opens on Ireland and shows the past 2 hours of rain and then 30 minutes of forecast, clearly labeled, so you can see where the showers are heading before you step outside. The colors run from green for a drizzle up to purple for a downpour, and any snow is drawn in blue.\n\nThe pictures come from Met Éireann's radars, which are joined with the radars of the United Kingdom and other countries in a European composite called OPERA. Most of the rain here arrives from the Atlantic, so the western edge of the picture is the part to watch. You can also switch on the weather warnings layer to see the warnings Met Éireann has issued.\n\nRadar loses detail with distance, and hills can hide low rain behind them, so a clear patch near a mountain is not a promise of dry weather. The forecast carries the recent motion forward, which makes it best in the first half hour. Showers that form or break up suddenly, as they often do along the coast, will not follow it. When Met Éireann issues a warning, read it in full and follow what local officials tell you.",
+  "sections": [
+    {
+      "title": "Ireland’s climate",
+      "text": "Ireland’s weather is shaped by the Atlantic Ocean. A warm current called the North Atlantic Drift keeps the climate mild for its latitude, and the effect is strongest on the Atlantic coasts. Hills shelter some inland areas.\n\nWinters are cool and windy, and summers are mild and less windy. Storms that form along the polar front usually pass to the northwest of Ireland. Their fronts bring cloudy, humid rain followed by brighter, colder showers, and on average 170 fronts reach the southwest each year.\n\nRain varies from coast to coast. Cork, in the south, receives about 48.8 in (1,239 mm) a year, while Dublin on the east coast receives about 30.4 in (773 mm). The table is for Dublin.",
+      "table": {
+        "city": "dublin",
+        "cols": [
+          "max",
+          "min",
+          "rain",
+          "sun"
+        ]
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "On October 16, 2017, the remains of hurricane Ophelia reached Ireland, after changing into an ordinary storm early that morning. A gust of 119 mph (191 km/h) was measured at Fastnet Rock. Three people died, and 385,000 homes and other buildings lost power.\n\nIn February 2018 a sudden warming high in the atmosphere split the polar vortex, and Met Éireann links that to the cold outbreak a few weeks later. The first red warning of Storm Emma came on the morning of February 28. Snow drifted deep on the roads, cars were abandoned, and more than 70,000 air passengers were stranded."
+    }
+  ],
+  "facts": {
+    "title": "10 weather and nature facts about Ireland",
+    "items": [
+      [
+        "A weather station on Ireland's west coast helped decide the date of D-Day.",
+        "On June 3, 1944, Maureen Flavin took readings at the Blacksod weather station in County Mayo, alongside Ted Sweeney's reports. They were passed on to the British Met Office at Dunstable. Her report of a rise in pressure the next day pointed to a clear window on June 6."
+      ],
+      [
+        "Valentia Observatory in County Kerry is a WMO Centennial Observing Station.",
+        "The World Meteorological Organization gives this title to stations with more than 100 years of continuous measurement. Ireland's president unveiled the plaque at Cahersiveen on February 17, 2018."
+      ],
+      [
+        "St Patrick's cabbage is native to Ireland, Portugal and Spain, but not to Great Britain.",
+        "Saxifraga spathularis, the plant's Latin name, is one of the Lusitanian flora of Killarney National Park. The term covers plants that are native to Ireland but absent from Great Britain."
+      ],
+      [
+        "Ireland's peat bogs have kept bodies intact for more than 2,000 years.",
+        "Clonycavan Man and Old Croghan Man were preserved by the acidic conditions in the peat, and the flesh was still supple when they were found. A digger scooped Old Croghan Man out of Croghan Bog in County Offaly."
+      ],
+      [
+        "Basking sharks cruise the Irish coast feeding on plankton.",
+        "Researchers at Trinity College Dublin tagged four of these gentle giants to learn more about where they travel. Basking sharks are an endangered species."
+      ],
+      [
+        "A garden island in Bantry Bay flourishes all year in a mild, humid microclimate.",
+        "The gardens of Ilnacullin, also called Garinish Island, were created by Annan and Violet Bryce with the designer Harold Peto. Visitors on the ferry usually pass a colony of seals."
+      ],
+      [
+        "In the Burren, plants from the Arctic and the Mediterranean grow side by side.",
+        "The Mediterranean orchid Neotinea maculata flowers beside mountain avens, a plant of the Arctic and the Alps. The Burren Geopark credits the mild oceanic climate, the limestone and the ice sheets that came and went more than 15,000 years ago, and says the area is never out of bloom."
+      ],
+      [
+        "The Night of the Big Wind in 1839 still appears in Irish pension history.",
+        "The storm of January 6 to 7, 1839, killed between 250 and 300 people and demolished 4,846 chimneys. In 1909 the Old Age Pensions Act paid people aged 70 or more. Many had no proof of age, so anyone who could say they could hold a potato in their hand on the night of the Big Wind was accepted as old enough."
+      ],
+      [
+        "Ireland has lakes that vanish into the ground every summer.",
+        "Turloughs are seasonally flooded lakes in limestone country. Most fill in autumn with water from underground and drain away between April and July, leaving a dry floor. They have no natural outlet on the surface, so the water soaks back into the ground through holes called swallets."
+      ],
+      [
+        "The wind scale that weather services still use was devised by an Irishman, Francis Beaufort.",
+        "Beaufort was born in 1774 at Flower Hill, a small house near Navan in County Meath, where his father was rector. He became a hydrographer, a person who charts the sea, and his wind scale is still used by weather services and sailors."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Climate of Ireland",
+      "publisher": "Met Éireann",
+      "year": 2026,
+      "url": "https://www.met.ie/climate/climate-of-ireland"
+    },
+    {
+      "title": "Ex-hurricane Ophelia",
+      "publisher": "Met Éireann",
+      "year": 2018,
+      "url": "https://www.met.ie/cms/assets/uploads/2018/10/Ophelia.pdf"
+    },
+    {
+      "title": "Storm Emma and the Beast from the East report",
+      "publisher": "Met Éireann",
+      "year": 2019,
+      "url": "https://www.met.ie/cms/assets/uploads/2026/09/EmmaReport2019_Accessible_version.pdf"
+    },
+    {
+      "title": "D-Day, a Mayo weather reading that changed history",
+      "publisher": "Irish Examiner",
+      "year": 2019,
+      "url": "https://www.irishexaminer.com/breakingnews/discover/d-day-a-mayo-weather-reading-during-world-war-ii-that-changed-history-928529.html"
+    },
+    {
+      "title": "Valentia Observatory named Centennial Observing Station",
+      "publisher": "World Meteorological Organization",
+      "year": 2018,
+      "url": "https://wmo.int/node/10513"
+    },
+    {
+      "title": "Nature conservation in Killarney National Park",
+      "publisher": "National Parks and Wildlife Service",
+      "year": 2024,
+      "url": "https://www.nationalparks.ie/killarney/nature-conservation"
+    },
+    {
+      "title": "Men of iron",
+      "publisher": "The Irish Times",
+      "year": 2003,
+      "url": "https://www.irishtimes.com/news/men-of-iron-1.999001"
+    },
+    {
+      "title": "Researchers tag basking sharks",
+      "publisher": "Trinity College Dublin",
+      "year": 2022,
+      "url": "https://www.tcd.ie/news_events/articles/researchers-tag-basking-sharks-to-learn-more-about-irelands-gentle-giants/"
+    },
+    {
+      "title": "Ilnacullin, Garinish Island",
+      "publisher": "Heritage Ireland",
+      "year": 2024,
+      "url": "https://heritageireland.ie/places-to-visit/ilnacullin-garinish-island"
+    },
+    {
+      "title": "Days that were wilder than these are",
+      "publisher": "The Irish Times",
+      "year": 2005,
+      "url": "https://www.irishtimes.com/news/days-that-were-wilder-than-these-are-1.143628"
+    },
+    {
+      "title": "Flora and fauna of the Burren",
+      "publisher": "Burren and Cliffs of Moher Geopark",
+      "year": 2024,
+      "url": "https://www.burrengeopark.ie/learn-engage/geology-of-the-burren/flora-and-fauna/"
+    },
+    {
+      "title": "3180 Turloughs",
+      "publisher": "Joint Nature Conservation Committee",
+      "year": 2024,
+      "url": "https://sac.jncc.gov.uk/habitat/H3180/"
+    },
+    {
+      "title": "Why wind guru Beaufort had to hide a stormy personal life",
+      "publisher": "Irish Examiner",
+      "year": 2014,
+      "url": "http://www.irishexaminer.com/lifestyle/features/why-wind-guru-beaufort-had-to-hide-a-stormy-personal-life-261077.html"
+    }
+  ]
+}

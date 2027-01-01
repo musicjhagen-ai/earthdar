@@ -1,0 +1,126 @@
+{
+ "headline": "Bengaluru's night sky, and the months when it is clear",
+ "about": "Every spot on this page's map gets a stargazing score from 0 to 100 for tonight. Clear, dry air and a faint Moon earn a high one. The weather behind it is NOAA's global model, refreshed roughly four times a day, and the card above the map tells you when the Sun sets, how long full darkness lasts, what the Moon is doing and which planets are up.\n\nCloud is the part to watch here. January through March is the best stretch, with average cloud cover between 22 and 31 percent, and February is the clearest month at 22 percent. From June to September the cover stays between 78 and 89 percent and peaks in July, so a clear evening in those months is worth stepping outside for. October has a second wet spell, with cloud still near 69 percent.\n\nThe score can mislead in two ways. The forecast works on squares much bigger than a neighborhood, so a lake valley or a hillside can hold cloud that the map does not show. The score is built from cloud, moisture and the Moon, so how much street light reaches your spot is yours to judge. Look at the sky before you set up a telescope.",
+ "sections": [
+  {
+   "title": "Bengaluru's climate",
+   "text": "Bengaluru stands on a plateau about 3,000 feet (900 meters) above sea level, and that height is one reason the air stays mild. Highs run from about 80°F (26.9°C) in December to about 93°F (34.1°C) in April, and the coolest nights in January drop to about 61°F (16.1°C). The city sits in the middle of the peninsula, not far from the coast on either side, so it catches both monsoons. One arrives around May and the other around October.\n\nAbout 42 inches (1,078 mm) of rain falls in a year, and September is the wettest month at about 8 inches (208 mm), with August and October close behind. December to March is the dry season, and it is also when the sky is clearest. In July the sky is overcast 89 percent of the time on average, and in February only 22 percent.",
+   "table": {
+    "city": "bengaluru",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The wettest June day in Bengaluru's records stood for 133 years. On June 16, 1891, the city collected 4.0 inches (101.6 mm) of rain, and no June day matched it until June 3, 2024, when 4.4 inches (111.1 mm) fell, according to the India Meteorological Department's climate summary for 2024.\n\nThe flooding people remember most came in 2022. Heavy rain in the last week of August and the first week of September left the Outer Ring Road, Bellandur, Marathahalli and other neighborhoods under stormwater for days. Early September rain measured 5.2 inches (131.6 mm), a figure Mongabay India says broke the records of the last 34 years, and the city's disaster risk map lists 134 places that are prone to flooding."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Bengaluru",
+  "items": [
+   [
+    "A cyclone on the Chennai coast can bring rain to Bengaluru.",
+    "Atmospheric scientist Ashwin Mahesh says storms that hit Odisha, Andhra Pradesh and Tamil Nadu send spill-over rain this far inland. He also says the city's famously quick changes from sun to cloud are more a perception than a peculiarity, since many places behave the same way."
+   ],
+   [
+    "A rock in Lalbagh is about 3.4 billion years old.",
+    "Deccan Herald says the Peninsular Gneiss formed in the Archean Eon, when the planet was young, and calls it a piece of the earth's earliest crust. Morning joggers and tourists use the humped gray stone as a viewpoint."
+   ],
+   [
+    "In July 2026 Bengaluru had its hottest July day in 112 years.",
+    "The high reached 92.5°F (33.6°C), more than 9°F (5.3°C) above the July normal. The old July record of 91.9°F (33.3°C) was set on July 1, 1914 and matched in 1926. IMD scientists pointed to a weak monsoon and El Niño."
+   ],
+   [
+    "Bengaluru's lakes have shrunk from 260 in the 1940s to 65.",
+    "That figure is government data quoted in a 2022 report. The city's 2015 Master Plan says Bengaluru once had 400 lakes, and researchers say much of the loss came from building on lake beds and over drains."
+   ],
+   [
+    "Bengaluru's lakes were once joined by canals.",
+    "Channels called kaluves carried extra water from one lake to the next, and from there to the Kaveri through the Arkavathi, Pinakini and Shimsha. Where drains have been narrowed or built over, that water has nowhere to go and streets flood."
+   ],
+   [
+    "Bellandur Lake was covered in foam in 2015, and the foam even caught fire.",
+    "The froth was a sign of pollution from sewage. One expert quoted by Mongabay India says the sewer network falls short of what the city needs by 370 million gallons (1.4 billion liters) a day, and counts that as one reason for the flooding."
+   ],
+   [
+    "In 1800 a traveler found apples and peaches fruiting in Bengaluru.",
+    "Francis Buchanan wrote on May 11, 1800 that in this climate the cypress and vine grow luxuriantly, and that the apple and peach both produce fruit. A Deccan Herald columnist calls these the earliest references to the city's climate that he could find."
+   ],
+   [
+    "Bengaluru's astronomers do their night observing at Kavalur.",
+    "The Indian Institute of Astrophysics started observing there in 1968 and today its main instrument is the 92-inch (2.34 m) Vainu Bappu Telescope. The institute was made independent in 1971, and the telescope is named for the astronomer M. K. Vainu Bappu (1927 to 1982)."
+   ],
+   [
+    "Bengaluru's first electric street lights came on in August 1905.",
+    "Power came from a station at the Shivanasamudra falls, built in 1902 to run the Kolar Gold Fields, about 93 miles (150 km) away. Before that the city's streets were lit by kerosene lamps, which had to be cleaned of black soot."
+   ],
+   [
+    "A tree called the golden bell turns Bengaluru yellow as summer begins.",
+    "Tabebuia argentea covers the 400-acre campus of the Indian Institute of Science in trumpet-shaped blooms, and it also blooms in Cubbon Park. A note from the campus in March 2018 calls the flowers a sign that summer is near."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Why is Bengaluru's weather so crazy good? We decode the meteorology",
+   "publisher": "The News Minute",
+   "url": "https://www.thenewsminute.com/karnataka/why-bengaluru-s-weather-so-crazy-good-we-decode-meteorology-33242"
+  },
+  {
+   "title": "2024 rain: Bengaluru, Kozhikode broke centuries-old records",
+   "publisher": "Onmanorama",
+   "year": 2025,
+   "url": "https://onmanorama.com/news/kerala/2025/01/31/2024-rain-bengaluru-kozhikode-broke-centuries-records.html"
+  },
+  {
+   "title": "Bengaluru floods",
+   "publisher": "Mongabay India",
+   "year": 2022,
+   "url": "https://india.mongabay.com/2022/09/bengaluru-floods/"
+  },
+  {
+   "title": "Bengaluru records hottest July day in 112 years",
+   "publisher": "Asianet Newsable",
+   "year": 2026,
+   "url": "https://newsable.asianetnews.com/gallery/karnataka-news/bengaluru-records-hottest-july-day-112-years-weak-monsoon-pushes-temperatures-higher-1iy3kxo"
+  },
+  {
+   "title": "A Brief History of IIA",
+   "publisher": "Indian Institute of Astrophysics",
+   "url": "https://www.iiap.res.in/about-us/history/"
+  },
+  {
+   "title": "Heralding the onset of summer: the yellow trumpet flower tree",
+   "publisher": "Indian Institute of Science",
+   "year": 2018,
+   "url": "https://www.iisc.ac.in/?p=16314"
+  },
+  {
+   "title": "An ancient rock beneath Bengaluru",
+   "publisher": "Deccan Herald",
+   "year": 2025,
+   "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fan-ancient-rock-beneath-bengaluru-3826925"
+  },
+  {
+   "title": "Come rain, shine",
+   "publisher": "Deccan Herald",
+   "year": 2011,
+   "url": "https://www.deccanherald.com/content/207899/come-rain-shine.html"
+  },
+  {
+   "title": "The story of Bengaluru's first streetlight",
+   "publisher": "The News Minute",
+   "url": "https://www.thenewsminute.com/article/story-bengaluru-s-first-streetlight-which-lit-city-115-years-ago-130120"
+  },
+  {
+   "title": "Overview",
+   "publisher": "Indian Institute of Astrophysics",
+   "url": "https://www.iiap.res.in/about-us/overview/"
+  }
+ ]
+}

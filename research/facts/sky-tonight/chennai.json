@@ -1,0 +1,135 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.worldweatherattribution.org/chennai-floods-december-2015/",
+   "find": [
+    "October through December",
+    "northeast monsoon"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://science.nasa.gov/earth/earth-observatory/water-shortages-in-india-145242/",
+   "find": [
+    "northeast monsoon",
+    "weakest"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.worldweatherattribution.org/chennai-floods-december-2015/",
+   "find": [
+    "286 mm",
+    "494 mm",
+    "three million",
+    "3 billion"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://science.nasa.gov/earth/earth-observatory/water-shortages-in-india-145242/",
+   "find": [
+    "0.2 percent",
+    "June 21",
+    "200 days",
+    "Puzhal"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.worldweatherattribution.org/chennai-floods-december-2015/",
+   "find": [
+    "one in 600 to 2500",
+    "No effect of human-induced",
+    "overwhelmed"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.worldweatherattribution.org/chennai-floods-december-2015/",
+   "find": [
+    "wind shear",
+    "cyclones",
+    "Bay of Bengal"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.iiap.res.in/about-us/history/",
+   "find": [
+    "William Petrie",
+    "1786",
+    "1792",
+    "three-inch"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.iiap.res.in/about-us/history/",
+   "find": [
+    "April 10, 1802",
+    "baseline",
+    "longitude"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.iiap.res.in/about-us/history/",
+   "find": [
+    "August 18, 1868",
+    "Masulipatam",
+    "helium",
+    "yellow line"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.iiap.res.in/about-us/history/",
+   "find": [
+    "1861",
+    "1891",
+    "Sylvia",
+    "Camilla"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.iiap.res.in/about-us/history/",
+   "find": [
+    "Raghunathachary",
+    "1867",
+    "Reticuli"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.thenewsminute.com/article/why-chennai-turtle-walk-matters-175171",
+   "find": [
+    "Neelankarai",
+    "Kalaignar",
+    "January",
+    "Besant Nagar"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.downtoearth.org.in/blog/guindy-national-park-from-colonial-game-reserve-to-the-green-lungs-of-chennai-77725",
+   "find": [
+    "270.57",
+    "1978",
+    "blackbuck",
+    "Willingdon"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://wlwchennai.tn.gov.in/Vedanthangal_Birds_Sanctuary.html",
+   "find": [
+    "40000",
+    "manure-rich",
+    "monsoon"
+   ]
+  }
+ ]
+}

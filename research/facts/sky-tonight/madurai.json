@@ -1,0 +1,128 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.downtoearth.org.in/environment/a-tiger-reserve-declared-this-year-can-rejuvenate-vaigai-india-s-heritage-river-77165",
+   "find": [
+    "northeast monsoon",
+    "Megamalai",
+    "80 per cent"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.downtoearth.org.in/environment/a-tiger-reserve-declared-this-year-can-rejuvenate-vaigai-india-s-heritage-river-77165",
+   "find": [
+    "1876-77",
+    "200,000",
+    "1895",
+    "Mullaiyar"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.downtoearth.org.in/environment/a-tiger-reserve-declared-this-year-can-rejuvenate-vaigai-india-s-heritage-river-77165",
+   "find": [
+    "February 8, 2021",
+    "Srivilliputhur-Megamalai",
+    "catchment"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.downtoearth.org.in/environment/a-tiger-reserve-declared-this-year-can-rejuvenate-vaigai-india-s-heritage-river-77165",
+   "find": [
+    "300 before Common Era",
+    "258 kilometres",
+    "Pamban",
+    "200,000 hectares"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.downtoearth.org.in/environment/a-tiger-reserve-declared-this-year-can-rejuvenate-vaigai-india-s-heritage-river-77165",
+   "find": [
+    "80 per cent",
+    "20 per cent",
+    "Periyar dam"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.thenewsminute.com/tamil-nadu/water-crisis-hits-jasmine-farmers-madurai-many-give-cultivation-105258",
+   "find": [
+    "22 days",
+    "8 to 9 days",
+    "December and January"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.thenewsminute.com/tamil-nadu/water-crisis-hits-jasmine-farmers-madurai-many-give-cultivation-105258",
+   "find": [
+    "80 to 100 kilograms",
+    "20-30 kilos",
+    "every hour"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://intachmadurai.org/madurai-teppakulam/",
+   "find": [
+    "underground Channels",
+    "granite",
+    "Thaipusam"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://kso.iiap.res.in/new/history",
+   "find": [
+    "Lord Kelvin",
+    "dust free",
+    "April 1, 1899",
+    "1904"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.indiawaterportal.org/drinking-water/story-dhanushkodi-cyclone-hit-town-where-reality-coexists-myths-mysteries-and-miracles",
+   "find": [
+    "1964",
+    "steam engine",
+    "31 kilometres",
+    "Talaimannar"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.dtnext.in/amp/story/news/tamilnadu/excavations-at-keeladi-reveals-existence-of-presangam-era",
+   "find": [
+    "580 BC",
+    "300 BC",
+    "2 km",
+    "Sivaganga"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://indiaenvironmentportal.org.in/news-clippings/a-new-tiger-reserve-proposed-in-srivilliputhur",
+   "find": [
+    "Grizzled Giant Squirrel",
+    "Virudhunagar",
+    "Periyar",
+    "Nilgiri Tahr"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://telanganatoday.com/sc-upholds-validity-of-tamil-nadu-law-allowing-bull-taming-sport-jallikattu",
+   "find": [
+    "five-judge",
+    "Pongal",
+    "bullock-cart",
+    "18 May 2023"
+   ]
+  }
+ ]
+}

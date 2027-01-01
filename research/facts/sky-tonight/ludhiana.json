@@ -1,0 +1,124 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://www.outlookindia.com/national/punjab-floods-is-2025-a-repeat-of-the-1988-catastrophe",
+   "find": [
+    "9,000",
+    "2,500",
+    "3.4 million",
+    "600"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://india.mongabay.com/2025/09/lives-homes-and-crops-lost-as-punjab-faces-the-worst-flood-in-decades/",
+   "find": [
+    "1,900",
+    "51",
+    "400,000",
+    "Ludhiana"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.tribuneindia.com/news/agricultural-development-in-punjab-showcases-paus-role-545201",
+   "find": [
+    "Kalyan Sona",
+    "Athwal",
+    "PR-106",
+    "Venezuela"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.tribuneindia.com/news/agricultural-development-in-punjab-showcases-paus-role-545201",
+   "find": [
+    "912",
+    "222",
+    "four times",
+    "research stations"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://agris.fao.org/search/en/records/68d2a23ab3b40a20d6187086",
+   "find": [
+    "Ludhiana",
+    "western disturbance",
+    "March",
+    "wheat"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://science.nasa.gov/earth/earth-observatory/stubble-burning-in-punjab-india-86982",
+   "find": [
+    "20 percent",
+    "10 percent",
+    "wheat",
+    "November"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://science.nasa.gov/earth/earth-observatory/stubble-burning-in-punjab-india-86982",
+   "find": [
+    "1980s",
+    "combine",
+    "three weeks",
+    "mid-October"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://fazilka.nic.in/tourist-place/black-buck-sanctuary-abohar/",
+   "find": [
+    "18,650",
+    "13 Bishnoi villages",
+    "Bishnois",
+    "4000"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.tribuneindia.com/news/ludhiana/when-guru-nanak-stopped-the-fury-of-sutlej",
+   "find": [
+    "Koh",
+    "Buddha",
+    "slower speed",
+    "Nawab"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://india.mongabay.com/2020/07/the-indus-dolphin-is-struggling-in-india-thriving-in-pakistan/",
+   "find": [
+    "2007",
+    "five",
+    "5 and 11",
+    "1,816"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://leap.unep.org/en/countries/in/national-legislation/punjab-preservation-subsoil-water-act-2009",
+   "find": [
+    "Subsoil Water",
+    "10th Day of May",
+    "transplant paddy",
+    "notified"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.downtoearth.org.in/wildlife-biodiversity/angel-of-the-beas",
+   "find": [
+    "2018",
+    "Conservation Reserve",
+    "Dolphin Mitras",
+    "Schedule I"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+"claims": [
+{
+"for": "climate",
+"url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/5125",
+"find": [
+"Palghat Gap",
+"30 km",
+"rainfall"
+]
+},
+{
+"for": "history 1",
+"url": "https://www.dtnext.in/tamilnadu/2023/05/01/a-contentious-issue-between-two-states",
+"find": [
+"1929",
+"gravity",
+"early 19th century"
+]
+},
+{
+"for": "history 2",
+"url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/5125",
+"find": [
+"RAMACHANDRAN",
+"1972",
+"30 km"
+]
+},
+{
+"for": "history 2",
+"url": "https://www.dtnext.in/tamilnadu/2023/05/01/a-contentious-issue-between-two-states",
+"find": [
+"45 feet",
+"49.50",
+"floods in 2018"
+]
+},
+{
+"for": "fact 1",
+"url": "https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/view/5125",
+"find": [
+"30 km wide",
+"twice or thrice",
+"exit of the gap"
+]
+},
+{
+"for": "fact 2",
+"url": "https://scroll.in/article/812450/scroll_in",
+"find": [
+"380 million cubic feet",
+"900 AD",
+"eight lakes"
+]
+},
+{
+"for": "fact 3",
+"url": "https://www.indiantextilemagazine.in/what-transformed-coimbatore-into-the-manchester-of-south-india/",
+"find": [
+"1888",
+"Robert Stanes",
+"Nilgiris"
+]
+},
+{
+"for": "fact 4",
+"url": "https://www.covaipost.com/coimbatore/coimbatore-stands-tall-as-manchester-of-south-india/",
+"find": [
+"humid conditions",
+"natural weather",
+"Selvaraju"
+]
+},
+{
+"for": "fact 5",
+"url": "https://india.mongabay.com/2018/01/let-the-jumbos-pass-avoiding-elephant-and-human-deaths-around-coimbatore/",
+"find": [
+"250-300",
+"650-700",
+"694"
+]
+},
+{
+"for": "fact 6",
+"url": "https://india.mongabay.com/2018/01/let-the-jumbos-pass-avoiding-elephant-and-human-deaths-around-coimbatore/",
+"find": [
+"11 elephants",
+"Kanjikode",
+"four elephants"
+]
+},
+{
+"for": "fact 7",
+"url": "https://wii.gov.in/sacon",
+"find": [
+"1990",
+"Kalampalayam",
+"strategic location"
+]
+},
+{
+"for": "fact 8",
+"url": "https://india.mongabay.com/2018/07/once-in-a-blue-bloom-keralas-famed-neelakurinji-set-for-rare-mass-bloom/",
+"find": [
+"once in 12 years",
+"3000 hectares",
+"October"
+]
+},
+{
+"for": "fact 9",
+"url": "https://india.mongabay.com/2019/09/vanishing-forests-drive-lion-tailed-macaques-to-search-for-food-in-peoples-homes/",
+"find": [
+"fruit-eaters",
+"1970s",
+"November to March"
+]
+},
+{
+"for": "fact 10",
+"url": "https://india.mongabay.com/2019/09/vanishing-forests-drive-lion-tailed-macaques-to-search-for-food-in-peoples-homes/",
+"find": [
+"3000 to 4000",
+"small pockets",
+"Anamalai"
+]
+}
+]
+}

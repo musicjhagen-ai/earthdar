@@ -1,0 +1,104 @@
+{
+ "headline": "Chennai's sky tonight, and what the sea does to the view",
+ "about": "Chennai faces the Bay of Bengal, and the sea decides a lot about the sky you get. The card on this page gives this evening's sunset time, the length of full darkness, the Moon's phase and the planets in view. Under it, a map rates each place from 0 to 100 for stargazing. Clear air and a dim Moon raise the rating, and NOAA's forecast model supplies the weather.\n\nThe best nights are in the first quarter of the year. Average cloud cover is 29 percent in February, 30 percent in March and 36 percent in January, which makes Chennai a good place to set up a telescope in winter. Cloud then builds to 83 percent in July, and it is still at 61 to 63 percent during the wet weeks of October and November. Clear spells do come in between, so the score is worth checking even in those months.\n\nNear the coast the air holds moisture, and a thin haze can sit low over the land on a night that looks clear on the map. Forecast squares are also large, and a shower at the edge of one can drift across the city in an hour. If you are planning a trip to watch something special, look at the map again on the same afternoon.",
+ "sections": [
+  {
+   "title": "Chennai's climate",
+   "text": "Chennai is warm in every month. Highs run from about 85°F (29.4°C) in December and January to about 99°F (37.3°C) in May, and even the coolest nights stay near 71°F (21.5°C). Nights in May and June hold at about 82°F (28°C).\n\nThe rain has an unusual calendar. The main rainy season runs from October through December during the northeast monsoon, and those three months bring about 62 percent of the year's roughly 54 inches (1,377 mm). November is the wettest month at about 15 inches (374 mm). The cloud follows a different pattern. It is thickest in July, at 83 percent, even though July brings only about 4 inches (102 mm) of rain, and it is thinnest from February to March.",
+   "table": {
+    "city": "chennai",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "On December 1, 2015, a day of relentless rain hit Chennai. Gauges across the region measured an average of 11.3 inches (286 mm) in 24 hours, with the highest reaching 19.5 inches (494 mm), the heaviest one-day rainfall in more than a century. More than three million people lost basic services, and damage was estimated at $3 billion.\n\nFour years later the city had the opposite problem. By June 2019 Chennai had gone nearly 200 days without rain, after one of its weakest northeast monsoons in 2018. NASA reported that the city's four main reservoirs were at 0.2 percent of capacity on June 21, and satellite pictures show Puzhal Lake, the main rain-fed reservoir, dried out."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Chennai",
+  "items": [
+   [
+    "A day like December 1, 2015 comes less than once in 600 years.",
+    "A World Weather Attribution study put the yearly chance of 19.5 inches (494 mm) of rain in a day at one in 600 to one in 2,500 in the current climate. The team found no effect of human-caused climate change on that one day, and said the rain would have overwhelmed flood defenses in any city."
+   ],
+   [
+    "The sea sets up the northeast monsoon's storms.",
+    "From October to December, warm water in the Bay of Bengal and weak changes in wind speed with height make conditions ideal for cyclones and tropical storms that come ashore on the southeastern coast of India."
+   ],
+   [
+    "Chennai's Madras Observatory began in 1786 with one official's own instruments.",
+    "A member of the Madras Government, William Petrie, owned two 3-inch telescopes, two astronomical clocks and a transit instrument, and they became the core of the observatory. The East India Company had the building finished by 1792."
+   ],
+   [
+    "The survey that measured India started from Chennai's longitude.",
+    "The Great Trigonometrical Survey began at Madras on April 10, 1802 with a baseline measurement tied to the observatory's longitude. That longitude became the starting meridian for the longitudes in the Indian survey."
+   ],
+   [
+    "Chennai's observers saw helium's yellow line in 1868.",
+    "Teams at the eclipse of August 18 saw a bright yellow line near the sodium lines in the Sun's glow, from an element then unknown. It was later called helium. The astronomer N. R. Pogson watched from Masulipatam for the Madras Observatory."
+   ],
+   [
+    "Pogson found asteroids and variable stars at the Madras Observatory.",
+    "N. R. Pogson was the government astronomer from 1861 until his death in 1891. With a new 8-inch Cooke telescope he was first to spot the asteroids Asia, Sappho, Sylvia, Camilla and Vera, along with several stars that change in brightness."
+   ],
+   [
+    "An Indian astronomer in Chennai found a variable star in 1867.",
+    "C. Raghunathachary noticed that R Reticuli changes in brightness. The Indian Institute of Astrophysics calls it perhaps the first astronomical discovery by an Indian in recent history."
+   ],
+   [
+    "Olive ridley turtles nest on Chennai's city beaches.",
+    "From January to April, Forest Department staff walk the shore from Neelankarai to the Kalaignar Memorial each morning, and volunteers patrol at night. They collect the eggs and keep them in a hatchery at Besant Nagar until the hatchlings can be released."
+   ],
+   [
+    "Chennai has a national park in the middle of the city.",
+    "Guindy National Park covers about 669 acres (270.57 hectares) and was declared in 1978. Down To Earth calls it one of the few national parks inside a city, and its flagship animal is the blackbuck, which Lord Willingdon introduced in 1924."
+   ],
+   [
+    "Vedanthangal fills with more than 40,000 birds in a good monsoon year.",
+    "Tamil Nadu's forest department says more than 20 species gather on the lake. Villagers have protected the heronry for centuries, and their fields gain from the manure-rich water of the lake."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Chennai floods, December 2015",
+   "publisher": "World Weather Attribution",
+   "year": 2015,
+   "url": "https://www.worldweatherattribution.org/chennai-floods-december-2015/"
+  },
+  {
+   "title": "Water Shortages in India",
+   "publisher": "NASA Earth Observatory",
+   "year": 2019,
+   "url": "https://science.nasa.gov/earth/earth-observatory/water-shortages-in-india-145242/"
+  },
+  {
+   "title": "A Brief History of IIA",
+   "publisher": "Indian Institute of Astrophysics",
+   "url": "https://www.iiap.res.in/about-us/history/"
+  },
+  {
+   "title": "Why the Chennai Turtle Walk matters",
+   "publisher": "The News Minute",
+   "year": 2023,
+   "url": "https://www.thenewsminute.com/article/why-chennai-turtle-walk-matters-175171"
+  },
+  {
+   "title": "Guindy National Park: from colonial game reserve to the green lungs of Chennai",
+   "publisher": "Down To Earth",
+   "year": 2021,
+   "url": "https://www.downtoearth.org.in/blog/guindy-national-park-from-colonial-game-reserve-to-the-green-lungs-of-chennai-77725"
+  },
+  {
+   "title": "Vedanthangal Birds Sanctuary",
+   "publisher": "Tamil Nadu Forest Department, Wildlife Warden Chennai",
+   "url": "https://wlwchennai.tn.gov.in/Vedanthangal_Birds_Sanctuary.html"
+  }
+ ]
+}

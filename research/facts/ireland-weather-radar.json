@@ -1,0 +1,121 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://www.met.ie/climate/climate-of-ireland",
+      "find": [
+        "North Atlantic Drift",
+        "170 fronts",
+        "polar front"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://www.met.ie/cms/assets/uploads/2018/10/Ophelia.pdf",
+      "find": [
+        "Ophelia",
+        "191",
+        "Fastnet",
+        "385,000"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.met.ie/cms/assets/uploads/2026/09/EmmaReport2019_Accessible_version.pdf",
+      "find": [
+        "Emma",
+        "70,000",
+        "stratospheric"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://www.irishexaminer.com/breakingnews/discover/d-day-a-mayo-weather-reading-during-world-war-ii-that-changed-history-928529.html",
+      "find": [
+        "Blacksod",
+        "Dunstable",
+        "barometer"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://wmo.int/node/10513",
+      "find": [
+        "Valentia",
+        "Centennial",
+        "Caherciveen"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://www.nationalparks.ie/killarney/nature-conservation",
+      "find": [
+        "Lusitanian",
+        "Saxifraga"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://www.irishtimes.com/news/men-of-iron-1.999001",
+      "find": [
+        "Clonycavan",
+        "Croghan",
+        "acidic"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://www.tcd.ie/news_events/articles/researchers-tag-basking-sharks-to-learn-more-about-irelands-gentle-giants/",
+      "find": [
+        "basking",
+        "plankton",
+        "endangered"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://heritageireland.ie/places-to-visit/ilnacullin-garinish-island",
+      "find": [
+        "Ilnacullin",
+        "micro-climate",
+        "Peto"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://www.burrengeopark.ie/learn-engage/geology-of-the-burren/flora-and-fauna/",
+      "find": [
+        "Mediteranian",
+        "Dryas",
+        "oceanic"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.irishtimes.com/news/days-that-were-wilder-than-these-are-1.143628",
+      "find": [
+        "1839",
+        "4,846",
+        "potato"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://sac.jncc.gov.uk/habitat/H3180/",
+      "find": [
+        "Turloughs",
+        "April",
+        "swallets"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "http://www.irishexaminer.com/lifestyle/features/why-wind-guru-beaufort-had-to-hide-a-stormy-personal-life-261077.html",
+      "find": [
+        "Beaufort",
+        "Navan",
+        "Flower Hill"
+      ]
+    }
+  ]
+}

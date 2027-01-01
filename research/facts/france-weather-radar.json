@@ -1,0 +1,126 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://meteofrance.com/comprendre-climat/france/le-climat-en-france-metropolitaine",
+      "find": [
+        "Brest",
+        "semi-continental",
+        "40 %",
+        "Vosges"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://meteofrance.com/actualites/tempetes-de-1999-retour-sur-un-evenement-exceptionnel",
+      "find": [
+        "92",
+        "198",
+        "Chassiron",
+        "140"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.santepubliquefrance.fr/climat/fortes-chaleurs-canicule/article/la-vague-de-chaleur-daout-2003-que-sest-il-passe",
+      "find": [
+        "14 800",
+        "2003",
+        "60"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://meteofrance.com/meteo-a-z/le-mistral-vent-regional",
+      "find": [
+        "mistral",
+        "Bouches-du-Rhône",
+        "nettoie le ciel"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://www.inventingeurope.eu/story/from-balaclava-to-isobars",
+      "find": [
+        "November 14, 1854",
+        "250 answers",
+        "Verrier"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://cp.copernicus.org/articles/15/1485/2019/",
+      "find": [
+        "1354",
+        "Beaune",
+        "28 September",
+        "13 d"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://meteofrance.com/magazine/meteo-histoire/les-grands-evenements/ete-2019-deux-canicules-exceptionnelles",
+      "find": [
+        "46",
+        "28 juin 2019",
+        "Vérargues"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://www.guinnessworldrecords.com/world-records/greatest-rainfall-24-hours",
+      "find": [
+        "Foc-Foc",
+        "1,825",
+        "Denise"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://vigilance.meteofrance.fr/fr/dangers-meteorologiques-vagues-submersion",
+      "find": [
+        "Xynthia",
+        "1,53",
+        "2 m"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://earthobservatory.nasa.gov/images/7985/etang-du-fangassier-rhone-river-delta",
+      "find": [
+        "Fangassier",
+        "flamingos",
+        "1969",
+        "2007"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.chamonix.net/english/news/mer-de-glace-lost-3-61-metres-depth",
+      "find": [
+        "3.61",
+        "Mer de Glace",
+        "Grenoble"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://showcaves.com/english/fr/subterranea/Societe.html",
+      "find": [
+        "fleurines",
+        "flarina",
+        "ventilation"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://ar5iv.arxiv.org/html/astro-ph/9707201",
+      "find": [
+        "1873",
+        "Sencours",
+        "Nansouty",
+        "Vaussenat"
+      ]
+    }
+  ]
+}

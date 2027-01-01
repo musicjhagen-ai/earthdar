@@ -1,0 +1,130 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://www.dwd.de/DE/leistungen/klimareports/download_report_auflage-4.pdf?__blob=publicationFile&v=2",
+      "find": [
+        "789",
+        "577",
+        "1935",
+        "maritimen"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://www.uni-hamburg.de/newsroom/im-fokus/2022/0216-sturmflut.html",
+      "find": [
+        "1962",
+        "315",
+        "60 Stellen"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.dwd.de/EN/press/press_release/EN/2021/20210730_the_weather_in_germany_in_july_2021_news.html",
+      "find": [
+        "Bernd",
+        "14 July",
+        "162.4"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://www.dwd.de/EN/aboutus/locations/observatories/mohp/mohp.html",
+      "find": [
+        "1781",
+        "oldest",
+        "Hohenpeissenberg"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://www.dwd.de/DE/wetter/thema_des_tages/2015/9/10.html",
+      "find": [
+        "Föhn",
+        "Alpennordseite"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://www.dwd.de/DE/wetter/thema_des_tages/2017/9/30.html",
+      "find": [
+        "330",
+        "1958",
+        "Nebeltage"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://www.dwd.de/DE/wetter/thema_des_tages/2015/2/26.html",
+      "find": [
+        "Silberschlag",
+        "1780"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://earthobservatory.nasa.gov/features/Wegener/wegener_7.php",
+      "find": [
+        "Wegener",
+        "52 hours",
+        "kites",
+        "1906"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://www.nobelprize.org/prizes/physics/2021/press-release/",
+      "find": [
+        "Hasselmann",
+        "fingerprints",
+        "Hamburg"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://www.oekotest.de/essen-trinken/Folgen-des-Klimawandels-Erstmals-kein-Eiswein-in-Deutschland-_11169_1.html",
+      "find": [
+        "Eiswein",
+        "minus sieben",
+        "zweitwärmste"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://wwf.de/themen-projekte/projektregionen/wattenmeer/climate-change-threatens-hallig-islands",
+      "find": [
+        "Hallig",
+        "dwelling mounds",
+        "Land unter"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://dwd.de/DE/presse/pressemitteilungen/DE/2025/20250716_125_jahre_wetterstation_zugspitze_news.html",
+      "find": [
+        "1900",
+        "2 962",
+        "Zugspitze"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://www.spektrum.de/news/hitze-sommer-temperaturrekord-in-lingen-annulliert/1809758",
+      "find": [
+        "Lingen",
+        "42,6",
+        "41,2"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2017/20170111_10jahrekyrill.pdf?__blob=publicationFile&v=3",
+      "find": [
+        "Kyrill",
+        "50 Millionen",
+        "Nachkriegsgeschichte"
+      ]
+    }
+  ]
+}

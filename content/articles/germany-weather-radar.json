@@ -1,0 +1,154 @@
+{
+  "headline": "Rain and snow over Germany, from the North Sea to the Alps",
+  "about": "Germany is one of the few countries where this site can show radar at detail of about 0.6 mile (1 km). This map opens on Germany with the last 2 hours of rain and snow and a 30 minute forecast, which is marked as forecast. Greens are light rain, yellow and orange are heavier, red and purple are very heavy, and snow shows in blues. If you want a sharper look, open Layers, choose HD Radar under Source, and you will see the newest German picture at that finer detail, without the loop.\n\nThe German radars are run by the national weather service, the Deutscher Wetterdienst, and the loop joins them with the radars of nearby countries, so showers are followed as they cross the borders. The forecast takes the motion of the last few pictures and carries it forward. It is best in the first half hour, and a shower that grows or fades quickly will not follow it.\n\nRadar sees rain in the air, and some of that rain dries out before it reaches the ground, so a light echo does not always mean wet streets. Hills and mountains, for example the Black Forest and the Alps, can hide low rain behind them. Summer thunderstorms can change faster than any forecast loop. Check the warnings from the Deutscher Wetterdienst for your area, and follow what local officials tell you when severe weather is near.",
+  "sections": [
+    {
+      "title": "Germany’s climate",
+      "text": "Germany sits between the ocean climate of western Europe and the continental climate of the east. According to the Deutscher Wetterdienst’s national climate report, the Atlantic has the most influence in the northwest, and its effect grows weaker toward the southeast.\n\nFor 1961 to 1990 the country received about 31.1 in (789 mm) of rain in a typical year. The driest region was the northeastern lowland, with about 22.7 in (577 mm) a year. The wettest was the Alps, where the average reached 76.2 in (1,935 mm).\n\nBerlin lies in the drier east and gets about 22.4 in (570 mm) a year. July is its wettest month, with 2.8 in (72 mm). The table shows the year in Berlin.",
+      "table": {
+        "city": "berlin",
+        "cols": [
+          "max",
+          "min",
+          "rain",
+          "sun"
+        ]
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "On the night of February 16 to 17, 1962, a North Sea storm surge broke the dikes of Hamburg at more than 60 places. About one sixth of the city flooded, 315 people died, and thousands lost their homes.\n\nIn July 2021 a low named Bernd brought heavy rain to western Germany. The rain began on July 13 in North Rhine-Westphalia, and on July 14 the German weather service described a once in a century flood between the Cologne Bay and the Eifel. More than 3.9 inches (100 mm) fell in 24 hours, and the highest daily amount was 6.4 inches (162.4 mm) at Wipperfürth-Gardeweg."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about Germany",
+    "items": [
+      [
+        "A mountain observatory south of Munich has measured the weather since 1781.",
+        "Hohenpeißenberg, about 50 miles (80 km) southwest of Munich, is described by the German weather service as the oldest mountain observatory in the world. In 1993 it became a station in the Global Atmosphere Watch network."
+      ],
+      [
+        "The foehn is a warm, dry wind that sweeps down the northern side of the Alps.",
+        "This wind blows down the mountainside and is very gusty, sometimes reaching storm force. On the Alpine north side it can make winter days unusually mild."
+      ],
+      [
+        "The Brocken in the Harz Mountains has fog on more than 300 days a year.",
+        "There were 330 fog days in 1958, leaving only 35 days without fog. In 1780 Johann Silberschlag first observed and described the Brocken specter, an optical effect seen in the fog on that mountain."
+      ],
+      [
+        "German meteorologist Alfred Wegener set a balloon endurance record before he turned to Greenland.",
+        "In 1906 Wegener and his brother Kurt stayed aloft for more than 52 hours. He also used kites and tethered balloons to study the polar atmosphere on a Greenland expedition that year. In 1930 he led 21 others to study the ice cap and its climate."
+      ],
+      [
+        "A Hamburg climate scientist won a Nobel Prize in 2021 for linking weather and climate.",
+        "Klaus Hasselmann of the Max Planck Institute for Meteorology built a model that explains why climate models can be reliable even though weather is chaotic. He also developed methods for finding the fingerprints that appear in the climate record."
+      ],
+      [
+        "Germany made no ice wine in the winter of 2019 to 2020 because it was never cold enough.",
+        "Ice wine needs grapes frozen on the vine at 19.4°F (-7°C) or colder. That winter was the second warmest in Germany since 1881, and no wine region reached the required cold."
+      ],
+      [
+        "Small German islands in the North Sea flood several times a year, and their houses stand on mounds.",
+        "The Halligen have just under 300 residents and about 60,000 breeding shorebirds. Homes sit on dwelling mounds because storm surges regularly cover the land, an event locals call Land unter."
+      ],
+      [
+        "Germany's highest weather station works from a platform only 13 feet (4 m) wide.",
+        "The Zugspitze station, at 9,718 feet (2,962 m), opened on July 19, 1900. Its records run without a break except for a gap of a little over three months at the end of World War II."
+      ],
+      [
+        "Germany took a 108.7°F (42.6°C) reading out of its record books because the site was unreliable.",
+        "On July 25, 2019, the station at Lingen measured 108.7°F (42.6°C), but the German weather service later annulled it because the site gave unrepresentative readings. Duisburg-Baerl and Tönisvorst measured 106.2°F (41.2°C) that day. The record went to those two stations."
+      ],
+      [
+        "Storm Kyrill in January 2007 knocked down more than 50 million trees.",
+        "On January 18, 2007, at least 13 people died in the storm. For the first time in postwar history the national railway stopped all of its traffic."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Nationaler Klimareport",
+      "publisher": "Deutscher Wetterdienst",
+      "year": 2021,
+      "url": "https://www.dwd.de/DE/leistungen/klimareports/download_report_auflage-4.pdf?__blob=publicationFile&v=2"
+    },
+    {
+      "title": "Sturmflut 1962 in Hamburg",
+      "publisher": "Universität Hamburg",
+      "year": 2022,
+      "url": "https://www.uni-hamburg.de/newsroom/im-fokus/2022/0216-sturmflut.html"
+    },
+    {
+      "title": "The weather in Germany in July 2021",
+      "publisher": "Deutscher Wetterdienst",
+      "year": 2021,
+      "url": "https://www.dwd.de/EN/press/press_release/EN/2021/20210730_the_weather_in_germany_in_july_2021_news.html"
+    },
+    {
+      "title": "Meteorological Observatory Hohenpeißenberg",
+      "publisher": "Deutscher Wetterdienst",
+      "year": 2024,
+      "url": "https://www.dwd.de/EN/aboutus/locations/observatories/mohp/mohp.html"
+    },
+    {
+      "title": "Thema des Tages: Föhn",
+      "publisher": "Deutscher Wetterdienst",
+      "year": 2015,
+      "url": "https://www.dwd.de/DE/wetter/thema_des_tages/2015/9/10.html"
+    },
+    {
+      "title": "Thema des Tages: Nebel auf dem Brocken",
+      "publisher": "Deutscher Wetterdienst",
+      "year": 2017,
+      "url": "https://www.dwd.de/DE/wetter/thema_des_tages/2017/9/30.html"
+    },
+    {
+      "title": "Thema des Tages: Brockengespenst",
+      "publisher": "Deutscher Wetterdienst",
+      "year": 2015,
+      "url": "https://www.dwd.de/DE/wetter/thema_des_tages/2015/2/26.html"
+    },
+    {
+      "title": "Alfred Wegener",
+      "publisher": "NASA Earth Observatory",
+      "year": 2000,
+      "url": "https://earthobservatory.nasa.gov/features/Wegener/wegener_7.php"
+    },
+    {
+      "title": "Nobel Prize in Physics 2021 press release",
+      "publisher": "Nobel Prize Outreach",
+      "year": 2021,
+      "url": "https://www.nobelprize.org/prizes/physics/2021/press-release/"
+    },
+    {
+      "title": "Erstmals kein Eiswein in Deutschland",
+      "publisher": "Öko-Test",
+      "year": 2020,
+      "url": "https://www.oekotest.de/essen-trinken/Folgen-des-Klimawandels-Erstmals-kein-Eiswein-in-Deutschland-_11169_1.html"
+    },
+    {
+      "title": "Climate change threatens Hallig islands",
+      "publisher": "WWF Germany",
+      "year": 2022,
+      "url": "https://wwf.de/themen-projekte/projektregionen/wattenmeer/climate-change-threatens-hallig-islands"
+    },
+    {
+      "title": "125 Jahre Wetterstation Zugspitze",
+      "publisher": "Deutscher Wetterdienst",
+      "year": 2025,
+      "url": "https://dwd.de/DE/presse/pressemitteilungen/DE/2025/20250716_125_jahre_wetterstation_zugspitze_news.html"
+    },
+    {
+      "title": "Temperaturrekord in Lingen annulliert",
+      "publisher": "Spektrum der Wissenschaft",
+      "year": 2020,
+      "url": "https://www.spektrum.de/news/hitze-sommer-temperaturrekord-in-lingen-annulliert/1809758"
+    },
+    {
+      "title": "Zehn Jahre Kyrill",
+      "publisher": "Deutscher Wetterdienst",
+      "year": 2017,
+      "url": "https://www.dwd.de/DE/presse/pressemitteilungen/DE/2017/20170111_10jahrekyrill.pdf?__blob=publicationFile&v=3"
+    }
+  ]
+}

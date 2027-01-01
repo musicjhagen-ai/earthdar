@@ -1,0 +1,124 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://www.downtoearth.org.in/urbanisation/lucknows-floods-are-man-made-encroached-river-space-and-blocked-drains-turn-even-moderate-rain-into-flooding",
+   "find": [
+    "1894",
+    "2.13",
+    "234,000",
+    "Chattar Manzil"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.downtoearth.org.in/urbanisation/lucknows-floods-are-man-made-encroached-river-space-and-blocked-drains-turn-even-moderate-rain-into-flooding",
+   "find": [
+    "1960",
+    "125,000",
+    "Sarayan",
+    "Kathina"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://lucknow.me/Tare-wali-Kothi.html",
+   "find": [
+    "1831",
+    "Greenwich",
+    "20 metre",
+    "barometers"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://lucknow.me/Tare-wali-Kothi.html",
+   "find": [
+    "1849",
+    "1857",
+    "1858",
+    "State Bank"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://bsip.res.in/en/bsip_institute_history",
+   "find": [
+    "1946",
+    "April 3, 1949",
+    "10th april 1949",
+    "Nehru"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://thebetterindia.com/56569/india-conserving-gharial-centre-kukrail/amp",
+   "find": [
+    "30-35",
+    "males",
+    "Kukrail",
+    "incubated"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://thebetterindia.com/56569/india-conserving-gharial-centre-kukrail/amp",
+   "find": [
+    "1978",
+    "300",
+    "5,410",
+    "1250"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.downtoearth.org.in/climate-change/climate-change-strikes-north-indias-mango-hub-as-malihabads-orchards-lie-desolate-and-farmers-suffer-from-declining-yields-rising-costs",
+   "find": [
+    "11,500",
+    "34",
+    "Dussehri",
+    "Geographical"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.downtoearth.org.in/climate-change/climate-change-strikes-north-indias-mango-hub-as-malihabads-orchards-lie-desolate-and-farmers-suffer-from-declining-yields-rising-costs",
+   "find": [
+    "paclobutrazol",
+    "January",
+    "November",
+    "cultar"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://india.mongabay.com/2019/01/there-are-sarus-cranes-in-my-paddy-field-changing-community-perceptions-to-conserve-an-endangered-bird/",
+   "find": [
+    "paddy",
+    "151",
+    "40",
+    "vulnerable"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.downtoearth.org.in/urbanisation/lucknows-floods-are-man-made-encroached-river-space-and-blocked-drains-turn-even-moderate-rain-into-flooding",
+   "find": [
+    "185",
+    "35",
+    "70",
+    "lakes"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.downtoearth.org.in/urbanisation/lucknows-floods-are-man-made-encroached-river-space-and-blocked-drains-turn-even-moderate-rain-into-flooding",
+   "find": [
+    "1971",
+    "25,000",
+    "18 relief camps",
+    "Hazratganj"
+   ]
+  }
+ ]
+}

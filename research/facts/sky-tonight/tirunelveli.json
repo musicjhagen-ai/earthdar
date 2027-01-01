@@ -1,0 +1,130 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://india.mongabay.com/2024/01/why-south-tamil-nadu-received-record-breaking-rain-during-the-northeast-monsoon/amp/",
+   "find": [
+    "northeast monsoon",
+    "50.3",
+    "Tirunelveli"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://india.mongabay.com/2024/01/why-south-tamil-nadu-received-record-breaking-rain-during-the-northeast-monsoon/amp/",
+   "find": [
+    "123.9",
+    "146%",
+    "2016 to 2018",
+    "50.3"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://india.mongabay.com/2024/01/why-south-tamil-nadu-received-record-breaking-rain-during-the-northeast-monsoon/amp/",
+   "find": [
+    "December 18, 2023",
+    "Kayalpattinam",
+    "94.6",
+    "90%"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.onmanorama.com/travel/outside-kerala/2018/07/04/kuttalam-waterfalls-season-tamil-nadu.html",
+   "find": [
+    "monsoon arrives in Kerala",
+    "six months",
+    "gentle"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.onmanorama.com/travel/outside-kerala/2018/07/04/kuttalam-waterfalls-season-tamil-nadu.html",
+   "find": [
+    "Peraruvi",
+    "60 m",
+    "potholes"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.indiawaterportal.org/rivers-and-lakes/rivers/tamirabarani-perennial-river-tirunelveli-district-tamilnadu",
+   "find": [
+    "perennial",
+    "Pothigai",
+    "140 kms",
+    "Punnaikayal"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://dstcpr.niser.ac.in/documents/publications/2025/reports/Prospects%20and%20Challenges%20in%20Wind%20Energy.pdf",
+   "find": [
+    "Aralvaimozhi Pass",
+    "Sengottah Pass",
+    "Cumbam Pass",
+    "80 percent"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://dstcpr.niser.ac.in/documents/publications/2025/reports/Prospects%20and%20Challenges%20in%20Wind%20Energy.pdf",
+   "find": [
+    "Muppandal",
+    "6.563",
+    "226",
+    "1980s"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.downtoearth.org.in/environment/there-is-a-desert-in-tamil-nadu-and-the-dunes-are-red-83320",
+   "find": [
+    "Nanguneri",
+    "57 kilometres",
+    "Mahendragiri",
+    "Aralvaimozhi gap"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://ntca.gov.in/assets/uploads/briefnote/kmtr.pdf",
+   "find": [
+    "fourteen rivers",
+    "eleven dams",
+    "three hydroelectric",
+    "1601.542"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://ntca.gov.in/assets/uploads/briefnote/kmtr.pdf",
+   "find": [
+    "448 endemic",
+    "161 fern",
+    "thorny shrub"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://indianforester.co.in/index.php/indianforester/article/view/156847",
+   "find": [
+    "mid- December",
+    "early January",
+    "mid-February",
+    "mid-March"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.deccanherald.com/science/bird-man-koonthakulam-2421916",
+   "find": [
+    "harbingers of good rain",
+    "guano",
+    "Bal Pandian",
+    "3,000"
+   ]
+  }
+ ]
+}

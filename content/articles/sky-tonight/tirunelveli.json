@@ -1,0 +1,117 @@
+{
+ "headline": "Tirunelveli's sky tonight, in a wind and monsoon corner",
+ "about": "Tirunelveli sits in the far south of Tamil Nadu, and its sky is among the cloudiest of the cities in this family. Here you can read when the Sun sets, how long the night stays fully dark, what the Moon looks like and which planets are up. The map beneath gives each place a stargazing score from 0 to 100, which climbs with dry, clear air and a dim Moon. Weather data is from NOAA, and the Sun and Moon positions are worked out in your browser.\n\nNo month here has average cloud cover below 47 percent. The best stretch is February, at 47 percent, followed by March at 50 percent and January at 54 percent. July reaches 83 percent, and the wet weeks of October and November stay at 77 and 78 percent. In a place like this a clear evening is something to watch for, so open the map in the afternoon and again before dark.\n\nThe forecast squares are much larger than the city, so a patch of cloud can sit over the town while the map shows its square as clear. If the score is high and the sky looks hazy, give it an hour before you decide.",
+ "sections": [
+  {
+   "title": "Tirunelveli's climate",
+   "text": "Tirunelveli is warm all year. Highs run from about 87°F (30.3°C) in December to about 99°F (37.5°C) in May, and nights stay near 73°F (22.5°C) in the coolest months and 79°F (26.4°C) in June. About 30 inches (762 mm) of rain falls in a year.\n\nThe rain has a strong pattern. November is the wettest month at about 8.5 inches (217 mm), October follows with about 6.4 inches (161 mm), and together they bring half of the year's rain. The northeast monsoon brings that rain. June and July each get only 0.4 to 0.5 inch (10 to 12 mm), even though cloud cover is high in those months.",
+   "table": {
+    "city": "tirunelveli",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The northeast monsoon here swings between extremes. Rainfall across Tamil Nadu was uncharacteristically low from 2016 to 2018, and then came the floods of 2023. During that monsoon season Tirunelveli district received 48.8 inches (123.9 cm) of rain, which is 146 percent above its seasonal average of 19.8 inches (50.3 cm).\n\nThe peak came on December 18, 2023, when a weather station at Kayalpattinam, in the next district of Thoothukudi, recorded 37.2 inches (94.6 cm) in 24 hours. It was the highest 24-hour rainfall ever seen during the northeast monsoon in Tamil Nadu, and about 90 percent of what the whole district usually receives in a year."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Tirunelveli",
+  "items": [
+   [
+    "The waterfalls at Courtallam come alive when the monsoon reaches Kerala.",
+    "Onmanorama reports that the falls then run for about six months, which is the tourist season. Compared with the falls in Kerala, the ones here are gentle enough that visitors can stand directly under the plunging water."
+   ],
+   [
+    "Courtallam's main waterfall drops in three steps so that it lands softly.",
+    "Peraruvi falls from about 197 feet (60 m), but high up the river slows in huge potholes on its bed. The water overflowing from those potholes is what comes down the three steps."
+   ],
+   [
+    "The Thamirabarani, Tirunelveli's river, flows all year.",
+    "It rises in the Pothigai hills of the Western Ghats and runs nearly 87 miles (140 km) before it reaches the sea at Punnaikayal. India Water Portal calls it a perennial river."
+   ],
+   [
+    "Tamil Nadu makes electricity from the wind through four mountain passes.",
+    "They are the Aralvaimozhi, Sengottai, Cumbum and Palghat passes. The winds are strongest from April to September, and the state generates about 80 percent of its yearly wind energy in those months."
+   ],
+   [
+    "The Aralvaimozhi Pass holds the largest wind installation in Asia.",
+    "Windmills at Muppandal, at the southern tip of the peninsula, began turning in the 1980s. The pass has a mean wind speed of about 15 mph (6.6 meters per second) and a wind power density of 226 watts per square meter."
+   ],
+   [
+    "Monsoon wind carried the red sand of the Tiruchendur dunes from Tirunelveli district.",
+    "The wind loses its moisture behind the Mahendragiri hill and the Aralvaimozhi gap and turns dry. It then strikes the red loam near Nanguneri, about 35 miles (57 km) away, and carries it east until the sea breeze stops it."
+   ],
+   [
+    "Fourteen rivers begin in the Kalakad Mundanthurai Tiger Reserve.",
+    "They feed many tanks in the plains below the reserve, and there are eleven dams in and around the forest, with three hydroelectric stations. The reserve covers about 620 square miles (1,600 square kilometers) of the Western Ghats."
+   ],
+   [
+    "The reserve has 448 endemic flowering plants.",
+    "The vegetation ranges from thorny shrub jungle to lush evergreen forest. Researchers have also counted 161 species of fern in the reserve."
+   ],
+   [
+    "Painted storks at Koonthankulam build nests right after the monsoon.",
+    "A 2018 and 2019 survey found that nest-building begins in mid-December and eggs are laid in early January. Most chicks hatch by mid-February and are flying by mid-March."
+   ],
+   [
+    "Koonthankulam villagers believe water birds bring good rain.",
+    "A naturalist writing in 2011 said villagers have long protected the nesting birds, thinking them harbingers of good rain and valuing their droppings as fertilizer. The village's conservationist, Bal Pandian, said about 3,000 birds nest there at peak season."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Why south Tamil Nadu received record-breaking rain during the northeast monsoon",
+   "publisher": "Mongabay India",
+   "year": 2024,
+   "url": "https://india.mongabay.com/2024/01/why-south-tamil-nadu-received-record-breaking-rain-during-the-northeast-monsoon/amp/"
+  },
+  {
+   "title": "Prospects and Challenges in Wind Energy: The Case of Aralvaimozhi Wind Farm",
+   "publisher": "DST Centre for Policy Research, NISER",
+   "year": 2025,
+   "url": "https://dstcpr.niser.ac.in/documents/publications/2025/reports/Prospects%20and%20Challenges%20in%20Wind%20Energy.pdf"
+  },
+  {
+   "title": "There is a desert in Tamil Nadu and the dunes are red",
+   "publisher": "Down To Earth",
+   "year": 2022,
+   "url": "https://www.downtoearth.org.in/environment/there-is-a-desert-in-tamil-nadu-and-the-dunes-are-red-83320"
+  },
+  {
+   "title": "Kalakad Mundanthurai Tiger Reserve",
+   "publisher": "National Tiger Conservation Authority",
+   "url": "https://ntca.gov.in/assets/uploads/briefnote/kmtr.pdf"
+  },
+  {
+   "title": "Nesting Ecology of the Painted Stork at Koonthankulam Birds Sanctuary, Tirunelveli, Tamil Nadu",
+   "publisher": "Indian Forester",
+   "year": 2021,
+   "url": "https://indianforester.co.in/index.php/indianforester/article/view/156847"
+  },
+  {
+   "title": "Bird man of Koonthakulam",
+   "publisher": "Deccan Herald",
+   "year": 2011,
+   "url": "https://www.deccanherald.com/science/bird-man-koonthakulam-2421916"
+  },
+  {
+   "title": "Time to head to Kuttalam and splash waterfalls",
+   "publisher": "Onmanorama",
+   "year": 2018,
+   "url": "https://www.onmanorama.com/travel/outside-kerala/2018/07/04/kuttalam-waterfalls-season-tamil-nadu.html"
+  },
+  {
+   "title": "Tamirabarani, the perennial river in Tirunelveli district of Tamilnadu",
+   "publisher": "India Water Portal",
+   "year": 2011,
+   "url": "https://www.indiawaterportal.org/rivers-and-lakes/rivers/tamirabarani-perennial-river-tirunelveli-district-tamilnadu"
+  }
+ ]
+}

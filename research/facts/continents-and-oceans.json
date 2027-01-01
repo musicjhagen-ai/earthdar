@@ -132,6 +132,15 @@
     "30 days",
     "Namib"
    ]
+  },
+  {
+   "for": "history",
+   "url": "https://wmo.int/media/press-release/wmo-confirms-verification-of-new-continental-european-temperature-record",
+   "find": [
+    "48.0",
+    "10 July 1977",
+    "Athens"
+   ]
   }
  ]
 }

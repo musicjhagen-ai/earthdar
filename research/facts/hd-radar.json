@@ -1,0 +1,163 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/",
+   "find": [
+    "southern plains",
+    "early june",
+    "gulf coast",
+    "northern plains",
+    "june or july",
+    "4-9 p.m."
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv",
+   "find": [
+    "1950-10-01",
+    "1950-10-09",
+    "1991-05"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.nssl.noaa.gov/about/history/",
+   "find": [
+    "1962",
+    "WSR-57",
+    "Norman",
+    "1971",
+    "Doppler"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.nssl.noaa.gov/about/history/",
+   "find": [
+    "May 24",
+    "Tornado Vortex Signature",
+    "nationwide network",
+    "Union City"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://birdcast.info/about/faq/",
+   "find": [
+    "most bird migration occurs at night",
+    "radar",
+    "remove weather",
+    "bird density"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.mprnews.org/story/2010/06/02/mayfly-hatch-visible-on-doppler-radar",
+   "find": [
+    "May 29, 2010",
+    "La Crosse",
+    "Mississippi",
+    "10-20 minutes",
+    "mayflies",
+    "reflected the radar beam"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://weather.com/science/news/radar-weird-things-butterfly-migration",
+   "find": [
+    "painted lady",
+    "Boulder",
+    "70-mile",
+    "birds",
+    "photo reports"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.kut.org/science/2017-08-17/is-that-some-weird-storm-on-the-radar-nope-its-bats",
+   "find": [
+    "Bracken",
+    "15 million",
+    "San Antonio",
+    "radar"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.nssl.noaa.gov/about/history/",
+   "find": [
+    "1985",
+    "horizontally and vertically",
+    "dual-polarization"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/detection/",
+   "find": [
+    "dual-polarization",
+    "leaves",
+    "insulation",
+    "debris",
+    "night"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nssl.noaa.gov/about/history/",
+   "find": [
+    "1981",
+    "1984",
+    "TOTO",
+    "unsuccessful"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.weather.gov/iln/birds",
+   "find": [
+    "roost rings",
+    "purple martins",
+    "doughnut",
+    "sunrise",
+    "insects",
+    "forage"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://histru.bournemouth.ac.uk/Oral_History/Talking_About_Technology/radar_research/the_daventry_demonstration.html",
+   "find": [
+    "26th February, 1935",
+    "Wilkins",
+    "Heyford",
+    "Daventry",
+    "6000 ft",
+    "1000 ft",
+    "blips"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.mcgill.ca/meteo/about/history",
+   "find": [
+    "Project Stormy Weather",
+    "1945",
+    "Stewart Marshall",
+    "unbroken history of radar meteorology"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.canada.ca/en/environment-climate-change/services/weather-general-tools-resources/radar-overview.html",
+   "find": [
+    "32 sites",
+    "thunderstorms",
+    "most of the population"
+   ]
+  }
+ ]
+}

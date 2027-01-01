@@ -1,0 +1,136 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://india.mongabay.com/2020/11/hyderabad-floods-highlight-the-need-for-a-disaster-mitigation-and-climate-resilience-plan/",
+   "find": [
+    "September",
+    "October",
+    "monsoon"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://telanganatoday.com/hyderabads-1908-musi-flood-how-a-disaster-transformed-the-city",
+   "find": [
+    "September 26",
+    "16 feet",
+    "Visvesvaraya",
+    "50,000"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://india.mongabay.com/2020/11/hyderabad-floods-highlight-the-need-for-a-disaster-mitigation-and-climate-resilience-plan/",
+   "find": [
+    "29.8",
+    "Cyberabad",
+    "33 lives"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://telanganatoday.com/hyderabads-1908-musi-flood-how-a-disaster-transformed-the-city",
+   "find": [
+    "150 people",
+    "tamarind tree",
+    "Amjad Hyderabadi",
+    "Qayamat-e-Soghra"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://telanganatoday.com/hyderabads-1908-musi-flood-how-a-disaster-transformed-the-city",
+   "find": [
+    "City Improvement Board",
+    "1912",
+    "Osman Sagar",
+    "Himayat Sagar"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.deccanchronicle.com/science/science/260317/when-nasa-took-data-from-nizamia-observatory.html",
+   "find": [
+    "Zafar",
+    "Grubb",
+    "Cooke",
+    "two observatories"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.deccanchronicle.com/science/science/260317/when-nasa-took-data-from-nizamia-observatory.html",
+   "find": [
+    "Carte-Du-Ciel",
+    "18 different observatories",
+    "12 volumes",
+    "1,260"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.deccanchronicle.com/science/science/260317/when-nasa-took-data-from-nizamia-observatory.html",
+   "find": [
+    "light pollution",
+    "Begu",
+    "seismograph",
+    "rainfall"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://science.thewire.in/the-sciences/every-rock-tells-a-story/",
+   "find": [
+    "2.5 billion",
+    "continental crust",
+    "granitic"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://science.thewire.in/the-sciences/every-rock-tells-a-story/",
+   "find": [
+    "weathering",
+    "spheroidal",
+    "perched"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.deccanchronicle.com/nation/current-affairs/051116/telangana-notifies-ameenpur-lake-as-bio-heritage.html",
+   "find": [
+    "Ameenpur",
+    "Biological Diversity Act",
+    "first"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://vikalpsangam.org/article/fauna-returns-to-ameenpur-lake/",
+   "find": [
+    "222",
+    "41 butterfly",
+    "250 plant"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://india.mongabay.com/2020/11/hyderabad-floods-highlight-the-need-for-a-disaster-mitigation-and-climate-resilience-plan/",
+   "find": [
+    "35.5",
+    "Nizamabad",
+    "1983"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://india.mongabay.com/2020/11/hyderabad-floods-highlight-the-need-for-a-disaster-mitigation-and-climate-resilience-plan/",
+   "find": [
+    "Karumuri Ashok",
+    "20- 25",
+    "Land Use Land Cover"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "headline": "Wind measured right now, and the named winds of the world",
+ "about": "This map shows the wind that weather stations are measuring right now, and it updates about every ten minutes. Each station is drawn as a barb, a short line that points toward the place the wind is coming from. You can read the speed in kilometers per hour, miles per hour, knots or meters per second, and you can add gusts, which are the short bursts stronger than the steady wind.\n\nStation winds are measured in a standard way so that one place can be compared with another. The instrument stands 33 feet (10 meters) above open ground, and anything tall is supposed to be at least ten times its own height away. The reported speed is an average over two to ten minutes.\n\nA station can still be misleading. Buildings and hills disturb the air, so a station in a sheltered valley can read far lower than the wind a short distance away. Most readings come from airports, buoys and national networks, so remote mountains and much of the open ocean have far fewer. If a warning for high wind is in force where you are, please follow your local weather service.",
+ "sections": [
+  {
+   "title": "Winds of the world",
+   "text": "Wind is air moving from higher pressure toward lower pressure, and places near mountains and coasts often give their own winds a name. The Met Office keeps a list of a dozen of the best known, and the table shows six of them with where and when they blow.\n\nA number of the world's warm, dry winds come from the foehn effect. Moist air is pushed up one side of a mountain, where it cools and drops its rain or snow, and then it sinks down the far side warmer and drier than before. Its names include the chinook, or snow eater, of the Rocky Mountains and the zonda of the Andes.",
+   "table": {
+    "head": [
+     "Wind",
+     "Where",
+     "When",
+     "What it is"
+    ],
+    "rows": [
+     [
+      "Bora",
+      "Adriatic coast",
+      "Winter, spring",
+      "Cold"
+     ],
+     [
+      "Berg",
+      "South Africa, Namibia",
+      "Winter",
+      "Warm"
+     ],
+     [
+      "Haboob",
+      "Sudan",
+      "May to September",
+      "Dust storm"
+     ],
+     [
+      "Khamsin",
+      "Egypt",
+      "April to June",
+      "Hot, dusty"
+     ],
+     [
+      "Levant",
+      "Strait of Gibraltar",
+      "June to October",
+      "Humid"
+     ],
+     [
+      "Etesian",
+      "Aegean Sea",
+      "May to September",
+      "Northerly"
+     ]
+    ],
+    "note": "Places and seasons as listed by the Met Office."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "In 1805 Britain's Admiral Sir Francis Beaufort made a scale from 0 to 12 that let sailors estimate the wind from what it was doing to the sea. Force 12 is a hurricane, a wind of 64 knots (74 mph, 119 km/h) or more, and the scale is still used in marine forecasts today.\n\nMeasuring the wind with an instrument came next. After the great storm of 1839 was written into the weather log at Armagh Observatory, its third director, Romney Robinson, invented the cup anemometer. A photograph taken in 1888 shows one of these instruments on the observatory roof."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about the wind",
+  "items": [
+   [
+    "West Africa has a wind that people call the doctor.",
+    "The harmattan blows dry and fairly cool out of the northeast, which brings relief from the damp tropical heat. It also carries so much desert dust that the haze can make river travel difficult."
+   ],
+   [
+    "The mistral gets its name from the Latin for master wind.",
+    "It blows out of the northwest or north along the Mediterranean coast of France, and it is known for how often it comes, how strong it is and how cold and dry it feels. It is strongest around the Rhône delta."
+   ],
+   [
+    "The scirocco changes its character as it crosses the sea.",
+    "Near North Africa it is hot, dry and dusty. By the time it reaches Europe it has picked up moisture and often brings low, flat cloud. Libya calls it the ghibli and Tunisia calls it the chili."
+   ],
+   [
+    "Britain has a named wind with a roll of cloud that stays in place.",
+    "The Met Office calls the helm wind the only named wind in the UK. It hits the slopes of Cross Fell in Cumbria, and a long roll of cloud called the helm bar sits almost still beside it."
+   ],
+   [
+    "A dust devil once injured people at a county fairground in Arizona.",
+    "In September 2000 one formed at the Coconino County fairgrounds with winds estimated at up to 75 mph (121 km/h), damaging property. Dust devils rise up from hot ground instead of coming down from clouds, and they fade within a few minutes."
+   ],
+   [
+    "A wind burst can last only two to five minutes.",
+    "A microburst is a column of cooled air rushing out of a storm over an area less than 2.5 miles (4 km) wide. Even so, it can produce damaging winds of up to 168 mph (270 km/h)."
+   ],
+   [
+    "Saharan dust can land on Britain.",
+    "Strong winds lift sand high above the desert, and when upper winds blow north the dust can travel thousands of miles. It reaches the ground when rain washes it out of the sky, which happens in the UK several times a year."
+   ],
+   [
+    "In 1856 William Ferrel was the first to explain the westerly winds of the middle latitudes.",
+    "Before him, George Hadley had proposed in 1735 that air circulates between the equator and the poles. Ferrel showed that the winds of the middle latitudes follow a pattern of their own, which is why we see storms travel from west to east."
+   ],
+   [
+    "The word monsoon comes from an Arabic word for season.",
+    "Mausim means season, and a monsoon climate has a dramatic seasonal change in wind direction that brings a big change in rainfall. Many monsoon places get more than 5 feet (1.5 m) of rain a year."
+   ],
+   [
+    "Santa Ana winds are behind most of California's major wildfires.",
+    "Warm, dry air blowing at high speed helps a fire start and spread, and that is what the Santa Ana brings. In October 2003, 12 fires burned about 1,160 square miles (300,000 hectares), and caused more than $1 billion in damage."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Winds of the world",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/wind-names"
+  },
+  {
+   "title": "Foehn effect",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect"
+  },
+  {
+   "title": "Beaufort wind force scale",
+   "publisher": "Met Office",
+   "url": "https://www.metoffice.gov.uk/weather/guides/coast-and-sea/beaufort-scale"
+  },
+  {
+   "title": "Beaufort wind scale",
+   "publisher": "NOAA National Weather Service, Miami",
+   "url": "https://www.weather.gov/mfl/beaufort"
+  },
+  {
+   "title": "Recording observations for over 100 years",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/recording-observations-for-over-100-years"
+  },
+  {
+   "title": "Guide to Instruments and Methods of Observation, Part I, Chapter 1",
+   "publisher": "World Meteorological Organization",
+   "year": 2018,
+   "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_1_en_MR_clean.pdf"
+  },
+  {
+   "title": "The helm wind",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/helm-wind"
+  },
+  {
+   "title": "Willy willy, also known as a dust devil",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/willy-willy"
+  },
+  {
+   "title": "Hazard: damaging wind",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/wind_damage"
+  },
+  {
+   "title": "What is Saharan dust?",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/saharan-dust"
+  },
+  {
+   "title": "Global atmospheric circulations",
+   "publisher": "NOAA National Weather Service, JetStream",
+   "url": "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations"
+  },
+  {
+   "title": "Monsoons",
+   "publisher": "Met Office",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/monsoons"
+  },
+  {
+   "title": "Dust devils in northern Arizona",
+   "publisher": "NOAA National Weather Service, Flagstaff",
+   "url": "https://www.weather.gov/fgz/DustDevil"
+  }
+ ]
+}

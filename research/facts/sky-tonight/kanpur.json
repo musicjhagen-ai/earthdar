@@ -1,0 +1,124 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://www.oneindia.com/2013/07/13/ganga-flowing-close-to-danger-mark-govt-on-high-alert-1258797.html",
+   "find": [
+    "113.54",
+    "114",
+    "20,000",
+    "80 boats"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.oneindia.com/india/delhi-s-1-28-crore-cloud-seeding-trial-fizzles-out-but-officials-call-it-a-win-for-science-7901059.html",
+   "find": [
+    "16",
+    "silver iodide",
+    "15-20",
+    "moisture"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://e360.yale.edu/features/origins-of-north-indias-air-pollution",
+   "find": [
+    "Tripathi",
+    "fog",
+    "droplets",
+    "tentative"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://e360.yale.edu/features/origins-of-north-indias-air-pollution",
+   "find": [
+    "Himalayas",
+    "plume",
+    "boundary layer",
+    "valley"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.iitk.ac.in/new/study-published-on-delhi-pollution",
+   "find": [
+    "Nature Geoscience",
+    "nanoparticle",
+    "biomass",
+    "2019"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://bharatnotes.com/resources/key-terms/loo-hot-wind--05-climate-and-monsoon/",
+   "find": [
+    "Indo-Gangetic",
+    "45-50",
+    "aam panna",
+    "buttermilk"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.iahr.org/library/info?pid=32178",
+   "find": [
+    "1950",
+    "left bank",
+    "pilot channel",
+    "ghats"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://kanpurnagar.nic.in/tourist-place/jagannath-mandir-behta/",
+   "find": [
+    "driping",
+    "seven days",
+    "11th century",
+    "Kanpur district"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://inditales.com/bithoor-ganga-ghat-brahma-valmiki/",
+   "find": [
+    "Dhruv Tara",
+    "polestar",
+    "Dhruv Teela",
+    "Utpalaranya"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.aboutamazon.in/news/small-business/the-journey-from-floral-waste-to-fragrant-incense-sticks",
+   "find": [
+    "70+",
+    "4.7 tonnes",
+    "12 tonnes",
+    "Kanpur"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/lucknow/nawabganj-bird-sanctuary",
+   "find": [
+    "5,000",
+    "250",
+    "Siberia",
+    "Unnao"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/lucknow/nawabganj-bird-sanctuary",
+   "find": [
+    "224.6",
+    "1984",
+    "Sharda Canal",
+    "Sarus Crane"
+   ]
+  }
+ ]
+}

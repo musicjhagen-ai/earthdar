@@ -1,0 +1,205 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/",
+   "find": [
+    "moisture",
+    "rising unstable air",
+    "16 million",
+    "2,000 thunderstorms",
+    "spring and summer",
+    "afternoon"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.livescience.com/54666-most-lightning-prone-place-in-the-world.html",
+   "find": [
+    "Lake Maracaibo",
+    "300 nights",
+    "603",
+    "233",
+    "Kabare",
+    "531",
+    "205",
+    "mountains"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://wmo.int/media/news/wmo-certifies-megaflash-lightning-record-usa",
+   "find": [
+    "829",
+    "22 October 2017",
+    "17.102",
+    "18 June 2020",
+    "Zimbabwe",
+    "Dronka",
+    "469"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.fi.edu/en/benjamin-franklin/kite-key-experiment",
+   "find": [
+    "June afternoon in 1752",
+    "Philadelphia",
+    "lightning rod"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://physicstoday.aip.org/features/sprites-elves-and-glow-discharge-tubes",
+   "find": [
+    "1920s",
+    "Scottish physicist",
+    "Wilson",
+    "predicted",
+    "brief flashes",
+    "above large thunderstorms",
+    "Minnesota",
+    "1989"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://svs.gsfc.nasa.gov/11059/",
+   "find": [
+    "nearly 100 years",
+    "pilots",
+    "discounted",
+    "1989",
+    "sprites"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC23391/",
+   "find": [
+    "SKYFLASH",
+    "University of Minnesota",
+    "video image",
+    "flash above a thunderstorm"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/",
+   "find": [
+    "50,000 degrees Fahrenheit",
+    "25 miles",
+    "explode"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.guinnessworldrecords.com/news/2023/1/incredible-story-of-man-who-survived-being-struck-by-lightning-seven-times-733932",
+   "find": [
+    "Roy C. Sullivan",
+    "seven times",
+    "April 1942",
+    "Shenandoah National Park",
+    "June 1977",
+    "record"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/",
+   "find": [
+    "graupel",
+    "debate",
+    "negative charge",
+    "positive charge"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://rmets.org/metmatters/catatumbo-everlasting-lightning",
+   "find": [
+    "Catatumbo",
+    "Lake Maracaibo",
+    "1.2 million",
+    "same place night after night",
+    "navigational aid"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://eos.org/articles/some-tropical-trees-benefit-from-lightning-strikes",
+   "find": [
+    "D. oleifera",
+    "tonka bean",
+    "Barro Colorado Island",
+    "five times",
+    "300-year",
+    "lianas"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nps.gov/yell/learn/nature/forests.htm",
+   "find": [
+    "serotiny",
+    "cones open",
+    "charred area",
+    "forest fire"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nps.gov/yell/learn/nature/fire.htm",
+   "find": [
+    "lightning may ignite dozens of forest fires",
+    "single summer"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.nps.gov/articles/grsa-fulgurites.htm",
+   "find": [
+    "fulgurites",
+    "Great Sand Dunes",
+    "vaporizing",
+    "melting",
+    "dark glass",
+    "fulgur",
+    "Latin word for lightning"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://health.vic.gov.au/environmental-health/epidemic-thunderstorm-asthma-program",
+   "find": [
+    "21 November 2016",
+    "world’s largest epidemic thunderstorm asthma",
+    "30 hours",
+    "672%",
+    "10 deaths"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.weather.gov/abr/vivianhailstone",
+   "find": [
+    "8.0 inches",
+    "1.9375 pounds",
+    "7.0 inches",
+    "Aurora",
+    "1.67 pounds",
+    "Coffeyville"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.weather.gov/safety/lightning-struck",
+   "find": [
+    "ground current",
+    "large farm animals",
+    "body-span",
+    "livestock"
+   ]
+  }
+ ]
+}

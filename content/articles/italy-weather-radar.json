@@ -1,0 +1,172 @@
+{
+  "headline": "Rain and snow over Italy, from the Alps to Sicily",
+  "about": "Italy is long and narrow, with the Alps across the north, the Apennines down the middle and the sea on three sides, and that shape decides how showers move across this map. It opens on Italy and replays the past 2 hours of rain and snow, then continues with a 30 minute forecast that carries a forecast label. Rain starts out green and turns yellow, orange, red and purple as it gets heavier, while snow is painted blue.\n\nThe pictures come from Italy's national weather radars, joined with the radars of neighboring countries in a European composite called OPERA. Play the loop and follow one shower to see its direction and speed. The forecast continues that motion for 30 minutes, so it is most useful for the next short stretch, such as whether a storm will reach you before you get home.\n\nMountains are the main limit. A radar beam travels in a straight line, and the Alps and Apennines can block it, so the valleys behind a ridge may look emptier than they are. Out over the sea the beam rises higher above the waves with distance, and it can miss low rain. Storms in summer can grow or fade faster than the forecast expects. For official alerts, follow Italy's Civil Protection Department and your regional weather agency, and do what local officials advise.",
+  "sections": [
+    {
+      "title": "Italy’s climate",
+      "text": "Italy’s climate varies more than its size suggests. ISPRA, the Italian environmental agency, publishes climate normals, and for 1961 to 1990 the average yearly temperature ranged from 20.8°F (-6.2°C) at Pian Ros in the Aosta valley to 66.6°F (19.2°C) at Lampedusa, an island in the far south.\n\nThe coldest places are in the western and central Alps, and temperatures are very even across the Po plain. Rain varies just as widely. More than 79 in (2,000 mm) falls in the Alpine parts of Friuli Venezia Giulia, the Apuan Alps, eastern Liguria and the Val d’Ossola.\n\nAlong the Apennines a typical year brings 47 to 71 in (1,200 to 1,800 mm). Southern Sicily, Puglia and southern Sardinia get only 16 to 24 in (400 to 600 mm). The table compares three cities.",
+      "table": {
+        "head": [
+          "City",
+          "Jan low",
+          "Jul high",
+          "Rain a year",
+          "July rain"
+        ],
+        "rows": [
+          [
+            "Milan",
+            "31°F (-0.4°C)",
+            "87°F (30.7°C)",
+            "28.4 in (722 mm)",
+            "1.7 in (44 mm)"
+          ],
+          [
+            "Rome",
+            "36°F (2.4°C)",
+            "92°F (33.1°C)",
+            "36.2 in (920 mm)",
+            "1.6 in (41 mm)"
+          ],
+          [
+            "Naples",
+            "38°F (3.4°C)",
+            "87°F (30.6°C)",
+            "33.8 in (858 mm)",
+            "0.7 in (18 mm)"
+          ]
+        ],
+        "note": "Averages for 1991 to 2020 from the World Meteorological Organization climate normals. Rome is measured at Guidonia, 14 miles (22 km) away, and Naples at Grazzanise, 17 miles (28 km) away."
+      }
+    },
+    {
+      "title": "Weather history",
+      "text": "At 2:30 in the morning on November 4, 1966, the Arno river overflowed at Nave a Rovezzano and flooded Florence. The Gavinana quarter lay under more than 16 feet (5 m) of water. By 7 a.m. the center of the city had more than 3 feet (1 m).\n\nIn 2022 northern Italy went through a long drought. The European Commission’s Joint Research Centre reported that almost no rain or snow had fallen since December, and that the winter was 3.8°F (2.1°C) warmer than usual.\n\nBy June the Po River was at a record low. The European Space Agency compared satellite pictures of the riverbed near Piacenza in 2020 and 2022, and many areas had gone more than 110 days without rain. The Po Valley produces about 40% of the food of Italy."
+    }
+  ],
+  "facts": {
+    "title": "10 weather facts about Italy",
+    "items": [
+      [
+        "A station in Sicily measured Europe’s highest temperature on record, 119.8°F (48.8°C).",
+        "An automated station at Syracuse recorded it on August 11, 2021. The World Meteorological Organization verified it in January 2024 as the new continental record, replacing 118.4°F (48.0°C) in Athens in 1977."
+      ],
+      [
+        "In 2019 a long wind from the southeast pushed the Adriatic Sea into Venice.",
+        "A strong sirocco blew for many hours along the Adriatic, and Venice sits at the top end of that long sea. After a storm the basin keeps rocking for days in waves called seiches, so the timing of the tide and the rocking decides how bad a flood becomes. On November 12, 2019, the water covered about 85% of the town."
+      ],
+      [
+        "A fountain that would not pump water led to the barometer.",
+        "Galileo had been asked by the Medici why fountain pumps could not raise water above 32 feet (9.8 m). After he died, his student Evangelista Torricelli took up the puzzle, and in 1644 he announced that mercury in an upside-down tube stood at about 30 inches (76 cm), held up by the weight of the air."
+      ],
+      [
+        "The bora is a cold wind that pours down onto Trieste with gusts above 80 mph (130 km/h).",
+        "Italian forecasters describe it as the most violent and turbulent wind in Italy. Cold air slides down from the Carso plateau onto the Gulf of Trieste, most often from autumn to early spring."
+      ],
+      [
+        "Lake Garda has two winds that arrive on a daily schedule.",
+        "The Pelér blows from the north in the morning, and the Ora blows from the south in the afternoon. The lake also tempers heat and cold, giving the shore a sub-Mediterranean climate called the Benaco climate."
+      ],
+      [
+        "Italy’s largest glacier shed a huge block of ice in July 2022 after a record warm day.",
+        "On July 3, 2022, part of the Marmolada glacier in the Dolomites collapsed and raced down the slope, killing hikers. A day earlier the summit had recorded a record 50°F (10°C), after a heat wave lasting through May and June and a dry winter."
+      ],
+      [
+        "A village in the Apennines is famous for the flowering of its lentil fields.",
+        "Castelluccio di Norcia sits above the largest karst plain in Italy, a basin in limestone country. Its lentil fields bloom in June and July, a sight that the Italian heritage trust FAI says is found nowhere else in the world."
+      ],
+      [
+        "Mount Etna’s lava has carved more than 200 caves, and locals have used them as cold cellars.",
+        "Some of the caves also served as sacred burial places. Its lower slopes, shaped by people, hold terraced vineyards and groves of apple, chestnut and hazelnut trees."
+      ],
+      [
+        "November is the wettest month in nearly all of Italy, and July is the driest.",
+        "The exception is the central and eastern Alps, where summer storms bring rain. ISPRA notes that rain there is convective, which means it comes from heated air rising."
+      ],
+      [
+        "A wind from Trieste’s bora country reaches Lake Garda under another name.",
+        "Lake Garda has many winds with local names. The Ander blows from the north, and the Vinessa arrives from the east and is considered an extension of the bora of Trieste."
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "title": "Valori climatici normali in Italia",
+      "publisher": "ISPRA",
+      "year": 2014,
+      "url": "https://www.isprambiente.gov.it/files/pubblicazioni/SA_55_14_Valori_climatici_normali.pdf"
+    },
+    {
+      "title": "The 1966 flood, damage to art in Florence",
+      "publisher": "Uffizi Galleries",
+      "year": 2021,
+      "url": "https://www.uffizi.it/en/artworks/1966-flood-damages-to-art-in-florence"
+    },
+    {
+      "title": "Ongoing drought in northern Italy",
+      "publisher": "European Commission Joint Research Centre",
+      "year": 2022,
+      "url": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/ongoing-drought-northern-italy-threatens-agriculture-yields-and-energy-production-commission-studies-2022-04-08_en"
+    },
+    {
+      "title": "Po River dries up",
+      "publisher": "European Space Agency",
+      "year": 2022,
+      "url": "https://www.esa.int/ESA_Multimedia/Images/2022/06/Po_River_dries_up"
+    },
+    {
+      "title": "WMO confirms new continental European temperature record",
+      "publisher": "World Meteorological Organization",
+      "year": 2024,
+      "url": "https://wmo.int/media/press-release/wmo-confirms-verification-of-new-continental-european-temperature-record"
+    },
+    {
+      "title": "The 2019 flooding of Venice",
+      "publisher": "Oceanography",
+      "year": 2020,
+      "url": "https://tos.org/oceanography/article/the-2019-flooding-of-venice-and-its-implications-for-future-predictions"
+    },
+    {
+      "title": "Evangelista Torricelli",
+      "publisher": "Linda Hall Library",
+      "year": 2021,
+      "url": "https://www.lindahall.org/about/news/scientist-of-the-day/evangelista-torricelli"
+    },
+    {
+      "title": "La bora, origine del vento più violento del Mediterraneo",
+      "publisher": "ilMeteo.net",
+      "year": 2020,
+      "url": "https://www.ilmeteo.net/notizie/scienza/la-bora-origine-del-vento-piu-violento-del-mediterraneo.html"
+    },
+    {
+      "title": "Climate and winds of Lake Garda",
+      "publisher": "Visit Garda",
+      "year": 2024,
+      "url": "https://www.visitgarda.com/en/climate-wind-lake-arda/"
+    },
+    {
+      "title": "Marmolada glacier collapse in Italy kills seven",
+      "publisher": "BBC News",
+      "year": 2022,
+      "url": "https://www.bbc.com/news/world-europe-62029780"
+    },
+    {
+      "title": "Italy: rescue workers search for survivors of glacier collapse",
+      "publisher": "Deutsche Welle",
+      "year": 2022,
+      "url": "https://www.dw.com/en/italy-rescue-workers-search-for-survivors-of-glacier-collapse/a-62350664"
+    },
+    {
+      "title": "Castelluccio di Norcia",
+      "publisher": "FAI, Fondo per l’Ambiente Italiano",
+      "year": 2024,
+      "url": "https://fondoambiente.it/luoghi/castelluccio-di-norcia?ldc"
+    },
+    {
+      "title": "Etna, Italy",
+      "publisher": "National Geographic",
+      "year": 2020,
+      "url": "https://www.nationalgeographic.com/travel/article/etna-italy"
+    }
+  ]
+}

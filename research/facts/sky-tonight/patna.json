@@ -1,0 +1,124 @@
+{
+ "claims": [
+  {
+   "for": "history 1",
+   "url": "https://www.aljazeera.com/amp/news/2016/8/21/indias-patna-now-on-alert-for-ganges-flooding",
+   "find": [
+    "50.28",
+    "50.27",
+    "1994",
+    "Gandhi Ghat"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://indiawaterportal.org/articles/understanding-floods-north-bihar-background-and-causes",
+   "find": [
+    "18th of august 2008",
+    "Kusaha",
+    "100 years",
+    "Nepal"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/",
+   "find": [
+    "476",
+    "Kusumapura",
+    "499",
+    "reflected"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/",
+   "find": [
+    "Rahu",
+    "eclipses",
+    "365",
+    "12 minutes"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.incredibleindia.gov.in/en/bihar/patna/gol-ghar",
+   "find": [
+    "1770",
+    "140,000",
+    "145 steps",
+    "29 metres"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://indiawaterportal.org/articles/understanding-floods-north-bihar-background-and-causes",
+   "find": [
+    "160",
+    "3430",
+    "1952",
+    "2002"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://indiawaterportal.org/articles/understanding-floods-north-bihar-background-and-causes",
+   "find": [
+    "Ghaghra",
+    "Bhutahi",
+    "Mahananda",
+    "16.5"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.downtoearth.org.in/news/wildlife-biodiversity/dolphin-population-declines-in-india-s-only-dolphin-sanctuary-61192",
+   "find": [
+    "60 km",
+    "1991",
+    "Bhagalpur",
+    "only"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.downtoearth.org.in/news/wildlife-biodiversity/dolphin-population-declines-in-india-s-only-dolphin-sanctuary-61192",
+   "find": [
+    "129",
+    "207",
+    "154",
+    "2017"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://india.mongabay.com/2024/05/population-rise-a-bittersweet-win-for-greater-adjutant-storks-as-poison-enters-their-diet/",
+   "find": [
+    "78",
+    "600",
+    "Kadwa Diara",
+    "Cambodia"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/",
+   "find": [
+    "3.1416",
+    "62832",
+    "20000",
+    "accurate"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://india.mongabay.com/2025/04/a-billion-dollar-market-rooted-in-muddy-ponds-and-manual-labour/amp/",
+   "find": [
+    "knee-deep",
+    "Darbhanga",
+    "90",
+    "Euryale"
+   ]
+  }
+ ]
+}

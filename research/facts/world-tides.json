@@ -1,0 +1,211 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://oceanservice.noaa.gov/facts/springtide.html",
+   "find": [
+    "twice each lunar month",
+    "season",
+    "neap"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html",
+   "find": [
+    "1 meter or less",
+    "continental margins",
+    "funnel-shaped"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+   "find": [
+    "two high tides and two low tides",
+    "diurnal"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.tidetime.org/highest-tidal-ranges.htm",
+   "find": [
+    "38.4",
+    "11.7",
+    "Ungava",
+    "32 ft",
+    "Avonmouth",
+    "31.5",
+    "Rio Gallegos",
+    "29 ft",
+    "Granville",
+    "28.2",
+    "Derby",
+    "22 ft",
+    "Mediterranean",
+    "average tidal"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://oceanservice.noaa.gov/facts/highesttide.html",
+   "find": [
+    "constriction",
+    "continents",
+    "top 50"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides10_oldmeasure.html",
+   "find": [
+    "June 30, 1854",
+    "Presidio"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://tide-and-time.uk/node/11",
+   "find": [
+    "9 October 1943",
+    "most urgent",
+    "Position Z",
+    "hourly height predictions",
+    "1 April 1944",
+    "5, 6, and 7 June",
+    "late-rising moon",
+    "first light",
+    "bad weather"
+   ]
+  },
+  {
+   "for": "history 3",
+   "url": "https://tethys.pnnl.gov/project-sites/la-rance-tidal-barrage",
+   "find": [
+    "November 26, 1966",
+    "first tidal power station",
+    "Brittany",
+    "240 MW"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://tidesandcurrents.noaa.gov/predmach.html",
+   "find": [
+    "William Thomson",
+    "Lord Kelvin",
+    "1873",
+    "British Association"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html",
+   "find": [
+    "24 hours and 50 minutes",
+    "catch up",
+    "lunar day"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html",
+   "find": [
+    "High - pressure",
+    "low-pressure"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+   "find": [
+    "Gulf of Mexico",
+    "one high and one low",
+    "diurnal"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://wildlife.ca.gov/Fishing/Ocean/Grunion",
+   "find": [
+    "four consecutive nights",
+    "full and new moons",
+    "highest tides",
+    "10 days"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://dnrec.delaware.gov/fish-wildlife/education-outreach/dupont-nature-center/horseshoe-crabs-and-shorebirds",
+   "find": [
+    "red knot",
+    "double their body weight",
+    "new and full moon",
+    "May"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://physicsworld.com/a/chasing-the-silver-dragon-the-physics-of-tidal-bores/",
+   "find": [
+    "Qiantang",
+    "100,000",
+    "10 km/h",
+    "20 km/h",
+    "20 minutes",
+    "thin white line",
+    "September 2014"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.nationalgeographic.com/science/article/tidal-bores-qiantang-china-rivers-environment-spd",
+   "find": [
+    "October 6",
+    "hundred thousand",
+    "Qiantang",
+    "tidal bore"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://regional.chinadaily.com.cn/ezhejiang/2016-08/16/c_55892.htm",
+   "find": [
+    "3.5m",
+    "Qiantang",
+    "tidal bore"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://nordnorge.com/en/artikkel/saltstraumen-is-the-worlds-strongest-tidal-current/",
+   "find": [
+    "Saltstraumen",
+    "Bodø",
+    "255 m",
+    "knots"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://physicstoday.aip.org/features/the-tide-predictions-for-d-day",
+   "find": [
+    "1940",
+    "Sea Lion",
+    "high water occurs near dawn",
+    "September",
+    "banned the publication"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://noc.ac.uk/news/d-day-starting-point-modern-uk-oceanography",
+   "find": [
+    "Doodson-Légé",
+    "Roberts-Légé",
+    "Tide and Time",
+    "Liverpool"
+   ]
+  }
+ ]
+}

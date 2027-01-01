@@ -1,0 +1,133 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.thenewsminute.com/karnataka/why-bengaluru-s-weather-so-crazy-good-we-decode-meteorology-33242",
+   "find": [
+    "3000ft",
+    "both the monsoons",
+    "October"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://onmanorama.com/news/kerala/2025/01/31/2024-rain-bengaluru-kozhikode-broke-centuries-records.html",
+   "find": [
+    "101.6",
+    "1891",
+    "111.1"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://india.mongabay.com/2022/09/bengaluru-floods/",
+   "find": [
+    "131.6",
+    "134",
+    "Marathahalli"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.thenewsminute.com/karnataka/why-bengaluru-s-weather-so-crazy-good-we-decode-meteorology-33242",
+   "find": [
+    "cyclones",
+    "Chennai",
+    "perception"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://newsable.asianetnews.com/gallery/karnataka-news/bengaluru-records-hottest-july-day-112-years-weak-monsoon-pushes-temperatures-higher-1iy3kxo",
+   "find": [
+    "33.6",
+    "1914",
+    "1926"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://india.mongabay.com/2022/09/bengaluru-floods/",
+   "find": [
+    "260",
+    "1940s",
+    "400 lakes"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://india.mongabay.com/2022/09/bengaluru-floods/",
+   "find": [
+    "kaluve",
+    "Arkavathi",
+    "Shimsha"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://india.mongabay.com/2022/09/bengaluru-floods/",
+   "find": [
+    "Bellandur",
+    "foam",
+    "1400"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.iiap.res.in/about-us/overview/",
+   "find": [
+    "2.34",
+    "Kavalur",
+    "Vainu Bappu Telescope"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.iiap.res.in/about-us/history/",
+   "find": [
+    "1968",
+    "102cm",
+    "1971"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.iisc.ac.in/?p=16314",
+   "find": [
+    "argentea",
+    "400 acre",
+    "Cubbon Park"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fan-ancient-rock-beneath-bengaluru-3826925",
+   "find": [
+    "3.4-billion-year-old",
+    "Archean",
+    "Peninsular Gneiss",
+    "earliest crust"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.deccanherald.com/content/207899/come-rain-shine.html",
+   "find": [
+    "Francis Buchanan",
+    "May 11, 1800",
+    "cypress",
+    "apple and peach"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.thenewsminute.com/article/story-bengaluru-s-first-streetlight-which-lit-city-115-years-ago-130120",
+   "find": [
+    "Shivanasamudra",
+    "1902",
+    "150 km",
+    "kerosene"
+   ]
+  }
+ ]
+}

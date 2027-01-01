@@ -1,0 +1,177 @@
+{
+ "claims": [
+  {
+   "for": "about",
+   "url": "https://old.wmo.int/extranet/pages/prog/www/IMOP/publications/CIMO-Guide/Prelim_2018_ed/8_I_1_en_MR_clean.pdf",
+   "find": [
+    "1.25",
+    "2 m",
+    "screen"
+   ]
+  },
+  {
+   "for": "about",
+   "url": "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/weather-stations",
+   "find": [
+    "level ground",
+    "grass cover",
+    "frost hollows",
+    "building warmth"
+   ]
+  },
+  {
+   "for": "about",
+   "url": "https://wmo.int/news/media-centre/weather-related-disasters-increase-over-past-50-years-causing-more-damage-fewer-deaths",
+   "find": [
+    "africa",
+    "latin america",
+    "observing networks"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_TMAX.csv",
+   "find": [
+    "phoenix",
+    "changi",
+    "sydney"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/data-composite-primary-parameters/wmo_normals_9120_TMIN.csv",
+   "find": [
+    "phoenix",
+    "london",
+    "edmonton"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.noaa.gov/jetstream/global/climate-zones",
+   "find": [
+    "64°f",
+    "50°f",
+    "polar",
+    "tropical"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/recording-observations-for-over-100-years",
+   "find": [
+    "1790",
+    "1794",
+    "stevenson screen",
+    "1865",
+    "2018"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://weather.metoffice.gov.uk/learn-about/how-forecasts-are-made/observations/recording-observations-for-over-100-years",
+   "find": [
+    "9am",
+    "automatic weather station",
+    "2018"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.noaa.gov/jetstream/synoptic/heat-index",
+   "find": [
+    "95°f",
+    "dhahran",
+    "july 8, 2003",
+    "178°f"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/wind/foehn-effect",
+   "find": [
+    "1972",
+    "montana",
+    "-48",
+    "24 hour"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.noaa.gov/jetstream/synoptic/wind-chill",
+   "find": [
+    "7%",
+    "head",
+    "myth"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.nationalgeographic.org/encyclopedia/thermometer/",
+   "find": [
+    "mercury",
+    "-38.83",
+    "ethanol"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.bas.ac.uk/about/antarctica/wildlife/plants-and-fungi/",
+   "find": [
+    "emperor",
+    "9 weeks",
+    "incubates"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.bas.ac.uk/about/antarctica/wildlife/plants-and-fungi/",
+   "find": [
+    "glycoproteins",
+    "icefish",
+    "red blood cells"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.bas.ac.uk/about/antarctica/wildlife/plants-and-fungi/",
+   "find": [
+    "hair grass",
+    "pearlwort",
+    "lichens",
+    "less than 1%"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.noaa.gov/jetstream/ocean/sea-breeze",
+   "find": [
+    "500-650 feet",
+    "top few inches",
+    "soil"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.noaa.gov/jetstream/synoptic/heat-index",
+   "find": [
+    "95°f",
+    "98°f",
+    "sweating",
+    "evaporation"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.irishtimes.com/news/stevenson-s-passion-for-wind-and-waves-1.1116962",
+   "find": [
+    "thomas",
+    "robert",
+    "1864",
+    "white",
+    "louvred",
+    "lighthouse"
+   ]
+  }
+ ]
+}

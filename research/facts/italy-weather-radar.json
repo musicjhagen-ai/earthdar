@@ -1,0 +1,141 @@
+{
+  "claims": [
+    {
+      "for": "climate",
+      "url": "https://www.isprambiente.gov.it/files/pubblicazioni/SA_55_14_Valori_climatici_normali.pdf",
+      "find": [
+        "Pian Ros",
+        "Lampedusa",
+        "Montemaggiore",
+        "Pantelleria"
+      ]
+    },
+    {
+      "for": "history 1",
+      "url": "https://www.uffizi.it/en/artworks/1966-flood-damages-to-art-in-florence",
+      "find": [
+        "Arno",
+        "Gavinana",
+        "4 November"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/ongoing-drought-northern-italy-threatens-agriculture-yields-and-energy-production-commission-studies-2022-04-08_en",
+      "find": [
+        "65%",
+        "2.1",
+        "Po"
+      ]
+    },
+    {
+      "for": "history 2",
+      "url": "https://www.esa.int/ESA_Multimedia/Images/2022/06/Po_River_dries_up",
+      "find": [
+        "Piacenza",
+        "Sentinel-2",
+        "110 days"
+      ]
+    },
+    {
+      "for": "fact 1",
+      "url": "https://wmo.int/media/press-release/wmo-confirms-verification-of-new-continental-european-temperature-record",
+      "find": [
+        "48.8",
+        "Syracuse",
+        "Sicily"
+      ]
+    },
+    {
+      "for": "fact 2",
+      "url": "https://tos.org/oceanography/article/the-2019-flooding-of-venice-and-its-implications-for-future-predictions",
+      "find": [
+        "sirocco",
+        "seiches",
+        "85%"
+      ]
+    },
+    {
+      "for": "fact 3",
+      "url": "https://www.lindahall.org/about/news/scientist-of-the-day/evangelista-torricelli",
+      "find": [
+        "Torricelli",
+        "barometer",
+        "1644",
+        "Medici"
+      ]
+    },
+    {
+      "for": "fact 4",
+      "url": "https://www.ilmeteo.net/notizie/scienza/la-bora-origine-del-vento-piu-violento-del-mediterraneo.html",
+      "find": [
+        "bora",
+        "Carso",
+        "catabatico",
+        "130 km/h"
+      ]
+    },
+    {
+      "for": "fact 5",
+      "url": "https://www.visitgarda.com/en/climate-wind-lake-arda/",
+      "find": [
+        "Benaco",
+        "zero-thermal",
+        "ora"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://www.dw.com/en/italy-rescue-workers-search-for-survivors-of-glacier-collapse/a-62350664",
+      "find": [
+        "Marmolada",
+        "10 degrees",
+        "record-high"
+      ]
+    },
+    {
+      "for": "fact 6",
+      "url": "https://www.bbc.com/news/world-europe-62029780",
+      "find": [
+        "Marmolada",
+        "serac"
+      ]
+    },
+    {
+      "for": "fact 7",
+      "url": "https://fondoambiente.it/luoghi/castelluccio-di-norcia?ldc",
+      "find": [
+        "lenticchia",
+        "fioritura",
+        "giugno"
+      ]
+    },
+    {
+      "for": "fact 8",
+      "url": "https://www.nationalgeographic.com/travel/article/etna-italy",
+      "find": [
+        "caves",
+        "cold cellar",
+        "chestnut"
+      ]
+    },
+    {
+      "for": "fact 9",
+      "url": "https://www.isprambiente.gov.it/files/pubblicazioni/SA_55_14_Valori_climatici_normali.pdf",
+      "find": [
+        "novembre",
+        "luglio",
+        "convettiv"
+      ]
+    },
+    {
+      "for": "fact 10",
+      "url": "https://www.visitgarda.com/en/climate-wind-lake-arda/",
+      "find": [
+        "Vinessa",
+        "Ander",
+        "Bora"
+      ]
+    }
+  ]
+}
