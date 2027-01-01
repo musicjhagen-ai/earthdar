@@ -1,0 +1,221 @@
+{
+ "headline": "Rocket launches, and the weather that decides when they happen",
+ "about": "This map shows where the next rockets are due to lift off. Each circle sits on a launch pad, such as the ones at Cape Canaveral, and a list beside the map gives every upcoming launch with its rocket, mission and date. A bar at the bottom counts down to the next one, and clicking a circle or a row opens the details.\n\nThe circles are colored by status. Green means Go, yellow means To Be Confirmed, gray means To Be Determined and red means Hold. A soft glow marks a pad with a launch due within a day, and a bigger circle means more launches are coming from that pad. The list comes from Launch Library 2 and is saved in your browser, so an old copy can appear when the service is busy.\n\nPlease treat every time as a plan. Launch teams choose a target and then change it for weather, hardware checks and other reasons, so a launch can slip by minutes or by days. The dates and times are shown in your own time zone, which means an evening launch at one pad can fall on the next calendar day where you are.",
+ "sections": [
+  {
+   "title": "The climate at launch sites",
+   "text": "Launch sites sit in very different weather. At Kennedy Space Center the summers are warm and wet. The average temperature peaks at 81.2°F (27.3°C) in August, and September is the wettest month, with 7.2 inches (183 mm) of rain. Vandenberg, on the California coast, hardly warms up at all. Its warmest month is September at 64.8°F (18.2°C), and from June through September it gets almost no rain. Most of its rain falls in winter.\n\nStarbase, near the southern tip of Texas, is the hottest of the five, with an average of 87.0°F (30.6°C) in August. Wallops Island in Virginia has a real winter and a real summer, from 37.9°F (3.3°C) in January to 78.2°F (25.7°C) in July, with steady rain all year. Kodiak, Alaska, is the coolest and the wettest of the five, and its heaviest rain comes in autumn and early winter. The table uses the closest official weather station to each site, so the numbers describe the area around a pad rather than the pad itself.",
+   "table": {
+    "head": [
+     "Site",
+     "Warmest month",
+     "Coolest month",
+     "Rain a year"
+    ],
+    "rows": [
+     [
+      "Kennedy Space Center, Florida",
+      "August, 81.2°F (27.3°C)",
+      "January, 60.1°F (15.6°C)",
+      "48.6 in (1,234 mm)"
+     ],
+     [
+      "Vandenberg, California",
+      "September, 64.8°F (18.2°C)",
+      "December, 52.7°F (11.5°C)",
+      "15.4 in (391 mm)"
+     ],
+     [
+      "Starbase, Texas",
+      "August, 87.0°F (30.6°C)",
+      "January, 62.8°F (17.1°C)",
+      "26.8 in (680 mm)"
+     ],
+     [
+      "Wallops Island, Virginia",
+      "July, 78.2°F (25.7°C)",
+      "January, 37.9°F (3.3°C)",
+      "43.3 in (1,099 mm)"
+     ],
+     [
+      "Kodiak, Alaska",
+      "August, 56.5°F (13.6°C)",
+      "January, 31.2°F (-0.4°C)",
+      "78.3 in (1,989 mm)"
+     ]
+    ],
+    "note": "Average daily temperature and rain for 1991 to 2020 from NOAA climate normals. The stations are Titusville 7 E, Lompoc, Brownsville, Wallops Island and Kodiak Airport."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Rocket launches have been changed by weather since the early days. On November 14, 1969, Apollo 12 lifted off from Kennedy Space Center in rain. A bolt of lightning ran from the clouds to the ground 36.5 seconds after liftoff, when the rocket was at about 6,000 feet (1,800 meters), and the Saturn V was struck again at 52 seconds. Flight controller John Aaron found a switch setting that brought the readings back to normal, and the mission went on.\n\nOn January 28, 1986, the air at Pad 39B was 36°F (2°C) when the space shuttle Challenger lifted off. The commission that investigated the accident found that the decision makers had not known that the contractor first advised against launching below 53°F (12°C)."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about rocket launches",
+  "items": [
+   [
+    "Launch teams must wait half an hour after lightning.",
+    "The Artemis I rules say not to launch for 30 minutes after lightning is seen within 10 nautical miles of the flight path, unless certain conditions about clouds and electric fields are met. Rolling the rocket to the pad is also not allowed if the temperature is below 40°F (4°C) or above 95°F (35°C)."
+   ],
+   [
+    "A rocket once set off its own lightning.",
+    "On March 26, 1987, an Atlas Centaur left Cape Canaveral through a rain shower. The long plume of hot exhaust helped trigger a lightning strike that ruined the guidance computer, and the rocket had to be destroyed. The investigation said it should not have launched in that weather."
+   ],
+   [
+    "A radar made of 640 antennas reads the winds high above Florida.",
+    "At Kennedy it reports the wind every five minutes from 6,000 to 62,000 feet (1,800 to 19,000 meters). Weather balloons need about an hour to give the same information, and NASA says the radar once caught a wind change that a balloon had not shown yet."
+   ],
+   [
+    "The Earth's spin gives rockets from French Guiana a free push.",
+    "Europe's spaceport at Kourou is close to the equator, where the ground moves fastest. ESA says this adds about 460 meters per second (about 1,030 mph) to a launcher's speed. France picked Kourou in 1964 from 14 possible sites."
+   ],
+   [
+    "Rocket exhaust can glow in the dark sky before sunrise.",
+    "NASA showed a Falcon 9 plume that rose into sunlight 52 minutes before sunrise, while the photographer on the ground was still in darkness. The glow is mostly water vapor and carbon dioxide, and the display is possible at dawn or dusk."
+   ],
+   [
+    "A moon rocket once waited out a storm on the launch pad.",
+    "In November 2022 the Artemis I rocket stayed on Pad 39B as Nicole passed. NASA said sensors recorded gusts of 82 mph (132 km/h) at 60 feet (18 meters), which was within the rocket's capability."
+   ],
+   [
+    "Launches at Vandenberg avoid the seal nursery season.",
+    "The base tries not to schedule launches during the Pacific harbor seal pupping season, from March 1 through June 30. When a launch does happen in the pupping season, seals are monitored from 72 hours before the launch until 48 hours after it."
+   ],
+   [
+    "The land around Kennedy's pads is a wildlife refuge.",
+    "The U.S. Fish and Wildlife Service created Merritt Island National Wildlife Refuge on August 28, 1963, as the space center was being built. Its main purpose is protecting migratory birds, and it shares the land with NASA's launch complexes."
+   ],
+   [
+    "Baikonur sits on a cold, flat grassland.",
+    "ESA says the cosmodrome has a continental climate, with long, cold winters and hot, dry summers. Sputnik 1 and Yuri Gagarin's flight both lifted off from there."
+   ],
+   [
+    "New Zealand opened a private launch site in wild weather.",
+    "Rocket Lab's Launch Complex 1 on the Mahia Peninsula opened on September 26, 2016, as the world's first private orbital launch site. About 240 people braved wild weather to attend the ceremony."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Monthly climate normals 1991 to 2020, TITUSVILLE 7 E station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00092821.csv"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, LOMPOC station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00045064.csv"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, BROWNSVILLE station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00012919.csv"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, WALLOPS ISLAND FLIGHT FAC station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00093739.csv"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, KODIAK AP station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00025501.csv"
+  },
+  {
+   "title": "Lightning strikes twice",
+   "publisher": "NASA",
+   "year": 2019,
+   "url": "https://science.nasa.gov/resource/lightning-strikes-twice/"
+  },
+  {
+   "title": "Report of the Presidential Commission on the Space Shuttle Challenger Accident, Appendix D",
+   "publisher": "NASA",
+   "year": 1986,
+   "url": "https://www.nasa.gov/history/rogersrep/v1appd.htm"
+  },
+  {
+   "title": "Report of the Presidential Commission on the Space Shuttle Challenger Accident, Chapter V",
+   "publisher": "NASA",
+   "year": 1986,
+   "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm"
+  },
+  {
+   "title": "Artemis I weather criteria",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/missions/artemis/orion/artemis-i-weather-criteria/"
+  },
+  {
+   "title": "Lightning and the Atlas Centaur 67 accident",
+   "publisher": "Space Congress Proceedings, Embry-Riddle Aeronautical University",
+   "year": 1998,
+   "url": "https://commons.erau.edu/space-congress-proceedings/proceedings-1998-35th/april-28-1998/23"
+  },
+  {
+   "title": "More lessons to learn before NASA gets off the ground again",
+   "publisher": "The Christian Science Monitor",
+   "year": 1987,
+   "url": "https://www.csmonitor.com/1987/0526/dbob26.html"
+  },
+  {
+   "title": "Kennedy's wind profiler locked on for Artemis launches",
+   "publisher": "NASA",
+   "year": 2021,
+   "url": "https://www.nasa.gov/missions/artemis/kennedys-wind-profiler-locked-on-for-artemis-launches"
+  },
+  {
+   "title": "Europe's spaceport",
+   "publisher": "European Space Agency",
+   "year": 2004,
+   "url": "https://www.esa.int/Our_Activities/Launchers/Europe_s_Spaceport/Europe_s_Spaceport2"
+  },
+  {
+   "title": "Launch plume: SpaceX jellyfish",
+   "publisher": "NASA Astronomy Picture of the Day",
+   "year": 2026,
+   "url": "https://apod.nasa.gov/apod/ap260319.html"
+  },
+  {
+   "title": "NASA assessing damage to Artemis 1 moon rocket from Tropical Storm Nicole",
+   "publisher": "Space.com",
+   "year": 2022,
+   "url": "https://www.space.com/artemis-1-moon-rocket-nicole-storm-damage-assessment"
+  },
+  {
+   "title": "NASA monitoring Subtropical Storm Nicole, rocket and Orion to remain at Launch Pad 39B",
+   "publisher": "NASA",
+   "year": 2022,
+   "url": "https://www.nasa.gov/blogs/artemis/2022/11/07/nasa-monitoring-subtropical-storm-nicole-space-launch-system-rocket-and-orion-to-remain-at-launch-pad-39b/"
+  },
+  {
+   "title": "Marine mammal monitoring report for launches at Vandenberg, 2020",
+   "publisher": "NOAA Fisheries",
+   "year": 2021,
+   "url": "https://www.fisheries.noaa.gov/s3/2024-01/Vandenberg-2019LOA-MonRep2020-OPR1.pdf"
+  },
+  {
+   "title": "About Merritt Island National Wildlife Refuge",
+   "publisher": "U.S. Fish and Wildlife Service",
+   "url": "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge/about-us"
+  },
+  {
+   "title": "Baikonur Cosmodrome",
+   "publisher": "European Space Agency",
+   "year": 2003,
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome"
+  },
+  {
+   "title": "Potential of Mahia rocket launch site astronomical",
+   "publisher": "Hawke's Bay Today, NZ Herald",
+   "year": 2016,
+   "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/potential-of-mahia-rocket-launch-site-quotastronomicalquot/IIHBVRQKPBQIWV2TUC53GT7VZE"
+  },
+  {
+   "title": "Rocket launch site officially opened in Mahia",
+   "publisher": "Hawke's Bay Today, NZ Herald",
+   "year": 2016,
+   "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/rocket-launch-site-officially-opened/A4XV35OOYTEQWFHT2UR55PJYTY"
+  }
+ ]
+}

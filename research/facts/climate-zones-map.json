@@ -1,0 +1,211 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/pdf/Paper_2006.pdf",
+   "find": [
+    "Equatorial climates",
+    "Warm temperate climates",
+    "Snow climates",
+    "Polar climates",
+    "fully humid"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00021504.csv",
+   "find": [
+    "hilo",
+    "71.2",
+    "76.6",
+    "7.86"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00023183.csv",
+   "find": [
+    "phoenix",
+    "55.8",
+    "95.5",
+    "0.87"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00024233.csv",
+   "find": [
+    "seattle",
+    "42.0",
+    "67.4",
+    "5.78"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00014922.csv",
+   "find": [
+    "minneapolis",
+    "16.2",
+    "74.3",
+    "0.89"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00027502.csv",
+   "find": [
+    "barrow",
+    "-11.9",
+    "41.7",
+    "0.14"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/pdf/Paper_2006.pdf",
+   "find": [
+    "plant physiologist",
+    "1900",
+    "Geiger",
+    "1961",
+    "De Candolle",
+    "1940"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/koeppen.htm",
+   "find": [
+    "1954",
+    "wall map",
+    "1900"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/present.htm",
+   "find": [
+    "1951-2000",
+    "Kottek",
+    "2006"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6207062",
+   "find": [
+    "Hylke",
+    "1-km",
+    "1980-2016",
+    "2071-2100"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.nps.gov/sagu/learn/nature/saguaro.htm",
+   "find": [
+    "Sonoran Desert",
+    "freezing",
+    "main determinate",
+    "heat and rainfall"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://oceanservice.noaa.gov/facts/mangroves.html",
+   "find": [
+    "80 different species",
+    "freezing",
+    "tropical and subtropical",
+    "prop roots"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/applications.htm",
+   "find": [
+    "89%",
+    "77%",
+    "imicola",
+    "obsoletus",
+    "bluetongue"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/alps.htm",
+   "find": [
+    "1730 m",
+    "1880 m",
+    "2120",
+    "2820 m",
+    "timber line"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/shifts.htm",
+   "find": [
+    "2.6 - 3.4 %",
+    "2.2 - 4.7 %",
+    "IPCC",
+    "2100"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/pdf/Paper_2017.pdf",
+   "find": [
+    "Aosta",
+    "Wallis",
+    "rain shadow",
+    "steppe",
+    "2076"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/koeppen.htm",
+   "find": [
+    "sub-arctic",
+    "boreal",
+    "1931",
+    "ice climate",
+    "1918"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/koeppen.htm",
+   "find": [
+    "1884",
+    "hot, moderate and cold periods",
+    "organic world",
+    "1900"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://earthobservatory.nasa.gov/images/152000/south-africas-greater-cape-floristic-region",
+   "find": [
+    "Mediterranean",
+    "fynbos",
+    "proteas",
+    "very little water",
+    "orchids"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://e360.yale.edu/digest/africa-tropical-glaciers-climate-change",
+   "find": [
+    "Mount Kenya",
+    "Kilimanjaro",
+    "Rwenzori",
+    "90 percent",
+    "cloud cover"
+   ]
+  }
+ ]
+}

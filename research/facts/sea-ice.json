@@ -1,0 +1,344 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_01_extent_v4.0.csv",
+   "find": [
+    "14.36",
+    "14.64"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_02_extent_v4.0.csv",
+   "find": [
+    "15.25",
+    "15.46"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_03_extent_v4.0.csv",
+   "find": [
+    "15.42",
+    "15.48"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_04_extent_v4.0.csv",
+   "find": [
+    "14.86",
+    "14.68"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_05_extent_v4.0.csv",
+   "find": [
+    "13.47",
+    "13.22"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_06_extent_v4.0.csv",
+   "find": [
+    "12.11",
+    "12.15"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_07_extent_v4.0.csv",
+   "find": [
+    "9.51",
+    "10.32"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_08_extent_v4.0.csv",
+   "find": [
+    "7.42",
+    "7.93"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_09_extent_v4.0.csv",
+   "find": [
+    "6.47",
+    "7.47"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_10_extent_v4.0.csv",
+   "find": [
+    "8.54",
+    "9.32"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_11_extent_v4.0.csv",
+   "find": [
+    "10.88",
+    "11.38"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv",
+   "find": [
+    "12.95",
+    "13.41"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_01_extent_v4.0.csv",
+   "find": [
+    "5.34",
+    "4.75"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_02_extent_v4.0.csv",
+   "find": [
+    "3.16",
+    "2.84"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_03_extent_v4.0.csv",
+   "find": [
+    "3.81",
+    "3.57"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_04_extent_v4.0.csv",
+   "find": [
+    "7.05",
+    "6.79"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_05_extent_v4.0.csv",
+   "find": [
+    "10.28",
+    "9.92"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_06_extent_v4.0.csv",
+   "find": [
+    "13.07",
+    "12.81"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_07_extent_v4.0.csv",
+   "find": [
+    "15.55",
+    "15.89"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_08_extent_v4.0.csv",
+   "find": [
+    "17.72",
+    "17.73"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_09_extent_v4.0.csv",
+   "find": [
+    "18.31",
+    "18.15"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_10_extent_v4.0.csv",
+   "find": [
+    "17.92",
+    "17.93"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_11_extent_v4.0.csv",
+   "find": [
+    "15.58",
+    "15.90"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_12_extent_v4.0.csv",
+   "find": [
+    "10.19",
+    "10.21"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://nsidc.org/node/31905",
+   "find": [
+    "at least 15 percent",
+    "1978"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://nsidc.org/node/31905",
+   "find": [
+    "October 25, 1978",
+    "Nimbus-7",
+    "SMMR"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-extent-settles-record-seasonal-minimum",
+   "find": [
+    "September 16",
+    "3.41",
+    "1.32"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://earthobservatory.nasa.gov/images/151093/antarctic-sea-ice-reaches-another-record-low",
+   "find": [
+    "February 21, 2023",
+    "1.79",
+    "691,000",
+    "essentially flat"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/",
+   "find": [
+    "New Siberian Islands",
+    "September 22nd",
+    "August 13th 1896",
+    "just over three years",
+    "Nansen"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.geographical.co.uk/science-environment/wreck-of-ernest-shackletons-endurance-found",
+   "find": [
+    "3,008m",
+    "6.4km",
+    "Worsley",
+    "Weddell"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.livescience.com/shackleton-lost-endurance-ship-discovered-antarctic",
+   "find": [
+    "9,869 feet",
+    "3,008 meters",
+    "1915"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/expedition",
+   "find": [
+    "May 19, 1845",
+    "134",
+    "September 1846",
+    "22 April 1848",
+    "September 2014",
+    "September 2016"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/inuktitut-ice-glossary/",
+   "find": [
+    "millennia",
+    "entire lexicon",
+    "food",
+    "travel"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.fisheries.noaa.gov/species/ringed-seal",
+   "find": [
+    "snow-covered lairs",
+    "extreme cold",
+    "polar bears",
+    "primary prey"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.antarctica.gov.au/news/2008/sea-ice-algae-put-spring-in-krill-growth/",
+   "find": [
+    "ice algae",
+    "winter and spring",
+    "critical",
+    "reproductive"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.nhm.ac.uk/discover/news/2023/august/emperor-penguin-colonies-abandoned-after-unprecedented-loss-of-sea-ice.html",
+   "find": [
+    "9,000",
+    "Bellingshausen",
+    "April",
+    "January",
+    "waterproof"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://nsidc.org/ru/node/26075",
+   "find": [
+    "frazil",
+    "3 to 4 millimeters",
+    "pancake ice",
+    "raised edges"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.usgs.gov/centers/alaska-science-center/science/walrus-research",
+   "find": [
+    "Chukchi",
+    "2007",
+    "stampedes",
+    "haulouts"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://nsidc.org/ru/node/26075",
+   "find": [
+    "multiyear ice",
+    "2 to 4 meters",
+    "loses all its salt"
+   ]
+  }
+ ]
+}

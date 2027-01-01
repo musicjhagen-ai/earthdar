@@ -4,21 +4,36 @@
  "sections": [
   {
    "title": "How height changes the weather",
-   "text": "Air gets colder as it rises. On Kilimanjaro in Tanzania the yearly average temperature falls about 0.6°C for every 100 meters of height, which is roughly 3.3°F for every 1,000 feet. The town of Moshi, near the bottom, averages 74.1°F (23.4°C), and close to the summit the average is well below freezing, as the table shows.\n\nMountains also move water around. Kilimanjaro stands near the equator and not far from the Indian Ocean, and the winds bring the most rain to its southern side. On the central south slope the rain is heaviest about 2,100 meters (6,900 feet) up, where it adds up to around 118 inches (3,000 mm) a year. The mountain has a long rainy season from March to May and a short one in November.\n\nThe same thing happens on mountains everywhere. Moist wind is pushed up the side that faces it, cools and drops its rain or snow, and the far side is left with much less.",
+   "text": "Air gets colder as it rises. On Kilimanjaro in Tanzania the yearly average temperature falls about 0.6°C for every 100 meters of height, which is roughly 3.3°F for every 1,000 feet. The town of Moshi, near the bottom, averages 74.1°F (23.4°C), and close to the summit the average is well below freezing, as the table shows.\n\nMountains also move water around. Kilimanjaro stands near the equator and not far from the Indian Ocean, and the winds bring the most rain to its southern side. On the central south slope the rain is heaviest about 6,900 feet (2,100 meters) up, where it adds up to around 118 inches (3,000 mm) a year. The mountain has a long rainy season from March to May and a short one in November.\n\nThe same thing happens on mountains everywhere. Moist wind is pushed up the side that faces it, cools and drops its rain or snow, and the far side is left with much less.",
    "table": {
-    "head": ["Height", "Average temperature"],
+    "head": [
+     "Height",
+     "Average temperature"
+    ],
     "rows": [
-     ["2,667 ft (813 m)", "74.1°F (23.4°C)"],
-     ["10,171 ft (3,100 m)", "48.6°F (9.2°C)"],
-     ["13,123 ft (4,000 m)", "41.0°F (5.0°C)"],
-     ["19,029 ft (5,800 m)", "19.2°F (-7.1°C)"]
+     [
+      "2,667 ft (813 m)",
+      "74.1°F (23.4°C)"
+     ],
+     [
+      "10,171 ft (3,100 m)",
+      "48.6°F (9.2°C)"
+     ],
+     [
+      "13,123 ft (4,000 m)",
+      "41.0°F (5.0°C)"
+     ],
+     [
+      "19,029 ft (5,800 m)",
+      "19.2°F (-7.1°C)"
+     ]
     ],
     "note": "Yearly averages on Kilimanjaro, Tanzania, from a Texas State University course site. The first row is the town of Moshi."
    }
   },
   {
    "title": "Weather history",
-   "text": "In 1802 the German naturalist Alexander von Humboldt climbed Chimborazo, a volcano in Ecuador that rises 6,268 meters (about 20,564 feet) above sea level. He wrote down which plants grew at each height and gathered the results in a picture of the mountain. It was one of the first careful looks at how climate follows height.\n\nIn 2012 a team of scientists went back to the same slopes, exactly 210 years later. The highest point reached by the plants they compared had moved up by more than 500 meters (1,600 feet) on average, which fits a warmer climate and the shrinking of the glaciers on the mountain."
+   "text": "In 1802 the German naturalist Alexander von Humboldt climbed Chimborazo, a volcano in Ecuador that rises about 20,564 feet (6,268 meters) above sea level. He wrote down which plants grew at each height and gathered the results in a picture of the mountain. It was one of the first careful looks at how climate follows height.\n\nIn 2012 a team of scientists went back to the same slopes, exactly 210 years later. The highest point reached by the plants they compared had moved up by more than 1,600 feet (500 meters) on average, which fits a warmer climate and the shrinking of the glaciers on the mountain."
   }
  ],
  "facts": {
@@ -62,22 +77,74 @@
    ],
    [
     "Kilimanjaro has lost most of its ice in about a century.",
-    "The ice on top covered 12.06 square kilometers (4.7 square miles) in 1912. By 2007, 85 percent of the ice that was there in 1912 had disappeared, and the area was shrinking by about 2.5 percent a year from 1989 on."
+    "The ice on top covered 4.7 square miles (12.06 square kilometers) in 1912. By 2007, 85 percent of the ice that was there in 1912 had disappeared, and the area was shrinking by about 2.5 percent a year from 1989 on."
    ]
   ]
  },
  "sources": [
-  {"title": "Kilimanjaro: an overview of the climate", "publisher": "Texas State University, Department of Geography", "url": "https://sites.geo.txstate.edu/g4422/S05/g4422s05-01/kiliclimate.htm"},
-  {"title": "Weather and climate of Death Valley", "publisher": "National Park Service", "url": "https://www.nps.gov/deva/learn/nature/weather-and-climate.htm"},
-  {"title": "Tracking 210 years of vegetation change on Chimborazo", "publisher": "Proceedings of the National Academy of Sciences", "year": 2015, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4611603"},
-  {"title": "Peter Sinks temperature monitoring", "publisher": "Utah Climate Center, Utah State University", "url": "https://climate.usu.edu/PeterSinks/"},
-  {"title": "Mapping India", "publisher": "The Royal Society", "year": 2023, "url": "https://royalsociety.org/blog/2023/09/mapping-india"},
-  {"title": "Temperature extremes in the Black Hills", "publisher": "NOAA National Weather Service, Rapid City", "url": "https://www.weather.gov/unr/1943-01-22"},
-  {"title": "American pika at Mount Rainier", "publisher": "National Park Service", "url": "https://www.nps.gov/articles/american-pika-at-mount-rainier.htm"},
-  {"title": "How bar-headed geese fly over the Himalayas", "publisher": "Physiology, American Physiological Society", "year": 2015, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4346704"},
-  {"title": "Ethiopian wolf conservation status", "publisher": "WildCRU, University of Oxford", "url": "https://www.wildcru.org/?p=1199"},
-  {"title": "Alpine tundra ecosystem", "publisher": "National Park Service, Rocky Mountain National Park", "url": "https://www.nps.gov/romo/learn/nature/alpine_tundra_ecosystem.htm"},
-  {"title": "Climbing Mount Everest", "publisher": "National Geographic", "url": "https://nationalgeographic.com/adventure/everest/reference/climbing-mount-everest/"},
-  {"title": "Glacier loss on Kilimanjaro continues unabated", "publisher": "Proceedings of the National Academy of Sciences", "year": 2009, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2771743"}
+  {
+   "title": "Kilimanjaro: an overview of the climate",
+   "publisher": "Texas State University, Department of Geography",
+   "url": "https://sites.geo.txstate.edu/g4422/S05/g4422s05-01/kiliclimate.htm"
+  },
+  {
+   "title": "Weather and climate of Death Valley",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/deva/learn/nature/weather-and-climate.htm"
+  },
+  {
+   "title": "Tracking 210 years of vegetation change on Chimborazo",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "year": 2015,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4611603"
+  },
+  {
+   "title": "Peter Sinks temperature monitoring",
+   "publisher": "Utah Climate Center, Utah State University",
+   "url": "https://climate.usu.edu/PeterSinks/"
+  },
+  {
+   "title": "Mapping India",
+   "publisher": "The Royal Society",
+   "year": 2023,
+   "url": "https://royalsociety.org/blog/2023/09/mapping-india"
+  },
+  {
+   "title": "Temperature extremes in the Black Hills",
+   "publisher": "NOAA National Weather Service, Rapid City",
+   "url": "https://www.weather.gov/unr/1943-01-22"
+  },
+  {
+   "title": "American pika at Mount Rainier",
+   "publisher": "National Park Service",
+   "url": "https://www.nps.gov/articles/american-pika-at-mount-rainier.htm"
+  },
+  {
+   "title": "How bar-headed geese fly over the Himalayas",
+   "publisher": "Physiology, American Physiological Society",
+   "year": 2015,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4346704"
+  },
+  {
+   "title": "Ethiopian wolf conservation status",
+   "publisher": "WildCRU, University of Oxford",
+   "url": "https://www.wildcru.org/?p=1199"
+  },
+  {
+   "title": "Alpine tundra ecosystem",
+   "publisher": "National Park Service, Rocky Mountain National Park",
+   "url": "https://www.nps.gov/romo/learn/nature/alpine_tundra_ecosystem.htm"
+  },
+  {
+   "title": "Climbing Mount Everest",
+   "publisher": "National Geographic",
+   "url": "https://nationalgeographic.com/adventure/everest/reference/climbing-mount-everest/"
+  },
+  {
+   "title": "Glacier loss on Kilimanjaro continues unabated",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "year": 2009,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2771743"
+  }
  ]
 }

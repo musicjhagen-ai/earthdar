@@ -4,17 +4,57 @@
  "sections": [
   {
    "title": "Japan's steep land and heavy rain",
-   "text": "Japan is steep, and that shapes how it floods. The Ministry of Land says about three-fourths of the country is mountains, and the Japan Alps in the middle of the main island have peaks of 3,000 meters (about 9,800 feet). The rivers that begin there are generally short and fall quickly, so heavy rain in the hills reaches the towns below in a hurry, and it also soaks the slopes above them.\n\nSome places are wetter than others. The Japan Meteorological Agency lists the Kii Peninsula, southern Shikoku and northern Kyushu among the areas with the highest rainfall totals in Japan. The table shows the most rain ever measured at a single weather station over three spans of time, and the records come from places as far apart as Hokkaido, Chiba, Nagasaki and Kochi.",
+   "text": "Japan is steep, and that shapes how it floods. The Ministry of Land says about three-fourths of the country is mountains, and the Japan Alps in the middle of the main island have peaks of about 9,800 feet (3,000 meters). The rivers that begin there are generally short and fall quickly, so heavy rain in the hills reaches the towns below in a hurry, and it also soaks the slopes above them.\n\nSome places are wetter than others. The Japan Meteorological Agency lists the Kii Peninsula, southern Shikoku and northern Kyushu among the areas with the highest rainfall totals in Japan. The table shows the most rain ever measured at a single weather station over three spans of time, and the records come from places as far apart as Hokkaido, Chiba, Nagasaki and Kochi.",
    "table": {
-    "head": ["Span", "Rain", "Place", "Date"],
+    "head": [
+     "Span",
+     "Rain",
+     "Place",
+     "Date"
+    ],
     "rows": [
-     ["10 minutes", "2.2 in (55 mm)", "Kikonai, Hokkaido", "Nov 2, 2021"],
-     ["1 hour", "6.0 in (153 mm)", "Katori, Chiba", "Oct 27, 1999"],
-     ["1 hour", "6.0 in (153 mm)", "Nagauradake, Nagasaki", "July 23, 1982"],
-     ["1 day", "36.3 in (922.5 mm)", "Hakone, Kanagawa", "Oct 12, 2019"],
-     ["1 day", "33.5 in (851.5 mm)", "Yanase, Kochi", "July 19, 2011"],
-     ["1 day", "33.2 in (844 mm)", "Hidegatake, Nara", "Aug 1, 1982"],
-     ["1 day", "31.7 in (806 mm)", "Owase, Mie", "Sept 26, 1968"]
+     [
+      "10 minutes",
+      "2.2 in (55 mm)",
+      "Kikonai, Hokkaido",
+      "Nov 2, 2021"
+     ],
+     [
+      "1 hour",
+      "6.0 in (153 mm)",
+      "Katori, Chiba",
+      "Oct 27, 1999"
+     ],
+     [
+      "1 hour",
+      "6.0 in (153 mm)",
+      "Nagauradake, Nagasaki",
+      "July 23, 1982"
+     ],
+     [
+      "1 day",
+      "36.3 in (922.5 mm)",
+      "Hakone, Kanagawa",
+      "Oct 12, 2019"
+     ],
+     [
+      "1 day",
+      "33.5 in (851.5 mm)",
+      "Yanase, Kochi",
+      "July 19, 2011"
+     ],
+     [
+      "1 day",
+      "33.2 in (844 mm)",
+      "Hidegatake, Nara",
+      "Aug 1, 1982"
+     ],
+     [
+      "1 day",
+      "31.7 in (806 mm)",
+      "Owase, Mie",
+      "Sept 26, 1968"
+     ]
     ],
     "note": "The highest value ever measured at a weather station, from the Japan Meteorological Agency's all-time rankings as of 2026."
    }
@@ -27,34 +67,131 @@
  "facts": {
   "title": "10 weather facts about Japan's landslides, floods and wet mountains",
   "items": [
-   ["Tokyo's flood tunnel uses pumps built from jet engines.", "Four large pumps, modified versions of the gas turbines in jetliners, push the water out into the Edo River. It first collects in five silos, each about 230 feet (70 meters) tall and 100 feet (30 meters) across, and flows through a 3.9-mile (6.3-km) tunnel about 165 feet (50 meters) underground."],
-   ["One room of the tunnel system looks like an underground temple.", "The water tank is 581 feet (177 meters) long and 59 feet (18 meters) high, and 59 concrete columns, each weighing 500 tons, stand in rows inside it. The tank calms the surge of water that flows back when the pumps are shut down in an emergency."],
-   ["A small railway was built just to build a dam.", "When the national government took over erosion control in the Tateyama mountains in 1926, there were no roads to the site. Engineers laid a service railway to carry workers and materials for the 207-foot (63-meter) Shiraiwa dam, and the train is still used there for sabo work."],
-   ["A Dutch engineer redesigned a Japanese river after a great flood.", "After the flood of 1891 reached Toyama City, the government sent J. de Rijke to the Joganji River. He cut a new flood channel about 4 miles (7 km) long in the lower river and built new levees."],
-   ["An old levee on the Joganji River is buried under the riverbed.", "In 1580 the commander Narimasa Sassa planned stone levees to protect his lands from floods. The riverbed has kept rising since then, and only part of the top can still be seen, at the bottom of an irrigation canal."],
-   ["The world borrowed a Japanese word for holding back mountain soil.", "The Ministry of Land says sabo, the work that stops soil and rocks from sliding down steep slopes, is known around the world as an international word. It is said to come from the title of a government notice about preventing sediment from spilling out."],
-   ["A giant salamander lives in the fast streams of the mountains.", "The Japanese giant salamander reaches 5 feet (1.5 meters) and 55 pounds (23 kg), making it the second-largest salamander species in the world. Japan made it a special natural monument in 1952, so hunting it is illegal."],
-   ["A World Heritage forest in the north has stayed untouched by development.", "Shirakami-Sanchi holds the largest primeval beech forest in East Asia. Japanese serows and Japanese black bears live among its Siebold's beech trees, along with golden eagles and black woodpeckers."],
-   ["A mountain plateau gets more rain than anywhere else on Honshu.", "The visitor center at Odaigahara says the plateau has the highest annual rainfall on Japan's main island. The rain helps protect old forests on the Kii Peninsula, including a spruce forest that holds evidence of climate change since the ice age."],
-   ["Two-thirds of Japan is forest.", "A national land survey in 1992 put forest at 66.7 percent of the country, far more than farmland at 13.9 percent and homes and towns at 4.4 percent. Forested slopes are one reason the mountains hold so much of the rain."]
+   [
+    "Tokyo's flood tunnel uses pumps built from jet engines.",
+    "Four large pumps, modified versions of the gas turbines in jetliners, push the water out into the Edo River. It first collects in five silos, each about 230 feet (70 meters) tall and 100 feet (30 meters) across, and flows through a 3.9-mile (6.3-km) tunnel about 165 feet (50 meters) underground."
+   ],
+   [
+    "One room of the tunnel system looks like an underground temple.",
+    "The water tank is 581 feet (177 meters) long and 59 feet (18 meters) high, and 59 concrete columns, each weighing 500 tons, stand in rows inside it. The tank calms the surge of water that flows back when the pumps are shut down in an emergency."
+   ],
+   [
+    "A small railway was built just to build a dam.",
+    "When the national government took over erosion control in the Tateyama mountains in 1926, there were no roads to the site. Engineers laid a service railway to carry workers and materials for the 207-foot (63-meter) Shiraiwa dam, and the train is still used there for sabo work."
+   ],
+   [
+    "A Dutch engineer redesigned a Japanese river after a great flood.",
+    "After the flood of 1891 reached Toyama City, the government sent J. de Rijke to the Joganji River. He cut a new flood channel about 4 miles (7 km) long in the lower river and built new levees."
+   ],
+   [
+    "An old levee on the Joganji River is buried under the riverbed.",
+    "In 1580 the commander Narimasa Sassa planned stone levees to protect his lands from floods. The riverbed has kept rising since then, and only part of the top can still be seen, at the bottom of an irrigation canal."
+   ],
+   [
+    "The world borrowed a Japanese word for holding back mountain soil.",
+    "The Ministry of Land says sabo, the work that stops soil and rocks from sliding down steep slopes, is known around the world as an international word. It is said to come from the title of a government notice about preventing sediment from spilling out."
+   ],
+   [
+    "A giant salamander lives in the fast streams of the mountains.",
+    "The Japanese giant salamander reaches 5 feet (1.5 meters) and 55 pounds (23 kg), making it the second-largest salamander species in the world. Japan made it a special natural monument in 1952, so hunting it is illegal."
+   ],
+   [
+    "A World Heritage forest in the north has stayed untouched by development.",
+    "Shirakami-Sanchi holds the largest primeval beech forest in East Asia. Japanese serows and Japanese black bears live among its Siebold's beech trees, along with golden eagles and black woodpeckers."
+   ],
+   [
+    "A mountain plateau gets more rain than anywhere else on Honshu.",
+    "The visitor center at Odaigahara says the plateau has the highest annual rainfall on Japan's main island. The rain helps protect old forests on the Kii Peninsula, including a spruce forest that holds evidence of climate change since the ice age."
+   ],
+   [
+    "Two-thirds of Japan is forest.",
+    "A national land survey in 1992 put forest at 66.7 percent of the country, far more than farmland at 13.9 percent and homes and towns at 4.4 percent. Forested slopes are one reason the mountains hold so much of the rain."
+   ]
   ]
  },
  "sources": [
-  { "title": "All-time national rankings", "publisher": "Japan Meteorological Agency", "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php" },
-  { "title": "Land and Climate of Japan", "publisher": "Ministry of Land, Infrastructure, Transport and Tourism", "url": "https://www.mlit.go.jp/river/basic_info/english/land.html" },
-  { "title": "Climate of Kinki district", "publisher": "Japan Meteorological Agency", "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Kinki.html" },
-  { "title": "Climate of Shikoku district", "publisher": "Japan Meteorological Agency", "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Shikoku.html" },
-  { "title": "Climate of Kyushu (North)", "publisher": "Japan Meteorological Agency", "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Northern_Kyushu.html" },
-  { "title": "Relationships between criteria and indices for Emergency Warnings", "publisher": "Japan Meteorological Agency", "url": "https://www.jma.go.jp/jma/en/Emergency_Warning/Relationships_between_criteria_and_indices.pdf" },
-  { "title": "A 6.3-kilometer underground river", "publisher": "Nippon.com", "url": "https://www.nippon.com/articles/-/12645?page=2" },
-  { "title": "Underground temple safeguards Greater Tokyo from floods", "publisher": "Nippon.com", "year": 2017, "url": "https://www.nippon.com/en/views/b06302/" },
-  { "title": "Landslides in Hiroshima, August 20, 2014", "publisher": "Disaster Prevention Research Institute, Kyoto University", "year": 2014, "url": "https://www.dpri.kyoto-u.ac.jp/news_en/2860/" },
-  { "title": "Timeline for August 2014", "publisher": "Nippon.com", "year": 2014, "url": "https://www.nippon.com/en/articles/-/20044" },
-  { "title": "Commencement of direct control sabo work", "publisher": "Tateyama Mountain Area Sabo Office, MLIT", "url": "https://www.hrr.mlit.go.jp/tateyama/english/directr/index.html" },
-  { "title": "Tackle control of an uncontrollable river", "publisher": "Tateyama Mountain Area Sabo Office, MLIT", "url": "https://www.hrr.mlit.go.jp/tateyama/english/control/index.html" },
-  { "title": "What is sabo", "publisher": "Mt. Fuji Sabo Office, MLIT", "url": "https://www.cbr.mlit.go.jp/fujisabo/en/bosai/bosaigaiyo/bosaigaiyo-sabotowa.html" },
-  { "title": "Japanese giant salamander", "publisher": "Smithsonian's National Zoo", "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander" },
-  { "title": "Shirakami-Sanchi, outstanding universal value", "publisher": "Ministry of the Environment", "url": "https://www.env.go.jp/nature/isan/worldheritage/en/shirakami/uiversal/index.html" },
-  { "title": "Odaigahara Visitor Center", "publisher": "Japan National Tourism Organization", "url": "https://www.japan.travel/national-parks/parks/yoshino-kumano/see-and-do/odaigahara-visitor-center" }
+  {
+   "title": "All-time national rankings",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
+  },
+  {
+   "title": "Land and Climate of Japan",
+   "publisher": "Ministry of Land, Infrastructure, Transport and Tourism",
+   "url": "https://www.mlit.go.jp/river/basic_info/english/land.html"
+  },
+  {
+   "title": "Climate of Kinki district",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Kinki.html"
+  },
+  {
+   "title": "Climate of Shikoku district",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Shikoku.html"
+  },
+  {
+   "title": "Climate of Kyushu (North)",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Northern_Kyushu.html"
+  },
+  {
+   "title": "Relationships between criteria and indices for Emergency Warnings",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.jma.go.jp/jma/en/Emergency_Warning/Relationships_between_criteria_and_indices.pdf"
+  },
+  {
+   "title": "A 6.3-kilometer underground river",
+   "publisher": "Nippon.com",
+   "url": "https://www.nippon.com/articles/-/12645?page=2"
+  },
+  {
+   "title": "Underground temple safeguards Greater Tokyo from floods",
+   "publisher": "Nippon.com",
+   "year": 2017,
+   "url": "https://www.nippon.com/en/views/b06302/"
+  },
+  {
+   "title": "Landslides in Hiroshima, August 20, 2014",
+   "publisher": "Disaster Prevention Research Institute, Kyoto University",
+   "year": 2014,
+   "url": "https://www.dpri.kyoto-u.ac.jp/news_en/2860/"
+  },
+  {
+   "title": "Timeline for August 2014",
+   "publisher": "Nippon.com",
+   "year": 2014,
+   "url": "https://www.nippon.com/en/articles/-/20044"
+  },
+  {
+   "title": "Commencement of direct control sabo work",
+   "publisher": "Tateyama Mountain Area Sabo Office, MLIT",
+   "url": "https://www.hrr.mlit.go.jp/tateyama/english/directr/index.html"
+  },
+  {
+   "title": "Tackle control of an uncontrollable river",
+   "publisher": "Tateyama Mountain Area Sabo Office, MLIT",
+   "url": "https://www.hrr.mlit.go.jp/tateyama/english/control/index.html"
+  },
+  {
+   "title": "What is sabo",
+   "publisher": "Mt. Fuji Sabo Office, MLIT",
+   "url": "https://www.cbr.mlit.go.jp/fujisabo/en/bosai/bosaigaiyo/bosaigaiyo-sabotowa.html"
+  },
+  {
+   "title": "Japanese giant salamander",
+   "publisher": "Smithsonian's National Zoo",
+   "url": "https://nationalzoo.si.edu/animals/japanese-giant-salamander"
+  },
+  {
+   "title": "Shirakami-Sanchi, outstanding universal value",
+   "publisher": "Ministry of the Environment",
+   "url": "https://www.env.go.jp/nature/isan/worldheritage/en/shirakami/uiversal/index.html"
+  },
+  {
+   "title": "Odaigahara Visitor Center",
+   "publisher": "Japan National Tourism Organization",
+   "url": "https://www.japan.travel/national-parks/parks/yoshino-kumano/see-and-do/odaigahara-visitor-center"
+  }
  ]
 }

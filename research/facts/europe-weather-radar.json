@@ -1,0 +1,151 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://climate.copernicus.eu/esotc/2023/precipitation",
+   "find": [
+    "7%",
+    "southern Iberian Peninsula",
+    "February to April"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://climate.copernicus.eu/esotc/2024/precipitation",
+   "find": [
+    "ten wettest years",
+    "since 1950",
+    "northern Fennoscandia",
+    "driest year",
+    "Ukraine"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/uk-climate-extremes",
+   "find": [
+    "341.4",
+    "Honister Pass",
+    "1396.4",
+    "Crib Goch"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://climate.copernicus.eu/esotc/2024/flooding",
+   "find": [
+    "184.6",
+    "771.8",
+    "817.0",
+    "Oliva",
+    "232 people"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://climate.copernicus.eu/esotc/2023/flooding",
+   "find": [
+    "Storm Daniel",
+    "Greece",
+    "average year's worth of rain in less than a day"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://nhess.copernicus.org/articles/12/687/2012/nhess-12-687-2012.pdf",
+   "find": [
+    "Crkvice",
+    "4593",
+    "Orijen",
+    "Genoa",
+    "winter"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.essl.org/cms/report-published-on-the-joint-damage-survey-of-the-tornado-in-southeast-czechia-on-24-june-2021/",
+   "find": [
+    "27.1 km",
+    "IF4",
+    "17:14",
+    "17:53",
+    "2800"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/uk-climate-extremes",
+   "find": [
+    "Highest 5-minute total",
+    "10 August 1893",
+    "Preston"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/habitats/temperate-rainforest/",
+   "find": [
+    "less than 1%",
+    "lungwort",
+    "Lobaria",
+    "western Europe",
+    "Scotland"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/british-rainfall",
+   "find": [
+    "Symons",
+    "four-page",
+    "150 stations",
+    "1968",
+    "1919"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/bergeron-tor-harold-percival",
+   "find": [
+    "Bergeron",
+    "Bergen",
+    "ice crystals",
+    "water droplets",
+    "fronts"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.nationalgeographic.com/travel/article/tabernas-spain-desert-wild-west-town",
+   "find": [
+    "Tabernas",
+    "only desert",
+    "Leone",
+    "300",
+    "Dollars"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.grind.no/en/midthordland/bergen/bergen-rain-city",
+   "find": [
+    "232",
+    "133",
+    "Fredriksberg",
+    "0.1",
+    "umbrellas"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://rmets.org/metmatters/cut-lows-cold-drops-and-dana",
+   "find": [
+    "cut-off low",
+    "Gota",
+    "Mediterranean",
+    "autumn",
+    "westerly"
+   ]
+  }
+ ]
+}

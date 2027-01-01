@@ -1,0 +1,321 @@
+{
+ "headline": "Sea ice at both poles, and how it changes through the year",
+ "about": "This map shows the frozen surface of the polar seas, one day at a time. Sea ice is ordinary seawater that has frozen and floats where it formed, which makes it different from the ice sheets on land. The page opens over the Arctic, and the buttons at the top fly you to either pole.\n\nThere are three tabs. Concentration colors each spot by how much of it is covered, from open water up to solid pack. Extent and Satellite photo mark the places where two different satellite instruments found ice, and they leave the open water clear. A slider steps through the last 14 days, so you can press play and watch the edge move.\n\nTwo things can mislead you. Extent and Satellite photo depend on sunlight and a clear view. Near a pole in winter the sun stays below the horizon for months, and clouds hide the surface too, so a blank area on those two tabs does not mean open water. Concentration keeps working through darkness and cloud, which makes it the better tab for winter. The colors at the edge of the ice, such as purple and blue, mean scattered floes, so this map is no substitute for a chart from an ice service. If you plan to travel on or near the ice, please follow your national ice service and your local officials.",
+ "sections": [
+  {
+   "title": "Sea ice through the year",
+   "text": "The two poles keep opposite calendars. In the Arctic the ice reaches its largest size in March, at about 5.8 million square miles (15.0 million square kilometers), and its smallest in September, at about 2.2 million (5.6). Around Antarctica the ice is largest in September, at about 7.2 million square miles (18.6 million square kilometers), and smallest in February, at about 1.2 million (3.1).\n\nThe Antarctic ice swings much more. By February it has shrunk to less than a fifth of its September size, while the Arctic keeps more than a third of its March ice through the summer. The numbers in the table are extent, which counts every area where at least 15 percent of the water is covered by ice.",
+   "table": {
+    "head": [
+     "Month",
+     "Arctic, million sq mi (million km²)",
+     "Antarctic, million sq mi (million km²)"
+    ],
+    "rows": [
+     [
+      "January",
+      "5.40 (13.98)",
+      "1.95 (5.04)"
+     ],
+     [
+      "February",
+      "5.74 (14.86)",
+      "1.19 (3.09)"
+     ],
+     [
+      "March",
+      "5.80 (15.03)",
+      "1.58 (4.08)"
+     ],
+     [
+      "April",
+      "5.53 (14.32)",
+      "2.68 (6.95)"
+     ],
+     [
+      "May",
+      "4.99 (12.93)",
+      "3.97 (10.29)"
+     ],
+     [
+      "June",
+      "4.36 (11.30)",
+      "5.20 (13.46)"
+     ],
+     [
+      "July",
+      "3.38 (8.75)",
+      "6.20 (16.07)"
+     ],
+     [
+      "August",
+      "2.48 (6.43)",
+      "6.89 (17.84)"
+     ],
+     [
+      "September",
+      "2.16 (5.58)",
+      "7.19 (18.61)"
+     ],
+     [
+      "October",
+      "2.89 (7.49)",
+      "7.04 (18.23)"
+     ],
+     [
+      "November",
+      "3.92 (10.14)",
+      "6.13 (15.87)"
+     ],
+     [
+      "December",
+      "4.79 (12.40)",
+      "4.02 (10.40)"
+     ]
+    ],
+    "note": "Averages of the monthly extent for 1991 to 2020, worked out from the NSIDC Sea Ice Index, version 4."
+   }
+  },
+  {
+   "title": "Ice records",
+   "text": "Satellites have watched sea ice since the late 1970s, so most records here begin in 1978 or 1979. The modern record started on October 25, 1978, when an instrument called SMMR on NASA's Nimbus-7 satellite began measuring how much of the sea was covered.\n\nIn the Arctic, the smallest daily extent in that record came on September 16, 2012, at 1.32 million square miles (3.41 million square kilometers). Around Antarctica, the ice fell to 691,000 square miles (1.79 million square kilometers) on February 21, 2023, the lowest NASA had seen since 1979 at the time. NASA added that the long-term trend around Antarctica was essentially flat, and that the Arctic is where the decline has been pushing the global trend downward."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about sea ice",
+  "items": [
+   [
+    "A wooden ship once let the Arctic ice carry her across the ocean.",
+    "The Fram left Norway in June 1893 and had reached the ice near the New Siberian Islands by September. Fridtjof Nansen expected the ice to drift her across, and it did. She came free off Svalbard on August 13, 1896, after just over three years."
+   ],
+   [
+    "Shackleton's ship Endurance now lies 9,869 feet (3,008 meters) down.",
+    "Pack ice in the Weddell Sea trapped and crushed her in 1915. In 2022 the Endurance22 expedition found the wreck about 4 miles (6.4 km) from the position that Captain Frank Worsley had recorded, and it was in remarkably good condition."
+   ],
+   [
+    "Ice held two British ships for nearly 19 months in the 1840s.",
+    "Sir John Franklin left England on May 19, 1845 with 134 officers and crew. Ice trapped the ships Erebus and Terror in September 1846 off King William Island, and they were abandoned on April 22, 1848. Searchers found Erebus in 2014 and Terror in 2016."
+   ],
+   [
+    "Inuit have a very large vocabulary for ice.",
+    "For thousands of years Inuit have used sea ice to find food, build homes and travel. The Ocean Learning Hub at Woods Hole says this produced an entire lexicon of ice words, which people in other places may know only a few of."
+   ],
+   [
+    "Ringed seal pups are born in caves made of snow.",
+    "Mothers give birth and nurse in snow-covered lairs on the ice from late winter into early spring. The caves shelter the pups from extreme cold and give some protection from predators, although polar bears spend much of their time on the ice hunting ringed seals."
+   ],
+   [
+    "Krill feed on algae that grow on the underside of the ice.",
+    "Antarctic krill are a key link in the Southern Ocean food chain. Australian scientists report that they eat ice algae in winter and spring, and that the spring growth of that algae is critical to how well krill grow and reproduce."
+   ],
+   [
+    "In 2022 four of five emperor penguin colonies in the Bellingshausen Sea lost their chicks.",
+    "Emperors arrive in April and need the ice to hold until their chicks fledge in January, but the ice melted before the young birds had waterproof feathers. Over 9,000 chicks are thought to have died."
+   ],
+   [
+    "New sea ice starts out as needles and turns into pancakes.",
+    "The first crystals, called frazil, are 3 to 4 millimeters (about an eighth of an inch) across and nearly pure fresh water. In rough water they gather into slushy round disks known as pancake ice, which have raised rims where waves bump the disks together."
+   ],
+   [
+    "Pacific walruses crowd onto land when the ice leaves.",
+    "USGS says the Chukchi Sea shelf has been ice-free during most summers since 2007. Walruses rest on ice when they can and on land when they cannot, and big crowds on shore risk deadly stampedes."
+   ],
+   [
+    "Sea ice that lasts for years loses its salt.",
+    "Ice that survives at least one summer melt is called multiyear ice, and it is typically 2 to 4 meters (about 7 to 13 feet) thick. NSIDC says sea ice sheds its salt over time, and if it lasts long enough it loses all of it."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Sea Ice Index v4, Arctic January extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_01_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic February extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_02_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic March extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_03_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic April extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_04_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic May extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_05_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic June extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_06_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic July extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_07_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic August extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_08_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic September extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_09_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic October extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_10_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic November extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_11_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Arctic December extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_12_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic January extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_01_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic February extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_02_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic March extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_03_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic April extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_04_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic May extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_05_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic June extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_06_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic July extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_07_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic August extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_08_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic September extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_09_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic October extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_10_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic November extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_11_extent_v4.0.csv"
+  },
+  {
+   "title": "Sea Ice Index v4, Antarctic December extent, data file",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/S_12_extent_v4.0.csv"
+  },
+  {
+   "title": "NASA's NSIDC DAAC celebrates 40 years of modern sea ice data",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://nsidc.org/node/31905"
+  },
+  {
+   "title": "Arctic sea ice extent settles at record seasonal minimum",
+   "publisher": "National Snow and Ice Data Center",
+   "year": 2012,
+   "url": "https://nsidc.org/sea-ice-today/analyses/arctic-sea-ice-extent-settles-record-seasonal-minimum"
+  },
+  {
+   "title": "Antarctic sea ice reaches another record low",
+   "publisher": "NASA Earth Observatory",
+   "year": 2023,
+   "url": "https://earthobservatory.nasa.gov/images/151093/antarctic-sea-ice-reaches-another-record-low"
+  },
+  {
+   "title": "The first Fram expedition, 1893 to 1896",
+   "publisher": "Fram Museum",
+   "url": "https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/"
+  },
+  {
+   "title": "Wreck of Ernest Shackleton's Endurance found",
+   "publisher": "Geographical",
+   "url": "https://www.geographical.co.uk/science-environment/wreck-of-ernest-shackletons-endurance-found"
+  },
+  {
+   "title": "Shackleton's lost Endurance ship discovered beneath Antarctic sea",
+   "publisher": "Live Science",
+   "year": 2022,
+   "url": "https://www.livescience.com/shackleton-lost-endurance-ship-discovered-antarctic"
+  },
+  {
+   "title": "Franklin's 1845 expedition",
+   "publisher": "Parks Canada",
+   "url": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/expedition"
+  },
+  {
+   "title": "Inuktitut glossary of ice",
+   "publisher": "Woods Hole Oceanographic Institution, Ocean Learning Hub",
+   "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/inuktitut-ice-glossary/"
+  },
+  {
+   "title": "Ringed seal",
+   "publisher": "NOAA Fisheries",
+   "url": "https://www.fisheries.noaa.gov/species/ringed-seal"
+  },
+  {
+   "title": "Sea ice algae put spring in krill growth",
+   "publisher": "Australian Antarctic Division",
+   "year": 2008,
+   "url": "https://www.antarctica.gov.au/news/2008/sea-ice-algae-put-spring-in-krill-growth/"
+  },
+  {
+   "title": "Emperor penguin colonies abandoned after unprecedented loss of sea ice",
+   "publisher": "Natural History Museum",
+   "year": 2023,
+   "url": "https://www.nhm.ac.uk/discover/news/2023/august/emperor-penguin-colonies-abandoned-after-unprecedented-loss-of-sea-ice.html"
+  },
+  {
+   "title": "Sea ice: science",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://nsidc.org/ru/node/26075"
+  },
+  {
+   "title": "Walrus research",
+   "publisher": "USGS Alaska Science Center",
+   "url": "https://www.usgs.gov/centers/alaska-science-center/science/walrus-research"
+  }
+ ]
+}

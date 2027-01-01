@@ -1,0 +1,173 @@
+{
+ "headline": "Rain and storms across Europe, and how they differ",
+ "about": "This map shows where rain and snow are falling over Europe right now. It joins the national weather radars of about 30 countries into one picture, and where no radar reaches it fills in with satellite estimates. Greens are light rain, yellow and orange are heavier, and red and purple mean very heavy rain. Snow is drawn in blue.\n\nA new picture arrives about every 10 minutes. If you press play you see the last 2 hours, followed by a 30 minute forecast that is marked as a forecast. A forecast that short is a good guide to where a band of rain is heading, but small summer storms can grow or fade faster than any forecast can follow.\n\nRadar shows rain that has fallen or is falling, so when a storm is close, do what your local officials ask.",
+ "sections": [
+  {
+   "title": "How much rain Europe gets",
+   "text": "Europe’s rain changes a great deal from one place to the next. The table shows two extremes. Bergen, on the west coast of Norway, gets about 98 inches in an average year, and Seville in southern Spain gets about 20, with next to nothing in July. Madrid is also dry in summer, while Rome and London sit in between.\n\nFrom year to year the pattern moves around. In 2023 Europe as a whole was about 7 percent wetter than average, with the southern part of Spain drier from February to April. In 2024 the west was one of its ten wettest years since 1950, and some places from Spain and Italy up to northern Scandinavia had their wettest year since 1979. Further east it was dry, and parts of Ukraine and Russia had their driest year.",
+   "table": {
+    "head": [
+     "City",
+     "January",
+     "July",
+     "Year"
+    ],
+    "rows": [
+     [
+      "Bergen",
+      "10.1 in (256 mm)",
+      "6.2 in (158 mm)",
+      "98.3 in (2,496 mm)"
+     ],
+     [
+      "London",
+      "2.3 in (58 mm)",
+      "1.7 in (43 mm)",
+      "24.2 in (615 mm)"
+     ],
+     [
+      "Rome",
+      "2.5 in (64 mm)",
+      "1.6 in (41 mm)",
+      "36.2 in (920 mm)"
+     ],
+     [
+      "Madrid",
+      "1.3 in (32 mm)",
+      "0.4 in (9 mm)",
+      "16.4 in (417 mm)"
+     ],
+     [
+      "Seville",
+      "2.2 in (56 mm)",
+      "0.0 in (1 mm)",
+      "19.8 in (504 mm)"
+     ]
+    ],
+    "note": "Long-term averages from weather stations."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "On December 4 and 5, 2015, 13.4 in (341.4 mm) of rain fell at Honister Pass in Cumbria in 24 hours, the most that the UK has measured in any 24-hour period. Later that month Crib Goch, on Snowdon, collected 55 in (1,396.4 mm) of rain, the highest monthly total on record there.\n\nOn October 29, 2024, a slow-moving storm system that Spanish forecasters call a dana pushed warm, moist air from the Mediterranean toward Valencia. In one hour 7.3 in (184.6 mm) of rain fell, more than three times the 2.4 in (60 mm) that Spain’s weather service counts as torrential. Turís recorded 30.4 in (771.8 mm) in 24 hours, the second-highest daily total in Spanish records after 32.2 in (817.0 mm) at Oliva in 1987. At least 232 people died in the province of Valencia."
+  }
+ ],
+ "facts": {
+  "title": "10 rain and storm facts about Europe",
+  "items": [
+   [
+    "A Greek storm dropped a year of rain in less than a day.",
+    "In September 2023, Storm Daniel brought such heavy rain to Greece that some places received the equivalent of an average year’s worth in under 24 hours."
+   ],
+   [
+    "Europe’s wettest weather station sits on a Montenegrin mountain.",
+    "Crkvice, on the slope of Mount Orjen, averaged 181 in (4,593 mm) of rain a year from 1961 to 1990, with winter the wettest season. The mountain forces moist air upward, and storms that form near Genoa add to the rain."
+   ],
+   [
+    "A violent tornado crossed southeastern Czechia in 2021.",
+    "On June 24, 2021, it formed near Břeclav and lasted about 40 minutes. Surveyors rated it IF4, and its damage path was 16.8 miles (27.1 km) long and up to about 1.7 miles (2,800 m) wide."
+   ],
+   [
+    "Rain can fall in huge amounts in five minutes.",
+    "At Preston in Lancashire on August 10, 1893, about 1.3 in (32 mm) fell in just five minutes, which is still the UK’s highest five-minute total."
+   ],
+   [
+    "Western Scotland has a rainforest of moss and lichen.",
+    "Places near the Atlantic coast with mild, very wet air can grow temperate rainforest, and the right climate covers less than 1 percent of the planet. The west coast of Scotland is one such place, and tree lungwort, a large leafy lichen that once grew all across western Europe, is one of its best-known species."
+   ],
+   [
+    "Britain’s rain counting began with a four-page pamphlet.",
+    "In 1860 George Symons printed a four-page pamphlet, English Rainfall, covering more than 150 stations. It grew into the British Rainfall Organization, which published yearly volumes until 1968 and joined the Met Office in 1919."
+   ],
+   [
+    "A Norwegian scientist worked out how clouds make rain.",
+    "Tor Bergeron, a member of the Bergen School of Meteorology, described how rain forms in a cloud that holds both ice crystals and water droplets. The same Bergen group also came up with the idea of weather fronts."
+   ],
+   [
+    "Europe’s only desert once played the Wild West.",
+    "The Tabernas Desert in Almería, Spain, is described by National Geographic as Europe’s only desert. Sergio Leone shot his Dollars trilogy there in the 1960s, and more than 300 films have been made in the area since the 1950s."
+   ],
+   [
+    "It rains in Bergen on about two days out of three.",
+    "Measurements at Fredriksberg in the city show 232 days a year with at least a trace of rain, which means 0.004 in (0.1 mm) or more, and 133 days without."
+   ],
+   [
+    "Spain’s autumn storms have a name of their own.",
+    "A dana, also called a gota fría or cold drop, is a cut-off low that breaks away from the westerly winds and sits almost still for days. Over Spain it pulls warm, wet air from the Mediterranean underneath the cold air aloft, usually in autumn."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Precipitation, European State of the Climate 2024",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2024,
+   "url": "https://climate.copernicus.eu/esotc/2024/precipitation"
+  },
+  {
+   "title": "Precipitation, European State of the Climate 2023",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2023,
+   "url": "https://climate.copernicus.eu/esotc/2023/precipitation"
+  },
+  {
+   "title": "UK climate extremes",
+   "publisher": "Met Office",
+   "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/uk-climate-extremes"
+  },
+  {
+   "title": "Flooding, European State of the Climate 2024",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2024,
+   "url": "https://climate.copernicus.eu/esotc/2024/flooding"
+  },
+  {
+   "title": "Flooding, European State of the Climate 2023",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2023,
+   "url": "https://climate.copernicus.eu/esotc/2023/flooding"
+  },
+  {
+   "title": "Report published on the joint damage survey of the tornado in Southeast Czechia on 24 June 2021",
+   "publisher": "European Severe Storms Laboratory",
+   "year": 2022,
+   "url": "https://www.essl.org/cms/report-published-on-the-joint-damage-survey-of-the-tornado-in-southeast-czechia-on-24-june-2021/"
+  },
+  {
+   "title": "Precipitation extremes in the wettest Mediterranean region (Krivosije) and associated atmospheric circulation types",
+   "publisher": "Natural Hazards and Earth System Sciences",
+   "url": "https://nhess.copernicus.org/articles/12/687/2012/nhess-12-687-2012.pdf",
+   "year": 2012
+  },
+  {
+   "title": "Temperate rainforest",
+   "publisher": "Woodland Trust",
+   "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/habitats/temperate-rainforest/"
+  },
+  {
+   "title": "British Rainfall",
+   "publisher": "Met Office",
+   "url": "https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/british-rainfall"
+  },
+  {
+   "title": "Bergeron, Tor Harold Percival",
+   "publisher": "Encyclopedia.com",
+   "url": "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/bergeron-tor-harold-percival"
+  },
+  {
+   "title": "Why visit Tabernas, home to Europe's only desert",
+   "publisher": "National Geographic",
+   "url": "https://www.nationalgeographic.com/travel/article/tabernas-spain-desert-wild-west-town"
+  },
+  {
+   "title": "Bergen - Rain City",
+   "publisher": "Kringom (University of Bergen)",
+   "url": "https://www.grind.no/en/midthordland/bergen/bergen-rain-city"
+  },
+  {
+   "title": "Cut-off lows, cold drops and DANA",
+   "publisher": "Royal Meteorological Society",
+   "url": "https://rmets.org/metmatters/cut-lows-cold-drops-and-dana"
+  }
+ ]
+}

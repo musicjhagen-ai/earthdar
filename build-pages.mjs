@@ -631,7 +631,7 @@ const SEARCH_PAGES = [];   // the English pages, for the site search index (src/
 // links to pages that are cut (src/keep.js): a link to a removed page or family is dropped from the built page, and a tile group left empty goes with it
 const DEAD_FAMILY = /^\/(radar\/[^/]+|satellite-passes\/[^/]+|sunrise-sunset\/[^/]+|sky-tonight\/[^/]+|fishing-times\/[^/]+|time\/[^/]+|time-difference\/[^/]+|northern-lights\/[^/]+|southern-lights\/[^/]+|tap-water\/[^/]+|growing-zone\/[^/]+|frost-dates\/[^/]+|speed-cameras\/[^/]+|license-plate-cameras\/[^/]+|solar-eclipses\/2027-08-02\/[^/]+)$/;
 const LIVE_PATH = new Set(PAGES.map((q) => "/" + q.slug).concat(CATEGORIES.map((q) => "/" + q.slug)));
-const CUT_PATH = new Set(ALL_PAGES.filter((q) => !LIVE_PATH.has("/" + q.slug)).map((q) => "/" + q.slug).concat(["/white-christmas", "/weather-radar", "/radar/cities", "/time/cities", "/meeting-planner", "/solar-eclipses/2027-08-02/cities"]));
+const CUT_PATH = new Set(ALL_PAGES.filter((q) => !LIVE_PATH.has("/" + q.slug)).map((q) => "/" + q.slug).concat(["/white-christmas", "/weather-radar", "/radar/cities", "/time/cities", "/meeting-planner", "/solar-eclipses/2027-08-02/cities"]).concat(FAM.astro ? [] : ASTRO_DIRS.map((d) => "/" + d)));
 function dropDead(html) {
   const dead = (h) => { const u = h.split("#")[0].split("?")[0]; return !isReleased(u) && !(u === "/weather-radar" && pagesIn("weather-radar").length) && (CUT_PATH.has(u) || DEAD_FAMILY.test(u)); };
   return html.replace(/<a\s[^>]*?href="(\/[^"]*)"[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>/g, (m, h) => (dead(h) ? "" : m))

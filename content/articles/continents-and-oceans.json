@@ -1,0 +1,153 @@
+{
+ "headline": "The climates of the continents and the oceans between them",
+ "about": "This map shows the seven continents in six colors, with Antarctica in gray, and the five oceans labeled in between. Click a continent or an ocean to see its area and a few facts, such as the highest point or the deepest trench. The list beside the map can be sorted by name or by area.\n\nThe shapes come from Natural Earth, so the outlines are simplified. The oceans are not separate from one another, because they are joined into one body of water, but the five names are a handy way to talk about its parts.\n\nThe continents and oceans set the big pattern of weather. Land warms and cools quickly, while water holds heat for a long time, so the middle of a big continent has hotter summers and colder winters than a coast. Ocean winds carry moisture toward the land, and where mountains stand in the way, one side gets the rain and the other stays dry.\n\nUse the map to see how large each piece is, then think about what that means for its weather.",
+ "sections": [
+  {
+   "title": "Hot and cold on every continent",
+   "text": "The highest temperature in the table is from Death Valley in North America, and the lowest is from the high ice of Antarctica. The hot records come mostly from dry lands, in Tunisia, Kuwait, Argentina, Australia and California, and the cold ones from the frozen interiors of Siberia, Yukon and Antarctica.\n\nFor each continent the table gives the hottest and the coldest air temperature that the WMO archive accepts. If you click the continents on the map, you can compare their size with how wide their range of temperatures is.",
+   "table": {
+    "head": [
+     "Continent",
+     "Hottest on record",
+     "Coldest on record"
+    ],
+    "rows": [
+     [
+      "Africa",
+      "131°F (55.0°C), Kebili, Tunisia, 1931",
+      "-11°F (-23.9°C), Ifrane, Morocco, 1935"
+     ],
+     [
+      "Asia",
+      "129.0°F (53.9°C), Mitribah, Kuwait, 2016",
+      "-90°F (-67.8°C), Verkhoyansk, 1892, and Oimyakon, 1933, Russia"
+     ],
+     [
+      "Europe",
+      "119.8°F (48.8°C), Siracusa, Italy, 2021",
+      "-72.6°F (-58.1°C), Ust'Shchugor, Russia, 1978"
+     ],
+     [
+      "North America",
+      "134°F (56.7°C), Furnace Creek, California, 1913",
+      "-81.4°F (-63.0°C), Snag, Yukon, 1947"
+     ],
+     [
+      "South America",
+      "120°F (48.9°C), Rivadavia, Argentina, 1905",
+      "-27°F (-32.8°C), Sarmiento, Argentina, 1907"
+     ],
+     [
+      "Australia and Oceania",
+      "123°F (50.7°C), Oodnadatta, Australia, 1960",
+      "-14.0°F (-25.6°C), Ranfurly, New Zealand, 1903"
+     ],
+     [
+      "Antarctica",
+      "64.9°F (18.3°C), Esperanza, 2020",
+      "-128.6°F (-89.2°C), Vostok, 1983"
+     ]
+    ],
+    "note": "Records archived by the World Meteorological Organization, which sorts places by its own regions. Dates are the year of the reading."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "Antarctica sits at both ends of the story. On July 21, 1983, the Russian research station at Vostok, high on the ice, recorded -128.6°F (-89.2°C), the lowest temperature ever measured on Earth. Nearly thirty-seven years later, on February 6, 2020, the Esperanza base on the northern tip of the Antarctic Peninsula reached 64.9°F (18.3°C), the warmest day on record for the continent.\n\nEurope set its own record the next year. On August 11, 2021, a weather station at Siracusa in Sicily measured 119.8°F (48.8°C), the highest temperature on record for the continent. It took the place of a reading from Athens, Greece, that had stood for 44 years, since July 10, 1977."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about continents and oceans",
+  "items": [
+   [
+    "The Sargasso Sea is the only sea without a land boundary.",
+    "It lies in the Atlantic Ocean, and its floating seaweed gives shelter to turtles, fish and crabs. Threatened eels spawn there, and humpback whales pass through every year."
+   ],
+   [
+    "Sailors call the latitudes 40 to 50 degrees south the Roaring Forties.",
+    "Strong westerly winds blow there, and during the Age of Sail they pushed ships across the Pacific at great speed. Sailing the other way around Cape Horn could take weeks."
+   ],
+   [
+    "Cold water rises along some coasts, and fish gather there.",
+    "When wind blows along a shore, it pushes the surface water away and cold, nutrient-rich water comes up from below. This is called upwelling, and good fishing grounds are usually found where it is common."
+   ],
+   [
+    "A belt near the equator called the doldrums can leave sailing ships stuck for weeks.",
+    "It reaches about 5 degrees north and south of the equator. Warm air rises there, so there is little wind at the surface and a lot of showers and storms."
+   ],
+   [
+    "On the Hawaiian Islands, one side of an island is damp and the other is dry.",
+    "The northeast trade winds bring moist air from the Pacific, and it rains on the side facing the wind. By the time the air crosses the mountains it is dry, so places such as Waikiki, on the sheltered side, are sunny."
+   ],
+   [
+    "The Somali Current changes direction with the seasons.",
+    "It flows off the northeast coast of Africa, and unlike most big ocean currents it reverses each year as the Indian monsoon winds change. In summer a huge whirl of water called the Great Whirl forms along its path, and cold water rises near the coast."
+   ],
+   [
+    "Arica in northern Chile once went 172 months without any rain.",
+    "The World Meteorological Organization says no rain fell there from October 1903 to January 1918, which is more than 14 years. Arica sits in the Atacama Desert, between the Andes and the Pacific."
+   ],
+   [
+    "A beetle in the Namib Desert drinks fog by standing on its head.",
+    "It faces into the wind with its head down. Fog condenses on its back and runs down to its mouth. In the inland desert, fog comes about 30 days a year."
+   ],
+   [
+    "One of the rainiest places on record is in India.",
+    "Mawsynram receives an average of 467.4 inches (11.872 meters) of rain a year, according to the World Meteorological Organization."
+   ],
+   [
+    "Africa's rainiest place is on the coast of Cameroon.",
+    "Debundscha averages 405.0 inches (10.287 meters) of rain a year, even though most of the continent is known for its dry deserts."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "World Meteorological Organization global weather and climate extremes archive: table of records",
+   "publisher": "World Meteorological Organization",
+   "year": 2025,
+   "url": "https://public.wmo.int/sites/default/files/2025-07/Table_Records_25Jul2025.pdf"
+  },
+  {
+   "title": "What is the Sargasso Sea?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/sargassosea.html"
+  },
+  {
+   "title": "What are the Roaring Forties?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/roaring-forties.html"
+  },
+  {
+   "title": "What is upwelling?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/upwelling.html"
+  },
+  {
+   "title": "What are the doldrums?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/doldrums.html"
+  },
+  {
+   "title": "What do leeward and windward mean?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/windward-leeward.html"
+  },
+  {
+   "title": "Longest sustained dry period",
+   "publisher": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/535834-longest-sustained-dry-period"
+  },
+  {
+   "title": "Fog-basking behaviour and water collection efficiency in Namib Desert darkling beetles",
+   "publisher": "Frontiers in Zoology (Nørgaard and Dacke)",
+   "year": 2010,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599"
+  },
+  {
+   "title": "Seasonal cycle and annual reversal of the Somali Current in an eddy-resolving global ocean model",
+   "publisher": "U.S. Department of Energy, Earth and Environmental Systems Modeling",
+   "url": "https://eesm.science.energy.gov/research-highlights/seasonal-cycle-and-annual-reversal-somali-current-eddy-resolving-global-ocean"
+  }
+ ]
+}

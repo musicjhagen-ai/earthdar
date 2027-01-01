@@ -1,0 +1,157 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Kanto_Koshin.html",
+   "find": [
+    "Siberia",
+    "sunny weather",
+    "southern parts",
+    "Tokyo metropolitan"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/sakura/data/sakura004_07.html",
+   "find": [
+    "福岡",
+    "東京",
+    "大阪",
+    "金沢",
+    "仙台",
+    "青森",
+    "札幌",
+    "稚内",
+    "1991-2020"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Kanto_Koshin.html",
+   "find": [
+    "14 January 2013",
+    "cyclone",
+    "offshore",
+    "heavy snow"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.jma.go.jp/jma/jma-eng/satellite/himawari89.html",
+   "find": [
+    "2 November 2016",
+    "13 December 2022",
+    "7 July 2015",
+    "back-up"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.jma.go.jp/jma/jma-eng/satellite/himawari89.html",
+   "find": [
+    "2.5 minutes",
+    "10 minutes",
+    "16 observation bands",
+    "10 for infrared"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://earthobservatory.nasa.gov/images/146451/drift-ice-in-the-sea-of-okhotsk",
+   "find": [
+    "44° North",
+    "East Siberia",
+    "Amur",
+    "Northern Hemisphere"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://earthobservatory.nasa.gov/images/146451/drift-ice-in-the-sea-of-okhotsk",
+   "find": [
+    "mid-January",
+    "early February",
+    "Abashiri",
+    "Drift Ice Festival"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nippon.com/en/nipponblog/m00020/",
+   "find": [
+    "five or six blossoms",
+    "full bloom",
+    "80%",
+    "JMA"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.nippon.com/en/nipponblog/m00020/",
+   "find": [
+    "Yasukuni",
+    "1966",
+    "Kyoto",
+    "observatory"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Hokkaido.html",
+   "find": [
+    "Sea mist",
+    "Oyashio",
+    "Pacific side",
+    "southerly winds"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.jma.go.jp/jma/jma-eng/satellite/introduction/history.html",
+   "find": [
+    "first GMS was launched in July 1977",
+    "April 6 1978",
+    "Geostationary"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.data.jma.go.jp/env/kosahp/en/kosa.html",
+   "find": [
+    "mineral particles",
+    "semi-arid",
+    "westerly winds",
+    "Himawari"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://science.nasa.gov/earth/earth-observatory/showy-swirls-around-jeju-island",
+   "find": [
+    "18 and 54 kilometers",
+    "counterrotating vortices",
+    "too weak",
+    "isolated"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://ourworldindata.org/data-insights/japans-cherry-trees-have-been-blossoming-earlier-due-to-warmer-spring-temperatures",
+   "find": [
+    "Yasuyuki Aono",
+    "Osaka Prefecture University",
+    "ninth century",
+    "diaries"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://datahub.io/core/kyoto-cherry-blossom",
+   "find": [
+    "24 March 2023",
+    "27 March 1409",
+    "earliest"
+   ]
+  }
+ ]
+}

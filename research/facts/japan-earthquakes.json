@@ -1,0 +1,248 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist.html",
+   "find": [
+    "11 areas",
+    "climatic characteristics"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Okinawa.html",
+   "find": [
+    "subtropical",
+    "early May",
+    "mild"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=14&block_no=47412",
+   "find": [
+    "1146.1",
+    "-6.4",
+    "26.4",
+    "479",
+    "1991"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=34&block_no=47590",
+   "find": [
+    "1276.7",
+    "-1.3",
+    "28.2",
+    "1991"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=54&block_no=47604",
+   "find": [
+    "1845.9",
+    "30.8",
+    "139",
+    "1991"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662",
+   "find": [
+    "1598.2",
+    "31.3",
+    "1.2"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=62&block_no=47772",
+   "find": [
+    "1338.3",
+    "33.7",
+    "1991"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=82&block_no=47807",
+   "find": [
+    "1686.9",
+    "32.5",
+    "3.9",
+    "1991"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=91&block_no=47936",
+   "find": [
+    "2161.0",
+    "31.8",
+    "14.9",
+    "1991"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.jma.go.jp/jma/en/Activities/eew.html",
+   "find": [
+    "1 October 2007",
+    "Early Warning"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.jma.go.jp/jma/en/Activities/earthquake.html",
+   "find": [
+    "slowing down trains",
+    "controlling elevators",
+    "arrival time"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.jma.go.jp/jma/en/Activities/earthquake.html",
+   "find": [
+    "32 hours",
+    "Ansei",
+    "1944",
+    "1946"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.nippon.com/en/articles/-/54330",
+   "find": [
+    "first ever megaquake alert",
+    "Hyūganada",
+    "Miyazaki",
+    "August 15"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://lemelson.mit.edu/resources/john-milne",
+   "find": [
+    "Yokohama",
+    "1880",
+    "Ewing",
+    "Gray",
+    "world's first seismological society"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.jma.go.jp/jma/en/Background/history.html",
+   "find": [
+    "1884",
+    "Nation-wide seismic intensity",
+    "first national weather forecast"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.jma.go.jp/jma/en/Activities/earthquake.html",
+   "find": [
+    "10 degrees",
+    "seismic intensity scale",
+    "5 lower"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.jstage.jst.go.jp/article/sola/20/0/20_2024-044/_article",
+   "find": [
+    "southerly winds",
+    "typhoon",
+    "Sea of Japan",
+    "significant impact"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://nrifd.fdma.go.jp/english/research/overcroweded_areas/03/index.html",
+   "find": [
+    "whirlwind",
+    "clothing factory",
+    "Kanto earthquake",
+    "most likely"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.nbcnews.com/news/amp/wbna42688590",
+   "find": [
+    "Aneyoshi",
+    "Do not build your homes below this point",
+    "11 households",
+    "tsunami"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.mlit.go.jp/tagengo-db/en/R3-00304.html",
+   "find": [
+    "70,000",
+    "350 years",
+    "only one tree",
+    "May 2012",
+    "27.5-meter"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.ndl.go.jp/en/imagebank/theme/namazue",
+   "find": [
+    "namazu",
+    "November 11, 1855",
+    "anthropomorphize",
+    "Kashima Daimyojin"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://publicdomainreview.org/collection/earthquakes-in-japanese-woodblock-prints/",
+   "find": [
+    "Kashima",
+    "stone",
+    "catfish",
+    "1855"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://earthobservatory.nasa.gov/images/92832/landslides-in-hokkaido",
+   "find": [
+    "September 6, 2018",
+    "Jebi",
+    "6.6",
+    "saturated",
+    "pumice"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://depts.washington.edu/liquefy/html/quakes/niigata/niigata.html",
+   "find": [
+    "Kawagishi",
+    "tilted severely",
+    "remarkably little structural damage",
+    "liquefaction"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://verisk.com/blog/tsunami-risk-in-japan-a-devastating-event-124-years-ago-today",
+   "find": [
+    "mild shaking",
+    "22,000",
+    "9,000 homes",
+    "slope failure"
+   ]
+  }
+ ]
+}

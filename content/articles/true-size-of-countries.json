@@ -1,0 +1,164 @@
+{
+ "headline": "The true size of places, and how size shapes their climate",
+ "about": "This map lets you drag countries around to see how big they are next to one another. Each country is a copy of its real shape. When you move it toward the equator or the poles, the shape is turned on the globe, so it keeps its true size while the flat map stretches around it.\n\nClick a country to make a copy, then drag the copy over a country you know. The size in square kilometers and square miles is shown, and the area is worked out in your browser on a sphere. You can change the color of a copy, remove it, or press Clear to start over.\n\nThe map uses the Web Mercator projection, the same one most online maps use. It is handy for finding a street, but it makes places near the poles look much bigger than they are. Size matters for weather too, because a large country often contains many kinds of climate, and a place near the poles has a very different climate from one near the equator.\n\nNatural Earth outlines are used and simplified, so small islands and coastlines are approximate.",
+ "sections": [
+  {
+   "title": "Size, latitude and climate",
+   "text": "A big country can hold many kinds of weather, because it covers many latitudes and many distances from the sea. Russia stretches from the Arctic to warm southern valleys, and Brazil spans the equator and the tropics. A smaller country usually has fewer climates, but a high mountain or a long coast can change that.\n\nThe table sets six countries beside Greenland, the island that looks so large on a Mercator map. Russia is nearly eight times bigger than Greenland, Brazil almost four times and Australia about three and a half times. Kazakhstan and the Democratic Republic of the Congo are only a little larger. Size alone does not set the weather, so it helps to look at how far a country reaches north and south and how far it lies from the sea.",
+   "table": {
+    "head": [
+     "Country",
+     "True area",
+     "Times Greenland"
+    ],
+    "rows": [
+     [
+      "Russia",
+      "6,601,668 sq mi (17,098,242 sq km)",
+      "7.9"
+     ],
+     [
+      "Brazil",
+      "3,287,957 sq mi (8,515,770 sq km)",
+      "3.9"
+     ],
+     [
+      "Australia",
+      "2,988,902 sq mi (7,741,220 sq km)",
+      "3.6"
+     ],
+     [
+      "Kazakhstan",
+      "1,052,090 sq mi (2,724,900 sq km)",
+      "1.3"
+     ],
+     [
+      "Democratic Republic of the Congo",
+      "905,355 sq mi (2,344,858 sq km)",
+      "1.1"
+     ],
+     [
+      "Greenland",
+      "836,330 sq mi (2,166,086 sq km)",
+      "1.0"
+     ]
+    ],
+    "note": "Total areas include lakes and rivers. The last column is each area divided by Greenland's."
+   }
+  },
+  {
+   "title": "Map history",
+   "text": "In 1569 the Flemish mapmaker Gerardus Mercator published a map for sailors. On his projection a ship that holds one compass direction sails in a straight line, which made it very useful for navigation. The cost was that areas grow more and more stretched toward the poles.\n\nIn the 1800s James Gall of Edinburgh drew a projection that kept the poles from growing so large. In 1967 Arno Peters promoted a map that kept areas equal, and the argument over how to draw the world has gone on ever since."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about the size of places",
+  "items": [
+   [
+    "A country can look much bigger than it is on a Mercator map.",
+    "The classic example is Greenland, which looks larger than South America. The USGS manual on map projections says it is only one-eighth the size."
+   ],
+   [
+    "Two ice sheets hold most of the fresh water on Earth.",
+    "The Greenland and Antarctic ice sheets contain more than 99 percent of the fresh water ice on the planet. Together they store over 68 percent of all the fresh water on Earth."
+   ],
+   [
+    "The Antarctic ice sheet is bigger than Brazil.",
+    "It extends almost 5.4 million square miles (14 million square kilometers). Brazil covers about 3.3 million square miles (8.5 million square kilometers)."
+   ],
+   [
+    "Chile holds the biggest ice field in the Southern Hemisphere outside Antarctica.",
+    "NASA says the Southern Patagonian Ice Field covers about 5,000 square miles (13,000 square kilometers) in the Andes of Chile and Argentina. It is about 220 miles (360 kilometers) long."
+   ],
+   [
+    "Some parts of Siberia average below -40°F (-40°C) in January.",
+    "In summer the long days thaw the top layer of the frozen ground. Average temperatures there can rise above 50°F (10°C)."
+   ],
+   [
+    "Eastern DR Congo has some of the most lightning anywhere.",
+    "A NASA map of satellite records shows as many as 150 flashes per year over each square kilometer in the far east of the country. Central Africa gets lightning through the whole year."
+   ],
+   [
+    "Australia has a lake bed that is dry most of the time.",
+    "Lake Eyre sits at the lowest natural point in the country. Water only rarely reaches it, and it fills completely less often still. After unusually heavy rain in 2019, the Bureau of Meteorology estimated that 80 percent of the lake was covered."
+   ],
+   [
+    "Kazakhstan shares a sea that almost vanished.",
+    "In the 1960s the Soviet Union diverted the rivers feeding the Aral Sea to irrigate farms on the dry plains of Kazakhstan, Uzbekistan and Turkmenistan. The lake had been the fourth largest in the world, and it shrank to a fraction of its size."
+   ],
+   [
+    "Canada has the longest coastline of any country.",
+    "Guinness World Records gives at least 125,567 miles (202,080 kilometers) of sea-bordered shoreline, on the Atlantic, Pacific and Arctic oceans. Some measurements reach as high as 151,019 miles (243,042 kilometers)."
+   ],
+   [
+    "Dust from one dry lake bed in Chad feeds plants in the Amazon.",
+    "Winds carry phosphorus-rich dust from the Bodélé Depression across the Atlantic. About 22,000 tons of phosphorus land in the Amazon each year."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Map Projections: A Working Manual",
+   "publisher": "U.S. Geological Survey (John P. Snyder)",
+   "year": 1987,
+   "url": "https://pubs.usgs.gov/pp/1395/report.pdf"
+  },
+  {
+   "title": "Largest countries in the world by area",
+   "publisher": "Worldometer",
+   "url": "https://www.worldometers.info/geography/largest-countries-in-the-world/"
+  },
+  {
+   "title": "Ice sheets",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets"
+  },
+  {
+   "title": "Glaciers",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers"
+  },
+  {
+   "title": "Frozen ground and permafrost",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://nsidc.org/learn/parts-cryosphere/frozen-ground-permafrost"
+  },
+  {
+   "title": "Arctic weather and climate",
+   "publisher": "National Snow and Ice Data Center",
+   "url": "https://nsidc.org/learn/parts-cryosphere/arctic-weather-and-climate"
+  },
+  {
+   "title": "NASA satellite reveals how much Saharan dust feeds Amazon's plants",
+   "publisher": "NASA",
+   "url": "https://www.nasa.gov/content/goddard/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants"
+  },
+  {
+   "title": "Mosaic of the Southern Patagonian Ice Field",
+   "publisher": "NASA Earth Observatory",
+   "year": 2002,
+   "url": "https://science.nasa.gov/earth/earth-observatory/mosaic-of-the-southern-patagonian-ice-field-2199/"
+  },
+  {
+   "title": "Global lightning activity",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/global-lightning-activity-85600/"
+  },
+  {
+   "title": "Floodwaters surge through the Australian outback",
+   "publisher": "NASA Earth Observatory",
+   "year": 2025,
+   "url": "https://earthobservatory.nasa.gov/images/154116/floodwaters-surge-through-the-australian-outback"
+  },
+  {
+   "title": "Shrinking Aral Sea",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://earthobservatory.nasa.gov/world-of-change/AralSea"
+  },
+  {
+   "title": "Longest coastline",
+   "publisher": "Guinness World Records",
+   "url": "https://www.guinnessworldrecords.com/world-records/65957-longest-coastline"
+  }
+ ]
+}

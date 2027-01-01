@@ -1,0 +1,159 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://climate.copernicus.eu/esotc/2024/temperature",
+   "find": [
+    "warmest year on record",
+    "three warmest",
+    "2020",
+    "45%"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://climate.copernicus.eu/esotc/2024/thermal-stress",
+   "find": [
+    "61,700",
+    "2022",
+    "47,700",
+    "heat-related"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://climate.copernicus.eu/esotc/2024/thermal-stress",
+   "find": [
+    "47,700",
+    "61,700",
+    "2023"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://climate.copernicus.eu/esotc/2024/thermal-stress",
+   "find": [
+    "very strong heat stress",
+    "38",
+    "feels-like",
+    "32"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/uk-climate-extremes",
+   "find": [
+    "122 mph",
+    "18 February 2022",
+    "Needles",
+    "142 mph",
+    "Fraserburgh"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/uk-climate-extremes",
+   "find": [
+    "-27.2",
+    "Braemar",
+    "Altnaharra",
+    "1895",
+    "1995"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.essl.org/cms/2023/07/",
+   "find": [
+    "19 cm",
+    "Azzano Decimo",
+    "24 July 2023",
+    "16cm",
+    "Carmignano"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.cbsnews.com/news/ice-not-thick-enough-for-dutch-skating-marathon/",
+   "find": [
+    "15 centimeters",
+    "1997",
+    "six inches",
+    "Elfstedentocht"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.cbsnews.com/amp/news/elfstedentocht-netherlands-skating-marathon-bill-whitaker-60-minutes-2020-03-08",
+   "find": [
+    "125-mile",
+    "11 cities",
+    "1909"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nationalgeographic.com/history/history-magazine/article/1709-deep-freeze-europe-winter",
+   "find": [
+    "Baltic",
+    "four whole months",
+    "Venice",
+    "ice skates",
+    "500 years"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://climate.copernicus.eu/esotc/2024/thermal-stress",
+   "find": [
+    "17 July 2024",
+    "20%",
+    "7 August 2010",
+    "1950"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://wmo.int/media/press-release/wmo-confirms-verification-of-new-continental-european-temperature-record",
+   "find": [
+    "48.8",
+    "Sicilia",
+    "Syracuse",
+    "continental Europe"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://wmo.int/media/press-release/wmo-confirms-verification-of-new-continental-european-temperature-record",
+   "find": [
+    "48.0",
+    "10 July 1977",
+    "Athens",
+    "Elefsina"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://donneespubliques.meteofrance.fr/donnees_libres/bulletins/BCM/199912.pdf",
+   "find": [
+    "Sylvain",
+    "180",
+    "Montsouris",
+    "170",
+    "Chassiron",
+    "198"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.ecmwf.int/node/19972",
+   "find": [
+    "Filomena",
+    "Madrid",
+    "50 cm",
+    "30 hours",
+    "1971"
+   ]
+  }
+ ]
+}

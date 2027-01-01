@@ -1,0 +1,17 @@
+{"claims":[
+{"for":"climate","url":"https://www.timeanddate.com/time/country-with-the-most-time-zones.html","find":["12 time zones","11 time zones","united kingdom and australia (9 each)","canada (6)"]},
+{"for":"climate","url":"https://www.timeanddate.com/time/china/one-time-zone.html","find":["15 degrees","ideal","highest"]},
+{"for":"history 1","url":"https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/","find":["144","October 11, 1883","November 18, 1883","two noons"]},
+{"for":"history 2","url":"https://data.iana.org/time-zones/tzdb/NEWS","find":["british columbia","alberta","northwest territories","manitoba","morocco","cuba","2027-11-07"]},
+{"for":"fact 1","url":"https://www.timeanddate.com/time/dst/history.html","find":["Hudson","1895","Wellington Philosophical Society","1905","Willett"]},
+{"for":"fact 1","url":"https://blog.sciencemuseum.org.uk/why-do-we-change-the-clocks","find":["entomologist","Hudson","two hours"]},
+{"for":"fact 2","url":"https://news.asu.edu/20180305-discoveries-why-arizona-has-opted-out-daylight-saving-time","find":["April to October 1967","energy consumption soared","air conditioners"]},
+{"for":"fact 3","url":"https://www.timeanddate.com/time/china/one-time-zone.html","find":["60 degrees","Kashgar","15:10","Xinjiang time","2 hours behind"]},
+{"for":"fact 4","url":"https://en.visitsvalbard.com/inspiration/various/the-midnight-sun-in-svalbard","find":["19 April to 23 August","Longyearbyen","after midnight"]},
+{"for":"fact 5","url":"https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/","find":["1879","Cleveland Abbe","Committee on Standard Time","accurate weather forecasts"]},
+{"for":"fact 6","url":"https://www.timeanddate.com/astronomy/earliest-sunset.html","find":["earliest sunset","few days before","equation of time","latest sunrise"]},
+{"for":"fact 7","url":"https://science.nasa.gov/earth/earth-observatory/months-in-the-midnight-sun-154342/","find":["84 days","May 10","August 2","ponds","northernmost"]},
+{"for":"fact 8","url":"https://www.history.com/articles/states-without-daylight-savings-time","find":["1967","11 to 13.5 hours","equator"]},
+{"for":"fact 9","url":"https://www.washington.edu/news/2022/11/02/deer-vehicle-dst/","find":["16%","23 states","rut","after sunset"]},
+{"for":"fact 10","url":"https://www.nesdis.noaa.gov/news/nighttime-begins-the-south-pole-no-sunrise-the-next-six-months","find":["March 20","Amundsen-Scott","six months"]}
+]}

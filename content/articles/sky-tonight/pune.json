@@ -1,0 +1,132 @@
+{
+ "headline": "Pune's sky tonight, and the months when it is clear",
+ "about": "In Pune a good night for the sky depends mostly on the season. The card above lists sunset, the hours of full darkness, the Moon and whichever planets are up. Below it the map shades the region by a single viewing score, which mixes the forecast cloud, how dark it is and how much the Moon lights the sky.\n\nThe cloud figures for Pune tell you when to plan. February, March and April are the clearest months, with average cloud cover of 21 to 22 percent. The cloud builds fast after that. June averages 82 percent and July 94 percent, and even September is still at 76 percent. The sky opens again in November, when the average is back to 30 percent.\n\nMoonlight matters as much as cloud for faint things. A full Moon lights up the whole sky, so the best nights for star clusters and the Milky Way are the week around a new Moon. The planets are bright enough to see at any phase, which makes them the best target from a city.\n\nThin high cloud and city haze are hard for a forecast to see, so the sky overhead has the last word. When the screen says clear but the stars look faint, wait a few minutes and look again.",
+ "sections": [
+  {
+   "title": "Pune's climate",
+   "text": "Pune has three seasons that are easy to tell apart. The hot season runs from March to May, when average afternoons reach about 100°F (37.9°C) in April and stay near 99°F (37.3°C) in May. The monsoon follows. June to September bring about 27 inches (671 mm) of rain, which is around 80 percent of the year's total of about 33 inches (841 mm), and the afternoons cool to about 82°F (27.8°C) in August.\n\nThe cool, dry season comes after the rains and runs through February. January afternoons average about 86°F (29.8°C), and the nights fall to about 52°F (11.2°C), which is the coolest the city gets. Rain is very scarce from December to April, and the sky stays clear through those months.\n\nJuly is the wettest month, with about 7.5 inches (190 mm), and October still brings about 4 inches (105 mm) as the rains fade.",
+   "table": {
+    "city": "pune",
+    "cols": [
+     "max",
+     "min",
+     "rain",
+     "cloud"
+    ]
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The worst flood in Pune's history came on July 12, 1961, when the Panshet dam burst. Reports say more than a thousand people died and hundreds of thousands of people were left homeless. Floodwater covered the whole first floor of Garware College on Karve Road, and red marks on buildings around the city still show how high the water reached.\n\nThe monsoon brought another flood in September 2019. Rain on the 24th, 25th and 26th measured 2.2 inches (55.9 mm), 3.4 inches (87.3 mm) and 2.1 inches (53.1 mm), and it left parts of the city under water."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Pune",
+  "items": [
+   [
+    "Lonavala, in Pune district, had 51 inches (1,290 mm) of rain in two days in July 2026.",
+    "On July 5 the town received 26 inches (670 mm), and another 24 inches (620 mm) fell on July 6. Most of it came down in the Bhor Ghat section of the Western Ghats."
+   ],
+   [
+    "A giant radio telescope stands about 50 miles from Pune.",
+    "At Khodad, 50 miles (80 km) north of the city, thirty dishes that are each 148 feet (45 meters) wide work together across 15 miles (25 km). The telescope began routine work in 2000 and astronomers from more than 25 countries use it."
+   ],
+   [
+    "Twice a year a pole in Pune casts no shadow at noon.",
+    "Around May 13 and again around July 30 the Sun passes straight overhead. The May date is the one you can count on, since late July is in the middle of the monsoon."
+   ],
+   [
+    "In 1750 a Peshwa ruler began bringing water to Pune from the hills above Katraj.",
+    "Nanasaheb Peshwa had two stone dams built at Katraj, 4 to 5 miles (6 to 8 km) south of the city, to catch rain running off the slopes. The water then flowed about 12 miles (20 km) through underground stone and clay pipes, using only the slope of the land."
+   ],
+   [
+    "A rare squirrel lives in a forest in Pune district.",
+    "In 2013 the state forest department counted between 1,306 and 1,742 giant squirrels, called shekaru locally, in the Bhimashankar sanctuary."
+   ],
+   [
+    "An April rain record from 1896 fell in 2026.",
+    "On April 2 the Shivajinagar station measured 2.6 inches (65 mm), well above the old April day record of 2 inches (51.1 mm) from April 4, 1896. The National Defence Academy recorded 3.3 inches (84 mm)."
+   ],
+   [
+    "A weather research institute for the tropics was founded in Pune in 1962.",
+    "The Institute of Tropical Meteorology began work on November 17, 1962, as a unit of the India Meteorological Department. In 1971 it became the autonomous Indian Institute of Tropical Meteorology."
+   ],
+   [
+    "Radio astronomy in India began when one scientist came home.",
+    "In 1963 Govind Swarup returned from the United States at Homi Bhabha's invitation and started a radio astronomy group at the Tata Institute in Mumbai. The center that grew from it now works on the Pune University campus."
+   ],
+   [
+    "A Pune institute runs a telescope in the far south.",
+    "The National Centre for Radio Astrophysics in Pune operates the Ooty Radio Telescope in Tamil Nadu. It was built in 1969 on a hill slope and is a single antenna 1,740 feet (530 meters) long."
+   ],
+   [
+    "India's national weather service once ran from Pune.",
+    "In 1928 Pune was chosen as the headquarters of the India Meteorological Department because of its favorable climate and nearness to the west coast. The Pune office is still nicknamed the Simla Office."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "What fuelled this year's flood fury in Pune?",
+   "publisher": "Down To Earth",
+   "year": 2019,
+   "url": "https://www.downtoearth.org.in/natural-disasters/what-fuelled-this-year-s-flood-fury-in-pune--67154"
+  },
+  {
+   "title": "July 12, 1961: 64 Years On, Pune Still Remembers Panshet Dam Horror",
+   "publisher": "Free Press Journal",
+   "year": 2025,
+   "url": "https://www.freepressjournal.in/pune/july-12-1961-64-years-on-pune-still-remembers-panshet-dam-horror"
+  },
+  {
+   "title": "History of the National Centre for Radio Astrophysics",
+   "publisher": "NCRA, Tata Institute of Fundamental Research",
+   "url": "https://www.ncra.tifr.res.in/ncra/history"
+  },
+  {
+   "title": "Zero Shadow Day",
+   "publisher": "Astronomical Society of India, Public Outreach and Education Committee",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/"
+  },
+  {
+   "title": "Peshwa Aqueducts",
+   "publisher": "Punyache Paani, Living Waters Museum",
+   "url": "https://punyachepaani.livingwatersmuseum.org/story/peshwa-aqueducts/"
+  },
+  {
+   "title": "Over 1,700 giant squirrels in Bhimashankar: Survey",
+   "publisher": "The Times of India, Pune",
+   "year": 2013,
+   "url": "https://media.rufford.org/media/project_reports/The%20Times%20of%20India%2C%20Pune%20-%20Monday%2C%20August%2019%2C%202013.pdf"
+  },
+  {
+   "title": "Pune Records Highest April Rain In 129 Years Since 1896",
+   "publisher": "Free Press Journal",
+   "year": 2026,
+   "url": "https://www.freepressjournal.in/pune/pune-records-highest-april-rain-in-129-years-since-1896-thunderstorms-hit-city"
+  },
+  {
+   "title": "Pune Municipal Corporation Approves Peshwa-Era Underground Water Pipeline Restoration",
+   "publisher": "The Bridge Chronicle",
+   "year": 2026,
+   "url": "https://www.thebridgechronicle.com/pune/pune-pmc-approves-peshwa-era-underground-water-pipeline-restoration-agn97"
+  },
+  {
+   "title": "IMD Celebrates 150 Years: Why Is Its Pune Office Known As 'Simla Office'?",
+   "publisher": "Free Press Journal",
+   "year": 2024,
+   "url": "https://www.freepressjournal.in/pune/imd-celebrates-150-years-why-its-pune-office-is-known-as-simla-office"
+  },
+  {
+   "title": "Lonavala gets 1,290 mm rainfall in 48 hours",
+   "publisher": "Deccan Herald",
+   "year": 2026,
+   "url": "https://www.deccanherald.com/india/maharashtra/monsoon-mayhem-in-maharashtra-tourist-hotspot-lonavala-gets-1290-mm-rainfall-in-48-hours-4064953"
+  },
+  {
+   "title": "History",
+   "publisher": "Indian Institute of Tropical Meteorology",
+   "url": "https://www.tropmet.res.in/इतिहास-1-Page"
+  }
+ ]
+}

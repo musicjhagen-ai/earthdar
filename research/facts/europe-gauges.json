@@ -1,0 +1,141 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://climate.copernicus.eu/esotc/2024/river-flow",
+   "find": [
+    "Thames",
+    "Loire",
+    "33-year",
+    "40%",
+    "1992",
+    "lowest"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://news.bbc.co.uk/2/hi/science/nature/2706077.stm",
+   "find": [
+    "307",
+    "30,000",
+    "24,000",
+    "Orkney",
+    "satellites"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.bbc.co.uk/news/uk-england-essex-21264408",
+   "find": [
+    "1,800",
+    "Netherlands",
+    "307"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.sciencealert.com/sinister-hunger-stones-dire-warnings-surfacing-european-heatwave-czech-drought-elbe-decin",
+   "find": [
+    "1616",
+    "Děčín",
+    "dozen",
+    "1417",
+    "weep"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.gov.uk/guidance/the-thames-barrier",
+   "find": [
+    "520",
+    "Woolwich",
+    "125",
+    "10 steel gates"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.gov.uk/guidance/the-thames-barrier",
+   "find": [
+    "221",
+    "1982",
+    "17 November 2025"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://mosevenezia.eu/wikimose/",
+   "find": [
+    "sessa",
+    "1966",
+    "fase lunare",
+    "vento",
+    "5 di mattina"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://mosevenezia.eu/mose/",
+   "find": [
+    "78",
+    "paratoie",
+    "3 metri",
+    "2003",
+    "barriere"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://oceans-and-fisheries.ec.europa.eu/ocean/marine-biodiversity/eel_en",
+   "find": [
+    "Sargasso",
+    "Gulf Stream",
+    "5-20 years",
+    "larvae"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://oceans-and-fisheries.ec.europa.eu/ocean/marine-biodiversity/eel_en",
+   "find": [
+    "critically endangered",
+    "hydro-electric",
+    "20 years",
+    "barriers"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/279826-l-histoire-du-zouave-du-pont-de-l-alma-the-statue-used-to-measure-flood-levels-on-the-seine",
+   "find": [
+    "Zouave",
+    "1856",
+    "shoulders",
+    "Alma",
+    "1910"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.gloucestershire.gov.uk/media/g4em3gxg/4-2a-severn-bore-factsheet.pdf",
+   "find": [
+    "Severn",
+    "10-13",
+    "250",
+    "260",
+    "equinoxes"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.goldmanprize.org/recipient/christine-jean/",
+   "find": [
+    "Loire",
+    "1980",
+    "January 1994",
+    "Christine Jean",
+    "wild"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/yoho/typhoon/statistics/average/average.html",
+   "find": [
+    "25.1",
+    "11.7",
+    "3.3",
+    "300 km",
+    "1991"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Okinawa.html",
+   "find": [
+    "rarely experiences",
+    "35",
+    "oceanic"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Kinki.html",
+   "find": [
+    "North Pacific High",
+    "35",
+    "very hot"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Hokkaido.html",
+   "find": [
+    "-20",
+    "inland",
+    "Siberia",
+    "Sea of Japan side"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.nippon.com/en/articles/-/17521",
+   "find": [
+    "237 deaths",
+    "July 2018",
+    "level 4",
+    "level 5"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.nippon.com/en/japan-data/h02498/",
+   "find": [
+    "41.8",
+    "Isesaki",
+    "August 5, 2025"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.nippon.com/en/japan-data/h02524/",
+   "find": [
+    "2.36",
+    "1898",
+    "hottest summer"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.nippon.com/en/behind/l00060",
+   "find": [
+    "June 1, 1884",
+    "Variable winds, changeable, some rain",
+    "Knipping"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.nippon.com/en/japan-data/h02498/",
+   "find": [
+    "1927",
+    "Uwajima",
+    "40.8",
+    "Yamagata",
+    "2007"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+   "find": [
+    "旭川",
+    "-41.0",
+    "1902年1月25日",
+    "富士山",
+    "-38.0",
+    "1981年2月27日"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://news.uchicago.edu/story/how-one-scientist-reshaped-what-we-know-about-tornadoes",
+   "find": [
+    "Mr. Tornado",
+    "never actually seen a tornado",
+    "1982",
+    "1971",
+    "1953"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://nobelprize.org/prizes/physics/2021/manabe/biographical",
+   "find": [
+    "Shingu",
+    "Ehime",
+    "typhoons",
+    "so much rain"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://www.nobelprize.org/prizes/physics/2021/popular-information/",
+   "find": [
+    "MANABE",
+    "physical modelling",
+    "Earth"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.inquirer.com/philly/blogs/weather/Winds-of-war.html",
+   "find": [
+    "Ooishi",
+    "1920s",
+    "Esperanto",
+    "ignored"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.gov-online.go.jp/hlj/en/january_2025/january_2025-09.html",
+   "find": [
+    "June 2021",
+    "50 to 300 km",
+    "20 to 50 km",
+    "imminent"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Hokuriku.html",
+   "find": [
+    "thunder storms",
+    "highest in winter",
+    "summer"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Tohoku.html",
+   "find": [
+    "Okhotsk High",
+    "Yamase",
+    "cool moist easterly"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php",
+   "find": [
+    "91.0",
+    "1966年9月25日",
+    "宮古島",
+    "85.3"
+   ]
+  }
+ ]
+}

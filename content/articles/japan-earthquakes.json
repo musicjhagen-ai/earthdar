@@ -1,0 +1,239 @@
+{
+ "headline": "Earthquakes across Japan, and how the country watches and warns",
+ "about": "This map puts a circle on every recent earthquake in and around Japan, using reports from the U.S. Geological Survey and the European-Mediterranean Seismological Centre. A bigger circle means a stronger earthquake. The color shows how deep it started, from yellow for shallow quakes near the surface to dark red for the deepest ones, which can start as far down as 435 miles (700 km). You can choose the last hour, day, week or month, and you can hide the small ones by setting a minimum magnitude of 2.5 or 4.5.\n\nClick a circle to see its time, depth and place. Depth matters because a shallow earthquake usually shakes the ground above it more strongly than a deep one of the same size. Japan sits where several plates of the Earth's crust push against each other, so the map is rarely empty. Most of the circles are small and are felt by nobody.\n\nThe magnitude on this map measures the energy an earthquake released. It differs from the intensity numbers the Japan Meteorological Agency reports, which measure how strongly a particular place shook. New earthquakes are often revised in the first hour or two, and a very recent circle may move or change size. For anything affecting your safety, please follow the Japan Meteorological Agency and your local officials.",
+ "sections": [
+  {
+   "title": "Japan's climate from Hokkaido to Okinawa",
+   "text": "Japan stretches a long way from north to south, and its weather changes with it. The Japan Meteorological Agency divides the country into 11 climate areas. Hokkaido in the north has long, cold winters with deep snow, while Okinawa in the far south has a subtropical climate with mild winters and a rainy season that starts in early May.\n\nThe mountains down the middle add a second divide. In winter the side facing the Sea of Japan, such as Niigata, gets far more snow than the Pacific side, such as Tokyo, where the air arrives dry. Sapporo gets about 189 inches (479 cm) of snow in a normal year, while Tokyo gets about 3 inches (8 cm) and Naha gets none. The table below compares seven cities using the averages for 1991 to 2020.",
+   "table": {
+    "head": [
+     "City",
+     "Jan low",
+     "Aug high",
+     "Rain a year",
+     "Snow a year"
+    ],
+    "rows": [
+     [
+      "Sapporo",
+      "20.5°F (-6.4°C)",
+      "79.5°F (26.4°C)",
+      "45.1 in (1,146 mm)",
+      "189 in (479 cm)"
+     ],
+     [
+      "Sendai",
+      "29.7°F (-1.3°C)",
+      "82.8°F (28.2°C)",
+      "50.3 in (1,277 mm)",
+      "23 in (59 cm)"
+     ],
+     [
+      "Niigata",
+      "32.2°F (0.1°C)",
+      "87.4°F (30.8°C)",
+      "72.7 in (1,846 mm)",
+      "55 in (139 cm)"
+     ],
+     [
+      "Tokyo",
+      "34.2°F (1.2°C)",
+      "88.3°F (31.3°C)",
+      "62.9 in (1,598 mm)",
+      "3 in (8 cm)"
+     ],
+     [
+      "Osaka",
+      "37.4°F (3.0°C)",
+      "92.7°F (33.7°C)",
+      "52.7 in (1,338 mm)",
+      "0.4 in (1 cm)"
+     ],
+     [
+      "Fukuoka",
+      "39.0°F (3.9°C)",
+      "90.5°F (32.5°C)",
+      "66.4 in (1,687 mm)",
+      "0.8 in (2 cm)"
+     ],
+     [
+      "Naha",
+      "58.8°F (14.9°C)",
+      "89.2°F (31.8°C)",
+      "85.1 in (2,161 mm)",
+      "0 in (0 cm)"
+     ]
+    ],
+    "note": "Average January lowest and August highest daily temperatures, yearly rain and yearly snowfall, 1991 to 2020, from the Japan Meteorological Agency."
+   }
+  },
+  {
+   "title": "Earthquake history",
+   "text": "Japan's modern study of earthquakes began with a shock. After a strong earthquake hit Yokohama in 1880, the British scientists John Milne, James Alfred Ewing and Thomas Gray founded the Seismological Society of Japan, the world's first society devoted to earthquakes. Milne was asked to lead it, but he chose to write and edit for its journal instead.\n\nFour years later, in 1884, the national weather service began nationwide observations of seismic intensity, the same year it issued Japan's first national weather forecast. The agency still reports shaking as an intensity number for each place, a scale that runs from 0 to 7 and is separate from magnitude."
+  }
+ ],
+ "facts": {
+  "title": "10 facts about Japan's earthquakes",
+  "items": [
+   [
+    "Japan can warn people seconds before the strong shaking arrives.",
+    "The Earthquake Early Warning service began on October 1, 2007. It gives the estimated intensity and arrival time as soon as an earthquake starts, so that trains can slow down and elevators can be controlled to avoid danger before the strong shaking reaches them."
+   ],
+   [
+    "A second huge earthquake has followed the first only 32 hours later.",
+    "On the Nankai Trough off southwest Japan, the Ansei-Tokai earthquake of 1854 was followed by the Ansei-Nankai earthquake a day and a half later. In the 1940s the two halves of the trough broke two years apart."
+   ],
+   [
+    "A first-ever megaquake advisory came from a magnitude 7.1 earthquake.",
+    "It was issued on August 8, 2024, after the quake off Miyazaki, and lifted on August 15. The advisory asked people along the Pacific coast to take extra care, and it did not predict a particular earthquake."
+   ],
+   [
+    "A typhoon's winds helped spread the fires after the 1923 Tokyo earthquake.",
+    "A study that recreated the weather of that day found strong southerly winds around noon, linked to a typhoon on the Sea of Japan coast, that appear to have had a significant impact on how the fires spread. Japan's fire research institute says a whirlwind of fire most likely swept across a clothing factory site."
+   ],
+   [
+    "A stone above one village told people where not to build.",
+    "In Aneyoshi, on the Iwate coast, a tablet reads, \"Do not build your homes below this point!\" The village of 11 households obeyed it, and its homes stayed out of reach of the 2011 tsunami."
+   ],
+   [
+    "Out of 70,000 pine trees, only one was left standing.",
+    "Takata Matsubara served Rikuzentakata as a windbreak for about 350 years. The 2011 tsunami left one tree, which died in May 2012. A 90-foot (27.5-meter) reconstruction using much of the original trunk now stands at the same spot."
+   ],
+   [
+    "Edo's people pictured earthquakes as a giant catfish.",
+    "Prints called namazu-e appeared after the Ansei Edo earthquake of November 11, 1855, and in many of them the catfish acts like a person. Legend says the god Kashima kept the fish still by pinning its head with a stone."
+   ],
+   [
+    "Typhoon rain helped an earthquake set off hundreds of landslides.",
+    "On September 6, 2018, a magnitude 6.6 earthquake struck Hokkaido just after the remnants of Typhoon Jebi drenched the south of the island. NASA says experts point to extremely saturated volcanic soils, with layers of porous pumice, as a key ingredient."
+   ],
+   [
+    "In 1964 the wet sand under Niigata began to act like a liquid.",
+    "During the Niigata earthquake, apartment buildings beside the Shinano River tilted severely, yet the buildings themselves had remarkably little structural damage. The event brought liquefaction to the attention of engineers and seismologists."
+   ],
+   [
+    "An 1896 earthquake barely shook the coast, yet its tsunami killed thousands.",
+    "It struck off Iwate Prefecture and caused only mild shaking, so people did not expect a tsunami. A slope failure triggered one anyway, and it destroyed nearly 9,000 homes and took more than 22,000 lives."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Earthquakes and tsunamis",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.jma.go.jp/jma/en/Activities/earthquake.html"
+  },
+  {
+   "title": "Earthquake Early Warning",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.jma.go.jp/jma/en/Activities/eew.html"
+  },
+  {
+   "title": "History of the Japan Meteorological Agency",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.jma.go.jp/jma/en/Background/history.html"
+  },
+  {
+   "title": "Climate of Japan",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist.html"
+  },
+  {
+   "title": "Normals for Sapporo, 1991 to 2020",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=14&block_no=47412"
+  },
+  {
+   "title": "Normals for Sendai, 1991 to 2020",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=34&block_no=47590"
+  },
+  {
+   "title": "Normals for Niigata, 1991 to 2020",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=54&block_no=47604"
+  },
+  {
+   "title": "Normals for Osaka, 1991 to 2020",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=62&block_no=47772"
+  },
+  {
+   "title": "Normals for Fukuoka, 1991 to 2020",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=82&block_no=47807"
+  },
+  {
+   "title": "Normals for Naha, 1991 to 2020",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=91&block_no=47936"
+  },
+  {
+   "title": "Normals for Tokyo, 1991 to 2020",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
+  },
+  {
+   "title": "Climate of Okinawa district",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Okinawa.html"
+  },
+  {
+   "title": "Japan's megaquake advisory",
+   "publisher": "Nippon.com",
+   "year": 2024,
+   "url": "https://www.nippon.com/en/articles/-/54330"
+  },
+  {
+   "title": "Typhoon associated with strong winds during the 1923 Great Kanto Earthquake",
+   "publisher": "SOLA, Meteorological Society of Japan",
+   "url": "https://www.jstage.jst.go.jp/article/sola/20/0/20_2024-044/_article"
+  },
+  {
+   "title": "Whirlwinds and fire whirls in urban fires",
+   "publisher": "National Research Institute of Fire and Disaster",
+   "url": "https://nrifd.fdma.go.jp/english/research/overcroweded_areas/03/index.html"
+  },
+  {
+   "title": "Stones show Japan's ancestors knew of tsunami danger",
+   "publisher": "NBC News, from The New York Times",
+   "year": 2011,
+   "url": "https://www.nbcnews.com/news/amp/wbna42688590"
+  },
+  {
+   "title": "The Miracle Pine Tree",
+   "publisher": "Ministry of Land, Infrastructure, Transport and Tourism",
+   "url": "https://www.mlit.go.jp/tagengo-db/en/R3-00304.html"
+  },
+  {
+   "title": "Namazu-e (catfish prints)",
+   "publisher": "National Diet Library, Japan",
+   "url": "https://www.ndl.go.jp/en/imagebank/theme/namazue"
+  },
+  {
+   "title": "Tales of the Catfish God: earthquakes in Japanese woodblock prints",
+   "publisher": "The Public Domain Review",
+   "url": "https://publicdomainreview.org/collection/earthquakes-in-japanese-woodblock-prints/"
+  },
+  {
+   "title": "Landslides in Hokkaido",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://earthobservatory.nasa.gov/images/92832/landslides-in-hokkaido"
+  },
+  {
+   "title": "The 1964 Niigata earthquake",
+   "publisher": "University of Washington",
+   "url": "https://depts.washington.edu/liquefy/html/quakes/niigata/niigata.html"
+  },
+  {
+   "title": "Tsunami risk in Japan: a devastating event",
+   "publisher": "Verisk",
+   "url": "https://verisk.com/blog/tsunami-risk-in-japan-a-devastating-event-124-years-ago-today"
+  },
+  {
+   "title": "John Milne",
+   "publisher": "Lemelson-MIT",
+   "url": "https://lemelson.mit.edu/resources/john-milne"
+  }
+ ]
+}

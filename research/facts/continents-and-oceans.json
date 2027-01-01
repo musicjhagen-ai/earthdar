@@ -1,0 +1,137 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://public.wmo.int/sites/default/files/2025-07/Table_Records_25Jul2025.pdf",
+   "find": [
+    "Kebili",
+    "Ifrane",
+    "Mitribah",
+    "Verkhoyansk",
+    "Oimaykon",
+    "Siracusa",
+    "Furnace Creek",
+    "Snag",
+    "Rivadavia",
+    "Sarmiento",
+    "Oodnadatta",
+    "Ranfurly",
+    "Esperanza",
+    "Vostok"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://public.wmo.int/sites/default/files/2025-07/Table_Records_25Jul2025.pdf",
+   "find": [
+    "Vostok",
+    "Esperanza",
+    "Siracusa",
+    "1983",
+    "2020",
+    "2021"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://oceanservice.noaa.gov/facts/sargassosea.html",
+   "find": [
+    "only sea without a land boundary",
+    "eels",
+    "humpback",
+    "turtles"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://oceanservice.noaa.gov/facts/roaring-forties.html",
+   "find": [
+    "40 and 50 degrees south",
+    "Age of Sail",
+    "Cape Horn",
+    "westerly"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://oceanservice.noaa.gov/facts/upwelling.html",
+   "find": [
+    "nutrient-rich",
+    "upwelling",
+    "fishing grounds",
+    "winds blow along the shore"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://oceanservice.noaa.gov/facts/doldrums.html",
+   "find": [
+    "five degrees",
+    "weeks",
+    "becalm",
+    "equator"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://oceanservice.noaa.gov/facts/windward-leeward.html",
+   "find": [
+    "Hawaiian Islands",
+    "northeasterly trade winds",
+    "Waikiki",
+    "windward"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://public.wmo.int/sites/default/files/2025-07/Table_Records_25Jul2025.pdf",
+   "find": [
+    "Mawsynram",
+    "11.872",
+    "467.4"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://public.wmo.int/sites/default/files/2025-07/Table_Records_25Jul2025.pdf",
+   "find": [
+    "Debundscha",
+    "10.287",
+    "405.0"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://eesm.science.energy.gov/research-highlights/seasonal-cycle-and-annual-reversal-somali-current-eddy-resolving-global-ocean",
+   "find": [
+    "reverses",
+    "seasonally",
+    "monsoon",
+    "great whirl",
+    "upwelling"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.guinnessworldrecords.com/world-records/535834-longest-sustained-dry-period",
+   "find": [
+    "Arica",
+    "172",
+    "1903",
+    "1918",
+    "World Meteorological"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2918599",
+   "find": [
+    "head standing",
+    "elytra",
+    "mouth",
+    "30 days",
+    "Namib"
+   ]
+  }
+ ]
+}

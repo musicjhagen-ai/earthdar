@@ -1,0 +1,202 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00092821.csv",
+   "find": [
+    "81.2",
+    "60.1"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USC00045064.csv",
+   "find": [
+    "64.8",
+    "52.7"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00012919.csv",
+   "find": [
+    "87",
+    "62.8"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00093739.csv",
+   "find": [
+    "78.2",
+    "37.9"
+   ]
+  },
+  {
+   "for": "climate",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00025501.csv",
+   "find": [
+    "56.5",
+    "31.2"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://science.nasa.gov/resource/lightning-strikes-twice/",
+   "find": [
+    "36.5 seconds",
+    "6,000 feet",
+    "52 seconds",
+    "John Aaron"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.nasa.gov/history/rogersrep/v1appd.htm",
+   "find": [
+    "36 degrees Fahrenheit",
+    "Launch Pad 39B"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm",
+   "find": [
+    "53 degrees Fahrenheit",
+    "o-rings",
+    "decision to launch"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://science.nasa.gov/resource/lightning-strikes-twice/",
+   "find": [
+    "Apollo 12",
+    "Kennedy Space Center"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.nasa.gov/missions/artemis/orion/artemis-i-weather-criteria/",
+   "find": [
+    "30 minutes",
+    "10 nautical miles",
+    "40 degrees Fahrenheit",
+    "95 degrees Fahrenheit"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://commons.erau.edu/space-congress-proceedings/proceedings-1998-35th/april-28-1998/23",
+   "find": [
+    "March 26, 1987",
+    "Atlas",
+    "lightning",
+    "plume"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.csmonitor.com/1987/0526/dbob26.html",
+   "find": [
+    "lightning",
+    "should not have been launched",
+    "weather"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.nasa.gov/missions/artemis/kennedys-wind-profiler-locked-on-for-artemis-launches",
+   "find": [
+    "640",
+    "6,000 to 62,000",
+    "five minutes",
+    "No-Go"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.esa.int/Our_Activities/Launchers/Europe_s_Spaceport/Europe_s_Spaceport2",
+   "find": [
+    "460",
+    "1964",
+    "14 other sites",
+    "Kourou"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://apod.nasa.gov/apod/ap260319.html",
+   "find": [
+    "52 minutes before sunrise",
+    "dawn or dusk",
+    "water vapor",
+    "carbon dioxide"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.space.com/artemis-1-moon-rocket-nicole-storm-damage-assessment",
+   "find": [
+    "82 mph",
+    "60 feet",
+    "Nicole",
+    "within the rocket's capability"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.nasa.gov/blogs/artemis/2022/11/07/nasa-monitoring-subtropical-storm-nicole-space-launch-system-rocket-and-orion-to-remain-at-launch-pad-39b/",
+   "find": [
+    "Nicole",
+    "39B"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.fisheries.noaa.gov/s3/2024-01/Vandenberg-2019LOA-MonRep2020-OPR1.pdf",
+   "find": [
+    "pupping season",
+    "1 March through 30 June",
+    "72 hours",
+    "48 hours"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.fws.gov/locations/merritt-island-national-wildlife-refuge/about-us",
+   "find": [
+    "August 28, 1963",
+    "migratory birds",
+    "Kennedy"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome",
+   "find": [
+    "continental climate",
+    "long, cold winters",
+    "Sputnik 1",
+    "Gagarin"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/potential-of-mahia-rocket-launch-site-quotastronomicalquot/IIHBVRQKPBQIWV2TUC53GT7VZE",
+   "find": [
+    "240 people",
+    "wild weather",
+    "world's first private orbital launch site"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/rocket-launch-site-officially-opened/A4XV35OOYTEQWFHT2UR55PJYTY",
+   "find": [
+    "2016",
+    "officially opened"
+   ]
+  }
+ ]
+}

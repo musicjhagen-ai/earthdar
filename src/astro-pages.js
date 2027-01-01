@@ -13,6 +13,7 @@ import { CITIES } from "./cities.js";
 import { SAT_CITIES } from "./sat-cities.js";
 import { placeBySlug, placePath } from "./aurora-places.js";
 import { fitText, esc } from "./events.js";
+import { articleHtml } from "./article.js";
 
 const require = createRequire(import.meta.url);
 const A = require("astronomy-engine");
@@ -304,7 +305,7 @@ function hubHtml(k, h, CITIES) {   // CITIES: the cities whose page is out
   const countries = [...new Set(CITIES.map((c) => c.country))].sort((a, b) => a.localeCompare(b));
   const T = {
     sun: { name: "Sunrise and Sunset by City", seo: ["Sunrise and Sunset Times Today in " + n + " Cities | Earthdar", "Sunrise and Sunset by City | Earthdar"],
-      desc: ["Sunrise and sunset times today in " + n + " cities in " + countries.length + " countries, with golden hour, blue hour, twilight and day length for each.", "Sunrise and sunset times in " + n + " cities."] },
+      desc: ["Sunrise and sunset times today in " + n + " cities" + (countries.length > 1 ? " in " + countries.length + " countries" : "") + ", with golden hour, blue hour, twilight and day length for each.", "Sunrise and sunset times in " + n + " cities."] },
     sky: { name: "Sky Tonight by City", seo: ["Sky Tonight: Planets and Moon in " + n + " Cities | Earthdar", "Sky Tonight by City | Earthdar"],
       desc: ["What's in the sky tonight in " + n + " cities: the planets you can see and when, the Moon, hours of full darkness and the meteor showers ahead.", "The sky tonight in " + n + " cities."] },
     fish: { name: "Best Fishing Times by City", seo: ["Solunar Fishing Times Today in " + n + " Cities | Earthdar", "Fishing Times by City | Earthdar"],
@@ -313,18 +314,19 @@ function hubHtml(k, h, CITIES) {   // CITIES: the cities whose page is out
   const seoTitle = fitText(T.seo, 60), description = fitText(T.desc, 155);
   const tile = (c) => '<a class="tile" href="' + pathOf(k, c) + '" title="' + esc(K.title(c)) + '" data-lat="' + c.lat + '" data-lon="' + c.lon + '" data-tz="' + esc(c.tz) + '" data-h12="' + (H12.has(c.cc) ? 1 : 0) + '"><span class="tag">' + esc(c.cc) + '</span><span class="name">' + esc(c.name) + "</span></a>";
   const big = CITIES.slice().sort((a, b) => b.pop - a.pop).slice(0, 12);
-  const groups = '<section class="group"><h2>Largest cities<span>' + big.length + '</span></h2><div class="tiles">' + big.map(tile).join("") + "</div></section>\n" +
+  const groups = (countries.length > 1 ? '<section class="group"><h2>Largest cities<span>' + big.length + '</span></h2><div class="tiles">' + big.map(tile).join("") + "</div></section>\n" : "") +   // cities of one country: its own list is enough
     countries.map((co) => { const cs = CITIES.filter((c) => c.country === co).sort((a, b) => b.pop - a.pop); return '<section class="group"><h2>' + esc(co) + "<span>" + cs.length + '</span></h2><div class="tiles">' + cs.map(tile).join("") + "</div></section>"; }).join("\n");
   const links = Object.keys(KINDS).map((x) => [KINDS[x].hub, KINDS[x].menu]).concat([["/sunrise-sunset-moon", "Sun and Moon map"]]);
   const jsonld = { "@context": "https://schema.org", "@graph": [
     { "@type": "CollectionPage", "@id": u + "#page", url: u, name: T.name, description, isPartOf: { "@type": "WebSite", name: h.SITE.name, url: h.SITE.origin + "/" }, mainEntity: { "@type": "ItemList", itemListElement: CITIES.slice(0, 200).map((c, i) => ({ "@type": "ListItem", position: i + 1, url: h.url(pathOf(k, c)), name: K.title(c) })) } },
     h.crumbsLd(u, [["Earthdar", h.SITE.origin + "/"], [K.cat === "ocean" ? "Ocean" : "Space", h.url("/" + K.cat)], [T.name, u]]),
   ] };
+  const art = articleHtml(K.dir, esc), text = art ? '<link rel="stylesheet" href="/css/mapui.css">\n<div class="below">' + art + "</div>" : "";   // content/articles/sky-tonight.json
   return h.fill(h.tpl("category.html"), {
     MARK: h.MARK, HEAD: h.head({ title: seoTitle, description, path: K.hub, jsonld, og: K.og, ogAlt: T.name + " on Earthdar" }), BRAND: h.BRAND, CATS: h.catTabs(K.cat),
-    NAME: T.name, DESC: esc(description),
+    NAME: esc(T.name).replace(/ (\S+)$/, "&nbsp;$1"), DESC: esc(description),
     LINKS: '      <nav class="tabs" aria-label="By city">' + links.map(([href, t]) => '<a href="' + href + '"' + (href === K.hub ? ' aria-current="page"' : "") + ">" + esc(t) + "</a>").join("") + "</nav>",
-    MENU: '<link rel="stylesheet" href="/css/astro-city.css">\n<div class="ac-hub" data-kind="' + k + '"></div>\n' + groups, EXTRA: "", FOOT: h.FOOT,
+    MENU: '<link rel="stylesheet" href="/css/astro-city.css">\n<div class="ac-hub" data-kind="' + k + '"></div>\n' + groups, EXTRA: text, FOOT: h.FOOT,
     TAIL: h.tail(true) + "\n" + scripts,
   });
 }

@@ -1,0 +1,238 @@
+{
+ "headline": "Japan's weather warnings, and the storms and scientists behind them",
+ "about": "This map colors the parts of Japan that are under a weather warning from the Japan Meteorological Agency. Yellow is an advisory, red is a warning and purple is an emergency warning. If you click an area, you can see which kinds of warning apply to it, such as heavy rain, strong wind, heavy snow or high waves, along with the towns and cities inside it.\n\nPurple is saved for the rarest weather. The agency issues an emergency warning when the weather it expects is of a kind seen only once every few decades, such as heavy rain that comes with a very strong typhoon. A map with no purple on it is the normal picture, and the rest of the colors show the everyday hazards.\n\nA colored area is a forecast area, and some of them are large. The color means the hazard is expected somewhere inside it, and it does not say which street will be hit. For a closer look at landslide and flood danger, the landslide and flood risk map on this site colors much smaller squares. Whatever the map shows, please follow the instructions of the Japan Meteorological Agency and your local officials.",
+ "sections": [
+  {
+   "title": "Japan's dangerous weather through the year",
+   "text": "Japan's hazards follow the seasons. Typhoons form mostly from July to October, and in a typical year about 25 of them form, about 12 pass within 186 miles (300 km) of a weather station, and about 3 reach the coast of one of the four main islands. August and September are the busiest months, and September has the most landfalls, at about one a year.\n\nSummer heat comes when the North Pacific High spreads toward Japan. Parts of Honshu, Shikoku and Kyushu sometimes reach 95°F (35°C) or higher, while Okinawa rarely does, because the ocean keeps its climate mild. Winter brings the opposite problem. Cold air from Siberia drops heavy snow on the Sea of Japan side, and inland parts of Hokkaido often see temperatures as low as -4°F (-20°C).",
+   "table": {
+    "head": [
+     "Month",
+     "Form",
+     "Within 186 mi",
+     "Landfall"
+    ],
+    "rows": [
+     [
+      "January",
+      "0.3",
+      "0",
+      "0"
+     ],
+     [
+      "February",
+      "0.3",
+      "0",
+      "0"
+     ],
+     [
+      "March",
+      "0.3",
+      "0",
+      "0"
+     ],
+     [
+      "April",
+      "0.6",
+      "0.2",
+      "0"
+     ],
+     [
+      "May",
+      "1.0",
+      "0.7",
+      "0.0"
+     ],
+     [
+      "June",
+      "1.7",
+      "0.8",
+      "0.2"
+     ],
+     [
+      "July",
+      "3.7",
+      "2.1",
+      "0.6"
+     ],
+     [
+      "August",
+      "5.7",
+      "3.3",
+      "0.9"
+     ],
+     [
+      "September",
+      "5.0",
+      "3.3",
+      "1.0"
+     ],
+     [
+      "October",
+      "3.4",
+      "1.7",
+      "0.3"
+     ],
+     [
+      "November",
+      "2.2",
+      "0.5",
+      "0"
+     ],
+     [
+      "December",
+      "1.0",
+      "0.1",
+      "0"
+     ],
+     [
+      "Year",
+      "25.1",
+      "11.7",
+      "3.0"
+     ]
+    ],
+    "note": "Average number of typhoons a month, 1991 to 2020, from the Japan Meteorological Agency. A typhoon is counted as within range when its center comes within 186 miles (300 km) of a weather station, and as landfall when its center reaches the coast of Hokkaido, Honshu, Shikoku or Kyushu."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The rain of July 2018 changed how Japan warns its people. Floods and landslides in western Japan killed 237 people, and many of them were older people who had been slow to leave even after evacuation orders were given. Afterward the government adopted a five-level scale for danger, in which level 4 means everyone should evacuate and level 5, the emergency warning, means taking whatever action is needed to save your life.\n\nThe summer of 2025 set new heat records. On August 5, 2025, Isesaki in Gunma Prefecture reached 107.2°F (41.8°C), the highest temperature ever measured in Japan as of 2026. The agency also reported that the summer as a whole, from June to August, was 4.2°F (2.36°C) above normal and the hottest since records began in 1898."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about Japan's warnings and weather science",
+  "items": [
+   [
+    "Japan's first national forecast was only five words long.",
+    "It was issued on June 1, 1884, and said, in English translation, \"Variable winds, changeable, some rain.\" A German engineer named Erwin Knipping, who worked for the government, wrote it."
+   ],
+   [
+    "For decades, Japan's hottest day stood at 105.4°F (40.8°C).",
+    "The temperature first passed 104°F (40°C) in July 1927 in Uwajima, and it reached 105.4°F in Yamagata in July 1933, probably helped by warm, dry wind sinking off the mountains. That record stood for more than 70 years, until August 2007."
+   ],
+   [
+    "The coldest place on record is a city in Hokkaido.",
+    "Asahikawa measured -41.8°F (-41.0°C) on January 25, 1902. The fourth coldest reading in Japan's records, -36.4°F (-38.0°C) on February 27, 1981, was taken at the top of Mount Fuji."
+   ],
+   [
+    "The man whose scale rates tornadoes had never seen one.",
+    "Tetsuya \"Ted\" Fujita studied storms in Japan after World War II and was invited to join the University of Chicago in 1953. His scale dates from 1971, yet he first saw a real tornado in the spring of 1982."
+   ],
+   [
+    "A Nobel Prize winner was already thinking about typhoons as a boy.",
+    "Syukuro Manabe grew up in the mountains of Ehime, and a classmate remembered him saying that without typhoons Japan would not have so much rain. He shared the 2021 Nobel Prize in Physics for physical modeling of Earth's climate."
+   ],
+   [
+    "Japan's discoverer of the jet stream wrote about it in Esperanto.",
+    "Wasaburo Oishi found the fast winds high above the ground in the 1920s and published his results in that invented international language. Outside Japan the results were ignored."
+   ],
+   [
+    "Japan has a special notice for lines of storms that park over one place.",
+    "Since June 2021 the agency has released information when it detects a line of strong rain 31 to 186 miles (50 to 300 km) long and 12 to 31 miles (20 to 50 km) wide. It is issued when a disaster is imminent, so that people can finish leaving in time."
+   ],
+   [
+    "Winter is the thunderstorm season on part of the coast.",
+    "In the Hokuriku region, on the Sea of Japan side of Honshu, thunderstorms are most common in winter. Most other parts of Japan have them mainly in summer."
+   ],
+   [
+    "A cold wind from the Sea of Okhotsk can ruin a summer day.",
+    "When high pressure builds over that sea, it sends cool, moist easterly wind called yamase across the Pacific side of northern and eastern Japan. The result is cloudy, rainy weather in the middle of summer."
+   ],
+   [
+    "The top of Mount Fuji holds Japan's strongest gust on the agency's list.",
+    "On September 25, 1966, the summit station recorded a gust of about 204 mph (91.0 meters per second). Second place on the same list, as of 2026, is Miyakojima in Okinawa, at about 191 mph (85.3 meters per second) in September of the same year."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Typhoon normals, 1991 to 2020",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/yoho/typhoon/statistics/average/average.html"
+  },
+  {
+   "title": "Climate of Okinawa district",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Okinawa.html"
+  },
+  {
+   "title": "Climate of Hokkaido district",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Hokkaido.html"
+  },
+  {
+   "title": "Climate of Kinki district",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Kinki.html"
+  },
+  {
+   "title": "Climate of Hokuriku district",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Hokuriku.html"
+  },
+  {
+   "title": "Climate of Tohoku district",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/cpd/longfcst/en/tourist/file/Tohoku.html"
+  },
+  {
+   "title": "Relationships between criteria and indices for Emergency Warnings",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.jma.go.jp/jma/en/Emergency_Warning/Relationships_between_criteria_and_indices.pdf"
+  },
+  {
+   "title": "Japan's new five-level warning system",
+   "publisher": "Nippon.com",
+   "url": "https://www.nippon.com/en/articles/-/17521"
+  },
+  {
+   "title": "Japan's highest temperatures: new record of 41.8°C set in August 2025",
+   "publisher": "Nippon.com",
+   "year": 2025,
+   "url": "https://www.nippon.com/en/japan-data/h02498/"
+  },
+  {
+   "title": "Japan endures hottest summer on record in 2025",
+   "publisher": "Nippon.com",
+   "year": 2025,
+   "url": "https://www.nippon.com/en/japan-data/h02524/"
+  },
+  {
+   "title": "Come rain, come shine: the weather in Japan",
+   "publisher": "Nippon.com",
+   "url": "https://www.nippon.com/en/behind/l00060"
+  },
+  {
+   "title": "All-time national rankings",
+   "publisher": "Japan Meteorological Agency",
+   "url": "https://www.data.jma.go.jp/stats/etrn/view/rankall.php"
+  },
+  {
+   "title": "How one scientist reshaped what we know about tornadoes",
+   "publisher": "University of Chicago News",
+   "url": "https://news.uchicago.edu/story/how-one-scientist-reshaped-what-we-know-about-tornadoes"
+  },
+  {
+   "title": "Syukuro Manabe, biographical",
+   "publisher": "The Nobel Prize",
+   "url": "https://nobelprize.org/prizes/physics/2021/manabe/biographical"
+  },
+  {
+   "title": "The Nobel Prize in Physics 2021, popular information",
+   "publisher": "The Nobel Prize",
+   "url": "https://www.nobelprize.org/prizes/physics/2021/popular-information/"
+  },
+  {
+   "title": "Winds of war",
+   "publisher": "The Philadelphia Inquirer",
+   "url": "https://www.inquirer.com/philly/blogs/weather/Winds-of-war.html"
+  },
+  {
+   "title": "Line-shaped precipitation systems",
+   "publisher": "Highlighting Japan, Government of Japan",
+   "year": 2025,
+   "url": "https://www.gov-online.go.jp/hlj/en/january_2025/january_2025-09.html"
+  }
+ ]
+}

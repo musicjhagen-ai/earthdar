@@ -53,7 +53,7 @@ export function articleHtml(slug, esc, creditHtml) {
   const paras = (t) => t.split(/\n\s*\n/).map((b) => "<p>" + esc(b.trim()) + "</p>").join("");
   const glue = (t) => t.replace(/ (\S+)$/, "&nbsp;$1");   // the last two words stay together, so no fact ends in a line of one word
   const sections = (a.sections || []).map((x) => "<h3>" + esc(x.title) + "</h3>" + paras(x.text) + (x.table ? tableHtml(x.table, esc) : "")).join("");
-  const facts = a.facts ? "<h3>" + esc(a.facts.title) + '</h3><ol class="facts">' + a.facts.items.map(([lead, rest]) => "<li><strong>" + esc(lead) + "</strong> " + glue(esc(rest)) + "</li>").join("") + "</ol>" : "";
+  const facts = a.facts ? "<h3>" + glue(esc(a.facts.title)) + '</h3><ol class="facts">' + a.facts.items.map(([lead, rest]) => "<li><strong>" + esc(lead) + "</strong> " + glue(esc(rest)) + "</li>").join("") + "</ol>" : "";
   const src = a.sources.map((s) => '<li translate="no"><a href="' + esc(s.url) + '" rel="noopener">' + esc(s.title) + "</a>, " + esc(s.publisher) + (s.year ? ", " + s.year : "") + "</li>").join("");
   return '<section class="about article" id="about"><h2 class="tx">' + esc(a.headline) + '</h2><div class="about-in">' + paras(a.about) + sections + facts + '<h3>Where this comes from</h3><ul class="srcs">' + src + "</ul>" + (creditHtml || "") + "</div></section>";
 }

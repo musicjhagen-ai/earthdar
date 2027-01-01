@@ -1,0 +1,191 @@
+{
+ "headline": "The world's climate zones, and the plants that mark their edges",
+ "about": "This map shows the world in 30 climate classes, from tropical rainforest to polar ice cap, colored as in the published Köppen-Geiger map. It describes the average climate of 1980 to 2016, so a zone tells you what the temperature and the rain are usually like in a place, and it says nothing about the weather on a given day.\n\nClick anywhere on land to see its class, its name and how much of the world's land it covers. The bar lets you show only one of the five main groups, which are tropical, dry, temperate, cold and polar. The list in the side panel shows every class with its color, so you can match a color on the map to its name.\n\nThe edges are approximate. The map was redrawn at about 9 kilometers per square for the web, and in the mountains the climate can change within a few miles, so one square may hide a narrow valley with a different class. Each class also covers a wide range. Two places with the same color can still feel quite different.\n\nThe classes come from the temperature and rain of an average year, and they are built to match the plants that grow in each place. If you are choosing a garden plant, a crop or a place to live, the zone is a good first guide. For the weather ahead, open the forecast maps.",
+ "sections": [
+  {
+   "title": "The five groups",
+   "text": "Each class has a code of one to three letters. The first letter gives the main group. A is the tropical group, and its coldest month still averages 64°F (18°C) or more. B is the dry group, where a year brings little rain for the temperature. C is the temperate group, where the coldest month falls between 27°F (-3°C) and 64°F (18°C). D is the cold group, where the coldest month is 27°F (-3°C) or colder. E is the polar group, and its warmest month never gets to 50°F (10°C). A second letter describes the rain and a third the temperature, as in Dfc for cold, rain all year, and a cool summer.\n\nThe table gives one example for each group, using 1991 to 2020 averages from airport weather stations in the United States. No month in Hilo averages below 71°F. Even the warmest month in Utqiagvik, at 41.7°F, is a little colder than the coldest month in Seattle, at 42.0°F. Phoenix gets less than a fifth of the rain that Seattle does.",
+   "table": {
+    "head": [
+     "Group and example",
+     "Coldest month",
+     "Warmest month",
+     "Rain a year"
+    ],
+    "rows": [
+     [
+      "A Tropical: Hilo, Hawaii",
+      "71.2°F (21.8°C)",
+      "76.6°F (24.8°C)",
+      "120.4 in (3,058 mm)"
+     ],
+     [
+      "B Dry: Phoenix, Arizona",
+      "55.8°F (13.2°C)",
+      "95.5°F (35.3°C)",
+      "7.2 in (183 mm)"
+     ],
+     [
+      "C Temperate: Seattle, Washington",
+      "42.0°F (5.6°C)",
+      "67.4°F (19.7°C)",
+      "39.3 in (999 mm)"
+     ],
+     [
+      "D Cold: Minneapolis, Minnesota",
+      "16.2°F (-8.8°C)",
+      "74.3°F (23.5°C)",
+      "31.6 in (803 mm)"
+     ],
+     [
+      "E Polar: Utqiagvik, Alaska",
+      "-11.9°F (-24.4°C)",
+      "41.7°F (5.4°C)",
+      "5.4 in (137 mm)"
+     ]
+    ],
+    "note": "Monthly averages of temperature and the yearly rain total for 1991 to 2020 at NOAA stations. The group of each example was worked out with the rules of Kottek and others."
+   }
+  },
+  {
+   "title": "Weather history",
+   "text": "The German scientist Wladimir Köppen was trained as a plant physiologist, and he saw that plants show what a climate is like. In 1900 he published the first classification of the world's climates based on numbers. It rests on five groups of plants that the French botanist De Candolle had described, and those groups still make up the five letters A to E.\n\nKöppen died in 1940. In 1954 Rudolf Geiger published a wall map under both their names, and Geiger brought out an updated version in 1961, which is why the system carries both names. In 2006 a team in Vienna redrew the map with data for 1951 to 2000, and in 2018 a team led by Hylke Beck made the present-day version at 1 kilometer for 1980 to 2016, which this map is built from."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about climate zones",
+  "items": [
+   [
+    "The saguaro cactus grows wild only in the Sonoran Desert.",
+    "Even there it grows in just part of the desert, because freezing temperatures can badly damage the plant. The National Park Service says climate is the main thing that sets the saguaro's range, and the cactus needs the right balance of heat and rain."
+   ],
+   [
+    "Mangrove forests grow only where freezing weather stays away.",
+    "They live along tropical and subtropical coasts, because the trees cannot take freezing temperatures. There are about 80 species, and their tangled roots let them stand in water that rises and falls with the tides."
+   ],
+   [
+    "Which biting midge lives where depends on the climate zone.",
+    "In the warm, rainy zone that covers most of central and northern Europe, 89 percent of the midges studied belonged to one group, Culicoides obsoletus. In the hot-summer Mediterranean zone, 77 percent belonged to a different species, Culicoides imicola. Both carry viruses that affect livestock."
+   ],
+   [
+    "Cape Town's wild shrubs are built for a zone with wet winters and hot, dry summers.",
+    "This is called a Mediterranean climate, and the plant community that grows in it around Cape Town is named fynbos. It includes proteas, heathers and orchids. Fynbos takes up very little water, which leaves more rain for the rivers and reservoirs the city depends on."
+   ],
+   [
+    "The tree line in the Alps is expected to climb by hundreds of meters.",
+    "Researchers calculated that the average timberline of the greater Alpine region stood at about 5,680 ft (1,730 meters) in the late 1800s and 6,170 ft (1,880 meters) by the end of the 1900s. They project 6,950 to 9,250 ft (2,120 to 2,820 meters) by the end of this century."
+   ],
+   [
+    "Computer projections move several percent of the world's land into a new climate class.",
+    "Vienna researchers estimate that by 2100 between 2.6 and 3.4 percent of land moves from polar to snow climate, and between 2.2 and 4.7 percent from snow to warm temperate, depending on the emissions scenario."
+   ],
+   [
+    "Two dry valleys in the Alps sit in the rain shadow of the mountains.",
+    "They are the Aosta valley in Italy and the Wallis in Switzerland. Maps of the future class them as dry steppe, and they stay dry because the mountain range around them blocks much of the rain."
+   ],
+   [
+    "The cold zone used to be called the subarctic zone.",
+    "On Köppen's 1918 map group D was the subarctic climate and group E was the snow climate. By 1931 group D was called boreal, and in 1951 Köppen and Geiger renamed D the snow climate and E the ice climate."
+   ],
+   [
+    "Köppen's work began with a paper on heat zones in 1884.",
+    "In it he divided the Earth by how long the hot, moderate and cold seasons last, and by what the heat does to living things. His famous classification with maps followed in 1900."
+   ],
+   [
+    "Mount Kenya has glaciers even though it sits on the equator.",
+    "The glaciers on Mount Kenya, Mount Kilimanjaro and the Rwenzori Mountains lie close to the equator, yet a study found they have shrunk by about 90 percent since the turn of the last century. Less cloud over the mountains lets more sun reach the ice."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "World map of the Köppen-Geiger climate classification updated",
+   "publisher": "Meteorologische Zeitschrift (Kottek, Grieser, Beck, Rudolf and Rubel)",
+   "year": 2006,
+   "url": "https://koeppen-geiger.vu-wien.ac.at/pdf/Paper_2006.pdf"
+  },
+  {
+   "title": "Original and translated papers by Wladimir Köppen",
+   "publisher": "Climate Change and Infectious Diseases Group, University of Veterinary Medicine Vienna",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/koeppen.htm"
+  },
+  {
+   "title": "World maps of Köppen-Geiger climate classification: present climate",
+   "publisher": "University of Veterinary Medicine Vienna",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/present.htm"
+  },
+  {
+   "title": "Observed and projected climate shifts 1901 to 2100",
+   "publisher": "University of Veterinary Medicine Vienna",
+   "year": 2010,
+   "url": "https://koeppen-geiger.vu-wien.ac.at/shifts.htm"
+  },
+  {
+   "title": "Köppen-Geiger climate classification of the European Alps",
+   "publisher": "University of Veterinary Medicine Vienna",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/alps.htm"
+  },
+  {
+   "title": "The climate of the European Alps: shift of very high resolution Köppen-Geiger climate zones 1800 to 2100",
+   "publisher": "Meteorologische Zeitschrift (Rubel, Brugger, Haslinger and Auer)",
+   "year": 2017,
+   "url": "https://koeppen-geiger.vu-wien.ac.at/pdf/Paper_2017.pdf"
+  },
+  {
+   "title": "Applications of the Köppen-Geiger climate classification",
+   "publisher": "University of Veterinary Medicine Vienna",
+   "url": "https://koeppen-geiger.vu-wien.ac.at/applications.htm"
+  },
+  {
+   "title": "Saguaro",
+   "publisher": "National Park Service, Saguaro National Park",
+   "url": "https://www.nps.gov/sagu/learn/nature/saguaro.htm"
+  },
+  {
+   "title": "What is a mangrove forest?",
+   "publisher": "NOAA National Ocean Service",
+   "url": "https://oceanservice.noaa.gov/facts/mangroves.html"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, Hilo station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00021504.csv"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, Phoenix Sky Harbor station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00023183.csv"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, Seattle-Tacoma station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00024233.csv"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, Minneapolis station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00014922.csv"
+  },
+  {
+   "title": "Monthly climate normals 1991 to 2020, Barrow station",
+   "publisher": "NOAA National Centers for Environmental Information",
+   "url": "https://www.ncei.noaa.gov/data/normals-monthly/1991-2020/access/USW00027502.csv"
+  },
+  {
+   "title": "South Africa's Greater Cape Floristic Region",
+   "publisher": "NASA Earth Observatory",
+   "url": "https://earthobservatory.nasa.gov/images/152000/south-africas-greater-cape-floristic-region"
+  },
+  {
+   "title": "Africa's tropical glaciers have shrunk by 90 percent, research shows",
+   "publisher": "Yale Environment 360",
+   "url": "https://e360.yale.edu/digest/africa-tropical-glaciers-climate-change"
+  },
+  {
+   "title": "Present and future Köppen-Geiger climate classification maps at 1-km resolution",
+   "publisher": "Scientific Data (Beck and others)",
+   "year": 2018,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6207062"
+  }
+ ]
+}

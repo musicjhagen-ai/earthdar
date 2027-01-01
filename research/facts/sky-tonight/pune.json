@@ -1,0 +1,140 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.downtoearth.org.in/natural-disasters/what-fuelled-this-year-s-flood-fury-in-pune--67154",
+   "find": [
+    "monsoon",
+    "September",
+    "Pune"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://www.freepressjournal.in/pune/july-12-1961-64-years-on-pune-still-remembers-panshet-dam-horror",
+   "find": [
+    "July 12, 1961",
+    "Panshet",
+    "Garware",
+    "red markings"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://www.deccanherald.com/india/maharashtra/monsoon-mayhem-in-maharashtra-tourist-hotspot-lonavala-gets-1290-mm-rainfall-in-48-hours-4064953",
+   "find": [
+    "1290",
+    "670",
+    "620",
+    "Lonavala"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://www.ncra.tifr.res.in/ncra/history",
+   "find": [
+    "Khodad",
+    "80 km",
+    "2000",
+    "25 countries"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://astron-soc.in/outreach/activities/zero-shadow-day/",
+   "find": [
+    "13 May & 30 Jul",
+    "Mulshi",
+    "Pune"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://punyachepaani.livingwatersmuseum.org/story/peshwa-aqueducts/",
+   "find": [
+    "1750",
+    "Nanasaheb Peshwa",
+    "two stone masonry dams",
+    "Katraj"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://media.rufford.org/media/project_reports/The%20Times%20of%20India%2C%20Pune%20-%20Monday%2C%20August%2019%2C%202013.pdf",
+   "find": [
+    "Bhimashankar",
+    "shekaru",
+    "survey"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://www.freepressjournal.in/pune/pune-records-highest-april-rain-in-129-years-since-1896-thunderstorms-hit-city",
+   "find": [
+    "65 mm",
+    "51.1",
+    "1896",
+    "84 mm"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://www.tropmet.res.in/\u0907\u0924\u093f\u0939\u093e\u0938-1-Page",
+   "find": [
+    "17 November, 1962",
+    "1st April 1971",
+    "autonomous",
+    "Pune"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://www.ncra.tifr.res.in/ncra/history",
+   "find": [
+    "Govind Swarup",
+    "1963",
+    "Homi Bhabha",
+    "Pune University"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.ncra.tifr.res.in/ncra/history",
+   "find": [
+    "Ooty",
+    "1969",
+    "530",
+    "steerable"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.freepressjournal.in/pune/imd-celebrates-150-years-why-its-pune-office-is-known-as-simla-office",
+   "find": [
+    "In 1928",
+    "favorable climatic conditions",
+    "proximity to the west coast",
+    "Simla Office"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://www.downtoearth.org.in/natural-disasters/what-fuelled-this-year-s-flood-fury-in-pune--67154",
+   "find": [
+    "55.9",
+    "87.3",
+    "53.1",
+    "September"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://www.thebridgechronicle.com/pune/pune-pmc-approves-peshwa-era-underground-water-pipeline-restoration-agn97",
+   "find": [
+    "underground stone and clay pipelines",
+    "natural slope",
+    "20 kilometres"
+   ]
+  }
+ ]
+}

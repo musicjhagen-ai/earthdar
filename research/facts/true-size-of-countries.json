@@ -1,0 +1,152 @@
+{
+ "claims": [
+  {
+   "for": "climate",
+   "url": "https://www.worldometers.info/geography/largest-countries-in-the-world/",
+   "find": [
+    "17,098,242",
+    "6,601,668",
+    "8,515,770",
+    "3,287,957",
+    "7,741,220",
+    "2,988,902",
+    "2,724,900",
+    "1,052,090",
+    "2,344,858",
+    "905,355",
+    "2,166,086",
+    "836,330"
+   ]
+  },
+  {
+   "for": "history 1",
+   "url": "https://pubs.usgs.gov/pp/1395/report.pdf",
+   "find": [
+    "1569",
+    "navigation",
+    "polar regions",
+    "Mercator"
+   ]
+  },
+  {
+   "for": "history 2",
+   "url": "https://pubs.usgs.gov/pp/1395/report.pdf",
+   "find": [
+    "Gall",
+    "Edinburgh",
+    "Peters",
+    "1967"
+   ]
+  },
+  {
+   "for": "fact 1",
+   "url": "https://pubs.usgs.gov/pp/1395/report.pdf",
+   "find": [
+    "classic comparison",
+    "Greenland",
+    "South America",
+    "one-eighth"
+   ]
+  },
+  {
+   "for": "fact 2",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+   "find": [
+    "99 percent",
+    "68 percent",
+    "fresh water",
+    "greenland"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://nsidc.org/learn/parts-cryosphere/glaciers",
+   "find": [
+    "antarctic ice sheet extends almost 14 million",
+    "5.4 million"
+   ]
+  },
+  {
+   "for": "fact 3",
+   "url": "https://www.worldometers.info/geography/largest-countries-in-the-world/",
+   "find": [
+    "8,515,770",
+    "3,287,957"
+   ]
+  },
+  {
+   "for": "fact 4",
+   "url": "https://science.nasa.gov/earth/earth-observatory/mosaic-of-the-southern-patagonian-ice-field-2199/",
+   "find": [
+    "13,000",
+    "360",
+    "Chile",
+    "Argentina",
+    "Southern Hemisphere"
+   ]
+  },
+  {
+   "for": "fact 5",
+   "url": "https://nsidc.org/learn/parts-cryosphere/arctic-weather-and-climate",
+   "find": [
+    "siberia",
+    "average january temperatures",
+    "lower than -40",
+    "above 10"
+   ]
+  },
+  {
+   "for": "fact 6",
+   "url": "https://science.nasa.gov/earth/earth-observatory/global-lightning-activity-85600/",
+   "find": [
+    "democratic republic of congo",
+    "150",
+    "central africa",
+    "entire year",
+    "lightning imaging sensor"
+   ]
+  },
+  {
+   "for": "fact 7",
+   "url": "https://earthobservatory.nasa.gov/images/154116/floodwaters-surge-through-the-australian-outback",
+   "find": [
+    "Lake Eyre",
+    "lowest natural point",
+    "dry most of the year",
+    "80 percent",
+    "Bureau of Meteorology"
+   ]
+  },
+  {
+   "for": "fact 8",
+   "url": "https://earthobservatory.nasa.gov/world-of-change/AralSea",
+   "find": [
+    "Kazakhstan",
+    "Uzbekistan",
+    "Syr Darya",
+    "fourth largest",
+    "1960s"
+   ]
+  },
+  {
+   "for": "fact 9",
+   "url": "https://www.guinnessworldrecords.com/world-records/65957-longest-coastline",
+   "find": [
+    "202,080",
+    "243,042",
+    "longest coastline",
+    "canada"
+   ]
+  },
+  {
+   "for": "fact 10",
+   "url": "https://www.nasa.gov/content/goddard/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants",
+   "find": [
+    "22,000",
+    "phosphorus",
+    "Amazon",
+    "Atlantic"
+   ]
+  }
+ ]
+}

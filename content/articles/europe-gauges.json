@@ -1,0 +1,157 @@
+{
+ "headline": "Rivers, tides and waves: how Europe measures its water",
+ "about": "This map shows live measuring stations as dots. It covers France, England and Ireland, and it does not reach the rest of Europe. In France the dots are river levels from the national Hub'Eau service. In England they are rainfall and tide levels from the Environment Agency, and around Ireland they are wave buoys run by the Marine Institute.\n\nYou can choose which kind of gauge to show, and you can filter by how fresh the reading is, so a station that has gone quiet does not look current. Click any dot to see its reading. A river level tells you how high the water stands at that spot at that moment, and it is worth comparing with how the same river looks on an ordinary day. If a flood warning is out for your area, please follow your local officials and not a single dot on a map.",
+ "sections": [
+  {
+   "title": "Europe's rivers in 2024",
+   "text": "Rivers are a good way to see the weather of a whole region, because a river collects the rain that falls on everything upstream. In 2024 the west and the east of Europe had opposite years. Western areas had above-average river flows, and the Thames in the United Kingdom and the Loire in France reached their highest flows in a 33-year record in four months of spring and autumn.\n\nIn the east it was the reverse. About 40 percent of the river network, mostly in the east, ran below average, and November brought the lowest flows for that month in a record that starts in 1992. The table shows three floods that measuring stations recorded, from the 1950s to 2024.",
+   "table": {
+    "head": [
+     "Flood",
+     "Year",
+     "Where",
+     "Size or toll"
+    ],
+    "rows": [
+     [
+      "North Sea storm surge",
+      "1953",
+      "England and the Netherlands",
+      "307 deaths in England, about 1,800 in the Netherlands"
+     ],
+     [
+      "Storm Boris",
+      "2024",
+      "Central and eastern Europe",
+      "River peaks at least twice normal along 5,300 miles (8,500 km)"
+     ],
+     [
+      "Valencia flood",
+      "2024",
+      "Eastern Spain",
+      "At least 232 deaths in the province of Valencia"
+     ]
+    ],
+    "note": "Figures from the BBC and the Copernicus Climate Change Service."
+   }
+  },
+  {
+   "title": "Flood history",
+   "text": "In 1953 a strong storm surge met an unusually high tide along the North Sea. The floods killed 307 people on the east coast of England, forced 30,000 more from their homes, and damaged or destroyed 24,000 houses. The Netherlands lost about 1,800 people.\n\nThe storm had tracked in from the west of Ireland, passed over Orkney and then funneled down the North Sea, pushing a mound of water ahead of it. In 1953 there were no satellites or computers, and no single body was responsible for flood warnings."
+  }
+ ],
+ "facts": {
+  "title": "10 river, flood and tide facts about Europe",
+  "items": [
+   [
+    "Low rivers in Europe reveal stones that warn of hunger.",
+    "Near Děčín on the Elbe, a rock carries an inscription from 1616 that reads \"If you see me, weep.\" In the dry summer of 2018 more than a dozen of these hunger stones came out of the water, and some record droughts back to 1417."
+   ],
+   [
+    "The Thames Barrier is about 1,700 feet wide.",
+    "It spans the river near Woolwich, 520 meters across, with 10 steel gates that can be raised into place. It protects 48 square miles (125 square kilometers) of central London from flooding caused by tidal surges."
+   ],
+   [
+    "London's barrier has been closed 221 times.",
+    "That count runs from 1982, when it first became operational, to November 17, 2025. Each closure was for flood defense."
+   ],
+   [
+    "Venice flooded in 1966 because several things lined up at once.",
+    "The phase of the moon, the wind, a deep low pressure system and a rocking of the Adriatic Sea called the sessa all arrived together on the night of November 3 to 4. The water had still not gone down by five in the morning."
+   ],
+   [
+    "Venice now has a wall of 78 gates.",
+    "The MOSE system has four barriers made of 78 mobile gates that can close off the lagoon from the sea. It is designed for tides up to about 10 feet (3 meters), and construction began in 2003."
+   ],
+   [
+    "European eels are born in the Sargasso Sea.",
+    "Adult eels spawn there, and the larvae drift to Europe's coasts on the Gulf Stream. They then spend an average of 5 to 20 years in rivers, lakes and lagoons before swimming back to spawn once and die."
+   ],
+   [
+    "Dams and fishing are among the reasons eels have become rare.",
+    "Far fewer young eels have reached European rivers over the past 20 years, and the fish is now listed as critically endangered. Barriers on rivers, including dams for hydroelectric power, are one of the causes named."
+   ],
+   [
+    "A stone soldier measures floods in Paris.",
+    "The Zouave statue under the Pont de l’Alma was installed in 1856, and since the early 1900s people have said that when he has his feet in the water, the Seine is in flood. In the great flood of 1910 the river rose to about 28 feet (8.62 meters) and reached his shoulders."
+   ],
+   [
+    "A wave runs up the River Severn about 250 times a year.",
+    "The Severn Bore forms when a rising tide is squeezed into a narrowing estuary. It travels at 10 to 13 miles per hour (16 to 21 km/h), and the biggest ones reach about 6.5 feet (2 meters) high, mostly around the spring and autumn equinoxes."
+   ],
+   [
+    "France kept the Loire free of big dams.",
+    "A plan from 1980 to dam its upper river was canceled in January 1994 after a national campaign led by Christine Jean. The Loire is now known as Europe’s last wild river, and its water level varies a lot through the year."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "River flow, European State of the Climate 2024",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2024,
+   "url": "https://climate.copernicus.eu/esotc/2024/river-flow"
+  },
+  {
+   "title": "Flooding, European State of the Climate 2024",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2024,
+   "url": "https://climate.copernicus.eu/esotc/2024/flooding"
+  },
+  {
+   "title": "The 1953 North Sea flood",
+   "publisher": "BBC News",
+   "year": 2003,
+   "url": "https://news.bbc.co.uk/2/hi/science/nature/2706077.stm"
+  },
+  {
+   "title": "Essex remembers the 1953 flood",
+   "publisher": "BBC News",
+   "year": 2013,
+   "url": "https://www.bbc.co.uk/news/uk-england-essex-21264408"
+  },
+  {
+   "title": "The Thames Barrier",
+   "publisher": "GOV.UK",
+   "year": 2025,
+   "url": "https://www.gov.uk/guidance/the-thames-barrier"
+  },
+  {
+   "title": "Hunger stones",
+   "publisher": "ScienceAlert",
+   "year": 2018,
+   "url": "https://www.sciencealert.com/sinister-hunger-stones-dire-warnings-surfacing-european-heatwave-czech-drought-elbe-decin"
+  },
+  {
+   "title": "Il 4 novembre 1966",
+   "publisher": "MOSE Venezia",
+   "url": "https://mosevenezia.eu/wikimose/"
+  },
+  {
+   "title": "Il progetto MOSE",
+   "publisher": "MOSE Venezia",
+   "url": "https://mosevenezia.eu/mose/"
+  },
+  {
+   "title": "European eel",
+   "publisher": "European Commission",
+   "url": "https://oceans-and-fisheries.ec.europa.eu/ocean/marine-biodiversity/eel_en"
+  },
+  {
+   "title": "The story of the Zouave of the Alma Bridge",
+   "publisher": "Sortiraparis",
+   "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/history-heritage/articles/279826-l-histoire-du-zouave-du-pont-de-l-alma-the-statue-used-to-measure-flood-levels-on-the-seine"
+  },
+  {
+   "title": "Severn Bore factsheet",
+   "publisher": "Gloucestershire Archives",
+   "url": "https://www.gloucestershire.gov.uk/media/g4em3gxg/4-2a-severn-bore-factsheet.pdf"
+  },
+  {
+   "title": "Christine Jean",
+   "publisher": "Goldman Environmental Prize",
+   "year": 1992,
+   "url": "https://www.goldmanprize.org/recipient/christine-jean/"
+  }
+ ]
+}

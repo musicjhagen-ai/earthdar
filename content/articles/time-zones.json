@@ -1,0 +1,164 @@
+{
+ "headline": "Clocks, daylight and the seasons, and where they disagree",
+ "about": "This map shows the world's time zones, each one in its own color with its offset from UTC printed on it, such as +1 or -5. Neighboring zones get different colors so you can see where one stops and the next begins. A UTC clock runs in the bar at the top, and a filter lets you show only the zones that change their clocks for daylight saving time.\n\nClick a zone to see its clock running right now, today's date there, its offset, and whether it is on summer or winter time. The offsets and clocks come from your own device, so they follow the daylight saving rules your device knows about today. That includes the changes of 2026, when British Columbia, Alberta, the Northwest Territories, Manitoba and Morocco stopped changing their clocks and Cuba stayed on UTC-4.\n\nA time zone is a rule about clocks, and it says little about the sun. Two places in the same zone can have sunrise hours apart, and the color of a zone tells you nothing about how long the days are there. If you turn on Day and Night from the extras, you can see where the sun is right now next to the clocks. The borders are drawn from map data and are simplified, so for a trip, a flight or a meeting, please check the time with the airline or the organizer.",
+ "sections": [
+  {
+   "title": "The clock and the sun",
+   "text": "Time zones follow longitude, because the Earth turns about 15 degrees every hour. In an ideal zone that wide, the sun is at its highest close to noon. Real zones follow borders and laws more than the sun, so the match is rough. The table shows the countries with the most zones. France leads with 12, since its islands are scattered around the world, and Russia and the United States come next with 11 each.\n\nDaylight follows latitude instead. Near the equator a day is about the same length all year, and toward the poles the seasons pull the day and the night further apart, until the sun stays up for months in summer and stays down for months in winter. Clocks are one way people have adjusted to that, and daylight saving time moves them forward in the warm months to put an extra hour of light in the evening.",
+   "table": {
+    "head": [
+     "Country",
+     "Time zones"
+    ],
+    "rows": [
+     [
+      "France",
+      "12"
+     ],
+     [
+      "Russia",
+      "11"
+     ],
+     [
+      "United States",
+      "11"
+     ],
+     [
+      "United Kingdom",
+      "9"
+     ],
+     [
+      "Australia",
+      "9"
+     ],
+     [
+      "Canada",
+      "6"
+     ]
+    ],
+    "note": "Standard-time zones counted with overseas territories, from timeanddate.com."
+   }
+  },
+  {
+   "title": "How the clocks were set",
+   "text": "Before 1883, towns in North America set their clocks by the sun, and there were more than 144 different local times. That was hard for railroads. At a meeting in Chicago on October 11, 1883, railroad officials voted for a plan of standard zones, and their clocks were set to the new time at noon on November 18, 1883. In several cities the clock struck noon twice that day, once at the old local time and once at the new one, which is why it is remembered as the day of two noons.\n\nThe clocks keep changing. In 2026, British Columbia, Alberta, the Northwest Territories and Manitoba each moved to a permanent time and stopped changing their clocks, and Morocco went back to UTC year round on September 20. Cuba did not set its clocks back on November 1, 2026, and plans to stay on UTC-4 until November 7, 2027."
+  }
+ ],
+ "facts": {
+  "title": "10 weather facts about time zones",
+  "items": [
+   [
+    "Daylight saving time was first proposed by a scientist who studied insects.",
+    "In 1895 George Vernon Hudson, a New Zealand entomologist, suggested moving the clocks forward in summer to the Wellington Philosophical Society. Nothing came of it. In 1905 a British builder named William Willett proposed a similar change on his own."
+   ],
+   [
+    "Arizona skips daylight saving time because of the heat.",
+    "The state tried it from April to October 1967, and energy use soared because air conditioners had to run longer through the extra hour of scorching afternoon. Arizona has stayed on standard time ever since."
+   ],
+   [
+    "In western China the sun can be highest at ten past three in the afternoon.",
+    "China spans more than 60 degrees of longitude, room for five ideal zones, yet the whole country uses Beijing time. In Kashgar, solar noon can come as late as 3:10 p.m. Uyghur communities in Xinjiang also use an unofficial local time that runs two hours behind Beijing."
+   ],
+   [
+    "The sun does not set in Longyearbyen from April 19 to August 23.",
+    "Longyearbyen is a town in Svalbard, a group of Norwegian islands in the Arctic. During those months day and night blend into one, so people can go out late in the evening or sit in the sun after midnight."
+   ],
+   [
+    "A weather scientist helped push America toward time zones.",
+    "Cleveland Abbe, an American meteorologist, argued that a shared standard time would make weather forecasts more accurate. In 1879 a committee on standard time was set up at his request."
+   ],
+   [
+    "The earliest sunset of the year comes before the shortest day.",
+    "In the northern hemisphere it arrives a few days before the winter solstice, around December 21, and the latest sunrise comes a few days after. Clocks and the sun keep slightly different time, and the difference is called the equation of time."
+   ],
+   [
+    "Utqiagvik, Alaska, went 84 days in 2025 without a sunset.",
+    "From May 10 to August 2 the sun stayed above the horizon in the northernmost city in the United States. Satellite pictures from NASA show the tundra there turning from frozen ground into a mosaic of ponds during that stretch."
+   ],
+   [
+    "Hawaii does not change its clocks because its days stay almost the same length.",
+    "The islands are close to the equator, so sunrise and sunset come at about the same time all year, and the days run from about 11 to 13.5 hours. Hawaii opted out of daylight saving time in 1967."
+   ],
+   [
+    "Deer crashes jump in the week after the clocks go back in fall.",
+    "A University of Washington study of more than a million collisions in 23 states found a 16 percent rise. The researchers think it comes from two things overlapping, which are more driving after sunset and the deer's fall mating season."
+   ],
+   [
+    "The South Pole has one sunset a year, followed by six months without a sunrise.",
+    "In 2021 researchers at the U.S. Amundsen-Scott station watched the sun go down on March 20, and NOAA noted that they would not see it rise again for six months."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Daylight saving time: history and who invented it",
+   "publisher": "timeanddate.com",
+   "url": "https://www.timeanddate.com/time/dst/history.html"
+  },
+  {
+   "title": "Which country has the most time zones?",
+   "publisher": "timeanddate.com",
+   "url": "https://www.timeanddate.com/time/country-with-the-most-time-zones.html"
+  },
+  {
+   "title": "Why does China have only one time zone?",
+   "publisher": "timeanddate.com",
+   "url": "https://www.timeanddate.com/time/china/one-time-zone.html"
+  },
+  {
+   "title": "Whose time is it anyway? A brief history of standardized time zones in the United States",
+   "publisher": "Library of Congress",
+   "year": 2024,
+   "url": "https://blogs.loc.gov/law/2024/11/whose-time-is-it-anyway-a-brief-history-of-standardized-time-zones-in-the-united-states/"
+  },
+  {
+   "title": "Time zone database news, releases 2026a to 2026f",
+   "publisher": "IANA",
+   "url": "https://data.iana.org/time-zones/tzdb/NEWS"
+  },
+  {
+   "title": "Why do we change the clocks?",
+   "publisher": "Science Museum Group",
+   "url": "https://blog.sciencemuseum.org.uk/why-do-we-change-the-clocks"
+  },
+  {
+   "title": "Why Arizona opts out of daylight saving time",
+   "publisher": "Arizona State University",
+   "year": 2018,
+   "url": "https://news.asu.edu/20180305-discoveries-why-arizona-has-opted-out-daylight-saving-time"
+  },
+  {
+   "title": "The midnight sun in Svalbard",
+   "publisher": "Visit Svalbard",
+   "url": "https://en.visitsvalbard.com/inspiration/various/the-midnight-sun-in-svalbard"
+  },
+  {
+   "title": "Why isn't the year's earliest sunset on the winter solstice?",
+   "publisher": "timeanddate.com",
+   "url": "https://www.timeanddate.com/astronomy/earliest-sunset.html"
+  },
+  {
+   "title": "Months in the midnight sun",
+   "publisher": "NASA Earth Observatory",
+   "year": 2025,
+   "url": "https://science.nasa.gov/earth/earth-observatory/months-in-the-midnight-sun-154342/"
+  },
+  {
+   "title": "Why Arizona and Hawaii don't observe daylight saving time",
+   "publisher": "History.com",
+   "url": "https://www.history.com/articles/states-without-daylight-savings-time"
+  },
+  {
+   "title": "Permanent daylight saving time would reduce deer-vehicle collisions",
+   "publisher": "University of Washington",
+   "year": 2022,
+   "url": "https://www.washington.edu/news/2022/11/02/deer-vehicle-dst/"
+  },
+  {
+   "title": "Nighttime begins at the South Pole: no sunrise for the next six months",
+   "publisher": "NOAA NESDIS",
+   "year": 2021,
+   "url": "https://www.nesdis.noaa.gov/news/nighttime-begins-the-south-pole-no-sunrise-the-next-six-months"
+  }
+ ]
+}

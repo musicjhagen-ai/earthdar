@@ -1,0 +1,187 @@
+{
+ "headline": "Dangerous weather in Europe and how countries warn you",
+ "about": "This map shows the official weather warnings that are in force right now across 39 European countries. They come from each country's national weather service through MeteoAlarm, and each warned area is colored yellow, orange or red, with red for the most dangerous weather.\n\nThe warnings are written by each country, so the same color can cover slightly different weather on either side of a border. You can open the extra layers on the map, including UK and Irish warnings, UK flood warnings, major disasters, satellite pictures, lightning and avalanche danger. If a warning covers your area, please follow the advice of your local officials and your national weather service.",
+ "sections": [
+  {
+   "title": "Heat in Europe",
+   "text": "The three warmest years on record for Europe have all come since 2020, and 2024 was the warmest of all. Averaged over the continent, about 45 percent of days that year were much warmer than average. Heat does not fall evenly, though. In 2024 much of southern and eastern Europe had more days than usual with very strong heat stress, while central and northeastern Europe had fewer. That is why heat is now a regular part of the warning system in many countries.\n\nThe table shows the hottest reading on record for continental Europe, the reading it replaced, and the record for each nation of the UK. The UK records were all set in 2021 and 2022.",
+   "table": {
+    "head": [
+     "Place",
+     "Record high",
+     "Date",
+     "Where"
+    ],
+    "rows": [
+     [
+      "Italy (Europe)",
+      "119.8°F (48.8°C)",
+      "Aug 11, 2021",
+      "Siracusa, Sicily"
+     ],
+     [
+      "Greece",
+      "118.4°F (48.0°C)",
+      "Jul 10, 1977",
+      "Athens and Elefsina"
+     ],
+     [
+      "England",
+      "104.5°F (40.3°C)",
+      "Jul 19, 2022",
+      "Coningsby"
+     ],
+     [
+      "Wales",
+      "98.8°F (37.1°C)",
+      "Jul 18, 2022",
+      "Hawarden Airport"
+     ],
+     [
+      "Scotland",
+      "94.6°F (34.8°C)",
+      "Jul 19, 2022",
+      "Charterhall"
+     ],
+     [
+      "Northern Ireland",
+      "88.3°F (31.3°C)",
+      "Jul 21, 2021",
+      "Castlederg"
+     ]
+    ],
+    "note": "The Italy reading is the WMO-verified record for continental Europe. Greece held the record before it. UK figures are from the Met Office."
+   }
+  },
+  {
+   "title": "Warning history",
+   "text": "On July 19, 2022, England recorded 104.5°F (40.3°C) at Coningsby, the hottest day the UK had ever measured. The summer before, on August 11, 2021, a station in Sicily had measured 119.8°F (48.8°C), which the WMO confirmed in 2024 as the highest temperature ever recorded in continental Europe.\n\nThe UK gives each of its warnings a color that depends on two things together, how bad the impacts could be and how likely they are. That is why two yellow warnings can describe very different weather, and why it helps to read the full text of any warning."
+  }
+ ],
+ "facts": {
+  "title": "10 weather warning facts about Europe",
+  "items": [
+   [
+    "A hailstone in Italy set a European record in 2023.",
+    "On July 24, 2023, hail hit Azzano Decimo in northern Italy, and experts confirmed one stone at 7.5 in (19 cm) across. It beat a 16 cm stone found at Carmignano di Brenta only five days earlier."
+   ],
+   [
+    "Two violent storms crossed France in three days in 1999.",
+    "Between December 26 and 28, Météo-France recorded gusts of 112 mph (180 km/h) at Saint Sylvain in Calvados and 106 mph (170 km/h) in Paris at Montsouris park. Then on the Atlantic coast, the Pointe de Chassiron measured 123 mph (198 km/h)."
+   ],
+   [
+    "Heat took tens of thousands of lives in 2022 and 2023.",
+    "Estimates are about 61,700 heat-related deaths across Europe in 2022 and about 47,700 in 2023."
+   ],
+   [
+    "The Dutch ice race needs a layer of ice 6 inches thick.",
+    "The Elfstedentocht links 11 cities over 125 miles (200 km) of frozen canals, rivers and lakes in Friesland. Organizers need ice 6 in (15 cm) thick over the whole track, and the last race was held in 1997, as of 2026."
+   ],
+   [
+    "Heat stress measures how hot it feels.",
+    "Very strong heat stress starts when the feels-like temperature reaches 100°F (38°C). Strong heat stress starts at 90°F (32°C)."
+   ],
+   [
+    "Europe had a winter so cold that Venetians skated to get around.",
+    "In the winter of 1709 the Baltic Sea was frozen solid for four months and Venice used ice skates in place of gondolas. National Geographic calls it the worst winter in Europe in 500 years."
+   ],
+   [
+    "England's strongest wind gust is 122 mph.",
+    "It was measured at the Needles Old Battery on the Isle of Wight on February 18, 2022. The Scottish record for a low-level site is 142 mph (229 km/h), set at Fraserburgh in 1989."
+   ],
+   [
+    "One day in July 2024 put a fifth of Europe under heavy heat stress.",
+    "On July 17, 2024, about 20 percent of Europe had at least very strong heat stress. That ties the largest area on a single day since 1950 with August 7, 2010."
+   ],
+   [
+    "Madrid was buried by its worst snowstorm in 50 years.",
+    "In January 2021 the storm Filomena dropped up to 20 in (50 cm) of snow on the Madrid area in 30 hours, the most since 1971. The airport closed, and the whole regional train service was canceled."
+   ],
+   [
+    "Scotland's cold record is shared by two places.",
+    "A low of -17.0°F (-27.2°C) was measured at Braemar in 1895 and 1982, and again at Altnaharra in 1995."
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "UK climate extremes",
+   "publisher": "Met Office",
+   "url": "https://www.metoffice.gov.uk/research/climate/maps-and-data/uk-climate-extremes"
+  },
+  {
+   "title": "UK weather warnings",
+   "publisher": "Met Office",
+   "url": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings"
+  },
+  {
+   "title": "Weather warnings guide",
+   "publisher": "Met Office",
+   "url": "https://www.metoffice.gov.uk/weather/guides/warnings"
+  },
+  {
+   "title": "Thermal stress, European State of the Climate 2024",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2024,
+   "url": "https://climate.copernicus.eu/esotc/2024/thermal-stress"
+  },
+  {
+   "title": "Temperature, European State of the Climate 2024",
+   "publisher": "Copernicus Climate Change Service",
+   "year": 2024,
+   "url": "https://climate.copernicus.eu/esotc/2024/temperature"
+  },
+  {
+   "title": "Bulletin climatique mensuel, décembre 1999",
+   "publisher": "Météo-France",
+   "year": 2000,
+   "url": "https://donneespubliques.meteofrance.fr/donnees_libres/bulletins/BCM/199912.pdf"
+  },
+  {
+   "title": "Czech Republic: Deadly tornado sweeps through villages",
+   "publisher": "BBC News",
+   "year": 2021,
+   "url": "https://www.bbc.com/news/world-europe-57605651"
+  },
+  {
+   "title": "WMO confirms verification of new continental European temperature record",
+   "publisher": "World Meteorological Organization",
+   "year": 2024,
+   "url": "https://wmo.int/media/press-release/wmo-confirms-verification-of-new-continental-european-temperature-record"
+  },
+  {
+   "title": "Hail record broken again: 19cm hailstone confirmed in Italy",
+   "publisher": "European Severe Storms Laboratory",
+   "year": 2023,
+   "url": "https://www.essl.org/cms/2023/07/"
+  },
+  {
+   "title": "La bora, l'origine del vento piu violento del Mediterraneo",
+   "publisher": "iLMeteo",
+   "url": "https://www.ilmeteo.net/notizie/scienza/la-bora-origine-del-vento-piu-violento-del-mediterraneo.html"
+  },
+  {
+   "title": "Picture depicting the deadly European winter of 1709",
+   "publisher": "National Geographic",
+   "url": "https://www.nationalgeographic.com/history/history-magazine/article/1709-deep-freeze-europe-winter"
+  },
+  {
+   "title": "Ice not thick enough for Dutch skating marathon",
+   "publisher": "CBS News",
+   "year": 2012,
+   "url": "https://www.cbsnews.com/news/ice-not-thick-enough-for-dutch-skating-marathon/"
+  },
+  {
+   "title": "Elfstedentocht: the outdoor skating race",
+   "publisher": "CBS News",
+   "year": 2020,
+   "url": "https://www.cbsnews.com/amp/news/elfstedentocht-netherlands-skating-marathon-bill-whitaker-60-minutes-2020-03-08"
+  },
+  {
+   "title": "Unusual snowfall in Madrid in January",
+   "publisher": "ECMWF Newsletter",
+   "year": 2021,
+   "url": "https://www.ecmwf.int/node/19972"
+  }
+ ]
+}
