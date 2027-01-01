@@ -25,6 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
+      - run: npm ci --prefix pipeline/lightning   # jsfive, which src/lightning.js imports
       - name: Check only (nothing goes live)
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'check'
         run: |
